@@ -1,5 +1,6 @@
 #include "game/map_tile.h"
 #include "game/file_stream.h"
+#include "game/data_table.h"
 
 /*
  * Random field objects from /map/dropdata.bin: per field area (6) and map, 26 {min, max} pairs
@@ -265,3 +266,19 @@ int Crop_GetGrassPatch(int map, int x, int y, MapTile *t) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const U8Table<28> s_ScatterKinds = { {
+      3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,  14,  15,  16,  17,  18,
+     19,  20,  21,  22,   2,   1,   0, 255,  23,   3,   0,   0,
+} };
+char s_Path_Drop_ScatterObjects_0[] = "/map/dropdata.bin";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

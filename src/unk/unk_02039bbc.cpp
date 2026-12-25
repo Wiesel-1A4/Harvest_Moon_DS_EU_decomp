@@ -233,3 +233,113 @@ void FarmAssetsMenu_Layout(FarmAssetsMenu *self, int msg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void FarmAssetsMenu_Dtor(void);
+void FarmAssetsMenu_DeletingDtor(void);
+void FarmAssetsMenu_Update(void);
+void FarmAssetsMenu_Draw(void);
+void State_DefaultDrawMain(void);
+void FarmAssetsMenu_Load(void);
+void FarmAssetsMenu_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void FarmAssetsMenu_OnMessage(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void _ZN16UiIconButtonBaseD1Ev(void);
+void _ZN16UiIconButtonBaseD0Ev(void);
+void _ZN16UiIconButtonBase4DrawEv(void);
+void _ZN16UiIconButtonBase6UpdateEv(void);
+void _ZN16UiIconButtonBase7VFunc10Ev(void);
+void _ZThn28_N16UiIconButtonBaseD1Ev(void);
+void _ZThn28_N16UiIconButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_IT[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_ES[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_FR[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_EN[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_DE[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_IT[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_ES[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_EN[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_FR[];
+extern char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_DE[];
+#pragma explicit_zero_data on
+u32 data_0217ce68[] = {
+    0xffff0000, 0x00000002, 0x00000004, 0x00000033, 0x00000037, 0x00000000, 0x00000052, 0x00000001,
+};
+const char *s_FarmAssetsMenu_LayoutRecipes_DE[] = {
+    s_Txt_FarmAssetsMenu_LayoutRecipes_DE_EN, s_Txt_FarmAssetsMenu_LayoutRecipes_DE_FR,
+    s_Txt_FarmAssetsMenu_LayoutRecipes_DE_DE, s_Txt_FarmAssetsMenu_LayoutRecipes_DE_IT,
+    s_Txt_FarmAssetsMenu_LayoutRecipes_DE_ES,
+};
+const char *s_FarmAssetsMenu_LayoutRecipes_1_DE[] = {
+    s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_EN, s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_FR,
+    s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_DE, s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_IT,
+    s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_ES,                                       NULL,
+                                          NULL,
+};
+void *vtbl_FarmAssetsMenu[] = {
+    (void *)FarmAssetsMenu_Dtor, (void *)FarmAssetsMenu_DeletingDtor, (void *)FarmAssetsMenu_Update,
+    (void *)FarmAssetsMenu_Draw, (void *)State_DefaultDrawMain, (void *)FarmAssetsMenu_Load,
+    (void *)FarmAssetsMenu_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)FarmAssetsMenu_OnMessage, NULL,
+    NULL, (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor,
+    (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End,
+    (void *)HeapArrayU8_EndConst, (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At,
+    (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset, NULL,
+    NULL, (void *)_ZN16UiIconButtonBaseD1Ev, (void *)_ZN16UiIconButtonBaseD0Ev,
+    (void *)_ZN16UiIconButtonBase4DrawEv, (void *)_ZN16UiIconButtonBase6UpdateEv, (void *)_ZN16UiIconButtonBase7VFunc10Ev,
+    NULL, NULL, (void *)_ZThn28_N16UiIconButtonBaseD1Ev,
+    (void *)_ZThn28_N16UiIconButtonBaseD0Ev, NULL, NULL,
+    (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev, NULL,
+    NULL, (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor,
+    (void *)_ZN9HeapArrayItE5BeginEv, (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_IT[] = "%3d unit\xbc";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_ES[] = "%3d unid.";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_FR[] = "%3d cat\xc2g.";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_EN[] = "%3d Type(s)";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_DE[] = "%3d Art(en)";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_IT[] = "%3d variet\xbc";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_DE_ES[] = "%3d tipo(s)";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_EN[] = "%3d Piece(s)";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_FR[] = "%3d pi\xc1" "ce(s)";
+char s_Txt_FarmAssetsMenu_LayoutRecipes_1_DE_DE[] = "%3d St\xd0" "ck(e)";
+char s_Txt_FarmAssetsMenu_DrawTitle_FR[] = "Biens de la ferme %s";
+char s_Txt_FarmAssetsMenu_DrawTitle_DE[] = "%s Bauernhof - Bestand";
+char s_Txt_FarmAssetsMenu_DrawTitle_IT[] = "Risorse fattoria %s";
+char s_Txt_FarmAssetsMenu_DrawTitle_ES[] = "Recursos de la granja %s";
+char s_Txt_FarmAssetsMenu_DrawTitle_EN[] = "%s Farm Assets";
+u32 g_FarmAssetsMenu_Construct_0[1];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

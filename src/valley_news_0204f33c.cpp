@@ -109,3 +109,23 @@ void TextSlot_SetDate(int slot, int season, int day) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+struct DpBytes13 { u8 b[13]; };  /* byte table outside a char-array section */
+struct DpBytes19 { u8 b[19]; };  /* byte table outside a char-array section */
+extern "C" {
+#pragma explicit_zero_data on
+extern const DpBytes13 s_TextSlot_SetDate_0 = {{
+    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00,
+}};
+extern const DpBytes19 s_TextSlot_SetDate_1 = {{
+    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00,
+    0x00, 0x00, 0x00,
+}};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

@@ -1077,3 +1077,162 @@ void ContestEntry_PostVBlank(ContestEntryState *self, int arg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const WindowMode3Data s_StateMachine_PostMenu2_0[] = {
+    { 2, { { 0, 0, 0, 0, 0, 0 } }, 0 },
+    { 4, { { 0, 0, 0, 0, 0, 0 } }, 0 },
+    { 3, { { 0, 0, 0, 0, 0, 0 } }, 0 },
+};
+char s_Txt_ContestEntry_Update_FR[] = "Non";
+char s_Txt_ContestEntry_Update_1_FR[] = "Oui";
+char s_Txt_ContestEntry_Update_DE[] = "Nein";
+char s_Txt_ContestEntry_Update_1_DE[] = "Ja";
+char s_Txt_ContestEntry_Update_IT[] = "No";
+char s_Txt_ContestEntry_Update_1_IT[] = "S\xc4";
+char s_Txt_ContestEntry_Update_ES[] = "S\xc5";
+char s_Txt_ContestEntry_Update_EN[] = "Yes";
+char s_Txt_ContestEntry_Update_2_FR[] = "OK.\nJ'emm\xc1ne la vache avec moi.\x05";
+char s_Txt_ContestEntry_Update_0[] = "OK.\nJ'emm\xc1ne la brebis avec moi.\x05";
+char s_Txt_ContestEntry_Update_1[] = "OK.\nJ'emm\xc1ne la poule avec moi.\x05";
+char s_Txt_ContestEntry_Update_2[] = "OK.\nJ'emm\xc1ne la cane avec moi.\x05";
+char s_Txt_ContestEntry_Update_2_DE[] = "Gut.\nIch nehme die Kuh mit.\x05";
+char s_Txt_ContestEntry_Update_3[] = "Gut.\nIch nehme das Schaf mit.\x05";
+char s_Txt_ContestEntry_Update_4[] = "Gut.\nIch nehme das Huhn mit.\x05";
+char s_Txt_ContestEntry_Update_5[] = "Gut.\nIch nehme die Ente mit.\x05";
+char s_Txt_ContestEntry_Update_2_IT[] = "Allora va bene.\nPorter\xc9 con me la mucca.\x05";
+char s_Txt_ContestEntry_Update_6[] = "Allora va bene.\nPorter\xc9 con me la pecora.\x05";
+char s_Txt_ContestEntry_Update_7[] = "Allora va bene.\nPorter\xc9 con me il pollo.\x05";
+char s_Txt_ContestEntry_Update_8[] = "Allora va bene.\nPorter\xc9 con me l'anatra.\x05";
+char s_Txt_ContestEntry_Update_1_ES[] = "Vale.\nMe llevo la vaca.\x05";
+char s_Txt_ContestEntry_Update_9[] = "Vale.\nMe llevo la oveja.\x05";
+char s_Txt_ContestEntry_Update_10[] = "Vale.\nMe llevo la gallina.\x05";
+char s_Txt_ContestEntry_Update_11[] = "Vale.\nMe llevo el pato.\x05";
+char s_Txt_ContestEntry_Update_1_EN[] = "Okay, then.\nI'll take the cow with me.\x05";
+char s_Txt_ContestEntry_Update_12[] = "Okay, then.\nI'll take the sheep with me.\x05";
+char s_Txt_ContestEntry_Update_13[] = "Okay, then.\nI'll take the chicken with me.\x05";
+char s_Txt_ContestEntry_Update_14[] = "Okay, then.\nI'll take the duck with me.\x05";
+char s_Txt_ContestEntry_Update_3_FR[] = "Choisis une vache pour\nparticiper.\x05";
+char s_Txt_ContestEntry_Update_15[] = "Choisis une brebis pour\nparticiper.\x05";
+char s_Txt_ContestEntry_Update_16[] = "Choisis une poule pour\nparticiper.\x05";
+char s_Txt_ContestEntry_Update_17[] = "Choisis une cane pour\nparticiper.\x05";
+char s_Txt_ContestEntry_Update_3_DE[] = "Kuh zur Teilnahme\naussuchen.\x05";
+char s_Txt_ContestEntry_Update_18[] = "Schaf zur Teilnahme\naussuchen.\x05";
+char s_Txt_ContestEntry_Update_19[] = "Huhn zur Teilnahme\naussuchen.\x05";
+char s_Txt_ContestEntry_Update_20[] = "Ente zur Teilnahme\naussuchen.\x05";
+char s_Txt_ContestEntry_Update_3_IT[] = "Scegli una mucca da iscrivere.\x05";
+char s_Txt_ContestEntry_Update_21[] = "Scegli una pecora\nda iscrivere.\x05";
+char s_Txt_ContestEntry_Update_22[] = "Scegli un pollo da iscrivere.\x05";
+char s_Txt_ContestEntry_Update_23[] = "Scegli un'anatra da iscrivere.\x05";
+char s_Txt_ContestEntry_Update_2_ES[] = "Elige una vaca.\x05";
+char s_Txt_ContestEntry_Update_24[] = "Elige una oveja.\x05";
+char s_Txt_ContestEntry_Update_25[] = "Elige una gallina.\x05";
+char s_Txt_ContestEntry_Update_26[] = "Elige un pato.\x05";
+char s_Txt_ContestEntry_Update_2_EN[] = "Pick a cow to enter.\x05";
+char s_Txt_ContestEntry_Update_27[] = "Pick a sheep to enter.\x05";
+char s_Txt_ContestEntry_Update_28[] = "Pick a chicken to enter.\x05";
+char s_Txt_ContestEntry_Update_29[] = "Pick a duck to enter.\x05";
+char s_Txt_ContestEntry_Update_4_FR[] = "OK. Tu ne participes\npas cette fois-ci.\x05";
+char s_Txt_ContestEntry_Update_4_DE[] = "Gut. Du willst also\ndieses Mal nicht teilnehmen?\n\x05";
+char s_Txt_ContestEntry_Update_4_IT[] = "Va bene. Questa volta non\npartecipi, eh?\x05";
+char s_Txt_ContestEntry_Update_3_ES[] = "De acuerdo. \xd3No participas\nesta vez?\x05";
+char s_Txt_ContestEntry_Update_3_EN[] = "Alright. You're not entering\nthis time, huh?\x05";
+char s_Txt_ContestEntry_Update_5_DE[] = "Kuh zur Teilnahme aussuchen!\x05";
+char s_Txt_ContestEntry_Update_30[] = "Schaf zur Teilnahme aussuchen!\x05";
+char s_Txt_ContestEntry_Update_31[] = "Huhn zur Teilnahme aussuchen!\x05";
+char s_Txt_ContestEntry_Update_32[] = "Ente zur Teilnahme aussuchen!\x05";
+char s_Txt_ContestEntry_Update_5_FR[] = "Veux-tu annuler ?\x05";
+char s_Txt_ContestEntry_Update_6_DE[] = "Du machst nicht mit?\x05";
+char s_Txt_ContestEntry_Update_5_IT[] = "Non partecipi?\x05";
+char s_Txt_ContestEntry_Update_4_ES[] = "\xd3No participas?\x05";
+char s_Txt_ContestEntry_Update_4_EN[] = "You're not participating?\x05";
+char s_Txt_ContestEntry_Update_6_FR[] = "Seule une vache adulte\npeut participer. \nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_7_DE[] = "Nur ausgewachsene K\xd0he\nsind erlaubt.\nSuch dir eine andere aus!\x05";
+char s_Txt_ContestEntry_Update_6_IT[] = "Possono partecipare\nsolo le mucche adulte.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_5_ES[] = "S\xcalo puede participar una \nvaca adulta.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_5_EN[] = "Only an adult cow can\nenter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_7_FR[] = "Une vache enceinte ne peut\npas participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_8_DE[] = "Die Kuh ist tr\xbf" "chtig.\nSuch dir eine andere aus!\x05";
+char s_Txt_ContestEntry_Update_7_IT[] = "Le mucche gravide non possono\npartecipare.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_6_ES[] = "Una vaca pre\xc8" "ada no puede\nparticipar.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_6_EN[] = "A pregnant cow cannot enter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_8_FR[] = "Une vache malade ne peut\npas participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_9_DE[] = "Die Kuh ist krank.\nSuch dir eine andere aus!\x05";
+char s_Txt_ContestEntry_Update_8_IT[] = "Le mucche malate non possono\npartecipare.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_7_ES[] = "Una vaca enferma no puede\nparticipar.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_7_EN[] = "A sick cow cannot enter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_9_FR[] = "Veux-tu que cette vache\nparticipe ?\x05";
+char s_Txt_ContestEntry_Update_10_DE[] = "Willst du mit dieser Kuh\nteilnehmen?\x05";
+char s_Txt_ContestEntry_Update_9_IT[] = "Vuoi iscrivere quella\nmucca?\x05";
+char s_Txt_ContestEntry_Update_8_ES[] = "\xd3Quieres que esa vaca\nparticipe?\x05";
+char s_Txt_ContestEntry_Update_8_EN[] = "Do you want to enter that\ncow?\x05";
+char s_Txt_ContestEntry_Update_10_FR[] = "Seule une brebis adulte\npeut participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_11_DE[] = "Nur ausgewachsene Schafe\nsind erlaubt.\nSuch dir ein anderes aus!\x05";
+char s_Txt_ContestEntry_Update_10_IT[] = "Possono partecipare\nsolo le pecore adulte.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_9_ES[] = "S\xcalo puede participar una \noveja adulta.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_9_EN[] = "Only an adult sheep can\nenter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_11_FR[] = "Une brebis enceinte ne peut\npas participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_12_DE[] = "Das Schaf ist tr\xbf" "chtig.\nSuch dir ein anderes aus!\x05";
+char s_Txt_ContestEntry_Update_11_IT[] = "Le pecore gravide non possono\npartecipare.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_10_ES[] = "Una oveja pre\xc8" "ada no puede\nparticipar.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_10_EN[] = "A pregnant sheep cannot enter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_11_EN[] = "\x94" "D\x90P\x82\xb5\x82\xc4\x82\xa2\x82\xe9\x97r\x82\xcd\n\x8fo\x82\xe7\x82\xea\x82\xc8\x82\xa2\x82\xe6\x81" "B\n\x91\xbc\x82\xcc\x97r\x82\xf0\x91I\x82\xf1\x82\xc5\x82\xad\x82\xea\x81" "B\x05";
+char s_Txt_ContestEntry_Update_12_FR[] = "Une brebis tondue ne peut\npas participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_13_DE[] = "Das Schaf ist geschoren.\nSuch dir ein anderes aus!\x05";
+char s_Txt_ContestEntry_Update_12_IT[] = "Le pecore tosate non possono\npartecipare.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_11_ES[] = "Una oveja esquilada no puede\nparticipar.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_12_EN[] = "A shorn sheep cannot enter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_13_FR[] = "Une brebis malade ne peut\npas participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_14_DE[] = "Das Schaf ist krank.\nSuch dir ein anderes aus!\x05";
+char s_Txt_ContestEntry_Update_13_IT[] = "Le pecore malate non possono\npartecipare.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_12_ES[] = "Una oveja enferma no puede\nparticipar.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_13_EN[] = "A sick sheep cannot enter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_14_EN[] = "\x95" "a\x8b" "C\x82\xcc\x97r\x82\xcd\x8fo\x82\xe7\x82\xea\x82\xc8\x82\xa2\x82\xbc\x81" "B\n\x91\xbc\x82\xcc\x97r\x82\xf0\x91I\x82\xf1\x82\xc5\x82\xad\x82\xea\x81" "B\x05";
+char s_Txt_ContestEntry_Update_14_FR[] = "Veux-tu que cette brebis\nparticipe ?\x05";
+char s_Txt_ContestEntry_Update_15_DE[] = "Willst du mit diesem Schaf\nteilnehmen?\x05";
+char s_Txt_ContestEntry_Update_14_IT[] = "Vuoi iscrivere quella\npecora?\x05";
+char s_Txt_ContestEntry_Update_13_ES[] = "\xd3Quieres que esa oveja\nparticipe?\x05";
+char s_Txt_ContestEntry_Update_15_EN[] = "Do you want to enter that\nsheep?\x05";
+char s_Txt_ContestEntry_Update_16_EN[] = "\x8eQ\x89\xc1\x82\xb7\x82\xe9\x82\xcc\x82\xcd\x81" "A\n\x82\xbb\x82\xcc\x97r\x82\xc5\x82\xa2\x82\xa2\x82\xcc\x82\xa9\x82\xa2\x81H\x05";
+char s_Txt_ContestEntry_Update_15_FR[] = "Seule une poule adulte\npeut participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_33[] = "Une poule malade ne peut\npas participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_34[] = "Veux-tu que cette poule\nparticipe ?\x05";
+char s_Txt_ContestEntry_Update_16_DE[] = "Nur ausgewachsene H\xd0hner\nsind erlaubt.\nSuch dir ein anderes aus!\x05";
+char s_Txt_ContestEntry_Update_35[] = "Das Huhn ist krank.\nSuch dir ein anderes aus!\x05";
+char s_Txt_ContestEntry_Update_36[] = "Willst du mit diesem Huhn\nteilnehmen?\x05";
+char s_Txt_ContestEntry_Update_15_IT[] = "Possono partecipare\nsolo i polli adulti.\nScegline un altro.\x05";
+char s_Txt_ContestEntry_Update_37[] = "I polli malati non possono\npartecipare.\nScegline un altro.\x05";
+char s_Txt_ContestEntry_Update_38[] = "Vuoi iscrivere quel pollo?\x05";
+char s_Txt_ContestEntry_Update_14_ES[] = "S\xcalo puede participar una \ngallina adulta.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_39[] = "Una gallina enferma no puede participar.\nElige otra.\x05";
+char s_Txt_ContestEntry_Update_40[] = "\xd3Quieres que esa gallina\nparticipe?\x05";
+char s_Txt_ContestEntry_Update_17_EN[] = "Only an adult chicken can\nenter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_41[] = "A sick chicken cannot enter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_42[] = "Do you want to enter that\nchicken?\x05";
+char s_Txt_ContestEntry_Update_43[] = "\x91\xe5\x82\xab\x82\xc8\x8c{\x82\xb5\x82\xa9\n\x8fo\x82\xe7\x82\xea\x82\xc8\x82\xa2\x82\xe6\x81`\x81" "B\n\x82\xe0\x82\xa4\x88\xea\x89\xf1\x81" "A\x91I\x82\xf1\x82\xc5\x82\xcb\x81" "B\x05";
+char s_Txt_ContestEntry_Update_44[] = "\x95" "a\x8b" "C\x82\xcc\x8c{\x82\xcd\x8fo\x82\xe7\x82\xea\x82\xc8\x82\xa2\x82\xe6\x81`\x81" "B\n\x91\xbc\x82\xcc\x8c{\x82\xf0\x91I\x82\xf1\x82\xc5\x82\xcb\x81" "B\x05";
+char s_Txt_ContestEntry_Update_45[] = "\x8eQ\x89\xc1\x82\xb7\x82\xe9\x82\xcc\x82\xcd\x81" "A\n\x82\xbb\x82\xcc\x8c{\x82\xc5\x82\xa2\x82\xa2\x82\xcc\x81H\x05";
+char s_Txt_ContestEntry_Update_18_EN[] = "Only an adult duck can\nenter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_16_FR[] = "Seule une cane adulte\npeut participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_17_DE[] = "Nur ausgewachsene Enten\nsind erlaubt.\nSuch dir eine andere aus!\x05";
+char s_Txt_ContestEntry_Update_16_IT[] = "Possono partecipare\nsolo le anatre adulte.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_15_ES[] = "S\xcalo puede participar un pato\nadulto.\nElige otro.\x05";
+char s_Txt_ContestEntry_Update_19_EN[] = "A sick duck cannot enter.\nPick out another one.\x05";
+char s_Txt_ContestEntry_Update_17_FR[] = "Une cane malade ne peut\npas participer.\nChoisis en une autre.\x05";
+char s_Txt_ContestEntry_Update_18_DE[] = "Die Ente ist krank.\nSuch dir eine andere aus!\x05";
+char s_Txt_ContestEntry_Update_17_IT[] = "Le anatre malate non possono\npartecipare.\nScegline un'altra.\x05";
+char s_Txt_ContestEntry_Update_16_ES[] = "Un pato enfermo no puede\nparticipar.\nElige otro.\x05";
+char s_Txt_ContestEntry_Update_20_EN[] = "Do you want to enter that\nduck?\x05";
+char s_Txt_ContestEntry_Update_18_FR[] = "Veux-tu que cette cane\nparticipe ?\x05";
+char s_Txt_ContestEntry_Update_19_DE[] = "Willst du mit dieser Ente\nteilnehmen?\x05";
+char s_Txt_ContestEntry_Update_18_IT[] = "Vuoi iscrivere quella\nanatra?\x05";
+char s_Txt_ContestEntry_Update_17_ES[] = "\xd3Quieres que ese pato\nparticipe?\x05";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

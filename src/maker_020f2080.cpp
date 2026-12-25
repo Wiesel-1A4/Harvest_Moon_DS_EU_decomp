@@ -271,3 +271,32 @@ MakerRec *Maker_GetWithPos(int index, int *x, int *y) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
+struct DpBytes7 { u8 b[7]; };  /* byte table outside a char-array section */
+struct DpBytes13 { u8 b[13]; };  /* byte table outside a char-array section */
+struct DpBytes23 { u8 b[23]; };  /* byte table outside a char-array section */
+extern "C" {
+#pragma explicit_zero_data on
+extern const DpBytes7 s_MushroomTypes = {{
+    0x0d, 0x11, 0x05, 0x0a, 0x14, 0x03, 0x03,
+}};
+extern const DpBytes23 data_02156773 = {{
+    0x03, 0x32, 0x00, 0x08, 0x11, 0x09, 0x14, 0x1e, 0x05, 0x06, 0x05, 0x0a, 0x00, 0x03, 0x11, 0x03,
+    0x15, 0x12, 0x03, 0x04, 0x04, 0x1e, 0x00,
+}};
+extern const DpBytes1 s_MushroomWoodPos = {{
+    0x07,
+}};
+extern const DpBytes13 data_0215678b = {{
+    0x07, 0x0e, 0x07, 0x15, 0x07, 0x07, 0x0d, 0x0e, 0x0d, 0x15, 0x0d, 0x00, 0x00,
+}};
+u32 g_MakerMap[1];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

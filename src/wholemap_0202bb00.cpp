@@ -158,8 +158,8 @@ extern char s_Txt_WholeMap_Update_22[];
 extern char s_Txt_WholeMap_Update_23[];
 extern char s_Txt_WholeMap_Update_24[];
 extern char vtbl_ClockVar[];
-extern u16 s_BuildPlacement_Construct_FR[0x300];   /* BG1 screen of the map */
-extern u16 s_WholeMap_Construct_1[0x300];   /* BG2 screen */
+extern u16 s_TabScreen[0x300];   /* BG1 screen of the map */
+extern u16 s_WholeMapScreen[0x300];   /* BG2 screen */
 extern u16 s_WholeMap_Construct_2;          /* empty BG2 entry (hides a mark) */
 extern u16 s_WholeMap_Construct_3[9];       /* 3x3 mark */
 extern u16 s_WholeMap_Construct_4;          /* BG2 entry */
@@ -232,9 +232,9 @@ WholeMapState *WholeMap_Construct(WholeMapState *self, StateMachine *owner) {
     Pal_LoadBg(buf + 0x6600, 0x80, 0xC0, 0);
     _ZdlPv(buf);
     u32 size = self->bg1.Arr()->Size() * 2;
-    MIi_CpuCopyFast(s_BuildPlacement_Construct_FR, &self->bg1.Arr()->At(0), size);
+    MIi_CpuCopyFast(s_TabScreen, &self->bg1.Arr()->At(0), size);
     size = self->bg2.Arr()->Size() * 2;
-    MIi_CpuCopyFast(s_WholeMap_Construct_1, &self->bg2.Arr()->At(0), size);
+    MIi_CpuCopyFast(s_WholeMapScreen, &self->bg2.Arr()->At(0), size);
     if (!_Z12GetEventFlagj(0x283)) {
         BUF_AT(self->bg2, 0x17, 1) = s_WholeMap_Construct_2;
     }

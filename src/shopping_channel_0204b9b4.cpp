@@ -1,5 +1,6 @@
 #include "game/GameClock.h"
 #include "game/UiScreen.h"
+#include "game/data_table.h"
 
 /* Screen 0x0204B9B4 (vtable vtbl_ShoppingChannel). */
 struct ShoppingChannel : StationProgram {
@@ -350,3 +351,52 @@ void ShoppingChannel_ShowText(ShoppingChannel *self, int index) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+void ShoppingChannel_Dtor(void);
+void ShoppingChannel_DeletingDtor(void);
+void ShoppingChannel_Update(void);
+void ShoppingChannel_Draw(void);
+void State_DefaultDrawMain(void);
+void ShoppingChannel_Load(void);
+void ShoppingChannel_PostVBlank(void);
+void StationProgram_OnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void StationProgram_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+#pragma explicit_zero_data on
+extern const U8Table<16> s_ShoppingChannel_PickProduct_0 = { {
+    14, 15, 16,  0,  0, 17,  0, 19, 18, 20, 21, 22, 23, 24, 25, 26,
+} };
+void *data_0218140c[] = {
+    (void *)0xffff0000, (void *)0x2, NULL,
+    (void *)0x4, NULL, NULL,
+    (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
+    NULL, NULL, NULL,
+};
+void *vtbl_ShoppingChannel[] = {
+    (void *)ShoppingChannel_Dtor, (void *)ShoppingChannel_DeletingDtor, (void *)ShoppingChannel_Update,
+    (void *)ShoppingChannel_Draw, (void *)State_DefaultDrawMain, (void *)ShoppingChannel_Load,
+    (void *)ShoppingChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)StationProgram_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsMsg_Dtor,
+    (void *)ConsMsg_DeletingDtor, NULL, NULL,
+    (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

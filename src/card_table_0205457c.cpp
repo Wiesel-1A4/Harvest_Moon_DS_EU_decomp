@@ -1577,3 +1577,256 @@ void CardMatch_CheckPair(CardTable *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void CardTable_Dtor(void);
+void CardTable_DeletingDtor(void);
+void CardTable_Update(void);
+void CardTable_Draw(void);
+void CardTable_DrawMain(void);
+void CardTable_Load(void);
+void CardTable_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void FieldStateBase_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+extern char s_Txt_CT_PostMenuC_6_7[];
+extern char s_Txt_CardTable_Construct_0_2[];
+extern char s_Txt_CardTable_Construct_0_1[];
+extern char s_Txt_CT_PostMenuC_6_8[];
+extern char s_Txt_CardTable_Construct_0_0[];
+extern char s_Txt_CT_PostMenuC_3_0[];
+extern char s_Txt_CT_PostMenuC_3_3[];
+extern char s_Txt_CardTable_Construct_1_EN[];
+extern char s_Txt_CT_PostMenuC_6_10[];
+extern char s_Txt_CT_PostMenuC_3_4[];
+extern char s_Txt_CT_PostMenuC_6_1[];
+extern char s_Txt_CardTable_Construct_1_ES[];
+extern char s_Txt_CardTable_Construct_1_DE[];
+extern char s_Txt_CT_PostMenuC_6_2[];
+extern char s_Txt_CardTable_Construct_1_FR[];
+extern char s_Txt_CT_PostMenuC_6_13[];
+extern char s_Txt_CT_PostMenuC_6_14[];
+extern char s_Txt_CT_PostMenuC_3_2[];
+extern char s_Txt_CT_PostMenuC_3_1[];
+extern char s_Txt_CT_PostMenuC_6_11[];
+extern char s_Txt_CT_PostMenuC_4_3[];
+extern char s_Txt_CT_PostMenuC_4_2[];
+extern char s_Txt_CT_PostMenuC_6_4[];
+extern char s_Txt_CT_PostMenuC_6_5[];
+extern char s_Txt_CT_PostMenuC_4_4[];
+extern char s_Txt_CT_PostMenuC_5_2[];
+extern char s_Txt_CT_PostMenuC_5_3[];
+extern char s_Txt_CT_PostMenuC_4_1[];
+extern char s_Txt_CT_PostMenuC_4_0[];
+extern char s_Txt_CT_PostMenuC_5_0[];
+extern char s_Txt_CT_PostMenuC_6_6[];
+extern char s_Txt_CT_PostMenuC_6_12[];
+extern char s_Txt_CardTable_Update_0_0[];
+extern char s_Txt_CardTable_Update_0_3[];
+extern char s_Txt_CT_PostMenuC_5_1[];
+extern char s_Txt_CT_PostMenuC_5_4[];
+extern char s_Txt_CT_PostMenuC_6_9[];
+extern char s_Txt_CT_PostMenuC_6_0[];
+extern char s_Txt_CardTable_Update_0_4[];
+extern char s_Txt_CardTable_Update_0_1[];
+extern char s_Txt_CT_PostMenuC_6_3[];
+extern char s_Txt_CardTable_Update_0_2[];
+extern char s_Txt_CardTable_Update_2_0[];
+extern char s_Txt_CardTable_Update_4_0[];
+extern char s_Txt_CardTable_Update_2_4[];
+extern char s_Txt_CardTable_Update_2_3[];
+extern char s_Txt_CardTable_Update_2_1[];
+extern char s_Txt_CardTable_Update_4_3[];
+extern char s_Txt_CardTable_Update_2_2[];
+extern char s_Txt_CardTable_Update_4_1[];
+extern char s_Txt_CardTable_Update_1_3[];
+extern char s_Txt_CardTable_Update_1_0[];
+extern char s_Txt_CardTable_Update_4_4[];
+extern char s_Txt_CardTable_Update_4_2[];
+extern char s_Txt_CardTable_Update_1_4[];
+extern char s_Txt_CardTable_Update_3_4[];
+extern char s_Txt_CardTable_Update_3_0[];
+extern char s_Txt_CardTable_Update_1_1[];
+extern char s_Txt_CardTable_Update_1_2[];
+extern char s_Txt_CardTable_Update_3_3[];
+extern char s_Txt_CardTable_Update_3_2[];
+extern char s_Txt_CardTable_Update_3_1[];
+#pragma explicit_zero_data on
+u32 data_021828dc[] = {
+    0xffff0000, 0x00000004, 0x00000002, 0x00000000,
+};
+const char *s_CardTable_Construct_0[] = {
+    s_Txt_CardTable_Construct_0_0, s_Txt_CardTable_Construct_0_1, s_Txt_CardTable_Construct_0_2,
+};
+const char *s_CT_PostMenuC_3[] = {
+    s_Txt_CT_PostMenuC_3_0, s_Txt_CT_PostMenuC_3_1, s_Txt_CT_PostMenuC_3_2, s_Txt_CT_PostMenuC_3_3,
+    s_Txt_CT_PostMenuC_3_4,
+};
+const char *s_CT_PostMenuC_4[] = {
+    s_Txt_CT_PostMenuC_4_0, s_Txt_CT_PostMenuC_4_1, s_Txt_CT_PostMenuC_4_2, s_Txt_CT_PostMenuC_4_3,
+    s_Txt_CT_PostMenuC_4_4,
+};
+const char *s_CardTable_Update_0[] = {
+    s_Txt_CardTable_Update_0_0, s_Txt_CardTable_Update_0_1, s_Txt_CardTable_Update_0_2,
+    s_Txt_CardTable_Update_0_3, s_Txt_CardTable_Update_0_4,
+};
+const char *s_CardTable_Update_1[] = {
+    s_Txt_CardTable_Update_1_0, s_Txt_CardTable_Update_1_1, s_Txt_CardTable_Update_1_2,
+    s_Txt_CardTable_Update_1_3, s_Txt_CardTable_Update_1_4,
+};
+const char *s_CT_PostMenuC_5[] = {
+    s_Txt_CT_PostMenuC_5_0, s_Txt_CT_PostMenuC_5_1, s_Txt_CT_PostMenuC_5_2, s_Txt_CT_PostMenuC_5_3,
+    s_Txt_CT_PostMenuC_5_4,
+};
+const char *s_CardTable_Construct_1[] = {
+    s_Txt_CardTable_Construct_1_EN, s_Txt_CardTable_Construct_1_FR, s_Txt_CardTable_Construct_1_DE,
+    s_Txt_CardTable_Construct_1_EN, s_Txt_CardTable_Construct_1_ES,
+};
+const char *s_CardTable_Update_2[] = {
+    s_Txt_CardTable_Update_2_0, s_Txt_CardTable_Update_2_1, s_Txt_CardTable_Update_2_2,
+    s_Txt_CardTable_Update_2_3, s_Txt_CardTable_Update_2_4,
+};
+const char *s_CardTable_Update_3[] = {
+    s_Txt_CardTable_Update_3_0, s_Txt_CardTable_Update_3_1, s_Txt_CardTable_Update_3_2,
+    s_Txt_CardTable_Update_3_3, s_Txt_CardTable_Update_3_4,
+};
+const char *s_CardTable_Update_4[] = {
+    s_Txt_CardTable_Update_4_0, s_Txt_CardTable_Update_4_1, s_Txt_CardTable_Update_4_2,
+    s_Txt_CardTable_Update_4_3, s_Txt_CardTable_Update_4_4,
+};
+const char *s_CT_PostMenuC_6[] = {
+     s_Txt_CT_PostMenuC_6_0,  s_Txt_CT_PostMenuC_6_1,  s_Txt_CT_PostMenuC_6_2,  s_Txt_CT_PostMenuC_6_3,
+     s_Txt_CT_PostMenuC_6_4,  s_Txt_CT_PostMenuC_6_5,  s_Txt_CT_PostMenuC_6_6,  s_Txt_CT_PostMenuC_6_7,
+     s_Txt_CT_PostMenuC_6_8,  s_Txt_CT_PostMenuC_6_9, s_Txt_CT_PostMenuC_6_10, s_Txt_CT_PostMenuC_6_11,
+    s_Txt_CT_PostMenuC_6_12, s_Txt_CT_PostMenuC_6_13, s_Txt_CT_PostMenuC_6_14,                    NULL,
+                       NULL,
+};
+void *vtbl_CardTable[] = {
+    (void *)CardTable_Dtor, (void *)CardTable_DeletingDtor, (void *)CardTable_Update,
+    (void *)CardTable_Draw, (void *)CardTable_DrawMain, (void *)CardTable_Load,
+    (void *)CardTable_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)FieldStateBase_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_CT_PostMenuC_6_7[] = "Ja";
+char s_Txt_CardTable_Construct_0_2[] = "Jum";
+char s_Txt_CardTable_Construct_0_1[] = "Tep";
+char s_Txt_CT_PostMenuC_6_8[] = "Nein";
+char s_Txt_CardTable_Construct_0_0[] = "Hops";
+char s_Txt_CT_PostMenuC_3_0[] = "Quit";
+char s_Txt_CT_PostMenuC_3_3[] = "Esci";
+char s_Txt_CardTable_Construct_1_EN[] = "  VS";
+char s_Txt_CT_PostMenuC_6_10[] = "Primo";
+char s_Txt_CT_PostMenuC_3_4[] = "Salir";
+char s_Txt_CT_PostMenuC_6_1[] = "First";
+char s_Txt_CardTable_Construct_1_ES[] = "contra";
+char s_Txt_CardTable_Construct_1_DE[] = " gegen";
+char s_Txt_CT_PostMenuC_6_2[] = "Second";
+char s_Txt_CardTable_Construct_1_FR[] = "Contre";
+char s_Txt_CT_PostMenuC_6_13[] = "Primero";
+char s_Txt_CT_PostMenuC_6_14[] = "Segundo";
+char s_Txt_CT_PostMenuC_3_2[] = "Beenden";
+char s_Txt_CT_PostMenuC_3_1[] = "Quitter";
+char s_Txt_CT_PostMenuC_6_11[] = "Secondo";
+char s_Txt_CT_PostMenuC_4_3[] = "Raddoppia";
+char s_Txt_CT_PostMenuC_4_2[] = "Verdoppeln";
+char s_Txt_CT_PostMenuC_6_4[] = "En premier";
+char s_Txt_CT_PostMenuC_6_5[] = "En deuxi\xc1me";
+char s_Txt_CT_PostMenuC_4_4[] = "Doble o nada";
+char s_Txt_CT_PostMenuC_5_2[] = "Memory spielen";
+char s_Txt_CT_PostMenuC_5_3[] = "Gioca a memory";
+char s_Txt_CT_PostMenuC_4_1[] = "Quitte ou double";
+char s_Txt_CT_PostMenuC_4_0[] = "Go for Double Up";
+char s_Txt_CT_PostMenuC_5_0[] = "Play Matching Game";
+char s_Txt_CT_PostMenuC_6_6[] = "Willst du anfangen?";
+char s_Txt_CT_PostMenuC_6_12[] = "\"\xd3Quieres comenzar?\"";
+char s_Txt_CardTable_Update_0_0[] = "\"Come back anytime\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_0_3[] = "\"Torna quando vuoi.\x81\xf4\"\x05";
+char s_Txt_CT_PostMenuC_5_1[] = "Jouer au jeu de m\xc2moire";
+char s_Txt_CT_PostMenuC_5_4[] = "Jugar a adivinar parejas";
+char s_Txt_CT_PostMenuC_6_9[] = "\"Vuoi iniziare prima tu?\"";
+char s_Txt_CT_PostMenuC_6_0[] = "\"Do you want to go first?\"";
+char s_Txt_CardTable_Update_0_4[] = "\"Vuelve cuando quieras.\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_0_1[] = "\"Reviens quand tu veux !\x81\xf4\"\x05";
+char s_Txt_CT_PostMenuC_6_3[] = "\"Veux-tu jouer en premier ?\"";
+char s_Txt_CardTable_Update_0_2[] = "\"Komm bald mal wieder\nvorbei.\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_2_0[] = "\"You can play once\nwith 10 medals.\"\x05";
+char s_Txt_CardTable_Update_4_0[] = "You need at least 10 medals\nto play\x81" "c\x05";
+char s_Txt_CardTable_Update_2_4[] = "\"Puedes jugar una vez\ncon 10 medallas.\"\x05";
+char s_Txt_CardTable_Update_2_3[] = "\"Puoi giocare una volta\ncon 10 medaglie.\"\x05";
+char s_Txt_CardTable_Update_2_1[] = "\"Tu peux jouer une fois\navec 10 m\xc2" "dailles.\"\x05";
+char s_Txt_CardTable_Update_4_3[] = "Ti servono almeno 10 medaglie\nper giocare\x81" "c\x05";
+char s_Txt_CardTable_Update_2_2[] = "\"Mit 10 Medaillen kannst\ndu einmal spielen.\"\x05";
+char s_Txt_CardTable_Update_4_1[] = "Il te faut au moins 10\nm\xc2" "dailles pour jouer\x81" "c\x05";
+char s_Txt_CardTable_Update_1_3[] = "\"Non hai altre medaglie.\nTorna quando vuoi.\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_1_0[] = "\"You have no more medals\x81\x99\nCome back anytime\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_4_4[] = "Necesitas un m\xc5nimo de 10\nmedallas para jugar\x81" "c\x05";
+char s_Txt_CardTable_Update_4_2[] = "Zum Spielen brauchst du\nmindestens 10 Medaillen\x81" "c\x05";
+char s_Txt_CardTable_Update_1_4[] = "\"No tienes m\xbds medallas\x81\x99\nVuelve cuando quieras.\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_3_4[] = "\"Gan\xc2 la \xceltima vez,\nas\xc5 que elijo.\nJuego segundo.\"\x05";
+char s_Txt_CardTable_Update_3_0[] = "\"I won last time,\nso I get to pick.\nI'll go second.\"\x05";
+char s_Txt_CardTable_Update_1_1[] = "\"Tu n'as plus de m\xc2" "dailles !\x81\x99\nReviens quand tu veux !\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_1_2[] = "\"Du hast keine Medaillen\nmehr\x81\x99 Komm bald mal wieder\nvorbei.\x81\xf4\"\x05";
+char s_Txt_CardTable_Update_3_3[] = "\"L'ultima volta hai perso, \nquindi tocca a me scegliere.\nGioco dopo di te.\"\x05";
+char s_Txt_CardTable_Update_3_2[] = "Ich habe letztes Mal gewon-\nnen, also darf ich entschei-\nden. Ich spiele als Zweiter.\x05";
+char s_Txt_CardTable_Update_3_1[] = "\"J'ai gagn\xc2 la derni\xc1re fois,\nalors c'est \xbc moi de choisir.\nJe vais jouer en deuxi\xc1me.\"\x05";
+char s_Fmt_CardTable_Construct_0[] = "%10d";
+char s_Fmt_CardTable_Construct_1[] = "%s";
+char s_Txt_CardTable_Update_0[] = "Back";
+char s_Txt_CardTable_Update_1[] = "Go for High Select";
+char s_Txt_CardTable_Update_2[] = "Go for High and Low";
+char s_Txt_CardTable_Update_3[] = "Retour";
+char s_Txt_CardTable_Update_4[] = "Jouer au High Select";
+char s_Txt_CardTable_Update_5[] = "Jouer le plus haut/le plus bas";
+char s_Txt_CardTable_Update_6[] = "Zur\xd0" "ck";
+char s_Txt_CardTable_Update_7[] = "\"High Select\" ausw\xbfhlen";
+char s_Txt_CardTable_Update_8[] = "\"High and Low\" ausw\xbfhlen";
+char s_Txt_CardTable_Update_9[] = "Indietro";
+char s_Txt_CardTable_Update_10[] = "Scegli Alto";
+char s_Txt_CardTable_Update_11[] = "Scegli Alto e Basso";
+char s_Txt_CardTable_Update_12[] = "Volver";
+char s_Txt_CardTable_Update_13[] = "Jugar a seleccionar la mayor";
+char s_Txt_CardTable_Update_14[] = "Jugar a mayor y menor";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

@@ -555,3 +555,29 @@ ScriptStack *ScriptStack_DeletingDtor(ScriptStack *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void ScriptVM_Dtor(void);
+void ScriptVM_DeletingDtor(void);
+void _ZN8ScriptVM3RunEv(void);
+void ScriptStack_Dtor(void);
+void ScriptStack_DeletingDtor(void);
+#pragma explicit_zero_data on
+s32 s_ScriptVM_Step_0[] = {
+     1, -1,  0,  0,  0,
+};
+void *vtbl_ScriptVM[] = {
+    (void *)ScriptVM_Dtor, (void *)ScriptVM_DeletingDtor, (void *)_ZN8ScriptVM3RunEv,
+    NULL, NULL, NULL,
+};
+void *vtbl_ScriptStack[] = {
+    (void *)ScriptStack_Dtor, (void *)ScriptStack_DeletingDtor,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

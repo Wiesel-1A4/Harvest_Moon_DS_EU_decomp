@@ -12578,3 +12578,78 @@ fold data_0215f023
 + main s_MenuTemplates_021555bc kind:data(any) addr:0x021555bc
 + main s_MenuTemplates_021559d0 kind:data(any) addr:0x021559d0
 + main s_MenuTemplates_021579d8 kind:data(any) addr:0x021579d8
+s_CharaGfx_ReadEntry_0 s_BoyGfx_00
+data_021bb828 s_BoyGfx_01
+data_021b8400 s_BoyGfx_02
+data_0219e7f0 s_BoyGfx_05
+data_0219f14c s_BoyGfx_06
+data_0219f478 s_BoyGfx_07
+data_0219ff00 s_BoyGfx_08
+data_021a0854 s_BoyGfx_17
+data_021a2dc0 s_BoyGfx_18
+data_021a3304 s_BoyGfx_19
+data_021a3ae0 s_BoyGfx_1A
+data_021a56d4 s_BoyGfx_1C
+data_021a6d48 s_BoyGfx_1D
+data_021a862c s_BoyGfx_1E
+data_021a9650 s_BoyGfx_1F
+data_021aa674 s_BoyGfx_20
+data_021ac058 s_BoyGfx_21
+data_021ae28c s_BoyGfx_22
+data_021afa00 s_BoyGfx_23
+data_021b035c s_BoyGfx_24
+data_021b61bc s_BoyGfx_25
+data_021ba450 s_BoyGfx_29
+data_021baec4 s_BoyGfx_2B
+data_021bd09c s_BoyGfx_35
+data_021beb08 s_BoyGfx_36
+data_021b1ad0 s_BoyGfx_47
+data_021b3c84 s_BoyGfx_48
+s_WindowMode3Base_DeletingDtor_5 s_WindowFrameScreen_0
+s_WindowMode3Base_DeletingDtor_7 s_WindowFrameScreen_1
+s_WindowMode3Base_DeletingDtor_0 s_WindowFrameScreen_2
+s_WindowMode3Base_DeletingDtor_4 s_WindowFrameScreen_3
+s_WindowMode3Base_DeletingDtor_8 s_WindowFrameScreen_4
+s_WindowMode3Base_DeletingDtor_1 s_WindowFrameScreen_5
+s_WindowMode3Base_DeletingDtor_2 s_WindowFrameScreen_6
+s_WindowMode3Base_DeletingDtor_3 s_WindowFrameScreen_7
+s_WindowMode3Base_DeletingDtor_6 s_WindowFrameScreen_8
+data_0219e32c s_HeadSign_0
+data_0219e1d4 s_HeadSign_1
+data_0219e634 s_HeadSign_2
+data_0219e6b0 s_HeadSign_3
+data_0219e6ec s_HeadSign_4
+data_0219e678 s_HeadSign_5
+data_0219e738 s_HeadSign_6
+data_0219e7ac s_HeadSign_7
+data_0219dedc s_HeadSign_8
+data_0219e0d0 s_HeadSign_9
+data_0219e168 s_HeadSign_10
+data_021bf404 s_ObjPalette_0
+data_021bf3e4 s_ObjPalette_1
+data_021bf424 s_ObjPalette_2
+data_021bf484 s_ObjPalette_3
+data_021bf444 s_ObjPalette_4
+data_021bf464 s_ObjPalette_5
+s_TalkState_Construct_0 s_TalkCells
+s_WindowMode1_Construct_0 s_WindowMode1Cells
+s_CardListMenu_Construct_0 s_CardListCells
+s_BuildPlacement_Construct_FR s_TabScreen
+s_PickIsValidPos_1 s_TabPalette2
+s_WholeMap_Construct_1 s_WholeMapScreen
+s_TalkState_Construct_1 s_TextBoxScreen
+fold data_02171e19
+fold data_0219151c
+fold data_021a1813
+fold data_021b0fdc
+fold data_021bf024
+fold data_021701db
++ main s_MenuTemplates_021480fc kind:data(any) addr:0x021480fc
++ main s_MenuTemplates_02149b50 kind:data(any) addr:0x02149b50
++ main s_MenuTemplates_0214a668 kind:data(any) addr:0x0214a668
++ main s_MenuTemplates_02149f9c kind:data(any) addr:0x02149f9c
++ main s_MenuTemplates_0214aadc kind:data(any) addr:0x0214aadc
++ main s_MenuTemplates_0214b1c0 kind:data(any) addr:0x0214b1c0
++ main s_MenuTemplates_0214b510 kind:data(any) addr:0x0214b510
++ main s_MenuTemplates_0214d304 kind:data(any) addr:0x0214d304
++ main s_MenuTemplates_0214f220 kind:data(any) addr:0x0214f220

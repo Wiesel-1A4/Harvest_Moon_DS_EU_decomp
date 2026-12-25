@@ -94,3 +94,15 @@ void Icon_LoadGraphic(IconSpriteView *self, int index, int format, int tile, int
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+char s_Path_Icon_Load_0[] = "/console/icon.bin";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

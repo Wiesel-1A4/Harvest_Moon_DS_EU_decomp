@@ -101,7 +101,7 @@ extern const u32 g_VramFreeOffset;
 extern TextStyle g_TextStyle2;
 extern char vtbl_CharArray20[];
 extern char vtbl_TextPrinter[];
-extern char s_CardListMenu_Construct_0[];
+extern char s_CardListCells[];
 extern char s_TabTiles[];
 extern char s_TabTiles_FR[];
 extern char s_TabPalette[];
@@ -572,11 +572,11 @@ void TextWindow_Setup(TextWindow *self, int x, int y, int w, int h, int rows) {
             GXS_LoadBG0Char(s_TabTiles, 0, size);
         }
     }
-    CellSprite_SetAnimation(&self->up, s_CardListMenu_Construct_0, 0, 0);
+    CellSprite_SetAnimation(&self->up, s_CardListCells, 0, 0);
     int upY = self->y * 8 + 0x10;
     self->up.y = upY << 8;
     self->up.baseY = upY;
-    CellSprite_SetAnimation(&self->down, s_CardListMenu_Construct_0, 1, 0);
+    CellSprite_SetAnimation(&self->down, s_CardListCells, 1, 0);
     int downY = (self->y + self->visibleRows) * 8 - 0x10;
     self->down.y = downY << 8;
     self->down.baseY = downY;
@@ -939,3 +939,59 @@ void TextPrinter_Construct(TextPrinter *self, void *screen, u32 chr, u8 *glyphs,
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void CharArray20_Dtor(void);
+void CharArray20_DeletingDtor(void);
+void _ZN5ArrayIcLi20EE5BeginEv(void);
+void _ZNK5ArrayIcLi20EE5BeginEv(void);
+void _ZN5ArrayIcLi20EE3EndEv(void);
+void _ZNK5ArrayIcLi20EE3EndEv(void);
+void _ZNK5ArrayIcLi20EE4SizeEv(void);
+void _ZN5ArrayIcLi20EE2AtEi(void);
+void _ZNK5ArrayIcLi20EE2AtEi(void);
+void _ZNK5ArrayIcLi20EE6OffsetEv(void);
+void IArrayChar_Dtor(void);
+void IArrayChar_DeletingDtor(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+#pragma explicit_zero_data on
+u32 data_0217ab6c[] = {
+    0x00000000, 0x00000000,
+};
+void *vtbl_CharArray20[] = {
+    (void *)CharArray20_Dtor, (void *)CharArray20_DeletingDtor, (void *)_ZN5ArrayIcLi20EE5BeginEv,
+    (void *)_ZNK5ArrayIcLi20EE5BeginEv, (void *)_ZN5ArrayIcLi20EE3EndEv, (void *)_ZNK5ArrayIcLi20EE3EndEv,
+    (void *)_ZNK5ArrayIcLi20EE4SizeEv, (void *)_ZN5ArrayIcLi20EE2AtEi, (void *)_ZNK5ArrayIcLi20EE2AtEi,
+    (void *)_ZNK5ArrayIcLi20EE6OffsetEv, NULL, NULL,
+    (void *)IArrayChar_Dtor, (void *)IArrayChar_DeletingDtor, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)Vt02174868_Dtor, (void *)Vt02174868_DeletingDtor, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

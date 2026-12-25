@@ -155,3 +155,16 @@ void HSprite_GiveScreenBuildList(HSpriteGiveScreen *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+char s_Fmt_HSprite_GiveScreenBuildList_0[] = "%s";
+char s_Txt_HSprite_GiveScreenBuildList_0[] = "&10H";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

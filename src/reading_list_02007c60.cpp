@@ -165,3 +165,29 @@ void ReadingList_RebuildPage(ReadingList *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+char s_Txt_ReadingList_RebuildPage_FR[] = "Liste de livres          ";
+char s_Txt_ReadingList_RebuildPage_DE[] = "B\xd0" "cherliste              ";
+char s_Txt_ReadingList_RebuildPage_IT[] = "Elenco libri     \x81@\x81@\x81@\x81@";
+char s_Txt_ReadingList_RebuildPage_ES[] = "Lista de libros\x81@\x81@\x81@\x81@\x81@";
+char s_Txt_ReadingList_RebuildPage_EN[] = "Book List                 ";
+char s_Txt_ReadingList_RebuildPage_1_FR[] = "Liste de lettres\x81@\x81@\x81@\x81@ ";
+char s_Txt_ReadingList_RebuildPage_1_DE[] = "Briefliste     \x81@\x81@\x81@\x81@\x81@";
+char s_Txt_ReadingList_RebuildPage_1_IT[] = "Elenco lettere\x81@\x81@\x81@\x81@\x81@ ";
+char s_Txt_ReadingList_RebuildPage_1_ES[] = "Lista de cartas\x81@\x81@\x81@\x81@\x81@";
+char s_Txt_ReadingList_RebuildPage_1_EN[] = "Letter List               ";
+char s_Txt_ReadingList_RebuildPage_2_FR[] = "Liste de journaux\x81@\x81@\x81@  ";
+char s_Txt_ReadingList_RebuildPage_2_DE[] = "Zeitungsliste    \x81@\x81@\x81@\x81@";
+char s_Txt_ReadingList_RebuildPage_2_IT[] = "Elenco giornali  \x81@\x81@\x81@\x81@";
+char s_Txt_ReadingList_RebuildPage_2_ES[] = "Lista de peri\xca" "dicos\x81@\x81@\x81@";
+char s_Txt_ReadingList_RebuildPage_2_EN[] = "Newspaper List            ";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

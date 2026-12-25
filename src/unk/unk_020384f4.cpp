@@ -307,3 +307,40 @@ AnimalRecordMenu *AnimalRecordMenu_DeletingDtor(AnimalRecordMenu *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+char s_Txt_AnimalRecordMenu_BuildPage_0[] = "x&d";
+char s_Fmt_AnimalRecordMenu_BuildPage_0[] = "%s";
+char s_Txt_AnimalRecordMenu_BuildPage_FR[] = "%s %2d,ann\xc2" "e%3d";
+char s_Txt_AnimalRecordMenu_BuildPage_DE[] = "%2d %s,Jahr %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_1_DE[] = "%d %s,Jahr %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_IT[] = "%2d %s,anno %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_1_IT[] = "%d %s,anno %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_ES[] = "%2d de %s A\xc8o %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_1_ES[] = "%d de %s A\xc8o %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_EN[] = "%s %2d Year %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_1_FR[] = "Etat de sant\xc2";
+char s_Txt_AnimalRecordMenu_BuildPage_2_DE[] = "Gesundheitszustand";
+char s_Txt_AnimalRecordMenu_BuildPage_2_IT[] = "Stato di salute";
+char s_Txt_AnimalRecordMenu_BuildPage_2_ES[] = "Estado de salud:";
+char s_Txt_AnimalRecordMenu_BuildPage_1_EN[] = "Health Condition";
+char s_Txt_AnimalRecordMenu_BuildPage_2_FR[] = "%s Victoire(s)";
+char s_Fmt_AnimalRecordMenu_BuildPage_FR[] = "%3d";
+char s_Txt_AnimalRecordMenu_BuildPage_3_DE[] = "%s Sieg(e) auf Festen";
+char s_Txt_AnimalRecordMenu_BuildPage_3_IT[] = "Vittorie fiera %s";
+char s_Txt_AnimalRecordMenu_BuildPage_3_ES[] = "Victorias fest. %s:";
+char s_Txt_AnimalRecordMenu_BuildPage_2_EN[] = "%s Festival Win(s)";
+char s_Txt_AnimalRecordMenu_BuildPage_3_FR[] = "Niveau d'exp\xc2" "dition %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_4_DE[] = "Versandstufe Lv %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_4_IT[] = "Livello spedizioni Liv %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_4_ES[] = "Nivel de env\xc5os %3d";
+char s_Txt_AnimalRecordMenu_BuildPage_3_EN[] = "Shipping Level  Lv %3d";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

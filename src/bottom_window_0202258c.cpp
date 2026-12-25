@@ -353,9 +353,9 @@ extern char vtbl_WindowMode2Base[];
 extern char vtbl_WindowMode4Base[];
 extern char vtbl_WindowMode3Base[];
 extern char vtbl_FieldStateBase[];
-extern char s_TalkState_Construct_0[];
-extern char s_TalkState_Construct_1[];
-extern char s_WindowMode1_Construct_0[];
+extern char s_TalkCells[];
+extern char s_TextBoxScreen[];
+extern char s_WindowMode1Cells[];
 extern char g_TouchFlags[];
 extern char g_KeysHeld[];
 extern char g_KeysPressed[];
@@ -600,7 +600,7 @@ WindowMode1 *WindowMode1_Construct(WindowMode1 *self, BottomWindow *owner, const
     self->msg.mode = msg.mode;
     self->msg.kind = msg.kind;
     *(WinU32x8 *)self->msg.data = *(const WinU32x8 *)msg.data;
-    MIi_CpuCopyFast(s_TalkState_Construct_1, &self->owner->ScreenArr()->At(0), s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
+    MIi_CpuCopyFast(s_TextBoxScreen, &self->owner->ScreenArr()->At(0), s_WindowMode1Cells - s_TextBoxScreen);
     return self;
 }
 
@@ -832,7 +832,7 @@ WindowMode2 *WindowMode2_Construct(WindowMode2 *self, BottomWindow *owner, const
     ((int *)&self->state)[6] = WindowMode2_MapModeA(((s8 *)self->unkC)[4]);
     ((int *)&self->state)[7] = WindowMode2_MapModeB(((s8 *)self->unkC)[4]);
     BottomWindow_ClearInner(self->owner);
-    CellSprite_SetAnimation(self->button1694, s_WindowMode1_Construct_0, 0, 0);
+    CellSprite_SetAnimation(self->button1694, s_WindowMode1Cells, 0, 0);
     UiPos_SetShown((UiPos *)(self->button1694 + 4), 0);
     WindowMode2_BuildText(self, *(int *)self->unkC);
     return self;
@@ -1636,7 +1636,7 @@ WindowMode3 *WindowMode3_ConstructMenu(WindowMode3 *self, int id, BottomWindow *
         *(void **)self->cursor = (_ZTV12UiButtonBase + 0x8);
         p->touch.vtable = (_ZTV12UiButtonBase + 0x24);
     }
-    CellSprite_SetAnimation(self->cursor, s_TalkState_Construct_0, 0, 0);
+    CellSprite_SetAnimation(self->cursor, s_TalkCells, 0, 0);
     self->owner->unk8 = self->selected;
     return self;
 }
@@ -1722,7 +1722,7 @@ WindowMode4 *WindowMode4_ConstructMenu(WindowMode4 *self, int id, BottomWindow *
         *(void **)self->cursor = (_ZTV12UiButtonBase + 0x8);
         p->touch.vtable = (_ZTV12UiButtonBase + 0x24);
     }
-    CellSprite_SetAnimation(self->cursor, s_TalkState_Construct_0, 0, 0);
+    CellSprite_SetAnimation(self->cursor, s_TalkCells, 0, 0);
     self->owner->unk8 = self->selected;
     return self;
 }
@@ -2097,15 +2097,15 @@ void WindowMode3Base_Dtor(void);
 void WindowMode3Base_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
-extern char s_WindowMode3Base_DeletingDtor_5[];
-extern char s_WindowMode3Base_DeletingDtor_7[];
-extern char s_WindowMode3Base_DeletingDtor_0[];
-extern char s_WindowMode3Base_DeletingDtor_4[];
-extern char s_WindowMode3Base_DeletingDtor_8[];
-extern char s_WindowMode3Base_DeletingDtor_1[];
-extern char s_WindowMode3Base_DeletingDtor_2[];
-extern char s_WindowMode3Base_DeletingDtor_3[];
-extern char s_WindowMode3Base_DeletingDtor_6[];
+extern char s_WindowFrameScreen_0[];
+extern char s_WindowFrameScreen_1[];
+extern char s_WindowFrameScreen_2[];
+extern char s_WindowFrameScreen_3[];
+extern char s_WindowFrameScreen_4[];
+extern char s_WindowFrameScreen_5[];
+extern char s_WindowFrameScreen_6[];
+extern char s_WindowFrameScreen_7[];
+extern char s_WindowFrameScreen_8[];
 #pragma explicit_zero_data on
 extern const u16 data_02149e04[] = {
     0x0ff3,
@@ -2117,9 +2117,9 @@ extern const u16 s_WindowMode_DefaultVfunc14_0[] = {
     0, 0,
 };
 extern void *const s_WindowFrameTemplates[] = {
-    (void *)s_WindowMode3Base_DeletingDtor_5, (void *)s_WindowMode3Base_DeletingDtor_7, (void *)s_WindowMode3Base_DeletingDtor_0,
-    (void *)s_WindowMode3Base_DeletingDtor_4, (void *)s_WindowMode3Base_DeletingDtor_8, (void *)s_WindowMode3Base_DeletingDtor_1,
-    (void *)s_WindowMode3Base_DeletingDtor_2, (void *)s_WindowMode3Base_DeletingDtor_3, (void *)s_WindowMode3Base_DeletingDtor_6,
+    (void *)s_WindowFrameScreen_0, (void *)s_WindowFrameScreen_1, (void *)s_WindowFrameScreen_2,
+    (void *)s_WindowFrameScreen_3, (void *)s_WindowFrameScreen_4, (void *)s_WindowFrameScreen_5,
+    (void *)s_WindowFrameScreen_6, (void *)s_WindowFrameScreen_7, (void *)s_WindowFrameScreen_8,
     NULL, (void *)0x4, NULL,
     NULL, NULL, NULL,
     NULL, NULL, (void *)0x3,

@@ -346,3 +346,45 @@ void ClockHud_Init(int a) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void _ZN11ClosingFileD1Ev(void);
+void _ZN11ClosingFileD0Ev(void);
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+extern char s_Txt_ClockHud_Init_0_EN[];
+extern char s_Txt_ClockHud_Init_0_FR[];
+extern char s_Txt_ClockHud_Init_0_DE[];
+extern char s_Txt_ClockHud_Init_0_IT[];
+extern char s_Txt_ClockHud_Init_0_ES[];
+#pragma explicit_zero_data on
+u32 data_0218c6a4[] = {
+    0xffff0000, 0x00000002,
+};
+int s_ClockHud_UpdateFriendPanel_0[] = {
+     51,   4, 174,  83,  83, 166,   0,
+};
+int s_ClockHud_UpdateFriendPanel_1 = 1;
+const char *s_ClockHud_Init_0[] = {
+                     s_Txt_ClockHud_Init_0_EN,                  s_Txt_ClockHud_Init_0_FR,
+                     s_Txt_ClockHud_Init_0_DE,                  s_Txt_ClockHud_Init_0_IT,
+                     s_Txt_ClockHud_Init_0_ES,                                      NULL,
+                                         NULL,        (const char *)_ZN11ClosingFileD1Ev,
+           (const char *)_ZN11ClosingFileD0Ev,                                      NULL,
+                                         NULL, (const char *)_ZN2vt15PureVirtualBaseD1Ev,
+    (const char *)_ZN2vt15PureVirtualBaseD0Ev,                                      NULL,
+                                         NULL,
+};
+char s_Txt_ClockHud_Init_0_EN[] = "/sconmap/sconmap_E.bin";
+char s_Txt_ClockHud_Init_0_FR[] = "/sconmap/sconmap_F.bin";
+char s_Txt_ClockHud_Init_0_DE[] = "/sconmap/sconmap_G.bin";
+char s_Txt_ClockHud_Init_0_IT[] = "/sconmap/sconmap_I.bin";
+char s_Txt_ClockHud_Init_0_ES[] = "/sconmap/sconmap_S.bin";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

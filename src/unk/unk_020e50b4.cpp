@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 #include "game/GameData.h"
 #include "game/ToolUseState.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -794,3 +795,37 @@ void ToolUse_UpdateSickle(ToolUseState *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const U8Table<8> s_ToolTiles_Sickle = { {
+      1,   3,   6,   9,  25,  81, 225,   0,
+} };
+extern const U8Table<8> s_ToolTiles_Axe = { {
+      1,   1,   1,   1,   1, 128, 128,   0,
+} };
+extern const U8Table<8> s_HammerPowerByLevel = { {
+    1, 2, 3, 4, 5, 8, 9, 0,
+} };
+extern const U8Table<8> s_ToolTiles_Hoe = { {
+     1,  2,  3,  4,  6, 12, 18,  0,
+} };
+extern const U8Table<8> s_AxeStrength = { {
+     1,  2,  3,  4,  8, 10, 10,  0,
+} };
+extern const U8Table<8> s_ToolTiles_WateringCan = { {
+    1, 1, 1, 1, 1, 1, 1, 0,
+} };
+extern const U8Table<8> s_ToolTiles_Hammer = { {
+      1,   1,   1,   1,   1, 116, 128,   0,
+} };
+u32 g_ToolAction[20];
+u32 g_ToolUse_Start_0[2];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

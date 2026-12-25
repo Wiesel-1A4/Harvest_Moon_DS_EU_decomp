@@ -2,6 +2,7 @@
 
 #include "game/Screen54608.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 #define REG_DB_BG1OFS (*(vu32 *)0x04001014)
 
@@ -39,3 +40,35 @@ void CardScreen_ClearPicture(CardTable *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const WindowMode3Data s_CT_PostMenuC_1 = {
+    {                    3 },
+    { { 0, 0, 0, 0, 0, 0 } },
+    {                    0 },
+};
+extern const WindowMode3Data s_CT_PostMenuC_2[] = {
+    { 2, { { 0, 0, 0, 0, 0, 0 } }, 0 },
+    { 6, { { 0, 0, 0, 0, 0, 0 } }, 0 },
+};
+extern const U8Table<156> s_CardTable_DrawTitleTiles_0 = { {
+    4, 3, 4, 5, 5, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+} };
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

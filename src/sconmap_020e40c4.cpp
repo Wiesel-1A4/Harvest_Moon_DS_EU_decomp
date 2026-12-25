@@ -645,3 +645,45 @@ int SconMap_GetPictureId(int id) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void _ZN2vt12ClosingFileBD1Ev(void);
+void _ZN2vt12ClosingFileBD0Ev(void);
+void _ZN11ClosingFileD1Ev(void);
+void _ZN11ClosingFileD0Ev(void);
+extern char s_Path_SconMap_Init_EN[];
+extern char s_Txt_SconMap_LoadStrip_0_FR[];
+extern char s_Txt_SconMap_LoadStrip_0_DE[];
+extern char s_Txt_SconMap_LoadStrip_0_IT[];
+extern char s_Txt_SconMap_LoadStrip_0_ES[];
+#pragma explicit_zero_data on
+extern const char s_Txt_SconMap_Init_0[] = " P\x80";
+u32 data_0218b400[] = {
+    0xffff0000, 0x00000004, 0x00000052, 0x00000037, 0x00000033, 0x00000002, 0x00000001, 0x00000000,
+};
+const char *s_SconMap_LoadStrip_0[] = {
+                    s_Path_SconMap_Init_EN,           s_Txt_SconMap_LoadStrip_0_FR,
+              s_Txt_SconMap_LoadStrip_0_DE,           s_Txt_SconMap_LoadStrip_0_IT,
+              s_Txt_SconMap_LoadStrip_0_ES,                                   NULL,
+                                      NULL, (const char *)_ZN2vt12ClosingFileBD1Ev,
+    (const char *)_ZN2vt12ClosingFileBD0Ev,                                   NULL,
+                                      NULL,     (const char *)_ZN11ClosingFileD1Ev,
+        (const char *)_ZN11ClosingFileD0Ev,
+};
+char s_Path_SconMap_Init_EN[] = "/sconmap/sconmap_E.bin";
+char s_Path_SconMap_Init_1_EN[] = "/sconmap/sconmap.bin";
+char s_Txt_SconMap_LoadStrip_0_FR[] = "/sconmap/sconmap_F.bin";
+char s_Txt_SconMap_LoadStrip_0_DE[] = "/sconmap/sconmap_G.bin";
+char s_Txt_SconMap_LoadStrip_0_IT[] = "/sconmap/sconmap_I.bin";
+char s_Txt_SconMap_LoadStrip_0_ES[] = "/sconmap/sconmap_S.bin";
+u32 g_SconMap[8];
+u32 g_SconMapStrips[24];
+u32 g_SconMap_0[24];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

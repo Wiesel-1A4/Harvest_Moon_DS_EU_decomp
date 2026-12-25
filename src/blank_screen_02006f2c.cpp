@@ -87,3 +87,34 @@ int BlankScreen_OnMessage(BlankScreen *self, StateMsg *msg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void BlankScreen_Dtor(void);
+void BlankScreen_DeletingDtor(void);
+void BlankScreen_Update(void);
+void BlankScreen_Draw(void);
+void State_DefaultDrawMain(void);
+void BlankScreen_Load(void);
+void BlankScreen_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void BlankScreen_OnMessage(void);
+#pragma explicit_zero_data on
+u16 data_02174eb0[] = {
+    19,  0,  2,  0,  4,  0,  0,  0,  0,  0,
+};
+void *vtbl_BlankScreen[] = {
+    (void *)BlankScreen_Dtor, (void *)BlankScreen_DeletingDtor, (void *)BlankScreen_Update,
+    (void *)BlankScreen_Draw, (void *)State_DefaultDrawMain, (void *)BlankScreen_Load,
+    (void *)BlankScreen_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)BlankScreen_OnMessage,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

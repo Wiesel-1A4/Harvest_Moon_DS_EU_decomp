@@ -669,3 +669,56 @@ u8 SpriteMapScreen_CountMarks(SpriteMapScreen *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const u32 s_wholemap_02066924_ES[] = {
+    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+char s_Txt_wholemap_02066924_FR[] = "Non";
+char s_Txt_wholemap_02066924_1_FR[] = "Oui";
+char s_Txt_wholemap_02066924_2_FR[] = "Cette carte est-elle OK ?";
+char s_Txt_wholemap_02066924_DE[] = "Nein";
+char s_Txt_wholemap_02066924_1_DE[] = "Ja";
+char s_Txt_wholemap_02066924_2_DE[] = "Ist diese Karte in Ordnung?";
+char s_Txt_wholemap_02066924_IT[] = "No";
+char s_Txt_wholemap_02066924_1_IT[] = "S\xc4";
+char s_Txt_wholemap_02066924_2_IT[] = "Va bene questa mappa?";
+char s_Txt_wholemap_02066924_ES[] = "S\xc5";
+char s_Txt_wholemap_02066924_1_ES[] = "\xd3" "Est\xbd bien este mapa?";
+char s_Txt_wholemap_02066924_EN[] = "Yes";
+char s_Txt_wholemap_02066924_1_EN[] = "Is this map okay?";
+char s_Txt_SpriteMapScreen_Update_0[] = "Choisis une carte !";
+char s_Txt_SpriteMapScreen_Update_1[] = "W\xbfhle jetzt die Gebiete,\nin denen die Erntewichtel\narbeiten sollen. \x81\x99";
+char s_Txt_SpriteMapScreen_Update_2[] = "Seleziona un'area!";
+char s_Txt_SpriteMapScreen_Update_3[] = "\xd4Selecciona un mapa!";
+char s_Txt_SpriteMapScreen_Update_4[] = "Select a map!";
+char s_Txt_SpriteMapScreen_Update_5[] = "Seleziona una mappa!";
+char s_Txt_SpriteMapScreen_Update_6[] = "If you want to quit, here\x81\x99";
+char s_Txt_SpriteMapScreen_Update_7[] = "Tu peux quitter ici. \x81\x99";
+char s_Txt_SpriteMapScreen_Update_8[] = "Hier gibt es nichts zu\ntun.";
+char s_Txt_SpriteMapScreen_Update_9[] = "Se vuoi uscire, tocca qui\no premi il pulsante B.";
+char s_Txt_SpriteMapScreen_Update_10[] = "Si quieres salir, aqu\xc5. \x81\x99";
+char s_Txt_SpriteMapScreen_Update_EN[] = "You can't select this map\x81\x99";
+char s_Txt_SpriteMapScreen_Update_1_EN[] = "Tu ne peux choisir cette\ncarte.";
+char s_Txt_SpriteMapScreen_Update_2_EN[] = "Non puoi selezionare questa\nmappa.";
+char s_Txt_SpriteMapScreen_Update_3_EN[] = "No puedes seleccionar este\nmapa.\x81\x99";
+char s_Txt_SpriteMapScreen_Update_4_EN[] = "Karte nicht w\xbfhlbar! \x81\x99";
+char s_Txt_SpriteMapScreen_Update_11[] = "Select one map\x81\x99";
+char s_Txt_SpriteMapScreen_Update_12[] = "Choisis une carte. \x81\x99";
+char s_Txt_SpriteMapScreen_Update_13[] = "Seleziona una mappa.";
+char s_Txt_SpriteMapScreen_Update_14[] = "Selecciona un mapa. \x81\x99";
+char s_Txt_SpriteMapScreen_Update_5_EN[] = "Non puoi selezionare\nquest'area.";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

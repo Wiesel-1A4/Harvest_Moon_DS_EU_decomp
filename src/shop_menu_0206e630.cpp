@@ -14,6 +14,7 @@
 #include "game/Shop.h"
 #include "game/GameData.h"
 #include "game/TalkArg.h"
+#include "game/data_table.h"
 
 /* Shop table entry: ShopEntry (game/Shop.h). */
 
@@ -607,3 +608,150 @@ void ShopMenu_RebuildList(ShopMenu *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void ShopMenu_Dtor(void);
+void ShopMenu_DeletingDtor(void);
+void ShopMenu_Update(void);
+void TalkScreenMain_Draw(void);
+void ShopMenu_Draw(void);
+void ShopMenu_LoadVram(void);
+void ShopMenu_Leave(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void TalkState_OnMessage(void);
+void ArrayU8x92_Dtor(void);
+void ArrayU8x92_DeletingDtor(void);
+void _ZN5ArrayIhLi92EE5BeginEv(void);
+void _ZNK5ArrayIhLi92EE5BeginEv(void);
+void _ZN5ArrayIhLi92EE3EndEv(void);
+void _ZNK5ArrayIhLi92EE3EndEv(void);
+void _ZNK5ArrayIhLi92EE4SizeEv(void);
+void _ZN5ArrayIhLi92EE2AtEi(void);
+void _ZNK5ArrayIhLi92EE2AtEi(void);
+void _ZNK5ArrayIhLi92EE6OffsetEv(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+#pragma explicit_zero_data on
+extern const MenuTemplates s_ShopState48_ShopState48_0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 2 }, { 4 }, { 3 } } };
+extern const ShopEntry s_Goods_Van[] = {
+    {  0, { 333, 0 }, 1,    500,  -1 },
+    {  1, { 351, 0 }, 1,   1000,  -1 },
+    {  2, { 332, 0 }, 1,   1000,  -1 },
+    {  3, { 350, 0 }, 1,   2000,  -1 },
+    {  4, { 308, 1 }, 0,  50000,  96 },
+    {  5, { 308, 2 }, 0, 100000,  97 },
+    {  6, { 309, 1 }, 0,  50000,  98 },
+    {  7, { 309, 2 }, 0, 100000,  99 },
+    {  8, { 311, 1 }, 0, 200000, 100 },
+    {  9, { 311, 2 }, 0, 500000, 101 },
+    { 10, { 312, 1 }, 0, 200000, 102 },
+    { 11, { 312, 2 }, 0, 500000, 103 },
+    { 12, { -1, 0 },  0,   5000, 117 },
+    { 13, { -1, 0 },  0,  10000, 118 },
+    { 14, { -1, 0 },  0,    100, 122 },
+    { 14, { -1, 0 },  0,    100, 123 },
+    { 14, { -1, 0 },  0,    100, 124 },
+    { 14, { -1, 0 },  0,    100, 125 },
+    { 14, { -1, 0 },  0,    100, 126 },
+    { 14, { -1, 0 },  0,    100, 127 },
+    { 14, { -1, 0 },  0,    100, 128 },
+    { 14, { -1, 0 },  0,    100, 129 },
+    { 14, { -1, 0 },  0,    100, 130 },
+    { 14, { -1, 0 },  0,    100, 131 },
+    { 14, { -1, 0 },  0,    100, 132 },
+    { 14, { -1, 0 },  0,    100, 133 },
+    { 14, { -1, 0 },  0,    100, 134 },
+    { 14, { -1, 0 },  0,    100, 135 },
+    { 14, { -1, 0 },  0,    100, 136 },
+    { 14, { -1, 0 },  0,    100, 137 },
+    { 14, { -1, 0 },  0,    100, 138 },
+    { 14, { -1, 0 },  0,    100, 139 },
+    { 15, { -1, 0 },  0,      0, 119 },
+    { -1, { -1, 0 },  0,      0,  -1 },
+};
+extern const MenuTemplates s_MenuTemplates_0214f220 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
+u32 data_021865b4[] = {
+    0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
+};
+void *vtbl_ShopMenu[] = {
+    (void *)ShopMenu_Dtor, (void *)ShopMenu_DeletingDtor, (void *)ShopMenu_Update,
+    (void *)TalkScreenMain_Draw, (void *)ShopMenu_Draw, (void *)ShopMenu_LoadVram,
+    (void *)ShopMenu_Leave, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)TalkState_OnMessage, NULL,
+    NULL, (void *)ArrayU8x92_Dtor, (void *)ArrayU8x92_DeletingDtor,
+    (void *)_ZN5ArrayIhLi92EE5BeginEv, (void *)_ZNK5ArrayIhLi92EE5BeginEv, (void *)_ZN5ArrayIhLi92EE3EndEv,
+    (void *)_ZNK5ArrayIhLi92EE3EndEv, (void *)_ZNK5ArrayIhLi92EE4SizeEv, (void *)_ZN5ArrayIhLi92EE2AtEi,
+    (void *)_ZNK5ArrayIhLi92EE2AtEi, (void *)_ZNK5ArrayIhLi92EE6OffsetEv, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsMsg_Dtor,
+    (void *)ConsMsg_DeletingDtor, NULL, NULL,
+    (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev,
+    NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
+    (void *)_ZN11UiTouchBaseD0Ev, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)Vt02174868_Dtor, (void *)Vt02174868_DeletingDtor, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_ShopState48_ShopState48_0[] = "%10dG";
+char s_Txt_ShopState48_ShopState48_1[] = "%6dG";
+char s_Txt_ShopMenu_Update_0[] = "\xff \n\xff!";
+u32 g_ShopEntriesShown[1];
+u32 data_021bf9dc[1];
+u32 data_021bf9e0[1];
+u32 data_021bf9e4[1];
+u32 data_021bf9e8[1];
+u32 data_021bf9ec[149];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

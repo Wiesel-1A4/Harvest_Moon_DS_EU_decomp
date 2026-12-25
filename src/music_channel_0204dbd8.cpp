@@ -150,3 +150,60 @@ void MusicChannel_PostVBlank(MusicChannel *self, int arg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void MusicChannel_Dtor(void);
+void MusicChannel_DeletingDtor(void);
+void MusicChannel_Update(void);
+void MusicChannel_Draw(void);
+void State_DefaultDrawMain(void);
+void MusicChannel_Load(void);
+void MusicChannel_PostVBlank(void);
+void StationProgram_OnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void StationProgram_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+#pragma explicit_zero_data on
+u32 data_021816f0[] = {
+    0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
+};
+void *vtbl_MusicChannel[] = {
+    (void *)MusicChannel_Dtor, (void *)MusicChannel_DeletingDtor, (void *)MusicChannel_Update,
+    (void *)MusicChannel_Draw, (void *)State_DefaultDrawMain, (void *)MusicChannel_Load,
+    (void *)MusicChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)StationProgram_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev,
+    NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
+    (void *)_ZN11UiTouchBaseD0Ev,
+};
+char s_Txt_MusicChannel_Update_FR[] = "La musique c'est\nfantastique !\n\x05\nLa musique me donne la p\xc3" "che !\n";
+char s_Txt_MusicChannel_Update_DE[] = "Musik ist wunderbar!\n\x05\nMusik baut mich auf!\n";
+char s_Txt_MusicChannel_Update_IT[] = "La musica \xc1 fantastica!\n\x05\nMi d\xbc la carica!\n";
+char s_Txt_MusicChannel_Update_ES[] = "\xd4La m\xcesica es maravillosa!\n\x05\n\xd4La m\xcesica me hace vibrar!\n";
+char s_Txt_MusicChannel_Update_EN[] = "Music is wonderful!!\n\x05\nMusic pumps me up!\n";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

@@ -395,3 +395,110 @@ void ReadingList_PostVBlank(ReadingList *self, void *ctx) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void ReadingList_Dtor(void);
+void ReadingList_DeletingDtor(void);
+void ReadingList_Update(void);
+void ReadingList_Draw(void);
+void State_DefaultDrawMain(void);
+void ReadingList_Load(void);
+void ReadingList_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void MenuState_OnMessage(void);
+void ArrayU8x12000_Dtor(void);
+void ArrayU8x12000_DeletingDtor(void);
+void ArrayU8x12000_Begin(void);
+void ArrayU8x12000_BeginConst(void);
+void ArrayU8x12000_End(void);
+void ArrayU8x12000_EndConst(void);
+void ArrayU8x12000_Size(void);
+void ArrayU8x12000_At(void);
+void ArrayU8x12000_AtConst(void);
+void ArrayU8x12000_Offset(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+#pragma explicit_zero_data on
+u32 data_02174ef0[] = {
+    0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
+};
+void *vtbl_ReadingList[] = {
+    (void *)ReadingList_Dtor, (void *)ReadingList_DeletingDtor, (void *)ReadingList_Update,
+    (void *)ReadingList_Draw, (void *)State_DefaultDrawMain, (void *)ReadingList_Load,
+    (void *)ReadingList_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)MenuState_OnMessage, NULL,
+    NULL,
+};
+void *vtbl_ArrayU8x12000[] = {
+    (void *)ArrayU8x12000_Dtor, (void *)ArrayU8x12000_DeletingDtor, (void *)ArrayU8x12000_Begin,
+    (void *)ArrayU8x12000_BeginConst, (void *)ArrayU8x12000_End, (void *)ArrayU8x12000_EndConst,
+    (void *)ArrayU8x12000_Size, (void *)ArrayU8x12000_At, (void *)ArrayU8x12000_AtConst,
+    (void *)ArrayU8x12000_Offset, NULL, NULL,
+};
+void *vtbl_ConsMsg[] = {
+    (void *)ConsMsg_Dtor, (void *)ConsMsg_DeletingDtor, NULL,
+    NULL, (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
+    NULL, NULL, (void *)_ZN12UiButtonBaseD1Ev,
+    (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv, (void *)_ZN12UiButtonBase6UpdateEv,
+    (void *)_ZN12UiButtonBase7VFunc10Ev, NULL, NULL,
+    (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev, NULL,
+    NULL, (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev,
+    NULL, NULL, (void *)HeapArrayU8_Dtor,
+    (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst,
+    (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst, (void *)HeapArrayU8_Size,
+    (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset,
+    NULL, NULL, (void *)Vt02174868_Dtor,
+    (void *)Vt02174868_DeletingDtor, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL,
+};
+void *vtbl_HeapArrayU16[] = {
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

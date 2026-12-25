@@ -7,6 +7,7 @@
 #include "game/map.h"
 #include "game/FieldEntity.h"
 #include "game/StateMachine.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -1481,3 +1482,109 @@ Entity0218b3bc *MineCreatureNone_DeletingDtor(Entity0218b3bc *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void MineCreatureNone_Dtor(void);
+void MineCreatureNone_DeletingDtor(void);
+void MineCreatureNone_Update(void);
+void MineCreatureNone_Animate(void);
+void MineCreatureNone_Draw(void);
+void MovingEntity_ShowIcon(void);
+void MovingEntity_HideIcon(void);
+void MineCreatureNone_Reset(void);
+void MineCreatureNone_ResetRandomPos(void);
+void MineCreatureNone_HitByTool(void);
+void MineCreatureNone_GetState(void);
+void MineCreatureNone_Kill(void);
+void MineCreatureNone_ResetAtPos(void);
+void MineCreature_Dtor(void);
+void MineCreature_Delete(void);
+void MineCreature_Update(void);
+void MineCreature_Animate(void);
+void MineCreature_Draw(void);
+void MineCreature_Reset(void);
+void MineCreature_ResetRandomPos(void);
+void MineCreature_HitByTool(void);
+void MineCreature_GetState(void);
+void MineCreature_Kill(void);
+void MineCreature_ResetAtPos(void);
+void MineCreatureBase_Dtor(void);
+void MineCreatureBase_Delete(void);
+void FarmAnimal_BaseUpdate(void);
+void FarmAnimal_BaseAnimate(void);
+void MineCreature_DrawBase(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+#pragma explicit_zero_data on
+extern const U8Table<584> s_MineCreatureList_Spawn_0 = { {
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  1,  2,
+     0,  0,  0,  0,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  3,  5,  4,  6,  1,  0,  2,  4,  0,  0,  1,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  2,  3,  5,  0,  2,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     5,  0,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  4,  2,  5,
+     0,  0,  0,  0,  2,  3,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     1,  2,  1,  3,  0,  0,  0,  0,  1,  2,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  1,  2,  2,  3,  0,  0,  0,  0,  1,  2,  1,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  1,  3,  1,  0,  1,  0,
+     1,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  2,  3,
+     1,  0,  2,  0,  1,  2,  1,  2,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  1,  1,  2,  1,  2,  1,  2,  1,  2,  2,  3,  0,  0,  0,  0,
+     0,  0,  0,  0,  1,  2,  3,  4,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  1,  2,  1,  2,  3,  4,
+     0,  0,  0,  0,  1,  2,  0,  0,  0,  0,  0,  0,  2,  4,  5,  7,
+     0,  0,  0,  0,  0,  0,  1,  2,  1,  0,  0,  0,  0,  0,  0,  0,
+     2,  3,  5,  7,  0,  0,  0,  0,  0,  1,  0,  1,  0,  0,  0,  0,
+     0,  0,  0,  0,  2,  3,  2,  4,  1,  2,  1,  3,  1,  0,  2,  0,
+     0,  0,  1,  0,  0,  0,  0,  0,  1,  0,  1,  2,  1,  2,  3,  5,
+     0,  0,  0,  0,  1,  2,  0,  0,  0,  0,  0,  0,  2,  4,  5,  8,
+     0,  0,  0,  0,  0,  1,  1,  0,  1,  2,  0,  0,  0,  0,  0,  0,
+     1,  0,  2,  0,  2,  3,  3,  4,  0,  0,  2,  0,  1,  2,  1,  0,
+     1,  0,  0,  0,  4,  5,  9, 10,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  5,  0,  0,  0,  0,  0,
+     4,  5,  9, 10,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,
+     4,  5,  8,  9,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,
+     0,  0,  0,  0,  1,  2,  2,  3,  2,  3,  5,  6,  0,  0,  0,  0,
+     0,  0,  1,  0,  1,  0,  0,  0,  0,  0,  0,  0,  3,  4,  7,  8,
+     0,  0,  0,  0,  0,  0,  0,  0,  3,  4,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,
+     1,  2,  2,  4,  1,  2,  2,  4,  1,  0,  0,  1,  1,  2,  0,  0,
+     0,  0,  0,  0,  1,  0,  0,  0,
+} };
+u32 data_0218b32c[] = {
+    0xffff0000, 0x00000002, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
+};
+void *vtbl_MineCreatureNone[] = {
+    (void *)MineCreatureNone_Dtor, (void *)MineCreatureNone_DeletingDtor, (void *)MineCreatureNone_Update,
+    (void *)MineCreatureNone_Animate, (void *)MineCreatureNone_Draw, (void *)MovingEntity_ShowIcon,
+    (void *)MovingEntity_HideIcon, (void *)MineCreatureNone_Reset, (void *)MineCreatureNone_ResetRandomPos,
+    (void *)MineCreatureNone_HitByTool, (void *)MineCreatureNone_GetState, (void *)MineCreatureNone_Kill,
+    (void *)MineCreatureNone_ResetAtPos, NULL, NULL,
+};
+void *vtbl_MineCreature[] = {
+    (void *)MineCreature_Dtor, (void *)MineCreature_Delete, (void *)MineCreature_Update,
+    (void *)MineCreature_Animate, (void *)MineCreature_Draw, (void *)MovingEntity_ShowIcon,
+    (void *)MovingEntity_HideIcon, (void *)MineCreature_Reset, (void *)MineCreature_ResetRandomPos,
+    (void *)MineCreature_HitByTool, (void *)MineCreature_GetState, (void *)MineCreature_Kill,
+    (void *)MineCreature_ResetAtPos, NULL, NULL,
+};
+void *vtbl_MineCreatureBase[] = {
+    (void *)MineCreatureBase_Dtor, (void *)MineCreatureBase_Delete, (void *)FarmAnimal_BaseUpdate,
+    (void *)FarmAnimal_BaseAnimate, (void *)MineCreature_DrawBase, (void *)MovingEntity_ShowIcon,
+    (void *)MovingEntity_HideIcon, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

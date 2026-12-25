@@ -78,3 +78,19 @@ extern "C" void BuildingListMenu_DrawAnimals(TextListMenu *self, int x, int y) {
         y += 4;
     }
 }
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+char data_0217b2e4[] = "%s x%d";
+char data_0217b2ec[] = "Pollaiox%d";
+char data_0217b2f8[] = "Caba\xc8" "a %s x%d";
+char data_0217b308[] = "%s Shed x %d";
+char s_Txt_BuildingListMenu_AddBuildingLines_0[] = "???";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

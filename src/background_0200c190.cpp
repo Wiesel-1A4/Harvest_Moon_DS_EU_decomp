@@ -50,10 +50,10 @@ extern char _ZTVN2vt10HeapU16BufE[];
 extern char vtbl_FieldStateBase[];
 extern char s_SpeakerMarkerCells[];
 extern char s_TalkObjPalette[];
-extern char s_TalkState_Construct_0[];
+extern char s_TalkCells[];
 extern char s_HeartCells[];
 extern char s_NamePlateBg1Screen[];
-extern char s_TalkState_Construct_1[];
+extern char s_TextBoxScreen[];
 extern char g_SpriteMgr[];
 void State_Dtor(void *self);
 void UiPos_SetShown(void *self, bool b);
@@ -262,7 +262,7 @@ TalkState *TalkState_Construct(TalkState *self, StateMachine *owner, int id, int
         TS_REG_DB_BG1CNT = (TS_REG_DB_BG1CNT & ~3) | 1;
         TS_REG_DB_BG2CNT = (TS_REG_DB_BG2CNT & ~3);
     }
-    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkState_Construct_0 - s_TalkObjPalette, self->mainScreen);
+    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkCells - s_TalkObjPalette, self->mainScreen);
     {
         SbHeapU16Buf buf(0x20, 0x18);
         int n = buf.Arr()->Size();
@@ -272,10 +272,10 @@ TalkState *TalkState_Construct(TalkState *self, StateMachine *owner, int id, int
         }
         if (self->mainScreen) {
             ScreenBuf_Load(&buf, (TsLoadFn)GX_LoadBG1Scr, 0);
-            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
+            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TextBoxScreen - s_NamePlateBg1Screen);
         } else {
             ScreenBuf_Load(&buf, (TsLoadFn)GXS_LoadBG1Scr, 0);
-            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
+            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TextBoxScreen - s_NamePlateBg1Screen);
         }
     }
     {
@@ -378,7 +378,7 @@ TalkState *TalkState_ConstructBase(TalkState *self, StateMachine *owner, int id,
         TS_REG_DB_BG1CNT = (TS_REG_DB_BG1CNT & ~3) | 1;
         TS_REG_DB_BG2CNT = (TS_REG_DB_BG2CNT & ~3);
     }
-    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkState_Construct_0 - s_TalkObjPalette, self->mainScreen);
+    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkCells - s_TalkObjPalette, self->mainScreen);
     {
         SbHeapU16Buf buf(0x20, 0x18);
         int n = buf.Arr()->Size();
@@ -388,10 +388,10 @@ TalkState *TalkState_ConstructBase(TalkState *self, StateMachine *owner, int id,
         }
         if (self->mainScreen) {
             ScreenBuf_Load(&buf, (TsLoadFn)GX_LoadBG1Scr, 0);
-            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
+            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TextBoxScreen - s_NamePlateBg1Screen);
         } else {
             ScreenBuf_Load(&buf, (TsLoadFn)GXS_LoadBG1Scr, 0);
-            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
+            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TextBoxScreen - s_NamePlateBg1Screen);
         }
     }
     {

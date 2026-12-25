@@ -13,6 +13,7 @@
 #include "game/StateMachine.h"
 #include "game/Containers.h"
 #include "game/TextPrinter.h"
+#include "game/data_table.h"
 
 extern "C" char vtbl_CharArray20[];  /* Array<char, 20> vtable */
 extern "C" char vtbl_CharArray36[];  /* Array<char, 36> vtable */
@@ -356,3 +357,17 @@ int TextPrinter_Format(TextPrinter *self, const char *fmt, va_list va) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const u32 s_TextPrinter_DrawChar16_0 = 2;
+extern const u32 s_TextPrinter_DrawChar16_1 = 2;
+extern const MenuTemplates s_MenuTemplates_0214a668 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

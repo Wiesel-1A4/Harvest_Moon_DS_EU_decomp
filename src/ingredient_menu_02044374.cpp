@@ -148,8 +148,8 @@ extern char s_Txt_IngredientMenu_Update_IT[];
 extern char s_Txt_IngredientMenu_Update_ES[];
 extern char s_Txt_IngredientMenu_Update_EN[];
 extern char s_RucksackBg1Chars[];
-extern char s_PickIsValidPos_1[];
-extern char s_CardListMenu_Construct_0[];
+extern char s_TabPalette2[];
+extern char s_CardListCells[];
 extern char g_CookSession[];
 extern u8 g_TouchFlags;
 extern u16 g_TouchY;
@@ -183,8 +183,8 @@ extern "C" char vtbl_Vt0217f594[];
 extern "C" char vtbl_Vt0217f5a4[];
 extern "C" char s_PickIsValidPos_0[];
 extern "C" char s_RucksackBg1Chars[];
-extern "C" char s_PickIsValidPos_1[];
-extern "C" char s_CardListMenu_Construct_0[];
+extern "C" char s_TabPalette2[];
+extern "C" char s_CardListCells[];
 extern "C" char g_CookSession[];
 extern "C" const u32 s_CookConfirm_Redraw_0;
 extern "C" char s_Txt_PickIsValidPos_FR[];
@@ -408,10 +408,10 @@ public:
         G2S_SetBG1Priority(2);                                                                    \
         ScreenBuf_CopyFrom(&counts, s_PickIsValidPos_0);                                               \
         BgChar_LoadSolid(GXS_LoadBG1Char, 0, 1, 0);                                               \
-        GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (s_CardListMenu_Construct_0 - 0x20) - s_RucksackBg1Chars);             \
-        Pal_LoadBg(s_PickIsValidPos_1, 0x20, s_CardListMenu_Construct_0 - s_PickIsValidPos_1, 0);                        \
-        CellSprite_SetAnimation(&btn23C4, s_PickIsValidPos_1 + 0x20, 0, 0);                            \
-        CellSprite_SetAnimation(&btn2408, s_PickIsValidPos_1 + 0x20, 1, 0);                            \
+        GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (s_CardListCells - 0x20) - s_RucksackBg1Chars);             \
+        Pal_LoadBg(s_TabPalette2, 0x20, s_CardListCells - s_TabPalette2, 0);                        \
+        CellSprite_SetAnimation(&btn23C4, s_TabPalette2 + 0x20, 0, 0);                            \
+        CellSprite_SetAnimation(&btn2408, s_TabPalette2 + 0x20, 1, 0);                            \
         {                                                                                         \
             PickGlyphBuf glyphs(0x300);                                                           \
             TextPrinter printer;                                                                  \
@@ -796,3 +796,244 @@ void IngredientMenu_UpdateIcon(IngredientMenu *self, int slot) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void TouchRect_Dtor(void);
+void TouchRect_DeletingDtor(void);
+void _ZN2vt7U16Buf4D1Ev(void);
+void _ZN2vt7U16Buf4D0Ev(void);
+void _ZN2vt7U16Buf43PtrEi(void);
+void _ZNK2vt7U16Buf43PtrEi(void);
+void _ZN2vt7U16Buf44DataEv(void);
+void _ZNK2vt7U16Buf44DataEv(void);
+void _ZNK2vt7U16Buf48ByteSizeEv(void);
+void _ZThn12_N2vt7U16Buf4D1Ev(void);
+void _ZThn12_N2vt7U16Buf4D0Ev(void);
+void _ZN5ArrayItLi4EE5BeginEv(void);
+void _ZNK5ArrayItLi4EE5BeginEv(void);
+void _ZN5ArrayItLi4EE3EndEv(void);
+void _ZNK5ArrayItLi4EE3EndEv(void);
+void _ZNK5ArrayItLi4EE4SizeEv(void);
+void _ZN5ArrayItLi4EE2AtEi(void);
+void _ZNK5ArrayItLi4EE2AtEi(void);
+void _ZNK5ArrayItLi4EE6OffsetEv(void);
+void IngredientMenu_Dtor(void);
+void IngredientMenu_DeletingDtor(void);
+void IngredientMenu_Update(void);
+void IngredientMenu_Draw(void);
+void State_DefaultDrawMain(void);
+void IngredientMenu_Load(void);
+void IngredientMenu_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void MenuState_OnMessage(void);
+void ArrayU8x92_Dtor(void);
+void ArrayU8x92_DeletingDtor(void);
+void _ZN5ArrayIhLi92EE5BeginEv(void);
+void _ZNK5ArrayIhLi92EE5BeginEv(void);
+void _ZN5ArrayIhLi92EE3EndEv(void);
+void _ZNK5ArrayIhLi92EE3EndEv(void);
+void _ZNK5ArrayIhLi92EE4SizeEv(void);
+void _ZN5ArrayIhLi92EE2AtEi(void);
+void _ZNK5ArrayIhLi92EE2AtEi(void);
+void _ZNK5ArrayIhLi92EE6OffsetEv(void);
+void Vt0217f594_Dtor(void);
+void Vt0217f594_DeletingDtor(void);
+void Vt0217f5a4_Dtor(void);
+void Vt0217f5a4_DeletingDtor(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void _ZN2vt9U16Buf768D1Ev(void);
+void _ZN2vt9U16Buf768D0Ev(void);
+void _ZN2vt9U16Buf7683PtrEi(void);
+void _ZNK2vt9U16Buf7683PtrEi(void);
+void _ZN2vt9U16Buf7684DataEv(void);
+void _ZNK2vt9U16Buf7684DataEv(void);
+void _ZNK2vt9U16Buf7688ByteSizeEv(void);
+void _ZThn12_N2vt9U16Buf768D1Ev(void);
+void _ZThn12_N2vt9U16Buf768D0Ev(void);
+void _ZN5ArrayItLi768EE5BeginEv(void);
+void _ZNK5ArrayItLi768EE5BeginEv(void);
+void _ZN5ArrayItLi768EE3EndEv(void);
+void _ZNK5ArrayItLi768EE3EndEv(void);
+void _ZNK5ArrayItLi768EE4SizeEv(void);
+void _ZN5ArrayItLi768EE2AtEi(void);
+void _ZNK5ArrayItLi768EE2AtEi(void);
+void _ZNK5ArrayItLi768EE6OffsetEv(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN2vt12UiMenuButtonD1Ev(void);
+void _ZN2vt12UiMenuButtonD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N2vt12UiMenuButtonD1Ev(void);
+void _ZThn48_N2vt12UiMenuButtonD0Ev(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void ScreenBuf_Dtor(void);
+void ScreenBuf_DeletingDtor(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+void BufRectSrc_Dtor(void);
+void BufRectSrc_DeletingDtor(void);
+void BufRect_Index(void);
+void BufRectDst_Dtor(void);
+void BufRectDst_DeletingDtor(void);
+void ArrayU16x4_Dtor(void);
+void ArrayU16x4_DeletingDtor(void);
+void ArrayU16x768_Dtor(void);
+void ArrayU16x768_DeletingDtor(void);
+void Vt02174c8c_Dtor(void);
+void Vt02174c8c_DeletingDtor(void);
+void SizeBase_VDtor(void);
+void SizeBase_DeletingDtor(void);
+void RectObj_Dtor(void);
+void RectObj_DeletingDtor(void);
+void BufRect_Dtor(void);
+void BufRect_DeletingDtor(void);
+extern char s_Txt_IngredientMenu_RefreshPage_0_0[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_1[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_2[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_3[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_4[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_5[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_6[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_7[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_8[];
+extern char s_Txt_IngredientMenu_RefreshPage_0_9[];
+#pragma explicit_zero_data on
+u32 data_0217f48c[] = {
+    0xffff0000, 0x00000000, 0x00000002, 0x00000004,
+};
+const char *s_IngredientMenu_RefreshPage_0[] = {
+        s_Txt_IngredientMenu_RefreshPage_0_0,     s_Txt_IngredientMenu_RefreshPage_0_1,
+        s_Txt_IngredientMenu_RefreshPage_0_2,     s_Txt_IngredientMenu_RefreshPage_0_3,
+        s_Txt_IngredientMenu_RefreshPage_0_4,     s_Txt_IngredientMenu_RefreshPage_0_5,
+        s_Txt_IngredientMenu_RefreshPage_0_6,     s_Txt_IngredientMenu_RefreshPage_0_7,
+        s_Txt_IngredientMenu_RefreshPage_0_8,     s_Txt_IngredientMenu_RefreshPage_0_9,
+                                        NULL,                                     NULL,
+                (const char *)TouchRect_Dtor,     (const char *)TouchRect_DeletingDtor,
+                                        NULL,                                     NULL,
+            (const char *)_ZN2vt7U16Buf4D1Ev,         (const char *)_ZN2vt7U16Buf4D0Ev,
+          (const char *)_ZN2vt7U16Buf43PtrEi,      (const char *)_ZNK2vt7U16Buf43PtrEi,
+         (const char *)_ZN2vt7U16Buf44DataEv,     (const char *)_ZNK2vt7U16Buf44DataEv,
+    (const char *)_ZNK2vt7U16Buf48ByteSizeEv,                                     NULL,
+                                        NULL,   (const char *)_ZThn12_N2vt7U16Buf4D1Ev,
+      (const char *)_ZThn12_N2vt7U16Buf4D0Ev,   (const char *)_ZN5ArrayItLi4EE5BeginEv,
+     (const char *)_ZNK5ArrayItLi4EE5BeginEv,     (const char *)_ZN5ArrayItLi4EE3EndEv,
+       (const char *)_ZNK5ArrayItLi4EE3EndEv,   (const char *)_ZNK5ArrayItLi4EE4SizeEv,
+         (const char *)_ZN5ArrayItLi4EE2AtEi,     (const char *)_ZNK5ArrayItLi4EE2AtEi,
+    (const char *)_ZNK5ArrayItLi4EE6OffsetEv,                                     NULL,
+                                        NULL,
+};
+void *vtbl_IngredientMenu[] = {
+    (void *)IngredientMenu_Dtor, (void *)IngredientMenu_DeletingDtor, (void *)IngredientMenu_Update,
+    (void *)IngredientMenu_Draw, (void *)State_DefaultDrawMain, (void *)IngredientMenu_Load,
+    (void *)IngredientMenu_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)MenuState_OnMessage, NULL,
+    NULL, (void *)ArrayU8x92_Dtor, (void *)ArrayU8x92_DeletingDtor,
+    (void *)_ZN5ArrayIhLi92EE5BeginEv, (void *)_ZNK5ArrayIhLi92EE5BeginEv, (void *)_ZN5ArrayIhLi92EE3EndEv,
+    (void *)_ZNK5ArrayIhLi92EE3EndEv, (void *)_ZNK5ArrayIhLi92EE4SizeEv, (void *)_ZN5ArrayIhLi92EE2AtEi,
+    (void *)_ZNK5ArrayIhLi92EE2AtEi, (void *)_ZNK5ArrayIhLi92EE6OffsetEv, NULL,
+    NULL,
+};
+void *vtbl_Vt0217f594[] = {
+    (void *)Vt0217f594_Dtor, (void *)Vt0217f594_DeletingDtor, NULL,
+    NULL,
+};
+void *vtbl_Vt0217f5a4[] = {
+    (void *)Vt0217f5a4_Dtor, (void *)Vt0217f5a4_DeletingDtor, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)_ZN2vt9U16Buf768D1Ev,
+    (void *)_ZN2vt9U16Buf768D0Ev, (void *)_ZN2vt9U16Buf7683PtrEi, (void *)_ZNK2vt9U16Buf7683PtrEi,
+    (void *)_ZN2vt9U16Buf7684DataEv, (void *)_ZNK2vt9U16Buf7684DataEv, (void *)_ZNK2vt9U16Buf7688ByteSizeEv,
+    NULL, NULL, (void *)_ZThn12_N2vt9U16Buf768D1Ev,
+    (void *)_ZThn12_N2vt9U16Buf768D0Ev, (void *)_ZN5ArrayItLi768EE5BeginEv, (void *)_ZNK5ArrayItLi768EE5BeginEv,
+    (void *)_ZN5ArrayItLi768EE3EndEv, (void *)_ZNK5ArrayItLi768EE3EndEv, (void *)_ZNK5ArrayItLi768EE4SizeEv,
+    (void *)_ZN5ArrayItLi768EE2AtEi, (void *)_ZNK5ArrayItLi768EE2AtEi, (void *)_ZNK5ArrayItLi768EE6OffsetEv,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)_ZN2vt12UiMenuButtonD1Ev, (void *)_ZN2vt12UiMenuButtonD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N2vt12UiMenuButtonD1Ev, (void *)_ZThn48_N2vt12UiMenuButtonD0Ev,
+    NULL, NULL, (void *)_ZN12UiButtonBaseD1Ev,
+    (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv, (void *)_ZN12UiButtonBase6UpdateEv,
+    (void *)_ZN12UiButtonBase7VFunc10Ev, NULL, NULL,
+    (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev, NULL,
+    NULL, (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev,
+    NULL, NULL, (void *)ScreenBuf_Dtor,
+    (void *)ScreenBuf_DeletingDtor, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, (void *)HeapArrayU8_Dtor,
+    (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst,
+    (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst, (void *)HeapArrayU8_Size,
+    (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset,
+    NULL, NULL, (void *)Vt02174868_Dtor,
+    (void *)Vt02174868_DeletingDtor, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    (void *)BufRectSrc_Dtor, (void *)BufRectSrc_DeletingDtor, (void *)BufRect_Index,
+    NULL, NULL, (void *)BufRectDst_Dtor,
+    (void *)BufRectDst_DeletingDtor, (void *)BufRect_Index, NULL,
+    NULL, (void *)ArrayU16x4_Dtor, (void *)ArrayU16x4_DeletingDtor,
+    (void *)_ZN5ArrayItLi4EE5BeginEv, (void *)_ZNK5ArrayItLi4EE5BeginEv, (void *)_ZN5ArrayItLi4EE3EndEv,
+    (void *)_ZNK5ArrayItLi4EE3EndEv, (void *)_ZNK5ArrayItLi4EE4SizeEv, (void *)_ZN5ArrayItLi4EE2AtEi,
+    (void *)_ZNK5ArrayItLi4EE2AtEi, (void *)_ZNK5ArrayItLi4EE6OffsetEv, NULL,
+    NULL, (void *)ArrayU16x768_Dtor, (void *)ArrayU16x768_DeletingDtor,
+    (void *)_ZN5ArrayItLi768EE5BeginEv, (void *)_ZNK5ArrayItLi768EE5BeginEv, (void *)_ZN5ArrayItLi768EE3EndEv,
+    (void *)_ZNK5ArrayItLi768EE3EndEv, (void *)_ZNK5ArrayItLi768EE4SizeEv, (void *)_ZN5ArrayItLi768EE2AtEi,
+    (void *)_ZNK5ArrayItLi768EE2AtEi, (void *)_ZNK5ArrayItLi768EE6OffsetEv, NULL,
+    NULL, (void *)Vt02174c8c_Dtor, (void *)Vt02174c8c_DeletingDtor,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, (void *)SizeBase_VDtor, (void *)SizeBase_DeletingDtor,
+    NULL, NULL, NULL,
+    NULL, (void *)RectObj_Dtor, (void *)RectObj_DeletingDtor,
+    (void *)0x1, NULL, NULL,
+    NULL, NULL, (void *)BufRect_Dtor,
+    (void *)BufRect_DeletingDtor, (void *)BufRect_Index,
+};
+char s_Txt_PickIsValidPos_FR[] = "EQ";
+char s_Txt_PickIsValidPos_DE[] = "AR";
+char s_Txt_IngredientMenu_Update_FR[] = "Choisis les ingr\xc2" "dients.";
+char s_Txt_IngredientMenu_Update_DE[] = "Zutaten ausw\xbfhlen!";
+char s_Txt_IngredientMenu_Update_IT[] = "Seleziona gli ingredienti.";
+char s_Txt_IngredientMenu_Update_ES[] = "Selecciona los ingredientes.";
+char s_Txt_IngredientMenu_Update_EN[] = "Select ingredients.";
+char s_Txt_IngredientMenu_RefreshPage_0_0[] = "Rucksack    %2d/%2d";
+char s_Txt_IngredientMenu_RefreshPage_0_1[] = "Refrigerator%2d/%2d";
+char s_Txt_IngredientMenu_RefreshPage_0_2[] = "%2d/%2dsac \xbc dos    ";
+char s_Txt_IngredientMenu_RefreshPage_0_3[] = "%2d/%2dr\xc2" "frig\xc2rateur";
+char s_Txt_IngredientMenu_RefreshPage_0_4[] = "Rucksack   %2d/%2d";
+char s_Txt_IngredientMenu_RefreshPage_0_5[] = "K\xd0hlschrank%2d/%2d";
+char s_Txt_IngredientMenu_RefreshPage_0_6[] = "Zaino      %2d/%2d";
+char s_Txt_IngredientMenu_RefreshPage_0_7[] = "Frigorifero%2d/%2d";
+char s_Txt_IngredientMenu_RefreshPage_0_8[] = "Mochila    %2d/%2d";
+char s_Txt_IngredientMenu_RefreshPage_0_9[] = "Frigor\xc5" "fico%2d/%2d";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

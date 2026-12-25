@@ -6,6 +6,7 @@
 #include "game/human_npc.h"
 #include "game/Prowler.h"
 #include "game/WildAnimalList.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -1146,3 +1147,99 @@ int ObjCharSlots_GetKindSize(ObjCharSlotBitmap *self, int kind) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void WildAnimalNone_Dtor(void);
+void WildAnimalNone_DeletingDtor(void);
+void WildAnimalNone_Update(void);
+void WildAnimalNone_Animate(void);
+void WildAnimalNone_Draw(void);
+void Entity_NopShowIcon(void);
+void Entity_HideIcon(void);
+void WildAnimalNone_Reset(void);
+void WildAnimalNone_LoadGfx(void);
+void WildAnimalNone_Place(void);
+void WildAnimal_Dtor(void);
+void WildAnimal_DeletingDtor(void);
+void WildAnimal_Update(void);
+void WildAnimal_Animate(void);
+void Entity_DrawDefault(void);
+void WildAnimal_Reset(void);
+void WildAnimal_LoadGfx(void);
+void WildAnimal_Place(void);
+void WildAnimalBase_Dtor(void);
+void WildAnimalBase_DeletingDtor(void);
+void FarmAnimal_BaseUpdate(void);
+void Entity_AnimateDefault(void);
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+#pragma explicit_zero_data on
+extern const s16 s_WaveTable[] = {
+       0,    6,   12,   18,   25,   31,   37,   43,   49,   56,   62,   68,   74,   80,   86,   92,
+      97,  103,  109,  115,  120,  126,  131,  136,  142,  147,  152,  157,  162,  167,  171,  176,
+     181,  185,  189,  193,  197,  201,  205,  209,  212,  216,  219,  222,  225,  228,  231,  234,
+     236,  238,  241,  243,  244,  246,  248,  249,  251,  252,  253,  254,  254,  255,  255,  255,
+     255,  255,  255,  255,  254,  254,  253,  252,  251,  249,  248,  246,  244,  243,  241,  238,
+     236,  234,  231,  228,  225,  222,  219,  216,  212,  209,  205,  201,  197,  193,  189,  185,
+     181,  176,  171,  167,  162,  157,  152,  147,  142,  136,  131,  126,  120,  115,  109,  103,
+      97,   92,   86,   80,   74,   68,   62,   56,   49,   43,   37,   31,   25,   18,   12,    6,
+       1,   -6,  -12,  -18,  -25,  -31,  -37,  -43,  -49,  -56,  -62,  -68,  -74,  -80,  -86,  -92,
+     -97, -103, -109, -115, -120, -126, -131, -136, -142, -147, -152, -157, -162, -167, -171, -176,
+    -181, -185, -189, -193, -197, -201, -205, -209, -212, -216, -219, -222, -225, -228, -231, -234,
+    -236, -238, -241, -243, -244, -246, -248, -249, -251, -252, -253, -254, -254, -255, -255, -255,
+    -255, -255, -255, -255, -254, -254, -253, -252, -251, -249, -248, -246, -244, -243, -241, -238,
+    -236, -234, -231, -228, -225, -222, -219, -216, -212, -209, -205, -201, -197, -193, -189, -185,
+    -181, -176, -171, -167, -162, -157, -152, -147, -142, -136, -131, -126, -120, -115, -109, -103,
+     -97,  -92,  -86,  -80,  -74,  -68,  -62,  -56,  -49,  -43,  -37,  -31,  -25,  -18,  -12,   -6,
+       1,
+};
+extern const s16 s_WildAnimal_LoadGfx_0[] = {
+    359, 424, 359, 518, 359, 613, 143, 424, 143, 518, 143, 613,
+};
+extern const s16 s_WildAnimal_LoadGfx_1[] = {
+    132, 228, 145,  72, 360,  72,  64, 256,  24, 304,  24, 456,
+};
+extern const s16 s_WildAnimal_LoadGfx_2[] = {
+    169, 223, 152,  90, 367,  90,  90, 415, 148, 160, 360, 160,
+};
+extern const s16 s_WildAnimal_LoadGfx_3[] = {
+    688, 315, 327, 187, 312, 278, 253, 288, 247, 350,  85, 379,   0,
+};
+extern const U8Table<68> s_WildAnimalSpawnChances = { {
+    20, 30, 10, 10,  0, 20,  0,  0,  0, 25,  0,  0,  0,  0, 30,  0,
+    20,  0,  0,  0,  0,  0, 30,  0, 20, 30,  0,  0, 20, 50, 30, 10,
+    25, 15,  0,  0, 30, 20,  0,  0, 10, 10, 25, 30, 30, 20,  0,  0,
+    10, 10, 20,  0, 15, 15,  0,  0, 10,  0,  0,  0,  5, 10,  5, 30,
+    30, 10, 20,  0,
+} };
+u32 data_0218c780[] = {
+    0xffff0000, 0x00000002, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
+};
+void *vtbl_WildAnimalNone[] = {
+    (void *)WildAnimalNone_Dtor, (void *)WildAnimalNone_DeletingDtor, (void *)WildAnimalNone_Update,
+    (void *)WildAnimalNone_Animate, (void *)WildAnimalNone_Draw, (void *)Entity_NopShowIcon,
+    (void *)Entity_HideIcon, (void *)WildAnimalNone_Reset, (void *)WildAnimalNone_LoadGfx,
+    (void *)WildAnimalNone_Place, NULL, NULL,
+};
+void *vtbl_WildAnimal[] = {
+    (void *)WildAnimal_Dtor, (void *)WildAnimal_DeletingDtor, (void *)WildAnimal_Update,
+    (void *)WildAnimal_Animate, (void *)Entity_DrawDefault, (void *)Entity_NopShowIcon,
+    (void *)Entity_HideIcon, (void *)WildAnimal_Reset, (void *)WildAnimal_LoadGfx,
+    (void *)WildAnimal_Place, NULL, NULL,
+};
+void *vtbl_WildAnimalBase[] = {
+    (void *)WildAnimalBase_Dtor, (void *)WildAnimalBase_DeletingDtor, (void *)FarmAnimal_BaseUpdate,
+    (void *)Entity_AnimateDefault, (void *)Entity_DrawDefault, (void *)Entity_NopShowIcon,
+    (void *)Entity_HideIcon, NULL, NULL,
+    NULL, NULL, NULL,
+    (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
+    NULL,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

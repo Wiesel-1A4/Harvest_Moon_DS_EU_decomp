@@ -134,7 +134,7 @@ void Oam_SetDefaultAffine(OamAttr *oam);
 extern char s_TabTiles[];
 extern char s_TabTiles_FR[];  /* BG3 frame characters, language 2 */
 extern char s_TabPalette[];  /* frame palette (BG and OBJ) */
-extern char s_BuildPlacement_Construct_FR[];  /* end of the palette */
+extern char s_TabScreen[];  /* end of the palette */
 void Pal_LoadBg(const void *src, u32 offset, u32 size, BOOL mainScreen);
 void Pal_LoadObj(const void *src, u32 offset, u32 size, BOOL mainScreen);
 void GXS_LoadBG3Char(const void *src, u32 offset, u32 size);
@@ -200,7 +200,7 @@ void SubScreen_InitDisplay(void) {
     } else {
         GXS_LoadBG3Char(s_TabTiles, 0, (s_TabPalette - 0x460) - s_TabTiles);
     }
-    u32 size = s_BuildPlacement_Construct_FR - s_TabPalette;
+    u32 size = s_TabScreen - s_TabPalette;
     Pal_LoadBg(s_TabPalette, 0, size, FALSE);
     Pal_LoadObj(s_TabPalette, 0, size, FALSE);
 }
@@ -221,7 +221,7 @@ void MainScreen_InitDisplay(void) {
     } else {
         GXS_LoadBG3Char(s_TabTiles, 0, (s_TabPalette - 0x460) - s_TabTiles);
     }
-    u32 size = s_BuildPlacement_Construct_FR - s_TabPalette;
+    u32 size = s_TabScreen - s_TabPalette;
     Pal_LoadBg(s_TabPalette, 0, size, TRUE);
     Pal_LoadObj(s_TabPalette, 0, size, TRUE);
 }

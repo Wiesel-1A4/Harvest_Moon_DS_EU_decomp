@@ -390,3 +390,70 @@ CartStateObj *CartStateBase_DeletingDtor(CartStateObj *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void CartWatch_Dtor(void);
+void CartWatch_DeletingDtor(void);
+void CartWaitRemove_Dtor(void);
+void CartWaitRemove_DeletingDtor(void);
+void CartWaitRemove_Update(void);
+void CartInserted_Dtor(void);
+void CartInserted_DeletingDtor(void);
+void CartInserted_Update(void);
+void CartWaitInsert_Dtor(void);
+void CartWaitInsert_DeletingDtor(void);
+void CartWaitInsert_Update(void);
+void CartStateBase_Dtor(void);
+void CartStateBase_DeletingDtor(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+extern char data_02188b7c[];
+#pragma explicit_zero_data on
+void *data_02188aac[] = {
+    (void *)0xffff0000, NULL, (void *)data_02188b7c,
+    (void *)0xff, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+};
+void *vtbl_CartWatch[] = {
+    (void *)CartWatch_Dtor, (void *)CartWatch_DeletingDtor, NULL,
+    NULL,
+};
+void *vtbl_CartWaitRemove[] = {
+    (void *)CartWaitRemove_Dtor, (void *)CartWaitRemove_DeletingDtor, (void *)CartWaitRemove_Update,
+    NULL, NULL,
+};
+void *vtbl_CartInserted[] = {
+    (void *)CartInserted_Dtor, (void *)CartInserted_DeletingDtor, (void *)CartInserted_Update,
+    NULL, NULL,
+};
+void *vtbl_CartWaitInsert[] = {
+    (void *)CartWaitInsert_Dtor, (void *)CartWaitInsert_DeletingDtor, (void *)CartWaitInsert_Update,
+    NULL, NULL, (void *)CartStateBase_Dtor,
+    (void *)CartStateBase_DeletingDtor, NULL, NULL,
+    NULL, (void *)Vt02174868_Dtor, (void *)Vt02174868_DeletingDtor,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL,
+};
+char data_02188b7c[] = "GBA\x96q\x8f\xea\x95\xa8\x8c\xea\x82\xccSRAM\x83" "C\x83\x81\x81[\x83W 00000";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

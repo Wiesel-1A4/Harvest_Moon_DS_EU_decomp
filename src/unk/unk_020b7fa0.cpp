@@ -286,3 +286,17 @@ void Money_PayPendingIncome() {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const ShipIdList s_ShipIds_Script = {
+    { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 34, 35, 36, 15, 16, 17, 18, 19, 52, 53, 54, -1 },
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

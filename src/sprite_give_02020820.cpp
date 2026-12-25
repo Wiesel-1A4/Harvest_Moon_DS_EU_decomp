@@ -457,3 +457,126 @@ void HSprite_GiveScreenPostVBlank(HSpriteGiveScreen *self, int arg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void HSprite_GiveScreenDestroy(void);
+void HSprite_GiveScreenDelete(void);
+void HSprite_GiveScreenUpdate(void);
+void TalkScreenMain_Draw(void);
+void HSprite_GiveScreenDrawMain(void);
+void HSprite_GiveScreenLoad(void);
+void HSprite_GiveScreenPostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void TalkState_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+#pragma explicit_zero_data on
+u32 data_02178944[] = {
+    0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
+};
+void *s_HSprite_GiveScreenInit_0[] = {
+    (void *)HSprite_GiveScreenDestroy, (void *)HSprite_GiveScreenDelete, (void *)HSprite_GiveScreenUpdate,
+    (void *)TalkScreenMain_Draw, (void *)HSprite_GiveScreenDrawMain, (void *)HSprite_GiveScreenLoad,
+    (void *)HSprite_GiveScreenPostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)TalkState_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev,
+    NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
+    (void *)_ZN11UiTouchBaseD0Ev, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_HSprite_GiveScreenInit_FR[] = "Equipe animale 1";
+char s_Txt_HSprite_GiveScreenInit_1_FR[] = "Equipe bois et pierres";
+char s_Txt_HSprite_GiveScreenInit_0[] = "Equipe animale 2";
+char s_Txt_HSprite_GiveScreenInit_1[] = "Equipe r\xc2" "colte";
+char s_Txt_HSprite_GiveScreenInit_2[] = "Equipe p\xc3" "che";
+char s_Txt_HSprite_GiveScreenInit_3[] = "Equipe gu\xc2rison";
+char s_Txt_HSprite_GiveScreenInit_4[] = "Equipe arrosage";
+char s_Txt_HSprite_GiveScreenInit_DE[] = "Tier-Team 1";
+char s_Txt_HSprite_GiveScreenInit_1_DE[] = "Holz- und Steinteam";
+char s_Txt_HSprite_GiveScreenInit_5[] = "Tier-Team 2";
+char s_Txt_HSprite_GiveScreenInit_6[] = "Ernte-Team";
+char s_Txt_HSprite_GiveScreenInit_7[] = "Angel-Team";
+char s_Txt_HSprite_GiveScreenInit_8[] = "Medizin-Team";
+char s_Txt_HSprite_GiveScreenInit_9[] = "Bew\xbfsserungsteam";
+char s_Txt_HSprite_GiveScreenInit_IT[] = "Squadra animali 1";
+char s_Txt_HSprite_GiveScreenInit_1_IT[] = "Squadra legname e pietre";
+char s_Txt_HSprite_GiveScreenInit_10[] = "Squadra animali 2";
+char s_Txt_HSprite_GiveScreenInit_11[] = "Squadra raccolto";
+char s_Txt_HSprite_GiveScreenInit_12[] = "Squadra pesca";
+char s_Txt_HSprite_GiveScreenInit_13[] = "Squadra cure";
+char s_Txt_HSprite_GiveScreenInit_14[] = "Squadra irrigazione";
+char s_Txt_HSprite_GiveScreenInit_ES[] = "Equipo de animales 1";
+char s_Txt_HSprite_GiveScreenInit_1_ES[] = "Equipo de limpieza";
+char s_Txt_HSprite_GiveScreenInit_15[] = "Equipo de animales 2";
+char s_Txt_HSprite_GiveScreenInit_16[] = "Equipo de cosecha";
+char s_Txt_HSprite_GiveScreenInit_17[] = "Equipo de pesca";
+char s_Txt_HSprite_GiveScreenInit_18[] = "Equipo de curaci\xcan";
+char s_Txt_HSprite_GiveScreenInit_19[] = "Equipo de riego";
+char s_Txt_HSprite_GiveScreenInit_EN[] = "Animal Team 1";
+char s_Txt_HSprite_GiveScreenInit_1_EN[] = "Lumber Team";
+char s_Txt_HSprite_GiveScreenInit_20[] = "Animal Team 2";
+char s_Txt_HSprite_GiveScreenInit_21[] = "Harvest Team";
+char s_Txt_HSprite_GiveScreenInit_22[] = "Fishing Team";
+char s_Txt_HSprite_GiveScreenInit_23[] = "Healing Team";
+char s_Txt_HSprite_GiveScreenInit_24[] = "Watering Team";
+char s_Txt_HSprite_GiveScreenInit_25[] = "x";
+char s_Txt_HSprite_GiveScreenInit_26[] = "&d";
+char s_Txt_HSprite_GiveScreenInit_2_FR[] = "Choisis un lutin de r\xc2" "colte\navec le bouton A et le\nnombre avec la manette +.";
+char s_Txt_HSprite_GiveScreenInit_2_DE[] = "Mit dem A-Knopf einen Wichtel\nund mit dem Steuerkreuz\neine Zahl w\xbfhlen.";
+char s_Txt_HSprite_GiveScreenInit_2_IT[] = "Seleziona un Folletto del\nraccolto con il pulsante A e\nstabilisci il numero con la\npulsantiera di comando +.";
+char s_Txt_HSprite_GiveScreenInit_2_ES[] = "Selecciona un duende de cose-\ncha con el bot\xcan A y decide el\nn\xcem. con el Panel de Control.";
+char s_Txt_HSprite_GiveScreenInit_2_EN[] = "Select a Harvest Sprite with\nthe A Button, and decide the\nnumber with the Control Pad.";
+char s_Txt_HSprite_GiveScreenUpdate_0[] = " ";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

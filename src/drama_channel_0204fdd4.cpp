@@ -1,6 +1,7 @@
 #include "game/GameClock.h"
 #include "game/GameData.h"
 #include "game/UiScreen.h"
+#include "game/data_table.h"
 
 /* Screen 0x0204FDD4 (vtable vtbl_DramaChannel). */
 struct DramaChannel : StationProgram {
@@ -298,3 +299,74 @@ void DramaChannel_DailyUpdate(void) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+void DramaChannel_Dtor(void);
+void DramaChannel_DeletingDtor(void);
+void DramaChannel_Update(void);
+void DramaChannel_Draw(void);
+void State_DefaultDrawMain(void);
+void DramaChannel_Load(void);
+void DramaChannel_PostVBlank(void);
+void StationProgram_OnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void StationProgram_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+extern char s_Txt_DramaState_DramaState_1_DE[];
+extern char s_Txt_DramaState_DramaState_1_FR[];
+extern char s_Txt_DramaState_DramaState_1_EN[];
+extern char s_Txt_DramaState_DramaState_1_ES[];
+extern char s_Txt_DramaState_DramaState_1_IT[];
+#pragma explicit_zero_data on
+extern const U8Table<8> s_DramaState_DramaState_0 = { {
+    23, 26, 20, 26, 23, 31, 52,  0,
+} };
+extern const MenuTemplates s_MenuTemplates_0214d304 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };
+u32 data_02181b34[] = {
+    0xffff0000, 0x00000000, 0x00000002, 0x00000004,
+};
+const char *s_DramaState_DramaState_1[] = {
+             s_Txt_DramaState_DramaState_1_EN,          s_Txt_DramaState_DramaState_1_FR,
+             s_Txt_DramaState_DramaState_1_DE,          s_Txt_DramaState_DramaState_1_IT,
+             s_Txt_DramaState_DramaState_1_ES,                                      NULL,
+                                         NULL, (const char *)_ZN2vt15PureVirtualBaseD1Ev,
+    (const char *)_ZN2vt15PureVirtualBaseD0Ev,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,
+};
+void *vtbl_DramaChannel[] = {
+    (void *)DramaChannel_Dtor, (void *)DramaChannel_DeletingDtor, (void *)DramaChannel_Update,
+    (void *)DramaChannel_Draw, (void *)State_DefaultDrawMain, (void *)DramaChannel_Load,
+    (void *)DramaChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)StationProgram_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsMsg_Dtor,
+    (void *)ConsMsg_DeletingDtor, NULL, NULL,
+    (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
+};
+char s_Txt_DramaState_DramaState_1_DE[] = "Jungdetektivin Mariko";
+char s_Txt_DramaState_DramaState_1_FR[] = "Kanako jeune d\xc2tective";
+char s_Txt_DramaState_DramaState_1_EN[] = "Rookie Detective Kanako";
+char s_Txt_DramaState_DramaState_1_ES[] = "Detective novata Kanako";
+char s_Txt_DramaState_DramaState_1_IT[] = "Kanako, allieva detective";
+char s_Txt_DramaChannel_Update_FR[] = "Aujourd'hui nous sommes le\x81" "c\x05\x0c\"\xff \" !\nOn y va ?\nAmuse-toi !\x05";
+char s_Txt_DramaChannel_Update_DE[] = "Heute l\xbfuft\x81" "c\x05\x0c\"\xff \"!\nBist du bereit?\nViel Spa\xbb!\x05";
+char s_Txt_DramaChannel_Update_IT[] = "Oggi...\x05\x0c\"\xff \"!\nSei pronto?\nBuon divertimento!\x05";
+char s_Txt_DramaChannel_Update_ES[] = "Hoy es\x81" "c\x05\x0c\xd4\"\xff \"!\n\xd3" "Est\xbds listo?\n\xd4" "Disfruta!\x05";
+char s_Txt_DramaChannel_Update_EN[] = "Today is\x81" "c\x05\x0c\"\xff \"!\nAre you ready?\nEnjoy!\x05";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

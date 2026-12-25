@@ -2,6 +2,7 @@
 
 #include "game/CollectionList.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 /* Card position (in 8-pixel tiles) of each of the 6 cards of a page. */
 struct CardPos {
@@ -685,3 +686,32 @@ Screen02032e24 *CardListMenu_DeletingDtor(Screen02032e24 *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const CardPos s_CardSlotPos[] = {
+    {  6,  6 },
+    { 14,  6 },
+    { 22,  6 },
+    {  6, 15 },
+    { 14, 15 },
+    { 22, 15 },
+};
+extern const u32 s_CardList_GetCategoryRange_0[] = {
+       0,  608,  608, 1216, 1216, 1824, 1824, 2432, 2432, 3040,   30,  200,
+};
+extern const MenuTemplates s_MenuTemplates_0214aadc = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 3 }, { 2 }, { 6 }, { 5 }, { 4 } } };
+char s_Txt_CardListMenu_DrawTitle_FR[] = "Liste des cartes";
+char s_Txt_CardListMenu_DrawTitle_DE[] = "Kartenliste";
+char s_Txt_CardListMenu_DrawTitle_IT[] = "Elenco carte";
+char s_Txt_CardListMenu_DrawTitle_ES[] = "Lista de cartas";
+char s_Txt_CardListMenu_DrawTitle_EN[] = "Card List";
+char s_Txt_CardListMenu_DrawPage_0[] = "%03d/%03d";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

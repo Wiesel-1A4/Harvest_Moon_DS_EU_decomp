@@ -19,6 +19,7 @@ void _fmul(void);
 #include "game/ListMenu.h"
 #include "game/GameData.h"
 #include "game/map.h"
+#include "game/data_table.h"
 
 bool Recipe_IsKnown(u32 recipe);
 u32 Shipment_GetCount(int i);
@@ -275,3 +276,18 @@ void FarmAssetsMenu_DrawBar(FarmAssetsMenu *self, int x, int y, int value, int m
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const int s_FarmAssetsMenu_LayoutRecipes_0[] = {
+    20, 21, 22, 23, 24, 25,
+};
+extern const MenuTemplates s_MenuTemplates_0214b510 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

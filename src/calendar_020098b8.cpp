@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 #include "game/CalendarState.h"
+#include "game/data_table.h"
 
 const char *Entity_GetName(int entity);
 
@@ -160,3 +161,17 @@ void CalendarState_PlaceOnDay(CalendarState *self, SpritePos *spr, int day) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+U8Table<4> s_Txt_CalendarState_Update_0 = { {
+    0, 0, 0, 0,
+} };
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

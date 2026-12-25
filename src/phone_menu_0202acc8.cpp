@@ -44,7 +44,7 @@ extern const char s_Txt_PhoneMenu_Construct_2_EN[];
 extern const char s_Txt_PhoneMenu_Construct_3_EN[];
 extern const char s_Txt_PhoneMenu_Construct_4_EN[];
 extern const char s_Txt_PhoneMenu_Construct_5_EN[];
-extern char s_TalkState_Construct_0[];
+extern char s_TalkCells[];
 extern u32 g_VramFreeOffset;
 extern GameData *g_GameData;
 void HeapArrayU16_Dtor2(void *self);
@@ -126,7 +126,7 @@ PhoneMenuState *PhoneMenu_Construct(PhoneMenuState *self, StateMachine *owner) {
         PhoneMenu_DrawTexts(self, s_Txt_PhoneMenu_Construct_EN, s_Txt_PhoneMenu_Construct_1_EN, s_Txt_PhoneMenu_Construct_2_EN, s_Txt_PhoneMenu_Construct_3_EN, s_Txt_PhoneMenu_Construct_4_EN,
                             s_Txt_PhoneMenu_Construct_5_EN, s_Txt_PhoneMenu_Construct_6_FR, s_Txt_PhoneMenu_Construct_7_DE);
     }
-    CellSprite_SetAnimation(&self->cursor, s_TalkState_Construct_0, 0, 0);
+    CellSprite_SetAnimation(&self->cursor, s_TalkCells, 0, 0);
     self->cursorX = 6;
     self->cursorY = 6;
     self->selected = 0;

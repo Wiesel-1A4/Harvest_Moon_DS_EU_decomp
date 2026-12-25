@@ -2,6 +2,7 @@
 #include "game/GameClock.h"
 #include "game/UiScreen.h"
 #include "game/WindowModeMsg.h"
+#include "game/data_table.h"
 
 /* Member at +0xC of the screen base classes (vtable vtbl_WindowModeMsg, dtor body 0x02022974). */
 /* Member at +0xC of the screen base classes (vtable vtbl_WindowModeMsg, dtor body 0x02022974). */
@@ -199,3 +200,96 @@ void WeatherChannel_ShowText(WeatherChannel *self, int index) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+void WeatherChannel_Dtor(void);
+void WeatherChannel_DeletingDtor(void);
+void WeatherChannel_Update(void);
+void WeatherChannel_Draw(void);
+void State_DefaultDrawMain(void);
+void WeatherChannel_Load(void);
+void WeatherChannel_PostVBlank(void);
+void StationProgram_OnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void StationProgram_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+extern char s_Txt_WeatherChannel_Update_1_0[];
+extern char s_Txt_WeatherChannel_Update_1_1[];
+extern char s_Txt_WeatherChannel_Update_1_2[];
+extern char s_Txt_WeatherChannel_Update_1_3[];
+extern char s_Txt_WeatherChannel_Update_1_4[];
+extern char s_Txt_WeatherChannel_Update_1_5[];
+extern char s_Txt_WeatherChannel_Update_1_6[];
+extern char s_Txt_WeatherChannel_Update_1_7[];
+extern char s_Txt_WeatherChannel_Update_1_8[];
+extern char s_Txt_WeatherChannel_Update_1_9[];
+extern char s_Txt_WeatherChannel_Update_1_10[];
+extern char s_Txt_WeatherChannel_Update_1_11[];
+extern char s_Txt_WeatherChannel_Update_1_12[];
+extern char s_Txt_WeatherChannel_Update_1_13[];
+extern char s_Txt_WeatherChannel_Update_1_14[];
+#pragma explicit_zero_data on
+extern const U8Table<56> s_WeatherChannel_Update_0 = { {
+    0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1,
+    0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0,
+    0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+} };
+u32 data_0218128c[] = {
+    0xffff0000, 0x00000002, 0x00000000, 0x00000004,
+};
+const char *s_WeatherChannel_Update_1[] = {
+              s_Txt_WeatherChannel_Update_1_0,           s_Txt_WeatherChannel_Update_1_1,
+              s_Txt_WeatherChannel_Update_1_2,           s_Txt_WeatherChannel_Update_1_3,
+              s_Txt_WeatherChannel_Update_1_4,           s_Txt_WeatherChannel_Update_1_5,
+              s_Txt_WeatherChannel_Update_1_6,           s_Txt_WeatherChannel_Update_1_7,
+              s_Txt_WeatherChannel_Update_1_8,           s_Txt_WeatherChannel_Update_1_9,
+             s_Txt_WeatherChannel_Update_1_10,          s_Txt_WeatherChannel_Update_1_11,
+             s_Txt_WeatherChannel_Update_1_12,          s_Txt_WeatherChannel_Update_1_13,
+             s_Txt_WeatherChannel_Update_1_14,                                      NULL,
+                                         NULL, (const char *)_ZN2vt15PureVirtualBaseD1Ev,
+    (const char *)_ZN2vt15PureVirtualBaseD0Ev,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,
+};
+void *vtbl_WeatherChannel[] = {
+    (void *)WeatherChannel_Dtor, (void *)WeatherChannel_DeletingDtor, (void *)WeatherChannel_Update,
+    (void *)WeatherChannel_Draw, (void *)State_DefaultDrawMain, (void *)WeatherChannel_Load,
+    (void *)WeatherChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)StationProgram_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsMsg_Dtor,
+    (void *)ConsMsg_DeletingDtor, NULL, NULL,
+    (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
+};
+char s_Txt_WeatherChannel_Update_1_0[] = "Good morning.";
+char s_Txt_WeatherChannel_Update_1_1[] = "Hello.";
+char s_Txt_WeatherChannel_Update_1_2[] = "Good evening.";
+char s_Txt_WeatherChannel_Update_1_3[] = "Bonjour.";
+char s_Txt_WeatherChannel_Update_1_4[] = "Salut.";
+char s_Txt_WeatherChannel_Update_1_5[] = "Bonsoir.";
+char s_Txt_WeatherChannel_Update_1_6[] = "Guten Morgen!";
+char s_Txt_WeatherChannel_Update_1_7[] = "Hallo!";
+char s_Txt_WeatherChannel_Update_1_8[] = "Guten Abend!";
+char s_Txt_WeatherChannel_Update_1_9[] = "Buongiorno.";
+char s_Txt_WeatherChannel_Update_1_10[] = "Ciao.";
+char s_Txt_WeatherChannel_Update_1_11[] = "Buonasera.";
+char s_Txt_WeatherChannel_Update_1_12[] = "\xd4" "Buenos d\xc5" "as!";
+char s_Txt_WeatherChannel_Update_1_13[] = "\xd4Hola!";
+char s_Txt_WeatherChannel_Update_1_14[] = "\xd4" "Buenas noches!";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

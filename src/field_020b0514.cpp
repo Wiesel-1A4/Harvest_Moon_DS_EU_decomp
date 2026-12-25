@@ -2,6 +2,7 @@
 #include "game/map_tile.h"
 #include "game/GameData.h"
 #include "game/GameClock.h"
+#include "game/data_table.h"
 
 /*
  * Crop growth record, 12 bytes per crop kind at s_CropTypes (Field_PickUp);
@@ -2183,3 +2184,93 @@ MapTile *Field_GetOriginTile(MapTile *t, int map, int *x, int *y) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
+struct DpBytes9 { u8 b[9]; };  /* byte table outside a char-array section */
+extern "C" {
+#pragma explicit_zero_data on
+extern const char s_EmptyItem[] = "\xff\xff\xff";
+extern const U8Table<4> s_FieldNewLitterPerDay = { {
+     5,  7, 10, 12,
+} };
+extern const U8Table<4> s_FieldNewLitterAtSeason = { {
+    1, 2, 3, 4,
+} };
+extern const S16Pair s_TreeShadeOffsets[] = {
+    { -1, 0 },
+    {  1, 0 },
+    { -1, 1 },
+    {  1, 1 },
+};
+extern const S8Pair s_GrazeOffsets[] = {
+    {  0,  0 },
+    {  1,  0 },
+    {  0,  1 },
+    { -1,  0 },
+    { -1, -1 },
+    {  1,  1 },
+    { -1,  1 },
+    { -1, -1 },
+    {  1, -1 },
+};
+extern const U8Table<240> s_CropTypes = { {
+      0,  54,   2,   2, 255,   0,   0, 255,   0,  54,   0,   0,   2,  54,   3,   4,
+    255,   0,   0, 255,   1,  54,   0,   0,   4,  54,   4,   3,   2, 255,   0,   1,
+      2,  54,   0,   0,   7,  54,   3,   3,   2, 255,   0,   2,   3,  54,   0,   0,
+     10,  54,   4,   5,   5, 255,   0, 255,   4,  54,   0,   0,   7,  54,   2,   2,
+      2,   3, 255,   3,   0,  54,   1,   0,  11,  54,   3,   4,   4,   3, 255,   3,
+      1,  54,   1,   0,  22,  54,   3,   4, 255,   0,   0, 255,   4,  54,   1,   0,
+     15,  54,   4,   5,   5, 255,   0, 255,   2,  54,   1,   0,  18,  54,   5,   5,
+      5,   5, 255,   3,   3,  54,   1,   0,   6,  54,   3,   3,   3, 255,   0,   2,
+      0,   0,   2,   0,  15,  54,   3,   4, 255,   0,   0, 255,   0,   0,   2,   0,
+      9,  54,   3,   2, 255,   0,   0,   1,   0,   0,   2,   0,  17,  54,   2,   3,
+    255,   0,   0, 255,   0,   0,   2,   0,  11,  54,   2,   1,   2,   2, 255,   3,
+      0,   0,   2,   0,  13,  54,   2,   2,   2, 255,   0, 255,   5,  54,   0,   0,
+     16,  54,   3,   3,   3,   3, 255, 255,   6,  54,   0,   0,  24,  54,   2,   2,
+      2, 255,   0, 255,   5,  54,   1,   0,  19,  54,   3,   3,   2,   2, 255, 255,
+      0,   0,   2,   0,  19,  54,   3,   3,   2,   2, 255, 255,   0,   0,   2,   0,
+} };
+extern const u16 s_Field_CutGrass_0[] = {
+    0x0403, 0x0303, 0x0404, 0x01ff, 0x0000, 0x0004,
+};
+extern const U8Table<50> s_FruitTreeTypes = { {
+    22, 85,  8, 10, 39,  3,  0,  1,  2,  1, 14, 85,  9,  6, 24,  3,
+     0,  1,  3,  1, 17, 85,  3, 21, 18,  3,  0,  1,  3,  2, 25, 85,
+     9, 12, 30,  3,  1,  2,  2,  1, 28, 85,  3, 21, 33,  3,  1,  2,
+     3,  2,
+} };
+extern const u16 g_DropDefs[] = {
+    0xb521,
+};
+extern const s16 s_Field_PickUp_0[] = {
+    393,   7,
+};
+extern const DpBytes1 s_Field_PutDownItem_0 = {{
+    0x00,
+}};
+extern const DpBytes9 s_Field_UseSickle_0 = {{
+    0x01, 0x00, 0xb5, 0x8b, 0x01, 0x0f, 0x00, 0x01, 0x02,
+}};
+extern const u32 data_02154270[] = {
+    0x018ab502, 0x0401000f, 0xffffb508, 0x0406010f, 0xffffb506, 0x0203010f, 0xffffb507, 0x0206020f,
+    0x00f2b615, 0x01000001, 0x00f4b61c, 0x01000002, 0x00f5b61d, 0x01000004, 0x00f6b61c, 0x01000004,
+    0x00f3b616, 0x01000001, 0x0107b61d, 0x01000002, 0x0108b621, 0x01000002, 0x010bb61e, 0x01000006,
+    0x0105b617, 0x01000001, 0x0106b619, 0x01000005, 0x010ab61f, 0x01000002, 0x0109b620, 0x01000002,
+    0x010cb50e, 0x01000008, 0x0102b61b, 0x01000004, 0x00ffb61a, 0x01000004, 0x010fb614, 0x01000001,
+    0x0110b61b, 0x01000002, 0xffffb504, 0x0601000f, 0x018db501, 0x0601000f, 0x018eb505, 0x0201000f,
+    0x018fb503, 0x0206030f, 0x00000011, 0x00000017, 0x00000007,
+};
+extern const U8Table<28> s_WinterSeedCrops = { {
+     0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15,
+    16, 17, 19, 20,  0,  1,  2,  3,  4,  0,  0,  0,
+} };
+u32 g_FieldMaps[2];
+u32 g_RipeGrassPerBlock[14];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

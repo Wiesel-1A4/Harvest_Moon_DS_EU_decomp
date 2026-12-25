@@ -33,8 +33,8 @@ extern char s_Txt_RecipeScreen_Redraw_1_IT[];
 extern char s_Txt_RecipeScreen_Redraw_1_ES[];
 extern char s_Txt_RecipeScreen_Redraw_1_EN[];
 extern char s_RucksackBg1Chars[];
-extern char s_PickIsValidPos_1[];
-extern char s_CardListMenu_Construct_0[];
+extern char s_TabPalette2[];
+extern char s_CardListCells[];
 extern char g_RecipeShown[];
 
 extern char g_TouchFlags[];
@@ -368,8 +368,8 @@ void RecipeScreen::InitScreen() {
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 2;
     ScreenBuf_CopyFrom(&screen2, s_RecipeScreen_InitScreen_0);
     BgChar_LoadSolid(GXS_LoadBG1Char, 0, 1, 0);
-    GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (s_CardListMenu_Construct_0 - 0x20) - s_RucksackBg1Chars);
-    Pal_LoadBg(s_PickIsValidPos_1, 0x20, s_CardListMenu_Construct_0 - s_PickIsValidPos_1, 0);
+    GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (s_CardListCells - 0x20) - s_RucksackBg1Chars);
+    Pal_LoadBg(s_TabPalette2, 0x20, s_CardListCells - s_TabPalette2, 0);
     Fade_Start(1, 1, 0);
 }
 

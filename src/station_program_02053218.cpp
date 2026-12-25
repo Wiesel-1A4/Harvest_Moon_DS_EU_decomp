@@ -22,8 +22,8 @@ extern char _ZTV13UiTouchButton[];
 extern char vtbl_FieldStateBase[];
 extern char vtbl_StationProgram[];
 extern char vtbl_ClockVar[];
-extern char s_TalkState_Construct_1[];
-extern char s_WindowMode1_Construct_0[];
+extern char s_TextBoxScreen[];
+extern char s_WindowMode1Cells[];
 extern GameData *g_GameData;
 extern char g_SubOamBuffer[];
 void State_Dtor(void *self);
@@ -73,7 +73,7 @@ StationProgram *StationProgram_Construct(StationProgram *self, StateMachine *own
         MIi_CpuClear32(0, p, 0x38);
         p += 32;
     }
-    MIi_CpuCopyFast(s_TalkState_Construct_1, (void *)0x06200000, s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
+    MIi_CpuCopyFast(s_TextBoxScreen, (void *)0x06200000, s_WindowMode1Cells - s_TextBoxScreen);
     ConsBg_Load(bg, (void *)0x06210000, (void *)0x06202200, 4, 0);
     ConsObj_Load(&self->res1DAC, 0, 1, 1, 0);
     CellSprite_LoadCells(&self->button1DB8, &self->res1DAC, 4);

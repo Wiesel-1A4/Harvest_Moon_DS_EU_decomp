@@ -170,9 +170,9 @@ extern char s_Txt_CookResult_Draw_6_ES[];
 extern char s_Txt_CookResult_Draw_8_EN[];
 extern char s_Txt_CookResult_Draw_9_EN[];
 extern char s_TalkObjPalette[];
-extern char s_TalkState_Construct_0[];
+extern char s_TalkCells[];
 extern char s_NamePlateBg1Screen[];
-extern char s_TalkState_Construct_1[];
+extern char s_TextBoxScreen[];
 extern int g_CookUtensil;
 extern GameData *g_GameData;
 extern u16 g_KeysPressed;
@@ -213,7 +213,7 @@ CookResultState *CookResult_Construct(CookResultState *self, StateMachine *owner
     REG_DB_BG0CNT = (REG_DB_BG0CNT & 0x43) | 8;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x204;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 1;
-    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkState_Construct_0 - s_TalkObjPalette, 0);
+    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkCells - s_TalkObjPalette, 0);
     {
         LocalHeapU16Buffer buf(0x20, 0x18);
         int n = buf.Arr()->Size();
@@ -222,7 +222,7 @@ CookResultState *CookResult_Construct(CookResultState *self, StateMachine *owner
             *p++ = 0;
         }
         ScreenBuf_Load(&buf, GXS_LoadBG1Scr, 0);
-        GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
+        GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TextBoxScreen - s_NamePlateBg1Screen);
     }
     TalkWindow_LoadBackground(0x30, 4, 0);
     StateMachine_Post(self->owner, 8, (u32)s_EmptyString, 0, 0, 0);
@@ -511,3 +511,155 @@ void CookResult_Draw(CookResultState *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void CookResult_Dtor(void);
+void CookResult_DeletingDtor(void);
+void CookResult_Update(void);
+void CookResult_Draw(void);
+void State_DefaultDrawMain(void);
+void FieldStateBase_Load(void);
+void CookResult_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void FieldStateBase_OnMessage(void);
+void State_DeletingDtor(void);
+void State_DefaultUpdate(void);
+void State_DefaultDrawSub(void);
+void State_DefaultVBlank(void);
+void State_DefaultPostVBlank(void);
+void State_DefaultOnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void BottomWindow_Dtor(void);
+void BottomWindow_DeletingDtor(void);
+void WindowModeMsg_Dtor(void);
+void WindowModeMsg_DeletingDtor(void);
+void _ZN2vt10HeapU16BufD1Ev(void);
+void _ZN2vt10HeapU16BufD0Ev(void);
+void _ZN2vt10HeapU16Buf3PtrEi(void);
+void _ZNK2vt10HeapU16Buf3PtrEi(void);
+void _ZN2vt10HeapU16Buf4DataEv(void);
+void _ZNK2vt10HeapU16Buf4DataEv(void);
+void _ZNK2vt10HeapU16Buf8ByteSizeEv(void);
+void _ZThn12_N2vt10HeapU16BufD1Ev(void);
+void _ZThn12_N2vt10HeapU16BufD0Ev(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+void ScreenBuf_Dtor(void);
+void ScreenBuf_DeletingDtor(void);
+void _ZN11ClosingFileD1Ev(void);
+void _ZN11ClosingFileD0Ev(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void Vt02174c8c_Dtor(void);
+void Vt02174c8c_DeletingDtor(void);
+void SizeBase_VDtor(void);
+void SizeBase_DeletingDtor(void);
+#pragma explicit_zero_data on
+extern const WindowMode3Data s_CookResult_Draw_FR = {
+    {                    2 },
+    { { 0, 0, 0, 0, 0, 0 } },
+    {                    0 },
+};
+u32 data_02180100[] = {
+    0xffff0000, 0x00000000, 0x00000002,
+};
+u32 data_0218010c[] = {
+    0x00000004, 0x00000000, 0x00000000,
+};
+void *vtbl_CookResult[] = {
+    (void *)CookResult_Dtor, (void *)CookResult_DeletingDtor, (void *)CookResult_Update,
+    (void *)CookResult_Draw, (void *)State_DefaultDrawMain, (void *)FieldStateBase_Load,
+    (void *)CookResult_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)FieldStateBase_OnMessage, NULL,
+    NULL, NULL, (void *)State_DeletingDtor,
+    (void *)State_DefaultUpdate, (void *)State_DefaultDrawSub, (void *)State_DefaultDrawMain,
+    (void *)State_DefaultVBlank, (void *)State_DefaultPostVBlank, (void *)State_DefaultOnNewDay,
+    (void *)State_DefaultVfunc20, (void *)State_DefaultVfunc24, (void *)State_DefaultOnMessage,
+};
+void *s_ArrayU16x9_DeletingDtor_0[] = {
+    NULL, NULL, (void *)StateMsg_Dtor,
+    (void *)StateMsg_DeletingDtor, NULL, NULL,
+};
+void *s_ArrayU16x9_DeletingDtor_1[] = {
+    (void *)BottomWindow_Dtor, (void *)BottomWindow_DeletingDtor, NULL,
+    NULL, (void *)WindowModeMsg_Dtor, (void *)WindowModeMsg_DeletingDtor,
+    NULL, NULL, (void *)_ZN2vt10HeapU16BufD1Ev,
+    (void *)_ZN2vt10HeapU16BufD0Ev, (void *)_ZN2vt10HeapU16Buf3PtrEi, (void *)_ZNK2vt10HeapU16Buf3PtrEi,
+    (void *)_ZN2vt10HeapU16Buf4DataEv, (void *)_ZNK2vt10HeapU16Buf4DataEv, (void *)_ZNK2vt10HeapU16Buf8ByteSizeEv,
+    NULL, NULL, (void *)_ZThn12_N2vt10HeapU16BufD1Ev,
+    (void *)_ZThn12_N2vt10HeapU16BufD0Ev, (void *)_ZN9HeapArrayItE5BeginEv, (void *)_ZNK9HeapArrayItE5BeginEv,
+    (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE4SizeEv,
+    (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE6OffsetEv,
+    NULL, NULL, (void *)ScreenBuf_Dtor,
+    (void *)ScreenBuf_DeletingDtor, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, (void *)_ZN11ClosingFileD1Ev,
+    (void *)_ZN11ClosingFileD0Ev, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv, NULL, NULL,
+};
+void *s_ArrayU16x9_DeletingDtor_2[] = {
+    (void *)Vt02174c8c_Dtor, (void *)Vt02174c8c_DeletingDtor, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    (void *)SizeBase_VDtor, (void *)SizeBase_DeletingDtor, NULL,
+    NULL,
+};
+char s_Txt_CookResult_Draw_FR[] = "\xaa" "a n'a pas march\xc2 comme\npr\xc2vu\x81" "c";
+char s_Txt_CookResult_Draw_DE[] = "Das war nicht richtig\x81" "c";
+char s_Txt_CookResult_Draw_IT[] = "Non \xc1 venuto bene...";
+char s_Txt_CookResult_Draw_ES[] = "No result\xca bien\x81" "c";
+char s_Txt_CookResult_Draw_EN[] = "It didn't come out right\x81" "c";
+char s_Txt_CookResult_Draw_1_FR[] = "Plat pr\xc2par\xc2 :\n%s.\nNote la recette.";
+char s_Txt_CookResult_Draw_1_DE[] = "%s\nfertig!\nNotiere das Rezept!";
+char s_Txt_CookResult_Draw_1_IT[] = "Ricetta preparata:\n%s.\nScrivi la ricetta.";
+char s_Txt_CookResult_Draw_1_ES[] = "Has preparado:\n%s.\nEscribe la receta.";
+char s_Txt_CookResult_Draw_1_EN[] = "%s\nis done.\nWrite down the recipe.";
+char s_Txt_CookResult_Draw_2_FR[] = "Plat pr\xc2par\xc2 :\n%s.";
+char s_Txt_CookResult_Draw_2_DE[] = "%s\nfertig.";
+char s_Txt_CookResult_Draw_2_IT[] = "Ricetta preparata:\n%s.";
+char s_Txt_CookResult_Draw_2_ES[] = "Has preparado:\n%s.";
+char s_Txt_CookResult_Draw_2_EN[] = "%s\nis done.";
+char s_Txt_CookResult_Draw_3_FR[] = "Compar\xc2 \xbc la derni\xc1re fois...\n%s\n%s";
+char s_Txt_CookResult_Draw_3_DE[] = "Im Vergleich zum letzten\nMal... %s\n%s";
+char s_Txt_CookResult_Draw_3_IT[] = "Rispetto all'ultima volta...\n%s\n%s";
+char s_Txt_CookResult_Draw_3_ES[] = "Comparaci\xcan con anterior.\n%s\n%s";
+char s_Txt_CookResult_Draw_3_EN[] = "Compared to the last time...\n%s\n%s";
+char s_Txt_CookResult_Draw_4_FR[] = "Conserver l'ancienne recette.";
+char s_Txt_CookResult_Draw_5_FR[] = "Effacer la recette.";
+char s_Txt_CookResult_Draw_4_DE[] = "Altes Rezept behalten.";
+char s_Txt_CookResult_Draw_5_DE[] = "Rezept \xd0" "berschreiben.";
+char s_Txt_CookResult_Draw_4_IT[] = "Tieni la ricetta vecchia.";
+char s_Txt_CookResult_Draw_5_IT[] = "Sovrascrivi la ricetta.";
+char s_Txt_CookResult_Draw_4_ES[] = "Guardar la receta anterior.";
+char s_Txt_CookResult_Draw_5_ES[] = "Sobreescribir la receta.";
+char s_Txt_CookResult_Draw_4_EN[] = "Keep the old recipe.";
+char s_Txt_CookResult_Draw_5_EN[] = "Overwrite the recipe.";
+char s_Txt_CookResult_Draw_6_EN[] = "\x83\x8c\x83V\x83s\x82\xcd\x91O\x82\xcc\x82\xdc\x82\xdc\x82\xc9\x82\xb5\x82\xc6\x82\xad";
+char s_Txt_CookResult_Draw_7_EN[] = "\x83\x8c\x83V\x83s\x82\xf0\x90V\x82\xb5\x82\xad\x8f\x91\x82\xab\x82\xa9\x82\xa6\x82\xe9";
+char s_Txt_CookResult_Draw_6_FR[] = "Recette mise \xbc jour.";
+char s_Txt_CookResult_Draw_6_DE[] = "Rezept aktualisiert!";
+char s_Txt_CookResult_Draw_6_IT[] = "Ricetta aggiornata.";
+char s_Txt_CookResult_Draw_6_ES[] = "Receta actualizada.";
+char s_Txt_CookResult_Draw_8_EN[] = "Updated the recipe.";
+char s_Txt_CookResult_Draw_9_EN[] = "\x83\x8c\x83V\x83s\x82\xf0\x90V\x82\xb5\x82\xad\x8f\x91\x82\xab\x82\xa9\x82\xa6\x82\xbd\x81" "B";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

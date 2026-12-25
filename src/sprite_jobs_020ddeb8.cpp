@@ -7,6 +7,7 @@
 #include "game/FieldEntity.h"
 #include "game/SpriteWork.h"
 #include "game/ListMenu.h"
+#include "game/data_table.h"
 
 /*
  * Item passed by value to Shipment_ShipItem (0x020B7370): built zeroed on the stack, then copied
@@ -1070,3 +1071,20 @@ void SpriteWork_WorkerReloadGfx(SpriteWorker *self, void *scene) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const u16 s_ItemFromFound_0[] = {
+    256,   0, 256,   0,
+};
+extern const S8Table<12> s_SpriteWork_RestTeamAnims = { {
+    0, 0, 5, 5, 5, 7, 7, 7, 7, 7, 0, 0,
+} };
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

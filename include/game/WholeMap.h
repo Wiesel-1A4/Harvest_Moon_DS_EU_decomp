@@ -44,8 +44,8 @@ struct WholeMapPoint {
 struct WholeMapState : MenuTabState {
     int selected;              /* 0x2584: touched area (s_WholeMapAreas index), -1 = none */
     IconSpriteView marker;        /* 0x2588: player position marker */
-    ArrU16Buf<768> bg1;        /* 0x25A4: BG1 screen (from s_BuildPlacement_Construct_FR) */
-    ArrU16Buf<768> bg2;        /* 0x2BB4: BG2 screen (from s_WholeMap_Construct_1, event marks) */
+    ArrU16Buf<768> bg1;        /* 0x25A4: BG1 screen (from s_TabScreen) */
+    ArrU16Buf<768> bg2;        /* 0x2BB4: BG2 screen (from s_WholeMapScreen, event marks) */
 };
 
 #define WHOLEMAP_ASSERT_OFFSET(field, off) \

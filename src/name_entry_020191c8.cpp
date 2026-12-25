@@ -706,3 +706,693 @@ void NameEntry_DeleteChar(NameEntry *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void NameEntry_Dtor(void);
+void NameEntry_DeletingDtor(void);
+void NameEntry_Update(void);
+void NameEntry_Draw(void);
+void State_DefaultDrawMain(void);
+void NameEntry_Load(void);
+void NameEntry_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void MenuState_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+extern u32 s_Txt_NameEntry_Construct_FR_8[];
+extern char s_Txt_NameEntry_Update_IT_140[];
+extern char s_Txt_NameEntry_Update_IT_46[];
+extern char s_Txt_NameEntry_Update_IT_22[];
+extern char s_Txt_NameEntry_Update_IT_144[];
+extern char s_Txt_NameEntry_Update_IT_18[];
+extern char s_Txt_NameEntry_Update_IT_102[];
+extern char s_Txt_NameEntry_Update_IT_48[];
+extern char s_Txt_NameEntry_Update_IT_62[];
+extern char s_Txt_NameEntry_Update_IT_58[];
+extern char s_Txt_NameEntry_Update_IT_70[];
+extern char s_Txt_NameEntry_Update_IT_42[];
+extern char s_Txt_NameEntry_Update_IT_80[];
+extern char s_Txt_NameEntry_Update_IT_100[];
+extern char s_Txt_NameEntry_Update_IT_24[];
+extern char s_Txt_NameEntry_Update_IT_146[];
+extern char s_Txt_NameEntry_Update_IT_40[];
+extern char s_Txt_NameEntry_Update_IT_108[];
+extern char s_Txt_NameEntry_Update_IT_44[];
+extern char s_Txt_NameEntry_Update_IT_132[];
+extern char s_Txt_NameEntry_Update_IT_50[];
+extern char s_Txt_NameEntry_Update_IT_66[];
+extern char s_Txt_NameEntry_Update_IT_166[];
+extern char s_Txt_NameEntry_Update_IT_136[];
+extern char s_Txt_NameEntry_Update_IT_28[];
+extern char s_Txt_NameEntry_Update_IT_74[];
+extern char s_Txt_NameEntry_Update_IT_78[];
+extern char s_Txt_NameEntry_Update_IT_36[];
+extern char s_Txt_NameEntry_Update_IT_38[];
+extern char s_Txt_NameEntry_Update_IT_52[];
+extern char s_Txt_NameEntry_Update_IT_148[];
+extern char s_Txt_NameEntry_Update_IT_90[];
+extern char s_Txt_NameEntry_Update_IT_88[];
+extern char s_Txt_NameEntry_Update_IT_86[];
+extern char s_Txt_NameEntry_Update_IT_84[];
+extern char s_Txt_NameEntry_Update_IT_82[];
+extern char s_Txt_NameEntry_Update_IT_94[];
+extern char s_Txt_NameEntry_Update_1_IT_124[];
+extern char s_Txt_NameEntry_Update_IT_138[];
+extern char s_Txt_NameEntry_Update_1_IT_126[];
+extern char s_Txt_NameEntry_Update_IT_172[];
+extern char s_Txt_NameEntry_Update_IT_106[];
+extern char s_Txt_NameEntry_Update_IT_168[];
+extern char s_Txt_NameEntry_Update_IT_110[];
+extern char s_Txt_NameEntry_Update_IT_60[];
+extern char s_Txt_NameEntry_Update_IT_122[];
+extern char s_Txt_NameEntry_Update_IT_134[];
+extern char s_Txt_NameEntry_Update_IT_170[];
+extern char s_Txt_NameEntry_Update_IT_30[];
+extern char s_Txt_NameEntry_Update_IT_56[];
+extern char s_Txt_NameEntry_Update_1_IT_112[];
+extern char s_Txt_NameEntry_Update_IT_68[];
+extern char s_Txt_NameEntry_Update_IT_64[];
+extern char s_Txt_NameEntry_Update_IT_104[];
+extern char s_Txt_NameEntry_Update_IT_34[];
+extern char s_Txt_NameEntry_Update_IT_72[];
+extern char s_Txt_NameEntry_Construct_0[];
+extern char s_Txt_NameEntry_Update_IT_174[];
+extern char s_Txt_NameEntry_Update_1_IT_128[];
+extern char s_Txt_NameEntry_Update_IT_152[];
+extern char s_Txt_NameEntry_Update_IT_150[];
+extern char s_Txt_NameEntry_Update_IT_20[];
+extern char s_Txt_NameEntry_Update_IT_96[];
+extern char s_Txt_NameEntry_Update_IT_26[];
+extern char s_Txt_NameEntry_Update_IT_92[];
+extern char s_Txt_NameEntry_Update_IT_16[];
+extern char s_Txt_NameEntry_Update_IT_14[];
+extern char s_Txt_NameEntry_Update_IT_12[];
+extern char s_Txt_NameEntry_Update_0[];
+extern char s_Txt_NameEntry_Update_IT_8[];
+extern char s_Txt_NameEntry_Update_IT_6[];
+extern char s_Txt_NameEntry_Update_IT_4[];
+extern char s_Txt_NameEntry_Update_IT_2[];
+extern char s_Txt_NameEntry_Update_IT_0[];
+extern char data_02177b68[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_11[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_0[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_9[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_12[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_10[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_1[];
+extern char s_Txt_NameEntry_Construct_FR_5[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_13[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_8[];
+extern char s_Txt_NameEntry_Construct_ES_5[];
+extern char s_Txt_NameEntry_Construct_FR_0[];
+extern char s_Txt_NameEntry_Construct_FR_1[];
+extern char s_Txt_NameEntry_Construct_FR_2[];
+extern char s_Txt_NameEntry_Construct_FR_3[];
+extern char s_Txt_NameEntry_Construct_FR_4[];
+extern char s_Txt_NameEntry_Construct_FR_6[];
+extern char s_Txt_NameEntry_Construct_FR_7[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_2[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_3[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_5[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_6[];
+extern char s_Txt_StateMachine_PostMenu4_1_2_7[];
+#pragma explicit_zero_data on
+extern const u32 s_NameEntry_Update_EN[] = {
+    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+extern const char *const s_NameEntry_Construct_FR[] = {
+                  s_Txt_NameEntry_Construct_FR_0,               s_Txt_NameEntry_Construct_FR_1,
+                  s_Txt_NameEntry_Construct_FR_2,               s_Txt_NameEntry_Construct_FR_3,
+                  s_Txt_NameEntry_Construct_FR_4,               s_Txt_NameEntry_Construct_FR_5,
+                  s_Txt_NameEntry_Construct_FR_6,               s_Txt_NameEntry_Construct_FR_7,
+    (const char *)s_Txt_NameEntry_Construct_FR_8, (const char *)s_Txt_NameEntry_Construct_FR_8,
+    (const char *)s_Txt_NameEntry_Construct_FR_8,
+};
+extern const char *const s_NameEntry_Construct_DE[] = {
+                  s_Txt_NameEntry_Construct_FR_0,               s_Txt_NameEntry_Construct_FR_1,
+                  s_Txt_NameEntry_Construct_FR_2,               s_Txt_NameEntry_Construct_FR_3,
+                  s_Txt_NameEntry_Construct_FR_4,               s_Txt_NameEntry_Construct_FR_5,
+                  s_Txt_NameEntry_Construct_FR_6,               s_Txt_NameEntry_Construct_FR_7,
+    (const char *)s_Txt_NameEntry_Construct_FR_8, (const char *)s_Txt_NameEntry_Construct_FR_8,
+    (const char *)s_Txt_NameEntry_Construct_FR_8,
+};
+extern const char *const s_NameEntry_Construct_IT[] = {
+                  s_Txt_NameEntry_Construct_FR_0,               s_Txt_NameEntry_Construct_FR_1,
+                  s_Txt_NameEntry_Construct_FR_2,               s_Txt_NameEntry_Construct_FR_3,
+                  s_Txt_NameEntry_Construct_FR_4,               s_Txt_NameEntry_Construct_FR_5,
+                  s_Txt_NameEntry_Construct_FR_6,               s_Txt_NameEntry_Construct_FR_7,
+    (const char *)s_Txt_NameEntry_Construct_FR_8, (const char *)s_Txt_NameEntry_Construct_FR_8,
+    (const char *)s_Txt_NameEntry_Construct_FR_8,
+};
+extern const char *const s_NameEntry_Construct_ES[] = {
+                  s_Txt_NameEntry_Construct_FR_0,               s_Txt_NameEntry_Construct_FR_1,
+                  s_Txt_NameEntry_Construct_FR_2,               s_Txt_NameEntry_Construct_FR_3,
+                  s_Txt_NameEntry_Construct_FR_4,               s_Txt_NameEntry_Construct_ES_5,
+                  s_Txt_NameEntry_Construct_FR_6,               s_Txt_NameEntry_Construct_FR_7,
+    (const char *)s_Txt_NameEntry_Construct_FR_8, (const char *)s_Txt_NameEntry_Construct_FR_8,
+    (const char *)s_Txt_NameEntry_Construct_FR_8,
+};
+extern const char *const s_NameEntry_Construct_EN[] = {
+                  s_Txt_NameEntry_Construct_FR_0,               s_Txt_NameEntry_Construct_FR_1,
+                  s_Txt_NameEntry_Construct_FR_2,               s_Txt_NameEntry_Construct_FR_3,
+                  s_Txt_NameEntry_Construct_FR_4,               s_Txt_NameEntry_Construct_FR_5,
+                  s_Txt_NameEntry_Construct_FR_6,               s_Txt_NameEntry_Construct_FR_7,
+    (const char *)s_Txt_NameEntry_Construct_FR_8, (const char *)s_Txt_NameEntry_Construct_FR_8,
+    (const char *)s_Txt_NameEntry_Construct_FR_8,
+};
+extern void *const s_NameEntry_Update_IT[] = {
+    (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_2,
+    (void *)s_Txt_NameEntry_Update_IT_2, (void *)s_Txt_NameEntry_Update_IT_4, (void *)s_Txt_NameEntry_Update_IT_4,
+    (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_8,
+    (void *)s_Txt_NameEntry_Update_IT_8, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_14,
+    (void *)s_Txt_NameEntry_Update_IT_14, (void *)s_Txt_NameEntry_Update_IT_16, (void *)s_Txt_NameEntry_Update_IT_16,
+    (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_20,
+    (void *)s_Txt_NameEntry_Update_IT_20, (void *)s_Txt_NameEntry_Update_IT_22, (void *)s_Txt_NameEntry_Update_IT_22,
+    (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_26,
+    (void *)s_Txt_NameEntry_Update_IT_26, (void *)s_Txt_NameEntry_Update_IT_28, (void *)s_Txt_NameEntry_Update_IT_28,
+    (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_34, (void *)s_Txt_NameEntry_Update_IT_34,
+    (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_38,
+    (void *)s_Txt_NameEntry_Update_IT_38, (void *)s_Txt_NameEntry_Update_IT_40, (void *)s_Txt_NameEntry_Update_IT_40,
+    (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_44,
+    (void *)s_Txt_NameEntry_Update_IT_44, (void *)s_Txt_NameEntry_Update_IT_46, (void *)s_Txt_NameEntry_Update_IT_46,
+    (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_50,
+    (void *)s_Txt_NameEntry_Update_IT_50, (void *)s_Txt_NameEntry_Update_IT_52, (void *)s_Txt_NameEntry_Update_IT_52,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_56,
+    (void *)s_Txt_NameEntry_Update_IT_56, (void *)s_Txt_NameEntry_Update_IT_58, (void *)s_Txt_NameEntry_Update_IT_58,
+    (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_62,
+    (void *)s_Txt_NameEntry_Update_IT_62, (void *)s_Txt_NameEntry_Update_IT_64, (void *)s_Txt_NameEntry_Update_IT_64,
+    (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_68,
+    (void *)s_Txt_NameEntry_Update_IT_68, (void *)s_Txt_NameEntry_Update_IT_70, (void *)s_Txt_NameEntry_Update_IT_70,
+    (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_74,
+    (void *)s_Txt_NameEntry_Update_IT_74, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_80,
+    (void *)s_Txt_NameEntry_Update_IT_80, (void *)s_Txt_NameEntry_Update_IT_82, (void *)s_Txt_NameEntry_Update_IT_82,
+    (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_86,
+    (void *)s_Txt_NameEntry_Update_IT_86, (void *)s_Txt_NameEntry_Update_IT_88, (void *)s_Txt_NameEntry_Update_IT_88,
+    (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_92,
+    (void *)s_Txt_NameEntry_Update_IT_92, (void *)s_Txt_NameEntry_Update_IT_94, (void *)s_Txt_NameEntry_Update_IT_94,
+    (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_100, (void *)s_Txt_NameEntry_Update_IT_100,
+    (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_104,
+    (void *)s_Txt_NameEntry_Update_IT_104, (void *)s_Txt_NameEntry_Update_IT_106, (void *)s_Txt_NameEntry_Update_IT_106,
+    (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_110,
+    (void *)s_Txt_NameEntry_Update_IT_110, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_122,
+    (void *)s_Txt_NameEntry_Update_IT_122, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_134,
+    (void *)s_Txt_NameEntry_Update_IT_134, (void *)s_Txt_NameEntry_Update_IT_136, (void *)s_Txt_NameEntry_Update_IT_136,
+    (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_140,
+    (void *)s_Txt_NameEntry_Update_IT_140, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_146,
+    (void *)s_Txt_NameEntry_Update_IT_146, (void *)s_Txt_NameEntry_Update_IT_148, (void *)s_Txt_NameEntry_Update_IT_148,
+    (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_152,
+    (void *)s_Txt_NameEntry_Update_IT_152, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_166, (void *)s_Txt_NameEntry_Update_IT_166,
+    (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_170,
+    (void *)s_Txt_NameEntry_Update_IT_170, (void *)s_Txt_NameEntry_Update_IT_172, (void *)s_Txt_NameEntry_Update_IT_172,
+    (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+};
+extern void *const s_NameEntry_Update_FR[] = {
+    (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_2,
+    (void *)s_Txt_NameEntry_Update_IT_2, (void *)s_Txt_NameEntry_Update_IT_4, (void *)s_Txt_NameEntry_Update_IT_4,
+    (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_8,
+    (void *)s_Txt_NameEntry_Update_IT_8, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_14,
+    (void *)s_Txt_NameEntry_Update_IT_14, (void *)s_Txt_NameEntry_Update_IT_16, (void *)s_Txt_NameEntry_Update_IT_16,
+    (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_20,
+    (void *)s_Txt_NameEntry_Update_IT_20, (void *)s_Txt_NameEntry_Update_IT_22, (void *)s_Txt_NameEntry_Update_IT_22,
+    (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_26,
+    (void *)s_Txt_NameEntry_Update_IT_26, (void *)s_Txt_NameEntry_Update_IT_28, (void *)s_Txt_NameEntry_Update_IT_28,
+    (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_34, (void *)s_Txt_NameEntry_Update_IT_34,
+    (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_38,
+    (void *)s_Txt_NameEntry_Update_IT_38, (void *)s_Txt_NameEntry_Update_IT_40, (void *)s_Txt_NameEntry_Update_IT_40,
+    (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_44,
+    (void *)s_Txt_NameEntry_Update_IT_44, (void *)s_Txt_NameEntry_Update_IT_46, (void *)s_Txt_NameEntry_Update_IT_46,
+    (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_50,
+    (void *)s_Txt_NameEntry_Update_IT_50, (void *)s_Txt_NameEntry_Update_IT_52, (void *)s_Txt_NameEntry_Update_IT_52,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_56,
+    (void *)s_Txt_NameEntry_Update_IT_56, (void *)s_Txt_NameEntry_Update_IT_58, (void *)s_Txt_NameEntry_Update_IT_58,
+    (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_62,
+    (void *)s_Txt_NameEntry_Update_IT_62, (void *)s_Txt_NameEntry_Update_IT_64, (void *)s_Txt_NameEntry_Update_IT_64,
+    (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_68,
+    (void *)s_Txt_NameEntry_Update_IT_68, (void *)s_Txt_NameEntry_Update_IT_70, (void *)s_Txt_NameEntry_Update_IT_70,
+    (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_74,
+    (void *)s_Txt_NameEntry_Update_IT_74, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_80,
+    (void *)s_Txt_NameEntry_Update_IT_80, (void *)s_Txt_NameEntry_Update_IT_82, (void *)s_Txt_NameEntry_Update_IT_82,
+    (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_86,
+    (void *)s_Txt_NameEntry_Update_IT_86, (void *)s_Txt_NameEntry_Update_IT_88, (void *)s_Txt_NameEntry_Update_IT_88,
+    (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_92,
+    (void *)s_Txt_NameEntry_Update_IT_92, (void *)s_Txt_NameEntry_Update_IT_94, (void *)s_Txt_NameEntry_Update_IT_94,
+    (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_100, (void *)s_Txt_NameEntry_Update_IT_100,
+    (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_104,
+    (void *)s_Txt_NameEntry_Update_IT_104, (void *)s_Txt_NameEntry_Update_IT_106, (void *)s_Txt_NameEntry_Update_IT_106,
+    (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_110,
+    (void *)s_Txt_NameEntry_Update_IT_110, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_122,
+    (void *)s_Txt_NameEntry_Update_IT_122, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_134,
+    (void *)s_Txt_NameEntry_Update_IT_134, (void *)s_Txt_NameEntry_Update_IT_136, (void *)s_Txt_NameEntry_Update_IT_136,
+    (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_140,
+    (void *)s_Txt_NameEntry_Update_IT_140, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_146,
+    (void *)s_Txt_NameEntry_Update_IT_146, (void *)s_Txt_NameEntry_Update_IT_148, (void *)s_Txt_NameEntry_Update_IT_148,
+    (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_152,
+    (void *)s_Txt_NameEntry_Update_IT_152, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_166, (void *)s_Txt_NameEntry_Update_IT_166,
+    (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_170,
+    (void *)s_Txt_NameEntry_Update_IT_170, (void *)s_Txt_NameEntry_Update_IT_172, (void *)s_Txt_NameEntry_Update_IT_172,
+    (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+};
+extern void *const s_NameEntry_Update_DE[] = {
+    (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_2,
+    (void *)s_Txt_NameEntry_Update_IT_2, (void *)s_Txt_NameEntry_Update_IT_4, (void *)s_Txt_NameEntry_Update_IT_4,
+    (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_8,
+    (void *)s_Txt_NameEntry_Update_IT_8, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_14,
+    (void *)s_Txt_NameEntry_Update_IT_14, (void *)s_Txt_NameEntry_Update_IT_16, (void *)s_Txt_NameEntry_Update_IT_16,
+    (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_20,
+    (void *)s_Txt_NameEntry_Update_IT_20, (void *)s_Txt_NameEntry_Update_IT_22, (void *)s_Txt_NameEntry_Update_IT_22,
+    (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_26,
+    (void *)s_Txt_NameEntry_Update_IT_26, (void *)s_Txt_NameEntry_Update_IT_28, (void *)s_Txt_NameEntry_Update_IT_28,
+    (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_34, (void *)s_Txt_NameEntry_Update_IT_34,
+    (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_38,
+    (void *)s_Txt_NameEntry_Update_IT_38, (void *)s_Txt_NameEntry_Update_IT_40, (void *)s_Txt_NameEntry_Update_IT_40,
+    (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_44,
+    (void *)s_Txt_NameEntry_Update_IT_44, (void *)s_Txt_NameEntry_Update_IT_46, (void *)s_Txt_NameEntry_Update_IT_46,
+    (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_50,
+    (void *)s_Txt_NameEntry_Update_IT_50, (void *)s_Txt_NameEntry_Update_IT_52, (void *)s_Txt_NameEntry_Update_IT_52,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_56,
+    (void *)s_Txt_NameEntry_Update_IT_56, (void *)s_Txt_NameEntry_Update_IT_58, (void *)s_Txt_NameEntry_Update_IT_58,
+    (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_62,
+    (void *)s_Txt_NameEntry_Update_IT_62, (void *)s_Txt_NameEntry_Update_IT_64, (void *)s_Txt_NameEntry_Update_IT_64,
+    (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_68,
+    (void *)s_Txt_NameEntry_Update_IT_68, (void *)s_Txt_NameEntry_Update_IT_70, (void *)s_Txt_NameEntry_Update_IT_70,
+    (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_74,
+    (void *)s_Txt_NameEntry_Update_IT_74, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_80,
+    (void *)s_Txt_NameEntry_Update_IT_80, (void *)s_Txt_NameEntry_Update_IT_82, (void *)s_Txt_NameEntry_Update_IT_82,
+    (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_86,
+    (void *)s_Txt_NameEntry_Update_IT_86, (void *)s_Txt_NameEntry_Update_IT_88, (void *)s_Txt_NameEntry_Update_IT_88,
+    (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_92,
+    (void *)s_Txt_NameEntry_Update_IT_92, (void *)s_Txt_NameEntry_Update_IT_94, (void *)s_Txt_NameEntry_Update_IT_94,
+    (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_100, (void *)s_Txt_NameEntry_Update_IT_100,
+    (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_104,
+    (void *)s_Txt_NameEntry_Update_IT_104, (void *)s_Txt_NameEntry_Update_IT_106, (void *)s_Txt_NameEntry_Update_IT_106,
+    (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_110,
+    (void *)s_Txt_NameEntry_Update_IT_110, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_122,
+    (void *)s_Txt_NameEntry_Update_IT_122, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_134,
+    (void *)s_Txt_NameEntry_Update_IT_134, (void *)s_Txt_NameEntry_Update_IT_136, (void *)s_Txt_NameEntry_Update_IT_136,
+    (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_140,
+    (void *)s_Txt_NameEntry_Update_IT_140, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_146,
+    (void *)s_Txt_NameEntry_Update_IT_146, (void *)s_Txt_NameEntry_Update_IT_148, (void *)s_Txt_NameEntry_Update_IT_148,
+    (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_152,
+    (void *)s_Txt_NameEntry_Update_IT_152, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_166, (void *)s_Txt_NameEntry_Update_IT_166,
+    (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_170,
+    (void *)s_Txt_NameEntry_Update_IT_170, (void *)s_Txt_NameEntry_Update_IT_172, (void *)s_Txt_NameEntry_Update_IT_172,
+    (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+};
+extern void *const s_NameEntry_Update_1_IT[] = {
+    (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_2,
+    (void *)s_Txt_NameEntry_Update_IT_2, (void *)s_Txt_NameEntry_Update_IT_4, (void *)s_Txt_NameEntry_Update_IT_4,
+    (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_8,
+    (void *)s_Txt_NameEntry_Update_IT_8, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_14,
+    (void *)s_Txt_NameEntry_Update_IT_14, (void *)s_Txt_NameEntry_Update_IT_16, (void *)s_Txt_NameEntry_Update_IT_16,
+    (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_20,
+    (void *)s_Txt_NameEntry_Update_IT_20, (void *)s_Txt_NameEntry_Update_IT_22, (void *)s_Txt_NameEntry_Update_IT_22,
+    (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_26,
+    (void *)s_Txt_NameEntry_Update_IT_26, (void *)s_Txt_NameEntry_Update_IT_28, (void *)s_Txt_NameEntry_Update_IT_28,
+    (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_34, (void *)s_Txt_NameEntry_Update_IT_34,
+    (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_38,
+    (void *)s_Txt_NameEntry_Update_IT_38, (void *)s_Txt_NameEntry_Update_IT_40, (void *)s_Txt_NameEntry_Update_IT_40,
+    (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_44,
+    (void *)s_Txt_NameEntry_Update_IT_44, (void *)s_Txt_NameEntry_Update_IT_46, (void *)s_Txt_NameEntry_Update_IT_46,
+    (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_50,
+    (void *)s_Txt_NameEntry_Update_IT_50, (void *)s_Txt_NameEntry_Update_IT_52, (void *)s_Txt_NameEntry_Update_IT_52,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_56,
+    (void *)s_Txt_NameEntry_Update_IT_56, (void *)s_Txt_NameEntry_Update_IT_58, (void *)s_Txt_NameEntry_Update_IT_58,
+    (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_62,
+    (void *)s_Txt_NameEntry_Update_IT_62, (void *)s_Txt_NameEntry_Update_IT_64, (void *)s_Txt_NameEntry_Update_IT_64,
+    (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_68,
+    (void *)s_Txt_NameEntry_Update_IT_68, (void *)s_Txt_NameEntry_Update_IT_70, (void *)s_Txt_NameEntry_Update_IT_70,
+    (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_74,
+    (void *)s_Txt_NameEntry_Update_IT_74, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_80,
+    (void *)s_Txt_NameEntry_Update_IT_80, (void *)s_Txt_NameEntry_Update_IT_82, (void *)s_Txt_NameEntry_Update_IT_82,
+    (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_86,
+    (void *)s_Txt_NameEntry_Update_IT_86, (void *)s_Txt_NameEntry_Update_IT_88, (void *)s_Txt_NameEntry_Update_IT_88,
+    (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_92,
+    (void *)s_Txt_NameEntry_Update_IT_92, (void *)s_Txt_NameEntry_Update_IT_94, (void *)s_Txt_NameEntry_Update_IT_94,
+    (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_100, (void *)s_Txt_NameEntry_Update_IT_100,
+    (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_104,
+    (void *)s_Txt_NameEntry_Update_IT_104, (void *)s_Txt_NameEntry_Update_IT_106, (void *)s_Txt_NameEntry_Update_IT_106,
+    (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_110,
+    (void *)s_Txt_NameEntry_Update_IT_110, (void *)s_Txt_NameEntry_Update_1_IT_112, (void *)s_Txt_NameEntry_Update_1_IT_112,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_122,
+    (void *)s_Txt_NameEntry_Update_IT_122, (void *)s_Txt_NameEntry_Update_1_IT_124, (void *)s_Txt_NameEntry_Update_1_IT_124,
+    (void *)s_Txt_NameEntry_Update_1_IT_126, (void *)s_Txt_NameEntry_Update_1_IT_126, (void *)s_Txt_NameEntry_Update_1_IT_128,
+    (void *)s_Txt_NameEntry_Update_1_IT_128, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_134,
+    (void *)s_Txt_NameEntry_Update_IT_134, (void *)s_Txt_NameEntry_Update_IT_136, (void *)s_Txt_NameEntry_Update_IT_136,
+    (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_140,
+    (void *)s_Txt_NameEntry_Update_IT_140, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_146,
+    (void *)s_Txt_NameEntry_Update_IT_146, (void *)s_Txt_NameEntry_Update_IT_148, (void *)s_Txt_NameEntry_Update_IT_148,
+    (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_152,
+    (void *)s_Txt_NameEntry_Update_IT_152, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_166, (void *)s_Txt_NameEntry_Update_IT_166,
+    (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_170,
+    (void *)s_Txt_NameEntry_Update_IT_170, (void *)s_Txt_NameEntry_Update_IT_172, (void *)s_Txt_NameEntry_Update_IT_172,
+    (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+};
+extern void *const s_NameEntry_Update_1_EN[] = {
+    (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_0, (void *)s_Txt_NameEntry_Update_IT_2,
+    (void *)s_Txt_NameEntry_Update_IT_2, (void *)s_Txt_NameEntry_Update_IT_4, (void *)s_Txt_NameEntry_Update_IT_4,
+    (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_6, (void *)s_Txt_NameEntry_Update_IT_8,
+    (void *)s_Txt_NameEntry_Update_IT_8, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_12, (void *)s_Txt_NameEntry_Update_IT_14,
+    (void *)s_Txt_NameEntry_Update_IT_14, (void *)s_Txt_NameEntry_Update_IT_16, (void *)s_Txt_NameEntry_Update_IT_16,
+    (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_18, (void *)s_Txt_NameEntry_Update_IT_20,
+    (void *)s_Txt_NameEntry_Update_IT_20, (void *)s_Txt_NameEntry_Update_IT_22, (void *)s_Txt_NameEntry_Update_IT_22,
+    (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_24, (void *)s_Txt_NameEntry_Update_IT_26,
+    (void *)s_Txt_NameEntry_Update_IT_26, (void *)s_Txt_NameEntry_Update_IT_28, (void *)s_Txt_NameEntry_Update_IT_28,
+    (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_IT_30, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_34, (void *)s_Txt_NameEntry_Update_IT_34,
+    (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_36, (void *)s_Txt_NameEntry_Update_IT_38,
+    (void *)s_Txt_NameEntry_Update_IT_38, (void *)s_Txt_NameEntry_Update_IT_40, (void *)s_Txt_NameEntry_Update_IT_40,
+    (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_42, (void *)s_Txt_NameEntry_Update_IT_44,
+    (void *)s_Txt_NameEntry_Update_IT_44, (void *)s_Txt_NameEntry_Update_IT_46, (void *)s_Txt_NameEntry_Update_IT_46,
+    (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_48, (void *)s_Txt_NameEntry_Update_IT_50,
+    (void *)s_Txt_NameEntry_Update_IT_50, (void *)s_Txt_NameEntry_Update_IT_52, (void *)s_Txt_NameEntry_Update_IT_52,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_56,
+    (void *)s_Txt_NameEntry_Update_IT_56, (void *)s_Txt_NameEntry_Update_IT_58, (void *)s_Txt_NameEntry_Update_IT_58,
+    (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_60, (void *)s_Txt_NameEntry_Update_IT_62,
+    (void *)s_Txt_NameEntry_Update_IT_62, (void *)s_Txt_NameEntry_Update_IT_64, (void *)s_Txt_NameEntry_Update_IT_64,
+    (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_66, (void *)s_Txt_NameEntry_Update_IT_68,
+    (void *)s_Txt_NameEntry_Update_IT_68, (void *)s_Txt_NameEntry_Update_IT_70, (void *)s_Txt_NameEntry_Update_IT_70,
+    (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_72, (void *)s_Txt_NameEntry_Update_IT_74,
+    (void *)s_Txt_NameEntry_Update_IT_74, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_78, (void *)s_Txt_NameEntry_Update_IT_80,
+    (void *)s_Txt_NameEntry_Update_IT_80, (void *)s_Txt_NameEntry_Update_IT_82, (void *)s_Txt_NameEntry_Update_IT_82,
+    (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_84, (void *)s_Txt_NameEntry_Update_IT_86,
+    (void *)s_Txt_NameEntry_Update_IT_86, (void *)s_Txt_NameEntry_Update_IT_88, (void *)s_Txt_NameEntry_Update_IT_88,
+    (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_90, (void *)s_Txt_NameEntry_Update_IT_92,
+    (void *)s_Txt_NameEntry_Update_IT_92, (void *)s_Txt_NameEntry_Update_IT_94, (void *)s_Txt_NameEntry_Update_IT_94,
+    (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_IT_96, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_100, (void *)s_Txt_NameEntry_Update_IT_100,
+    (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_102, (void *)s_Txt_NameEntry_Update_IT_104,
+    (void *)s_Txt_NameEntry_Update_IT_104, (void *)s_Txt_NameEntry_Update_IT_106, (void *)s_Txt_NameEntry_Update_IT_106,
+    (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_108, (void *)s_Txt_NameEntry_Update_IT_110,
+    (void *)s_Txt_NameEntry_Update_IT_110, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_122,
+    (void *)s_Txt_NameEntry_Update_IT_122, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_132, (void *)s_Txt_NameEntry_Update_IT_134,
+    (void *)s_Txt_NameEntry_Update_IT_134, (void *)s_Txt_NameEntry_Update_IT_136, (void *)s_Txt_NameEntry_Update_IT_136,
+    (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_138, (void *)s_Txt_NameEntry_Update_IT_140,
+    (void *)s_Txt_NameEntry_Update_IT_140, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_144, (void *)s_Txt_NameEntry_Update_IT_146,
+    (void *)s_Txt_NameEntry_Update_IT_146, (void *)s_Txt_NameEntry_Update_IT_148, (void *)s_Txt_NameEntry_Update_IT_148,
+    (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_150, (void *)s_Txt_NameEntry_Update_IT_152,
+    (void *)s_Txt_NameEntry_Update_IT_152, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_IT_166, (void *)s_Txt_NameEntry_Update_IT_166,
+    (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_168, (void *)s_Txt_NameEntry_Update_IT_170,
+    (void *)s_Txt_NameEntry_Update_IT_170, (void *)s_Txt_NameEntry_Update_IT_172, (void *)s_Txt_NameEntry_Update_IT_172,
+    (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_IT_174, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+    (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0, (void *)s_Txt_NameEntry_Update_0,
+};
+u32 s_Txt_NameEntry_Construct_FR_8[] = {
+    0x00000000,
+};
+void *s_StateMachine_PostMenu4_1[] = {
+    (void *)0xffff0000, (void *)0x2, (void *)s_Txt_StateMachine_PostMenu4_1_2_0,
+    (void *)s_Txt_StateMachine_PostMenu4_1_2_1, (void *)s_Txt_StateMachine_PostMenu4_1_2_2, (void *)s_Txt_StateMachine_PostMenu4_1_2_3,
+    (void *)s_Txt_StateMachine_PostMenu4_1_2_2, (void *)s_Txt_StateMachine_PostMenu4_1_2_5, (void *)s_Txt_StateMachine_PostMenu4_1_2_6,
+    (void *)s_Txt_StateMachine_PostMenu4_1_2_7, (void *)s_Txt_StateMachine_PostMenu4_1_2_8, (void *)s_Txt_StateMachine_PostMenu4_1_2_9,
+    (void *)s_Txt_StateMachine_PostMenu4_1_2_10, (void *)s_Txt_StateMachine_PostMenu4_1_2_11, (void *)s_Txt_StateMachine_PostMenu4_1_2_12,
+    (void *)s_Txt_StateMachine_PostMenu4_1_2_13, (void *)s_Txt_NameEntry_Construct_0, (void *)data_02177b68,
+    NULL, (void *)0x4,
+};
+char *s_NameEntry_Construct_0[] = {
+    s_Txt_NameEntry_Construct_0, s_Txt_NameEntry_Construct_0, s_Txt_NameEntry_Construct_0,
+    s_Txt_NameEntry_Construct_0, s_Txt_NameEntry_Construct_0, s_Txt_NameEntry_Construct_0,
+                  data_02177b68,               data_02177b68,               data_02177b68,
+                  data_02177b68,               data_02177b68,               data_02177b68,
+                           NULL,                        NULL,
+};
+void *vtbl_NameEntry[] = {
+    (void *)NameEntry_Dtor, (void *)NameEntry_DeletingDtor, (void *)NameEntry_Update,
+    (void *)NameEntry_Draw, (void *)State_DefaultDrawMain, (void *)NameEntry_Load,
+    (void *)NameEntry_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)MenuState_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev,
+    NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
+    (void *)_ZN11UiTouchBaseD0Ev, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_NameEntry_Update_IT_140[] = "!";
+char s_Txt_NameEntry_Update_IT_46[] = "L";
+char s_Txt_NameEntry_Update_IT_22[] = "F";
+char s_Txt_NameEntry_Update_IT_144[] = "0";
+char s_Txt_NameEntry_Update_IT_18[] = "d";
+char s_Txt_NameEntry_Update_IT_102[] = "v";
+char s_Txt_NameEntry_Update_IT_48[] = "M";
+char s_Txt_NameEntry_Update_IT_62[] = "n";
+char s_Txt_NameEntry_Update_IT_58[] = "l";
+char s_Txt_NameEntry_Update_IT_70[] = "R";
+char s_Txt_NameEntry_Update_IT_42[] = "j";
+char s_Txt_NameEntry_Update_IT_80[] = "q";
+char s_Txt_NameEntry_Update_IT_100[] = "u";
+char s_Txt_NameEntry_Update_IT_24[] = "G";
+char s_Txt_NameEntry_Update_IT_146[] = "1";
+char s_Txt_NameEntry_Update_IT_40[] = "i";
+char s_Txt_NameEntry_Update_IT_108[] = "y";
+char s_Txt_NameEntry_Update_IT_44[] = "K";
+char s_Txt_NameEntry_Update_IT_132[] = ",";
+char s_Txt_NameEntry_Update_IT_50[] = "N";
+char s_Txt_NameEntry_Update_IT_66[] = "P";
+char s_Txt_NameEntry_Update_IT_166[] = "5";
+char s_Txt_NameEntry_Update_IT_136[] = "-";
+char s_Txt_NameEntry_Update_IT_28[] = "I";
+char s_Txt_NameEntry_Update_IT_74[] = "T";
+char s_Txt_NameEntry_Update_IT_78[] = "p";
+char s_Txt_NameEntry_Update_IT_36[] = "g";
+char s_Txt_NameEntry_Update_IT_38[] = "h";
+char s_Txt_NameEntry_Update_IT_52[] = "O";
+char s_Txt_NameEntry_Update_IT_148[] = "2";
+char s_Txt_NameEntry_Update_IT_90[] = "V";
+char s_Txt_NameEntry_Update_IT_88[] = "U";
+char s_Txt_NameEntry_Update_IT_86[] = "t";
+char s_Txt_NameEntry_Update_IT_84[] = "s";
+char s_Txt_NameEntry_Update_IT_82[] = "r";
+char s_Txt_NameEntry_Update_IT_94[] = "X";
+char s_Txt_NameEntry_Update_1_IT_124[] = "\xc8";
+char s_Txt_NameEntry_Update_IT_138[] = "?";
+char s_Txt_NameEntry_Update_1_IT_126[] = "\xd4";
+char s_Txt_NameEntry_Update_IT_172[] = "8";
+char s_Txt_NameEntry_Update_IT_106[] = "x";
+char s_Txt_NameEntry_Update_IT_168[] = "6";
+char s_Txt_NameEntry_Update_IT_110[] = "Z";
+char s_Txt_NameEntry_Update_IT_60[] = "m";
+char s_Txt_NameEntry_Update_IT_122[] = "z";
+char s_Txt_NameEntry_Update_IT_134[] = ".";
+char s_Txt_NameEntry_Update_IT_170[] = "7";
+char s_Txt_NameEntry_Update_IT_30[] = "J";
+char s_Txt_NameEntry_Update_IT_56[] = "k";
+char s_Txt_NameEntry_Update_1_IT_112[] = "\xb2";
+char s_Txt_NameEntry_Update_IT_68[] = "Q";
+char s_Txt_NameEntry_Update_IT_64[] = "o";
+char s_Txt_NameEntry_Update_IT_104[] = "w";
+char s_Txt_NameEntry_Update_IT_34[] = "f";
+char s_Txt_NameEntry_Update_IT_72[] = "S";
+char s_Txt_NameEntry_Construct_0[] = "_";
+char s_Txt_NameEntry_Update_IT_174[] = "9";
+char s_Txt_NameEntry_Update_1_IT_128[] = "\xd3";
+char s_Txt_NameEntry_Update_IT_152[] = "4";
+char s_Txt_NameEntry_Update_IT_150[] = "3";
+char s_Txt_NameEntry_Update_IT_20[] = "e";
+char s_Txt_NameEntry_Update_IT_96[] = "Y";
+char s_Txt_NameEntry_Update_IT_26[] = "H";
+char s_Txt_NameEntry_Update_IT_92[] = "W";
+char s_Txt_NameEntry_Update_IT_16[] = "c";
+char s_Txt_NameEntry_Update_IT_14[] = "b";
+char s_Txt_NameEntry_Update_IT_12[] = "a";
+char s_Txt_NameEntry_Update_0[] = " ";
+char s_Txt_NameEntry_Update_IT_8[] = "E";
+char s_Txt_NameEntry_Update_IT_6[] = "D";
+char s_Txt_NameEntry_Update_IT_4[] = "C";
+char s_Txt_NameEntry_Update_IT_2[] = "B";
+char s_Txt_NameEntry_Update_IT_0[] = "A";
+char data_02177b68[] = "\x81Q";
+char s_Txt_StateMachine_PostMenu4_1_2_11[] = "\"?";
+char s_Txt_StateMachine_PostMenu4_1_2_0[] = "      ";
+char s_Txt_StateMachine_PostMenu4_1_2_9[] = "\" O.K.?";
+char s_Txt_StateMachine_PostMenu4_1_2_12[] = "\" okay?";
+char s_Txt_StateMachine_PostMenu4_1_2_10[] = "\" va bene?";
+char s_Txt_StateMachine_PostMenu4_1_2_1[] = "\x81@\x81@\x81@\x81@\x81@\x81@";
+char s_Txt_NameEntry_Construct_FR_5[] = "Z           z";
+char s_Txt_StateMachine_PostMenu4_1_2_13[] = "\x81v\x82\xc5\x82\xa2\x82\xa2\x82\xc5\x82\xb7\x82\xa9\x81H";
+char s_Txt_StateMachine_PostMenu4_1_2_8[] = "\", c'est correct ?";
+char s_Txt_NameEntry_Construct_ES_5[] = "Z \xb2         z \xc8 \xd4 \xd3";
+char s_Txt_NameEntry_Construct_FR_0[] = "A B C D E   a b c d e";
+char s_Txt_NameEntry_Construct_FR_1[] = "F G H I J   f g h i j";
+char s_Txt_NameEntry_Construct_FR_2[] = "K L M N O   k l m n o";
+char s_Txt_NameEntry_Construct_FR_3[] = "P Q R S T   p q r s t";
+char s_Txt_NameEntry_Construct_FR_4[] = "U V W X Y   u v w x y";
+char s_Txt_NameEntry_Construct_FR_6[] = ", . - ? !   0 1 2 3 4";
+char s_Txt_NameEntry_Construct_FR_7[] = "            5 6 7 8 9";
+char s_Txt_StateMachine_PostMenu4_1_2_2[] = "\"                            ";
+char s_Txt_StateMachine_PostMenu4_1_2_3[] = "Ist der Name \"               ";
+char s_Txt_StateMachine_PostMenu4_1_2_5[] = "\xd3" "Est\xbd bien \"                 ";
+char s_Txt_StateMachine_PostMenu4_1_2_6[] = "Is \"                         ";
+char s_Txt_StateMachine_PostMenu4_1_2_7[] = "\x81u\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x81@";
+char s_Fmt_NameEntry_Construct_0[] = "%s";
+char s_Txt_NameEntry_Update_1[] = "";
+char s_Txt_NameEntry_Update_EN[] = "No";
+char s_Txt_NameEntry_Update_1_EN[] = "Yes";
+char s_Txt_NameEntry_Update_FR[] = "Non";
+char s_Txt_NameEntry_Update_1_FR[] = "Oui";
+char s_Txt_NameEntry_Update_DE[] = "Nein";
+char s_Txt_NameEntry_Update_1_DE[] = "Ja";
+char s_Txt_NameEntry_Update_IT[] = "S\xc4";
+char s_Txt_NameEntry_Update_ES[] = "No.";
+char s_Txt_NameEntry_Update_1_ES[] = "S\xc5.";
+char s_Txt_NameEntry_Update_2_ES[] = "\x82\xa2\x82\xa2\x82\xa6";
+char s_Txt_NameEntry_Update_3_ES[] = "\x82\xcd\x82\xa2";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

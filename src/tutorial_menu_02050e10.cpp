@@ -61,8 +61,8 @@ extern char s_AnimalTutorialMenu_Construct_1[];
 extern u32 g_VramFreeOffset;
 extern GameData *g_GameData;
 extern const char *const s_AnimalTutorialMenu_Construct_0[];  /* 9 texts per language */
-extern char s_TalkState_Construct_1[];
-extern char s_WindowMode1_Construct_0[];
+extern char s_TextBoxScreen[];
+extern char s_WindowMode1Cells[];
 int Sound_PlaySeq(int se, int a1);
 int MenuState_Update(void *self, GameScene *scene);
 void TextWindow_Update(void *self, int a1);
@@ -151,7 +151,7 @@ AnimalTutorialMenu *AnimalTutorialMenu_Construct(AnimalTutorialMenu *self, State
         TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 4, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 2]);
         TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 6, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 1]);
     }
-    MIi_CpuCopyFast(s_TalkState_Construct_1, &((IArray<u16> *)((u8 *)self + 0x1DB0))->At(0), s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
+    MIi_CpuCopyFast(s_TextBoxScreen, &((IArray<u16> *)((u8 *)self + 0x1DB0))->At(0), s_WindowMode1Cells - s_TextBoxScreen);
     self->selected = -1;
     self->closing = 0;
     Fade_Start(2, 1, 0);
@@ -261,3 +261,200 @@ void AnimalTutorialMenu_SelectRow(TutorialMenu *self, int index) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void AnimalTutorialMenu_Dtor(void);
+void AnimalTutorialMenu_DeletingDtor(void);
+void AnimalTutorialMenu_Update(void);
+void AnimalTutorialMenu_Draw(void);
+void State_DefaultDrawMain(void);
+void AnimalTutorialMenu_Load(void);
+void AnimalTutorialMenu_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void MenuState_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+extern char s_Txt_AnimalTutorialMenu_Construct_0_19[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_0[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_1[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_18[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_22[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_40[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_4[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_2[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_37[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_13[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_16[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_17[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_20[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_43[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_21[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_35[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_25[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_9[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_11[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_10[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_28[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_12[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_29[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_38[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_31[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_15[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_34[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_24[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_5[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_26[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_7[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_27[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_30[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_39[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_41[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_3[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_6[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_8[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_14[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_32[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_44[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_36[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_42[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_33[];
+extern char s_Txt_AnimalTutorialMenu_Construct_0_23[];
+#pragma explicit_zero_data on
+u32 data_02181ea8[] = {
+    0xffff0000, 0x00000004, 0x00000002, 0x00000000,
+};
+const char *s_AnimalTutorialMenu_Construct_0[] = {
+     s_Txt_AnimalTutorialMenu_Construct_0_0,  s_Txt_AnimalTutorialMenu_Construct_0_1,
+     s_Txt_AnimalTutorialMenu_Construct_0_2,  s_Txt_AnimalTutorialMenu_Construct_0_3,
+     s_Txt_AnimalTutorialMenu_Construct_0_4,  s_Txt_AnimalTutorialMenu_Construct_0_5,
+     s_Txt_AnimalTutorialMenu_Construct_0_6,  s_Txt_AnimalTutorialMenu_Construct_0_7,
+     s_Txt_AnimalTutorialMenu_Construct_0_8,  s_Txt_AnimalTutorialMenu_Construct_0_9,
+    s_Txt_AnimalTutorialMenu_Construct_0_10, s_Txt_AnimalTutorialMenu_Construct_0_11,
+    s_Txt_AnimalTutorialMenu_Construct_0_12, s_Txt_AnimalTutorialMenu_Construct_0_13,
+    s_Txt_AnimalTutorialMenu_Construct_0_14, s_Txt_AnimalTutorialMenu_Construct_0_15,
+    s_Txt_AnimalTutorialMenu_Construct_0_16, s_Txt_AnimalTutorialMenu_Construct_0_17,
+    s_Txt_AnimalTutorialMenu_Construct_0_18, s_Txt_AnimalTutorialMenu_Construct_0_19,
+    s_Txt_AnimalTutorialMenu_Construct_0_20, s_Txt_AnimalTutorialMenu_Construct_0_21,
+    s_Txt_AnimalTutorialMenu_Construct_0_22, s_Txt_AnimalTutorialMenu_Construct_0_23,
+    s_Txt_AnimalTutorialMenu_Construct_0_24, s_Txt_AnimalTutorialMenu_Construct_0_25,
+    s_Txt_AnimalTutorialMenu_Construct_0_26, s_Txt_AnimalTutorialMenu_Construct_0_27,
+    s_Txt_AnimalTutorialMenu_Construct_0_28, s_Txt_AnimalTutorialMenu_Construct_0_29,
+    s_Txt_AnimalTutorialMenu_Construct_0_30, s_Txt_AnimalTutorialMenu_Construct_0_31,
+    s_Txt_AnimalTutorialMenu_Construct_0_32, s_Txt_AnimalTutorialMenu_Construct_0_33,
+    s_Txt_AnimalTutorialMenu_Construct_0_34, s_Txt_AnimalTutorialMenu_Construct_0_35,
+    s_Txt_AnimalTutorialMenu_Construct_0_36, s_Txt_AnimalTutorialMenu_Construct_0_37,
+    s_Txt_AnimalTutorialMenu_Construct_0_38, s_Txt_AnimalTutorialMenu_Construct_0_39,
+    s_Txt_AnimalTutorialMenu_Construct_0_40, s_Txt_AnimalTutorialMenu_Construct_0_41,
+    s_Txt_AnimalTutorialMenu_Construct_0_42, s_Txt_AnimalTutorialMenu_Construct_0_43,
+    s_Txt_AnimalTutorialMenu_Construct_0_44,                                    NULL,
+                                       NULL,
+};
+void *vtbl_AnimalTutorialMenu[] = {
+    (void *)AnimalTutorialMenu_Dtor, (void *)AnimalTutorialMenu_DeletingDtor, (void *)AnimalTutorialMenu_Update,
+    (void *)AnimalTutorialMenu_Draw, (void *)State_DefaultDrawMain, (void *)AnimalTutorialMenu_Load,
+    (void *)AnimalTutorialMenu_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)MenuState_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev,
+    NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
+    (void *)_ZN11UiTouchBaseD0Ev, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_AnimalTutorialMenu_Construct_0_19[] = "K\xd0he";
+char s_Txt_AnimalTutorialMenu_Construct_0_0[] = "Shed";
+char s_Txt_AnimalTutorialMenu_Construct_0_1[] = "Cows";
+char s_Txt_AnimalTutorialMenu_Construct_0_18[] = "Stall";
+char s_Txt_AnimalTutorialMenu_Construct_0_22[] = "Enten";
+char s_Txt_AnimalTutorialMenu_Construct_0_40[] = "Patos";
+char s_Txt_AnimalTutorialMenu_Construct_0_4[] = "Ducks";
+char s_Txt_AnimalTutorialMenu_Construct_0_2[] = "Sheep";
+char s_Txt_AnimalTutorialMenu_Construct_0_37[] = "Vacas";
+char s_Txt_AnimalTutorialMenu_Construct_0_13[] = "Canes";
+char s_Txt_AnimalTutorialMenu_Construct_0_16[] = "Traire";
+char s_Txt_AnimalTutorialMenu_Construct_0_17[] = "Tondre";
+char s_Txt_AnimalTutorialMenu_Construct_0_20[] = "Schafe";
+char s_Txt_AnimalTutorialMenu_Construct_0_43[] = "Orde\xc8o";
+char s_Txt_AnimalTutorialMenu_Construct_0_21[] = "H\xd0hner";
+char s_Txt_AnimalTutorialMenu_Construct_0_35[] = "Tosare";
+char s_Txt_AnimalTutorialMenu_Construct_0_25[] = "Melken";
+char s_Txt_AnimalTutorialMenu_Construct_0_9[] = "Etable";
+char s_Txt_AnimalTutorialMenu_Construct_0_11[] = "Brebis";
+char s_Txt_AnimalTutorialMenu_Construct_0_10[] = "Vaches";
+char s_Txt_AnimalTutorialMenu_Construct_0_28[] = "Mucche";
+char s_Txt_AnimalTutorialMenu_Construct_0_12[] = "Poules";
+char s_Txt_AnimalTutorialMenu_Construct_0_29[] = "Pecore";
+char s_Txt_AnimalTutorialMenu_Construct_0_38[] = "Ovejas";
+char s_Txt_AnimalTutorialMenu_Construct_0_31[] = "Anatre";
+char s_Txt_AnimalTutorialMenu_Construct_0_15[] = "Brosser";
+char s_Txt_AnimalTutorialMenu_Construct_0_34[] = "Mungere";
+char s_Txt_AnimalTutorialMenu_Construct_0_24[] = "B\xd0rsten";
+char s_Txt_AnimalTutorialMenu_Construct_0_5[] = "Petting";
+char s_Txt_AnimalTutorialMenu_Construct_0_26[] = "Scheren";
+char s_Txt_AnimalTutorialMenu_Construct_0_7[] = "Milking";
+char s_Txt_AnimalTutorialMenu_Construct_0_27[] = "Capanni";
+char s_Txt_AnimalTutorialMenu_Construct_0_30[] = "Pollame";
+char s_Txt_AnimalTutorialMenu_Construct_0_39[] = "Gallinas";
+char s_Txt_AnimalTutorialMenu_Construct_0_41[] = "Caricias";
+char s_Txt_AnimalTutorialMenu_Construct_0_3[] = "Chickens";
+char s_Txt_AnimalTutorialMenu_Construct_0_6[] = "Brushing";
+char s_Txt_AnimalTutorialMenu_Construct_0_8[] = "Shearing";
+char s_Txt_AnimalTutorialMenu_Construct_0_14[] = "Caresser";
+char s_Txt_AnimalTutorialMenu_Construct_0_32[] = "Coccolare";
+char s_Txt_AnimalTutorialMenu_Construct_0_44[] = "Esquilado";
+char s_Txt_AnimalTutorialMenu_Construct_0_36[] = "Cobertizo";
+char s_Txt_AnimalTutorialMenu_Construct_0_42[] = "Cepillado";
+char s_Txt_AnimalTutorialMenu_Construct_0_33[] = "Spazzolare";
+char s_Txt_AnimalTutorialMenu_Construct_0_23[] = "Streicheln";
+char s_AnimalTutorialMenu_Construct_1[] = "";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

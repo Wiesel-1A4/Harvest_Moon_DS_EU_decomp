@@ -310,3 +310,69 @@ int SpriteInfoChannel_PickMissing(SpriteInfoChannel *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void SpriteInfoChannel_Dtor(void);
+void SpriteInfoChannel_DeletingDtor(void);
+void SpriteInfoChannel_Update(void);
+void SpriteInfoChannel_Draw(void);
+void State_DefaultDrawMain(void);
+void SpriteInfoChannel_Load(void);
+void SpriteInfoChannel_PostVBlank(void);
+void StationProgram_OnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void StationProgram_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+#pragma explicit_zero_data on
+u32 data_02181498[] = {
+    0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
+};
+void *vtbl_SpriteInfoChannel[] = {
+    (void *)SpriteInfoChannel_Dtor, (void *)SpriteInfoChannel_DeletingDtor, (void *)SpriteInfoChannel_Update,
+    (void *)SpriteInfoChannel_Draw, (void *)State_DefaultDrawMain, (void *)SpriteInfoChannel_Load,
+    (void *)SpriteInfoChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)StationProgram_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsMsg_Dtor,
+    (void *)ConsMsg_DeletingDtor, NULL, NULL,
+    (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor, NULL,
+    NULL, (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev,
+    (void *)_ZN12UiButtonBase4DrawEv, (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev,
+    NULL, NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev,
+    (void *)_ZThn48_N12UiButtonBaseD0Ev, NULL, NULL,
+    (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev,
+};
+char s_Txt_SpriteInfoChannel_Update_0[] = "\xff\"\n\xff#\n\x05";
+char s_Txt_SpriteInfoChannel_Update_1[] = "\xff\"\n\xff#\n";
+char s_Txt_SpriteInfoChannel_SetRankSlot_FR[] = "Chef";
+char s_Txt_SpriteInfoChannel_SetRankSlot_1_FR[] = "Membre";
+char s_Txt_SpriteInfoChannel_SetRankSlot_DE[] = "Anf\xd0hrer";
+char s_Txt_SpriteInfoChannel_SetRankSlot_1_DE[] = "Mitglied";
+char s_Txt_SpriteInfoChannel_SetRankSlot_IT[] = "Leader";
+char s_Txt_SpriteInfoChannel_SetRankSlot_1_IT[] = "Membro";
+char s_Txt_SpriteInfoChannel_SetRankSlot_ES[] = "L\xc5" "der";
+char s_Txt_SpriteInfoChannel_SetRankSlot_1_ES[] = "Miembro";
+char s_Txt_SpriteInfoChannel_SetRankSlot_EN[] = "Member";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

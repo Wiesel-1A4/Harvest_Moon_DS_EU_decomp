@@ -487,3 +487,201 @@ void SpriteWork_ClearPickedMaps(SpriteDaysScreen *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void HSprite_DaysScreenDestroy(void);
+void HSprite_DaysScreenDelete(void);
+void HSprite_DaysScreenUpdate(void);
+void TalkScreenMain_Draw(void);
+void SpriteDaysScreen_DrawMain(void);
+void SpriteDaysScreen_VBlank(void);
+void SpriteDaysScreen_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void TalkState_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+#pragma explicit_zero_data on
+extern const u32 s_SpriteDaysScreen_Destroy_0[] = {
+    0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+extern const u32 s_StateMachine_PostMenu4_0[] = {
+    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+extern const u16 s_HSprite_DaysScreenInit_ES[] = {
+    0x5870, 0x0218, 0xffff, 0xffff, 0x0000,
+};
+extern const u16 data_0214dd66[] = {
+    0x0001, 0xffff, 0xffff, 0x58a0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58a8,
+    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x58c0, 0x0218, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x5888, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
+};
+extern const u16 s_HSprite_DaysScreenInit_IT[] = {
+    0x590c, 0x0218, 0xffff, 0xffff, 0x0000,
+};
+extern const u16 data_0214ddc6[] = {
+    0x0001, 0xffff, 0xffff, 0x5918, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x5924,
+    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x5900, 0x0218, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x5868, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
+};
+extern const u16 s_HSprite_DaysScreenInit_FR[] = {
+    0x5890, 0x0218, 0xffff, 0xffff, 0x0000,
+};
+extern const u16 data_0214de26[] = {
+    0x0001, 0xffff, 0xffff, 0x58e0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58e8,
+    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x5898, 0x0218, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x58f0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
+};
+extern const u16 s_HSprite_DaysScreenInit_DE[] = {
+    0x5880, 0x0218, 0xffff, 0xffff, 0x0000,
+};
+extern const u16 data_0214de86[] = {
+    0x0001, 0xffff, 0xffff, 0x58d8, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58d0,
+    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x58c8, 0x0218, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x58f8, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
+};
+extern const u16 s_HSprite_DaysScreenInit_EN[] = {
+    0x5878, 0x0218, 0xffff, 0xffff, 0x0000,
+};
+extern const u16 data_0214dee6[] = {
+    0x0001, 0xffff, 0xffff, 0x58b0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58b8,
+    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x5858, 0x0218, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x5860, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
+    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0x0004, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0003,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+};
+u32 data_02185758[] = {
+    0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
+};
+void *s_HSprite_DaysScreenInit_1[] = {
+    (void *)HSprite_DaysScreenDestroy, (void *)HSprite_DaysScreenDelete, (void *)HSprite_DaysScreenUpdate,
+    (void *)TalkScreenMain_Draw, (void *)SpriteDaysScreen_DrawMain, (void *)SpriteDaysScreen_VBlank,
+    (void *)SpriteDaysScreen_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)TalkState_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev,
+    NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
+    (void *)_ZN11UiTouchBaseD0Ev, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_HSprite_DaysScreenUpdate_EN[] = "Back";
+char s_Txt_HSprite_DaysScreenUpdate_1_EN[] = "Quit";
+char s_Txt_HSprite_DaysScreenUpdate_IT[] = "Esci";
+char s_Txt_HSprite_DaysScreenUpdate_ES[] = "1 d\xc5" "a";
+char s_Txt_HSprite_DaysScreenUpdate_2_EN[] = "1 Day";
+char s_Txt_HSprite_DaysScreenUpdate_DE[] = "1 Tag";
+char s_Txt_HSprite_DaysScreenUpdate_1_ES[] = "Salir";
+char s_Txt_HSprite_DaysScreenUpdate_FR[] = "1 jour";
+char s_Txt_HSprite_DaysScreenUpdate_1_FR[] = "Retour";
+char s_Txt_HSprite_DaysScreenUpdate_2_ES[] = "3 d\xc5" "as";
+char s_Txt_HSprite_DaysScreenUpdate_3_ES[] = "7 d\xc5" "as";
+char s_Txt_HSprite_DaysScreenUpdate_3_EN[] = "3 Days";
+char s_Txt_HSprite_DaysScreenUpdate_4_EN[] = "7 Days";
+char s_Txt_HSprite_DaysScreenUpdate_4_ES[] = "Volver";
+char s_Txt_HSprite_DaysScreenUpdate_1_DE[] = "Zur\xd0" "ck";
+char s_Txt_HSprite_DaysScreenUpdate_2_DE[] = "7 Tage";
+char s_Txt_HSprite_DaysScreenUpdate_3_DE[] = "3 Tage";
+char s_Txt_HSprite_DaysScreenUpdate_2_FR[] = "3 jours";
+char s_Txt_HSprite_DaysScreenUpdate_3_FR[] = "7 jours";
+char s_Txt_HSprite_DaysScreenUpdate_4_FR[] = "Quitter";
+char s_Txt_HSprite_DaysScreenUpdate_4_DE[] = "Beenden";
+char s_Txt_HSprite_DaysScreenUpdate_1_IT[] = "Indietro";
+char s_Txt_HSprite_DaysScreenUpdate_2_IT[] = "1 giorno";
+char s_Txt_HSprite_DaysScreenUpdate_3_IT[] = "3 giorni";
+char s_Txt_HSprite_DaysScreenUpdate_4_IT[] = "7 giorni";
+char s_Txt_HSprite_DaysScreenInit_EN[] = "Medal %10d";
+char s_Txt_HSprite_DaysScreenInit_FR[] = "M\xc2" "daille(s) %10d";
+char s_Txt_HSprite_DaysScreenInit_DE[] = "Medaillen %10d";
+char s_Txt_HSprite_DaysScreenInit_IT[] = "Medaglie %10d";
+char s_Txt_HSprite_DaysScreenInit_ES[] = "Medalla %10d";
+char s_Fmt_SpriteDaysScreen_Destroy_0[] = "%4d";
+char s_Txt_HSprite_DaysScreenUpdate_5_EN[] = "Okay\x81\x99\nThanks for your business!\x05";
+char s_Txt_HSprite_DaysScreenUpdate_5_FR[] = "OK ! \x81\x99\nMerci de ta visite !\x05";
+char s_Txt_HSprite_DaysScreenUpdate_5_DE[] = "Okay. \x81\x99\nDanke f\xd0r das Gesch\xbf" "ft!\x05";
+char s_Txt_HSprite_DaysScreenUpdate_5_IT[] = "Ok.\nGrazie degli acquisti!\x05";
+char s_Txt_HSprite_DaysScreenUpdate_5_ES[] = "Vale.\x81\x99\n\xd4Gracias por visitarnos!\x05";
+char s_Txt_HSprite_DaysScreenUpdate_6_EN[] = "Come back anytime\x81\x99\x05";
+char s_Txt_HSprite_DaysScreenUpdate_6_FR[] = "Reviens quand tu veux. \x81\x99\x05";
+char s_Txt_HSprite_DaysScreenUpdate_6_DE[] = "Komm bald mal wieder\nvorbei! \x81\x99\x05";
+char s_Txt_HSprite_DaysScreenUpdate_6_IT[] = "Torna quando vuoi.\x05";
+char s_Txt_HSprite_DaysScreenUpdate_6_ES[] = "Vuelve cuando quieras.\x81\x99\x05";
+char s_Txt_HSprite_DaysScreenUpdate_7_EN[] = "No";
+char s_Txt_HSprite_DaysScreenUpdate_8_EN[] = "Yes";
+char s_Txt_HSprite_DaysScreenUpdate_9_EN[] = "Are you sure?";
+char s_Txt_HSprite_DaysScreenUpdate_10_EN[] = "Not enough medals\x81" "c\nSelect the days again\x81\x99\x05";
+char s_Txt_HSprite_DaysScreenUpdate_7_FR[] = "Non";
+char s_Txt_HSprite_DaysScreenUpdate_8_FR[] = "Oui";
+char s_Txt_HSprite_DaysScreenUpdate_9_FR[] = "Confirmer ?";
+char s_Txt_HSprite_DaysScreenUpdate_10_FR[] = "Pas assez de m\xc2" "dailles\x81" "c\nChoisis les jours \xbc\nnouveau. \x81\x99\x05";
+char s_Txt_HSprite_DaysScreenUpdate_7_DE[] = "Nein";
+char s_Txt_HSprite_DaysScreenUpdate_8_DE[] = "Ja";
+char s_Txt_HSprite_DaysScreenUpdate_9_DE[] = "Bist du sicher?";
+char s_Txt_HSprite_DaysScreenUpdate_10_DE[] = "Nicht genug Medaillen\x81" "c\nW\xbfhle nochmals die Tage\naus! \x81\x99\x05";
+char s_Txt_HSprite_DaysScreenUpdate_7_IT[] = "S\xc4";
+char s_Txt_HSprite_DaysScreenUpdate_8_IT[] = "Sei sicuro?";
+char s_Txt_HSprite_DaysScreenUpdate_9_IT[] = "Medaglie insufficienti\nSeleziona di nuovo i giorni.\x05";
+char s_Txt_HSprite_DaysScreenUpdate_7_ES[] = "S\xc5";
+char s_Txt_HSprite_DaysScreenUpdate_8_ES[] = "\xd3" "Est\xbds seguro?";
+char s_Txt_HSprite_DaysScreenUpdate_9_ES[] = "No tienes suficientes medallas\nSelecciona los d\xc5" "as otra vez\x81\x99\x05";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

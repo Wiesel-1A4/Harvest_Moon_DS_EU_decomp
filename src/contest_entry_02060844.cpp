@@ -139,3 +139,82 @@ void ContestEntry_BuildList(ContestEntryState *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+extern char s_Txt_ContestEntry_BuildList_0_0_0[];
+extern char s_Txt_ContestEntry_BuildList_0_0_1[];
+extern char s_Txt_ContestEntry_BuildList_0_0_2[];
+extern char s_Txt_ContestEntry_BuildList_0_0_3[];
+extern char s_Txt_ContestEntry_BuildList_0_0_4[];
+extern char s_Txt_ContestEntry_BuildList_1_0_0[];
+extern char s_Txt_ContestEntry_BuildList_1_0_1[];
+extern char s_Txt_ContestEntry_BuildList_1_0_2[];
+extern char s_Txt_ContestEntry_BuildList_1_0_3[];
+extern char s_Txt_ContestEntry_BuildList_1_0_4[];
+extern char s_Txt_ContestEntry_BuildList_2_0_0[];
+extern char s_Txt_ContestEntry_BuildList_2_0_1[];
+extern char s_Txt_ContestEntry_BuildList_2_0_2[];
+extern char s_Txt_ContestEntry_BuildList_2_0_3[];
+extern char s_Txt_ContestEntry_BuildList_2_0_4[];
+extern char s_Txt_ContestEntry_BuildList_3_0_0[];
+extern char s_Txt_ContestEntry_BuildList_3_0_1[];
+extern char s_Txt_ContestEntry_BuildList_3_0_2[];
+extern char s_Txt_ContestEntry_BuildList_3_0_3[];
+extern char s_Txt_ContestEntry_BuildList_3_0_4[];
+extern char s_Txt_ContestEntry_BuildList_4_0_0[];
+extern char s_Txt_ContestEntry_BuildList_4_0_1[];
+extern char s_Txt_ContestEntry_BuildList_4_0_2[];
+extern char s_Txt_ContestEntry_BuildList_4_0_3[];
+extern char s_Txt_ContestEntry_BuildList_4_0_4[];
+#pragma explicit_zero_data on
+extern const CeAgeTexts s_ContestEntry_BuildList_0 = {
+    { s_Txt_ContestEntry_BuildList_0_0_0, s_Txt_ContestEntry_BuildList_0_0_1, s_Txt_ContestEntry_BuildList_0_0_2, s_Txt_ContestEntry_BuildList_0_0_3, s_Txt_ContestEntry_BuildList_0_0_4 },
+};
+extern const CeAgeTexts s_ContestEntry_BuildList_1 = {
+    { s_Txt_ContestEntry_BuildList_1_0_0, s_Txt_ContestEntry_BuildList_1_0_1, s_Txt_ContestEntry_BuildList_1_0_2, s_Txt_ContestEntry_BuildList_1_0_3, s_Txt_ContestEntry_BuildList_1_0_4 },
+};
+extern const CeAgeTexts s_ContestEntry_BuildList_2 = {
+    { s_Txt_ContestEntry_BuildList_2_0_0, s_Txt_ContestEntry_BuildList_2_0_1, s_Txt_ContestEntry_BuildList_2_0_2, s_Txt_ContestEntry_BuildList_2_0_3, s_Txt_ContestEntry_BuildList_2_0_4 },
+};
+extern const CeAgeTexts s_ContestEntry_BuildList_3 = {
+    { s_Txt_ContestEntry_BuildList_3_0_0, s_Txt_ContestEntry_BuildList_3_0_1, s_Txt_ContestEntry_BuildList_3_0_2, s_Txt_ContestEntry_BuildList_3_0_3, s_Txt_ContestEntry_BuildList_3_0_4 },
+};
+extern const CeAgeTexts s_ContestEntry_BuildList_4 = {
+    { s_Txt_ContestEntry_BuildList_4_0_0, s_Txt_ContestEntry_BuildList_4_0_1, s_Txt_ContestEntry_BuildList_4_0_2, s_Txt_ContestEntry_BuildList_4_0_3, s_Txt_ContestEntry_BuildList_4_0_4 },
+};
+char s_Txt_ContestEntry_BuildList_0_0_0[] = "En bonne sant\xc2";
+char s_Txt_ContestEntry_BuildList_0_0_1[] = "Pitoyable";
+char s_Txt_ContestEntry_BuildList_0_0_2[] = "Malade";
+char s_Txt_ContestEntry_BuildList_0_0_3[] = "Morte (Maladie)";
+char s_Txt_ContestEntry_BuildList_0_0_4[] = "Morte (Vieillesse)";
+char s_Txt_ContestEntry_BuildList_1_0_0[] = "Gesund";
+char s_Txt_ContestEntry_BuildList_1_0_1[] = "Unzufr.";
+char s_Txt_ContestEntry_BuildList_1_0_2[] = "Krank";
+char s_Txt_ContestEntry_BuildList_1_0_3[] = "Tot (Kr.)";
+char s_Txt_ContestEntry_BuildList_1_0_4[] = "Tot (Alt)";
+char s_Txt_ContestEntry_BuildList_2_0_0[] = "Buona salute";
+char s_Txt_ContestEntry_BuildList_2_0_1[] = "Infelice";
+char s_Txt_ContestEntry_BuildList_2_0_2[] = "Malato/a";
+char s_Txt_ContestEntry_BuildList_2_0_3[] = "Morte (malattia)";
+char s_Txt_ContestEntry_BuildList_2_0_4[] = "Morte (et\xbc)";
+char s_Txt_ContestEntry_BuildList_3_0_0[] = "Sano(a)";
+char s_Txt_ContestEntry_BuildList_3_0_1[] = "Triste";
+char s_Txt_ContestEntry_BuildList_3_0_2[] = "Enfermo(a)";
+char s_Txt_ContestEntry_BuildList_3_0_3[] = "Muerto(a) (enfermedad)";
+char s_Txt_ContestEntry_BuildList_3_0_4[] = "Muerto(a) (vejez)";
+char s_Txt_ContestEntry_BuildList_4_0_0[] = "Healthy";
+char s_Txt_ContestEntry_BuildList_4_0_1[] = "Unhappy";
+char s_Txt_ContestEntry_BuildList_4_0_2[] = "Sick";
+char s_Txt_ContestEntry_BuildList_4_0_3[] = "Passed (Illness)";
+char s_Txt_ContestEntry_BuildList_4_0_4[] = "Passed (Old Age)";
+char s_Txt_ContestEntry_BuildList_0[] = "x&d";
+char s_Fmt_ContestEntry_BuildList_0[] = "%s";
+char s_Txt_ContestEntry_BuildList_1[] = "&10H";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

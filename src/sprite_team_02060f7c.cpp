@@ -5,6 +5,7 @@
 #include "game/PhoneMenu.h"
 #include "game/SpriteWork.h"
 #include "game/StateMachine.h"
+#include "game/data_table.h"
 
 /* Helper team table (.bss of this file, 7 entries, filled by the constructor). */
 struct SpriteTeamEntry {
@@ -514,3 +515,239 @@ void HSprite_TeamScreenPostVBlank(SpriteTeamScreen *self, int arg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void HSprite_TeamScreenDestroy(void);
+void HSprite_TeamScreenDelete(void);
+void HSprite_TeamScreenUpdate(void);
+void TalkScreenMain_Draw(void);
+void HSprite_TeamScreenDrawMain(void);
+void HSprite_TeamScreenLoad(void);
+void HSprite_TeamScreenPostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void TalkState_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+extern char s_Txt_HSprite_TeamScreenUpdate_EN[];
+extern char s_Txt_HSprite_TeamScreenUpdate_IT[];
+extern char s_Txt_HSprite_TeamScreenUpdate_ES[];
+extern char s_Txt_HSprite_TeamScreenUpdate_DE[];
+extern char s_Txt_HSprite_TeamScreenUpdate_FR[];
+extern char s_Txt_SpriteTeamScreen_Destroy_DE_5_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_DE_3_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_EN_1_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_DE_2_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_DE_0_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_EN_3_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_IT_4_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_EN_4_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_EN_5_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_FR_5_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_DE_4_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_IT_5_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_EN_0_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_EN_6_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_EN_2_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_FR_3_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_ES_5_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_ES_6_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_FR_4_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_FR_6_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_DE_6_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_IT_3_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_FR_0_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_FR_2_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_IT_0_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_IT_2_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_ES_3_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_ES_4_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_ES_1_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_IT_6_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_DE_1_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_ES_0_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_ES_2_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_FR_1_0[];
+extern char s_Txt_SpriteTeamScreen_Destroy_IT_1_0[];
+#pragma explicit_zero_data on
+extern const MenuTemplates s_HSprite_TeamScreenInit_0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
+extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_DE[] = {
+    { s_Txt_SpriteTeamScreen_Destroy_DE_0_0,  0, 0, 2, 93 },
+    { s_Txt_SpriteTeamScreen_Destroy_DE_1_0,  1, 0, 4, 91 },
+    { s_Txt_SpriteTeamScreen_Destroy_DE_2_0,  2, 0, 0, 94 },
+    { s_Txt_SpriteTeamScreen_Destroy_DE_3_0,  3, 0, 5, 90 },
+    { s_Txt_SpriteTeamScreen_Destroy_DE_4_0,  5, 0, 3, 92 },
+    { s_Txt_SpriteTeamScreen_Destroy_DE_5_0,  4, 0, 6, 95 },
+    { s_Txt_SpriteTeamScreen_Destroy_DE_6_0,  6, 0, 1, 89 },
+    { s_Txt_HSprite_TeamScreenUpdate_DE,     -1, 0, 0, -1 },
+    { NULL,                                  -1, 0, 0, -1 },
+};
+extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_ES[] = {
+    { s_Txt_SpriteTeamScreen_Destroy_ES_0_0,  0, 0, 2, 93 },
+    { s_Txt_SpriteTeamScreen_Destroy_ES_1_0,  1, 0, 4, 91 },
+    { s_Txt_SpriteTeamScreen_Destroy_ES_2_0,  2, 0, 0, 94 },
+    { s_Txt_SpriteTeamScreen_Destroy_ES_3_0,  3, 0, 5, 90 },
+    { s_Txt_SpriteTeamScreen_Destroy_ES_4_0,  5, 0, 3, 92 },
+    { s_Txt_SpriteTeamScreen_Destroy_ES_5_0,  4, 0, 6, 95 },
+    { s_Txt_SpriteTeamScreen_Destroy_ES_6_0,  6, 0, 1, 89 },
+    { s_Txt_HSprite_TeamScreenUpdate_ES,     -1, 0, 0, -1 },
+    { NULL,                                  -1, 0, 0, -1 },
+};
+extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_IT[] = {
+    { s_Txt_SpriteTeamScreen_Destroy_IT_0_0,  0, 0, 2, 93 },
+    { s_Txt_SpriteTeamScreen_Destroy_IT_1_0,  1, 0, 4, 91 },
+    { s_Txt_SpriteTeamScreen_Destroy_IT_2_0,  2, 0, 0, 94 },
+    { s_Txt_SpriteTeamScreen_Destroy_IT_3_0,  3, 0, 5, 90 },
+    { s_Txt_SpriteTeamScreen_Destroy_IT_4_0,  5, 0, 3, 92 },
+    { s_Txt_SpriteTeamScreen_Destroy_IT_5_0,  4, 0, 6, 95 },
+    { s_Txt_SpriteTeamScreen_Destroy_IT_6_0,  6, 0, 1, 89 },
+    { s_Txt_HSprite_TeamScreenUpdate_IT,     -1, 0, 0, -1 },
+    { NULL,                                  -1, 0, 0, -1 },
+};
+extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_FR[] = {
+    { s_Txt_SpriteTeamScreen_Destroy_FR_0_0,  0, 0, 2, 93 },
+    { s_Txt_SpriteTeamScreen_Destroy_FR_1_0,  1, 0, 4, 91 },
+    { s_Txt_SpriteTeamScreen_Destroy_FR_2_0,  2, 0, 0, 94 },
+    { s_Txt_SpriteTeamScreen_Destroy_FR_3_0,  3, 0, 5, 90 },
+    { s_Txt_SpriteTeamScreen_Destroy_FR_4_0,  5, 0, 3, 92 },
+    { s_Txt_SpriteTeamScreen_Destroy_FR_5_0,  4, 0, 6, 95 },
+    { s_Txt_SpriteTeamScreen_Destroy_FR_6_0,  6, 0, 1, 89 },
+    { s_Txt_HSprite_TeamScreenUpdate_FR,     -1, 0, 0, -1 },
+    { NULL,                                  -1, 0, 0, -1 },
+};
+extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_EN[] = {
+    { s_Txt_SpriteTeamScreen_Destroy_EN_0_0,  0, 0, 2, 93 },
+    { s_Txt_SpriteTeamScreen_Destroy_EN_1_0,  1, 0, 4, 91 },
+    { s_Txt_SpriteTeamScreen_Destroy_EN_2_0,  2, 0, 0, 94 },
+    { s_Txt_SpriteTeamScreen_Destroy_EN_3_0,  3, 0, 5, 90 },
+    { s_Txt_SpriteTeamScreen_Destroy_EN_4_0,  5, 0, 3, 92 },
+    { s_Txt_SpriteTeamScreen_Destroy_EN_5_0,  4, 0, 6, 95 },
+    { s_Txt_SpriteTeamScreen_Destroy_EN_6_0,  6, 0, 1, 89 },
+    { s_Txt_HSprite_TeamScreenUpdate_EN,     -1, 0, 0, -1 },
+    { NULL,                                  -1, 0, 0, -1 },
+};
+u32 data_02184e18[] = {
+    0xffff0000, 0x00000002, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
+};
+void *s_HSprite_TeamScreenInit_1[] = {
+    (void *)HSprite_TeamScreenDestroy, (void *)HSprite_TeamScreenDelete, (void *)HSprite_TeamScreenUpdate,
+    (void *)TalkScreenMain_Draw, (void *)HSprite_TeamScreenDrawMain, (void *)HSprite_TeamScreenLoad,
+    (void *)HSprite_TeamScreenPostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)TalkState_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)ConsObj_Dtor,
+    (void *)ConsObj_DeletingDtor, NULL, NULL,
+    (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv,
+    (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev, NULL,
+    NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev,
+    NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
+    (void *)_ZN11UiTouchBaseD0Ev, NULL, NULL,
+    (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin,
+    (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst,
+    (void *)HeapArrayU8_Size, (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst,
+    (void *)HeapArrayU8_Offset, NULL, NULL,
+    (void *)HeapArrayU16_Dtor, (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv,
+    (void *)_ZNK9HeapArrayItE5BeginEv, (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv,
+    (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
+    (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_HSprite_TeamScreenUpdate_EN[] = "Quit";
+char s_Txt_HSprite_TeamScreenUpdate_IT[] = "Esci";
+char s_Txt_HSprite_TeamScreenUpdate_ES[] = "Salir";
+char s_Txt_HSprite_TeamScreenUpdate_DE[] = "Beenden";
+char s_Txt_HSprite_TeamScreenUpdate_FR[] = "Quitter";
+char s_Txt_SpriteTeamScreen_Destroy_DE_5_0[] = "Angel-Team";
+char s_Txt_SpriteTeamScreen_Destroy_DE_3_0[] = "Ernte-Team";
+char s_Txt_SpriteTeamScreen_Destroy_EN_1_0[] = "Lumber Team";
+char s_Txt_SpriteTeamScreen_Destroy_DE_2_0[] = "Tier-Team 2";
+char s_Txt_SpriteTeamScreen_Destroy_DE_0_0[] = "Tier-Team 1";
+char s_Txt_SpriteTeamScreen_Destroy_EN_3_0[] = "Harvest Team";
+char s_Txt_SpriteTeamScreen_Destroy_IT_4_0[] = "Squadra cure";
+char s_Txt_SpriteTeamScreen_Destroy_EN_4_0[] = "Healing Team";
+char s_Txt_SpriteTeamScreen_Destroy_EN_5_0[] = "Fishing Team";
+char s_Txt_SpriteTeamScreen_Destroy_FR_5_0[] = "Equipe p\xc3" "che";
+char s_Txt_SpriteTeamScreen_Destroy_DE_4_0[] = "Medizin-Team";
+char s_Txt_SpriteTeamScreen_Destroy_IT_5_0[] = "Squadra pesca";
+char s_Txt_SpriteTeamScreen_Destroy_EN_0_0[] = "Animal Team 1";
+char s_Txt_SpriteTeamScreen_Destroy_EN_6_0[] = "Watering Team";
+char s_Txt_SpriteTeamScreen_Destroy_EN_2_0[] = "Animal Team 2";
+char s_Txt_SpriteTeamScreen_Destroy_FR_3_0[] = "Equipe r\xc2" "colte";
+char s_Txt_SpriteTeamScreen_Destroy_ES_5_0[] = "Equipo de pesca";
+char s_Txt_SpriteTeamScreen_Destroy_ES_6_0[] = "Equipo de riego";
+char s_Txt_SpriteTeamScreen_Destroy_FR_4_0[] = "Equipe gu\xc2rison";
+char s_Txt_SpriteTeamScreen_Destroy_FR_6_0[] = "Equipe arrosage";
+char s_Txt_SpriteTeamScreen_Destroy_DE_6_0[] = "Bew\xbfsserungsteam";
+char s_Txt_SpriteTeamScreen_Destroy_IT_3_0[] = "Squadra raccolto";
+char s_Txt_SpriteTeamScreen_Destroy_FR_0_0[] = "Equipe animaux 1";
+char s_Txt_SpriteTeamScreen_Destroy_FR_2_0[] = "Equipe animaux 2";
+char s_Txt_SpriteTeamScreen_Destroy_IT_0_0[] = "Squadra animali 1";
+char s_Txt_SpriteTeamScreen_Destroy_IT_2_0[] = "Squadra animali 2";
+char s_Txt_SpriteTeamScreen_Destroy_ES_3_0[] = "Equipo de cosecha";
+char s_Txt_SpriteTeamScreen_Destroy_ES_4_0[] = "Equipo de curaci\xcan";
+char s_Txt_SpriteTeamScreen_Destroy_ES_1_0[] = "Equipo de limpieza";
+char s_Txt_SpriteTeamScreen_Destroy_IT_6_0[] = "Squadra irrigazione";
+char s_Txt_SpriteTeamScreen_Destroy_DE_1_0[] = "Holz- und Steinteam";
+char s_Txt_SpriteTeamScreen_Destroy_ES_0_0[] = "Equipo de animales 1";
+char s_Txt_SpriteTeamScreen_Destroy_ES_2_0[] = "Equipo de animales 2";
+char s_Txt_SpriteTeamScreen_Destroy_FR_1_0[] = "Equipe bois et pierres";
+char s_Txt_SpriteTeamScreen_Destroy_IT_1_0[] = "Squadra legname e pietre";
+char s_Txt_HSprite_TeamScreenInit_EN[] = "Medal %9d";
+char s_Txt_HSprite_TeamScreenInit_FR[] = "M\xc2" "daille(s) %9d";
+char s_Txt_HSprite_TeamScreenInit_DE[] = "Medaillen %9d";
+char s_Txt_HSprite_TeamScreenInit_IT[] = "Medaglie %9d";
+char s_Txt_HSprite_TeamScreenInit_ES[] = "Medalla %9d";
+char s_Fmt_HSprite_TeamScreenInit_ES[] = "\x83\x81\x83_\x83\x8b\x81@%9d\x96\x87";
+char s_Fmt_HSprite_TeamScreenInit_0[] = "%4d";
+char s_Txt_HSprite_TeamScreenUpdate_1_FR[] = "Reviens quand tu veux ! \x81\x99\x05";
+char s_Txt_HSprite_TeamScreenUpdate_1_DE[] = "Komm bald mal wieder\nvorbei! \x81\x99\x05";
+char s_Txt_HSprite_TeamScreenUpdate_1_IT[] = "Torna quando vuoi.\x05";
+char s_Txt_HSprite_TeamScreenUpdate_1_ES[] = "Vuelve cuando quieras.\x81\x99\x05";
+char s_Txt_HSprite_TeamScreenUpdate_1_EN[] = "Come back anytime.\x81\x99\x05";
+char s_Txt_HSprite_TeamScreenUpdate_0[] = "Tu ne peux plus demander !\x05";
+char s_Txt_HSprite_TeamScreenUpdate_1[] = "Du kannst nicht mehr fragen!\x05";
+char s_Txt_HSprite_TeamScreenUpdate_2[] = "Non puoi chiedere altro!\x05";
+char s_Txt_HSprite_TeamScreenUpdate_3[] = "\xd4Ya no puedes preguntar m\xbds!\x05";
+char s_Txt_HSprite_TeamScreenUpdate_2_EN[] = "Come back anytime\x81\x99\x05";
+char s_Txt_HSprite_TeamScreenUpdate_4[] = "You can't ask anymore!\x05";
+u32 g_SpriteTeams[1];
+u32 data_021bf95c[27];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

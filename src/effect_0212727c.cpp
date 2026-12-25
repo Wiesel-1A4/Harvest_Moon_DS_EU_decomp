@@ -197,3 +197,15 @@ int EggItem_GetSpriteIndex(int id) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+char s_PathEffectBin2[] = "/effect/effect.bin";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

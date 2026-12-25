@@ -73,7 +73,7 @@ extern char _ZTV13UiTouchButton[];
 extern char vtbl_FieldStateBase[];
 extern char s_ArrowCells[];
 extern char s_TabPalette[];
-extern char s_BuildPlacement_Construct_FR[];
+extern char s_TabScreen[];
 extern volatile u8 g_TouchFlags;
 extern u16 g_TouchY;
 extern u16 g_TouchX;
@@ -351,7 +351,7 @@ MapAreaView *MapAreaView_Construct(MapAreaView *self, StateMachine *owner, State
     mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E20], s_ArrowCells, 1, 0);
     mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E50], s_ArrowCells, 2, 0);
     mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E80], s_ArrowCells, 3, 0);
-    mavc::Pal_LoadObj(s_TabPalette, 0, s_BuildPlacement_Construct_FR - s_TabPalette, 0);
+    mavc::Pal_LoadObj(s_TabPalette, 0, s_TabScreen - s_TabPalette, 0);
     Map_Load(self->unk1EC0, self->unk1EB0, 0);
     mavc::Field_AttachMap(self->unk1EC0, 0);
     Tint_SetSubEnabled(1);

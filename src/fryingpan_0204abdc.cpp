@@ -222,3 +222,38 @@ void Cooking_AddExtraValues(Cooking *self, const CookExtra *list, const Item *in
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+extern char s_Txt_RecipeFiles_0_0[];
+extern char s_Txt_RecipeFiles_1_0[];
+extern char s_Txt_RecipeFiles_2_0[];
+extern char s_Txt_RecipeFiles_3_0[];
+extern char s_Txt_RecipeFiles_4_0[];
+extern char s_Txt_RecipeFiles_5_0[];
+#pragma explicit_zero_data on
+extern void *const s_RecipeFiles[] = {
+    (void *)s_Txt_RecipeFiles_0_0,
+};
+extern void *const data_0214d064[] = {
+    (void *)0x17, (void *)s_Txt_RecipeFiles_1_0, (void *)0x2c,
+    (void *)s_Txt_RecipeFiles_2_0, (void *)0x13, (void *)s_Txt_RecipeFiles_3_0,
+    (void *)0x16, (void *)s_Txt_RecipeFiles_4_0, (void *)0xe,
+    (void *)s_Txt_RecipeFiles_5_0, (void *)0x14,
+};
+extern const u32 s_FailedDishes[] = {
+    0x00000017, 0x00000041, 0x00000054, 0x00000068, 0x00000077, 0x0000008b, 0x00000000,
+};
+char s_Txt_RecipeFiles_0_0[] = "/console/fryingpan.bin";
+char s_Txt_RecipeFiles_1_0[] = "/console/pan.bin";
+char s_Txt_RecipeFiles_2_0[] = "/console/oven.bin";
+char s_Txt_RecipeFiles_3_0[] = "/console/mixer.bin";
+char s_Txt_RecipeFiles_4_0[] = "/console/steamer.bin";
+char s_Txt_RecipeFiles_5_0[] = "/console/notuse.bin";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

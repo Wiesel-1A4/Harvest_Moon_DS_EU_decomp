@@ -562,3 +562,146 @@ CalendarState *CalendarState_DeletingDtor(CalendarState *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void DayStamp_Dtor(void);
+void DayStamp_DeletingDtor(void);
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+void CalendarState_Dtor(void);
+void CalendarState_DeletingDtor(void);
+void CalendarState_Update(void);
+void CalendarState_Draw(void);
+void State_DefaultDrawMain(void);
+void CalendarState_Load(void);
+void CalendarState_PostVBlank(void);
+void CalendarState_OnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void MenuState_OnMessage(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+extern char s_Txt_CalendarState_Construct_FR_1[];
+extern char s_Txt_CalendarState_Construct_FR_3[];
+extern char s_Txt_CalendarState_Construct_ES_2[];
+extern char s_Txt_CalendarState_Construct_DE_3[];
+extern char s_Txt_CalendarState_Construct_DE_1[];
+extern char s_Txt_CalendarState_Construct_DE_2[];
+extern char s_Txt_CalendarState_Construct_IT_1[];
+extern char s_Txt_CalendarState_Construct_ES_1[];
+extern char s_Txt_CalendarState_Construct_EN_2[];
+extern char s_Txt_CalendarState_Construct_EN_1[];
+extern char s_Txt_CalendarState_Construct_EN_0[];
+extern char s_Txt_CalendarState_Construct_FR_2[];
+extern char s_Txt_CalendarState_Construct_IT_2[];
+extern char s_Txt_CalendarState_Construct_IT_3[];
+extern char s_Txt_CalendarState_Construct_DE_0[];
+extern char s_Txt_CalendarState_Construct_ES_3[];
+extern char s_Txt_CalendarState_Construct_IT_0[];
+extern char s_Txt_CalendarState_Construct_FR_0[];
+#pragma explicit_zero_data on
+u32 data_02175210[] = {
+    0xffff0000, 0x00000004, 0x00000033, 0x00000002, 0x00000001, 0x00000000,
+};
+const char *s_CalendarState_Construct_IT[] = {
+    s_Txt_CalendarState_Construct_IT_0, s_Txt_CalendarState_Construct_IT_1,
+    s_Txt_CalendarState_Construct_IT_2, s_Txt_CalendarState_Construct_IT_3,
+};
+const char *s_CalendarState_Construct_DE[] = {
+    s_Txt_CalendarState_Construct_DE_0, s_Txt_CalendarState_Construct_DE_1,
+    s_Txt_CalendarState_Construct_DE_2, s_Txt_CalendarState_Construct_DE_3,
+};
+const char *s_CalendarState_Construct_FR[] = {
+    s_Txt_CalendarState_Construct_FR_0, s_Txt_CalendarState_Construct_FR_1,
+    s_Txt_CalendarState_Construct_FR_2, s_Txt_CalendarState_Construct_FR_3,
+};
+const char *s_CalendarState_Construct_ES[] = {
+    s_Txt_CalendarState_Construct_IT_0, s_Txt_CalendarState_Construct_ES_1,
+    s_Txt_CalendarState_Construct_ES_2, s_Txt_CalendarState_Construct_ES_3,
+};
+const char *s_CalendarState_Construct_EN[] = {
+    s_Txt_CalendarState_Construct_EN_0, s_Txt_CalendarState_Construct_EN_1,
+    s_Txt_CalendarState_Construct_EN_2, s_Txt_CalendarState_Construct_DE_3,
+                                  NULL,                               NULL,
+};
+void *vtbl_DayStamp[] = {
+    (void *)DayStamp_Dtor, (void *)DayStamp_DeletingDtor, NULL,
+    NULL,
+};
+void *vtbl_PureVirtualBase[] = {
+    (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
+    NULL, NULL, NULL,
+};
+void *vtbl_CalendarState[] = {
+    (void *)CalendarState_Dtor, (void *)CalendarState_DeletingDtor, (void *)CalendarState_Update,
+    (void *)CalendarState_Draw, (void *)State_DefaultDrawMain, (void *)CalendarState_Load,
+    (void *)CalendarState_PostVBlank, (void *)CalendarState_OnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)MenuState_OnMessage, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)HeapArrayU8_Dtor,
+    (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst,
+    (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst, (void *)HeapArrayU8_Size,
+    (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset,
+    NULL, NULL, (void *)_ZN12UiButtonBaseD1Ev,
+    (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv, (void *)_ZN12UiButtonBase6UpdateEv,
+    (void *)_ZN12UiButtonBase7VFunc10Ev, NULL, NULL,
+    (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev, NULL,
+    NULL, (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev,
+    NULL, NULL, (void *)ConsMsg_Dtor,
+    (void *)ConsMsg_DeletingDtor, NULL, NULL,
+    (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
+};
+char s_Txt_CalendarState_Construct_FR_1[] = "Et\xc2";
+char s_Txt_CalendarState_Construct_FR_3[] = "Hiver";
+char s_Txt_CalendarState_Construct_ES_2[] = "Oto\xc8o";
+char s_Txt_CalendarState_Construct_DE_3[] = "Winter";
+char s_Txt_CalendarState_Construct_DE_1[] = "Sommer";
+char s_Txt_CalendarState_Construct_DE_2[] = "Herbst";
+char s_Txt_CalendarState_Construct_IT_1[] = "Estate";
+char s_Txt_CalendarState_Construct_ES_1[] = "Verano";
+char s_Txt_CalendarState_Construct_EN_2[] = "Autumn";
+char s_Txt_CalendarState_Construct_EN_1[] = "Summer";
+char s_Txt_CalendarState_Construct_EN_0[] = "Spring";
+char s_Txt_CalendarState_Construct_FR_2[] = "Automne";
+char s_Txt_CalendarState_Construct_IT_2[] = "Autunno";
+char s_Txt_CalendarState_Construct_IT_3[] = "Inverno";
+char s_Txt_CalendarState_Construct_DE_0[] = "Fr\xd0hling";
+char s_Txt_CalendarState_Construct_ES_3[] = "Invierno";
+char s_Txt_CalendarState_Construct_IT_0[] = "Primavera";
+char s_Txt_CalendarState_Construct_FR_0[] = "Printemps";
+char s_Txt_CalendarState_Construct_FR[] = "%s, ann\xc2" "e %d";
+char s_Txt_CalendarState_Construct_DE[] = "%s, Jahr %d";
+char s_Txt_CalendarState_Construct_IT[] = "%s, anno %d";
+char s_Txt_CalendarState_Construct_ES[] = "%s, a\xc8o %d";
+char s_Txt_CalendarState_Construct_EN[] = "%s Year %d";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

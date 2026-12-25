@@ -298,3 +298,129 @@ void HSprite_RulesScreenPostVBlank(SpriteRulesScreen *self, int arg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void HSprite_RulesScreenDestroy(void);
+void HSprite_RulesScreenDelete(void);
+void HSprite_RulesScreenUpdate(void);
+void TalkScreenMain_Draw(void);
+void HSprite_RulesScreenDrawMain(void);
+void HSprite_RulesScreenLoad(void);
+void HSprite_RulesScreenPostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void TalkState_OnMessage(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+#pragma explicit_zero_data on
+u32 data_02185338[] = {
+    0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
+};
+void *s_HSprite_RulesScreenInit_0[] = {
+    (void *)HSprite_RulesScreenDestroy, (void *)HSprite_RulesScreenDelete, (void *)HSprite_RulesScreenUpdate,
+    (void *)TalkScreenMain_Draw, (void *)HSprite_RulesScreenDrawMain, (void *)HSprite_RulesScreenLoad,
+    (void *)HSprite_RulesScreenPostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)TalkState_OnMessage, NULL,
+    NULL, (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
+    NULL, NULL, (void *)_ZN12UiButtonBaseD1Ev,
+    (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv, (void *)_ZN12UiButtonBase6UpdateEv,
+    (void *)_ZN12UiButtonBase7VFunc10Ev, NULL, NULL,
+    (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev, NULL,
+    NULL, (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev,
+    NULL, NULL, (void *)HeapArrayU8_Dtor,
+    (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst,
+    (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst, (void *)HeapArrayU8_Size,
+    (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset,
+    NULL, NULL, (void *)HeapArrayU16_Dtor,
+    (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv, (void *)_ZNK9HeapArrayItE5BeginEv,
+    (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE4SizeEv,
+    (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Txt_HSprite_RulesScreenInit_FR[] = "R\xc1gles pour les aides";
+char s_Txt_HSprite_RulesScreenInit_1_FR[] = "Equipe Animaux 1";
+char s_Txt_HSprite_RulesScreenInit_2_FR[] = "Equipe Bois et pierres";
+char s_Txt_HSprite_RulesScreenInit_0[] = "Equipe Animaux 2";
+char s_Txt_HSprite_RulesScreenInit_1[] = "Equipe R\xc2" "colte";
+char s_Txt_HSprite_RulesScreenInit_2[] = "Equipe Soins";
+char s_Txt_HSprite_RulesScreenInit_3[] = "Equipe P\xc3" "che";
+char s_Txt_HSprite_RulesScreenInit_4[] = "Equipe Arrosage";
+char s_Txt_HSprite_RulesScreenInit_5[] = "Cadeau pour lutin";
+char s_Txt_HSprite_RulesScreenInit_6[] = "Quitter";
+char s_Txt_HSprite_RulesScreenInit_DE[] = "Helferregeln";
+char s_Txt_HSprite_RulesScreenInit_1_DE[] = "Tier-Team 1";
+char s_Txt_HSprite_RulesScreenInit_2_DE[] = "Holz- und Steinteam";
+char s_Txt_HSprite_RulesScreenInit_7[] = "Tier-Team 2";
+char s_Txt_HSprite_RulesScreenInit_8[] = "Ernte-Team";
+char s_Txt_HSprite_RulesScreenInit_9[] = "Medizin-Team";
+char s_Txt_HSprite_RulesScreenInit_10[] = "Angel-Team";
+char s_Txt_HSprite_RulesScreenInit_11[] = "Bew\xbfsserungsteam";
+char s_Txt_HSprite_RulesScreenInit_12[] = "Geschenke";
+char s_Txt_HSprite_RulesScreenInit_13[] = "Beenden";
+char s_Txt_HSprite_RulesScreenInit_IT[] = "Regole aiutanti";
+char s_Txt_HSprite_RulesScreenInit_1_IT[] = "Squadra animali 1";
+char s_Txt_HSprite_RulesScreenInit_2_IT[] = "Squadra legname e pietre";
+char s_Txt_HSprite_RulesScreenInit_14[] = "Squadra animali 2";
+char s_Txt_HSprite_RulesScreenInit_15[] = "Squadra raccolto";
+char s_Txt_HSprite_RulesScreenInit_16[] = "Squadra cure";
+char s_Txt_HSprite_RulesScreenInit_17[] = "Squadra pesca";
+char s_Txt_HSprite_RulesScreenInit_18[] = "Squadra irrigazione";
+char s_Txt_HSprite_RulesScreenInit_19[] = "Doni";
+char s_Txt_HSprite_RulesScreenInit_20[] = "Esci";
+char s_Txt_HSprite_RulesScreenInit_ES[] = "Reglas de ayudantes";
+char s_Txt_HSprite_RulesScreenInit_1_ES[] = "Equipo de animales 1";
+char s_Txt_HSprite_RulesScreenInit_2_ES[] = "Equipo de limpieza";
+char s_Txt_HSprite_RulesScreenInit_21[] = "Equipo de animales 2";
+char s_Txt_HSprite_RulesScreenInit_22[] = "Equipo de cosecha";
+char s_Txt_HSprite_RulesScreenInit_23[] = "Equipo de curaci\xcan";
+char s_Txt_HSprite_RulesScreenInit_24[] = "Equipo de pesca";
+char s_Txt_HSprite_RulesScreenInit_25[] = "Equipo de riego";
+char s_Txt_HSprite_RulesScreenInit_26[] = "Descripci\xcan";
+char s_Txt_HSprite_RulesScreenInit_27[] = "Salir";
+char s_Txt_HSprite_RulesScreenInit_EN[] = "Helpers' Rules";
+char s_Txt_HSprite_RulesScreenInit_1_EN[] = "Animal Team 1";
+char s_Txt_HSprite_RulesScreenInit_2_EN[] = "Lumber Team";
+char s_Txt_HSprite_RulesScreenInit_28[] = "Animal Team 2";
+char s_Txt_HSprite_RulesScreenInit_29[] = "Harvest Team";
+char s_Txt_HSprite_RulesScreenInit_30[] = "Healing Team";
+char s_Txt_HSprite_RulesScreenInit_31[] = "Fishing Team";
+char s_Txt_HSprite_RulesScreenInit_32[] = "Watering Team";
+char s_Txt_HSprite_RulesScreenInit_33[] = "Description";
+char s_Txt_HSprite_RulesScreenInit_34[] = "Quit";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

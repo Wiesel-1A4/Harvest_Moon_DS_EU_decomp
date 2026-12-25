@@ -500,3 +500,60 @@ void SaveReader_Transfer(SaveStreamObj *self, void *dst, u32 size) {  // reader:
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void SaveReader_Dtor(void);
+void SaveReader_DeletingDtor(void);
+void SaveReader_Transfer(void);
+void SaveWriter_Dtor(void);
+void SaveWriter_DeletingDtor(void);
+void SaveWriter_Transfer(void);
+void SaveStream_Dtor(void);
+void SaveStream_DeletingDtor(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void SaveVt2b0_Dtor(void);
+void SaveVt2b0_DeletingDtor(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+#pragma explicit_zero_data on
+u32 data_0218a234[] = {
+    0xffff0000, 0x00000000, 0x00000000, 0x00000000,
+};
+void *vtbl_SaveReader[] = {
+    (void *)SaveReader_Dtor, (void *)SaveReader_DeletingDtor, (void *)SaveReader_Transfer,
+    NULL, NULL,
+};
+void *vtbl_SaveWriter[] = {
+    (void *)SaveWriter_Dtor, (void *)SaveWriter_DeletingDtor, (void *)SaveWriter_Transfer,
+    NULL, NULL,
+};
+void *vtbl_SaveStream[] = {
+    (void *)SaveStream_Dtor, (void *)SaveStream_DeletingDtor, NULL,
+    NULL, NULL, (void *)HeapArrayU8_Dtor,
+    (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst,
+    (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst, (void *)HeapArrayU8_Size,
+    (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset,
+    NULL, NULL, (void *)SaveVt2b0_Dtor,
+    (void *)SaveVt2b0_DeletingDtor, NULL, NULL,
+    NULL, (void *)Vt02174868_Dtor, (void *)Vt02174868_DeletingDtor,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

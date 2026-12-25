@@ -41,7 +41,7 @@ extern char s_ArrowCells[];
 extern char s_TabTiles[];
 extern char s_TabTiles_FR[];
 extern char s_TabPalette[];
-extern char s_BuildPlacement_Construct_FR[];
+extern char s_TabScreen[];
 extern GameData *g_GameData;
 extern char g_SpriteGfxCache[];
 extern char g_ObjCharSlotsSub[];
@@ -144,7 +144,7 @@ BuildPlacement *BuildPlacement_Construct(BuildPlacement *self, StateMachine *own
     } else {
         GXS_LoadBG3Char(s_TabTiles, 0, (s_TabPalette - 0x460) - s_TabTiles);
     }
-    int size = s_BuildPlacement_Construct_FR - s_TabPalette;
+    int size = s_TabScreen - s_TabPalette;
     Pal_LoadBg(s_TabPalette, 0, size, 0);
     Pal_LoadObj(s_TabPalette, 0, size, 0);
     ObjGfx_LoadCommon(0);

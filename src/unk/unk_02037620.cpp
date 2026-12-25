@@ -5,6 +5,7 @@
 
 #include "game/ListMenu.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 /* Four ints copied to the stack. */
 struct Int4 {
@@ -337,3 +338,194 @@ int AnimalRecordMenu_OnMessage(AnimalRecordMenu *self, StateMsg *msg) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void AnimalListMenu_Dtor(void);
+void AnimalListMenu_DeletingDtor(void);
+void AnimalListMenu_Update(void);
+void ListMenuBase_Draw(void);
+void State_DefaultDrawMain(void);
+void ListMenuBase_Load(void);
+void ListMenuBase_PostVBlank(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void AnimalListMenu_OnMessage(void);
+void AnimalListMenu_InitWindow(void);
+void AnimalListMenu_InitCommands(void);
+void AnimalListMenu_DrawTitle(void);
+void AnimalListMenu_Refresh(void);
+void ListMenuBase_Vfunc3C(void);
+extern char s_Txt_AnimalListMenu_DrawTitle_FR_0[];
+extern char s_Txt_AnimalListMenu_DrawTitle_FR_1[];
+extern char s_Txt_AnimalListMenu_DrawTitle_FR_2[];
+extern char s_Txt_AnimalListMenu_DrawTitle_FR_3[];
+extern char s_Txt_AnimalListMenu_DrawTitle_DE_0[];
+extern char s_Txt_AnimalListMenu_DrawTitle_DE_1[];
+extern char s_Txt_AnimalListMenu_DrawTitle_DE_2[];
+extern char s_Txt_AnimalListMenu_DrawTitle_DE_3[];
+extern char s_Txt_AnimalListMenu_DrawTitle_IT_0[];
+extern char s_Txt_AnimalListMenu_DrawTitle_IT_1[];
+extern char s_Txt_AnimalListMenu_DrawTitle_IT_2[];
+extern char s_Txt_AnimalListMenu_DrawTitle_IT_3[];
+extern char s_Txt_AnimalListMenu_DrawTitle_ES_0[];
+extern char s_Txt_AnimalListMenu_DrawTitle_ES_1[];
+extern char s_Txt_AnimalListMenu_DrawTitle_ES_2[];
+extern char s_Txt_AnimalListMenu_DrawTitle_ES_3[];
+extern char s_Txt_AnimalListMenu_DrawTitle_EN_0[];
+extern char s_Txt_AnimalListMenu_DrawTitle_EN_1[];
+extern char s_Txt_AnimalListMenu_DrawTitle_EN_2[];
+extern char s_Txt_AnimalListMenu_DrawTitle_EN_3[];
+extern char s_Txt_AnimalListMenu_BuildLines_FR_0[];
+extern char s_Txt_AnimalListMenu_BuildLines_FR_1[];
+extern char s_Txt_AnimalListMenu_BuildLines_FR_2[];
+extern char s_Txt_AnimalListMenu_BuildLines_FR_3[];
+extern char s_Txt_AnimalListMenu_BuildLines_FR_4[];
+extern char s_Txt_AnimalListMenu_BuildLines_DE_0[];
+extern char s_Txt_AnimalListMenu_BuildLines_DE_1[];
+extern char s_Txt_AnimalListMenu_BuildLines_DE_2[];
+extern char s_Txt_AnimalListMenu_BuildLines_DE_3[];
+extern char s_Txt_AnimalListMenu_BuildLines_DE_4[];
+extern char s_Txt_AnimalListMenu_BuildLines_IT_0[];
+extern char s_Txt_AnimalListMenu_BuildLines_IT_1[];
+extern char s_Txt_AnimalListMenu_BuildLines_IT_2[];
+extern char s_Txt_AnimalListMenu_BuildLines_IT_3[];
+extern char s_Txt_AnimalListMenu_BuildLines_IT_4[];
+extern char s_Txt_AnimalListMenu_BuildLines_ES_0[];
+extern char s_Txt_AnimalListMenu_BuildLines_ES_1[];
+extern char s_Txt_AnimalListMenu_BuildLines_ES_2[];
+extern char s_Txt_AnimalListMenu_BuildLines_ES_3[];
+extern char s_Txt_AnimalListMenu_BuildLines_ES_4[];
+extern char s_Txt_AnimalListMenu_BuildLines_1_EN_0[];
+extern char s_Txt_AnimalListMenu_BuildLines_1_EN_1[];
+extern char s_Txt_AnimalListMenu_BuildLines_1_EN_2[];
+extern char s_Txt_AnimalListMenu_BuildLines_1_EN_3[];
+extern char s_Txt_AnimalListMenu_BuildLines_1_EN_4[];
+#pragma explicit_zero_data on
+extern const Int4 s_AnimalListMenu_BuildLines_EN = {
+    { 34, 34, 37, 37 },
+};
+extern const int s_Animal_GetKindTextId_0[] = {
+    12, 13, 14, 15,
+};
+extern const int s_Animal_GetKindTextId_1[] = {
+    44, -1, 47, 46,
+};
+extern const MenuTemplates s_MenuTemplates_0214b1c0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 3 }, { 2 }, { 6 }, { 5 }, { 4 } } };
+u32 data_0217c304[] = {
+    0xffff0000, 0x00000052, 0x00000004, 0x00000037, 0x00000002, 0x00000000,
+};
+const char *s_AnimalListMenu_DrawTitle_FR[] = {
+    s_Txt_AnimalListMenu_DrawTitle_FR_0, s_Txt_AnimalListMenu_DrawTitle_FR_1,
+    s_Txt_AnimalListMenu_DrawTitle_FR_2, s_Txt_AnimalListMenu_DrawTitle_FR_3,
+};
+const char *s_AnimalListMenu_DrawTitle_DE[] = {
+    s_Txt_AnimalListMenu_DrawTitle_DE_0, s_Txt_AnimalListMenu_DrawTitle_DE_1,
+    s_Txt_AnimalListMenu_DrawTitle_DE_2, s_Txt_AnimalListMenu_DrawTitle_DE_3,
+};
+const char *s_AnimalListMenu_DrawTitle_IT[] = {
+    s_Txt_AnimalListMenu_DrawTitle_IT_0, s_Txt_AnimalListMenu_DrawTitle_IT_1,
+    s_Txt_AnimalListMenu_DrawTitle_IT_2, s_Txt_AnimalListMenu_DrawTitle_IT_3,
+};
+const char *s_AnimalListMenu_DrawTitle_ES[] = {
+    s_Txt_AnimalListMenu_DrawTitle_ES_0, s_Txt_AnimalListMenu_DrawTitle_ES_1,
+    s_Txt_AnimalListMenu_DrawTitle_ES_2, s_Txt_AnimalListMenu_DrawTitle_ES_3,
+};
+const char *s_AnimalListMenu_DrawTitle_EN[] = {
+    s_Txt_AnimalListMenu_DrawTitle_EN_0, s_Txt_AnimalListMenu_DrawTitle_EN_1,
+    s_Txt_AnimalListMenu_DrawTitle_EN_2, s_Txt_AnimalListMenu_DrawTitle_EN_3,
+};
+const char *s_AnimalListMenu_BuildLines_FR[] = {
+    s_Txt_AnimalListMenu_BuildLines_FR_0, s_Txt_AnimalListMenu_BuildLines_FR_1,
+    s_Txt_AnimalListMenu_BuildLines_FR_2, s_Txt_AnimalListMenu_BuildLines_FR_3,
+    s_Txt_AnimalListMenu_BuildLines_FR_4,
+};
+const char *s_AnimalListMenu_BuildLines_DE[] = {
+    s_Txt_AnimalListMenu_BuildLines_DE_0, s_Txt_AnimalListMenu_BuildLines_DE_1,
+    s_Txt_AnimalListMenu_BuildLines_DE_2, s_Txt_AnimalListMenu_BuildLines_DE_3,
+    s_Txt_AnimalListMenu_BuildLines_DE_4,
+};
+const char *s_AnimalListMenu_BuildLines_IT[] = {
+    s_Txt_AnimalListMenu_BuildLines_IT_0, s_Txt_AnimalListMenu_BuildLines_IT_1,
+    s_Txt_AnimalListMenu_BuildLines_IT_2, s_Txt_AnimalListMenu_BuildLines_IT_3,
+    s_Txt_AnimalListMenu_BuildLines_IT_4,
+};
+const char *s_AnimalListMenu_BuildLines_ES[] = {
+    s_Txt_AnimalListMenu_BuildLines_ES_0, s_Txt_AnimalListMenu_BuildLines_ES_1,
+    s_Txt_AnimalListMenu_BuildLines_ES_2, s_Txt_AnimalListMenu_BuildLines_ES_3,
+    s_Txt_AnimalListMenu_BuildLines_ES_4,
+};
+const char *s_AnimalListMenu_BuildLines_1_EN[] = {
+    s_Txt_AnimalListMenu_BuildLines_1_EN_0, s_Txt_AnimalListMenu_BuildLines_1_EN_1,
+    s_Txt_AnimalListMenu_BuildLines_1_EN_2, s_Txt_AnimalListMenu_BuildLines_1_EN_3,
+    s_Txt_AnimalListMenu_BuildLines_1_EN_4,                                   NULL,
+                                      NULL,
+};
+void *vtbl_AnimalListMenu[] = {
+    (void *)AnimalListMenu_Dtor, (void *)AnimalListMenu_DeletingDtor, (void *)AnimalListMenu_Update,
+    (void *)ListMenuBase_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
+    (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)AnimalListMenu_OnMessage, (void *)AnimalListMenu_InitWindow,
+    (void *)AnimalListMenu_InitCommands, (void *)AnimalListMenu_DrawTitle, (void *)AnimalListMenu_Refresh,
+    (void *)ListMenuBase_Vfunc3C,
+};
+char s_Txt_AnimalListMenu_DrawTitle_FR_0[] = "Vache";
+char s_Txt_AnimalListMenu_DrawTitle_FR_1[] = "Brebis";
+char s_Txt_AnimalListMenu_DrawTitle_FR_2[] = "Poule";
+char s_Txt_AnimalListMenu_DrawTitle_FR_3[] = "Cane";
+char s_Txt_AnimalListMenu_DrawTitle_DE_0[] = "Kuhliste";
+char s_Txt_AnimalListMenu_DrawTitle_DE_1[] = "Schafliste";
+char s_Txt_AnimalListMenu_DrawTitle_DE_2[] = "H\xd0hnerliste";
+char s_Txt_AnimalListMenu_DrawTitle_DE_3[] = "Entenliste";
+char s_Txt_AnimalListMenu_DrawTitle_IT_0[] = "Mucca";
+char s_Txt_AnimalListMenu_DrawTitle_IT_1[] = "Pecora";
+char s_Txt_AnimalListMenu_DrawTitle_IT_2[] = "Pollo";
+char s_Txt_AnimalListMenu_DrawTitle_IT_3[] = "Anatra";
+char s_Txt_AnimalListMenu_DrawTitle_ES_0[] = "Vaca";
+char s_Txt_AnimalListMenu_DrawTitle_ES_1[] = "Oveja";
+char s_Txt_AnimalListMenu_DrawTitle_ES_2[] = "Gallina";
+char s_Txt_AnimalListMenu_DrawTitle_ES_3[] = "Pato";
+char s_Txt_AnimalListMenu_DrawTitle_EN_0[] = "Cow";
+char s_Txt_AnimalListMenu_DrawTitle_EN_1[] = "Sheep";
+char s_Txt_AnimalListMenu_DrawTitle_EN_2[] = "Chicken";
+char s_Txt_AnimalListMenu_DrawTitle_EN_3[] = "Duck";
+char s_Txt_AnimalListMenu_DrawTitle_FR[] = "Liste %s";
+char s_Fmt_AnimalListMenu_DrawTitle_DE[] = "%s";
+char s_Txt_AnimalListMenu_DrawTitle_IT[] = "Elenco %s";
+char s_Txt_AnimalListMenu_DrawTitle_ES[] = "Lista de %s";
+char s_Txt_AnimalListMenu_DrawTitle_EN[] = "%s List";
+char s_Txt_AnimalListMenu_BuildLines_FR_0[] = "En bonne sant\xc2";
+char s_Txt_AnimalListMenu_BuildLines_FR_1[] = "Pitoyable";
+char s_Txt_AnimalListMenu_BuildLines_FR_2[] = "Malade";
+char s_Txt_AnimalListMenu_BuildLines_FR_3[] = "Morte (Maladie)";
+char s_Txt_AnimalListMenu_BuildLines_FR_4[] = "Morte (Vieillesse)";
+char s_Txt_AnimalListMenu_BuildLines_DE_0[] = "Gesund";
+char s_Txt_AnimalListMenu_BuildLines_DE_1[] = "Unzufr.";
+char s_Txt_AnimalListMenu_BuildLines_DE_2[] = "Krank";
+char s_Txt_AnimalListMenu_BuildLines_DE_3[] = "Tot (Kr.)";
+char s_Txt_AnimalListMenu_BuildLines_DE_4[] = "Tot (Alt)";
+char s_Txt_AnimalListMenu_BuildLines_IT_0[] = "Buona salute";
+char s_Txt_AnimalListMenu_BuildLines_IT_1[] = "Infelice";
+char s_Txt_AnimalListMenu_BuildLines_IT_2[] = "Malato/a";
+char s_Txt_AnimalListMenu_BuildLines_IT_3[] = "Morte (malattia)";
+char s_Txt_AnimalListMenu_BuildLines_IT_4[] = "Morte (et\xbc)";
+char s_Txt_AnimalListMenu_BuildLines_ES_0[] = "Saludable";
+char s_Txt_AnimalListMenu_BuildLines_ES_1[] = "Triste";
+char s_Txt_AnimalListMenu_BuildLines_ES_2[] = "Enfermo(a)";
+char s_Txt_AnimalListMenu_BuildLines_ES_3[] = "Muerto(a) (enfermedad)";
+char s_Txt_AnimalListMenu_BuildLines_ES_4[] = "Muerto(a) (vejez)";
+char s_Txt_AnimalListMenu_BuildLines_1_EN_0[] = "Healthy";
+char s_Txt_AnimalListMenu_BuildLines_1_EN_1[] = "Unhappy";
+char s_Txt_AnimalListMenu_BuildLines_1_EN_2[] = "Sick";
+char s_Txt_AnimalListMenu_BuildLines_1_EN_3[] = "Passed (Illness)";
+char s_Txt_AnimalListMenu_BuildLines_1_EN_4[] = "Passed (Old Age)";
+char s_Txt_AnimalListMenu_BuildLines_0[] = "x&d";
+u32 g_AnimalListMenu_Update_0[1];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

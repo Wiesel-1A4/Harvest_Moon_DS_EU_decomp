@@ -755,3 +755,33 @@ void Prowler_Reset(Prowler *self) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void Prowler_Dtor(void);
+void Prowler_DeletingDtor(void);
+void Prowler_Update(void);
+void Prowler_Animate(void);
+void Prowler_Draw(void);
+void MovingEntity_ShowIcon(void);
+void MovingEntity_HideIcon(void);
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+#pragma explicit_zero_data on
+u32 data_0218c658[] = {
+    0xffff0000, 0x00000000, 0x00000004, 0x00000002, 0x00000000, 0x00000000,
+};
+void *vtbl_Prowler[] = {
+    (void *)Prowler_Dtor, (void *)Prowler_DeletingDtor, (void *)Prowler_Update,
+    (void *)Prowler_Animate, (void *)Prowler_Draw, (void *)MovingEntity_ShowIcon,
+    (void *)MovingEntity_HideIcon, NULL, NULL,
+    (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
+    NULL,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

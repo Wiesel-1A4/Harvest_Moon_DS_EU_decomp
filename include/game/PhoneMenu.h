@@ -16,7 +16,7 @@
  * Temple / TV Shopping scripts) or to state 0x42 + entry. Only used fields are named.
  */
 struct PhoneMenuState : MenuState {
-    UiButton cursor;         /* 0x23B4: cursor sprite (cells s_TalkState_Construct_0) */
+    UiButton cursor;         /* 0x23B4: cursor sprite (cells s_TalkCells) */
     u8 cursorX;              /* 0x23F4: tile column of the cursor (6) */
     u8 cursorY;              /* 0x23F5: tile row of the cursor (6 + 2 * selected) */
     s8 selected;             /* 0x23F6: entry 0..6 */
