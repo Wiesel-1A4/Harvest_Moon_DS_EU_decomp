@@ -240,3 +240,4 @@ from:0x0219deb8 kind:load to:0x021f011b module:main  # data_0219d740+0x778: byte
 from:0x0219ded0 kind:load to:0x021f011b module:main  # data_0219d740+0x790: byte data after the warp table, target odd
 from:0x021a0898 kind:load to:0x02260218 module:main  # data_021a0854+0x44: coordinate pair (0x218, 0x226)
 from:0x021b7654 kind:load to:0x02277999 module:main  # data_021b61bc+0x1498: byte data, target odd
+from:0x02172aa8 kind:load to:0x0215f023 module:main  # FX_SinCosTable_+0x3154: sine value, target odd

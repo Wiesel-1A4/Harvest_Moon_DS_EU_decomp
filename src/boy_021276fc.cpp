@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 #include "game/CharaGfx.h"
+#include "game/human_npc.h"
 
 extern "C" {
 
@@ -36,76 +37,120 @@ void CharaGfx_Init(void) {
  */
 namespace dp_def {
 extern "C" {
-extern char s_Schedule_Celia[];
-extern char s_Schedule_Muffy[];
-extern char s_Schedule_Nami[];
-extern char s_Schedule_Romana[];
-extern char s_Schedule_Sebastian[];
-extern char s_Schedule_Lumina[];
-extern char s_Schedule_Wally[];
-extern char s_Schedule_Chris[];
-extern char s_Schedule_Grant[];
-extern char s_Schedule_Kate[];
-extern char s_Schedule_Hugh[];
-extern char s_Schedule_Carter[];
-extern char s_Schedule_Flora[];
-extern char s_Schedule_Vesta[];
-extern char s_Schedule_Marlin[];
-extern char s_Schedule_Ruby[];
-extern char s_Schedule_Rock[];
-extern char s_Schedule_DrHardy[];
-extern char s_Schedule_Galen[];
-extern char s_Schedule_Nina[];
-extern char s_Schedule_Daryl[];
-extern char s_Schedule_Cody[];
-extern char s_Schedule_Gustafa[];
-extern char s_Schedule_Griffin[];
-extern char s_Schedule_Van[];
-extern char s_Schedule_Kassey[];
-extern char s_Schedule_Patrick[];
-extern char s_Schedule_Murrey[];
-extern char s_Schedule_Takakura[];
-extern char s_Schedule_Mukumuku[];
-extern char s_Schedule_Popuri[];
-extern char s_Schedule_Ann[];
-extern char s_Schedule_Karen[];
-extern char s_Schedule_Elli[];
-extern char s_Schedule_Mary[];
-extern char s_Schedule_Kai[];
-extern char s_Schedule_Cliff[];
-extern char s_Schedule_Rick[];
-extern char s_Schedule_DrTrent[];
-extern char s_Schedule_Gray[];
-extern char s_Schedule_Thomas[];
-extern char s_Schedule_Gotz[];
-extern char s_Schedule_Leia[];
-extern char s_Schedule_Keira[];
-extern char s_Schedule_WitchPrincess[];
+extern const ScheduleVariant s_Schedule_Celia[];
+extern const ScheduleVariant s_Schedule_Muffy[];
+extern const ScheduleVariant s_Schedule_Nami[];
+extern const ScheduleVariant s_Schedule_Romana[];
+extern const ScheduleVariant s_Schedule_Sebastian[];
+extern const ScheduleVariant s_Schedule_Lumina[];
+extern const ScheduleVariant s_Schedule_Wally[];
+extern const ScheduleVariant s_Schedule_Chris[];
+extern const ScheduleVariant s_Schedule_Grant[];
+extern const ScheduleVariant s_Schedule_Kate[];
+extern const ScheduleVariant s_Schedule_Hugh[];
+extern const ScheduleVariant s_Schedule_Carter[];
+extern const ScheduleVariant s_Schedule_Flora[];
+extern const ScheduleVariant s_Schedule_Vesta[];
+extern const ScheduleVariant s_Schedule_Marlin[];
+extern const ScheduleVariant s_Schedule_Ruby[];
+extern const ScheduleVariant s_Schedule_Rock[];
+extern const ScheduleVariant s_Schedule_DrHardy[];
+extern const ScheduleVariant s_Schedule_Galen[];
+extern const ScheduleVariant s_Schedule_Nina[];
+extern const ScheduleVariant s_Schedule_Daryl[];
+extern const ScheduleVariant s_Schedule_Cody[];
+extern const ScheduleVariant s_Schedule_Gustafa[];
+extern const ScheduleVariant s_Schedule_Griffin[];
+extern const ScheduleVariant s_Schedule_Van[];
+extern const ScheduleVariant s_Schedule_Kassey[];
+extern const ScheduleVariant s_Schedule_Patrick[];
+extern const ScheduleVariant s_Schedule_Murrey[];
+extern const ScheduleVariant s_Schedule_Takakura[];
+extern const ScheduleVariant s_Schedule_Mukumuku[];
+extern const ScheduleVariant s_Schedule_Popuri[];
+extern const ScheduleVariant s_Schedule_Ann[];
+extern const ScheduleVariant s_Schedule_Karen[];
+extern const ScheduleVariant s_Schedule_Elli[];
+extern const ScheduleVariant s_Schedule_Mary[];
+extern const ScheduleVariant s_Schedule_Kai[];
+extern const ScheduleVariant s_Schedule_Cliff[];
+extern const ScheduleVariant s_Schedule_Rick[];
+extern const ScheduleVariant s_Schedule_DrTrent[];
+extern const ScheduleVariant s_Schedule_Gray[];
+extern const ScheduleVariant s_Schedule_Thomas[];
+extern const ScheduleVariant s_Schedule_Gotz[];
+extern const ScheduleVariant s_Schedule_Leia[];
+extern const ScheduleVariant s_Schedule_Keira[];
+extern const ScheduleVariant s_Schedule_WitchPrincess[];
 #pragma explicit_zero_data on
 char s_CharaGfx_Init_0[] = "/chara/boy.bin";
-void *s_NpcSchedules[] = {
-    NULL, NULL, (void *)s_Schedule_Celia,
-    (void *)s_Schedule_Muffy, (void *)s_Schedule_Nami, (void *)s_Schedule_Romana,
-    (void *)s_Schedule_Sebastian, (void *)s_Schedule_Lumina, (void *)s_Schedule_Wally,
-    (void *)s_Schedule_Chris, (void *)s_Schedule_Grant, (void *)s_Schedule_Kate,
-    (void *)s_Schedule_Hugh, (void *)s_Schedule_Carter, (void *)s_Schedule_Flora,
-    (void *)s_Schedule_Vesta, (void *)s_Schedule_Marlin, (void *)s_Schedule_Ruby,
-    (void *)s_Schedule_Rock, (void *)s_Schedule_DrHardy, (void *)s_Schedule_Galen,
-    (void *)s_Schedule_Nina, (void *)s_Schedule_Daryl, (void *)s_Schedule_Cody,
-    (void *)s_Schedule_Gustafa, (void *)s_Schedule_Griffin, (void *)s_Schedule_Van,
-    (void *)s_Schedule_Kassey, (void *)s_Schedule_Patrick, (void *)s_Schedule_Murrey,
-    (void *)s_Schedule_Takakura, (void *)s_Schedule_Mukumuku, NULL,
-    NULL, NULL, (void *)s_Schedule_Popuri,
-    (void *)s_Schedule_Ann, (void *)s_Schedule_Karen, (void *)s_Schedule_Elli,
-    (void *)s_Schedule_Mary, (void *)s_Schedule_Kai, (void *)s_Schedule_Cliff,
-    (void *)s_Schedule_Rick, (void *)s_Schedule_DrTrent, (void *)s_Schedule_Gray,
-    NULL, (void *)s_Schedule_Thomas, (void *)s_Schedule_Gotz,
-    NULL, (void *)s_Schedule_Leia, (void *)s_Schedule_Keira,
-    (void *)s_Schedule_WitchPrincess, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
-    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
-    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
-    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
-    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
+const ScheduleVariant *s_NpcSchedules[] = {  /* by entity */
+    NULL,                       /* 0x00 PLAYER */
+    NULL,                       /* 0x01 CHILD */
+    s_Schedule_Celia,           /* 0x02 CELIA */
+    s_Schedule_Muffy,           /* 0x03 MUFFY */
+    s_Schedule_Nami,            /* 0x04 NAMI */
+    s_Schedule_Romana,          /* 0x05 ROMANA */
+    s_Schedule_Sebastian,       /* 0x06 SEBASTIAN */
+    s_Schedule_Lumina,          /* 0x07 LUMINA */
+    s_Schedule_Wally,           /* 0x08 WALLY */
+    s_Schedule_Chris,           /* 0x09 CHRIS */
+    s_Schedule_Grant,           /* 0x0A GRANT */
+    s_Schedule_Kate,            /* 0x0B KATE */
+    s_Schedule_Hugh,            /* 0x0C HUGH */
+    s_Schedule_Carter,          /* 0x0D CARTER */
+    s_Schedule_Flora,           /* 0x0E FLORA */
+    s_Schedule_Vesta,           /* 0x0F VESTA */
+    s_Schedule_Marlin,          /* 0x10 MARLIN */
+    s_Schedule_Ruby,            /* 0x11 RUBY */
+    s_Schedule_Rock,            /* 0x12 ROCK */
+    s_Schedule_DrHardy,         /* 0x13 DR_HARDY */
+    s_Schedule_Galen,           /* 0x14 GALEN */
+    s_Schedule_Nina,            /* 0x15 NINA */
+    s_Schedule_Daryl,           /* 0x16 DARYL */
+    s_Schedule_Cody,            /* 0x17 CODY */
+    s_Schedule_Gustafa,         /* 0x18 GUSTAFA */
+    s_Schedule_Griffin,         /* 0x19 GRIFFIN */
+    s_Schedule_Van,             /* 0x1A VAN */
+    s_Schedule_Kassey,          /* 0x1B KASSEY */
+    s_Schedule_Patrick,         /* 0x1C PATRICK */
+    s_Schedule_Murrey,          /* 0x1D MURREY */
+    s_Schedule_Takakura,        /* 0x1E TAKAKURA */
+    s_Schedule_Mukumuku,        /* 0x1F MUKUMUKU */
+    NULL,                       /* 0x20 DANIEL */
+    NULL,                       /* 0x21 BARNEY */
+    NULL,                       /* 0x22 MIMI */
+    s_Schedule_Popuri,          /* 0x23 POPURI */
+    s_Schedule_Ann,             /* 0x24 ANN */
+    s_Schedule_Karen,           /* 0x25 KAREN */
+    s_Schedule_Elli,            /* 0x26 ELLI */
+    s_Schedule_Mary,            /* 0x27 MARY */
+    s_Schedule_Kai,             /* 0x28 KAI */
+    s_Schedule_Cliff,           /* 0x29 CLIFF */
+    s_Schedule_Rick,            /* 0x2A RICK */
+    s_Schedule_DrTrent,         /* 0x2B DR_TRENT */
+    s_Schedule_Gray,            /* 0x2C GRAY */
+    NULL,                       /* 0x2D HARVEST_GODDESS */
+    s_Schedule_Thomas,          /* 0x2E THOMAS */
+    s_Schedule_Gotz,            /* 0x2F GOTZ */
+    NULL,                       /* 0x30 GOURMET */
+    s_Schedule_Leia,            /* 0x31 LEIA */
+    s_Schedule_Keira,           /* 0x32 KEIRA */
+    s_Schedule_WitchPrincess,   /* 0x33 WITCH_PRINCESS */
+    s_Schedule_Celia,           /* 0x34 not a villager */
+    s_Schedule_Celia,           /* 0x35 not a villager */
+    s_Schedule_Celia,           /* 0x36 not a villager */
+    s_Schedule_Celia,           /* 0x37 not a villager */
+    s_Schedule_Celia,           /* 0x38 not a villager */
+    s_Schedule_Celia,           /* 0x39 not a villager */
+    s_Schedule_Celia,           /* 0x3A not a villager */
+    s_Schedule_Celia,           /* 0x3B not a villager */
+    s_Schedule_Celia,           /* 0x3C not a villager */
+    s_Schedule_Celia,           /* 0x3D not a villager */
+    s_Schedule_Celia,           /* 0x3E not a villager */
+    s_Schedule_Celia,           /* 0x3F not a villager */
+    s_Schedule_Celia,           /* 0x40 not a villager */
+    s_Schedule_Celia,           /* 0x41 not a villager */
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

@@ -3,18 +3,103 @@
 
 #include "types.h"
 #include "game/GameData.h"
+#include "game/map_id.h"
 
 /*
- * Human NPC schedules (docs/systems/npcs.md).
- * tbl_NpcSchedules s_NpcSchedules: ScheduleVariant *[entity] (NULL: no schedule).
+ * Human NPC schedules (docs/systems/npcs.md); the data is in src/npc_schedule/, one file per villager.
+ *
+ *   s_NpcSchedules[entity] -> ScheduleVariant[]   which route on which kind of day
+ *                               -> RouteEntry[]   the stops of a day: time, map
+ *                                    -> NpcMoves -> NpcMoveStep[]   where the villager walks at a stop
  */
 
-/* One stop of a route (12 bytes); hour -1 = "right after the previous stop". */
+/* Directions of EntityPos::dir. */
+enum Direction {
+    DIR_UP = 0,
+    DIR_RIGHT = 1,
+    DIR_DOWN = 2,
+    DIR_LEFT = 3,
+    DIR_KEEP = 4      /* NpcMoveStep only: the direction the villager came in; down at the first step */
+};
+
+/* One step of a stop: walk to (x, y), then stay there. */
+struct NpcMoveStep {
+    s16 x;            /* 0x0: pixels; -0x80, -0x80: the building site (Gotz); -1, -1: at the pond (Leia) */
+    s16 y;            /* 0x2 */
+    s8 dir;           /* 0x4: Direction to look in when there */
+    u8 anim;          /* 0x5: animation set (0 stand, 3 Leia in the water) */
+    s16 wait;         /* 0x6: how long to stay, in units of 60 updates; -1: walk on */
+};
+
+/* The steps of a stop; walked again from the start until the next stop is due. */
+struct NpcMoves {
+    const NpcMoveStep *steps;  /* 0x0 */
+    s32 count;                 /* 0x4 */
+};
+
+/* One stop of a route (12 bytes); hour and minute -1: right after the previous stop. */
 struct RouteEntry {
-    s16 hour;         /* 0x0 */
-    s16 minute;       /* 0x2 */
-    s32 map;          /* 0x4: map/map.bin slot, -1 = away */
-    void *moves;      /* 0x8: movement list */
+    s16 hour;               /* 0x0 */
+    s16 minute;             /* 0x2 */
+    s32 map;                /* 0x4: MapId, MAP_NONE = away */
+    const NpcMoves *moves;  /* 0x8 */
+};
+
+/* ScheduleVariant::day (HumanNpc_SelectSchedule). */
+enum ScheduleDay {
+    SCHED_DAY_ANY = 0,
+    SCHED_DAY_SUNDAY = 1,
+    SCHED_DAY_MONDAY = 2,
+    SCHED_DAY_TUESDAY = 3,
+    SCHED_DAY_WEDNESDAY = 4,
+    SCHED_DAY_THURSDAY = 5,
+    SCHED_DAY_FRIDAY = 6,
+    SCHED_DAY_SATURDAY = 7,
+    SCHED_DAY_FESTIVAL_OR_STORM = 8,
+    /* the player's wife is ill in bed (game variable 0x56) */
+    SCHED_DAY_CELIA_ILL = 9,
+    SCHED_DAY_MUFFY_ILL = 10,
+    SCHED_DAY_NAMI_ILL = 11,
+    SCHED_DAY_LUMINA_ILL = 12,
+    SCHED_DAY_FLORA_ILL = 13,
+    SCHED_DAY_KEIRA_ILL = 14,
+    SCHED_DAY_KAI_SUMMER = 15,      /* Kai is only in the valley in summer */
+    SCHED_DAY_UNUSED_16 = 16,       /* never selected */
+    SCHED_DAY_CARPENTER = 17        /* Gotz at work: WorkOrder_SelectCarpenterRoute takes the row by order */
+};
+
+/* ScheduleVariant::weather. */
+enum ScheduleWeather {
+    SCHED_WEATHER_ANY = -1,
+    SCHED_WEATHER_DRY = 0,
+    SCHED_WEATHER_WET = 1           /* rain or snow */
+};
+
+/* ScheduleVariant::special: what has happened in the story. */
+enum ScheduleSpecial {
+    SCHED_NORMAL = -1,
+    SCHED_VAN_MARKET_DAY = 2,       /* the 3rd, 8th, 13th, 18th, 23rd and 28th */
+    SCHED_VAN_OTHER_DAY = 3,
+    SCHED_CHILD_BORN = 4,           /* Galen and Nina, once the player has a child */
+    SCHED_PLAYERS_WIFE = 5,
+    /* the villager has married the other one of the pair (event flags 0x37A..0x38E) */
+    SCHED_CARTER_WITH_FLORA = 6,
+    SCHED_GRIFFIN_WITH_MUFFY = 7,
+    SCHED_GUSTAFA_WITH_NAMI = 8,
+    SCHED_MARLIN_WITH_CELIA = 9,
+    SCHED_ROCK_WITH_LUMINA = 10,
+    SCHED_FLORA_WITH_CARTER = 11,
+    SCHED_LUMINA_WITH_ROCK = 12,
+    SCHED_MUFFY_WITH_GRIFFIN = 13,
+    SCHED_NAMI_WITH_GUSTAFA = 14,
+    SCHED_CELIA_WITH_MARLIN = 15,
+    SCHED_MUKUMUKU_WINTER = 16
+};
+
+/* ScheduleVariant::flag. */
+enum ScheduleFlag {
+    SCHED_FLAG_ANY = -1,
+    SCHED_FLAG_MINERAL_TOWN = 0     /* only while the guests from Mineral Town are here (game variable 100) */
 };
 
 /*
@@ -22,20 +107,20 @@ struct RouteEntry {
  * four condition bytes match (HumanNpc_SelectSchedule).
  */
 struct ScheduleVariant {
-    RouteEntry *route;  /* 0x0 */
-    s8 day;             /* 0x4: 0 any, 1..7 weekday, 8 storm/festival, 9.. special days */
-    s8 weather;         /* 0x5: -1 any, 0 sunny, 1 rain/snow */
-    s8 special;         /* 0x6: -1 normal, 5 spouse, ... */
-    s8 flag;            /* 0x7: -1 always, 0 only with flag2 0x64 */
-    u32 nRoute;         /* 0x8 */
+    const RouteEntry *route;  /* 0x0 */
+    s8 day;                   /* 0x4: ScheduleDay */
+    s8 weather;               /* 0x5: ScheduleWeather */
+    s8 special;               /* 0x6: ScheduleSpecial */
+    s8 flag;                  /* 0x7: ScheduleFlag */
+    u32 nRoute;               /* 0x8: number of stops */
 };
 
 /* Schedule state of a human NPC: NpcRec+0x08..0x28 (HumanNpc::schedule points here). */
 struct NpcSchedule {
-    ScheduleVariant *table;  /* 0x00: schedule-variant table */
+    const ScheduleVariant *table;  /* 0x00: schedule-variant table */
     u16 variant;             /* 0x04: selected variant */
     u8 unk6[2];              /* 0x06 */
-    RouteEntry *route;       /* 0x08: route of the selected variant */
+    const RouteEntry *route;       /* 0x08: route of the selected variant */
     u8 unkC[2];              /* 0x0C */
     u8 routePos;             /* 0x0E: current stop */
     u8 routeLen;             /* 0x0F: number of stops */

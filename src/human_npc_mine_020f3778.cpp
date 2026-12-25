@@ -10,30 +10,17 @@
 #include "game/npc.h"
 #include "game/MapWarp.h"
 
-/* Movement list of a route stop (RouteEntry::moves): 8-byte steps (HumanNpc_Update). */
-struct NpcMoveStep {
-    s16 x;       /* 0x0: tile x, -1 = special */
-    s16 y;       /* 0x2 */
-    s8 dir;      /* 0x4: 4 = facing 2 */
-    u8 anim;     /* 0x5: animation set */
-    s16 wait;    /* 0x6: minutes to stay at the step (HumanNpc_Update) */
-};
-struct NpcMoves {
-    NpcMoveStep *steps;  /* 0x0 */
-    s32 count;           /* 0x4 */
-};
-
-inline NpcMoves *HumanNpc_Moves(NpcSchedule *s) {
-    return (NpcMoves *)s->route[s->routePos].moves;
+inline const NpcMoves *HumanNpc_Moves(NpcSchedule *s) {
+    return s->route[s->routePos].moves;
 }
-inline NpcMoveStep *HumanNpc_Step(HumanNpc *self) {
+inline const NpcMoveStep *HumanNpc_Step(HumanNpc *self) {
     NpcSchedule *s = self->schedule;
     return &HumanNpc_Moves(s)->steps[s->unkC[0]];
 }
 
 /* Current movement step of a human NPC (a macro: as an inline its route address in a condition
    comes out as smulbb + register offset instead of the ROM's mla). */
-#define HUMANNPC_STEP(self)     (&((NpcMoves *)(self)->schedule->route[(self)->schedule->routePos].moves)->steps[(self)->schedule->unkC[0]])
+#define HUMANNPC_STEP(self)     (&(self)->schedule->route[(self)->schedule->routePos].moves->steps[(self)->schedule->unkC[0]])
 /* Field scene and player fields read by HumanNpc_Update (layouts unknown). */
 struct HNUScene {
     u8 pad[0x368];
@@ -43,7 +30,7 @@ struct HNUPlayer {
     u8 pad[0x645];
     u8 action;           /* 0x645: 0x16..0x19 let NPCs move while the player is indoors */
 };
-/* NpcSchedule+0x10 is an s16 stop timer (minutes * 60 frames, NpcMoveStep::wait). */
+/* NpcSchedule+0x10 is an s16 stop timer (updates, NpcMoveStep::wait * 60). */
 #define SCHED_TIMER(s) (*(s16 *)&(s)->unk10[0])
 /* Game clock accessor constructed and never used (only its vptr store remains). */
 struct DeadClock5658 {
@@ -60,16 +47,16 @@ extern char s_MineGrid_RandomPos_0[];
 extern MineFloorDef s_MineFloorDef_Map39;
 extern MineFloorDef s_MineFloorDefs[];
 extern const u8 s_Txt_Mine_MapCellKindA_0[];
-extern char s_ScheduleBarneyChild[];
-extern char s_ScheduleChildStage2[];
-extern char s_ScheduleChildStage1[];
-extern char s_ScheduleChildStage0[];
-extern char s_ScheduleHughGrown[];
-extern char s_ScheduleKateGrown[];
-extern char s_ScheduleMimiChild[];
+extern const ScheduleVariant s_Schedule_Barney[];
+extern const ScheduleVariant s_Schedule_ChildStage2[];
+extern const ScheduleVariant s_Schedule_ChildStage1[];
+extern const ScheduleVariant s_Schedule_ChildStage0[];
+extern const ScheduleVariant s_Schedule_HughWithChild[];
+extern const ScheduleVariant s_Schedule_KateWithChild[];
+extern const ScheduleVariant s_Schedule_Mimi[];
 
 extern MineGridTables s_MineGridTables;
-extern ScheduleVariant *s_NpcSchedules[];
+extern const ScheduleVariant *s_NpcSchedules[];
 extern GameData *g_GameData;
 extern char g_MapIcons[];
 extern MineGrid g_MineGrid;
@@ -334,9 +321,9 @@ void HumanNpc_SelectSchedule(HumanNpc *self) {
     u8 found;
     int weather;
     s8 flag;
-    ScheduleVariant *chosen;
+    const ScheduleVariant *chosen;
     u8 hasAny;
-    ScheduleVariant *v;
+    const ScheduleVariant *v;
     found = FALSE;
     day = -1;
     weather = -1;
@@ -357,32 +344,32 @@ void HumanNpc_SelectSchedule(HumanNpc *self) {
         _Z12GetEventFlagj(0x25a) || _Z12GetEventFlagj(0x259) || _Z12GetEventFlagj(0x258)) {
         if (self->id == 1) {
             if (Child_GetAffection() >= 0 && Child_GetAffection() <= 0xf0) {
-                self->schedule->table = (ScheduleVariant *)s_ScheduleChildStage0;
+                self->schedule->table = s_Schedule_ChildStage0;
             } else if (Child_GetAffection() > 0xf0 && Child_GetAffection() <= 0x1e0) {
-                self->schedule->table = (ScheduleVariant *)s_ScheduleChildStage1;
+                self->schedule->table = s_Schedule_ChildStage1;
             } else {
-                self->schedule->table = (ScheduleVariant *)s_ScheduleChildStage2;
+                self->schedule->table = s_Schedule_ChildStage2;
             }
             self->schedule->routeLen = self->schedule->table->nRoute;
             self->schedule->routePos = 0;
         }
         if (self->id == 0xb) {
-            self->schedule->table = (ScheduleVariant *)s_ScheduleKateGrown;
+            self->schedule->table = s_Schedule_KateWithChild;
             self->schedule->routeLen = self->schedule->table->nRoute;
             self->schedule->routePos = 0;
         }
         if (self->id == 0xc) {
-            self->schedule->table = (ScheduleVariant *)s_ScheduleHughGrown;
+            self->schedule->table = s_Schedule_HughWithChild;
             self->schedule->routeLen = self->schedule->table->nRoute;
             self->schedule->routePos = 0;
         }
         if (self->id == 0x21) {
-            self->schedule->table = (ScheduleVariant *)s_ScheduleBarneyChild;
+            self->schedule->table = s_Schedule_Barney;
             self->schedule->routeLen = self->schedule->table->nRoute;
             self->schedule->routePos = 0;
         }
         if (self->id == 0x22) {
-            self->schedule->table = (ScheduleVariant *)s_ScheduleMimiChild;
+            self->schedule->table = s_Schedule_Mimi;
             self->schedule->routeLen = self->schedule->table->nRoute;
             self->schedule->routePos = 0;
         }
@@ -625,7 +612,7 @@ BOOL HumanNpc_Update(HumanNpc *self, void *scene) {
     MapObj *map;
     int hour;
     int minute;
-    NpcMoveStep *step;
+    const NpcMoveStep *step;
     s32 x = self->x;
     s32 y = self->y;
     if (self->schedule->route == NULL) {
@@ -973,7 +960,7 @@ void HumanNpc_PlaceOnRouteNewDay(HumanNpc *self, int mapId) {
     NpcSchedule *sc;
     for (sc = self->schedule; sc->routePos < sc->routeLen; sc = self->schedule) {
         int i = sc->routePos;
-        RouteEntry *route = sc->route;
+        const RouteEntry *route = sc->route;
         if (hour >= route[i].hour && minute >= route[i].minute) {
             Entity_GetPos(self)->map = route[i].map;
             sc = self->schedule;

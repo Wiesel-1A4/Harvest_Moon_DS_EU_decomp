@@ -9,15 +9,15 @@ BOOL GetEventFlag(u32 id);
 
 extern "C" {
 
-extern ScheduleVariant s_ScheduleBarneyChild[];
-extern ScheduleVariant s_ScheduleChildStage2[];
-extern ScheduleVariant s_ScheduleChildStage1[];
-extern ScheduleVariant s_ScheduleChildStage0[];
-extern ScheduleVariant s_ScheduleHughGrown[];
-extern ScheduleVariant s_ScheduleKateGrown[];
-extern ScheduleVariant s_ScheduleMimiChild[];
+extern const ScheduleVariant s_Schedule_Barney[];
+extern const ScheduleVariant s_Schedule_ChildStage2[];
+extern const ScheduleVariant s_Schedule_ChildStage1[];
+extern const ScheduleVariant s_Schedule_ChildStage0[];
+extern const ScheduleVariant s_Schedule_HughWithChild[];
+extern const ScheduleVariant s_Schedule_KateWithChild[];
+extern const ScheduleVariant s_Schedule_Mimi[];
 extern char vtbl_HumanNpc[];
-extern ScheduleVariant *s_NpcSchedules[];
+extern const ScheduleVariant *s_NpcSchedules[];
 extern GameData *g_GameData;
 extern u32 g_HumanNpcsConstructed;
 void HumanNpc_Dtor(void);
@@ -366,24 +366,24 @@ void HumanNpc_RefreshScheduleTable(HumanNpc *self) {
         GetEventFlag(0x258)) {
         if (self->id == 1) {
             if (Child_GetAffection() >= 0 && Child_GetAffection() <= 0xf0) {
-                self->schedule->table = s_ScheduleChildStage0;
+                self->schedule->table = s_Schedule_ChildStage0;
             } else if (Child_GetAffection() > 0xf0 && Child_GetAffection() <= 0x1e0) {
-                self->schedule->table = s_ScheduleChildStage1;
+                self->schedule->table = s_Schedule_ChildStage1;
             } else {
-                self->schedule->table = s_ScheduleChildStage2;
+                self->schedule->table = s_Schedule_ChildStage2;
             }
         }
         if (self->id == 0xb) {
-            self->schedule->table = s_ScheduleKateGrown;
+            self->schedule->table = s_Schedule_KateWithChild;
         }
         if (self->id == 0xc) {
-            self->schedule->table = s_ScheduleHughGrown;
+            self->schedule->table = s_Schedule_HughWithChild;
         }
         if (self->id == 0x21) {
-            self->schedule->table = s_ScheduleBarneyChild;
+            self->schedule->table = s_Schedule_Barney;
         }
         if (self->id == 0x22) {
-            self->schedule->table = s_ScheduleMimiChild;
+            self->schedule->table = s_Schedule_Mimi;
         }
     }
     NpcSchedule *s = self->schedule;

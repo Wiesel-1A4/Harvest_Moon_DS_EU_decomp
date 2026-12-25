@@ -211,7 +211,7 @@ BOOL WorkOrder_Start(void) {
 
 // 0x020c19dc
 BOOL WorkOrder_SelectCarpenterRoute(NpcSchedule *sched) {
-    ScheduleVariant *v;
+    const ScheduleVariant *v;
 
     if (GameVar_Get(0x83) <= 1) {
         return FALSE;

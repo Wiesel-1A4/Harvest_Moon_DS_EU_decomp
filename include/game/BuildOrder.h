@@ -36,23 +36,13 @@ struct BuildScene {
     ScriptRunner runner;  /* 0x8 */
 };
 
-/* One step of a movement list (8 bytes). */
-struct MoveStep {
-    s16 x;         /* 0x0: pixels; x = y = -0x80: filled in by the code (build site) */
-    s16 y;         /* 0x2 */
-    s8 dir;        /* 0x4: 4 = facing 2 */
-    u8 unk5[3];
-};
-
-/* Movement list of a route stop (RouteEntry::moves). */
-struct RouteMoves {
-    MoveStep *steps;  /* 0x0 */
-    u32 count;        /* 0x4: copied to NpcSchedule::unkC[1] when a route starts */
-};
-
-/* Movement list of the current stop / current step (NpcSchedule::unkC[0] = step index). */
-#define ROUTE_MOVES(s) ((RouteMoves *)(s)->route[(s)->routePos].moves)
-#define CUR_STEP(s) (&ROUTE_MOVES(s)->steps[(s)->unkC[0]])
+/*
+ * Movement list of the current stop / current step (NpcSchedule::unkC[0] = step index). The step is
+ * written to (WorkOrder_PlaceCarpenter puts the building site into the table of Gotz), hence no const:
+ * through const pointers mwcc would not load the list again after the stores.
+ */
+#define ROUTE_MOVES(s) ((NpcMoves *)(s)->route[(s)->routePos].moves)
+#define CUR_STEP(s) (&((NpcMoveStep *)ROUTE_MOVES(s)->steps)[(s)->unkC[0]])
 
 /* Farm building record of map `id` (0x41..0x47, GameData+0x6170). */
 #define FARM_REC(gd, id) (&((FarmBuildingRec *)(gd)->farmBuildings)[(id) - 0x41])

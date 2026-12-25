@@ -28,6 +28,8 @@ typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
 
+#define ARRAY_COUNT(a) (sizeof(a) / sizeof((a)[0]))
+
 #ifndef NULL
 #ifdef __cplusplus
 #define NULL 0

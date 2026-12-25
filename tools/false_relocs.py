@@ -66,8 +66,8 @@ def step_arrays():
             syms[m.group(1)] = int(m.group(2), 16)
     table = syms["s_NpcSchedules"]
     tables = {u32(data, table + 4 * e) for e in range(0x34)} - {0}
-    for name in ("s_ScheduleChildStage0", "s_ScheduleChildStage1", "s_ScheduleChildStage2",
-                 "s_ScheduleKateGrown", "s_ScheduleHughGrown", "s_ScheduleBarneyChild", "s_ScheduleMimiChild"):
+    for name in ("s_Schedule_ChildStage0", "s_Schedule_ChildStage1", "s_Schedule_ChildStage2",
+                 "s_Schedule_KateWithChild", "s_Schedule_HughWithChild", "s_Schedule_Barney", "s_Schedule_Mimi"):
         tables.add(syms[name])
     ranges = set()
     for t in tables:

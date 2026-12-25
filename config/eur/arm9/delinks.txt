@@ -1519,7 +1519,218 @@ src/boy_02127784.cpp:
     .bss        start:0x022bd60c end:0x022bd710
 
 src/data/rodata_02158970.c:
-    .rodata     start:0x02158970 end:0x0216f77c
+    .rodata     start:0x02158970 end:0x02158bc4
+
+src/npc_schedule/dr_hardy.cpp:
+    complete
+    .rodata     start:0x02158bc4 end:0x021594e8
+
+src/npc_schedule/van.cpp:
+    complete
+    .rodata     start:0x021594e8 end:0x02159898
+
+src/npc_schedule/barney.cpp:
+    complete
+    .rodata     start:0x02159898 end:0x02159c9c
+
+src/npc_schedule/carter.cpp:
+    complete
+    .rodata     start:0x02159c9c end:0x0215a5b8
+
+src/npc_schedule/child_stage_2.cpp:
+    complete
+    .rodata     start:0x0215a5b8 end:0x0215b06c
+
+src/npc_schedule/child_stage_1.cpp:
+    complete
+    .rodata     start:0x0215b06c end:0x0215b75c
+
+src/npc_schedule/child_stage_0.cpp:
+    complete
+    .rodata     start:0x0215b75c end:0x0215bb6c
+
+src/npc_schedule/cliff.cpp:
+    complete
+    .rodata     start:0x0215bb6c end:0x0215bfe4
+
+src/npc_schedule/daryl.cpp:
+    complete
+    .rodata     start:0x0215bfe4 end:0x0215c164
+
+src/npc_schedule/dr_trent.cpp:
+    complete
+    .rodata     start:0x0215c164 end:0x0215c7d8
+
+src/npc_schedule/elli.cpp:
+    complete
+    .rodata     start:0x0215c7d8 end:0x0215cd24
+
+src/npc_schedule/flora.cpp:
+    complete
+    .rodata     start:0x0215cd24 end:0x0215e7c4
+
+src/npc_schedule/griffin.cpp:
+    complete
+    .rodata     start:0x0215e7c4 end:0x0215ed20
+
+src/npc_schedule/galen.cpp:
+    complete
+    .rodata     start:0x0215ed20 end:0x0215f1bc
+
+src/npc_schedule/cody.cpp:
+    complete
+    .rodata     start:0x0215f1bc end:0x0215fa18
+
+src/npc_schedule/gray.cpp:
+    complete
+    .rodata     start:0x0215fa18 end:0x02160008
+
+src/npc_schedule/gotz.cpp:
+    complete
+    .rodata     start:0x02160008 end:0x0216061c
+
+src/npc_schedule/grant.cpp:
+    complete
+    .rodata     start:0x0216061c end:0x021609d0
+
+src/npc_schedule/gustafa.cpp:
+    complete
+    .rodata     start:0x021609d0 end:0x0216155c
+
+src/npc_schedule/hugh_with_child.cpp:
+    complete
+    .rodata     start:0x0216155c end:0x02161d14
+
+src/npc_schedule/hugh.cpp:
+    complete
+    .rodata     start:0x02161d14 end:0x02162558
+
+src/npc_schedule/kai.cpp:
+    complete
+    .rodata     start:0x02162558 end:0x02162944
+
+src/npc_schedule/karen.cpp:
+    complete
+    .rodata     start:0x02162944 end:0x02162b58
+
+src/npc_schedule/kate_with_child.cpp:
+    complete
+    .rodata     start:0x02162b58 end:0x02162e78
+
+src/npc_schedule/kate.cpp:
+    complete
+    .rodata     start:0x02162e78 end:0x021630b4
+
+src/npc_schedule/kassey.cpp:
+    complete
+    .rodata     start:0x021630b4 end:0x02163558
+
+src/npc_schedule/keira.cpp:
+    complete
+    .rodata     start:0x02163558 end:0x021636f4
+
+src/npc_schedule/chris.cpp:
+    complete
+    .rodata     start:0x021636f4 end:0x02163cac
+
+src/npc_schedule/leia.cpp:
+    complete
+    .rodata     start:0x02163cac end:0x02163dc0
+
+src/npc_schedule/lumina.cpp:
+    complete
+    .rodata     start:0x02163dc0 end:0x02165c00
+
+src/npc_schedule/mary.cpp:
+    complete
+    .rodata     start:0x02165c00 end:0x02165c88
+
+src/npc_schedule/marlin.cpp:
+    complete
+    .rodata     start:0x02165c88 end:0x021664b4
+
+src/npc_schedule/mimi.cpp:
+    complete
+    .rodata     start:0x021664b4 end:0x021667b8
+
+src/npc_schedule/murrey.cpp:
+    complete
+    .rodata     start:0x021667b8 end:0x021670c4
+
+src/npc_schedule/mukumuku.cpp:
+    complete
+    .rodata     start:0x021670c4 end:0x021671c0
+
+src/npc_schedule/muffy.cpp:
+    complete
+    .rodata     start:0x021671c0 end:0x02169010
+
+src/npc_schedule/nami.cpp:
+    complete
+    .rodata     start:0x02169010 end:0x02169c88
+
+src/npc_schedule/nina.cpp:
+    complete
+    .rodata     start:0x02169c88 end:0x0216a1dc
+
+src/npc_schedule/patrick.cpp:
+    complete
+    .rodata     start:0x0216a1dc end:0x0216a640
+
+src/npc_schedule/popuri.cpp:
+    complete
+    .rodata     start:0x0216a640 end:0x0216aa38
+
+src/npc_schedule/ann.cpp:
+    complete
+    .rodata     start:0x0216aa38 end:0x0216ad84
+
+src/npc_schedule/rick.cpp:
+    complete
+    .rodata     start:0x0216ad84 end:0x0216b32c
+
+src/npc_schedule/rock.cpp:
+    complete
+    .rodata     start:0x0216b32c end:0x0216c2c4
+
+src/npc_schedule/romana.cpp:
+    complete
+    .rodata     start:0x0216c2c4 end:0x0216c4c4
+
+src/npc_schedule/ruby.cpp:
+    complete
+    .rodata     start:0x0216c4c4 end:0x0216c824
+
+src/npc_schedule/sebastian.cpp:
+    complete
+    .rodata     start:0x0216c824 end:0x0216c9e8
+
+src/npc_schedule/celia.cpp:
+    complete
+    .rodata     start:0x0216c9e8 end:0x0216e220
+
+src/npc_schedule/wally.cpp:
+    complete
+    .rodata     start:0x0216e220 end:0x0216e7dc
+
+src/npc_schedule/takakura.cpp:
+    complete
+    .rodata     start:0x0216e7dc end:0x0216f010
+
+src/npc_schedule/thomas.cpp:
+    complete
+    .rodata     start:0x0216f010 end:0x0216f1e8
+
+src/npc_schedule/vesta.cpp:
+    complete
+    .rodata     start:0x0216f1e8 end:0x0216f4ec
+
+src/npc_schedule/witch_princess.cpp:
+    complete
+    .rodata     start:0x0216f4ec end:0x0216f670
+
+src/data/rodata_0216f670.c:
+    .rodata     start:0x0216f670 end:0x0216f77c
 
 src/script_runner_02127d7c.cpp:
     complete
