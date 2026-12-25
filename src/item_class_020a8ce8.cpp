@@ -266,44 +266,20 @@ void ConsMsg_DeletingDtor(void);
 u32 data_0218a0a0[] = {
     0xffff0000, 0x00000000, 0x00000063, 0x00000000,
 };
-u32 s_FoodIds_0_Min[] = {
-    0x00000051,
-};
-u32 s_FoodIds_0_Max[] = {
-    0x000000c2,
-};
-u32 s_FoodIds_1_Min[] = {
-    0x000000e3,
-};
-u32 s_FoodIds_1_Max[] = {
-    0x000000f1,
-};
-u32 s_FoodIds_2_Min[] = {
-    0x000000f7,
-};
-u32 s_FoodIds_2_Max[] = {
-    0x00000111,
-};
-u32 s_FoodIds_3_Min[] = {
-    0x0000013f,
-};
-u32 s_FoodIds_3_Max[] = {
-    0x00000141,
-};
-u32 s_FoodIds_4_Min[] = {
-    0x00000148,
-};
-void *s_FoodIds_4_Max[] = {
-    (void *)0x181, NULL, NULL,
-    (void *)HeapArrayChar_Dtor, (void *)HeapArrayChar_DeletingDtor, (void *)HeapArrayChar_Begin,
-    (void *)HeapArrayChar_BeginConst, (void *)HeapArrayChar_End, (void *)HeapArrayChar_EndConst,
-    (void *)HeapArrayChar_Size, (void *)HeapArrayChar_At, (void *)HeapArrayChar_AtConst,
-    (void *)HeapArrayChar_Offset, NULL, NULL,
-    (void *)IArrayChar_Dtor, (void *)IArrayChar_DeletingDtor, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    (void *)ConsMsg_Dtor, (void *)ConsMsg_DeletingDtor,
+int s_FoodIds_0_Min = 0x51;
+int s_FoodIds_0_Max = 0xC2;
+int s_FoodIds_1_Min = 0xE3;
+int s_FoodIds_1_Max = 0xF1;
+int s_FoodIds_2_Min = 0xF7;
+int s_FoodIds_2_Max = 0x111;
+int s_FoodIds_3_Min = 0x13F;
+int s_FoodIds_3_Max = 0x141;
+int s_FoodIds_4_Min = 0x148;
+int s_FoodIds_4_Max[] = {
+    0x0000181, 0x0000000, 0x0000000, 0x2010C14, 0x2017D34, 0x2017978, 0x2017970, 0x2017960, 0x2017950,
+    0x2017948, 0x2017D7C, 0x201793C, 0x2010C5C, 0x0000000, 0x0000000, 0x2017678, 0x2017664, 0x0000000,
+    0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000,
+    0x2007388, 0x2008C24,
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

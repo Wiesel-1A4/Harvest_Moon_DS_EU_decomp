@@ -4,6 +4,7 @@
 
 #include "game/RecordPage.h"
 #include "game/GameClock.h"
+#include "game/data_table.h"
 
 /* Four ints (copied with ldm/stm). */
 struct IntQuad {
@@ -118,17 +119,10 @@ TextListMenu *BalanceTotalsMenu_DeletingDtor(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_BalanceTotalsMenu_BuildLines_ES[] = {
-    0x00000024, 0x00000020, 0x00000021, 0x00000022, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000,
+extern const IntQuad s_BalanceTotalsMenu_BuildLines_ES = {
+    { 36, 32, 33, 34 },
 };
+extern const MenuTemplates s_MenuTemplates_0214b614 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };
 char s_Txt_BalanceTotalsMenu_BuildLines_EN[] = " Year %3d";
 char s_Txt_BalanceTotalsMenu_BuildLines_FR[] = "Ann\xc2" "e %3d";
 char s_Txt_BalanceTotalsMenu_BuildLines_DE[] = "Jahr %3d";

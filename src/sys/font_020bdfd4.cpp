@@ -431,56 +431,24 @@ void FontManagerBase_DeletingDtor(void);
 extern char s_Path_FontManagerBase_DeletingDtor_0[];
 #pragma explicit_zero_data on
 char s_Path_FontManagerBase_DeletingDtor_0[] = "/font/font.bin";
-void *s_Font_Init_0[] = {
-    (void *)s_Path_FontManagerBase_DeletingDtor_0,
-};
-u32 s_Font_DrawGlyph8_0[] = {
-    0x00000002,
-};
-u32 s_Font_DrawGlyph8_1[] = {
-    0x00000002,
-};
-u32 s_Font_DrawGlyph8_2[] = {
-    0x00000001,
-};
-u32 s_Font_DrawGlyph8_3[] = {
-    0x00000001,
-};
-u32 s_Font_DrawGlyph8_4[] = {
-    0x00000000,
-};
-u32 s_Font_DrawGlyph8_5[] = {
-    0x00000000,
-};
-u32 s_Font_DrawGlyph8_6[] = {
-    0x00000000,
-};
-u32 s_Font_DrawGlyph8_7[] = {
-    0x00000000,
-};
-u32 s_Font_DrawGlyph16_0[] = {
-    0x00000002,
-};
-u32 s_Font_DrawGlyph16_1[] = {
-    0x00000002,
-};
-u32 s_Font_DrawGlyph16_2[] = {
-    0x00000001,
-};
-u32 s_Font_DrawGlyph16_3[] = {
-    0x00000001,
-};
-u32 s_Font_DrawGlyph16_4[] = {
-    0x00000000,
-};
-u32 s_Font_DrawGlyph16_5[] = {
-    0x00000000,
-};
-u32 s_Font_DrawGlyph16_6[] = {
-    0x00000000,
-};
-u32 s_Font_DrawGlyph16_7[] = {
-    0x00000000, 0x00000000, 0x00000000,
+const char *s_Font_Init_0 = s_Path_FontManagerBase_DeletingDtor_0;
+int s_Font_DrawGlyph8_0 = 2;
+int s_Font_DrawGlyph8_1 = 2;
+int s_Font_DrawGlyph8_2 = 1;
+int s_Font_DrawGlyph8_3 = 1;
+int s_Font_DrawGlyph8_4 = 0;
+int s_Font_DrawGlyph8_5 = 0;
+int s_Font_DrawGlyph8_6 = 0;
+int s_Font_DrawGlyph8_7 = 0;
+int s_Font_DrawGlyph16_0 = 2;
+int s_Font_DrawGlyph16_1 = 2;
+int s_Font_DrawGlyph16_2 = 1;
+int s_Font_DrawGlyph16_3 = 1;
+int s_Font_DrawGlyph16_4 = 0;
+int s_Font_DrawGlyph16_5 = 0;
+int s_Font_DrawGlyph16_6 = 0;
+int s_Font_DrawGlyph16_7[] = {
+    0, 0, 0,
 };
 void *vtbl_Font[] = {
     (void *)Font_Dtor, (void *)Font_DeletingDtor, NULL,

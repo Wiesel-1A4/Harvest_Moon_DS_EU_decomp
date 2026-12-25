@@ -74,9 +74,9 @@ extern char s_Txt_ItemRecordMenu_Draw_2[];
 u32 data_0217eb60[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *s_ItemRecordMenu_DrawRows_0[] = {
-    (void *)s_Txt_ItemRecordMenu_Draw_0, (void *)s_Txt_ItemRecordMenu_Draw_1, (void *)s_Txt_ItemRecordMenu_Draw_2,
-    NULL, NULL,
+const char *s_ItemRecordMenu_DrawRows_0[] = {
+    s_Txt_ItemRecordMenu_Draw_0, s_Txt_ItemRecordMenu_Draw_1, s_Txt_ItemRecordMenu_Draw_2,
+                           NULL,                        NULL,
 };
 void *vtbl_ItemRecordMenu[] = {
     (void *)ItemRecordMenu_Dtor, (void *)ItemRecordMenu_DeletingDtor, (void *)TextListMenu_Update,

@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 #include "game/TouchRect.h"
+#include "game/data_table.h"
 
 /* Top-left corners of the 21 touch cells (24x24) tested by StorageMenu_RucksackCellAt. */
 struct U16Point {
@@ -35,22 +36,41 @@ int StorageMenu_RucksackCellAt(void *self, u16 x, u16 y) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_StorageMenu_RucksackCellAt_0[] = {
-    0x005c0034, 0x007c0034, 0x009c0034, 0x005c005c, 0x007c005c, 0x009c005c, 0x005c0074, 0x007c0074,
-    0x009c0074, 0x005c008c, 0x007c008c, 0x009c008c, 0x005c00a4, 0x007c00a4, 0x009c00a4, 0x005c00bc,
-    0x007c00bc, 0x009c00bc, 0x005c00d4, 0x007c00d4, 0x009c00d4, 0x00180020, 0x00180018, 0x005c005c,
-    0x00100034, 0x00100008, 0x00600010, 0x00380060, 0x00040004,
+extern const U16Point s_StorageMenu_RucksackCellAt_0[] = {
+    {  52,  92 },
+    {  52, 124 },
+    {  52, 156 },
+    {  92,  92 },
+    {  92, 124 },
+    {  92, 156 },
+    { 116,  92 },
+    { 116, 124 },
+    { 116, 156 },
+    { 140,  92 },
+    { 140, 124 },
+    { 140, 156 },
+    { 164,  92 },
+    { 164, 124 },
+    { 164, 156 },
+    { 188,  92 },
+    { 188, 124 },
+    { 188, 156 },
+    { 212,  92 },
+    { 212, 124 },
+    { 212, 156 },
+    {  32,  24 },
+    {  24,  24 },
+    {  92,  92 },
+    {  52,  16 },
+    {   8,  16 },
+    {  16,  96 },
+    {  96,  56 },
+    {   4,   4 },
 };
-extern const u32 s_StoreMenu61_StoreMenu61_3[] = {
-    0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const U8Table<4> s_StoreMenu61_StoreMenu61_3 = { {
+    0, 0, 0, 0,
+} };
+extern const MenuTemplates s_MenuTemplates_02149d10 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

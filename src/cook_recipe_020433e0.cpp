@@ -264,26 +264,26 @@ extern char s_Txt_CookRecipe_Redraw_27[];
 u32 data_0217f094[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *s_CookRecipe_Redraw_FR[] = {
-    (void *)s_Txt_CookRecipe_Redraw_0, (void *)s_Txt_CookRecipe_Redraw_1, (void *)s_Txt_CookRecipe_Redraw_2,
-    (void *)s_Txt_CookRecipe_Redraw_3, (void *)s_Txt_CookRecipe_Redraw_4, (void *)s_Txt_CookRecipe_Redraw_5,
+const char *s_CookRecipe_Redraw_FR[] = {
+    s_Txt_CookRecipe_Redraw_0, s_Txt_CookRecipe_Redraw_1, s_Txt_CookRecipe_Redraw_2,
+    s_Txt_CookRecipe_Redraw_3, s_Txt_CookRecipe_Redraw_4, s_Txt_CookRecipe_Redraw_5,
 };
-void *s_CookRecipe_Redraw_DE[] = {
-    (void *)s_Txt_CookRecipe_Redraw_6, (void *)s_Txt_CookRecipe_Redraw_7, (void *)s_Txt_CookRecipe_Redraw_8,
-    (void *)s_Txt_CookRecipe_Redraw_9, (void *)s_Txt_CookRecipe_Redraw_10, (void *)s_Txt_CookRecipe_Redraw_11,
+const char *s_CookRecipe_Redraw_DE[] = {
+     s_Txt_CookRecipe_Redraw_6,  s_Txt_CookRecipe_Redraw_7,  s_Txt_CookRecipe_Redraw_8,
+     s_Txt_CookRecipe_Redraw_9, s_Txt_CookRecipe_Redraw_10, s_Txt_CookRecipe_Redraw_11,
 };
-void *s_CookRecipe_Redraw_IT[] = {
-    (void *)s_Txt_CookRecipe_Redraw_12, (void *)s_Txt_CookRecipe_Redraw_13, (void *)s_Txt_CookRecipe_Redraw_14,
-    (void *)s_Txt_CookRecipe_Redraw_15, (void *)s_Txt_CookRecipe_Redraw_16, (void *)s_Txt_CookRecipe_Redraw_17,
+const char *s_CookRecipe_Redraw_IT[] = {
+    s_Txt_CookRecipe_Redraw_12, s_Txt_CookRecipe_Redraw_13, s_Txt_CookRecipe_Redraw_14,
+    s_Txt_CookRecipe_Redraw_15, s_Txt_CookRecipe_Redraw_16, s_Txt_CookRecipe_Redraw_17,
 };
-void *s_CookRecipe_Redraw_ES[] = {
-    (void *)s_Txt_CookRecipe_Redraw_18, (void *)s_Txt_CookRecipe_Redraw_19, (void *)s_Txt_CookRecipe_Redraw_20,
-    (void *)s_Txt_CookRecipe_Redraw_21, (void *)s_Txt_CookRecipe_Redraw_22, (void *)s_Txt_CookRecipe_Redraw_23,
+const char *s_CookRecipe_Redraw_ES[] = {
+    s_Txt_CookRecipe_Redraw_18, s_Txt_CookRecipe_Redraw_19, s_Txt_CookRecipe_Redraw_20,
+    s_Txt_CookRecipe_Redraw_21, s_Txt_CookRecipe_Redraw_22, s_Txt_CookRecipe_Redraw_23,
 };
-void *s_CookRecipe_Redraw_EN[] = {
-    (void *)s_Txt_CookRecipe_Redraw_24, (void *)s_Txt_CookRecipe_Redraw_25, (void *)s_Txt_CookRecipe_Redraw_26,
-    (void *)s_Txt_CookRecipe_Redraw_15, (void *)s_Txt_CookRecipe_Redraw_27, (void *)s_Txt_CookRecipe_Redraw_23,
-    NULL, NULL,
+const char *s_CookRecipe_Redraw_EN[] = {
+    s_Txt_CookRecipe_Redraw_24, s_Txt_CookRecipe_Redraw_25, s_Txt_CookRecipe_Redraw_26,
+    s_Txt_CookRecipe_Redraw_15, s_Txt_CookRecipe_Redraw_27, s_Txt_CookRecipe_Redraw_23,
+                          NULL,                       NULL,
 };
 void *vtbl_CookRecipe[] = {
     (void *)CookRecipe_Dtor, (void *)CookRecipe_DeletingDtor, (void *)CookRecipe_Update,

@@ -4,6 +4,7 @@
 #include "game/GameData.h"
 #include "game/GameClock.h"
 #include "game/ClockHud.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -191,11 +192,13 @@ struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
 struct DpBytes11 { u8 b[11]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_NsTextS5_6[] = {
-    0x1e324664, 0x283c5064, 0x141e3246,
-};
-extern const u32 s_NsAddItem_0[] = {
-    0x14283c50, 0x141e3246, 0x141e3246,
+extern const U8Table<12> s_NsTextS5_6 = { {
+    100,  70,  50,  30, 100,  80,  60,  40,  70,  50,  30,  20,
+} };
+extern const Item s_NsAddItem_0[] = {
+    { 0x3C50, 40, 20 },
+    { 0x3246, 30, 20 },
+    { 0x3246, 30, 20 },
 };
 extern const DpBytes1 s_NsTextS5_7 = {{
     0x17,
@@ -206,12 +209,12 @@ extern const DpBytes11 s_NsTextS5_8 = {{
 extern const u32 s_NsTextS5_9[] = {
     0x283c5064,
 };
-extern const u32 s_ClockHud_ApplyScroll_0[] = {
-    0x02010000, 0x10090503, 0x00001818,
-};
-extern const u32 s_ClockHud_ApplyScroll_1[] = {
-    0x08040000, 0x18181410,
-};
+extern const U8Table<12> s_ClockHud_ApplyScroll_0 = { {
+     0,  0,  1,  2,  3,  5,  9, 16, 24, 24,  0,  0,
+} };
+extern const U8Table<8> s_ClockHud_ApplyScroll_1 = { {
+     0,  0,  4,  8, 16, 20, 24, 24,
+} };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

@@ -134,17 +134,14 @@ extern char s_Txt_ValleyNews_PostVBlank_18[];
 u32 data_021819b0[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *s_TextSlot_SetDate_2[] = {
-    (void *)s_Txt_ValleyNews_PostVBlank_0, (void *)s_Txt_ValleyNews_PostVBlank_1, (void *)s_Txt_ValleyNews_PostVBlank_2,
-    (void *)s_Txt_ValleyNews_PostVBlank_3, (void *)s_Txt_ValleyNews_PostVBlank_4, (void *)s_Txt_ValleyNews_PostVBlank_5,
-    (void *)s_Txt_ValleyNews_PostVBlank_6, (void *)s_Txt_ValleyNews_PostVBlank_7, (void *)s_Txt_ValleyNews_PostVBlank_8,
-    (void *)s_Txt_ValleyNews_PostVBlank_9, (void *)s_Txt_ValleyNews_PostVBlank_10, (void *)s_Txt_ValleyNews_PostVBlank_3,
-    (void *)s_Txt_ValleyNews_PostVBlank_11, (void *)s_Txt_ValleyNews_PostVBlank_12, (void *)s_Txt_ValleyNews_PostVBlank_13,
-    (void *)s_Txt_ValleyNews_PostVBlank_14, (void *)s_Txt_ValleyNews_PostVBlank_15, (void *)s_Txt_ValleyNews_PostVBlank_16,
-    (void *)s_Txt_ValleyNews_PostVBlank_17, (void *)s_Txt_ValleyNews_PostVBlank_18, NULL,
-    NULL, (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev,
-    NULL, NULL, NULL,
-    NULL,
+const char *s_TextSlot_SetDate_2[][4] = {
+    { s_Txt_ValleyNews_PostVBlank_0, s_Txt_ValleyNews_PostVBlank_1, s_Txt_ValleyNews_PostVBlank_2, s_Txt_ValleyNews_PostVBlank_3 },
+    { s_Txt_ValleyNews_PostVBlank_4, s_Txt_ValleyNews_PostVBlank_5, s_Txt_ValleyNews_PostVBlank_6, s_Txt_ValleyNews_PostVBlank_7 },
+    { s_Txt_ValleyNews_PostVBlank_8, s_Txt_ValleyNews_PostVBlank_9, s_Txt_ValleyNews_PostVBlank_10, s_Txt_ValleyNews_PostVBlank_3 },
+    { s_Txt_ValleyNews_PostVBlank_11, s_Txt_ValleyNews_PostVBlank_12, s_Txt_ValleyNews_PostVBlank_13, s_Txt_ValleyNews_PostVBlank_14 },
+    { s_Txt_ValleyNews_PostVBlank_15, s_Txt_ValleyNews_PostVBlank_16, s_Txt_ValleyNews_PostVBlank_17, s_Txt_ValleyNews_PostVBlank_18 },
+    { NULL, NULL, (const char *)_ZN2vt15PureVirtualBaseD1Ev, (const char *)_ZN2vt15PureVirtualBaseD0Ev },
+    { NULL, NULL, NULL, NULL },
 };
 void *vtbl_ValleyNews[] = {
     (void *)ValleyNews_Dtor, (void *)ValleyNews_DeletingDtor, (void *)ValleyNews_Update,

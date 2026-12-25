@@ -9,6 +9,7 @@
 #include "game/AnimalRef.h"
 #include "game/SpriteWork.h"
 #include "game/MapWarp.h"
+#include "game/data_table.h"
 
 void Entity_SetBirthDate(int entity, u32 days);
 BOOL GetEventFlag(u32 id);
@@ -8609,111 +8610,145 @@ void DayStamp_DeletingDtor(void);
 void _ZN2vt15PureVirtualBaseD1Ev(void);
 void _ZN2vt15PureVirtualBaseD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 s_Cow_GrownMoveMin[] = {
-    0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00b400b4, 0x00000000, 0x00000000,
-    0x003c0078, 0x00000000, 0x00000000, 0x003c0078,
-};
-extern const u32 s_Cow_GrownMoveMore[] = {
-    0x00780078, 0x00780078, 0x003c0078, 0x003c0078, 0x00780078, 0x00780078, 0x00000000, 0x00000000,
-    0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
-};
-extern const u32 s_Cow_CalfMoveMin[] = {
-    0x003c00b4, 0x003c00b4, 0x003c003c, 0x012c00b4, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
-};
-extern const u32 s_Cow_CalfMoveMore[] = {
-    0x003c0078, 0x003c0078, 0x003c003c, 0x00b40078, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
-};
-extern const u32 s_Sheep_GrownMoveMin[] = {
-    0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00b400b4, 0x00000000, 0x00000000,
-    0x003c0078, 0x00000000, 0x00000000, 0x003c0078,
-};
-extern const u32 s_Sheep_GrownMoveMore[] = {
-    0x00780078, 0x00780078, 0x003c0078, 0x003c0078, 0x00780078, 0x00780078, 0x00000000, 0x00000000,
-    0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
-};
-extern const u32 s_Sheep_LambMoveMin[] = {
-    0x003c00b4, 0x003c00b4, 0x003c003c, 0x012c00b4, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
-};
-extern const u32 s_Sheep_LambMoveMore[] = {
-    0x003c0078, 0x003c0078, 0x003c003c, 0x00b40078, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
-};
-extern const u32 s_Chicken_GrownMoveMin[] = {
-    0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00000000, 0x00000000, 0x0000003c,
-    0x00000000, 0x003c0000,
-};
-extern const u32 s_Chicken_GrownMoveMore[] = {
-    0x00780078, 0x00780078, 0x00780078, 0x00780078, 0x00f00078, 0x00000000, 0x00000000, 0x0000003c,
-    0x00000000, 0x003c0000,
-};
-extern const u32 s_Chicken_ChickMoveMin[] = {
-    0x003c003c, 0x003c003c, 0x003c003c, 0x003c012c, 0x012c003c, 0x003c003c,
-};
-extern const u32 s_Chicken_ChickMoveMore[] = {
-    0x00780078, 0x00780078, 0x00780078, 0x007800b4, 0x00b4003c, 0x003c0078,
-};
-extern const u32 s_Duck_GrownMoveMin[] = {
-    0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00000000, 0x00000000,
-    0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
-};
-extern const u32 s_Duck_GrownMoveMore[] = {
-    0x00780078, 0x00780078, 0x00780078, 0x00780078, 0x00780078, 0x00f00078, 0x00000000, 0x00000000,
-    0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
-};
-extern const u32 s_Duck_DucklingMoveMin[] = {
-    0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c012c, 0x003c003c, 0x003c012c, 0x003c003c,
-};
-extern const u32 s_Duck_DucklingMoveMore[] = {
-    0x00780078, 0x003c0078, 0x00780078, 0x003c0078, 0x007800b4, 0x003c003c, 0x007800b4, 0x003c003c,
-    0x00000008, 0x00000007, 0x00000008, 0x00000008,
-};
-extern const u32 s_Cow_GrownMoveOdds[] = {
-    0x55371e0a, 0x0f0a645f, 0x643c1e0f, 0x00000000, 0x00006400, 0x64000000,
-};
-extern const u32 s_Cow_CalfMoveOdds[] = {
-    0x64504628, 0x6432140a, 0x64000000, 0x64000000,
-};
-extern const u32 s_Cow_FallsIllChance[] = {
-    0x140f0500, 0x00643219,
-};
-extern const u32 s_Cow_DiesIllChance[] = {
-    0x0a050000, 0x0000002d,
-};
-extern const u32 s_Sheep_GrownMoveOdds[] = {
-    0x55371e0a, 0x0f0a645f, 0x643c1e0f, 0x00000000, 0x00006400, 0x64000000,
-};
-extern const u32 s_Sheep_LambMoveOdds[] = {
-    0x645a3c1e, 0x6432140a, 0x64000000, 0x64000000,
-};
-extern const u32 s_Sheep_FallsIllChance[] = {
-    0x140f0500, 0x00643228,
-};
-extern const u32 s_Sheep_DiesIllChance[] = {
-    0x1e050000, 0x00000046,
-};
-extern const u32 s_Chicken_GrownMoveOdds[] = {
-    0x5a3c1e0a, 0x14140a64, 0x00006432, 0x00640000, 0x64000000,
-};
-extern const u32 s_Chicken_ChickMoveOdds[] = {
-    0x46644128, 0x64466464, 0x64645064,
-};
-extern const u32 s_Chicken_FallsIllChance[] = {
-    0x32140a00, 0x0064643c,
-};
-extern const u32 s_Chicken_DiesIllChance[] = {
-    0x1e0a0500, 0x00000046,
-};
-extern const u32 s_Duck_GrownMoveOdds[] = {
-    0x412d1905, 0x140a645a, 0x64321414, 0x00000000, 0x00006400, 0x64000000,
-};
-extern const u32 s_Duck_DucklingMoveOdds[] = {
-    0x64503c28, 0x64646446, 0x64646446, 0x64646450,
-};
-extern const u32 s_Duck_FallsIllChance[] = {
-    0x32140a00, 0x0064643c,
-};
-extern const u32 s_Duck_DiesIllChance[] = {
-    0x1e0a0500, 0x00000046,
-};
+extern const U8Table<48> s_Cow_GrownMoveMin = { {
+     60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,
+     60,   0,  60,   0, 180,   0, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    120,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0, 120,   0,  60,   0,
+} };
+extern const U8Table<48> s_Cow_GrownMoveMore = { {
+    120,   0, 120,   0, 120,   0, 120,   0, 120,   0,  60,   0, 120,   0,  60,   0,
+    120,   0, 120,   0, 120,   0, 120,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     60,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,  60,   0,
+} };
+extern const U8Table<32> s_Cow_CalfMoveMin = { {
+    180,   0,  60,   0, 180,   0,  60,   0,  60,   0,  60,   0, 180,   0,  44,   1,
+      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
+} };
+extern const U8Table<32> s_Cow_CalfMoveMore = { {
+    120,   0,  60,   0, 120,   0,  60,   0,  60,   0,  60,   0, 120,   0, 180,   0,
+      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
+} };
+extern const U8Table<48> s_Sheep_GrownMoveMin = { {
+     60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,
+     60,   0,  60,   0, 180,   0, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    120,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0, 120,   0,  60,   0,
+} };
+extern const U8Table<48> s_Sheep_GrownMoveMore = { {
+    120,   0, 120,   0, 120,   0, 120,   0, 120,   0,  60,   0, 120,   0,  60,   0,
+    120,   0, 120,   0, 120,   0, 120,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     60,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,  60,   0,
+} };
+extern const U8Table<32> s_Sheep_LambMoveMin = { {
+    180,   0,  60,   0, 180,   0,  60,   0,  60,   0,  60,   0, 180,   0,  44,   1,
+      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
+} };
+extern const U8Table<32> s_Sheep_LambMoveMore = { {
+    120,   0,  60,   0, 120,   0,  60,   0,  60,   0,  60,   0, 120,   0, 180,   0,
+      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
+} };
+extern const U8Table<40> s_Chicken_GrownMoveMin = { {
+    60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0,
+    60,  0, 60,  0,  0,  0,  0,  0,  0,  0,  0,  0, 60,  0,  0,  0,
+     0,  0,  0,  0,  0,  0, 60,  0,
+} };
+extern const U8Table<40> s_Chicken_GrownMoveMore = { {
+    120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0,
+    120,   0, 240,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,  60,   0,
+} };
+extern const CharTable<24> s_Chicken_ChickMoveMin = { "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        ",\x01<\0"
+        "<\0"
+        ",\x01<\0"
+        "<" };
+extern const U8Table<24> s_Chicken_ChickMoveMore = { {
+    120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 180,   0, 120,   0,
+     60,   0, 180,   0, 120,   0,  60,   0,
+} };
+extern const U8Table<48> s_Duck_GrownMoveMin = { {
+    60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0,
+    60,  0, 60,  0, 60,  0, 60,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    60,  0, 60,  0,  0,  0,  0,  0,  0,  0,  0,  0, 60,  0, 60,  0,
+} };
+extern const U8Table<48> s_Duck_GrownMoveMore = { {
+    120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0,
+    120,   0, 120,   0, 120,   0, 240,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+     60,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,  60,   0,
+} };
+extern const CharTable<32> s_Duck_DucklingMoveMin = { "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        "<\0"
+        ",\x01<\0"
+        "<\0"
+        "<\0"
+        ",\x01<\0"
+        "<\0"
+        "<" };
+extern const U8Table<48> s_Duck_DucklingMoveMore = { {
+    120,   0, 120,   0, 120,   0,  60,   0, 120,   0, 120,   0, 120,   0,  60,   0,
+    180,   0, 120,   0,  60,   0,  60,   0, 180,   0, 120,   0,  60,   0,  60,   0,
+      8,   0,   0,   0,   7,   0,   0,   0,   8,   0,   0,   0,   8,   0,   0,   0,
+} };
+extern const U8Table<24> s_Cow_GrownMoveOdds = { {
+     10,  30,  55,  85,  95, 100,  10,  15,  15,  30,  60, 100,   0,   0,   0,   0,
+      0, 100,   0,   0,   0,   0,   0, 100,
+} };
+extern const U8Table<16> s_Cow_CalfMoveOdds = { {
+     40,  70,  80, 100,  10,  20,  50, 100,   0,   0,   0, 100,   0,   0,   0, 100,
+} };
+extern const U8Table<8> s_Cow_FallsIllChance = { {
+      0,   5,  15,  20,  25,  50, 100,   0,
+} };
+extern const U8Table<8> s_Cow_DiesIllChance = { {
+     0,  0,  5, 10, 45,  0,  0,  0,
+} };
+extern const U8Table<24> s_Sheep_GrownMoveOdds = { {
+     10,  30,  55,  85,  95, 100,  10,  15,  15,  30,  60, 100,   0,   0,   0,   0,
+      0, 100,   0,   0,   0,   0,   0, 100,
+} };
+extern const U8Table<16> s_Sheep_LambMoveOdds = { {
+     30,  60,  90, 100,  10,  20,  50, 100,   0,   0,   0, 100,   0,   0,   0, 100,
+} };
+extern const U8Table<8> s_Sheep_FallsIllChance = { {
+      0,   5,  15,  20,  40,  50, 100,   0,
+} };
+extern const U8Table<8> s_Sheep_DiesIllChance = { {
+     0,  0,  5, 30, 70,  0,  0,  0,
+} };
+extern const U8Table<20> s_Chicken_GrownMoveOdds = { {
+     10,  30,  60,  90, 100,  10,  20,  20,  50, 100,   0,   0,   0,   0, 100,   0,
+      0,   0,   0, 100,
+} };
+extern const U8Table<12> s_Chicken_ChickMoveOdds = { {
+     40,  65, 100,  70, 100, 100,  70, 100, 100,  80, 100, 100,
+} };
+extern const CharTable<8> s_Chicken_FallsIllChance = { "\0"
+        "\n\x14" "2<dd" };
+extern const U8Table<8> s_Chicken_DiesIllChance = { {
+     0,  5, 10, 30, 70,  0,  0,  0,
+} };
+extern const U8Table<24> s_Duck_GrownMoveOdds = { {
+      5,  25,  45,  65,  90, 100,  10,  20,  20,  20,  50, 100,   0,   0,   0,   0,
+      0, 100,   0,   0,   0,   0,   0, 100,
+} };
+extern const U8Table<16> s_Duck_DucklingMoveOdds = { {
+     40,  60,  80, 100,  70, 100, 100, 100,  70, 100, 100, 100,  80, 100, 100, 100,
+} };
+extern const CharTable<8> s_Duck_FallsIllChance = { "\0"
+        "\n\x14" "2<dd" };
+extern const U8Table<8> s_Duck_DiesIllChance = { {
+     0,  5, 10, 30, 70,  0,  0,  0,
+} };
 u32 data_0218ae64[] = {
     0x00000000, 0x00000000,
 };

@@ -2668,11 +2668,13 @@ extern char s_Txt_ArrayU16x22_DeletingDtor_30[];
 extern char s_Txt_ArrayU16x22_DeletingDtor_31[];
 #pragma define_section dp_tail ".data" ".bss" abs32 RWX
 #pragma explicit_zero_data on
-extern void *const s_Diary_PostCancel_0[] = {
-    (void *)s_Txt_Diary_PostCancel_1_EN, (void *)s_Txt_ArrayU16x22_DeletingDtor_25, (void *)s_Txt_ArrayU16x22_DeletingDtor_18,
-    (void *)s_Txt_Diary_PostCancel_2_IT, (void *)s_Txt_Diary_PostCancel_1_ES, NULL,
-    (void *)0x3, NULL, NULL,
-    NULL, NULL, NULL,
+extern const char *const s_Diary_PostCancel_0[] = {
+          s_Txt_Diary_PostCancel_1_EN, s_Txt_ArrayU16x22_DeletingDtor_25,
+    s_Txt_ArrayU16x22_DeletingDtor_18,       s_Txt_Diary_PostCancel_2_IT,
+          s_Txt_Diary_PostCancel_1_ES,                              NULL,
+                    (const char *)0x3,                              NULL,
+                                 NULL,                              NULL,
+                                 NULL,                              NULL,
 };
 extern const u32 s_Diary_PostCancel_1[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -2683,31 +2685,36 @@ extern const u32 s_Diary_PostCancel_1[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern void *const s_Diary_PostCancel_2[] = {
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_6, (void *)s_Txt_ArrayU16x22_DeletingDtor_21, (void *)s_Txt_ArrayU16x22_DeletingDtor_22,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_14, (void *)s_Txt_ArrayU16x22_DeletingDtor_24, (void *)s_Txt_ArrayU16x22_DeletingDtor_26,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_10, (void *)s_Txt_ArrayU16x22_DeletingDtor_12, (void *)s_Txt_ArrayU16x22_DeletingDtor_19,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_13,
+extern const char *const s_Diary_PostCancel_2[] = {
+     s_Txt_ArrayU16x22_DeletingDtor_6, s_Txt_ArrayU16x22_DeletingDtor_21,
+    s_Txt_ArrayU16x22_DeletingDtor_22, s_Txt_ArrayU16x22_DeletingDtor_14,
+    s_Txt_ArrayU16x22_DeletingDtor_24, s_Txt_ArrayU16x22_DeletingDtor_26,
+    s_Txt_ArrayU16x22_DeletingDtor_10, s_Txt_ArrayU16x22_DeletingDtor_12,
+    s_Txt_ArrayU16x22_DeletingDtor_19, s_Txt_ArrayU16x22_DeletingDtor_13,
 };
-extern void *const s_Diary_PostCancel_3[] = {
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_1, (void *)s_Txt_ArrayU16x22_DeletingDtor_27, (void *)s_Txt_ArrayU16x22_DeletingDtor_5,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_29, (void *)s_Txt_ArrayU16x22_DeletingDtor_9, (void *)s_Txt_ArrayU16x22_DeletingDtor_30,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_16, (void *)s_Txt_ArrayU16x22_DeletingDtor_31, (void *)s_Txt_ArrayU16x22_DeletingDtor_4,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_28,
+extern const char *const s_Diary_PostCancel_3[] = {
+     s_Txt_ArrayU16x22_DeletingDtor_1, s_Txt_ArrayU16x22_DeletingDtor_27,
+     s_Txt_ArrayU16x22_DeletingDtor_5, s_Txt_ArrayU16x22_DeletingDtor_29,
+     s_Txt_ArrayU16x22_DeletingDtor_9, s_Txt_ArrayU16x22_DeletingDtor_30,
+    s_Txt_ArrayU16x22_DeletingDtor_16, s_Txt_ArrayU16x22_DeletingDtor_31,
+     s_Txt_ArrayU16x22_DeletingDtor_4, s_Txt_ArrayU16x22_DeletingDtor_28,
 };
-extern void *const s_Diary_PostCancel_4[] = {
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_2, (void *)s_Txt_ArrayU16x22_DeletingDtor_27, (void *)s_Txt_ArrayU16x22_DeletingDtor_8,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_29, (void *)s_Txt_ArrayU16x22_DeletingDtor_23, (void *)s_Txt_ArrayU16x22_DeletingDtor_30,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_15, (void *)s_Txt_ArrayU16x22_DeletingDtor_31, (void *)s_Txt_ArrayU16x22_DeletingDtor_3,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_28,
+extern const char *const s_Diary_PostCancel_4[] = {
+     s_Txt_ArrayU16x22_DeletingDtor_2, s_Txt_ArrayU16x22_DeletingDtor_27,
+     s_Txt_ArrayU16x22_DeletingDtor_8, s_Txt_ArrayU16x22_DeletingDtor_29,
+    s_Txt_ArrayU16x22_DeletingDtor_23, s_Txt_ArrayU16x22_DeletingDtor_30,
+    s_Txt_ArrayU16x22_DeletingDtor_15, s_Txt_ArrayU16x22_DeletingDtor_31,
+     s_Txt_ArrayU16x22_DeletingDtor_3, s_Txt_ArrayU16x22_DeletingDtor_28,
 };
-extern void *const s_Diary_PostCancel_5[] = {
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_20, (void *)s_Txt_Diary_PostCancel_EN, (void *)s_Txt_Diary_PostCancel_IT,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_11, (void *)s_Txt_Diary_PostCancel_FR, (void *)s_Txt_Diary_PostCancel_1_FR,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_7, (void *)s_Txt_Diary_PostCancel_DE, (void *)s_Txt_Diary_PostCancel_1_DE,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_0, (void *)s_Txt_Diary_PostCancel_1_IT, (void *)s_Txt_Diary_PostCancel_IT,
-    (void *)s_Txt_ArrayU16x22_DeletingDtor_17, (void *)s_Txt_Diary_PostCancel_ES, (void *)s_Txt_Diary_PostCancel_IT,
-    NULL,
+extern const char *const s_Diary_PostCancel_5[] = {
+    s_Txt_ArrayU16x22_DeletingDtor_20,         s_Txt_Diary_PostCancel_EN,
+            s_Txt_Diary_PostCancel_IT, s_Txt_ArrayU16x22_DeletingDtor_11,
+            s_Txt_Diary_PostCancel_FR,       s_Txt_Diary_PostCancel_1_FR,
+     s_Txt_ArrayU16x22_DeletingDtor_7,         s_Txt_Diary_PostCancel_DE,
+          s_Txt_Diary_PostCancel_1_DE,  s_Txt_ArrayU16x22_DeletingDtor_0,
+          s_Txt_Diary_PostCancel_1_IT,         s_Txt_Diary_PostCancel_IT,
+    s_Txt_ArrayU16x22_DeletingDtor_17,         s_Txt_Diary_PostCancel_ES,
+            s_Txt_Diary_PostCancel_IT,                              NULL,
 };
 void *vtbl_HeapArrayChar[] = {
     (void *)HeapArrayChar_Dtor, (void *)HeapArrayChar_DeletingDtor, (void *)HeapArrayChar_Begin,

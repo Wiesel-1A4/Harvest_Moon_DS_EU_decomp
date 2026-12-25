@@ -107,30 +107,15 @@ void DayStamp_DeletingDtor(void);
 u32 data_0218a1c8[] = {
     0xffff0000, 0x00000033, 0x00000001, 0x00000000,
 };
-u32 s_SetFriendshipMax[] = {
-    0x000000ff,
-};
-u32 s_SetFriendshipMin[] = {
-    0x00000000,
-};
-u32 s_AddFriendshipMax[] = {
-    0x000000ff,
-};
-u32 s_AddFriendshipMin[] = {
-    0x00000000,
-};
-u32 s_SetAffectionMax[] = {
-    0x0000ffff,
-};
-u32 s_SetAffectionMin[] = {
-    0x00000000,
-};
-u32 s_AddAffectionMax[] = {
-    0x0000ffff,
-};
-void *s_AddAffectionMin[] = {
-    NULL, NULL, NULL,
-    (void *)DayStamp_Dtor, (void *)DayStamp_DeletingDtor,
+int s_SetFriendshipMax = 255;
+int s_SetFriendshipMin = 0;
+int s_AddFriendshipMax = 255;
+int s_AddFriendshipMin = 0;
+int s_SetAffectionMax = 65535;
+int s_SetAffectionMin = 0;
+int s_AddAffectionMax = 65535;
+int s_AddAffectionMin[] = {
+    0x0000000, 0x0000000, 0x0000000, 0x200968C, 0x2009F74,
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

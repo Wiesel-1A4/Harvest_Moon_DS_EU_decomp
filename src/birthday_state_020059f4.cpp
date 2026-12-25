@@ -4,6 +4,7 @@
 #include "game/U16Buf.h"
 #include "game/MenuState.h"
 #include "game/TextPrinter.h"
+#include "game/data_table.h"
 
 /*
  * The file owns its data [T2]. Vtable shadow of the 32 x 24 BG screen buffer (U16BUF_SHADOW,
@@ -1018,14 +1019,14 @@ extern char s_Txt_BufRect_DeletingDtor_37[];
 extern char s_Txt_BufRect_DeletingDtor_38[];
 extern char s_Txt_BufRect_DeletingDtor_39[];
 #pragma explicit_zero_data on
-extern void *const s_BirthdayState_Construct_0[] = {
-    (void *)s_Txt_BufRect_DeletingDtor_11, (void *)s_Txt_BufRect_DeletingDtor_17, (void *)s_Txt_BufRect_DeletingDtor_12,
-    (void *)s_Txt_BufRect_DeletingDtor_13, (void *)s_Txt_BufRect_DeletingDtor_14, NULL,
-    (void *)0x4, NULL, NULL,
-    NULL, NULL, NULL,
-    NULL, (void *)0x3, NULL,
-    NULL, NULL, NULL,
-    NULL,
+extern const char *const s_BirthdayState_Construct_0[] = {
+    s_Txt_BufRect_DeletingDtor_11, s_Txt_BufRect_DeletingDtor_17, s_Txt_BufRect_DeletingDtor_12,
+    s_Txt_BufRect_DeletingDtor_13, s_Txt_BufRect_DeletingDtor_14,                          NULL,
+                (const char *)0x4,                          NULL,                          NULL,
+                             NULL,                          NULL,                          NULL,
+                             NULL,             (const char *)0x3,                          NULL,
+                             NULL,                          NULL,                          NULL,
+                             NULL,
 };
 extern const u32 s_BirthdayState_Update_0[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
@@ -1035,13 +1036,13 @@ extern const u32 s_BirthdayState_Update_0[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern void *const s_BirthdayState_Update_1[] = {
-    (void *)s_Txt_BufRect_DeletingDtor_21, (void *)s_Txt_BufRect_DeletingDtor_8, (void *)s_Txt_BufRect_DeletingDtor_10,
-    (void *)s_Txt_BufRect_DeletingDtor_16, (void *)s_Txt_BufRect_DeletingDtor_7, (void *)s_Txt_BufRect_DeletingDtor_2,
-    (void *)s_Txt_BufRect_DeletingDtor_19, (void *)s_Txt_BufRect_DeletingDtor_3, (void *)s_Txt_BufRect_DeletingDtor_4,
-    (void *)s_Txt_BufRect_DeletingDtor_18, (void *)s_Txt_BufRect_DeletingDtor_0, (void *)s_Txt_BufRect_DeletingDtor_9,
-    (void *)s_Txt_BufRect_DeletingDtor_15, (void *)s_Txt_BufRect_DeletingDtor_1, (void *)s_Txt_BufRect_DeletingDtor_2,
-    (void *)s_Txt_BufRect_DeletingDtor_20, (void *)s_Txt_BufRect_DeletingDtor_5, (void *)s_Txt_BufRect_DeletingDtor_6,
+extern const char *const s_BirthdayState_Update_1[] = {
+    s_Txt_BufRect_DeletingDtor_21,  s_Txt_BufRect_DeletingDtor_8, s_Txt_BufRect_DeletingDtor_10,
+    s_Txt_BufRect_DeletingDtor_16,  s_Txt_BufRect_DeletingDtor_7,  s_Txt_BufRect_DeletingDtor_2,
+    s_Txt_BufRect_DeletingDtor_19,  s_Txt_BufRect_DeletingDtor_3,  s_Txt_BufRect_DeletingDtor_4,
+    s_Txt_BufRect_DeletingDtor_18,  s_Txt_BufRect_DeletingDtor_0,  s_Txt_BufRect_DeletingDtor_9,
+    s_Txt_BufRect_DeletingDtor_15,  s_Txt_BufRect_DeletingDtor_1,  s_Txt_BufRect_DeletingDtor_2,
+    s_Txt_BufRect_DeletingDtor_20,  s_Txt_BufRect_DeletingDtor_5,  s_Txt_BufRect_DeletingDtor_6,
 };
 extern const u32 s_BirthdayState_Construct_1[] = {
     0x00000008,
@@ -1065,35 +1066,26 @@ extern const u32 s_BirthdayState_HandleTouch_5[] = {
     0x00000018,
 };
 extern const u32 s_BirthdayState_HandleTouch_6[] = {
-    0x00000002, 0x00000008, 0x00000004, 0x0000000d, 0x00000006, 0x00000014, 0x00000003, 0x00000018,
-    0x00000005, 0x00000007, 0x00000007, 0x0000000f, 0x00000003, 0x00000013, 0x00000006, 0x0000001a,
-    0x00000004, 0x00000005, 0x00000006, 0x0000000c, 0x00000006, 0x00000013, 0x00000005, 0x00000019,
-    0x00000005, 0x00000005, 0x00000007, 0x0000000d, 0x00000005, 0x00000013, 0x00000006, 0x0000001a,
-    0x00000005, 0x00000006, 0x00000007, 0x0000000e, 0x00000005, 0x00000014, 0x00000004, 0x00000019,
-    0x00000006, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+     2,  8,  4, 13,  6, 20,  3, 24,  5,  7,  7, 15,  3, 19,  6, 26,
+     4,  5,  6, 12,  6, 19,  5, 25,  5,  5,  7, 13,  5, 19,  6, 26,
+     5,  6,  7, 14,  5, 20,  4, 25,  6,
 };
+extern const MenuTemplates s_MenuTemplates_02148410 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 4 }, { 3 }, { 2 }, { 6 }, { 5 } } };
 u32 s_ScreenBuf_CopyFrom_0[] = {
     0xffff0000,
 };
-u32 s_BirthdayState_Construct_2[] = {
-    0x00000000, 0x00000004, 0x00000000, 0x00000002,
-};
-void *s_BirthdayState_SelectSeason_0[] = {
-    (void *)s_Txt_BufRect_DeletingDtor_22, (void *)s_Txt_BufRect_DeletingDtor_23, (void *)s_Txt_BufRect_DeletingDtor_24,
-    (void *)s_Txt_BufRect_DeletingDtor_25, (void *)s_Txt_BufRect_DeletingDtor_26, (void *)s_Txt_BufRect_DeletingDtor_27,
-    (void *)s_Txt_BufRect_DeletingDtor_28, (void *)s_Txt_BufRect_DeletingDtor_29, (void *)s_Txt_BufRect_DeletingDtor_30,
-    (void *)s_Txt_BufRect_DeletingDtor_31, (void *)s_Txt_BufRect_DeletingDtor_32, (void *)s_Txt_BufRect_DeletingDtor_25,
-    (void *)s_Txt_BufRect_DeletingDtor_33, (void *)s_Txt_BufRect_DeletingDtor_34, (void *)s_Txt_BufRect_DeletingDtor_35,
-    (void *)s_Txt_BufRect_DeletingDtor_36, (void *)s_Txt_BufRect_DeletingDtor_33, (void *)s_Txt_BufRect_DeletingDtor_37,
-    (void *)s_Txt_BufRect_DeletingDtor_38, (void *)s_Txt_BufRect_DeletingDtor_39, NULL,
-    NULL,
+U8Table<16> s_BirthdayState_Construct_2 = { {
+    0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+} };
+const char *s_BirthdayState_SelectSeason_0[] = {
+    s_Txt_BufRect_DeletingDtor_22, s_Txt_BufRect_DeletingDtor_23, s_Txt_BufRect_DeletingDtor_24,
+    s_Txt_BufRect_DeletingDtor_25, s_Txt_BufRect_DeletingDtor_26, s_Txt_BufRect_DeletingDtor_27,
+    s_Txt_BufRect_DeletingDtor_28, s_Txt_BufRect_DeletingDtor_29, s_Txt_BufRect_DeletingDtor_30,
+    s_Txt_BufRect_DeletingDtor_31, s_Txt_BufRect_DeletingDtor_32, s_Txt_BufRect_DeletingDtor_25,
+    s_Txt_BufRect_DeletingDtor_33, s_Txt_BufRect_DeletingDtor_34, s_Txt_BufRect_DeletingDtor_35,
+    s_Txt_BufRect_DeletingDtor_36, s_Txt_BufRect_DeletingDtor_33, s_Txt_BufRect_DeletingDtor_37,
+    s_Txt_BufRect_DeletingDtor_38, s_Txt_BufRect_DeletingDtor_39,                          NULL,
+                             NULL,
 };
 void *vtbl_BirthdayState[] = {
     (void *)BirthdayState_Dtor, (void *)BirthdayState_DeletingDtor, (void *)BirthdayState_Update,
@@ -1147,9 +1139,10 @@ void *vtbl_SizeBase[] = {
 void *vtbl_RectObj[] = {
     (void *)RectObj_Dtor, (void *)RectObj_DeletingDtor,
 };
-u32 s_BufRect_CopyFrom_0[] = {
-    0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+U8Table<20> s_BufRect_CopyFrom_0 = { {
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0,
+} };
 void *vtbl_BufRect[] = {
     (void *)BufRect_Dtor, (void *)BufRect_DeletingDtor, (void *)BufRect_Index,
 };

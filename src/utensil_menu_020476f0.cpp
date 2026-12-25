@@ -6,6 +6,7 @@
 
 #include "game/GameData.h"
 #include "game/ListMenu7D.h"
+#include "game/data_table.h"
 
 extern "C" {
 extern const UtensilEntry s_Utensils[];
@@ -168,16 +169,10 @@ extern char s_Txt_Utensils_5_2_1[];
 extern char s_Txt_Utensils_5_2_2[];
 extern char s_Txt_Utensils_5_2_3[];
 #pragma explicit_zero_data on
-extern const u32 s_PickIsValidPos_0[] = {
-    0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const U8Table<4> s_PickIsValidPos_0 = { {
+    0, 0, 0, 0,
+} };
+extern const MenuTemplates s_MenuTemplates_0214ccac = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };
 extern void *const s_Utensils[] = {
     (void *)0xc, (void *)0xc3, (void *)s_Txt_Utensils_0_2_0,
     (void *)s_Txt_Utensils_0_2_1, (void *)s_Txt_Utensils_0_2_2, (void *)s_Txt_Utensils_0_2_3,

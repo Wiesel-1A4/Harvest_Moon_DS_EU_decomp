@@ -526,11 +526,9 @@ void HSpriteStatus_DefaultGetBit4(void);
 u32 data_02189a60[] = {
     0xffff0000, 0x000000ae, 0x00000000, 0x00000053,
 };
-u32 s_WorkerId_Min[] = {
-    0x00000053,
-};
-u32 s_WorkerId_Max[] = {
-    0x000000a6, 0x00000000, 0x00000000,
+int s_WorkerId_Min = 83;
+int s_WorkerId_Max[] = {
+    166,   0,   0,
 };
 void *vtbl_SpriteRef[] = {
     (void *)SpriteRef_Destroy, (void *)SpriteRef_Delete, NULL,

@@ -1,6 +1,7 @@
 // Matching game of the card screen (CardGame.h): card flips, dealing, the opponent's memory.
 
 #include "game/Screen54608.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -437,10 +438,11 @@ void CardMatch_UpdateMarks(CardTable *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_CardMatch_UpdateCard_0[] = {
-    0x28286464, 0x46646428, 0x64643246, 0x00326464, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000,
-};
+extern const S8Table<44> s_CardMatch_UpdateCard_0 = { {
+    100, 100,  40,  40,  40, 100, 100,  70,  70,  50, 100, 100, 100, 100,  50,   0,
+      0,   0,   0,   0,   4,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+} };
 extern const u32 s_CT_PostMenuC_0[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,

@@ -4,6 +4,7 @@
 #include "game/MenuTab.h"
 #include "game/cons_msg.h"
 #include "game/TextPrinter.h"
+#include "game/data_table.h"
 
 /*
  * The file owns its data [T3]. U16Buf<N>: game/U16Buf.h; instance here: 2048 entries (32 x 64).
@@ -579,9 +580,9 @@ void RectObj_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 s_Txt_CreditsState_CreditsState_0[] = {
-    0x00000000,
-};
+extern const U8Table<4> s_Txt_CreditsState_CreditsState_0 = { {
+    0, 0, 0, 0,
+} };
 u32 data_0217a020[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
 };
@@ -627,9 +628,7 @@ void *vtbl_ArrayU16x2048[] = {
     NULL, (void *)BufRect_Dtor, (void *)BufRect_DeletingDtor,
     (void *)BufRect_Index,
 };
-u32 s_Fmt_CreditsState_CreditsState_0[] = {
-    0x00007325,
-};
+CharTable<4> s_Fmt_CreditsState_CreditsState_0 = { "%s\0" };
 #pragma section cr_data2 end
 #pragma explicit_zero_data reset
 }  // extern "C"

@@ -652,10 +652,9 @@ extern char s_Txt_ArrayU16x1536_DeletingDtor_12[];
 extern char s_Txt_ArrayU16x1536_DeletingDtor_13[];
 extern char s_Txt_ArrayU16x1536_DeletingDtor_14[];
 #pragma explicit_zero_data on
-extern const u32 s_MedalShop_Construct_0[] = {
-    0x00000016, 0x00000015, 0x00000011, 0x00000016, 0x00000012, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000,
+extern const int s_MedalShop_Construct_0[] = {
+    22, 21, 17, 22, 18,  0,  4,  0,  0,  0,  0,  0,  0,  3,  0,  0,
+     0,  0,  0,
 };
 extern const u32 s_MedalShop_Update_FR[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
@@ -668,13 +667,16 @@ extern const u32 s_MedalShop_Update_FR[] = {
 u32 data_02187630[] = {
     0xffff0000, 0x00000004, 0x00000002, 0x00000000,
 };
-void *s_MedalShop_Construct_1[] = {
-    (void *)s_Txt_ArrayU16x1536_DeletingDtor_1, (void *)s_Txt_ArrayU16x1536_DeletingDtor_4, (void *)s_Txt_ArrayU16x1536_DeletingDtor_6,
-    (void *)s_Txt_ArrayU16x1536_DeletingDtor_2, (void *)s_Txt_ArrayU16x1536_DeletingDtor_9, (void *)s_Txt_ArrayU16x1536_DeletingDtor_10,
-    (void *)s_Txt_ArrayU16x1536_DeletingDtor_0, (void *)s_Txt_ArrayU16x1536_DeletingDtor_11, (void *)s_Txt_ArrayU16x1536_DeletingDtor_14,
-    (void *)s_Txt_ArrayU16x1536_DeletingDtor_5, (void *)s_Txt_ArrayU16x1536_DeletingDtor_7, (void *)s_Txt_ArrayU16x1536_DeletingDtor_12,
-    (void *)s_Txt_ArrayU16x1536_DeletingDtor_3, (void *)s_Txt_ArrayU16x1536_DeletingDtor_8, (void *)s_Txt_ArrayU16x1536_DeletingDtor_13,
-    NULL, NULL,
+const char *s_MedalShop_Construct_1[] = {
+     s_Txt_ArrayU16x1536_DeletingDtor_1,  s_Txt_ArrayU16x1536_DeletingDtor_4,
+     s_Txt_ArrayU16x1536_DeletingDtor_6,  s_Txt_ArrayU16x1536_DeletingDtor_2,
+     s_Txt_ArrayU16x1536_DeletingDtor_9, s_Txt_ArrayU16x1536_DeletingDtor_10,
+     s_Txt_ArrayU16x1536_DeletingDtor_0, s_Txt_ArrayU16x1536_DeletingDtor_11,
+    s_Txt_ArrayU16x1536_DeletingDtor_14,  s_Txt_ArrayU16x1536_DeletingDtor_5,
+     s_Txt_ArrayU16x1536_DeletingDtor_7, s_Txt_ArrayU16x1536_DeletingDtor_12,
+     s_Txt_ArrayU16x1536_DeletingDtor_3,  s_Txt_ArrayU16x1536_DeletingDtor_8,
+    s_Txt_ArrayU16x1536_DeletingDtor_13,                                NULL,
+                                   NULL,
 };
 void *vtbl_MedalShop[] = {
     (void *)MedalShop_Dtor, (void *)MedalShop_DeletingDtor, (void *)MedalShop_Update,

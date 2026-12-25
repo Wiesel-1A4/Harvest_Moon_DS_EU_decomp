@@ -428,90 +428,78 @@ extern char s_Txt_PlayerTitle_FormatLines_28[];
 extern char s_Txt_PlayerTitle_FormatLines_29[];
 extern char s_Txt_PlayerTitle_FormatLines_30[];
 #pragma explicit_zero_data on
-u32 s_time_util_020badb8_4[] = {
-    0x00000052,
+int s_time_util_020badb8_4 = 82;
+int s_time_util_020badb8_5[] = {
+    55,  0,
 };
-u32 s_time_util_020badb8_5[] = {
-    0x00000037, 0x00000000,
+int s_EntityNameIds[] = {
+    0x002, 0x003, 0x004, 0x005, 0x006, 0x007, 0x008, 0x009, 0x00A, 0x00B, 0x00C, 0x00D, 0x00E, 0x00F,
+    0x010, 0x011, 0x012, 0x013, 0x014, 0x015, 0x016, 0x017, 0x018, 0x019, 0x01A, 0x01B, 0x01C, 0x01D,
+    0x01E, 0x01F, 0x020, 0x021, 0x022, 0x023, 0x024, 0x025, 0x026, 0x027, 0x028, 0x029, 0x02A, 0x02B,
+    0x02C, 0x11A, 0x02D, 0x02E, 0x02F, 0x030, 0x031, 0x032, 0x033, 0x053, 0x054, 0x055, 0x056, 0x057,
+    0x058, 0x059, 0x05A, 0x05B, 0x05C, 0x05D, 0x05E, 0x05F, 0x060, 0x061, 0x062, 0x063, 0x064, 0x065,
+    0x066, 0x067, 0x068, 0x069, 0x06A, 0x06B, 0x06C, 0x06D, 0x06E, 0x06F, 0x070, 0x071, 0x072, 0x073,
+    0x074, 0x075, 0x076, 0x077, 0x078, 0x079, 0x07A, 0x07B, 0x07C, 0x07D, 0x07E, 0x07F, 0x080, 0x081,
+    0x082, 0x083, 0x084, 0x085, 0x086, 0x087, 0x088, 0x089, 0x08A, 0x08B, 0x08C, 0x08D, 0x08E, 0x08F,
+    0x090, 0x091, 0x092, 0x093, 0x094, 0x095, 0x096, 0x097, 0x098, 0x099, 0x09A, 0x09B, 0x09C, 0x09D,
+    0x09E, 0x09F, 0x0A0, 0x0A1, 0x0A2, 0x0A3, 0x0A4, 0x0A5, 0x0A6, 0x0A7, 0x0A8, 0x0A9, 0x0AA, 0x0AB,
+    0x0AC, 0x0AD, 0x0AE, 0x0EB, 0x0EC, 0x0ED, 0x0EE, 0x0EF, 0x0F0, 0x0F1, 0x0F2, 0x0F3, 0x0F4, 0x0F5,
+    0x0F6, 0x0F7, 0x0F8, 0x0F9, 0x0FA, 0x0FB, 0x0FC, 0x0FD, 0x0FE, 0x0FF, 0x100, 0x101, 0x102, 0x103,
+    0x104, 0x105, 0x106, 0x107, 0x108, 0x109, 0x10A, 0x10B, 0x10C, 0x10D, 0x10E, 0x10F, 0x110, 0x111,
+    0x112, 0x0C3, 0x0C4, 0x0C5, 0x0C6, 0x0C7, 0x0C8, 0x0C9, 0x0CA, 0x0CB, 0x0CC, 0x0CD, 0x0CE, 0x0CF,
+    0x0D0, 0x0D1, 0x0D2, 0x0D3, 0x0D4, 0x0D5, 0x0D6, 0x0D7, 0x0D8, 0x0D9, 0x0DA, 0x0DB, 0x0DC, 0x0DD,
+    0x0DE, 0x0DF, 0x0E0, 0x0E1, 0x0E2, 0x0E3, 0x0E4, 0x0E5, 0x0E6, 0x0E7, 0x0E8, 0x0E9, 0x0EA, 0x115,
+    0x116, 0x117, 0x118, 0x119, 0x11B, 0x11C, 0x11D, 0x11E, 0x11F, 0x120, 0x121, 0x122,
 };
-u32 s_EntityNameIds[] = {
-    0x00000002, 0x00000003, 0x00000004, 0x00000005, 0x00000006, 0x00000007, 0x00000008, 0x00000009,
-    0x0000000a, 0x0000000b, 0x0000000c, 0x0000000d, 0x0000000e, 0x0000000f, 0x00000010, 0x00000011,
-    0x00000012, 0x00000013, 0x00000014, 0x00000015, 0x00000016, 0x00000017, 0x00000018, 0x00000019,
-    0x0000001a, 0x0000001b, 0x0000001c, 0x0000001d, 0x0000001e, 0x0000001f, 0x00000020, 0x00000021,
-    0x00000022, 0x00000023, 0x00000024, 0x00000025, 0x00000026, 0x00000027, 0x00000028, 0x00000029,
-    0x0000002a, 0x0000002b, 0x0000002c, 0x0000011a, 0x0000002d, 0x0000002e, 0x0000002f, 0x00000030,
-    0x00000031, 0x00000032, 0x00000033, 0x00000053, 0x00000054, 0x00000055, 0x00000056, 0x00000057,
-    0x00000058, 0x00000059, 0x0000005a, 0x0000005b, 0x0000005c, 0x0000005d, 0x0000005e, 0x0000005f,
-    0x00000060, 0x00000061, 0x00000062, 0x00000063, 0x00000064, 0x00000065, 0x00000066, 0x00000067,
-    0x00000068, 0x00000069, 0x0000006a, 0x0000006b, 0x0000006c, 0x0000006d, 0x0000006e, 0x0000006f,
-    0x00000070, 0x00000071, 0x00000072, 0x00000073, 0x00000074, 0x00000075, 0x00000076, 0x00000077,
-    0x00000078, 0x00000079, 0x0000007a, 0x0000007b, 0x0000007c, 0x0000007d, 0x0000007e, 0x0000007f,
-    0x00000080, 0x00000081, 0x00000082, 0x00000083, 0x00000084, 0x00000085, 0x00000086, 0x00000087,
-    0x00000088, 0x00000089, 0x0000008a, 0x0000008b, 0x0000008c, 0x0000008d, 0x0000008e, 0x0000008f,
-    0x00000090, 0x00000091, 0x00000092, 0x00000093, 0x00000094, 0x00000095, 0x00000096, 0x00000097,
-    0x00000098, 0x00000099, 0x0000009a, 0x0000009b, 0x0000009c, 0x0000009d, 0x0000009e, 0x0000009f,
-    0x000000a0, 0x000000a1, 0x000000a2, 0x000000a3, 0x000000a4, 0x000000a5, 0x000000a6, 0x000000a7,
-    0x000000a8, 0x000000a9, 0x000000aa, 0x000000ab, 0x000000ac, 0x000000ad, 0x000000ae, 0x000000eb,
-    0x000000ec, 0x000000ed, 0x000000ee, 0x000000ef, 0x000000f0, 0x000000f1, 0x000000f2, 0x000000f3,
-    0x000000f4, 0x000000f5, 0x000000f6, 0x000000f7, 0x000000f8, 0x000000f9, 0x000000fa, 0x000000fb,
-    0x000000fc, 0x000000fd, 0x000000fe, 0x000000ff, 0x00000100, 0x00000101, 0x00000102, 0x00000103,
-    0x00000104, 0x00000105, 0x00000106, 0x00000107, 0x00000108, 0x00000109, 0x0000010a, 0x0000010b,
-    0x0000010c, 0x0000010d, 0x0000010e, 0x0000010f, 0x00000110, 0x00000111, 0x00000112, 0x000000c3,
-    0x000000c4, 0x000000c5, 0x000000c6, 0x000000c7, 0x000000c8, 0x000000c9, 0x000000ca, 0x000000cb,
-    0x000000cc, 0x000000cd, 0x000000ce, 0x000000cf, 0x000000d0, 0x000000d1, 0x000000d2, 0x000000d3,
-    0x000000d4, 0x000000d5, 0x000000d6, 0x000000d7, 0x000000d8, 0x000000d9, 0x000000da, 0x000000db,
-    0x000000dc, 0x000000dd, 0x000000de, 0x000000df, 0x000000e0, 0x000000e1, 0x000000e2, 0x000000e3,
-    0x000000e4, 0x000000e5, 0x000000e6, 0x000000e7, 0x000000e8, 0x000000e9, 0x000000ea, 0x00000115,
-    0x00000116, 0x00000117, 0x00000118, 0x00000119, 0x0000011b, 0x0000011c, 0x0000011d, 0x0000011e,
-    0x0000011f, 0x00000120, 0x00000121, 0x00000122,
+const char *s_EmptyCanNames[] = {
+    s_Txt_EmptyCanNames_EN, s_Txt_EmptyCanNames_FR, s_Txt_EmptyCanNames_DE, s_Txt_EmptyCanNames_IT,
+    s_Txt_EmptyCanNames_ES,
 };
-void *s_EmptyCanNames[] = {
-    (void *)s_Txt_EmptyCanNames_EN, (void *)s_Txt_EmptyCanNames_FR, (void *)s_Txt_EmptyCanNames_DE,
-    (void *)s_Txt_EmptyCanNames_IT, (void *)s_Txt_EmptyCanNames_ES,
+int s_EntityName_GetItemName_0 = 0;
+int s_EntityName_GetItemName_1 = 57;
+const char *s_PlayerTitle_Format_0[] = {
+    s_Txt_PlayerTitle_FormatLines_0, s_Txt_PlayerTitle_FormatLines_1, s_Txt_PlayerTitle_FormatLines_2,
+    s_Txt_PlayerTitle_FormatLines_3, s_Txt_PlayerTitle_FormatLines_4,
 };
-u32 s_EntityName_GetItemName_0[] = {
-    0x00000000,
+const char *s_PlayerTitle_Format_1[] = {
+    s_Txt_PlayerTitle_FormatLines_5, s_Txt_PlayerTitle_FormatLines_6, s_Txt_PlayerTitle_FormatLines_7,
+    s_Txt_PlayerTitle_FormatLines_8, s_Txt_PlayerTitle_FormatLines_9,
 };
-u32 s_EntityName_GetItemName_1[] = {
-    0x00000039,
+const char *s_PlayerTitle_Format_2[] = {
+    s_Txt_PlayerTitle_FormatLines_10, s_Txt_PlayerTitle_FormatLines_11,
+    s_Txt_PlayerTitle_FormatLines_12, s_Txt_PlayerTitle_FormatLines_13,
+    s_Txt_PlayerTitle_FormatLines_14,
 };
-void *s_PlayerTitle_Format_0[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_0, (void *)s_Txt_PlayerTitle_FormatLines_1, (void *)s_Txt_PlayerTitle_FormatLines_2,
-    (void *)s_Txt_PlayerTitle_FormatLines_3, (void *)s_Txt_PlayerTitle_FormatLines_4,
+const char *s_PlayerTitle_FormatLines_0[] = {
+     s_Txt_PlayerTitle_FormatLines_0,  s_Txt_PlayerTitle_FormatLines_1,
+    s_Txt_PlayerTitle_FormatLines_15, s_Txt_PlayerTitle_FormatLines_16,
+     s_Txt_PlayerTitle_FormatLines_4,
 };
-void *s_PlayerTitle_Format_1[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_5, (void *)s_Txt_PlayerTitle_FormatLines_6, (void *)s_Txt_PlayerTitle_FormatLines_7,
-    (void *)s_Txt_PlayerTitle_FormatLines_8, (void *)s_Txt_PlayerTitle_FormatLines_9,
+const char *s_PlayerTitle_FormatLines_1[] = {
+    s_Fmt_PlayerTitle_FormatLines_0, s_Fmt_PlayerTitle_FormatLines_0, s_Fmt_PlayerTitle_FormatLines_0,
+    s_Fmt_PlayerTitle_FormatLines_0, s_Fmt_PlayerTitle_FormatLines_0,
 };
-void *s_PlayerTitle_Format_2[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_10, (void *)s_Txt_PlayerTitle_FormatLines_11, (void *)s_Txt_PlayerTitle_FormatLines_12,
-    (void *)s_Txt_PlayerTitle_FormatLines_13, (void *)s_Txt_PlayerTitle_FormatLines_14,
+const char *s_PlayerTitle_FormatLines_2[] = {
+    s_Txt_PlayerTitle_FormatLines_17, s_Txt_PlayerTitle_FormatLines_18,
+    s_Txt_PlayerTitle_FormatLines_19, s_Txt_PlayerTitle_FormatLines_20,
+    s_Txt_PlayerTitle_FormatLines_21,
 };
-void *s_PlayerTitle_FormatLines_0[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_0, (void *)s_Txt_PlayerTitle_FormatLines_1, (void *)s_Txt_PlayerTitle_FormatLines_15,
-    (void *)s_Txt_PlayerTitle_FormatLines_16, (void *)s_Txt_PlayerTitle_FormatLines_4,
+const char *s_PlayerTitle_FormatLines_3[] = {
+    s_Txt_PlayerTitle_FormatLines_22, s_Txt_PlayerTitle_FormatLines_23,
+    s_Txt_PlayerTitle_FormatLines_22, s_Txt_PlayerTitle_FormatLines_24,
+    s_Txt_PlayerTitle_FormatLines_25,
 };
-void *s_PlayerTitle_FormatLines_1[] = {
-    (void *)s_Fmt_PlayerTitle_FormatLines_0, (void *)s_Fmt_PlayerTitle_FormatLines_0, (void *)s_Fmt_PlayerTitle_FormatLines_0,
-    (void *)s_Fmt_PlayerTitle_FormatLines_0, (void *)s_Fmt_PlayerTitle_FormatLines_0,
+const char *s_PlayerTitle_FormatLines_4[] = {
+    s_Txt_PlayerTitle_FormatLines_26, s_Txt_PlayerTitle_FormatLines_27,
+    s_Txt_PlayerTitle_FormatLines_28, s_Txt_PlayerTitle_FormatLines_29,
+    s_Txt_PlayerTitle_FormatLines_30,
 };
-void *s_PlayerTitle_FormatLines_2[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_17, (void *)s_Txt_PlayerTitle_FormatLines_18, (void *)s_Txt_PlayerTitle_FormatLines_19,
-    (void *)s_Txt_PlayerTitle_FormatLines_20, (void *)s_Txt_PlayerTitle_FormatLines_21,
-};
-void *s_PlayerTitle_FormatLines_3[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_22, (void *)s_Txt_PlayerTitle_FormatLines_23, (void *)s_Txt_PlayerTitle_FormatLines_22,
-    (void *)s_Txt_PlayerTitle_FormatLines_24, (void *)s_Txt_PlayerTitle_FormatLines_25,
-};
-void *s_PlayerTitle_FormatLines_4[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_26, (void *)s_Txt_PlayerTitle_FormatLines_27, (void *)s_Txt_PlayerTitle_FormatLines_28,
-    (void *)s_Txt_PlayerTitle_FormatLines_29, (void *)s_Txt_PlayerTitle_FormatLines_30,
-};
-void *s_PlayerTitle_FormatLines_5[] = {
-    (void *)s_Txt_PlayerTitle_FormatLines_22, (void *)s_Txt_PlayerTitle_FormatLines_23, (void *)s_Txt_PlayerTitle_FormatLines_22,
-    (void *)s_Txt_PlayerTitle_FormatLines_24, (void *)s_Txt_PlayerTitle_FormatLines_25, NULL,
-    NULL, (void *)ConsMsg_Dtor, (void *)ConsMsg_DeletingDtor,
+const char *s_PlayerTitle_FormatLines_5[] = {
+      s_Txt_PlayerTitle_FormatLines_22,   s_Txt_PlayerTitle_FormatLines_23,
+      s_Txt_PlayerTitle_FormatLines_22,   s_Txt_PlayerTitle_FormatLines_24,
+      s_Txt_PlayerTitle_FormatLines_25,                               NULL,
+                                  NULL,         (const char *)ConsMsg_Dtor,
+    (const char *)ConsMsg_DeletingDtor,
 };
 char s_Txt_EmptyCanNames_EN[] = "Empty Can";
 char s_Txt_EmptyCanNames_FR[] = "Bo\xc6te vide";

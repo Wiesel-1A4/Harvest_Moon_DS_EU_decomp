@@ -1068,20 +1068,12 @@ void _ZN6BitRefD0Ev(void);
 u32 data_0218a060[] = {
     0xffff0000, 0x00000000,
 };
-u32 s_StockAdd_Min[] = {
-    0x00000000,
-};
-u32 s_StockAdd_Max[] = {
-    0x000003e7,
-};
-u32 s_StockSub_Min[] = {
-    0x00000000,
-};
-void *s_StockSub_Max[] = {
-    (void *)0x3e7, NULL, NULL,
-    (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
-    NULL, NULL, NULL,
-    (void *)_ZN6BitRefD1Ev, (void *)_ZN6BitRefD0Ev,
+int s_StockAdd_Min = 0;
+int s_StockAdd_Max = 999;
+int s_StockSub_Min = 0;
+int s_StockSub_Max[] = {
+    0x00003E7, 0x0000000, 0x0000000, 0x2009F5C, 0x2009F60, 0x0000000, 0x0000000, 0x0000000, 0x0000000,
+    0x209D3EC, 0x209D67C,
 };
 u32 g_NextTroughBuilding[1];
 #pragma explicit_zero_data reset

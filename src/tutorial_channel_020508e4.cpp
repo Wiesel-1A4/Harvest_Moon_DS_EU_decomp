@@ -187,11 +187,13 @@ extern char s_Txt_TutorialChannel_PostVBlank_8[];
 u32 data_02181d48[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004,
 };
-void *s_TutorialChannel_Construct_0[] = {
-    (void *)s_Txt_TutorialChannel_PostVBlank_1, (void *)s_Txt_TutorialChannel_PostVBlank_2, (void *)s_Txt_TutorialChannel_PostVBlank_0,
-    (void *)s_Txt_TutorialChannel_PostVBlank_1, (void *)s_Txt_TutorialChannel_PostVBlank_3, (void *)s_Txt_TutorialChannel_PostVBlank_4,
-    (void *)s_Txt_TutorialChannel_PostVBlank_5, (void *)s_Txt_TutorialChannel_PostVBlank_6, (void *)s_Txt_TutorialChannel_PostVBlank_7,
-    (void *)s_Txt_TutorialChannel_PostVBlank_8, NULL, NULL,
+char *s_TutorialChannel_Construct_0[] = {
+    s_Txt_TutorialChannel_PostVBlank_1, s_Txt_TutorialChannel_PostVBlank_2,
+    s_Txt_TutorialChannel_PostVBlank_0, s_Txt_TutorialChannel_PostVBlank_1,
+    s_Txt_TutorialChannel_PostVBlank_3, s_Txt_TutorialChannel_PostVBlank_4,
+    s_Txt_TutorialChannel_PostVBlank_5, s_Txt_TutorialChannel_PostVBlank_6,
+    s_Txt_TutorialChannel_PostVBlank_7, s_Txt_TutorialChannel_PostVBlank_8,
+                                  NULL,                               NULL,
 };
 void *vtbl_TutorialChannel[] = {
     (void *)TutorialChannel_Dtor, (void *)TutorialChannel_DeletingDtor, (void *)TutorialChannel_Update,

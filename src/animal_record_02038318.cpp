@@ -123,80 +123,86 @@ extern char s_Txt_AnimalRecordMenu_Refresh_54[];
 u32 data_0217c644[] = {
     0xffff0000, 0x00000037, 0x00000004, 0x00000000, 0x00000002, 0x00000052,
 };
-void *s_AnimalRecordMenu_DrawTitle_FR[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_0, (void *)s_Txt_AnimalRecordMenu_Refresh_1, (void *)s_Txt_AnimalRecordMenu_Refresh_2,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_3,
+const char *s_AnimalRecordMenu_DrawTitle_FR[] = {
+    s_Txt_AnimalRecordMenu_Refresh_0, s_Txt_AnimalRecordMenu_Refresh_1,
+    s_Txt_AnimalRecordMenu_Refresh_2, s_Txt_AnimalRecordMenu_Refresh_3,
 };
-void *s_AnimalRecordMenu_DrawTitle_DE[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_4, (void *)s_Txt_AnimalRecordMenu_Refresh_5, (void *)s_Txt_AnimalRecordMenu_Refresh_6,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_7,
+const char *s_AnimalRecordMenu_DrawTitle_DE[] = {
+    s_Txt_AnimalRecordMenu_Refresh_4, s_Txt_AnimalRecordMenu_Refresh_5,
+    s_Txt_AnimalRecordMenu_Refresh_6, s_Txt_AnimalRecordMenu_Refresh_7,
 };
-void *s_AnimalRecordMenu_DrawTitle_IT[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_8, (void *)s_Txt_AnimalRecordMenu_Refresh_9, (void *)s_Txt_AnimalRecordMenu_Refresh_10,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_11,
+const char *s_AnimalRecordMenu_DrawTitle_IT[] = {
+     s_Txt_AnimalRecordMenu_Refresh_8,  s_Txt_AnimalRecordMenu_Refresh_9,
+    s_Txt_AnimalRecordMenu_Refresh_10, s_Txt_AnimalRecordMenu_Refresh_11,
 };
-void *s_AnimalRecordMenu_DrawTitle_ES[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_12, (void *)s_Txt_AnimalRecordMenu_Refresh_13, (void *)s_Txt_AnimalRecordMenu_Refresh_14,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_15,
+const char *s_AnimalRecordMenu_DrawTitle_ES[] = {
+    s_Txt_AnimalRecordMenu_Refresh_12, s_Txt_AnimalRecordMenu_Refresh_13,
+    s_Txt_AnimalRecordMenu_Refresh_14, s_Txt_AnimalRecordMenu_Refresh_15,
 };
-void *s_AnimalRecordMenu_DrawTitle_EN[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_16, (void *)s_Txt_AnimalRecordMenu_Refresh_17, (void *)s_Txt_AnimalRecordMenu_Refresh_18,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_19,
+const char *s_AnimalRecordMenu_DrawTitle_EN[] = {
+    s_Txt_AnimalRecordMenu_Refresh_16, s_Txt_AnimalRecordMenu_Refresh_17,
+    s_Txt_AnimalRecordMenu_Refresh_18, s_Txt_AnimalRecordMenu_Refresh_19,
 };
-void *s_AnimalRecordMenu_BuildPage_0[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_20, (void *)s_Txt_AnimalRecordMenu_Refresh_21,
+const char *s_AnimalRecordMenu_BuildPage_0[] = {
+    s_Txt_AnimalRecordMenu_Refresh_20, s_Txt_AnimalRecordMenu_Refresh_21,
 };
-void *s_AnimalRecordMenu_BuildPage_1[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_22, (void *)s_Txt_AnimalRecordMenu_Refresh_23,
+const char *s_AnimalRecordMenu_BuildPage_1[] = {
+    s_Txt_AnimalRecordMenu_Refresh_22, s_Txt_AnimalRecordMenu_Refresh_23,
 };
-void *s_AnimalRecordMenu_BuildPage_2[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_24, (void *)s_Txt_AnimalRecordMenu_Refresh_25,
+const char *s_AnimalRecordMenu_BuildPage_2[] = {
+    s_Txt_AnimalRecordMenu_Refresh_24, s_Txt_AnimalRecordMenu_Refresh_25,
 };
-void *s_AnimalRecordMenu_BuildPage_3[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_26, (void *)s_Txt_AnimalRecordMenu_Refresh_27,
+const char *s_AnimalRecordMenu_BuildPage_3[] = {
+    s_Txt_AnimalRecordMenu_Refresh_26, s_Txt_AnimalRecordMenu_Refresh_27,
 };
-void *s_AnimalRecordMenu_BuildPage_4[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_28, (void *)s_Txt_AnimalRecordMenu_Refresh_29,
+const char *s_AnimalRecordMenu_BuildPage_4[] = {
+    s_Txt_AnimalRecordMenu_Refresh_28, s_Txt_AnimalRecordMenu_Refresh_29,
 };
-void *s_AnimalRecordMenu_BuildPage_FR[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_30, (void *)s_Txt_AnimalRecordMenu_Refresh_31, (void *)s_Txt_AnimalRecordMenu_Refresh_32,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_33, (void *)s_Txt_AnimalRecordMenu_Refresh_34,
+const char *s_AnimalRecordMenu_BuildPage_FR[] = {
+    s_Txt_AnimalRecordMenu_Refresh_30, s_Txt_AnimalRecordMenu_Refresh_31,
+    s_Txt_AnimalRecordMenu_Refresh_32, s_Txt_AnimalRecordMenu_Refresh_33,
+    s_Txt_AnimalRecordMenu_Refresh_34,
 };
-void *s_AnimalRecordMenu_BuildPage_DE[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_35, (void *)s_Txt_AnimalRecordMenu_Refresh_36, (void *)s_Txt_AnimalRecordMenu_Refresh_37,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_38, (void *)s_Txt_AnimalRecordMenu_Refresh_39,
+const char *s_AnimalRecordMenu_BuildPage_DE[] = {
+    s_Txt_AnimalRecordMenu_Refresh_35, s_Txt_AnimalRecordMenu_Refresh_36,
+    s_Txt_AnimalRecordMenu_Refresh_37, s_Txt_AnimalRecordMenu_Refresh_38,
+    s_Txt_AnimalRecordMenu_Refresh_39,
 };
-void *s_AnimalRecordMenu_BuildPage_IT[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_40, (void *)s_Txt_AnimalRecordMenu_Refresh_41, (void *)s_Txt_AnimalRecordMenu_Refresh_42,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_43, (void *)s_Txt_AnimalRecordMenu_Refresh_44,
+const char *s_AnimalRecordMenu_BuildPage_IT[] = {
+    s_Txt_AnimalRecordMenu_Refresh_40, s_Txt_AnimalRecordMenu_Refresh_41,
+    s_Txt_AnimalRecordMenu_Refresh_42, s_Txt_AnimalRecordMenu_Refresh_43,
+    s_Txt_AnimalRecordMenu_Refresh_44,
 };
-void *s_AnimalRecordMenu_BuildPage_ES[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_45, (void *)s_Txt_AnimalRecordMenu_Refresh_46, (void *)s_Txt_AnimalRecordMenu_Refresh_47,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_48, (void *)s_Txt_AnimalRecordMenu_Refresh_49,
+const char *s_AnimalRecordMenu_BuildPage_ES[] = {
+    s_Txt_AnimalRecordMenu_Refresh_45, s_Txt_AnimalRecordMenu_Refresh_46,
+    s_Txt_AnimalRecordMenu_Refresh_47, s_Txt_AnimalRecordMenu_Refresh_48,
+    s_Txt_AnimalRecordMenu_Refresh_49,
 };
-void *s_AnimalRecordMenu_BuildPage_EN[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_50, (void *)s_Txt_AnimalRecordMenu_Refresh_51, (void *)s_Txt_AnimalRecordMenu_Refresh_52,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_53, (void *)s_Txt_AnimalRecordMenu_Refresh_54,
+const char *s_AnimalRecordMenu_BuildPage_EN[] = {
+    s_Txt_AnimalRecordMenu_Refresh_50, s_Txt_AnimalRecordMenu_Refresh_51,
+    s_Txt_AnimalRecordMenu_Refresh_52, s_Txt_AnimalRecordMenu_Refresh_53,
+    s_Txt_AnimalRecordMenu_Refresh_54,
 };
-void *s_AnimalRecordMenu_BuildPage_1_FR[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_0, (void *)s_Txt_AnimalRecordMenu_Refresh_1, (void *)s_Txt_AnimalRecordMenu_Refresh_2,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_3,
+const char *s_AnimalRecordMenu_BuildPage_1_FR[] = {
+    s_Txt_AnimalRecordMenu_Refresh_0, s_Txt_AnimalRecordMenu_Refresh_1,
+    s_Txt_AnimalRecordMenu_Refresh_2, s_Txt_AnimalRecordMenu_Refresh_3,
 };
-void *s_AnimalRecordMenu_BuildPage_1_DE[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_4, (void *)s_Txt_AnimalRecordMenu_Refresh_5, (void *)s_Txt_AnimalRecordMenu_Refresh_6,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_7,
+const char *s_AnimalRecordMenu_BuildPage_1_DE[] = {
+    s_Txt_AnimalRecordMenu_Refresh_4, s_Txt_AnimalRecordMenu_Refresh_5,
+    s_Txt_AnimalRecordMenu_Refresh_6, s_Txt_AnimalRecordMenu_Refresh_7,
 };
-void *s_AnimalRecordMenu_BuildPage_1_IT[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_8, (void *)s_Txt_AnimalRecordMenu_Refresh_9, (void *)s_Txt_AnimalRecordMenu_Refresh_10,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_11,
+const char *s_AnimalRecordMenu_BuildPage_1_IT[] = {
+     s_Txt_AnimalRecordMenu_Refresh_8,  s_Txt_AnimalRecordMenu_Refresh_9,
+    s_Txt_AnimalRecordMenu_Refresh_10, s_Txt_AnimalRecordMenu_Refresh_11,
 };
-void *s_AnimalRecordMenu_BuildPage_1_ES[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_12, (void *)s_Txt_AnimalRecordMenu_Refresh_13, (void *)s_Txt_AnimalRecordMenu_Refresh_14,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_15,
+const char *s_AnimalRecordMenu_BuildPage_1_ES[] = {
+    s_Txt_AnimalRecordMenu_Refresh_12, s_Txt_AnimalRecordMenu_Refresh_13,
+    s_Txt_AnimalRecordMenu_Refresh_14, s_Txt_AnimalRecordMenu_Refresh_15,
 };
-void *s_AnimalRecordMenu_BuildPage_1_EN[] = {
-    (void *)s_Txt_AnimalRecordMenu_Refresh_16, (void *)s_Txt_AnimalRecordMenu_Refresh_17, (void *)s_Txt_AnimalRecordMenu_Refresh_18,
-    (void *)s_Txt_AnimalRecordMenu_Refresh_19, NULL, NULL,
+const char *s_AnimalRecordMenu_BuildPage_1_EN[] = {
+    s_Txt_AnimalRecordMenu_Refresh_16, s_Txt_AnimalRecordMenu_Refresh_17,
+    s_Txt_AnimalRecordMenu_Refresh_18, s_Txt_AnimalRecordMenu_Refresh_19,
+                                 NULL,                              NULL,
 };
 void *vtbl_AnimalRecordMenu[] = {
     (void *)AnimalRecordMenu_Dtor, (void *)AnimalRecordMenu_DeletingDtor, (void *)AnimalRecordMenu_Update,

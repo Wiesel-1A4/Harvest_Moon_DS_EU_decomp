@@ -271,25 +271,25 @@ extern char s_Txt_BuildingListMenu_AddHouseLine_6[];
 extern char s_Txt_BuildingListMenu_AddHouseLine_7[];
 extern char s_Txt_BuildingListMenu_AddHouseLine_8[];
 #pragma explicit_zero_data on
-extern const u32 s_MaterialIcons[] = {
-    0x0000000f, 0x0000018d, 0x0000018e, 0x0000018f,
+extern const int s_MaterialIcons[] = {
+     15, 397, 398, 399,
 };
-extern void *const data_0214a87c[] = {
-    (void *)s_Txt_BuildingListMenu_AddHouseLine_6, (void *)s_Txt_BuildingListMenu_AddHouseLine_8,
+extern const char *const data_0214a87c[] = {
+    s_Txt_BuildingListMenu_AddHouseLine_6, s_Txt_BuildingListMenu_AddHouseLine_8,
 };
 u32 data_0217b1a0[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *data_0217b1b0[] = {
-    (void *)s_Txt_BuildingListMenu_AddHouseLine_0, (void *)s_Txt_BuildingListMenu_AddHouseLine_1,
+const char *data_0217b1b0[] = {
+    s_Txt_BuildingListMenu_AddHouseLine_0, s_Txt_BuildingListMenu_AddHouseLine_1,
 };
-void *data_0217b1b8[] = {
-    (void *)s_Txt_BuildingListMenu_AddHouseLine_2, (void *)s_Txt_BuildingListMenu_AddHouseLine_3, (void *)s_Txt_BuildingListMenu_AddHouseLine_4,
-    (void *)s_Txt_BuildingListMenu_AddHouseLine_5,
+const char *data_0217b1b8[] = {
+    s_Txt_BuildingListMenu_AddHouseLine_2, s_Txt_BuildingListMenu_AddHouseLine_3,
+    s_Txt_BuildingListMenu_AddHouseLine_4, s_Txt_BuildingListMenu_AddHouseLine_5,
 };
-void *data_0217b1c8[] = {
-    (void *)s_Txt_BuildingListMenu_AddHouseLine_6, (void *)s_Txt_BuildingListMenu_AddHouseLine_7, NULL,
-    NULL,
+const char *data_0217b1c8[] = {
+    s_Txt_BuildingListMenu_AddHouseLine_6, s_Txt_BuildingListMenu_AddHouseLine_7,
+                                     NULL,                                  NULL,
 };
 void *vtbl_BuildingListMenu[] = {
     (void *)BuildingListMenu_Dtor, (void *)BuildingListMenu_DeletingDtor, (void *)TextListMenu_Update,

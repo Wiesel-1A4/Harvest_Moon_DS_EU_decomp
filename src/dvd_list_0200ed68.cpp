@@ -9,6 +9,7 @@
 #include "game/npc.h"
 #include "game/U16Buf.h"
 #include "game/FieldScene.h"
+#include "game/data_table.h"
 
 typedef Array<u8, 0xF00> ByteArrayF00;
 
@@ -974,9 +975,9 @@ void Vt02174c8c_DeletingDtor(void);
 void SizeBase_VDtor(void);
 void SizeBase_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 s_DvdList_CollectEntries_0[] = {
-    0x00340012, 0x00500044, 0x00900077, 0x00c900bf, 0x00fb00d6, 0x01480120, 0x01680154, 0x019e018d,
-    0x019e019e,
+extern const u16 s_DvdList_CollectEntries_0[] = {
+     18,  52,  68,  80, 119, 144, 191, 201, 214, 251, 288, 328, 340, 360, 397, 414,
+    414, 414,
 };
 extern const u16 s_DvdList_CollectCategories_0[] = {
     0x0000,
@@ -986,9 +987,10 @@ extern const u16 data_021487a2[] = {
     0x00b7, 0x00b7, 0x00c4, 0x00c4, 0x00e9, 0x00e9, 0x010e, 0x010e, 0x0136, 0x0136, 0x0142, 0x0142,
     0x0156, 0x0156, 0x017b, 0x017b, 0x018c, 0x018c, 0x0204, 0x0204, 0x027c, 0x027c, 0x02f4,
 };
-extern const u32 s_DvdList_Update_0[] = {
-    0x08030c07, 0x120f0409, 0x0e0d0202, 0x10020405, 0x00001101,
-};
+extern const U8Table<20> s_DvdList_Update_0 = { {
+     7, 12,  3,  8,  9,  4, 15, 18,  2,  2, 13, 14,  5,  4,  2, 16,
+     1, 17,  0,  0,
+} };
 u32 data_02175e34[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
 };

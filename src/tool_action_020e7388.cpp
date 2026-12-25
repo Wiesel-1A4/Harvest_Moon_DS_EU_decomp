@@ -4,6 +4,7 @@
 
 #include "game/GameData.h"
 #include "game/ToolUseState.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -324,15 +325,15 @@ void WateringCan_ClampWater(void) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_WateringCanSize[] = {
-    0x5a3c2d1e, 0xffffff96,
-};
-extern const u32 s_WaterWidth[] = {
-    0x03030301, 0x00150d05,
-};
-extern const u32 s_WaterDepth[] = {
-    0x03020101, 0x000c0603,
-};
+extern const U8Table<8> s_WateringCanSize = { {
+     30,  45,  60,  90, 150, 255, 255, 255,
+} };
+extern const U8Table<8> s_WaterWidth = { {
+     1,  3,  3,  3,  5, 13, 21,  0,
+} };
+extern const U8Table<8> s_WaterDepth = { {
+     1,  1,  2,  3,  3,  6, 12,  0,
+} };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

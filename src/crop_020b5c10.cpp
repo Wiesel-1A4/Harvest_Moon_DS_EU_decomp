@@ -1,4 +1,5 @@
 #include "game/map_tile.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -42,22 +43,16 @@ extern "C" {
 extern const u32 g_FieldMapIds[] = {
     0x06030201, 0x312f0907, 0x00003332,
 };
-extern const u32 s_SoilOfFieldMap[] = {
-    0x04020300, 0x00050101, 0x00000000,
-};
-extern const u32 s_SoilDays_Crops[] = {
-    0x0101ff00, 0x0000fe01,
-};
-extern const u32 s_SoilDays_Trees[] = {
-    0x0101ff00, 0x0000fe01, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const U8Table<12> s_SoilOfFieldMap = { {
+    0, 3, 2, 4, 1, 1, 5, 0, 0, 0, 0, 0,
+} };
+extern const S8Table<8> s_SoilDays_Crops = { {
+     0, -1,  1,  1,  1, -2,  0,  0,
+} };
+extern const S8Table<8> s_SoilDays_Trees = { {
+     0, -1,  1,  1,  1, -2,  0,  0,
+} };
+extern const MenuTemplates s_MenuTemplates_021543a4 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

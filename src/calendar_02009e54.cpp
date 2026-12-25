@@ -69,8 +69,8 @@ void *DayStamp_DeletingDtor(void *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u16 s_WeddingCandidates[] = {
-    0x0002, 0x0003, 0x0004, 0x0007, 0x000e, 0x002d, 0x0033, 0x0032, 0x0031,
+extern const s16 s_WeddingCandidates[] = {
+     2,  3,  4,  7, 14, 45, 51, 50, 49,
 };
 extern const u16 s_FestivalDays[] = {
     0x0100, 0x0e00, 0x1200, 0x1600, 0x0101, 0x0701, 0x1401, 0x1801, 0x0902, 0x1502, 0x1e02, 0x0e03,

@@ -466,15 +466,13 @@ extern char s_Txt_EmitVtables_17[];
 u32 data_0217aedc[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *s_ListMenuBase_AddGraphicIcon_0[] = {
-    (void *)s_Txt_EmitVtables_0, (void *)s_Txt_EmitVtables_1, (void *)s_Txt_EmitVtables_2,
-    (void *)s_Txt_EmitVtables_3, (void *)s_Txt_EmitVtables_4, (void *)s_Txt_EmitVtables_5,
-    (void *)s_Txt_EmitVtables_6, (void *)s_Txt_EmitVtables_7, (void *)s_Txt_EmitVtables_8,
-    (void *)s_Txt_EmitVtables_9, (void *)s_Txt_EmitVtables_10, (void *)s_Txt_EmitVtables_3,
-    (void *)s_Txt_EmitVtables_11, (void *)s_Txt_EmitVtables_12, (void *)s_Txt_EmitVtables_13,
-    (void *)s_Txt_EmitVtables_14, (void *)s_Txt_EmitVtables_11, (void *)s_Txt_EmitVtables_15,
-    (void *)s_Txt_EmitVtables_16, (void *)s_Txt_EmitVtables_17, NULL,
-    NULL,
+const char *s_ListMenuBase_AddGraphicIcon_0[] = {
+     s_Txt_EmitVtables_0,  s_Txt_EmitVtables_1,  s_Txt_EmitVtables_2,  s_Txt_EmitVtables_3,
+     s_Txt_EmitVtables_4,  s_Txt_EmitVtables_5,  s_Txt_EmitVtables_6,  s_Txt_EmitVtables_7,
+     s_Txt_EmitVtables_8,  s_Txt_EmitVtables_9, s_Txt_EmitVtables_10,  s_Txt_EmitVtables_3,
+    s_Txt_EmitVtables_11, s_Txt_EmitVtables_12, s_Txt_EmitVtables_13, s_Txt_EmitVtables_14,
+    s_Txt_EmitVtables_11, s_Txt_EmitVtables_15, s_Txt_EmitVtables_16, s_Txt_EmitVtables_17,
+                    NULL,                 NULL,
 };
 void *vtbl_ListMenuBase[] = {
     (void *)ListMenuBase_Dtor, (void *)ListMenuBase_DeletingDtor, (void *)ListMenuBase_Update,

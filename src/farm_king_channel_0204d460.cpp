@@ -1,5 +1,6 @@
 #include "game/UiScreen.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -94,21 +95,11 @@ void *vtbl_FarmKingChannel[] = {
     (void *)ConsMsg_DeletingDtor, NULL, NULL,
     (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
 };
-u32 s_Txt_FarmKingChannel_Construct_FR[] = {
-    0x20654c22, 0x20696f72, 0x6c206564, 0x65662061, 0x22656d72, 0x00000005,
-};
-u32 s_Txt_FarmKingChannel_Construct_DE[] = {
-    0x6ecc4b22, 0x64206769, 0x42207365, 0x72657561, 0x666f686e, 0x00052273,
-};
-u32 s_Txt_FarmKingChannel_Construct_IT[] = {
-    0x206c4922, 0x64206572, 0x616c6c65, 0x74616620, 0x69726f74, 0x00052261,
-};
-u32 s_Txt_FarmKingChannel_Construct_ES[] = {
-    0x206c4522, 0x20796572, 0x6c206564, 0x72672061, 0x616a6e61, 0x00000522,
-};
-u32 s_Txt_FarmKingChannel_Construct_EN[] = {
-    0x65685422, 0x72614620, 0x694b206d, 0x0522676e, 0x00000000,
-};
+CharTable<24> s_Txt_FarmKingChannel_Construct_FR = { "\"Le roi de la ferme\"\x05\0\0" };
+CharTable<24> s_Txt_FarmKingChannel_Construct_DE = { "\"K\xccnig des Bauernhofs\"\x05" };
+CharTable<24> s_Txt_FarmKingChannel_Construct_IT = { "\"Il re della fattoria\"\x05" };
+CharTable<24> s_Txt_FarmKingChannel_Construct_ES = { "\"El rey de la granja\"\x05\0" };
+CharTable<20> s_Txt_FarmKingChannel_Construct_EN = { "\"The Farm King\"\x05\0\0\0" };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

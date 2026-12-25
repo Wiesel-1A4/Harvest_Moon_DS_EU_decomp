@@ -103,40 +103,41 @@ extern char s_Path_ScriptRunner_BaseDtor_5[];
 u32 s_ScriptRunner_CallNative_1[] = {
     0xffff0000, 0x00000002,
 };
-u32 s_IsFarmAnimal_2[] = {
-    0x00000052, 0x00000000,
+int s_IsFarmAnimal_2[] = {
+    82,  0,
 };
-u32 s_IsVillager_2[] = {
-    0x00000033,
+int s_IsVillager_2 = 51;
+int s_IsStatusEntity_2 = 83;
+int s_IsVillager_3[] = {
+      1,  83, 166,
 };
-u32 s_IsStatusEntity_2[] = {
-    0x00000053,
+int s_IsFarmAnimal_3 = 55;
+int s_IsStatusEntity_3[] = {
+    174,   4,
 };
-u32 s_IsVillager_3[] = {
-    0x00000001, 0x00000053, 0x000000a6,
-};
-u32 s_IsFarmAnimal_3[] = {
-    0x00000037,
-};
-u32 s_IsStatusEntity_3[] = {
-    0x000000ae, 0x00000004,
-};
-void *tbl_ScriptFileByLang[] = {
-    (void *)s_Path_ScriptRunner_BaseDtor_0, (void *)s_Path_ScriptRunner_BaseDtor_1, (void *)s_Path_ScriptRunner_BaseDtor_2,
-    (void *)s_Path_ScriptRunner_BaseDtor_3, (void *)s_Path_ScriptRunner_BaseDtor_4, (void *)s_Path_ScriptRunner_BaseDtor_5,
-    NULL, NULL, NULL,
-    (void *)HeapArrayChar_Dtor, (void *)HeapArrayChar_DeletingDtor, (void *)HeapArrayChar_Begin,
-    (void *)HeapArrayChar_BeginConst, (void *)HeapArrayChar_End, (void *)HeapArrayChar_EndConst,
-    (void *)HeapArrayChar_Size, (void *)HeapArrayChar_At, (void *)HeapArrayChar_AtConst,
-    (void *)HeapArrayChar_Offset, NULL, NULL,
-    (void *)IArrayChar_Dtor, (void *)IArrayChar_DeletingDtor, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    (void *)DayStamp_Dtor, (void *)DayStamp_DeletingDtor, NULL,
-    NULL, (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev,
-    NULL, NULL, NULL,
-    NULL,
+const char *tbl_ScriptFileByLang[] = {
+               s_Path_ScriptRunner_BaseDtor_0,            s_Path_ScriptRunner_BaseDtor_1,
+               s_Path_ScriptRunner_BaseDtor_2,            s_Path_ScriptRunner_BaseDtor_3,
+               s_Path_ScriptRunner_BaseDtor_4,            s_Path_ScriptRunner_BaseDtor_5,
+                                         NULL,                                      NULL,
+                                         NULL,          (const char *)HeapArrayChar_Dtor,
+     (const char *)HeapArrayChar_DeletingDtor,         (const char *)HeapArrayChar_Begin,
+       (const char *)HeapArrayChar_BeginConst,           (const char *)HeapArrayChar_End,
+         (const char *)HeapArrayChar_EndConst,          (const char *)HeapArrayChar_Size,
+               (const char *)HeapArrayChar_At,       (const char *)HeapArrayChar_AtConst,
+           (const char *)HeapArrayChar_Offset,                                      NULL,
+                                         NULL,             (const char *)IArrayChar_Dtor,
+        (const char *)IArrayChar_DeletingDtor,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,               (const char *)DayStamp_Dtor,
+          (const char *)DayStamp_DeletingDtor,                                      NULL,
+                                         NULL, (const char *)_ZN2vt15PureVirtualBaseD1Ev,
+    (const char *)_ZN2vt15PureVirtualBaseD0Ev,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,
 };
 void *vtbl_ScriptRunner[] = {
     (void *)ScriptRunner_Dtor, (void *)ScriptRunner_DeletingDtor, (void *)_ZN8ScriptVM3RunEv,

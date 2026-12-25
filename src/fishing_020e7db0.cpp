@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 #include "game/GameData.h"
 #include "game/Fishing.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -243,88 +244,83 @@ int Fishing_Resolve(Fishing *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_FatigueByKind[] = {
-    0x03020101, 0x020a0504, 0xfefbff0a, 0x01010201, 0x000001ff,
+extern const S8Table<20> s_FatigueByKind = { {
+     1,  1,  2,  3,  4,  5, 10,  2, 10, -1, -5, -2,  1,  2,  1,  1,
+    -1,  1,  0,  0,
+} };
+extern const U8Table<2> s_FishHookTime_LowerRiver = { {
+     90, 180,
+} };
+extern const U8Table<2> s_FishHookTime_Pier = { {
+     60, 150,
+} };
+extern const U8Table<2> s_FishHookTime_MountainPool = { {
+     60, 150,
+} };
+extern const U8Table<2> s_FishHookTime_GoddessSpring = { {
+     90, 180,
+} };
+extern const U8Table<2> s_FishHookTime_UpperRiver = { {
+     60, 150,
+} };
+extern const U8Table<2> s_FishHookTime_Pond = { {
+     90, 180,
+} };
+extern const U8Table<2> s_FishHookTime_Sea = { {
+    120, 180,
+} };
+extern const U8Table<2> s_FishHookTime_HotSpring = { {
+     60, 150,
+} };
+extern const FishRates s_FishRates_LowerRiver[] = {
+    { 10, 0, 20, 70, 0 },
 };
-extern const u16 s_FishHookTime_LowerRiver[] = {
-    0xb45a,
+extern const FishRates s_FishRates_GoddessSpring[] = {
+    { 20, 0, 5, 75, 0 },
 };
-extern const u16 s_FishHookTime_Pier[] = {
-    0x963c,
+extern const FishRates s_FishRates_UpperRiver[] = {
+    { 10, 0, 10, 80, 0 },
 };
-extern const u16 s_FishHookTime_MountainPool[] = {
-    0x963c,
+extern const FishRates s_FishRates_Pond[] = {
+    { 10, 0, 5, 84, 1 },
 };
-extern const u16 s_FishHookTime_GoddessSpring[] = {
-    0xb45a,
+extern const FishRates s_FishRates_Sea[] = {
+    { 2, 10, 25, 60, 3 },
 };
-extern const u16 s_FishHookTime_UpperRiver[] = {
-    0x963c,
+extern const FishRates s_FishRates_Pier[] = {
+    { 10, 0, 10, 77, 3 },
 };
-extern const u16 s_FishHookTime_Pond[] = {
-    0xb45a,
+extern const FishRates s_FishRates_HotSpring[] = {
+    { 97, 0, 0, 0, 3 },
 };
-extern const u16 s_FishHookTime_Sea[] = {
-    0xb478,
+extern const FishRates s_FishRates_MountainPool[] = {
+    { 9, 0, 0, 90, 1 },
 };
-extern const u16 s_FishHookTime_HotSpring[] = {
-    0x963c,
+extern const u16 s_FishWait_GoddessSpring[] = {
+    180, 300, 180, 240,
 };
-extern const u32 s_FishRates_LowerRiver[] = {
-    0x0461400a,
+extern const u16 s_FishWait_Pond[] = {
+    180, 300, 180, 240,
 };
-extern const u32 s_FishRates_GoddessSpring[] = {
-    0x04b05014,
+extern const u16 s_FishWait_Sea[] = {
+    180, 240, 120, 240,
 };
-extern const u32 s_FishRates_UpperRiver[] = {
-    0x0500a00a,
+extern const u16 s_FishWait_Pier[] = {
+    180, 240, 120, 240,
 };
-extern const u32 s_FishRates_Pond[] = {
-    0x1540500a,
+extern const u16 s_FishWait_HotSpring[] = {
+    600, 600, 600, 600,
 };
-extern const u32 s_FishRates_Sea[] = {
-    0x33c19a02,
+extern const u16 s_FishWait_MountainPool[] = {
+    180, 240, 120, 240,
 };
-extern const u32 s_FishRates_Pier[] = {
-    0x34d0a00a,
+extern const u16 s_FishWait_UpperRiver[] = {
+    180, 300, 180, 240,
 };
-extern const u32 s_FishRates_HotSpring[] = {
-    0x30000061,
+extern const u16 s_FishWait_LowerRiver[] = {
+    240, 360, 240, 300,
 };
-extern const u32 s_FishRates_MountainPool[] = {
-    0x15a00009,
-};
-extern const u32 s_FishWait_GoddessSpring[] = {
-    0x012c00b4, 0x00f000b4,
-};
-extern const u32 s_FishWait_Pond[] = {
-    0x012c00b4, 0x00f000b4,
-};
-extern const u32 s_FishWait_Sea[] = {
-    0x00f000b4, 0x00f00078,
-};
-extern const u32 s_FishWait_Pier[] = {
-    0x00f000b4, 0x00f00078,
-};
-extern const u32 s_FishWait_HotSpring[] = {
-    0x02580258, 0x02580258,
-};
-extern const u32 s_FishWait_MountainPool[] = {
-    0x00f000b4, 0x00f00078,
-};
-extern const u32 s_FishWait_UpperRiver[] = {
-    0x012c00b4, 0x00f000b4,
-};
-extern const u32 s_FishWait_LowerRiver[] = {
-    0x016800f0, 0x012c00f0, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const MenuTemplates s_MenuTemplates_021559d0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
 u32 g_Fishing_UpdateCast_0[1];
 #pragma explicit_zero_data reset
 }  // extern "C"

@@ -13,6 +13,7 @@
 #include "game/AnimalRef.h"
 #include "game/GameClock.h"
 #include "game/Player.h"
+#include "game/data_table.h"
 
 /* Entity status accessor built on the stack by SpriteRef_Init (see game/ListMenu.h SpriteRef). */
 class SpriteRefData {
@@ -1520,31 +1521,45 @@ int Newspaper_CountNew(void) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_LetterCandidates[] = {
-    0x00030002, 0x000e0004, 0x00270007,
+extern const u16 s_LetterCandidates[] = {
+     2,  3,  4, 14,  7, 39,
 };
-extern const u32 s_LetterMaterials[] = {
-    0x00240025, 0x00230026, 0x00310032, 0x0033002d, 0x0100018d, 0x0100018e, 0x0100018f,
+extern const Item s_LetterMaterials[] = {
+    { 0x025, 36, 0 },
+    { 0x026, 35, 0 },
+    { 0x032, 49, 0 },
+    { 0x02D, 51, 0 },
+    { 0x18D,  0, 1 },
+    { 0x18E,  0, 1 },
+    { 0x18F,  0, 1 },
 };
 extern const u16 s_Letter_CheckDaily_0[] = {
-    0x00f2, 0x00f4, 0x00f6, 0x00f5, 0x00f3,
+    242, 244, 246, 245, 243,
 };
 extern const u16 s_Letter_CheckDaily_1[] = {
-    0x00fc, 0x0102, 0x00ff, 0x0172, 0x0176, 0x016c, 0x016f, 0x0166, 0x0169, 0x002e, 0x002b,
+    252, 258, 255, 370, 374, 364, 367, 358, 361,  46,  43,
 };
 extern const u16 s_Letter_CheckDaily_2[] = {
-    0x0120, 0x0122, 0x0124, 0x0123, 0x0121,
+    288, 290, 292, 291, 289,
 };
 extern const u16 s_LetterNpcEvents[] = {
     0x0027,
 };
-extern const u32 s_Letter_Receive_0[] = {
-    0x00250019, 0x00240016, 0x00260018, 0x0023001a, 0x002d0017, 0x0033001b, 0x0032001c, 0x0031001d,
-    0x0000001e,
+extern const EventVarRef s_Letter_Receive_0[] = {
+    { 0x19, 37 },
+    { 0x16, 36 },
+    { 0x18, 38 },
+    { 0x1A, 35 },
+    { 0x17, 45 },
+    { 0x1B, 51 },
+    { 0x1C, 50 },
+    { 0x1D, 49 },
+    { 0x1E,  0 },
 };
-extern const u32 s_Letter_CheckDaily_3[] = {
-    0x04030201, 0x08070605, 0x0c0b0a09, 0x140f0e0d, 0x28231e19, 0x3c37322d, 0x0000004b,
-};
+extern const U8Table<28> s_Letter_CheckDaily_3 = { {
+     1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 20,
+    25, 30, 35, 40, 45, 50, 55, 60, 75,  0,  0,  0,
+} };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

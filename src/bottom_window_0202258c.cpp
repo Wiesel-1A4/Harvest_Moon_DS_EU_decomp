@@ -2111,10 +2111,10 @@ extern const u16 data_02149e04[] = {
     0x0ff3,
 };
 extern const u16 s_BottomWindow_ClearInner_0[] = {
-    0x0001,
+    1,
 };
-extern const u32 s_WindowMode_DefaultVfunc14_0[] = {
-    0x00000000,
+extern const u16 s_WindowMode_DefaultVfunc14_0[] = {
+    0, 0,
 };
 extern void *const s_WindowFrameTemplates[] = {
     (void *)s_WindowMode3Base_DeletingDtor_5, (void *)s_WindowMode3Base_DeletingDtor_7, (void *)s_WindowMode3Base_DeletingDtor_0,

@@ -67,6 +67,7 @@ void __cxa_vec_ctor(void *arr, unsigned int n, unsigned int size, void *ctor, vo
 #include "game/TextPrinter.h"
 #include "game/item.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 int Recipe_GetUtensil(int recipe);
 extern "C" const char *Item_GetNameStr(const Item &item);
@@ -870,51 +871,67 @@ extern char s_Txt_RecipeScreen_DeletingDtor_26[];
 extern char s_Txt_RecipeScreen_DeletingDtor_27[];
 extern char s_Txt_RecipeScreen_DeletingDtor_28[];
 #pragma explicit_zero_data on
-extern const u32 s_RecipeScreen_Update_0[] = {
-    0x00000014, 0x00000015, 0x00000016, 0x00000017, 0x00000018, 0x00000019,
+extern const U8Table<24> s_RecipeScreen_Update_0 = { {
+    20,  0,  0,  0, 21,  0,  0,  0, 22,  0,  0,  0, 23,  0,  0,  0,
+    24,  0,  0,  0, 25,  0,  0,  0,
+} };
+extern const int s_RecipeScreen_GetSlotItem_0[] = {
+    195, 197, 196, 194, 198,  -1,
 };
-extern const u32 s_RecipeScreen_GetSlotItem_0[] = {
-    0x000000c3, 0x000000c5, 0x000000c4, 0x000000c2, 0x000000c6, 0xffffffff,
+extern const RecipeSlotPos s_RecipeScreen_SlotAtPoint_0[] = {
+    {  52, 164 },
+    {  52, 164 },
+    {  52, 164 },
+    {  76, 164 },
+    { 100, 164 },
+    { 124, 164 },
+    { 148, 164 },
+    { 172, 164 },
+    { 196, 164 },
+    { 220, 164 },
+    {  32,  24 },
+    {  24,  24 },
+    { 164,  92 },
+    {  52,  16 },
+    {   8,  16 },
+    {  16, 168 },
+    {  96,  56 },
+    {   4,   4 },
 };
-extern const u32 s_RecipeScreen_SlotAtPoint_0[] = {
-    0x00a40034, 0x00a40034, 0x00a40034, 0x00a4004c, 0x00a40064, 0x00a4007c, 0x00a40094, 0x00a400ac,
-    0x00a400c4, 0x00a400dc, 0x00180020, 0x00180018, 0x005c00a4, 0x00100034, 0x00100008, 0x00a80010,
-    0x00380060, 0x00040004,
-};
-extern const u32 s_RecipeScreen_InitScreen_0[] = {
-    0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const U8Table<4> s_RecipeScreen_InitScreen_0 = { {
+    0, 0, 0, 0,
+} };
+extern const MenuTemplates s_MenuTemplates_0214b09c = { { { 0, 4 }, { 0, 2 }, { 0, 3 } }, { { 2 }, { 6 }, { 5 }, { 4 }, { 3 } } };
 u32 data_0217bd64[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *s_RecipeScreen_Redraw_FR[] = {
-    (void *)s_Txt_RecipeScreen_DeletingDtor_0, (void *)s_Txt_RecipeScreen_DeletingDtor_1, (void *)s_Txt_RecipeScreen_DeletingDtor_2,
-    (void *)s_Txt_RecipeScreen_DeletingDtor_3, (void *)s_Txt_RecipeScreen_DeletingDtor_4, (void *)s_Txt_RecipeScreen_DeletingDtor_5,
+const char *s_RecipeScreen_Redraw_FR[] = {
+    s_Txt_RecipeScreen_DeletingDtor_0, s_Txt_RecipeScreen_DeletingDtor_1,
+    s_Txt_RecipeScreen_DeletingDtor_2, s_Txt_RecipeScreen_DeletingDtor_3,
+    s_Txt_RecipeScreen_DeletingDtor_4, s_Txt_RecipeScreen_DeletingDtor_5,
 };
-void *s_RecipeScreen_Redraw_DE[] = {
-    (void *)s_Txt_RecipeScreen_DeletingDtor_6, (void *)s_Txt_RecipeScreen_DeletingDtor_7, (void *)s_Txt_RecipeScreen_DeletingDtor_8,
-    (void *)s_Txt_RecipeScreen_DeletingDtor_9, (void *)s_Txt_RecipeScreen_DeletingDtor_10, (void *)s_Txt_RecipeScreen_DeletingDtor_11,
+const char *s_RecipeScreen_Redraw_DE[] = {
+     s_Txt_RecipeScreen_DeletingDtor_6,  s_Txt_RecipeScreen_DeletingDtor_7,
+     s_Txt_RecipeScreen_DeletingDtor_8,  s_Txt_RecipeScreen_DeletingDtor_9,
+    s_Txt_RecipeScreen_DeletingDtor_10, s_Txt_RecipeScreen_DeletingDtor_11,
 };
-void *s_RecipeScreen_Redraw_IT[] = {
-    (void *)s_Txt_RecipeScreen_DeletingDtor_12, (void *)s_Txt_RecipeScreen_DeletingDtor_13, (void *)s_Txt_RecipeScreen_DeletingDtor_14,
-    (void *)s_Txt_RecipeScreen_DeletingDtor_15, (void *)s_Txt_RecipeScreen_DeletingDtor_16, (void *)s_Txt_RecipeScreen_DeletingDtor_17,
+const char *s_RecipeScreen_Redraw_IT[] = {
+    s_Txt_RecipeScreen_DeletingDtor_12, s_Txt_RecipeScreen_DeletingDtor_13,
+    s_Txt_RecipeScreen_DeletingDtor_14, s_Txt_RecipeScreen_DeletingDtor_15,
+    s_Txt_RecipeScreen_DeletingDtor_16, s_Txt_RecipeScreen_DeletingDtor_17,
 };
-void *s_RecipeScreen_Redraw_ES[] = {
-    (void *)s_Txt_RecipeScreen_DeletingDtor_18, (void *)s_Txt_RecipeScreen_DeletingDtor_19, (void *)s_Txt_RecipeScreen_DeletingDtor_20,
-    (void *)s_Txt_RecipeScreen_DeletingDtor_21, (void *)s_Txt_RecipeScreen_DeletingDtor_22, (void *)s_Txt_RecipeScreen_DeletingDtor_23,
+const char *s_RecipeScreen_Redraw_ES[] = {
+    s_Txt_RecipeScreen_DeletingDtor_18, s_Txt_RecipeScreen_DeletingDtor_19,
+    s_Txt_RecipeScreen_DeletingDtor_20, s_Txt_RecipeScreen_DeletingDtor_21,
+    s_Txt_RecipeScreen_DeletingDtor_22, s_Txt_RecipeScreen_DeletingDtor_23,
 };
-void *s_RecipeScreen_Redraw_EN[] = {
-    (void *)s_Txt_RecipeScreen_DeletingDtor_24, (void *)s_Txt_RecipeScreen_DeletingDtor_25, (void *)s_Txt_RecipeScreen_DeletingDtor_26,
-    (void *)s_Txt_RecipeScreen_DeletingDtor_15, (void *)s_Txt_RecipeScreen_DeletingDtor_27, (void *)s_Txt_RecipeScreen_DeletingDtor_28,
-    NULL, NULL, (void *)TouchRect_Dtor,
-    (void *)TouchRect_DeletingDtor, NULL, NULL,
+const char *s_RecipeScreen_Redraw_EN[] = {
+      s_Txt_RecipeScreen_DeletingDtor_24,   s_Txt_RecipeScreen_DeletingDtor_25,
+      s_Txt_RecipeScreen_DeletingDtor_26,   s_Txt_RecipeScreen_DeletingDtor_15,
+      s_Txt_RecipeScreen_DeletingDtor_27,   s_Txt_RecipeScreen_DeletingDtor_28,
+                                    NULL,                                 NULL,
+            (const char *)TouchRect_Dtor, (const char *)TouchRect_DeletingDtor,
+                                    NULL,                                 NULL,
 };
 void *vtbl_RecipeScreen[] = {
     (void *)RecipeScreen_Dtor, (void *)RecipeScreen_DeletingDtor, (void *)RecipeScreen_Update,

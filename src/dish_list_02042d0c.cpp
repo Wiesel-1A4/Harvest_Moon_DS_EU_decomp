@@ -219,26 +219,26 @@ extern char s_Txt_DishListMenu_DrawTitle_23[];
 u32 data_0217ee20[] = {
     0xffff0000, 0x00000004, 0x00000000, 0x00000002,
 };
-void *s_DishListMenu_DrawTitle_FR[] = {
-    (void *)s_Txt_DishListMenu_DrawTitle_0, (void *)s_Txt_DishListMenu_DrawTitle_1, (void *)s_Txt_DishListMenu_DrawTitle_2,
-    (void *)s_Txt_DishListMenu_DrawTitle_3, (void *)s_Txt_DishListMenu_DrawTitle_4,
+const char *s_DishListMenu_DrawTitle_FR[] = {
+    s_Txt_DishListMenu_DrawTitle_0, s_Txt_DishListMenu_DrawTitle_1, s_Txt_DishListMenu_DrawTitle_2,
+    s_Txt_DishListMenu_DrawTitle_3, s_Txt_DishListMenu_DrawTitle_4,
 };
-void *s_DishListMenu_DrawTitle_DE[] = {
-    (void *)s_Txt_DishListMenu_DrawTitle_5, (void *)s_Txt_DishListMenu_DrawTitle_6, (void *)s_Txt_DishListMenu_DrawTitle_7,
-    (void *)s_Txt_DishListMenu_DrawTitle_8, (void *)s_Txt_DishListMenu_DrawTitle_9,
+const char *s_DishListMenu_DrawTitle_DE[] = {
+    s_Txt_DishListMenu_DrawTitle_5, s_Txt_DishListMenu_DrawTitle_6, s_Txt_DishListMenu_DrawTitle_7,
+    s_Txt_DishListMenu_DrawTitle_8, s_Txt_DishListMenu_DrawTitle_9,
 };
-void *s_DishListMenu_DrawTitle_IT[] = {
-    (void *)s_Txt_DishListMenu_DrawTitle_10, (void *)s_Txt_DishListMenu_DrawTitle_11, (void *)s_Txt_DishListMenu_DrawTitle_12,
-    (void *)s_Txt_DishListMenu_DrawTitle_13, (void *)s_Txt_DishListMenu_DrawTitle_14,
+const char *s_DishListMenu_DrawTitle_IT[] = {
+    s_Txt_DishListMenu_DrawTitle_10, s_Txt_DishListMenu_DrawTitle_11, s_Txt_DishListMenu_DrawTitle_12,
+    s_Txt_DishListMenu_DrawTitle_13, s_Txt_DishListMenu_DrawTitle_14,
 };
-void *s_DishListMenu_DrawTitle_ES[] = {
-    (void *)s_Txt_DishListMenu_DrawTitle_15, (void *)s_Txt_DishListMenu_DrawTitle_16, (void *)s_Txt_DishListMenu_DrawTitle_17,
-    (void *)s_Txt_DishListMenu_DrawTitle_18, (void *)s_Txt_DishListMenu_DrawTitle_19,
+const char *s_DishListMenu_DrawTitle_ES[] = {
+    s_Txt_DishListMenu_DrawTitle_15, s_Txt_DishListMenu_DrawTitle_16, s_Txt_DishListMenu_DrawTitle_17,
+    s_Txt_DishListMenu_DrawTitle_18, s_Txt_DishListMenu_DrawTitle_19,
 };
-void *s_DishListMenu_DrawTitle_EN[] = {
-    (void *)s_Txt_DishListMenu_DrawTitle_20, (void *)s_Txt_DishListMenu_DrawTitle_21, (void *)s_Txt_DishListMenu_DrawTitle_22,
-    (void *)s_Txt_DishListMenu_DrawTitle_13, (void *)s_Txt_DishListMenu_DrawTitle_23, NULL,
-    NULL,
+const char *s_DishListMenu_DrawTitle_EN[] = {
+    s_Txt_DishListMenu_DrawTitle_20, s_Txt_DishListMenu_DrawTitle_21, s_Txt_DishListMenu_DrawTitle_22,
+    s_Txt_DishListMenu_DrawTitle_13, s_Txt_DishListMenu_DrawTitle_23,                            NULL,
+                               NULL,
 };
 void *vtbl_DishListMenu[] = {
     (void *)DishListMenu_Dtor, (void *)DishListMenu_DeletingDtor, (void *)DishListMenu_Update,

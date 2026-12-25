@@ -5,6 +5,7 @@
 #include "game/GameData.h"
 #include "game/GameClock.h"
 #include "game/npc.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -2369,13 +2370,8 @@ void _ZN2vt15PureVirtualBaseD0Ev(void);
 void _ZN6BitRefD1Ev(void);
 void _ZN6BitRefD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 s_CharBirthdays[] = {
-    0x01532205, 0x13451c52, 0x0a572c5c, 0x28173969, 0x1b620b08, 0x2a02753a, 0x5864643c, 0x21275a2f,
-    0x4a2e203f, 0x23336d0f, 0x075f4e56, 0x3b003d36, 0x33657673, 0x0e271929, 0x5c2f044b, 0x6c514240,
-    0x614d3623, 0x453d5d02, 0x161d6f34, 0x6d685706, 0x381a6430, 0x62263c22, 0x1b743712, 0x3f082d53,
-    0x70206a48, 0x63496017, 0x543a3203, 0x134c6b5b, 0x390b4f5a, 0x7555435f, 0x0c1f6e66, 0x25141009,
-    0x58463e2b, 0x00415e52,
-};
+extern const CharTable<136> s_CharBirthdays = { "\x05\"S\x01R\x1c" "E\x13\\,W\ni9\x17(\x08\x0b" "b\x1b:u\x02*<ddX/Z'!? .J\x0fm3#VN_\x07" "6=\0"
+        ";sve3)\x19'\x0eK\x04/\\@BQl#6Ma\x02]=E4o\x1d\x16\x06Whm0d\x1a" "8\"<&b\x12" "7t\x1bS-\x08?Hj p\x17`Ic\x03" "2:T[kL\x13ZO\x0b" "9_CUufn\x1f\x0c\t\x10\x14%+>FXR^A" };
 void *data_02188bb4[] = {
     (void *)0xffff0000, NULL, NULL,
     NULL, (void *)DayStamp_Dtor, (void *)DayStamp_DeletingDtor,

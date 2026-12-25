@@ -7,6 +7,7 @@
 #include "game/MinMax.h"
 #include "game/SaveStream.h"
 #include "game/inventory.h"
+#include "game/data_table.h"
 
 /* New-game defaults (s_NewGameData, .rodata of this file). */
 struct HPair {
@@ -2272,49 +2273,27 @@ void ArrayItemx256_DeletingDtor(void);
 void ArrayItem30_Dtor(void);
 void ArrayItem30_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 s_Txt_FishRecord_Add_0[] = {
-    0x000000ff,
+extern const U8Table<4> s_Txt_FishRecord_Add_0 = { {
+    255,   0,   0,   0,
+} };
+extern const u32 s_FishCountMax = 0x3B9ACA00;
+extern const CharTable<8> s_FishGiantSizes = { "\0"
+        "\x96" "dxP\x9b" "2" };
+extern const NewGameData s_NewGameData = {
+    { 0, 100, 100, 0, 500, 0, { 65535, 255 }, { 65535, 255 }, { 65535, 255 }, 0xFFFFFFFF, 0, 100, { 0, 0 } },
+    { { 0x004, 0, 1 }, { 0x000, 0, 1 }, { 0x003, 0, 1 }, { 0x002, 0, 1 }, { 0x005, 0, 1 }, { 0x0C7, 0, 2 }, { 0x12F, 0, 1 }, { 0x126, 0, 1 } },
+    { { 256, 192 }, { 404, 532 }, { 792, 264 }, { 1234, 188 }, { 292, 138 }, { 976, 246 }, { 538, 190 }, { 538, 270 }, { 266, 216 } },
 };
-extern const u32 s_FishCountMax[] = {
-    0x3b9aca00,
-};
-extern const u32 s_FishGiantSizes[] = {
-    0x78649600, 0x00329b50,
-};
-extern const u32 s_NewGameData[] = {
-    0x00646400, 0x000001f4, 0x00000000, 0x00ffffff, 0x00ffffff, 0x00ffffff, 0xffffffff, 0x00006400,
-    0x01000004, 0x01000000, 0x01000003, 0x01000002, 0x01000005, 0x020000c7, 0x0100012f, 0x01000126,
-    0x00c00100, 0x02140194, 0x01080318, 0x00bc04d2, 0x008a0124, 0x00f603d0, 0x00be021a, 0x010e021a,
-    0x00d8010a,
-};
-u32 s_GameVarU32Of_C0_Max[] = {
-    0x3b9aca00,
-};
-u32 s_GameVarU32Of_C0_Min[] = {
-    0x00000000,
-};
-u32 s_GameVarU8_Max[] = {
-    0x000000ff,
-};
-u32 s_GameVarU8_Min[] = {
-    0x00000000,
-};
-u32 s_GameVarS16_Max[] = {
-    0x00007fff,
-};
-u32 s_GameVarS16_Min[] = {
-    0xffff8000,
-};
-u32 s_GameVarU32_Max[] = {
-    0x7fffffff,
-};
-void *s_GameVarU32_Min[] = {
-    NULL, NULL, NULL,
-    (void *)Date_EmptyDtor, (void *)_ZN4DateD0Ev, (void *)_ZNK4Date7GetTimeEv,
-    (void *)_ZN4Date7SetTimeEj, NULL, NULL,
-    (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
-    NULL, NULL, NULL,
-    (void *)_ZN6BitRefD1Ev, (void *)_ZN6BitRefD0Ev,
+int s_GameVarU32Of_C0_Max = 0x3B9ACA00;
+int s_GameVarU32Of_C0_Min = 0;
+int s_GameVarU8_Max = 255;
+int s_GameVarU8_Min = 0;
+int s_GameVarS16_Max = 32767;
+int s_GameVarS16_Min = -32768;
+int s_GameVarU32_Max = 0x7FFFFFFF;
+int s_GameVarU32_Min[] = {
+    0x0000000, 0x0000000, 0x0000000, 0x2009F58, 0x2017D20, 0x2017D00, 0x2017D08, 0x0000000, 0x0000000,
+    0x2009F5C, 0x2009F60, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x209D3EC, 0x209D67C,
 };
 u32 s_GameVarDefaults[] = {
     0xffff0000, 0x00000033, 0x00000001, 0x00000000, 0x00000000, 0x00000000,

@@ -203,23 +203,27 @@ extern char s_FishHookTime_HotSpring[];
 u32 data_0218b4e4[] = {
     0xffff0000, 0x00000004, 0x00000002, 0x00000000,
 };
-void *s_FishRatesByWater[] = {
-    (void *)s_FishRates_MountainPool, (void *)s_FishRates_UpperRiver, (void *)s_FishRates_LowerRiver,
-    (void *)s_FishRates_GoddessSpring, (void *)s_FishRates_Pond, (void *)s_FishRates_Sea,
-    (void *)s_FishRates_Pier, (void *)s_FishRates_HotSpring,
+FishRates *s_FishRatesByWater[] = {
+     (FishRates *)s_FishRates_MountainPool,    (FishRates *)s_FishRates_UpperRiver,
+       (FishRates *)s_FishRates_LowerRiver, (FishRates *)s_FishRates_GoddessSpring,
+             (FishRates *)s_FishRates_Pond,           (FishRates *)s_FishRates_Sea,
+             (FishRates *)s_FishRates_Pier,     (FishRates *)s_FishRates_HotSpring,
 };
-void *s_FishBiteTimers[] = {
-    (void *)s_FishWait_MountainPool, (void *)s_FishWait_UpperRiver, (void *)s_FishWait_LowerRiver,
-    (void *)s_FishWait_GoddessSpring, (void *)s_FishWait_Pond, (void *)s_FishWait_Sea,
-    (void *)s_FishWait_Pier, (void *)s_FishWait_HotSpring,
+u16 *s_FishBiteTimers[] = {
+     (u16 *)s_FishWait_MountainPool,    (u16 *)s_FishWait_UpperRiver,    (u16 *)s_FishWait_LowerRiver,
+    (u16 *)s_FishWait_GoddessSpring,          (u16 *)s_FishWait_Pond,           (u16 *)s_FishWait_Sea,
+             (u16 *)s_FishWait_Pier,     (u16 *)s_FishWait_HotSpring,
 };
-void *s_FishHookTimeByWater[] = {
-    (void *)s_FishHookTime_MountainPool, (void *)s_FishHookTime_UpperRiver, (void *)s_FishHookTime_LowerRiver,
-    (void *)s_FishHookTime_GoddessSpring, (void *)s_FishHookTime_Pond, (void *)s_FishHookTime_Sea,
-    (void *)s_FishHookTime_Pier, (void *)s_FishHookTime_HotSpring, NULL,
-    NULL, (void *)_ZN6BitRefD1Ev, (void *)_ZN6BitRefD0Ev,
-    NULL, NULL, (void *)_ZN2vt15PureVirtualBaseD1Ev,
-    (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL, NULL,
+u8 *s_FishHookTimeByWater[] = {
+     (u8 *)s_FishHookTime_MountainPool,    (u8 *)s_FishHookTime_UpperRiver,
+       (u8 *)s_FishHookTime_LowerRiver, (u8 *)s_FishHookTime_GoddessSpring,
+             (u8 *)s_FishHookTime_Pond,           (u8 *)s_FishHookTime_Sea,
+             (u8 *)s_FishHookTime_Pier,     (u8 *)s_FishHookTime_HotSpring,
+                                  NULL,                               NULL,
+                  (u8 *)_ZN6BitRefD1Ev,               (u8 *)_ZN6BitRefD0Ev,
+                                  NULL,                               NULL,
+     (u8 *)_ZN2vt15PureVirtualBaseD1Ev,  (u8 *)_ZN2vt15PureVirtualBaseD0Ev,
+                                  NULL,                               NULL,
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

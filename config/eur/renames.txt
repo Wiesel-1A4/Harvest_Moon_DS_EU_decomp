@@ -12558,3 +12558,23 @@ data_0216654c s_Steps_Mimi_02_0
 data_021664cc s_Moves_Mimi_02_0
 data_02166504 s_Route_Mimi_02_FestivalOrStorm
 fold data_0215f023
++ main s_MenuTemplates_02148410 kind:data(any) addr:0x02148410
++ main s_MenuTemplates_02149d10 kind:data(any) addr:0x02149d10
++ main s_MenuTemplates_0214a1c0 kind:data(any) addr:0x0214a1c0
++ main s_MenuTemplates_0214a778 kind:data(any) addr:0x0214a778
++ main s_MenuTemplates_0214ac0c kind:data(any) addr:0x0214ac0c
++ main s_MenuTemplates_0214b09c kind:data(any) addr:0x0214b09c
++ main s_MenuTemplates_0214b3e0 kind:data(any) addr:0x0214b3e0
++ main s_MenuTemplates_0214b614 kind:data(any) addr:0x0214b614
++ main s_MenuTemplates_0214c91c kind:data(any) addr:0x0214c91c
++ main s_MenuTemplates_0214ca34 kind:data(any) addr:0x0214ca34
++ main s_MenuTemplates_0214cb40 kind:data(any) addr:0x0214cb40
++ main s_MenuTemplates_0214ccac kind:data(any) addr:0x0214ccac
++ main s_MenuTemplates_0214ce48 kind:data(any) addr:0x0214ce48
++ main s_MenuTemplates_021526e0 kind:data(any) addr:0x021526e0
++ main s_MenuTemplates_02152834 kind:data(any) addr:0x02152834
++ main s_MenuTemplates_021543a4 kind:data(any) addr:0x021543a4
++ main s_MenuTemplates_02154944 kind:data(any) addr:0x02154944
++ main s_MenuTemplates_021555bc kind:data(any) addr:0x021555bc
++ main s_MenuTemplates_021559d0 kind:data(any) addr:0x021559d0
++ main s_MenuTemplates_021579d8 kind:data(any) addr:0x021579d8

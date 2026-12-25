@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 #include "game/RecordPage.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -102,20 +103,14 @@ TextListMenu *MineLevelsMenu_DeletingDtor(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_MineLevelsMenu_AddAchievement_0[] = {
-    0x00000000, 0x00000001, 0x00000002, 0x00000003, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const int s_MineLevelsMenu_AddAchievement_0[] = {
+    0, 1, 2, 3, 0, 4, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0,
+    0, 0, 0, 2, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
+    0, 4, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
+    0, 6, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0,
 };
 char s_Txt_MineLevelsMenu_AddAchievement_FR[] = "Niveau de progression";
-u32 s_Txt_MineLevelsMenu_AddAchievement_1_FR[] = {
-    0x696e696d, 0x206572c1, 0x00643525,
-};
+CharTable<12> s_Txt_MineLevelsMenu_AddAchievement_1_FR = { "mini\xc1re %5d" };
 char s_Txt_MineLevelsMenu_AddAchievement_0[] = "???";
 char s_Txt_MineLevelsMenu_AddAchievement_DE[] = "%s Level";
 char s_Txt_MineLevelsMenu_AddAchievement_1_DE[] = "Minenerfolg Lv %5d";

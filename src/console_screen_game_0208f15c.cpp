@@ -6,6 +6,7 @@
 #include "game/file_stream.h"
 #include "game/GameData.h"
 #include "stdarg.h"
+#include "game/data_table.h"
 
 /* OAM entry (GXOamAttr): attributes 0..2 and one parameter of an affine group. */
 struct OamAttr {
@@ -3679,39 +3680,26 @@ void *vtbl_ConsoleScreenGameA[] = {
     NULL, NULL, NULL,
     (void *)_ZN11ClosingFileD1Ev, (void *)_ZN11ClosingFileD0Ev,
 };
-extern const u32 s_ConsoleScreenGameB_Start_0[] = {
-    0x78102810, 0xaadcaa8c, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const U8Table<8> s_ConsoleScreenGameB_Start_0 = { {
+     16,  40,  16, 120, 140, 170, 220, 170,
+} };
+extern const MenuTemplates s_MenuTemplates_021526e0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 2 }, { 4 }, { 3 } } };
 extern const u32 s_ConsoleScreenGameA_Start_1[] = {
-    0x00008000, 0x00008000, 0x00010000, 0x00008000, 0x00018000, 0x00008000, 0x00020000, 0x00008000,
-    0x00028000, 0x00008000,
+     32768,  32768,  65536,  32768,  98304,  32768, 131072,  32768, 163840,  32768,
 };
-extern const u32 s_ConsoleScreenGameA_Draw_0[] = {
-    0x004000a8, 0x00800094, 0x00280080,
+extern const s16 s_ConsoleScreenGameA_Draw_0[] = {
+    168,  64, 148, 128, 128,  40,
 };
-extern const u32 s_ConsoleScreenGameB_Draw_0[] = {
-    0x006c006c, 0x004000d0, 0x00200078,
+extern const s16 s_ConsoleScreenGameB_Draw_0[] = {
+    108, 108, 208,  64, 120,  32,
 };
-extern const u32 s_ConsoleScreenGameC_Draw_0[] = {
-    0x006c0080, 0x007800c4, 0x00940080, 0x007800c4, 0x006c0080,
+extern const s16 s_ConsoleScreenGameC_Draw_0[] = {
+    128, 108, 196, 120, 128, 148, 196, 120, 128, 108,
 };
-extern const u32 s_ConsoleScreenGameD_Draw_0[] = {
-    0x0080006c, 0x005000dc, 0x00280080, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const s16 s_ConsoleScreenGameD_Draw_0[] = {
+    108, 128, 220,  80, 128,  40,
 };
+extern const MenuTemplates s_MenuTemplates_02152834 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };
 char s_Fmt_ConsoleScreenGameA_Start_0[] = "%5d";
 char s_Fmt_ConsoleScreenGameA_Draw_0[] = "%2d";
 char s_Fmt_ConsoleScreenGameA_Draw_1[] = "%02d";

@@ -1175,24 +1175,16 @@ void _ZN2vt5Scene7vfunc10Ev(void);
 u32 data_0218c314[] = {
     0xffff0000, 0x00000002,
 };
-u32 s_NpcIdLast[] = {
-    0x00000033, 0x00000004,
+int s_NpcIdLast[] = {
+    51,  4,
 };
-u32 s_StaticEntityIdLast[] = {
-    0x000000ae,
+int s_StaticEntityIdLast = 174;
+int s_WorkerIdFirst = 83;
+int s_SpriteIdFirst = 83;
+int s_WorkerIdLast[] = {
+    166,   0,
 };
-u32 s_WorkerIdFirst[] = {
-    0x00000053,
-};
-u32 s_SpriteIdFirst[] = {
-    0x00000053,
-};
-u32 s_WorkerIdLast[] = {
-    0x000000a6, 0x00000000,
-};
-u32 s_NpcIdFirst[] = {
-    0x00000001,
-};
+int s_NpcIdFirst = 1;
 /* then the compiler vtables (_ZTVN2vt10FieldSceneE .. _ZTVN2vt5SceneE, 0x0218C33C..0x0218C3D8) */
 u32 g_FsHooks[1];
 u32 g_SconMap_Init_0[1];

@@ -4,6 +4,7 @@
 #include "game/Containers.h"
 #include "game/UiScreen.h"
 #include "game/UiScreenMsg.h"
+#include "game/data_table.h"
 
 /* Screen 0x02052594 (vtable vtbl_QuizChannel). */
 struct QuizChannel : StationProgram {
@@ -266,12 +267,44 @@ void ConsMsg_DeletingDtor(void);
 void ConsObj_Dtor(void);
 void ConsObj_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 s_QuizChannel_Update_0[] = {
-    0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const Item s_QuizChannel_Update_0[] = {
+    { 0, 0, 0 },
+    { 4, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 3, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 2, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 5, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 4, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
 };
 extern const u32 s_QuizChannel_ShowChoices_0[] = {
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -279,9 +312,10 @@ extern const u32 s_QuizChannel_ShowChoices_0[] = {
     0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x01000181,
 };
-extern const u32 s_QuizChannel_Construct_0[] = {
-    0x00010200, 0x02000202, 0x02020002, 0x00020202, 0x01000200, 0x00000202, 0x01020201, 0x01000001,
-};
+extern const U8Table<32> s_QuizChannel_Construct_0 = { {
+    0, 2, 1, 0, 2, 2, 0, 2, 2, 0, 2, 2, 2, 2, 2, 0,
+    0, 2, 0, 1, 2, 2, 0, 0, 1, 2, 2, 1, 1, 0, 0, 1,
+} };
 u32 data_02182518[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
 };
@@ -295,9 +329,10 @@ void *vtbl_QuizChannel[] = {
     (void *)ConsMsg_DeletingDtor, NULL, NULL,
     (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
 };
-u32 s_Txt_QuizChannel_Construct_0[] = {
-    0x00000000, 0x00000004, 0x00000002, 0x00000037, 0x00000052,
-};
+U8Table<20> s_Txt_QuizChannel_Construct_0 = { {
+     0,  0,  0,  0,  4,  0,  0,  0,  2,  0,  0,  0, 55,  0,  0,  0,
+    82,  0,  0,  0,
+} };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

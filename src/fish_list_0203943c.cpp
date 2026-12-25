@@ -2,6 +2,7 @@
 
 #include "game/ListMenu.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -198,17 +199,10 @@ FishListMenu *FishListMenu_DeletingDtor(FishListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_FishListMenu_BuildLines_0[] = {
-    0x00000145, 0x00000142, 0x00000147, 0x00000146, 0x00000143, 0x00000144, 0x00000000, 0x00000004,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000,
+extern const int s_FishListMenu_BuildLines_0[] = {
+    325, 322, 327, 326, 323, 324,
 };
+extern const MenuTemplates s_MenuTemplates_0214b3e0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
 char s_Txt_FishListMenu_DrawTitle_FR[] = "Liste de p\xc3" "che";
 char s_Txt_FishListMenu_DrawTitle_DE[] = "Angelliste";
 char s_Txt_FishListMenu_DrawTitle_IT[] = "Elenco pesca";

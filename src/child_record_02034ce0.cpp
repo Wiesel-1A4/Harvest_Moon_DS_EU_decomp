@@ -1,6 +1,7 @@
 /* List menu: child status (ChildRecordMenu) - stage text and destructors; range check. */
 
 #include "game/ListMenu.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -47,18 +48,14 @@ BOOL InRange_IntE(const int &v, const int &lo, const int &hi) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_Child_GetStageTextId_0[] = {
-    0x0000003a, 0x0000003f, 0x00000044, 0x0000003b, 0x00000040, 0x00000045, 0x0000003c, 0x00000041,
-    0x00000046, 0x0000003d, 0x00000042, 0x00000047, 0x0000003e, 0x00000043, 0x00000048, 0x00000000,
-    0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const int s_Child_GetStageTextId_0[][3] = {
+    { 58, 63, 68 },
+    { 59, 64, 69 },
+    { 60, 65, 70 },
+    { 61, 66, 71 },
+    { 62, 67, 72 },
 };
+extern const MenuTemplates s_MenuTemplates_0214ac0c = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

@@ -7,6 +7,7 @@
 #include "game/ItemListMenu.h"
 #include "game/StorageMenu.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 /* State per cooking tool (s_CookRecipe_Update_0, 6 ints). */
 struct StateTable6 {
@@ -210,20 +211,11 @@ CookRecipeScreen *CookRecipe_DeletingDtor(CookRecipeScreen *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_CookRecipe_Update_0[] = {
-    0x00000074, 0x00000075, 0x00000076, 0x00000077, 0x00000078, 0x00000079, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000,
+extern const StateTable6 s_CookRecipe_Update_0 = {
+    { 116, 117, 118, 119, 120, 121 },
 };
-u32 s_Txt_CookRecipe_Update_FR[] = {
-    0x20736150, 0x65737361, 0x2764207a, 0x72676e69, 0x656964c2, 0x2e73746e, 0x00000000,
-};
+extern const MenuTemplates s_MenuTemplates_0214cb40 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };
+CharTable<28> s_Txt_CookRecipe_Update_FR = { "Pas assez d'ingr\xc2" "dients.\0\0\0" };
 char s_Txt_CookRecipe_Update_DE[] = "Nicht genug Zutaten!";
 char s_Txt_CookRecipe_Update_IT[] = "Ingredienti insufficienti.";
 char s_Txt_CookRecipe_Update_ES[] = "Ingredientes insuficientes.";

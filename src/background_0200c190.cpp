@@ -1672,10 +1672,8 @@ void *vtbl_ArrayU16x32[] = {
     NULL, NULL, NULL,
     (void *)RectObj_Dtor, (void *)RectObj_DeletingDtor,
 };
-void *s_BufRect_Blit_0[] = {
-    (void *)0x1, NULL, NULL,
-    NULL, NULL, (void *)BufRect_Dtor,
-    (void *)BufRect_DeletingDtor, (void *)BufRect_Index,
+int s_BufRect_Blit_0[] = {
+    0x0000001, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x2006DF0, 0x2006EF8, 0x2006B78,
 };
 #pragma section bg_data3 end
 char s_Path_BufRect_Blit_0[] = "/console/background.bin";

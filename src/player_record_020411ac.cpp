@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 #include "game/RecordPage.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -92,20 +93,20 @@ void PlayerRecordMenu_DrawToolLevel(PlayerRecordMenu *self, int x, int y, int to
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_ToolLevelLimits[] = {
-    0x00000000,
+extern const int s_ToolLevelLimits[] = {
+    0,
 };
-extern const u32 s_PlayerRecordMenu_DrawToolLevel_0[] = {
-    0x00000000, 0x00001770, 0x00004650, 0x00008ca0, 0x0000ffff,
+extern const int s_PlayerRecordMenu_DrawToolLevel_0[] = {
+        0,  6000, 18000, 36000, 65535,
 };
 char s_Txt_PlayerRecordMenu_DrawToolLevel_FR[] = "Chantier";
 char s_Txt_PlayerRecordMenu_DrawToolLevel_DE[] = "In Arbeit";
 char s_Txt_PlayerRecordMenu_DrawToolLevel_IT[] = "Lavori...";
 char s_Txt_PlayerRecordMenu_DrawToolLevel_ES[] = "Trabajando";
 char s_Txt_PlayerRecordMenu_DrawToolLevel_EN[] = "Upgrading";
-u32 s_Txt_PlayerRecordMenu_DrawToolLevel_1_EN[] = {
-    0xa291fc89, 0x00008692,
-};
+U8Table<8> s_Txt_PlayerRecordMenu_DrawToolLevel_1_EN = { {
+    -119,   -4, -111,  -94, -110, -122,    0,    0,
+} };
 char s_Txt_PlayerRecordMenu_DrawToolLevel_0[] = "&4d%";
 #pragma explicit_zero_data reset
 }  // extern "C"

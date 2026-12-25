@@ -43,8 +43,10 @@ Msg0211f590 *StateMsg_InitWindowMode3(Msg0211f590 *self, u32 t0, u32 t1, u32 t2,
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_StateMsg_InitWindowMode3_0[] = {
-    0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const WindowMode3Data s_StateMsg_InitWindowMode3_0 = {
+    {                    6 },
+    { { 0, 0, 0, 0, 0, 0 } },
+    {                    0 },
 };
 extern const u32 s_NsTextS5_2[] = {
     0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,

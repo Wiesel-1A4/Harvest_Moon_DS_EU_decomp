@@ -1,4 +1,5 @@
 #include "game/Player.h"
+#include "game/data_table.h"
 
 /* Mine floor events of the player (part of the player code). */
 
@@ -90,29 +91,17 @@ BOOL Mine_RunFloorEvent(Player *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u16 s_MineBottom_1[] = {
-    0x000a,
-};
-extern const u16 s_MineBottom_2[] = {
-    0x00ff,
-};
-extern const u16 s_MineBottom_3[] = {
-    0x03e7,
-};
+extern const u16 s_MineBottom_1 = 10;
+extern const u16 s_MineBottom_2 = 255;
+extern const u16 s_MineBottom_3 = 999;
 extern const u16 s_MineBottom_4[] = {
-    0xffff, 0x0006, 0x0000, 0x0007, 0x0000, 0x0008, 0x0000, 0x0300, 0x0000, 0x0200, 0x0000, 0x0100,
-    0x0000, 0x0100, 0x0000,
+    65535,     6,     0,     7,     0,     8,     0,   768,     0,   512,     0,   256,     0,   256,
+        0,
 };
-extern const u32 s_Player_UpdateAction_0[] = {
-    0x02040408, 0x00000101, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const U8Table<8> s_Player_UpdateAction_0 = { {
+    8, 4, 4, 2, 1, 1, 0, 0,
+} };
+extern const MenuTemplates s_MenuTemplates_021579d8 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

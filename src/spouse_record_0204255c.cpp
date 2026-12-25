@@ -5,6 +5,7 @@
 #include "game/RecordPage.h"
 #include "game/GameClock.h"
 #include "game/npc.h"
+#include "game/data_table.h"
 
 extern "C" {
 
@@ -167,17 +168,10 @@ TextListMenu *SpouseRecordMenu_DeletingDtor(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_SpouseRecordMenu_DrawRecord_0[] = {
-    0x00000038, 0x00000036, 0x00000037, 0x00000035, 0x00000031, 0x00000032, 0x00000034, 0x00000033,
-    0x00000039, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const int s_SpouseRecordMenu_DrawRecord_0[] = {
+    56, 54, 55, 53, 49, 50, 52, 51, 57,
 };
+extern const MenuTemplates s_MenuTemplates_0214ca34 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };
 char s_Fmt_SpouseRecordMenu_DrawTitle_0[] = "%s";
 char s_Txt_SpouseRecordMenu_DrawRecord_EN[] = "Birthday %s %2d";
 char s_Txt_SpouseRecordMenu_DrawRecord_FR[] = "Anniversaire %s %2d";
