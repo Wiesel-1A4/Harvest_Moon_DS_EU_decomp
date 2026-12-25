@@ -146,7 +146,8 @@ class Emit:
         if off:
             return f"({ty})((char *){name} + {off:#x})"
         have = self.local.get(name)
-        if have and re.sub(r"\bconst\b|\s", "", have) == re.sub(r"\bconst\b|\s|\*$", "", ty):
+        ro = 0x02147c3c <= to < 0x02174660      # .rodata: const, needs a cast for a plain pointer
+        if have and re.sub(r"\bconst\b|\s", "", have) == re.sub(r"\bconst\b|\s|\*$", "", ty) and (not ro or "const" in ty):
             return name
         return f"({ty}){name}"
 
@@ -189,7 +190,7 @@ class Emit:
         for p, vs in by.items():
             leaf = p.rsplit(".", 1)[-1] or name
             big = max(abs(v) for v in vs)
-            hexed = (HEXNAME.search(leaf) and big > 9 and p != "") or (p == "" and re.search(r"(Ids|Items|Flags|Colou?rs|Texts)(_\w+)?$", name))
+            hexed = (HEXNAME.search(leaf) and not leaf.startswith(("num", "n_", "count")) and big > 9 and p != "") or (p == "" and re.search(r"(Ids|Items|Flags|Colou?rs|Texts)(_\w+)?$", name))
             style[p] = "x" if (hexed and min(vs) >= 0) or big >= 10_000_000 else "d"
 
         def txt(l):
@@ -409,6 +410,9 @@ def main():
             if not dims and size == es:
                 dims = []
             else:
+                rem = size % (es * n)
+                if 0 < rem < 4 and size > rem and not any(tgt.read(ad + size - rem, rem)) and not tail:
+                    size -= rem     # alignment padding
                 if size % (es * n):
                     raise Refuse(f"{size} bytes are no multiple of {ty} ({es * n})")
                 dims = [size // (es * n)] + dims[1:]
@@ -430,6 +434,11 @@ def main():
             s = text_of(tgt.read(ad, tot)) if ty in ("char", "u8") else None
             new = f"{c}CharTable<{tot}> {name} = {{ {s} }};\n" if s else \
                   f"{c}{'S8' if ty == 's8' else 'U8'}Table<{tot}> {name} = {{ {body} }};\n"
+            if len(dims) > 1 and not s:
+                if ty == "s8" or len(dims) > 3:
+                    skipped.append((name, "no table struct for this shape in data_table.h"))
+                    continue
+                new = f"{c}U8Table{len(dims)}<{', '.join(map(str, dims))}> {name} = {{ {body} }};\n"
         else:
             new = pre + name + "".join("[]" if i == 0 else f"[{x}]" for i, x in enumerate(dims)) + f" = {body};\n"
         if new + tail != m[0]:
@@ -443,7 +452,7 @@ def main():
 
     def finish(b):
         c = code
-        if re.search(r"[US]8Table<|CharTable<|MenuTemplates ", b) and "game/data_table.h" not in c:
+        if re.search(r"[US]8Table\d?<|CharTable<|MenuTemplates ", b) and "game/data_table.h" not in c:
             incs = list(re.finditer(r'^#include "[^"]+"\n', c, re.M))
             k = incs[-1].end() if incs else 0
             c = c[:k] + ('' if incs else '#include "types.h"\n') + '#include "game/data_table.h"\n' + c[k:]
@@ -455,21 +464,37 @@ def main():
             if new in b:
                 head = new.split(" = ")[0]
                 b = re.sub(rf"^extern (?!.* = )[^\n=]*\b{name}(\[\])*;\n", (head if head.startswith("extern") else "extern " + head) + ";\n", b, flags=re.M)
-        have = set(re.findall(r"\b(\w+)(?:\[\]|\(void\))+;", b)) | {e[2] for e in edits} | set(local)
+        for name in re.findall(r"^(?:extern )?(?:const )?(?:[US]8|Char)Table\d?<[\d, ]+> (\w+) = ", b, re.M):
+            b = re.sub(rf"(?<=[ (*)]){name}(?=[,)]| \}})", "&" + name, b)
         return c + b
     p.write_text(finish(out), encoding="utf-8", errors="surrogateescape", newline="\n")
     ok, log = dmatch(a.file)
     if not ok:
-        # one by one: keep what still matches
+        # keep what still matches: halve the set until the bad ones stand alone
         good = block
-        for old, new, name in edits:
-            p.write_text(finish(good.replace(old, new, 1)), encoding="utf-8", errors="surrogateescape", newline="\n")
+
+        def attempt(part):
+            nonlocal good
+            out = good
+            for old, new, _ in part:
+                out = out.replace(old, new, 1)
+            p.write_text(finish(out), encoding="utf-8", errors="surrogateescape", newline="\n")
             k, lg = dmatch(a.file)
             if k:
-                good = good.replace(old, new, 1)
-                done.append(name)
+                good = out
+                done.extend(e[2] for e in part)
+            elif len(part) == 1:
+                skipped.append((part[0][2], "does not match: " + (lg.strip().splitlines() or ["?"])[-1][:110]))
             else:
-                skipped.append((name, "does not match: " + (lg.strip().splitlines() or ["?"])[-1][:110]))
+                attempt(part[:len(part) // 2])
+                attempt(part[len(part) // 2:])
+        p.write_text(src, encoding="utf-8", errors="surrogateescape", newline="\n")
+        if want or dmatch(a.file)[0]:
+            for half in (edits[:len(edits) // 2], edits[len(edits) // 2:]):
+                if half:
+                    attempt(half)
+        else:
+            print("the file does not match before the rewrite:", dmatch(a.file)[1].strip()[-400:])
         p.write_text(finish(good) if done else src, encoding="utf-8", errors="surrogateescape", newline="\n")
         ok, log = dmatch(a.file)
     else:

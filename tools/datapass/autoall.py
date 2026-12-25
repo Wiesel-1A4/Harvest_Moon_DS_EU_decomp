@@ -32,10 +32,10 @@ for line in tu[i + 1:]:
     p = line.split()
     if p[0] == ".text":
         continue
-    if p[0] not in (".data", ".rodata", ".bss"):
-        sys.exit("unsupported kind " + p[0])
     if ONLY and p[0] not in ONLY:
         continue
+    if p[0] not in (".data", ".rodata", ".bss"):
+        sys.exit("unsupported kind " + p[0])
     ranges.append((p[0], int(p[1].split(":")[1], 16), int(p[2].split(":")[1], 16)))
 if not path.endswith(".cpp"):
     sys.exit("C++ files only (namespace view)")

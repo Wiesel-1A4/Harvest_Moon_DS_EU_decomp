@@ -247,3 +247,6 @@ from:0x02154610 kind:load to:0x021a1813 module:main  # animal variant table (s8)
 from:0x021707fc kind:load to:0x021b0fdc module:main  # FX_SinCosTable_: sine values
 from:0x02172aac kind:load to:0x021bf024 module:main  # FX_SinCosTable_: sine values
 from:0x02173c68 kind:load to:0x021701db module:main  # SDK volume table: byte data
+from:0x0219e1b8 kind:load to:0x0218010c module:main  # picture data
+from:0x0219e848 kind:load to:0x02187fe8 add:0x19 module:main  # picture data
+from:0x021a0894 kind:load to:0x020a01fc module:main  # picture data

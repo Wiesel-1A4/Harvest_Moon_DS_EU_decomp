@@ -332,17 +332,25 @@ struct MapObj {
 /* s_MineGridTables (layout mostly unknown). */
 struct MineGridTables {
     u8 unk0[4];
-    u16 *items;    /* 0x4: item id per grid value high nibble (2..15) (Mine_DigBuriedItem) */
+    u16 *rockItems; /* 0x4: item id of the rocks by high nibble - 2 (Mine_DigBuriedItem) */
     u8 unk8[4];
-    u16 *unkC;     /* 0xC: per grid value kind (1..15); 0x1000 = kind is cleared by Mine_ClearCell */
+    u16 *buriedItems; /* 0xC: by low nibble - 1 (MineFloorDef::buriedItems) */
 };
 
-/* s_MineFloorDefs[4] (0x18 bytes each), indexed by GameData::sub5234.unk1 (Mine_EnterFloor). */
+/*
+ * What a mine floor is filled with: s_MineFloorDefs[4] by GameData::sub5234.mineId, s_ExcavationSiteDef for the
+ * excavation site. High nibble of a grid cell: a rock (0 none, 1 empty, n + 2 with rockItems[n] in it); low nibble:
+ * what is buried in the ground (0 nothing, n + 1 = buriedItems[n]).
+ */
 struct MineFloorDef {
-    u8 *levels;    /* 0x00: 3-byte records indexed by Mine_GetFloorType(kind, value) */
-    u8 *unk4[4];   /* 0x04 */
-    u8 unk14;      /* 0x14 */
-    u8 unk15;      /* 0x15 */
+    u8 *floors;          /* 0x00: {map, min, max number of rocks} by Mine_GetFloorType */
+    u8 *rockCounts;      /* 0x04: {min, max} [Mine_MapCellKindB][numRockItems] */
+    u8 *buriedCounts;    /* 0x08: {min, max} [Mine_MapCellKindA; the season at the excavation site][numBuriedItems] */
+    u16 *rockItems;      /* 0x0C: item ids [numRockItems] */
+    u16 *buriedItems;    /* 0x10: [numBuriedItems] item ids; 0x1000..0x1002: digging sets the map attribute 0xD0,
+                            0xE0 or 0xF0 (0xF0 once per floor); 0x1003, 0x1004: picks a special find */
+    u8 numRockItems;     /* 0x14 */
+    u8 numBuriedItems;   /* 0x15 */
     u8 unk16[2];
 };
 

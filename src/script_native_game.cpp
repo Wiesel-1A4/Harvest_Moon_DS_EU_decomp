@@ -3081,3 +3081,136 @@ BOOL Script_PostText(StateMachine *sm, u32 v) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+extern char s_Txt_NsTextS5_IT_EN[];
+extern char s_Txt_NsTextS5_IT_FR[];
+extern char s_Txt_NsTextS5_IT_DE[];
+extern char s_Txt_NsTextS5_IT_IT[];
+extern char s_Txt_NsTextS5_IT_ES[];
+extern char s_Txt_NsTextS5_1_IT_FR[];
+extern char s_Txt_NsTextS5_11_0[];
+extern char s_Txt_NsTextS5_11_1[];
+extern char s_Txt_NsTextS5_11_2[];
+extern char s_Txt_NsTextS5_11_3[];
+extern char s_Txt_NsTextS5_11_4[];
+extern char s_Txt_NsTextS5_11_5[];
+extern char s_Txt_NsTextS5_11_6[];
+extern char s_Txt_NsTextS5_11_7[];
+extern char s_Txt_NsTextS5_11_8[];
+extern char s_Txt_NsTextS5_11_9[];
+extern char s_Txt_NsTextS5_11_10[];
+extern char s_Txt_NsTextS5_11_11[];
+extern char s_Txt_NsTextS5_11_12[];
+extern char s_Txt_NsTextS5_11_13[];
+extern char s_Txt_NsTextS5_11_14[];
+#pragma explicit_zero_data on
+extern const NWindowMode4Data s_NsTextS5_0 = {
+    {              0 },
+    {              3 },
+    { { 0, 0, 0, 0 } },
+    {              0 },
+};
+extern const NWindowMode4Data s_NsTextS5_1 = {
+    {              0 },
+    {              2 },
+    { { 0, 0, 0, 0 } },
+    {              0 },
+};
+u32 s_NsTextS5_10[] = {
+    0xffff0000, 0x00000002,
+};
+int s_IsFarmAnimal_0[] = {
+    82,  0,
+};
+int s_IsVillager_0 = 51;
+int s_IsStatusEntity_0 = 83;
+int s_IsVillager_1[] = {
+      1,  83, 166,
+};
+int s_IsFarmAnimal_1 = 55;
+int s_IsStatusEntity_1[] = {
+    174,   4,   1,
+};
+const char *s_NsTextS5_IT[] = {
+    s_Txt_NsTextS5_IT_EN, s_Txt_NsTextS5_IT_FR, s_Txt_NsTextS5_IT_DE, s_Txt_NsTextS5_IT_IT,
+    s_Txt_NsTextS5_IT_ES,
+};
+const char *s_NsTextS5_1_IT[] = {
+      s_Txt_NsTextS5_IT_EN, s_Txt_NsTextS5_1_IT_FR,   s_Txt_NsTextS5_IT_DE,   s_Txt_NsTextS5_IT_IT,
+      s_Txt_NsTextS5_IT_ES,
+};
+const char *s_NsTextS5_11[] = {
+                          s_Txt_NsTextS5_11_0,                       s_Txt_NsTextS5_11_1,
+                          s_Txt_NsTextS5_11_2,                       s_Txt_NsTextS5_11_3,
+                          s_Txt_NsTextS5_11_4,                       s_Txt_NsTextS5_11_5,
+                          s_Txt_NsTextS5_11_6,                       s_Txt_NsTextS5_11_7,
+                          s_Txt_NsTextS5_11_8,                       s_Txt_NsTextS5_11_9,
+                         s_Txt_NsTextS5_11_10,                      s_Txt_NsTextS5_11_11,
+                         s_Txt_NsTextS5_11_12,                      s_Txt_NsTextS5_11_13,
+                         s_Txt_NsTextS5_11_14,                                      NULL,
+                                         NULL,                                      NULL,
+                  (const char *)StateMsg_Dtor,       (const char *)StateMsg_DeletingDtor,
+                                         NULL,                                      NULL,
+    (const char *)_ZN2vt15PureVirtualBaseD1Ev, (const char *)_ZN2vt15PureVirtualBaseD0Ev,
+                                         NULL,                                      NULL,
+                                         NULL,                                      NULL,
+               (const char *)HeapArrayU8_Dtor,    (const char *)HeapArrayU8_DeletingDtor,
+              (const char *)HeapArrayU8_Begin,      (const char *)HeapArrayU8_BeginConst,
+                (const char *)HeapArrayU8_End,        (const char *)HeapArrayU8_EndConst,
+               (const char *)HeapArrayU8_Size,              (const char *)HeapArrayU8_At,
+            (const char *)HeapArrayU8_AtConst,          (const char *)HeapArrayU8_Offset,
+                                         NULL,                                      NULL,
+                (const char *)Vt02174868_Dtor,     (const char *)Vt02174868_DeletingDtor,
+                                         NULL,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,                                      NULL,
+                                         NULL,                                      NULL,
+};
+char s_Txt_NsTextS5_IT_EN[] = "\npassed away of %s.\x05";
+char s_Txt_NsTextS5_IT_FR[] = "\nest morte %s.\x05";
+char s_Txt_NsTextS5_IT_DE[] = "\nTod durch %s.\x05";
+char s_Txt_NsTextS5_IT_IT[] = "\nmorto/a di %s.\x05";
+char s_Txt_NsTextS5_IT_ES[] = "\nmuerto(a) de %s.\x05";
+char s_Txt_NsTextS5_1_IT_FR[] = "\nsont mortes %s.\x05";
+char s_Txt_NsTextS5_11_0[] = "old age";
+char s_Txt_NsTextS5_11_1[] = "illness";
+char s_Txt_NsTextS5_11_2[] = "accident";
+char s_Txt_NsTextS5_11_3[] = "de vieillesse";
+char s_Txt_NsTextS5_11_4[] = "d'une maladie";
+char s_Txt_NsTextS5_11_5[] = "d'un accident";
+char s_Txt_NsTextS5_11_6[] = "Altersschw\xbf" "che";
+char s_Txt_NsTextS5_11_7[] = "Krankheit";
+char s_Txt_NsTextS5_11_8[] = "Unfall";
+char s_Txt_NsTextS5_11_9[] = "vecchiaia";
+char s_Txt_NsTextS5_11_10[] = "malattia";
+char s_Txt_NsTextS5_11_11[] = "incidente";
+char s_Txt_NsTextS5_11_12[] = "vejez";
+char s_Txt_NsTextS5_11_13[] = "enfermedad";
+char s_Txt_NsTextS5_11_14[] = "accidente";
+char s_Txt_NsTextS5_IT[] = "C'\xc1 stato un %s.\nNon c'\xc1 pi\xcd niente\nda fare.\x05";
+char s_NsTextS5_12[] = "\x05";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

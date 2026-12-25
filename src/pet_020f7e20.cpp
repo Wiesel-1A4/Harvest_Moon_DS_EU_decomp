@@ -99,6 +99,7 @@ inline BOOL Pet_IsOutside(Entity *e) {
 
 #include "game/MapWarp.h"
 #include "game/Containers.h"
+#include "game/data_table.h"
 
 /* Element of the IArray at scene+0x36AC (const At, vtable +0x20; script_native_game.cpp H2Pair). */
 struct PetScenePair {
@@ -118,7 +119,7 @@ struct PetPets {
 extern "C" {
 
 extern GridSize s_GridSizeByMap[];
-extern u8 s_MineGrid_RandomPos_0[];  /* = &s_GridSizeByMap[0].height */
+extern GridSize s_GridSizeByMap[];
 extern u8 s_Cat_NightOdds[];
 extern u8 s_Cat_NightSecondsMax[];
 extern u8 s_Cat_DayOdds[];
@@ -220,7 +221,7 @@ void MineGrid_RandomPos(int id, s32 *x, s32 *y) {
     int col;
     int idx = id - 0x39;
     col = Rand_UpTo(s_GridSizeByMap[idx].width - 1) + 1;
-    int row = Rand_UpTo(s_MineGrid_RandomPos_0[idx * 2] - 1) + 4;
+    int row = Rand_UpTo(s_GridSizeByMap[idx].height - 1) + 4;
     *x = (col << 12) + 0x800;
     *y = (row << 12) + 0x800;
 }
@@ -3207,3 +3208,123 @@ Pet36 *Pet36_DeletingDtor(Pet36 *self) {  // Pet36::~Pet36() (deleting)
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void Pet36_Dtor(void);
+void Pet36_DeletingDtor(void);
+void FarmAnimal_BaseUpdate(void);
+void Pet36_Animate(void);
+void Pet36_Draw(void);
+void MovingEntity_ShowIcon(void);
+void MovingEntity_HideIcon(void);
+void Pet35_Dtor(void);
+void Pet35_DeletingDtor(void);
+void Pet35_Animate(void);
+void Pet35_Draw(void);
+void Horse_Dtor(void);
+void Horse_DeletingDtor(void);
+void Horse_Animate(void);
+void Horse_Draw(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+#pragma explicit_zero_data on
+extern const U8Table<8> s_Cat_NightOdds = { {
+    15, 25,  0,  0, 60,  0,  0,  0,
+} };
+extern const U8Table<8> s_Cat_NightSecondsMax = { {
+     3,  3,  0,  0, 12,  0,  0,  0,
+} };
+extern const U8Table<8> s_Cat_DayOdds = { {
+    15, 30, 30, 15,  5,  0,  0,  0,
+} };
+extern const U8Table<8> s_Cat_DaySecondsMin = { {
+    1, 1, 1, 1, 1, 0, 0, 0,
+} };
+extern const U8Table<8> s_Cat_NightSecondsMin = { {
+    1, 1, 0, 0, 8, 0, 0, 0,
+} };
+extern const U8Table<8> s_Cat_DaySecondsMax = { {
+    3, 3, 3, 2, 5, 0, 0, 0,
+} };
+extern const U8Table<8> s_Horse_NightSecondsMax = { {
+     8,  0,  0,  0, 12,  0,  0,  0,
+} };
+extern const U8Table<8> s_Horse_DaySecondsMin = { {
+    1, 1, 1, 1, 1, 1, 0, 0,
+} };
+extern const U8Table<8> s_Horse_DayOdds = { {
+    20, 20, 20, 20, 10, 10,  0,  0,
+} };
+extern const U8Table<8> s_Horse_DaySecondsMax = { {
+    2, 3, 3, 2, 3, 4, 0, 0,
+} };
+extern const U8Table<8> s_Horse_NightOdds = { {
+    10,  0,  0,  0, 90,  0,  0,  0,
+} };
+extern const U8Table<8> s_Horse_NightSecondsMin = { {
+    5, 0, 0, 0, 8, 0, 0, 0,
+} };
+extern const U8Table<12> s_Dog_DayOdds = { {
+    10, 10, 20,  5, 15, 10,  5, 10,  5,  5,  5,  0,
+} };
+extern const U8Table<12> s_Dog_DaySecondsMin = { {
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+} };
+extern const U8Table<12> s_Dog_DaySecondsMax = { {
+    3, 3, 3, 2, 2, 3, 2, 3, 5, 2, 3, 0,
+} };
+extern const U8Table<12> s_Dog_NightOdds = { {
+     5, 25,  0,  0,  0,  0,  0, 10, 60,  0,  0,  0,
+} };
+extern const U8Table<12> s_Dog_NightSecondsMin = { {
+    1, 1, 0, 0, 0, 0, 0, 5, 8, 0, 0, 0,
+} };
+extern const U8Table<12> s_Dog_NightSecondsMax = { {
+     3,  3,  0,  0,  0,  0,  0,  8, 12,  0,  0,  0,
+} };
+extern const MenuTemplates s_MenuTemplates_02157468 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
+extern const u32 s_PetIconAnims[] = {
+    0x00000000, 0x00000001, 0x00000002, 0x00000003, 0x00000004, 0x00000005, 0x00000008, 0x00000008,
+    0x00000008, 0x00000008, 0x00000008, 0x00000008, 0x00000008, 0x00000006, 0x00000006, 0x00000007,
+    0x00000008, 0x00000006, 0x00000007, 0x00000008, 0x00000006, 0x00000007, 0x00000008,
+};
+u32 data_0218c074[] = {
+    0xffff0000, 0x00000002, 0x00000004, 0x00000000,
+};
+int s_Cat_AnimSets[] = {
+    0, 1, 2, 3, 4,
+};
+int s_Horse_AnimSets[] = {
+    0, 1, 2, 3, 4, 5,
+};
+int s_Dog_AnimSets[] = {
+     0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 11,  0,  0,
+};
+void *vtbl_Pet36[] = {
+    (void *)Pet36_Dtor, (void *)Pet36_DeletingDtor, (void *)FarmAnimal_BaseUpdate,
+    (void *)Pet36_Animate, (void *)Pet36_Draw, (void *)MovingEntity_ShowIcon,
+    (void *)MovingEntity_HideIcon, NULL, NULL,
+};
+void *vtbl_Pet35[] = {
+    (void *)Pet35_Dtor, (void *)Pet35_DeletingDtor, (void *)FarmAnimal_BaseUpdate,
+    (void *)Pet35_Animate, (void *)Pet35_Draw, (void *)MovingEntity_ShowIcon,
+    (void *)MovingEntity_HideIcon, NULL, NULL,
+};
+void *vtbl_Horse[] = {
+    (void *)Horse_Dtor, (void *)Horse_DeletingDtor, (void *)FarmAnimal_BaseUpdate,
+    (void *)Horse_Animate, (void *)Horse_Draw, (void *)MovingEntity_ShowIcon,
+    (void *)MovingEntity_HideIcon, NULL, NULL,
+    (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor, NULL,
+    NULL, (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev,
+    NULL, NULL,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

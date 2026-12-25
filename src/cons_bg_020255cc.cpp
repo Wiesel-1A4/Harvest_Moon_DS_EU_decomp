@@ -488,3 +488,107 @@ void ConsObj_LoadPartCells(ConsObj *self, int index, int part, u16 tileSlot) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void _ZN2vt12HeapArrayU32D1Ev(void);
+void _ZN2vt12HeapArrayU32D0Ev(void);
+void _ZN2vt12HeapArrayU325BeginEv(void);
+void _ZNK2vt12HeapArrayU325BeginEv(void);
+void _ZN2vt12HeapArrayU323EndEv(void);
+void _ZNK2vt12HeapArrayU323EndEv(void);
+void _ZNK2vt12HeapArrayU324SizeEv(void);
+void _ZN2vt12HeapArrayU322AtEi(void);
+void _ZNK2vt12HeapArrayU322AtEi(void);
+void _ZNK2vt12HeapArrayU326OffsetEv(void);
+void Vt0217963c_Dtor(void);
+void Vt0217963c_DeletingDtor(void);
+void _ZN2vt12ClosingFileBD1Ev(void);
+void _ZN2vt12ClosingFileBD0Ev(void);
+void _ZN11ClosingFileD1Ev(void);
+void _ZN11ClosingFileD0Ev(void);
+void ConsMsg_Dtor(void);
+void ConsMsg_DeletingDtor(void);
+void ConsObj_Dtor(void);
+void ConsObj_DeletingDtor(void);
+extern char s_Txt_ConsBg_Load_0_EN[];
+extern char s_Txt_ConsBg_Load_0_FR[];
+extern char s_Txt_ConsBg_Load_0_DE[];
+extern char s_Txt_ConsBg_Load_0_IT[];
+extern char s_Txt_ConsBg_Load_0_ES[];
+extern char s_Path_OpenConsObj_ES[];
+extern char s_Path_OpenConsObj_FR[];
+extern char s_Path_OpenConsObj_DE[];
+extern char s_Path_OpenConsObj_IT[];
+extern char s_Path_OpenConsObj_1_ES[];
+#pragma explicit_zero_data on
+u32 data_02179590[] = {
+    0xffff0000,
+};
+u16 s_IsTrue_0[] = {
+    0, 0,
+};
+u32 s_Diary_InitGraphics_0 = 0;
+u32 s_Diary_InitGraphics_1 = 0;
+u32 g_MenuTextFirstChr[] = {
+    0x00000000,
+};
+u32 s_HSprite_DaysScreenInit_0 = 0;
+u32 s_CookConfirm_Redraw_0 = 0;
+u32 g_VramFreeOffset[] = {
+    0x00000000, 0x00000000,
+};
+u32 g_TextStyle[] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+u32 g_TextStyle2[] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+const char *s_ConsBg_Load_0[] = {
+    s_Txt_ConsBg_Load_0_EN, s_Txt_ConsBg_Load_0_FR, s_Txt_ConsBg_Load_0_DE, s_Txt_ConsBg_Load_0_IT,
+    s_Txt_ConsBg_Load_0_ES,
+};
+const char *s_ConsObj_LoadTiles_0[] = {
+                           s_Path_OpenConsObj_ES,                        s_Path_OpenConsObj_FR,
+                           s_Path_OpenConsObj_DE,                        s_Path_OpenConsObj_IT,
+                         s_Path_OpenConsObj_1_ES,                                         NULL,
+                                            NULL,       (const char *)_ZN2vt12HeapArrayU32D1Ev,
+          (const char *)_ZN2vt12HeapArrayU32D0Ev,   (const char *)_ZN2vt12HeapArrayU325BeginEv,
+     (const char *)_ZNK2vt12HeapArrayU325BeginEv,     (const char *)_ZN2vt12HeapArrayU323EndEv,
+       (const char *)_ZNK2vt12HeapArrayU323EndEv,   (const char *)_ZNK2vt12HeapArrayU324SizeEv,
+         (const char *)_ZN2vt12HeapArrayU322AtEi,     (const char *)_ZNK2vt12HeapArrayU322AtEi,
+    (const char *)_ZNK2vt12HeapArrayU326OffsetEv,                                         NULL,
+                                            NULL,                (const char *)Vt0217963c_Dtor,
+           (const char *)Vt0217963c_DeletingDtor,                                         NULL,
+                                            NULL,                                         NULL,
+                                            NULL,                                         NULL,
+                                            NULL,                                         NULL,
+                                            NULL,                                         NULL,
+                                            NULL,       (const char *)_ZN2vt12ClosingFileBD1Ev,
+          (const char *)_ZN2vt12ClosingFileBD0Ev,                                         NULL,
+                                            NULL,           (const char *)_ZN11ClosingFileD1Ev,
+              (const char *)_ZN11ClosingFileD0Ev,                                         NULL,
+                                            NULL,                   (const char *)ConsMsg_Dtor,
+              (const char *)ConsMsg_DeletingDtor,                                         NULL,
+                                            NULL,                   (const char *)ConsObj_Dtor,
+              (const char *)ConsObj_DeletingDtor,
+};
+char s_Txt_ConsBg_Load_0_EN[] = "/console/cons_bg_E.bin";
+char s_Txt_ConsBg_Load_0_FR[] = "/console/cons_bg_F.bin";
+char s_Txt_ConsBg_Load_0_DE[] = "/console/cons_bg_G.bin";
+char s_Txt_ConsBg_Load_0_IT[] = "/console/cons_bg_I.bin";
+char s_Txt_ConsBg_Load_0_ES[] = "/console/cons_bg_S.bin";
+char s_Path_OpenConsObj_ES[] = "/console/cons_obj_E.bin";
+char s_Path_OpenConsObj_FR[] = "/console/cons_obj_F.bin";
+char s_Path_OpenConsObj_DE[] = "/console/cons_obj_G.bin";
+char s_Path_OpenConsObj_IT[] = "/console/cons_obj_I.bin";
+char s_Path_OpenConsObj_1_ES[] = "/console/cons_obj_S.bin";
+char s_Path_OpenConsObj_0[] = "/console/cons_obj.bin";
+char s_Path_ConsObj_LoadFarmBuilding_0[] = "/console/farm_build.bin";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

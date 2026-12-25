@@ -42,7 +42,7 @@ extern const s16 s_ConsoleScreenGameA_Draw_0[];
 extern const s16 s_ConsoleScreenGameB_Draw_0[];
 extern const s16 s_ConsoleScreenGameC_Draw_0[];
 extern const s16 s_ConsoleScreenGameD_Draw_0[];
-extern const s16 s_TouchFx_ParticlesSpawn_0[];
+extern const s16 FX_SinCosTable_[];
 extern const char *s_TouchAnimalPathByLang[];
 extern char vtbl_ClosingFile[];
 extern char data_0218899c[];
@@ -308,8 +308,8 @@ void Console_GetDirection(u16 x0, u16 y0, u16 x1, u16 y1, s16 *outX, s16 *outY) 
         return;
     }
     s16 angle = FX_Atan2(fy0 - fy1, fx0 - fx1);
-    *outX = s_TouchFx_ParticlesSpawn_0[((angle >> 4) << 1) + 1];
-    *outY = s_TouchFx_ParticlesSpawn_0[(angle >> 4) << 1];
+    *outX = FX_SinCosTable_[((angle >> 4) << 1) + 1];
+    *outY = FX_SinCosTable_[(angle >> 4) << 1];
     if (*outX < 0) {
         if (*outX & 0xfff) {
             *outX ^= 0xfff;

@@ -4,6 +4,7 @@
 #include "game/SpriteWork.h"
 #include "game/GameClock.h"
 #include "game/AnimalRef.h"
+#include "game/data_table.h"
 
 u32 AddMedals(int amount);
 
@@ -226,12 +227,8 @@ extern const u16 s_SpriteWork_WorkFrames[7][5];
 extern const u16 s_SpriteWork_RestFrames[7][5];
 extern const u16 s_SpriteWork_OffscreenFrames[7][5];
 extern const SpriteSpot s_SpriteWork_HomeSpots[];
-extern char data_0215543e[];
-extern char data_0215543f[];
 extern const u8 data_021554a4[];
 extern const SpriteSpot s_SpriteWork_HomeSpots2[];
-extern char data_021554de[];
-extern char data_021554df[];
 extern const u16 s_SpriteWork_WorkerRescue_0;
 extern char data_0218b28c[];
 void _ZNK8TimeBase16GetFestivalTodayEv(void);
@@ -3012,3 +3009,345 @@ void SpriteWork_WorkerJobFish(SpriteWorker *self, MapObj *arg, void *scene) {
 
 }  // extern "C"
 
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void SpriteWork_WorkerDestroy(void);
+void SpriteWork_WorkerDelete(void);
+void SpriteWork_WorkerUpdate(void);
+void SpriteWork_WorkerAnimate(void);
+void SpriteWork_WorkerDraw(void);
+void Entity_NopShowIcon(void);
+void Entity_HideIcon(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void Date_EmptyDtor(void);
+void _ZN4DateD0Ev(void);
+void _ZNK4Date7GetTimeEv(void);
+void _ZN4Date7SetTimeEj(void);
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+#pragma explicit_zero_data on
+extern const U8Table<4> s_SpriteWork_IdleChances = { {
+    90, 80, 50, 80,
+} };
+extern const S8Table<8> s_Txt_SpriteWork_WorkerGainExperience_0 = { {
+    50, 55, 60, 65, 70,  0,  0,  0,
+} };
+extern const U8Table<8> s_SpriteWork_AnimalCare1 = { {
+    1, 1, 2, 2, 3, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_AnimalCare2 = { {
+    1, 1, 2, 2, 3, 0, 0, 0,
+} };
+extern const S8Table<8> s_SpriteWork_ExperienceChance_Team3 = { {
+    25, 30, 30, 35, 40,  0,  0,  0,
+} };
+extern const S8Table<8> s_SpriteWork_ExperienceChance_Team1 = { {
+    30, 35, 35, 40, 40,  0,  0,  0,
+} };
+extern const S8Table<8> s_SpriteWork_ExperienceChance_Team2 = { {
+    50, 55, 60, 65, 70,  0,  0,  0,
+} };
+extern const S8Table<8> s_SpriteWork_ExperienceChance_Team5 = { {
+    30, 30, 35, 40, 70,  0,  0,  0,
+} };
+extern const U8Table<8> s_SpriteWork_TiredChance = { {
+    30, 20, 15, 10,  5,  0,  0,  0,
+} };
+extern const U8Table<8> s_SpriteWork_MilkSize = { {
+    1, 1, 2, 2, 3, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_AnimalCare3Best = { {
+    2, 2, 3, 3, 4, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_WalkSpeed = { {
+    1, 1, 2, 2, 3, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_MilkSizeBest = { {
+    1, 2, 2, 3, 3, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_AnimalCare1Best = { {
+    2, 2, 3, 3, 4, 0, 0, 0,
+} };
+extern const S8Table<8> s_SpriteWork_ExperienceChance_Team4 = { {
+    25, 25, 30, 35, 40,  0,  0,  0,
+} };
+extern const S8Table<8> s_SpriteWork_ExperienceChance_Team6 = { {
+    25, 30, 30, 35, 40,  0,  0,  0,
+} };
+extern const U8Table<8> s_SpriteWork_AnimalCare3 = { {
+    1, 1, 2, 2, 3, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_DebrisItemsBest = { {
+    2, 2, 3, 4, 5, 0, 0, 0,
+} };
+extern const CharTable<8> s_SpriteWork_FishChance = { "\x0f\x1e" "2<F\0\0" };
+extern const U8Table<8> s_SpriteWork_DebrisItems = { {
+    1, 1, 2, 2, 3, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_WalkSteps = { {
+    16, 16,  8,  8,  5,  0,  0,  0,
+} };
+extern const U8Table<8> s_SpriteWork_AnimalCare2Best = { {
+    2, 2, 3, 3, 4, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_WoolPlacesBest = { {
+    1, 3, 3, 5, 5, 0, 0, 0,
+} };
+extern const U8Table<8> s_SpriteWork_WoolPlaces = { {
+    1, 1, 3, 3, 5, 0, 0, 0,
+} };
+extern const CharTable<8> s_SpriteWork_PauseFrames = { "xZ<\x1e\0\0\0" };
+extern const U8Table<12> s_SpriteWork_IdleAnims = { {
+    0, 0, 1, 1, 1, 1, 1, 5, 5, 7, 0, 0,
+} };
+extern const S8Table<12> s_SpriteFishWater_Forest = { {
+    2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1,
+} };
+extern const S8Table<12> s_SpriteFishWater_MountainPath = { {
+    0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+} };
+extern const S8Table<12> s_SpriteFishWater_Village = { {
+    1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2,
+} };
+extern const S8Table<12> s_SpriteFishWater_BeachRoad = { {
+    2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4,
+} };
+extern const S8Table<12> s_SpriteFishWater_Lake = { {
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+} };
+extern const S8Table<12> s_SpriteFishWater_VestaFarm = { {
+    1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2,
+} };
+extern const S8Table<12> s_SpriteFishWater_Beach = { {
+    5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+} };
+extern const s16 s_SpriteTeamPrice_3[] = {
+     50,  75, 100, 125, 150, 175, 200, 225, 250, 275,
+};
+extern const s16 s_SpriteTeamPrice_0[] = {
+     50,  75, 100, 125, 150, 175, 200, 225, 250, 275,
+};
+extern const s16 s_SpriteTeamPrice_1[] = {
+     10,  30,  50,  70,  90, 100, 120, 140, 160, 180,
+};
+extern const s16 s_SpriteTeamPrice_2[] = {
+     50,  75, 100, 125, 150, 175, 200, 225, 250, 275,
+};
+extern const s16 s_SpriteTeamPrice_4[] = {
+     20,  40,  60,  80, 100, 130, 160, 200, 250, 300,
+};
+extern const s16 s_SpriteTeamPrice_5[] = {
+     50,  75, 100, 125, 150, 175, 200, 225, 250, 275,
+};
+extern const s16 s_SpriteTeamPrice_6[] = {
+     50,  75, 100, 125, 150, 175, 200, 225, 250, 275,
+};
+extern const MenuTemplates s_MenuTemplates_02154f30 = { { { 0, 2 }, { 0, 4 }, { 0, 3 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
+extern const s16 s_SpriteWorkSpots_Farm[] = {
+    232, 560, 248, 560, 264, 560, 280, 560, 232, 576, 248, 576, 264, 576, 280, 576,
+    232, 592, 248, 592, 264, 592, 280, 592,
+};
+extern const s16 s_SpriteWorkSpots_Village[] = {
+    348, 184, 348, 200, 364, 184, 364, 200, 380, 184, 380, 200, 396, 184, 396, 200,
+    412, 184, 412, 200, 428, 184, 428, 200,
+};
+extern const s16 s_SpriteWorkSpots_BeachRoad[] = {
+    182, 354, 182, 370, 198, 354, 198, 370, 214, 354, 214, 370, 230, 354, 230, 370,
+    246, 354, 246, 370, 262, 354, 262, 370,
+};
+extern const s16 s_SpriteWorkSpots_Lake[] = {
+    224, 168, 240, 168, 224, 184, 240, 184, 224, 200, 240, 200, 224, 216, 240, 216,
+    224, 232, 240, 232, 224, 248, 240, 248,
+};
+extern const s16 s_SpriteWorkSpots_MountainPath[] = {
+    256, 464, 256, 480, 272, 464, 272, 480, 288, 464, 288, 480, 304, 464, 304, 480,
+    320, 464, 320, 480, 336, 464, 336, 480,
+};
+extern const s16 s_SpriteWorkSpots_Forest[] = {
+    247, 350, 247, 334, 247, 318, 247, 302, 247, 288, 320, 348, 320, 332, 320, 316,
+    256, 400, 272, 400, 288, 400, 304, 400,
+};
+extern const s16 s_SpriteWorkSpots_VillaFront[] = {
+    192, 256, 320, 256, 192, 288, 320, 288, 176, 256, 336, 256, 176, 288, 336, 288,
+    160, 248, 352, 248, 160, 280, 352, 280,
+};
+extern const s16 s_SpriteWorkSpots_Beach[] = {
+    127, 180, 127, 196, 111, 180, 111, 196,  95, 180,  95, 196,  79, 180,  79, 196,
+     63, 180,  63, 196,  47, 180,  47, 196,
+};
+extern const s16 s_SpriteWorkSpots_VestaFarm[] = {
+    408, 320, 456, 320, 392, 320, 472, 320, 376, 320, 488, 320, 360, 320, 504, 320,
+    344, 320, 520, 320, 328, 320, 536, 320,
+};
+extern const s16 s_SpriteFishSpots_Forest[] = {
+    136, 168, 718, 176, 738, 334, 152, 174, 706, 192, 732, 350, 168, 180, 700, 208,
+    726, 366, 184, 180, 700, 224, 724, 382,
+};
+extern const s16 s_SpriteFishSpots_MountainPath[] = {
+    184, 280,  56, 368, 200, 276,  48, 384, 216, 272,  48, 400, 232, 268,  48, 416,
+    248, 250,  52, 432, 254, 234,  50, 448,
+};
+extern const s16 s_SpriteFishSpots_Village[] = {
+    1448,  128, 1470,  360, 1448,  144, 1470,  376, 1468,  160, 1470,  392, 1484,  224, 1481,  416,
+    1478,  240, 1481,  432, 1478,  256, 1481,  448,
+};
+extern const s16 s_SpriteFishSpots_BeachRoad[] = {
+    1480,  224,  796,  402, 1480,  240,  808,  460, 1480,  256,  819,  365, 1478,  272,  880,  460,
+    1460,  368,  880,  360, 1452,  384,  896,  423,
+};
+extern const s16 s_SpriteFishSpots_Lake[] = {
+     42, 136,  64, 204,  94, 356,  44, 152,  64, 222,  94, 372,  46, 168,  64, 238,
+     96, 388,  50, 184,  74, 258,  96, 404,
+};
+extern const s16 s_SpriteFishSpots_VestaFarm[] = {
+     56, 140,  80, 404,  48, 156,  72, 420,  48, 172,  64, 436,  56, 188,  64, 452,
+     64, 204,  64, 468,  64, 220,  72, 484,
+};
+extern const s16 s_SpriteFishSpots_Beach[] = {
+    200, 468, 304, 476, 416, 472, 216, 468, 320, 476, 432, 472, 232, 468, 336, 464,
+    448, 460, 248, 468, 352, 464, 464, 460,
+};
+extern const u16 s_SpriteWork_InstantAmount[][5] = {
+    { 1, 2, 3, 4,  5 },
+    { 2, 5, 6, 7, 10 },
+    { 1, 2, 3, 4,  5 },
+    { 2, 5, 6, 8, 10 },
+    { 2, 2, 3, 4,  5 },
+    { 0, 0, 0, 0,  0 },
+    { 2, 5, 6, 8, 10 },
+};
+extern const u16 s_SpriteWork_WorkFrames[][5] = {
+    { 600, 600, 900, 1200, 1500 },
+    { 600, 600, 900, 1200, 1500 },
+    { 600, 600, 900, 1200, 1500 },
+    { 600, 600, 900, 1200, 1500 },
+    { 600, 600, 900, 1200, 1500 },
+    { 600, 600, 900, 1200, 1500 },
+    { 600, 600, 900, 1200, 1500 },
+};
+extern const u16 s_SpriteWork_RestFrames[][5] = {
+    { 360, 300, 300, 240, 240 },
+    { 360, 300, 240, 120, 120 },
+    { 360, 300, 300, 240, 240 },
+    { 360, 300, 180, 120,  60 },
+    { 360, 300, 180, 120,  60 },
+    { 360, 300, 180, 120,  60 },
+    { 360, 300, 180, 120,  60 },
+};
+extern const u16 s_SpriteWork_OffscreenFrames[][5] = {
+    { 1500, 1200, 900, 600, 300 },
+    {  800,  500, 300, 200, 100 },
+    { 1500, 1200, 900, 600, 300 },
+    {  800,  500, 300, 200, 100 },
+    {   10,   10,  10,  10,  10 },
+    {   10,   10,  10,  10,  10 },
+    {  800,  500, 300, 200, 100 },
+};
+extern const SpriteSpot s_SpriteWork_HomeSpots[] = {
+    { 1, 192,  72 },
+    { 1, 208,  72 },
+    { 2, 224,  72 },
+    { 3, 224,  88 },
+    { 3, 208,  88 },
+    { 2, 192,  88 },
+    { 1, 192, 104 },
+    { 1, 208, 104 },
+    { 2, 224, 104 },
+    { 2, 224, 120 },
+    { 2, 224, 136 },
+    { 2, 224, 152 },
+    { 3, 224, 168 },
+    { 0, 208, 168 },
+    { 0, 208, 152 },
+    { 0, 208, 136 },
+    { 3, 208, 120 },
+    { 2, 192, 120 },
+    { 2, 192, 136 },
+    { 3, 192, 152 },
+    { 0, 176, 152 },
+    { 0, 176, 136 },
+    { 3, 176, 120 },
+    { 2, 160, 120 },
+    { 2, 160, 136 },
+    { 2, 160, 152 },
+};
+extern const U8Table<56> data_021554a4 = { {
+      3,   0, 160, 168,   0,   0, 144, 168,   0,   0, 144, 152,   0,   0, 144, 136,
+      0,   0, 144, 120,   1,   0, 144, 104,   1,   0, 160, 104,   0,   0, 176, 104,
+      3,   0, 176,  88,   3,   0, 160,  88,   0,   0, 144,  88,   1,   0, 144,  72,
+      1,   0, 160,  72,   1,   0, 176,  72,
+} };
+extern const SpriteSpot s_SpriteWork_HomeSpots2[] = {
+    { 2, 192,  24 },
+    { 2, 192,  40 },
+    { 2, 192,  56 },
+    { 1, 192,  72 },
+    { 1, 208,  72 },
+    { 2, 224,  72 },
+    { 3, 224,  88 },
+    { 3, 208,  88 },
+    { 2, 192,  88 },
+    { 1, 192, 104 },
+    { 1, 208, 104 },
+    { 2, 224, 104 },
+    { 2, 224, 120 },
+    { 2, 224, 136 },
+    { 2, 224, 152 },
+    { 3, 224, 168 },
+    { 0, 208, 168 },
+    { 0, 208, 152 },
+    { 0, 208, 136 },
+    { 3, 208, 120 },
+    { 2, 192, 120 },
+    { 2, 192, 136 },
+    { 3, 192, 152 },
+    { 0, 176, 152 },
+    { 0, 176, 136 },
+    { 3, 176, 120 },
+    { 2, 160, 120 },
+    { 2, 160, 136 },
+    { 2, 160, 152 },
+    { 3, 160, 168 },
+    { 0, 144, 168 },
+    { 0, 144, 152 },
+    { 0, 144, 136 },
+    { 0, 144, 120 },
+    { 1, 144, 104 },
+    { 1, 160, 104 },
+    { 0, 176, 104 },
+    { 3, 176,  88 },
+    { 3, 160,  88 },
+    { 0, 144,  88 },
+    { 1, 144,  72 },
+    { 1, 160,  72 },
+    { 0, 176,  72 },
+    { 0, 176,  56 },
+    { 0, 176,  40 },
+    { 0, 176,  24 },
+    { 1, 176,   8 },
+    { 2, 192,   8 },
+};
+extern const u16 s_SpriteWork_WorkerRescue_0[] = {
+      1,   0, 256,   0,
+};
+u32 data_0218b26c[] = {
+    0xffff0000, 0x00000037, 0x00000004, 0x00000002, 0x00000052, 0x00000000, 0x00000000, 0x00000000,
+};
+void *data_0218b28c[] = {
+    (void *)SpriteWork_WorkerDestroy, (void *)SpriteWork_WorkerDelete, (void *)SpriteWork_WorkerUpdate,
+    (void *)SpriteWork_WorkerAnimate, (void *)SpriteWork_WorkerDraw, (void *)Entity_NopShowIcon,
+    (void *)Entity_HideIcon, NULL, NULL,
+    (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor, NULL,
+    NULL, (void *)Date_EmptyDtor, (void *)_ZN4DateD0Ev,
+    (void *)_ZNK4Date7GetTimeEv, (void *)_ZN4Date7SetTimeEj, NULL,
+    NULL, (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev,
+    NULL, NULL,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

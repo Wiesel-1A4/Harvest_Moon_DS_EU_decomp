@@ -9,6 +9,14 @@ template <int N>
 struct U8Table {
     u8 v[N];
 };
+template <int A, int B>
+struct U8Table2 {
+    u8 v[A][B];
+};
+template <int A, int B, int C>
+struct U8Table3 {
+    u8 v[A][B][C];
+};
 template <int N>
 struct S8Table {
     s8 v[N];

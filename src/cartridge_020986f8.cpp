@@ -44,7 +44,7 @@ struct CartStateWaitRemove : CartStateObj {
 extern "C" {
 
 extern const s16 s_WaveTable[];  /* wave table (256 entries, bit 15 = negative) */
-extern const s16 s_TouchFx_ParticlesSpawn_0[];  /* FX_SinCosTable_ */
+extern const s16 FX_SinCosTable_[];  /* FX_SinCosTable_ */
 extern const char *s_TouchAnimalPathByLang[];  /* "/console/touchanimal.bin" ... by language */
 extern u8 g_FileLanguage;            /* language index */
 extern char g_SpriteMgr[];
@@ -162,8 +162,8 @@ void TouchFx_ParticlesSpawn(TouchFx0209881c *self, int x, int y, int type) {
             self->motion[i].x = FxSM_Make32(x, 0);
             self->motion[i].y = FxSM_Make32(y, 0);
             self->motion[i].vy = FxSM_Make32(0, 15);
-            self->motion[i].cos = s_TouchFx_ParticlesSpawn_0[((u16)Rand_UpTo(0x10000) >> 4) * 2 + 1];
-            self->motion[i].sin = s_TouchFx_ParticlesSpawn_0[((u16)Rand_UpTo(0x10000) >> 4) * 2];
+            self->motion[i].cos = FX_SinCosTable_[((u16)Rand_UpTo(0x10000) >> 4) * 2 + 1];
+            self->motion[i].sin = FX_SinCosTable_[((u16)Rand_UpTo(0x10000) >> 4) * 2];
             self->motion[i].accel = FxSM_Make16(0, 30);
             SetX8(&self->sprites[(u32)i], FxSM_Make32(x, 0));
             SetY8(&self->sprites[(u32)i], FxSM_Make32(y, 0));

@@ -251,6 +251,7 @@ src/field_state_base_0202533c.cpp:
 src/cons_bg_020255cc.cpp:
     complete
     .text       start:0x020255cc end:0x020264f8
+    .data       start:0x02179590 end:0x021797c4
 
 src/face_020264f8.cpp:
     complete
@@ -1049,6 +1050,9 @@ src/medal_shop_0207b178.cpp:
 src/shop_0207c708.cpp:
     complete
     .text       start:0x0207c708 end:0x0207eaf0
+    .rodata     start:0x021507fc end:0x021509f8
+    .data       start:0x02187a10 end:0x021880e8
+    .bss        start:0x021c0a10 end:0x021c0ba8
 
 src/shop_0207eaf0.cpp:
     complete
@@ -1351,6 +1355,8 @@ src/sys/heap_020bf1f8.cpp:
 src/sys/palette_020bf2a0.cpp:
     complete
     .text       start:0x020bf2a0 end:0x020c066c
+    .rodata     start:0x02154690 end:0x02154914
+    .data       start:0x0218aba8 end:0x0218ac88
 
 src/sys/random_020c066c.cpp:
     complete
@@ -1399,6 +1405,8 @@ src/sprite_work_020d6bd8.cpp:
 src/sprite_work_020d7904.cpp:
     complete
     .text       start:0x020d7904 end:0x020ddeb8
+    .rodata     start:0x02154d80 end:0x021555a4
+    .data       start:0x0218b26c end:0x0218b2e8
 
 src/sprite_jobs_020ddeb8.cpp:
     complete
@@ -1488,6 +1496,8 @@ src/map_020ec5b4.cpp:
 src/map_020ec63c.cpp:
     complete
     .text       start:0x020ec63c end:0x020f2080
+    .rodata     start:0x02156244 end:0x0215676c
+    .data       start:0x0218bfac end:0x0218bff8
 
 src/maker_020f2080.cpp:
     complete
@@ -1508,6 +1518,9 @@ src/human_npc_020f3748.cpp:
 src/human_npc_mine_020f3778.cpp:
     complete
     .text       start:0x020f3778 end:0x020f7c9c
+    .rodata     start:0x02156798 end:0x021573c0
+    .data       start:0x0218c04c end:0x0218c074
+    .bss        start:0x022bc084 end:0x022bc08c
 
 src/unk/unk_020f7c9c.cpp:
     complete
@@ -1516,6 +1529,8 @@ src/unk/unk_020f7c9c.cpp:
 src/pet_020f7e20.cpp:
     complete
     .text       start:0x020f7e20 end:0x020fe49c
+    .rodata     start:0x021573c0 end:0x021575b8
+    .data       start:0x0218c074 end:0x0218c170
 
 src/player_020fe49c.cpp:
     complete
@@ -1564,6 +1579,8 @@ src/field_scene_sprites_02119194.cpp:
 src/script_native_game.cpp:
     complete
     .text       start:0x021192d0 end:0x0211f4f4
+    .rodata     start:0x02157b60 end:0x02157b98
+    .data       start:0x0218c3d8 end:0x0218c658
 
 src/state_msg_0211f4f4.cpp:
     complete
@@ -1618,6 +1635,8 @@ src/unk/unk_02124ebc.cpp:
 src/effect_02124fdc.cpp:
     complete
     .text       start:0x02124fdc end:0x021271a8
+    .rodata     start:0x02158088 end:0x0215893c
+    .data       start:0x0218c858 end:0x0218c8e4
 
 src/unk/unk_021271a8.cpp:
     complete
@@ -1967,6 +1986,7 @@ libs/nitro_system/snd/NNS_SND_sndarc_stream.c:
     .bss        start:0x022be1b0 end:0x022bf00c
 
 libs/nitro/fx/fx_sincos.c:
+    complete
     .rodata     start:0x0216f954 end:0x02173954
 
 libs/nitro_system/snd/NNS_SND_fader.c:

@@ -12653,3 +12653,48 @@ fold data_021701db
 + main s_MenuTemplates_0214b510 kind:data(any) addr:0x0214b510
 + main s_MenuTemplates_0214d304 kind:data(any) addr:0x0214d304
 + main s_MenuTemplates_0214f220 kind:data(any) addr:0x0214f220
+fold data_02188001
+fold data_0215543e
+fold data_021554de
+fold data_021580c4
+fold data_021580cc
+fold data_02158117
+fold data_02158164
+fold data_0215824c
+fold data_0215830c
+fold data_021585f9
+fold data_0215543f
+fold data_021554df
+s_MineFloorDef_Map39 s_ExcavationSiteDef
+s_Txt_MineFloorDef_Map39_0 s_ExcavationSite_Floors
+s_MineFloorDef_Map39_1_1 s_ExcavationSite_BuriedCounts
+s_MineFloorDef_Map39_1_3 s_ExcavationSite_BuriedItems
+s_Txt_Mine_MapCellKindA_0 s_MineCellKindStarts
+s_MineFloorDefs_0_0 s_Mine1_Floors
+s_MineFloorDefs_0_1_0 s_Mine1_RockCounts
+s_MineFloorDefs_0_1_1 s_Mine1_BuriedCounts
+s_MineFloorDefs_0_1_2 s_Mine1_RockItems
+s_MineFloorDefs_0_1_3 s_Mine1_BuriedItems
+s_MineFloorDefs_1_0 s_Mine2_Floors
+s_MineFloorDefs_1_1_0 s_Mine2_RockCounts
+s_MineFloorDefs_1_1_1 s_Mine2_BuriedCounts
+s_MineFloorDefs_1_1_2 s_Mine2_RockItems
+s_MineFloorDefs_1_1_3 s_Mine2_BuriedItems
+s_MineFloorDefs_2_0 s_Mine3_Floors
+s_MineFloorDefs_2_1_0 s_Mine3_RockCounts
+s_MineFloorDefs_2_1_1 s_Mine3_BuriedCounts
+s_MineFloorDefs_2_1_2 s_Mine3_RockItems
+s_MineFloorDefs_2_1_3 s_Mine3_BuriedItems
+s_MineFloorDefs_3_0 s_Mine4_Floors
+s_MineFloorDefs_3_1_0 s_Mine4_RockCounts
+s_MineFloorDefs_3_1_1 s_Mine4_BuriedCounts
+s_MineFloorDefs_3_1_2 s_Mine4_RockItems
+s_MineFloorDefs_3_1_3 s_Mine4_BuriedItems
+fold data_02156530
+fold data_02156558
+fold s_MineGrid_RandomPos_0
++ main s_MineNoItem kind:data(any) addr:0x021567b8
++ main s_MenuTemplates_02157468 kind:data(any) addr:0x02157468
++ main s_MenuTemplates_02154820 kind:data(any) addr:0x02154820
++ main s_MenuTemplates_02154f30 kind:data(any) addr:0x02154f30
+s_TouchFx_ParticlesSpawn_0 FX_SinCosTable_

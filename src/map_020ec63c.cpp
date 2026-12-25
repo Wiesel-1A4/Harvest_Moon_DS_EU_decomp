@@ -5,6 +5,8 @@
 #include "game/file_stream.h"
 #include "game/GameClock.h"
 #include "game/map.h"
+#include "game/map_anim.h"
+#include "game/data_table.h"
 
 BOOL GetEventFlag(u32 id);
 
@@ -1900,3 +1902,328 @@ void MapExtra_Load(MapObj68 *self, int index, int slot) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+extern const u16 s_MapAnimSteps_02156244[];
+extern const u16 s_MapAnimSteps_02156250[];
+extern const u16 s_MapAnimSteps_02156264[];
+extern const u16 s_MapAnimSteps_02156278[];
+extern const u16 s_MapAnimSteps_02156284[];
+extern const u16 s_MapAnimSteps_02156298[];
+extern const u16 s_MapAnimSteps_021562a0[];
+extern const u16 s_MapAnimSteps_021562b0[];
+extern const u16 s_MapAnimSteps_021562c4[];
+extern const u16 s_MapAnimSteps_021562d8[];
+extern const u16 s_MapAnimSteps_021564b8[];
+extern const u16 s_MapAnimSteps_021564c4[];
+extern const u16 s_MapAnimSteps_021564d0[];
+extern const u16 s_MapAnimSteps_021564e4[];
+#pragma explicit_zero_data on
+extern const u16 s_MapAnimSteps_02156244[] = {
+    4096, 4097, 4098, 4099,  242,    0,
+};
+extern const u16 s_MapAnimSteps_02156250[] = {
+    4096, 4097, 4098, 4099, 4100, 4101, 4102, 4103,  242,    0,
+};
+extern const u16 s_MapAnimSteps_02156264[] = {
+    1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031,  242,    0,
+};
+extern const u16 s_MapAnimSteps_02156278[] = {
+    2048, 2049, 2050, 2051,  242,    0,
+};
+extern const u16 s_MapAnimSteps_02156284[] = {
+    1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031,  242,    0,
+};
+extern const u16 s_MapAnimSteps_02156298[] = {
+    4096, 4097, 4098,  242,
+};
+extern const u16 s_MapAnimSteps_021562a0[] = {
+    3072, 3073, 3074, 3075, 3076, 3077,  242,    0,
+};
+extern const u16 s_MapAnimSteps_021562b0[] = {
+    4608, 3073, 3074, 3587, 3332, 3589, 3334, 4103,  242,    0,
+};
+extern const u16 s_MapAnimSteps_021562c4[] = {
+    4608, 3073, 3074, 3587, 3332, 3589, 3334, 4103,  242,    0,
+};
+extern const u16 s_MapAnimSteps_021562d8[] = {
+    43507,  2560,  2561,   256,   241,     0,
+};
+extern const MapTileAnimDef s_MapAnimTiles_021562e4[] = {
+    { 0, 0x7BC, 128, (u16 *)s_MapAnimSteps_02156250 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_021562f0[] = {
+    { 32, 0x7B8, 128, (u16 *)s_MapAnimSteps_02156244 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_021562fc[] = {
+    { 0, 0x7B8, 256, (u16 *)s_MapAnimSteps_021562a0 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_02156308[] = {
+    { 0, 0xBEE, 576, (u16 *)s_MapAnimSteps_021562d8 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156314[] = {
+    { 21, 63, 0, (u16 *)s_MapAnimSteps_02156244 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_0215631c[] = {
+    { 78, 63, 0x0E, (u16 *)s_MapAnimSteps_021562d8 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156324[] = {
+    { 0, 0, 4, (u16 *)s_MapAnimSteps_02156244 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_0215632c[] = {
+    { 0, 0x7BC, 128, (u16 *)s_MapAnimSteps_02156244 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156338[] = {
+    { 29, 27, 0x2106, (u16 *)s_MapAnimSteps_021564b8 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156340[] = {
+    { 11, 8, 0, (u16 *)s_MapAnimSteps_02156278 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156348[] = {
+    { 14, 10, 0x1000, (u16 *)s_MapAnimSteps_02156244 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156350[] = {
+    { 186, 40, 0x0A, (u16 *)s_MapAnimSteps_02156250 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156358[] = {
+    { 190, 40, 0x12, (u16 *)s_MapAnimSteps_02156250 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156360[] = {
+    { 100, 2, 0x2100, (u16 *)s_MapAnimSteps_02156284 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156368[] = {
+    { 101, 5, 0x2108, (u16 *)s_MapAnimSteps_02156284 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156370[] = {
+    { 26, 24, 0x2103, (u16 *)s_MapAnimSteps_02156244 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156378[] = {
+    { 28, 33, 0x1107, (u16 *)s_MapAnimSteps_02156278 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156380[] = {
+    { 35, 33, 0x110B, (u16 *)s_MapAnimSteps_02156278 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156388[] = {
+    { 31, 34, 0x110F, (u16 *)s_MapAnimSteps_02156278 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_02156390[] = {
+    { 48, 0x795, 1120, (u16 *)s_MapAnimSteps_021562b0 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_0215639c[] = {
+    { 328, 0x789, 384, (u16 *)s_MapAnimSteps_021562c4 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_021563a8[] = {
+    { 48, 0x7AC, 384, (u16 *)s_MapAnimSteps_021562c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563b4[] = {
+    { 168, 15, 5, (u16 *)s_MapAnimSteps_02156298 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563bc[] = {
+    { 118, 27, 0x2105, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563c4[] = {
+    { 145, 27, 0x2105, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563cc[] = {
+    { 116, 44, 0x2105, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563d4[] = {
+    { 147, 44, 0x2105, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563dc[] = {
+    { 118, 28, 0x1106, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563e4[] = {
+    { 145, 28, 0x1106, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563ec[] = {
+    { 116, 45, 0x1106, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021563f4[] = {
+    { 147, 45, 0x1106, (u16 *)s_MapAnimSteps_021564c4 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_021563fc[] = {
+    { 32, 0x7B0, 384, (u16 *)s_MapAnimSteps_021562c4 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156408[] = {
+    { 2, 25, 0, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156410[] = {
+    { 3, 0, 0x1100, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156418[] = {
+    { 12, 0, 0x1100, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156420[] = {
+    { 3, 1, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156428[] = {
+    { 3, 5, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156430[] = {
+    { 3, 9, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156438[] = {
+    { 3, 13, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156440[] = {
+    { 3, 17, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156448[] = {
+    { 3, 21, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156450[] = {
+    { 12, 1, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156458[] = {
+    { 12, 5, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156460[] = {
+    { 12, 9, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156468[] = {
+    { 12, 13, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156470[] = {
+    { 12, 17, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156478[] = {
+    { 12, 21, 0x2108, (u16 *)s_MapAnimSteps_02156264 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156480[] = {
+    { 40, 16, 0x1110, (u16 *)s_MapAnimSteps_02156278 },
+};
+extern const MapTileAnimDef s_MapAnimTiles_02156488[] = {
+    { 32, 0xCEA, 4544, (u16 *)s_MapAnimSteps_021564d0 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_02156494[] = {
+    { 0, 40, 4, (u16 *)s_MapAnimSteps_02156250 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_0215649c[] = {
+    { 3, 40, 0x0C, (u16 *)s_MapAnimSteps_02156250 },
+};
+extern const MapPatchAnimDef s_MapAnimPatches_021564a4[] = {
+    { 50, 34, 5, (u16 *)s_MapAnimSteps_02156298 },
+};
+extern const MapPalAnimDef s_MapAnimColours_021564ac[] = {
+    { 0, 32, 1, 0, (u16 *)s_MapAnimSteps_021564e4 },
+};
+extern const u16 s_MapAnimSteps_021564b8[] = {
+    2304, 2049, 2050, 2307,  242,    0,
+};
+extern const u16 s_MapAnimSteps_021564c4[] = {
+    2048, 2050, 2052, 2054, 2056,  242,
+};
+extern const u16 s_MapAnimSteps_021564d0[] = {
+    1536, 1537, 1538, 1539, 1540, 1541, 1542, 1543,  242,    0,
+};
+extern const u16 s_MapAnimSteps_021564e4[] = {
+    4096, 1025, 1026, 1027, 1028, 1029, 1030, 4103, 1030, 1029, 1028, 1027, 1026, 1025, 2048, 2055,
+    2048, 2055, 2048, 2055,  242,    0,
+};
+extern const u16 s_TreePatches_Map0[] = {
+    4353, 8448, 4355, 8450, 4357, 8452,
+};
+extern const u16 s_TreePatches_Map2[] = {
+    4353, 8448, 4355, 8450, 4357, 8452,
+};
+extern const u16 s_Map_SetupObjects_0[] = {
+    12544, 12545, 12546,
+};
+extern const MapPatchPair s_ShedPatches[] = {
+    { 8464, 4372 },
+    { 8472, 4380 },
+    { 8472, 4384 },
+};
+extern const GroundGfxRec s_SeasonGroundGfx[] = {
+    {     0, 3783,  3784, 661,  4448, 768,  5216, 394 },
+    {  5612, 3572,  9184, 729,  9916, 768, 10684, 518 },
+    { 11204, 3220, 14424, 656, 15080, 768, 15848, 474 },
+};
+extern const DoorRec s_DoorPatches[] = {
+    {  30, 20, 0x0000, { 0x00, 0x0A } },
+    {  21, 17, 0x1000, { 0x0A, 0x0B } },
+    {  39,  4, 0x1000, { 0x0A, 0x0C } },
+    {   3,  4, 0x1000, { 0x0A, 0x0D } },
+    {  21,  3, 0x1000, { 0x0E, 0x0F } },
+    {   7, 12, 0x0002, { 0x00, 0x10 } },
+    {  49, 62, 0x0010, { 0x01, 0x30 } },
+    {   2,  0, 0x000A, { 0x30, 0x30 } },
+    {   2,  0, 0x000C, { 0x30, 0x30 } },
+    {  83, 62, 0x0012, { 0x01, 0x34 } },
+    {  34, 62, 0x0014, { 0x01, 0x37 } },
+    {   1,  0, 0x0018, { 0x01, 0x35 } },
+    {   1,  0, 0x001A, { 0x01, 0x36 } },
+    {   1,  0, 0x0000, { 0x01, 0x41 } },
+    {   1,  0, 0x0000, { 0x01, 0x42 } },
+    {   1,  0, 0x0000, { 0x01, 0x43 } },
+    {   1,  0, 0x0000, { 0x01, 0x44 } },
+    {   1,  0, 0x0000, { 0x01, 0x45 } },
+    {   1,  0, 0x0000, { 0x01, 0x46 } },
+    {   1,  0, 0x0000, { 0x01, 0x47 } },
+    {  59, 20, 0x0000, { 0x02, 0x11 } },
+    {  80, 20, 0x0002, { 0x02, 0x13 } },
+    { 102, 20, 0x0004, { 0x02, 0x15 } },
+    {  80, 51, 0x0006, { 0x02, 0x16 } },
+    {  26,  2, 0x1000, { 0x16, 0x17 } },
+    { 123, 55, 0x0008, { 0x02, 0x19 } },
+    {  11,  2, 0x1000, { 0x19, 0x1A } },
+    {  33,  2, 0x1000, { 0x19, 0x1B } },
+    {   8, 10, 0x1000, { 0x1C, 0x1E } },
+    {   8, 27, 0x1000, { 0x1C, 0x1F } },
+    {  32, 10, 0x1000, { 0x1D, 0x20 } },
+    {  11, 10, 0x1000, { 0x1D, 0x21 } },
+    {  66, 58, 0x0000, { 0x03, 0x23 } },
+    { 105, 12, 0x0002, { 0x03, 0x24 } },
+    { 168, 26, 0x0004, { 0x03, 0x26 } },
+    {  20,  9, 0x0001, { 0x05, 0x38 } },
+    {  63, 26, 0x0000, { 0x06, 0x2A } },
+    { 163, 22, 0x0002, { 0x06, 0x06 } },
+    {  74, 23, 0x0002, { 0x08, 0x27 } },
+    {  60, 23, 0x0000, { 0x08, 0x29 } },
+    {  16, 42, 0x0000, { 0x09, 0x2D } },
+    {  45, 41, 0x0002, { 0x09, 0x09 } },
+};
+extern const MapObstacle s_MapObstacles[] = {
+    { 152, 12, 0x1506 },
+    { 174, 26, 0x1506 },
+    { 156, 14, 0x110F },
+    {  70, 18, 0x1507 },
+    {  74, 20, 0x1507 },
+    {  86, 22, 0x1507 },
+    {  82, 18, 0x1115 },
+    {  80, 48, 0x1115 },
+    {  74, 50, 0x1115 },
+    {  78, 54, 0x1115 },
+    {  99,  3, 0x036B },
+    { 216,  3, 0x02BC },
+    { 212,  2, 0x0000 },
+    { 128,  0, 0x0000 },
+    { 128,  1, 0x0000 },
+};
+extern const U8Table<32> s_TreeCells_Map0 = { {
+    17, 28,  2, 17, 30,  2, 19, 31,  2, 21, 32,  2, 23, 32,  2, 45,
+    28,  2, 45, 30,  2, 43, 31,  2, 41, 32,  2, 39, 32,  2,  0,  0,
+} };
+extern const U8Table<120> s_TreeCells_Map2 = { {
+     17,  13,   1,  19,  13,   1,  21,  13,   1,  41,  13,   1,  43,  13,   1,  45,
+     13,   1,  64,  23,   1,  68,  23,   1,  74,  13,   2,  74,  15,   1,  74,  17,
+      1,  74,  19,   1,  74,  21,   1,  76,  23,   1,  78,  23,   1,  84,  23,   1,
+     86,  23,   1,  88,  13,   2,  88,  15,   1,  88,  17,   1,  88,  19,   1,  88,
+     21,   1,  94,  15,   2,  94,  17,   1,  94,  19,   1,  94,  21,   1,  96,  23,
+      1,  98,  23,   1, 100,  23,   1, 106,  23,   1, 109,  15,   2, 109,  17,   1,
+    109,  19,   1, 111,  50,   2, 111,  52,   1, 111,  54,   1, 129,  58,   1, 133,
+     52,   2, 133,  54,   1, 133,  56,   1,
+} };
+char s_Path_Map_LoadSeason_0[] = "/map/map.bin";
+char s_Path_Map_LoadGfx_0[] = "/map/mapextra.bin";
+char s_Path_Map_LoadGround_0[] = "/map/ground.bin";
+char s_Path_MapTv_ReadFile_0[] = "/console/television.bin";
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

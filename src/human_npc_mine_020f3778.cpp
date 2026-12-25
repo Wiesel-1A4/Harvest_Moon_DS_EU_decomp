@@ -9,6 +9,7 @@
 
 #include "game/npc.h"
 #include "game/MapWarp.h"
+#include "game/data_table.h"
 
 inline const NpcMoves *HumanNpc_Moves(NpcSchedule *s) {
     return s->route[s->routePos].moves;
@@ -43,10 +44,9 @@ extern "C" {
 extern const char s_FourDirections[];
 extern u16 s_MineCell1004Items[];
 extern GridSize s_GridSizeByMap[];
-extern char s_MineGrid_RandomPos_0[];
-extern MineFloorDef s_MineFloorDef_Map39;
+extern MineFloorDef s_ExcavationSiteDef;
 extern MineFloorDef s_MineFloorDefs[];
-extern const u8 s_Txt_Mine_MapCellKindA_0[];
+extern const u8 s_MineCellKindStarts[];
 extern const ScheduleVariant s_Schedule_Barney[];
 extern const ScheduleVariant s_Schedule_ChildStage2[];
 extern const ScheduleVariant s_Schedule_ChildStage1[];
@@ -1428,12 +1428,12 @@ void MineGrid_Setup(Entity *map) {
     }
     MineFloorDef *tbl;
     if (m == 0x39) {
-        tbl = &s_MineFloorDef_Map39;
+        tbl = &s_ExcavationSiteDef;
     } else {
         tbl = &s_MineFloorDefs[Mine_GetId()];
     }
-    s_MineGridTables.items = (u16 *)tbl->unk4[2];
-    s_MineGridTables.unkC = (u16 *)tbl->unk4[3];
+    s_MineGridTables.rockItems = tbl->rockItems;
+    s_MineGridTables.buriedItems = tbl->buriedItems;
     if (!p->flag3) {
         p->flag3 = 1;
         Mine_GenerateFloor(map->id);
@@ -1456,7 +1456,7 @@ void MineGrid_Setup(Entity *map) {
                 for (x = 7; x <= 8; x++) {
                     u8 *c = Mine_GetCell(0x3b, x, y);
                     u8 v = *c;
-                    if (s_MineGridTables.unkC[(v & 0xf) - 1] == 0x1000) {
+                    if (s_MineGridTables.buriedItems[(v & 0xf) - 1] == 0x1000) {
                         *c = v & 0xf0;
                     }
                 }
@@ -1486,7 +1486,7 @@ void Mine_DrawCells(Entity *map) {
             if (v >> 4 != 0) {
                 t = 0xb000;
             } else if (kind < 0xc) {
-                if (s_MineGridTables.unkC[kind - 1] == 0x1000) {
+                if (s_MineGridTables.buriedItems[kind - 1] == 0x1000) {
                     Map_SetAttrRect(g_MineGrid.obj, x * 2, y * 2, 2, 2, 0xd0, 0xf0);
                 }
             } else {
@@ -1537,7 +1537,7 @@ Item Mine_TakeCellItem(int id, int x, int y) {
     if (kind == 0) {
         t = 0xc;
     } else {
-        int k = s_MineGridTables.unkC[kind - 1];
+        int k = s_MineGridTables.buriedItems[kind - 1];
         t = 0xc;
         if (k < 0x1000) {
             result.id = k;
@@ -1649,7 +1649,7 @@ Item Mine_DigBuriedItem(int id, int x, int y) {
     MapIcons_Spawn(g_MapIcons, id, 0, (x << 12) + 0x800, (y << 12) + 0x1000);
     GameFlag_Set(0x76b);
     if (crop != 1) {
-        result.id = s_MineGridTables.items[crop - 2];
+        result.id = s_MineGridTables.rockItems[crop - 2];
         Item item;
         item.id = result.id;
         item.variant = 0;
@@ -1668,7 +1668,7 @@ Item Mine_DigBuriedItem(int id, int x, int y) {
     }
     *p = kind;
     Map_DrawFieldTile(g_MineGrid.obj, x, y, 0x7500);
-    if (s_MineGridTables.unkC[kind - 1] == 0x1000) {
+    if (s_MineGridTables.buriedItems[kind - 1] == 0x1000) {
         Map_SetAttrRect(g_MineGrid.obj, x * 2, y * 2, 2, 2, 0xd0, 0xf0);
     }
     Stats_SetItemFlag(result.id);
@@ -1685,7 +1685,7 @@ void Mine_ClearCell(int x, int y) {
     u8 v = *p;
     int kind = v & 0xf;
     int hi = v >> 4;
-    if (s_MineGridTables.unkC[kind - 1] == 0x1000) {
+    if (s_MineGridTables.buriedItems[kind - 1] == 0x1000) {
         kind = 0;
     }
     *p = kind;
@@ -1728,7 +1728,7 @@ void Mine_GenerateFloor(int id) {
         A = 0;
         b = Mine_GetSeasonIndex();
         B = A;
-        tbl = &s_MineFloorDef_Map39;
+        tbl = &s_ExcavationSiteDef;
     } else {
         int kind = Mine_GetId();
         B = Mine_GetFloor();
@@ -1744,11 +1744,11 @@ void Mine_GenerateFloor(int id) {
         len = 0x62;
     }
     MIi_CpuClear16(0, grid, len);
-    p = &tbl->levels[A * 3];
+    p = &tbl->floors[A * 3];
     cnt = Rand_Range(p[1], p[2]);
-    int k = tbl->unk14 * 2;
-    p = tbl->unk4[0] + k * B;
-    for (i = 0; i < tbl->unk14; i++) {
+    int k = tbl->numRockItems * 2;
+    p = tbl->rockCounts + k * B;
+    for (i = 0; i < tbl->numRockItems; i++) {
         if (cnt <= 0) {
             goto second;
         }
@@ -1765,9 +1765,9 @@ void Mine_GenerateFloor(int id) {
         cnt--;
     }
 second:
-    int k2 = tbl->unk15 * 2;
-    p = tbl->unk4[1] + k2 * b;
-    for (j = 0; j < tbl->unk15; j++) {
+    int k2 = tbl->numBuriedItems * 2;
+    p = tbl->buriedCounts + k2 * b;
+    for (j = 0; j < tbl->numBuriedItems; j++) {
         m = Rand_Range(p[0], p[1]);
         p += 2;
         for (; m != 0; m--) {
@@ -1812,7 +1812,7 @@ u8 Mine_EnterFloor(u16 value) {
     g_GameData->sub5234.mineFloor = value;
     Mine_ClearFloorFlags();
     int level = Mine_GetFloorType(Mine_GetId(), value);
-    return s_MineFloorDefs[Mine_GetId()].levels[level * 3];
+    return s_MineFloorDefs[Mine_GetId()].floors[level * 3];
 }
 
 // 0x020f75e8
@@ -1921,7 +1921,7 @@ int Mine_MapCellKindA(int kind, u32 value) {
             return 1;
         }
         for (u32 i = 0; i < 0x12; i++) {
-            if (value == s_Txt_Mine_MapCellKindA_0[i]) {
+            if (value == s_MineCellKindStarts[i]) {
                 return 2;
             }
         }
@@ -1932,7 +1932,7 @@ int Mine_MapCellKindA(int kind, u32 value) {
             return 4;
         }
         for (u32 i = 0; i < 0x12; i++) {
-            if (value == s_Txt_Mine_MapCellKindA_0[i] + 300 || value == s_Txt_Mine_MapCellKindA_0[i] + 700) {
+            if (value == s_MineCellKindStarts[i] + 300 || value == s_MineCellKindStarts[i] + 700) {
                 return 5;
             }
         }
@@ -2080,3 +2080,297 @@ int Mine_MapCellKindB(int kind, u32 value) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void _ZN2vt15PureVirtualBaseD1Ev(void);
+void _ZN2vt15PureVirtualBaseD0Ev(void);
+extern const u32 s_ExcavationSite_Floors[];
+extern const U8Table<20> s_ExcavationSite_BuriedItems;
+extern const U8Table3<6, 10, 2> s_ExcavationSite_BuriedCounts;
+extern const U8Table2<2, 3> s_Mine1_Floors;
+extern const U8Table<8> s_Mine1_BuriedItems;
+extern const U8Table3<4, 4, 2> s_Mine1_BuriedCounts;
+extern const u16 s_Mine1_RockItems[];
+extern const U8Table3<11, 5, 2> s_Mine1_RockCounts;
+extern const U8Table2<5, 3> s_Mine2_Floors;
+extern const u16 s_Mine2_BuriedItems[];
+extern const U8Table3<9, 5, 2> s_Mine2_BuriedCounts;
+extern const u16 s_Mine2_RockItems[];
+extern const U8Table3<48, 13, 2> s_Mine2_RockCounts;
+extern const U8Table2<5, 3> s_Mine3_Floors;
+extern const u16 s_Mine3_BuriedItems[];
+extern const U8Table3<8, 7, 2> s_Mine3_BuriedCounts;
+extern const u16 s_Mine3_RockItems[];
+extern const U8Table3<23, 12, 2> s_Mine3_RockCounts;
+extern const U8Table2<6, 3> s_Mine4_Floors;
+extern const u16 s_Mine4_BuriedItems[];
+extern const U8Table3<13, 8, 2> s_Mine4_BuriedCounts;
+extern const u16 s_Mine4_RockItems[];
+extern const U8Table3<12, 10, 2> s_Mine4_RockCounts;
+#pragma explicit_zero_data on
+extern const U8Table<12> s_FourDirections = { {
+      0,   1, 255,   0,   0, 255,   1,   0, 255, 255,   0,   0,
+} };
+/* the items a find of kind 0x1004 picks from */
+extern const u16 s_MineCell1004Items[] = {
+    0x130, 0x131, 0x132, 0x133, 0x129, 0x136, 0x134, 0x135, 0x137, 0x138,
+};
+/* { -1, 0, 0 }: no item */
+extern const u32 s_MineNoItem[] = {
+    0x0000ffff,
+};
+/* width, height of the grid of maps 0x39..0x3F */
+extern const GridSize s_GridSizeByMap[] = {
+    { 14,  7 },
+    { 14,  7 },
+    { 14,  7 },
+    { 14,  7 },
+    { 14, 14 },
+    { 29, 14 },
+    { 29, 30 },
+    {  0,  0 },
+};
+/* map, min, max number of rocks */
+extern const u32 s_ExcavationSite_Floors[] = {
+    0x00000039,
+};
+extern const U8Table<20> s_ExcavationSite_BuriedItems = { {
+    0x48, 0x00, 0x4D, 0x00, 0x4B, 0x00, 0x49, 0x00, 0x4A, 0x00, 0x4C, 0x00, 0x4F, 0x00, 0x50, 0x00,
+    0x4E, 0x00, 0x1B, 0x00,
+} };
+extern const U8Table3<6, 10, 2> s_ExcavationSite_BuriedCounts = { {
+    { { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 2 }, { 0, 0 }, { 10, 15 } },
+    { { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 0 }, { 0, 0 }, { 1, 2 }, { 0, 0 }, { 0, 0 }, { 10, 15 } },
+    { { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 0 }, { 1, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 10, 15 } },
+    { { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 1, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 10, 15 } },
+    { { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 2, 3 }, { 2, 3 }, { 2, 3 }, { 2, 3 }, { 0, 0 }, { 20, 30 } },
+    { { 1, 3 }, { 1, 3 }, { 1, 3 }, { 1, 3 }, { 2, 3 }, { 2, 3 }, { 2, 3 }, { 2, 3 }, { 0, 1 }, { 30, 40 } },
+} };
+extern const MineFloorDef s_ExcavationSiteDef = {
+    (u8 *)s_ExcavationSite_Floors,
+    NULL,
+    (u8 *)&s_ExcavationSite_BuriedCounts,
+    NULL,
+    (u16 *)&s_ExcavationSite_BuriedItems,
+    0,
+    10,
+    { 0, 0 },
+};
+/* The four mines: floors { map, min, max number of rocks }, counts { min, max } per find (see MineFloorDef). */
+extern const U8Table2<2, 3> s_Mine1_Floors = { {
+    { 58, 10, 20 },
+    { 60, 20, 35 },
+} };
+extern const U8Table<8> s_Mine1_BuriedItems = { {
+    0x02, 0x10, 0x00, 0x10, 0x1B, 0x00, 0x0D, 0x01,
+} };
+extern const U8Table3<4, 4, 2> s_Mine1_BuriedCounts = { {
+    { { 20, 25 }, { 1, 5 }, { 20, 30 }, { 3, 5 } },
+    { { 20, 25 }, { 1, 4 }, { 20, 30 }, { 4, 6 } },
+    { { 10, 12 }, { 1, 3 }, { 30, 40 }, { 6, 9 } },
+    { { 0, 0 },   { 0, 0 }, { 30, 40 }, { 45, 50 } },
+} };
+extern const u16 s_Mine1_RockItems[] = {
+    0x16, 0x34, 0x35, 0x36, 0x39,
+};
+extern const U8Table3<11, 5, 2> s_Mine1_RockCounts = { {
+    { { 10, 12 }, { 7, 10 }, { 2, 5 },  { 0, 0 },   { 0, 0 } },
+    { { 8, 10 },  { 7, 10 }, { 2, 5 },  { 0, 0 },   { 0, 0 } },
+    { { 4, 5 },   { 7, 10 }, { 2, 5 },  { 0, 0 },   { 0, 0 } },
+    { { 4, 5 },   { 5, 6 },  { 7, 10 }, { 1, 2 },   { 0, 0 } },
+    { { 4, 6 },   { 5, 6 },  { 7, 10 }, { 2, 5 },   { 0, 0 } },
+    { { 6, 6 },   { 4, 5 },  { 7, 10 }, { 2, 5 },   { 0, 0 } },
+    { { 4, 5 },   { 4, 5 },  { 5, 6 },  { 7, 10 },  { 1, 2 } },
+    { { 4, 5 },   { 3, 4 },  { 3, 4 },  { 7, 10 },  { 1, 2 } },
+    { { 3, 4 },   { 3, 4 },  { 3, 4 },  { 7, 10 },  { 2, 5 } },
+    { { 3, 4 },   { 1, 2 },  { 1, 2 },  { 20, 25 }, { 10, 12 } },
+    { { 2, 4 },   { 1, 2 },  { 0, 1 },  { 10, 15 }, { 10, 12 } },
+} };
+extern const U8Table2<5, 3> s_Mine2_Floors = { {
+    { 58,  8, 10 },
+    { 59, 15, 20 },
+    { 62, 38, 40 },
+    { 61, 18, 20 },
+    { 60, 12, 15 },
+} };
+extern const u16 s_Mine2_BuriedItems[] = {
+    0x1002, 0x1000, 0x001B, 0x010D, 0x0019,
+};
+extern const U8Table3<9, 5, 2> s_Mine2_BuriedCounts = { {
+    { { 20, 25 }, { 1, 5 }, { 20, 30 }, { 3, 5 },   { 0, 0 } },
+    { { 0, 0 },   { 0, 0 }, { 30, 40 }, { 2, 5 },   { 0, 0 } },
+    { { 20, 25 }, { 1, 1 }, { 0, 0 },   { 0, 0 },   { 1, 1 } },
+    { { 10, 15 }, { 1, 2 }, { 80, 99 }, { 20, 30 }, { 0, 0 } },
+    { { 10, 12 }, { 1, 2 }, { 20, 30 }, { 40, 50 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 4 }, { 20, 30 }, { 4, 6 },   { 0, 0 } },
+    { { 10, 12 }, { 1, 3 }, { 30, 40 }, { 6, 9 },   { 0, 0 } },
+    { { 10, 12 }, { 1, 2 }, { 30, 40 }, { 2, 5 },   { 0, 0 } },
+    { { 10, 12 }, { 1, 2 }, { 30, 40 }, { 2, 5 },   { 0, 0 } },
+} };
+extern const u16 s_Mine2_RockItems[] = {
+    0x016, 0x047, 0x03F, 0x03E, 0x186, 0x045, 0x042, 0x043, 0x044, 0x046, 0x038, 0x037, 0x041,
+};
+extern const U8Table3<48, 13, 2> s_Mine2_RockCounts = { {
+    { { 5, 8 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 8, 10 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 8, 10 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 15, 20 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 3, 5 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 8, 10 }, { 0, 2 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 8, 10 }, { 0, 1 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 15, 20 }, { 0, 1 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 3, 5 }, { 0, 1 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 8, 10 }, { 0, 2 }, { 0, 2 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 8, 10 }, { 0, 1 }, { 0, 1 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 15, 20 }, { 0, 1 }, { 0, 1 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 3, 5 }, { 0, 1 }, { 0, 1 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 8, 10 }, { 0, 2 }, { 0, 2 }, { 0, 2 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 8, 10 }, { 0, 1 }, { 0, 1 }, { 0, 1 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 15, 20 }, { 0, 1 }, { 0, 1 }, { 0, 1 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 3, 5 }, { 0, 1 }, { 0, 1 }, { 0, 1 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 8, 10 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 0 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 8, 10 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 15, 20 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 3, 5 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 8, 10 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 8, 10 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 15, 20 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 3, 5 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 0, 0 }, { 8, 10 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 0 }, { 8, 10 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 0 }, { 15, 20 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 0 }, { 3, 5 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 8, 10 }, { 0, 0 }, { 0, 2 }, { 0, 2 }, { 0, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 8, 10 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 15, 20 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 3, 5 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 8, 10 }, { 0, 2 }, { 0, 0 }, { 0, 2 }, { 0, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 8, 10 }, { 0, 1 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 15, 20 }, { 0, 1 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 3, 5 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 0, 2 }, { 8, 10 }, { 0, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 8, 10 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 12, 18 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 15, 20 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 }, { 3, 5 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 32, 35 }, { 0, 0 }, { 0, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 10, 16 }, { 1, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 5, 8 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 5, 10 }, { 0, 0 }, { 1, 4 }, { 0, 0 }, { 0, 0 }, { 25, 30 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 10, 16 }, { 0, 3 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 3, 5 }, { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 5, 8 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+} };
+extern const U8Table2<5, 3> s_Mine3_Floors = { {
+    { 58,  95, 100 },
+    { 60,  30,  50 },
+    { 59,  80,  85 },
+    { 61, 100, 150 },
+    { 62,  12,  15 },
+} };
+extern const u16 s_Mine3_BuriedItems[] = {
+    0x1002, 0x1000, 0x001B, 0x010D, 0x1003, 0x1004, 0x0019,
+};
+extern const U8Table3<8, 7, 2> s_Mine3_BuriedCounts = { {
+    { { 20, 25 }, { 1, 2 }, { 20, 30 }, { 3, 5 },   { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 1 }, { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 1, 1 } },
+    { { 10, 13 }, { 1, 2 }, { 20, 30 }, { 3, 5 },   { 0, 1 }, { 0, 0 }, { 0, 0 } },
+    { { 10, 15 }, { 1, 2 }, { 20, 30 }, { 2, 4 },   { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 10, 15 }, { 1, 2 }, { 20, 30 }, { 30, 40 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 10, 13 }, { 1, 2 }, { 20, 30 }, { 3, 5 },   { 0, 0 }, { 0, 1 }, { 0, 0 } },
+    { { 7, 9 },   { 0, 1 }, { 20, 30 }, { 2, 4 },   { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 },   { 0, 0 }, { 20, 30 }, { 30, 40 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+} };
+extern const u16 s_Mine3_RockItems[] = {
+    0x016, 0x034, 0x035, 0x036, 0x039, 0x182, 0x183, 0x184, 0x185, 0x03C, 0x03D, 0x03A,
+};
+extern const U8Table3<23, 12, 2> s_Mine3_RockCounts = { {
+    { { 90, 95 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 },   { 1, 3 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 }, { 1, 3 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 }, { 0, 0 }, { 1, 3 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 0, 1 },   { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 3 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 8, 10 },  { 0, 1 },   { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 0, 1 }, { 0, 1 } },
+    { { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 3 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 },   { 5, 9 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 }, { 5, 9 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 }, { 0, 0 }, { 5, 9 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 1 },   { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 5, 9 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 50, 80 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 4 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 1 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 1 },   { 0, 0 },   { 0, 0 },   { 10, 15 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 20, 30 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 0, 1 } },
+    { { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 },   { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 2, 5 }, { 0, 1 }, { 0, 1 } },
+} };
+extern const U8Table2<6, 3> s_Mine4_Floors = { {
+    { 58,   0,   0 },
+    { 59, 100, 100 },
+    { 59,   1,   1 },
+    { 63,   1,   1 },
+    { 63, 244, 244 },
+    { 61,  10,  15 },
+} };
+extern const u16 s_Mine4_BuriedItems[] = {
+    0x1002, 0x1000, 0x001B, 0x0031, 0x0032, 0x0033, 0x010D, 0x0019,
+};
+extern const U8Table3<13, 8, 2> s_Mine4_BuriedCounts = { {
+    { { 20, 25 }, { 1, 2 }, { 20, 30 }, { 3, 5 },   { 0, 0 },   { 0, 0 },     { 0, 1 }, { 0, 0 } },
+    { { 1, 1 },   { 1, 1 }, { 20, 25 }, { 20, 25 }, { 20, 25 }, { 20, 25 },   { 1, 2 }, { 0, 0 } },
+    { { 50, 55 }, { 1, 1 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 1, 1 },     { 0, 0 }, { 1, 1 } },
+    { { 20, 25 }, { 0, 0 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 1, 1 },     { 0, 0 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 25, 50 }, { 5, 7 },   { 0, 1 },   { 0, 0 },     { 3, 5 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 15, 30 }, { 15, 30 }, { 3, 5 },   { 0, 0 },     { 3, 5 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 10, 20 }, { 25, 50 }, { 5, 7 },   { 0, 1 },     { 3, 5 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 5, 7 },   { 10, 20 }, { 25, 50 }, { 5, 7 },     { 3, 5 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 1, 3 },   { 5, 7 },   { 10, 20 }, { 25, 50 },   { 3, 5 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 1, 3 },   { 1, 3 },   { 5, 7 },   { 30, 60 },   { 3, 5 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 0, 1 },   { 0, 1 },   { 1, 3 },   { 35, 65 },   { 3, 5 }, { 0, 0 } },
+    { { 20, 25 }, { 1, 3 }, { 0, 1 },   { 0, 1 },   { 0, 1 },   { 37, 70 },   { 3, 5 }, { 0, 0 } },
+    { { 0, 0 },   { 0, 0 }, { 0, 0 },   { 0, 0 },   { 0, 0 },   { 105, 105 }, { 0, 0 }, { 0, 0 } },
+} };
+extern const u16 s_Mine4_RockItems[] = {
+    0x16, 0x24, 0x25, 0x28, 0x22, 0x23, 0x27, 0x26, 0x2A, 0x29,
+};
+extern const U8Table3<12, 10, 2> s_Mine4_RockCounts = { {
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 1, 2 }, { 1, 2 }, { 1, 2 }, { 1, 2 }, { 1, 2 }, { 1, 2 }, { 1, 2 }, { 1, 2 }, { 1, 2 } },
+    { { 0, 0 }, { 1, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 1, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 1 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 1 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 1 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 1, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+} };
+extern const MineFloorDef s_MineFloorDefs[] = {
+    { (u8 *)&s_Mine1_Floors, (u8 *)&s_Mine1_RockCounts, (u8 *)&s_Mine1_BuriedCounts, (u16 *)s_Mine1_RockItems, (u16 *)&s_Mine1_BuriedItems,  5, 4, { 0, 0 } },
+    { (u8 *)&s_Mine2_Floors, (u8 *)&s_Mine2_RockCounts, (u8 *)&s_Mine2_BuriedCounts, (u16 *)s_Mine2_RockItems, (u16 *)s_Mine2_BuriedItems, 13, 5, { 0, 0 } },
+    { (u8 *)&s_Mine3_Floors, (u8 *)&s_Mine3_RockCounts, (u8 *)&s_Mine3_BuriedCounts, (u16 *)s_Mine3_RockItems, (u16 *)s_Mine3_BuriedItems, 12, 7, { 0, 0 } },
+    { (u8 *)&s_Mine4_Floors, (u8 *)&s_Mine4_RockCounts, (u8 *)&s_Mine4_BuriedCounts, (u16 *)s_Mine4_RockItems, (u16 *)s_Mine4_BuriedItems, 10, 8, { 0, 0 } },
+};
+/* Mine_MapCellKindA */
+extern const CharTable<20> s_MineCellKindStarts = { "\x18#04DGWcjv|\x87\x8e\x99\xa2\xb2\xb9\xc5\0" };
+void *s_MineGridTables[] = {
+    (void *)0xffff0000, NULL, NULL,
+    NULL, NULL, NULL,
+    (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
+    NULL,
+};
+u32 g_MineGrid[2];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

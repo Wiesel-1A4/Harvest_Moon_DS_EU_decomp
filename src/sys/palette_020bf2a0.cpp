@@ -2,6 +2,7 @@
 // at 0x0218ABA8.., static initializer 0x021479B8).
 
 #include "game/File.h"
+#include "game/data_table.h"
 
 /*
  * Palette manager state (.bss 0x021C0EEC): dirty flags of the RAM copies, the time-of-day tint
@@ -738,3 +739,68 @@ u16 *Tint_GetBgExtColors(u16 index, BOOL mainScreen) {
 /* Drafts of functions still in asm. */
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+#pragma explicit_zero_data on
+extern const U8Table<100> s_LightFade_SpringAutumn = { {
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,  0, 15, 31, 20,  0, 15, 31, 20,  0, 15, 31, 10,
+     0, 15, 31,  5,  0, 15, 31,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0, 31,  0,  0, 20, 31,  0,  0, 20, 15,  0, 15, 20,
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,
+} };
+extern const U8Table<100> s_LightFade_Summer = { {
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,  0, 15, 31, 20,  0, 15, 31, 10,  0, 15, 31,  5,
+     0, 15, 31,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0, 31,  0,  0, 20, 31,  0,  0, 20,
+    15,  0, 15, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,
+} };
+extern const U8Table<100> s_LightFade_Winter = { {
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,  0,  0, 31, 20,  0, 15, 31, 20,  0, 15, 31, 20,
+     0, 15, 31, 10,  0, 15, 31,  5,  0, 15, 31,  0,  0,  0,  0,  0,
+     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    31,  0,  0,  0, 31,  0,  0, 20, 15,  0, 15, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,
+} };
+extern const U8Table<100> s_LightFade_BadWeather = { {
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 15,
+     0,  0, 31, 10,  0,  0, 31, 10,  0,  0, 31, 10,  0,  0,  0, 10,
+     0,  0,  0, 10,  0,  0,  0, 10,  0,  0,  0, 10,  0,  0,  0, 10,
+     0,  0,  0, 10,  0,  0,  0, 10,  0,  0, 31, 15,  0,  0, 31, 20,
+     0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,  0,  0, 31, 20,
+     0,  0, 31, 20,
+} };
+extern const MenuTemplates s_MenuTemplates_02154820 = { { { 0, 2 }, { 0, 4 }, { 0, 3 } }, { { 6 }, { 3 }, { 5 }, { 4 }, { 2 } } };
+u16 s_LightTint_SpringAutumn[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u16 s_LightTint_Summer[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u16 s_LightTint_Winter[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u16 s_LightTint_BadWeather[] = {
+        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+        0, 40796,   512, 40800,   512,     0,     0,     0,     0,
+};
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

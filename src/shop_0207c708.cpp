@@ -1,6 +1,7 @@
 // Shop state 0x4B (game/ShopState.h): constructor, destructors, update, draw, leaving, buying.
 
 #include "game/ShopState.h"
+#include "game/data_table.h"
 
 /*
  * State 0x4B (vtable vtbl_Shop4B): goods bought with medals (AddMedals); the recipe books
@@ -545,3 +546,154 @@ int Shop4B_Buy(Shop4B *self, ShopScene *scene, const ShopEntry *e) {
 }
 
 }  // extern "C"
+
+/*
+ * Data of the TU [DP2]: every dsd object in address order, written out by tools/datapass/autoall.py.
+ * A namespace view: the code above keeps its own declarations of these names.
+ */
+namespace dp_def {
+extern "C" {
+void Shop4B_Dtor(void);
+void Shop4B_DeletingDtor(void);
+void Shop4B_Update(void);
+void TalkScreenMain_Draw(void);
+void Shop4B_Draw(void);
+void Shop4B_LoadVram(void);
+void Shop4B_Leave(void);
+void State_DefaultOnNewDay(void);
+void State_DefaultVfunc20(void);
+void State_DefaultVfunc24(void);
+void TalkState_OnMessage(void);
+void ArrayU8x92_Dtor(void);
+void ArrayU8x92_DeletingDtor(void);
+void _ZN5ArrayIhLi92EE5BeginEv(void);
+void _ZNK5ArrayIhLi92EE5BeginEv(void);
+void _ZN5ArrayIhLi92EE3EndEv(void);
+void _ZNK5ArrayIhLi92EE3EndEv(void);
+void _ZNK5ArrayIhLi92EE4SizeEv(void);
+void _ZN5ArrayIhLi92EE2AtEi(void);
+void _ZNK5ArrayIhLi92EE2AtEi(void);
+void _ZNK5ArrayIhLi92EE6OffsetEv(void);
+void StateMsg_Dtor(void);
+void StateMsg_DeletingDtor(void);
+void _ZN12UiButtonBaseD1Ev(void);
+void _ZN12UiButtonBaseD0Ev(void);
+void _ZN12UiButtonBase4DrawEv(void);
+void _ZN12UiButtonBase6UpdateEv(void);
+void _ZN12UiButtonBase7VFunc10Ev(void);
+void _ZThn48_N12UiButtonBaseD1Ev(void);
+void _ZThn48_N12UiButtonBaseD0Ev(void);
+void _ZN11UiTouchBaseD1Ev(void);
+void _ZN11UiTouchBaseD0Ev(void);
+void HeapArrayU8_Dtor(void);
+void HeapArrayU8_DeletingDtor(void);
+void HeapArrayU8_Begin(void);
+void HeapArrayU8_BeginConst(void);
+void HeapArrayU8_End(void);
+void HeapArrayU8_EndConst(void);
+void HeapArrayU8_Size(void);
+void HeapArrayU8_At(void);
+void HeapArrayU8_AtConst(void);
+void HeapArrayU8_Offset(void);
+void Vt02174868_Dtor(void);
+void Vt02174868_DeletingDtor(void);
+void HeapArrayU16_Dtor(void);
+void HeapArrayU16_DeletingDtor(void);
+void _ZN9HeapArrayItE5BeginEv(void);
+void _ZNK9HeapArrayItE5BeginEv(void);
+void _ZN9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE3EndEv(void);
+void _ZNK9HeapArrayItE4SizeEv(void);
+void _ZN9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE2AtEi(void);
+void _ZNK9HeapArrayItE6OffsetEv(void);
+#pragma explicit_zero_data on
+extern const MenuTemplates s_ShopState4B_ShopState4B_0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 2 }, { 4 }, { 3 } } };
+extern const ShopEntry s_Goods_Roller[] = {
+    {  0, { 203, 0 }, 1, 0x00001F4,  -1 },
+    {  1, { 208, 0 }, 1, 0x00003E8,  -1 },
+    {  2, { 213, 0 }, 1, 0x0000096,  -1 },
+    { 10, { 385, 0 }, 1, 0x00003E8,  -1 },
+    { 11, { 293, 0 }, 0, 0x00003E8, 104 },
+    { 12, { 298, 0 }, 0, 0x00007D0, 105 },
+    { 13, { 299, 0 }, 0, 0x0001388, 106 },
+    { 14, { 296, 0 }, 0, 0x000FFFF, 107 },
+    { 15, { 300, 0 }, 0, 0x5F5E100, 108 },
+    { 16, { 301, 0 }, 0, 0x5F5E100, 109 },
+    { -1, { -1, 0 },  0, 0x0000000,  -1 },
+};
+u32 data_02187a10[] = {
+    0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
+};
+void *vtbl_Shop4B[] = {
+    (void *)Shop4B_Dtor, (void *)Shop4B_DeletingDtor, (void *)Shop4B_Update,
+    (void *)TalkScreenMain_Draw, (void *)Shop4B_Draw, (void *)Shop4B_LoadVram,
+    (void *)Shop4B_Leave, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
+    (void *)State_DefaultVfunc24, (void *)TalkState_OnMessage, NULL,
+    NULL, (void *)ArrayU8x92_Dtor, (void *)ArrayU8x92_DeletingDtor,
+    (void *)_ZN5ArrayIhLi92EE5BeginEv, (void *)_ZNK5ArrayIhLi92EE5BeginEv, (void *)_ZN5ArrayIhLi92EE3EndEv,
+    (void *)_ZNK5ArrayIhLi92EE3EndEv, (void *)_ZNK5ArrayIhLi92EE4SizeEv, (void *)_ZN5ArrayIhLi92EE2AtEi,
+    (void *)_ZNK5ArrayIhLi92EE2AtEi, (void *)_ZNK5ArrayIhLi92EE6OffsetEv, NULL,
+    NULL, (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
+    NULL, NULL, (void *)_ZN12UiButtonBaseD1Ev,
+    (void *)_ZN12UiButtonBaseD0Ev, (void *)_ZN12UiButtonBase4DrawEv, (void *)_ZN12UiButtonBase6UpdateEv,
+    (void *)_ZN12UiButtonBase7VFunc10Ev, NULL, NULL,
+    (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev, NULL,
+    NULL, (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev,
+    NULL, NULL, (void *)HeapArrayU8_Dtor,
+    (void *)HeapArrayU8_DeletingDtor, (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst,
+    (void *)HeapArrayU8_End, (void *)HeapArrayU8_EndConst, (void *)HeapArrayU8_Size,
+    (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset,
+    NULL, NULL, (void *)Vt02174868_Dtor,
+    (void *)Vt02174868_DeletingDtor, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, NULL,
+    NULL, NULL, (void *)HeapArrayU16_Dtor,
+    (void *)HeapArrayU16_DeletingDtor, (void *)_ZN9HeapArrayItE5BeginEv, (void *)_ZNK9HeapArrayItE5BeginEv,
+    (void *)_ZN9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE4SizeEv,
+    (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE6OffsetEv,
+};
+char s_Fmt_ShopState4B_ShopState4B_0[] = "%10d";
+char s_Txt_Shop4B_Update_FR[] = "Livre des prix de vente\nTu peux regarder les prix de\nvente des diff\xc2rents objets.";
+char s_Txt_Shop4B_Update_1_FR[] = "Cuisine 101 : 1\nRecettes po\xc3le";
+char s_Txt_Shop4B_Update_2_FR[] = "Cuisine 101 : 2\nRecettes marmite";
+char s_Txt_Shop4B_Update_3_FR[] = "Cuisine 101 : 3\nRecettes four";
+char s_Txt_Shop4B_Update_4_FR[] = "Cuisine 101 : 4\nRecettes mixeur";
+char s_Txt_Shop4B_Update_5_FR[] = "Cuisine 101 : 5\nRecettes cocotte-minute";
+char s_Txt_Shop4B_Update_6_FR[] = "Cuisine 101 : 6\nRecettes sans ustensiles";
+char s_Txt_Shop4B_Update_DE[] = "Preisliste\nDu kannst dir die Preise\nder Objekte ansehen.";
+char s_Txt_Shop4B_Update_1_DE[] = "Kochen 101: 1\nBratpfannen-Gerichte";
+char s_Txt_Shop4B_Update_2_DE[] = "Kochen 101: 2\nTopfgerichte";
+char s_Txt_Shop4B_Update_3_DE[] = "Kochen 101: 3\nOfengerichte";
+char s_Txt_Shop4B_Update_4_DE[] = "Kochen 101: 3\nGerichte f\xd0r K\xd0" "chenmaschine";
+char s_Txt_Shop4B_Update_5_DE[] = "Kochen 101: 3\nD\xbfmpfer-Gerichte";
+char s_Txt_Shop4B_Update_6_DE[] = "Kochen 101: 3\nGerichte ohne Hilfsmittel";
+char s_Txt_Shop4B_Update_IT[] = "Registro dei prezzi\nPuoi controllare il prezzo\ndi vari oggetti.";
+char s_Txt_Shop4B_Update_1_IT[] = "Lezioni di cucina: 1\nricette in padella";
+char s_Txt_Shop4B_Update_2_IT[] = "Lezioni di cucina: 2\nricette in pentola";
+char s_Txt_Shop4B_Update_3_IT[] = "Lezioni di cucina: 3\nricette al forno";
+char s_Txt_Shop4B_Update_4_IT[] = "Lezioni di cucina: 4\nricette con il mixer";
+char s_Txt_Shop4B_Update_5_IT[] = "Lezioni di cucina: 5\nricette al vapore";
+char s_Txt_Shop4B_Update_6_IT[] = "Lezioni di cucina: 6\nricette senza utensili";
+char s_Txt_Shop4B_Update_ES[] = "Libro de precios\nPuedes buscar los precios\nde varios art\xc5" "culos.";
+char s_Txt_Shop4B_Update_1_ES[] = "Cocinando: 1\nRecetas para sart\xc2n";
+char s_Txt_Shop4B_Update_2_ES[] = "Cocinando: 2\nRecetas para olla";
+char s_Txt_Shop4B_Update_3_ES[] = "Cocinando: 3\nRecetas para horno";
+char s_Txt_Shop4B_Update_4_ES[] = "Cocinando: 4\nRecetas para batidora";
+char s_Txt_Shop4B_Update_5_ES[] = "Cocinando: 5\nRecetas para vaporera";
+char s_Txt_Shop4B_Update_6_ES[] = "Cocinando: 6\nRecetas sin utensilios";
+char s_Txt_Shop4B_Update_EN[] = "Selling Price Book\nYou can look up selling prices\nof various items.";
+char s_Txt_Shop4B_Update_1_EN[] = "Cooking 101: 1\nFrying Pan Recipes";
+char s_Txt_Shop4B_Update_2_EN[] = "Cooking 101: 2\nPot Recipes";
+char s_Txt_Shop4B_Update_3_EN[] = "Cooking 101: 3\nOven Recipes";
+char s_Txt_Shop4B_Update_4_EN[] = "Cooking 101: 4\nMixer Recipes";
+char s_Txt_Shop4B_Update_5_EN[] = "Cooking 101: 5\nSteamer Recipes";
+char s_Txt_Shop4B_Update_6_EN[] = "Cooking 101: 6\nNo Tool Recipes";
+u32 g_Shop4BEntriesShown[1];
+u32 data_021c0a14[1];
+u32 data_021c0a18[1];
+u32 data_021c0a1c[1];
+u32 data_021c0a20[98];
+#pragma explicit_zero_data reset
+}  // extern "C"
+}  // namespace dp_def

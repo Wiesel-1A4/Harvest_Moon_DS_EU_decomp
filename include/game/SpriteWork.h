@@ -17,7 +17,7 @@
 
 /*
  * Work spot (4 bytes): entries of the tables s_SpriteWork_HomeSpots / s_SpriteWork_HomeSpots2 (dsd splits them at
- * +2/+3: data_0215543e/f, data_021554de/f), indexed by the work slot (SpriteWork_WorkerGoHome).
+ * +2/+3: .map and .dir), indexed by the work slot (SpriteWork_WorkerGoHome).
  */
 struct SpriteSpot {
     s16 dir;          /* 0x0: facing direction (Entity_SetDir) */
