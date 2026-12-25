@@ -188,35 +188,36 @@ void ClockHud_DrawTime(void) {
  * A namespace view: the code above keeps its own declarations of these names.
  */
 namespace dp_def {
-struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
-struct DpBytes11 { u8 b[11]; };  /* byte table outside a char-array section */
+struct PatchSetFlag {
+    s8 patchSet;
+    s8 recordFlag;
+};
+struct ItemTemplate {
+    s16 id;
+    s8 variant;
+    s8 count;
+};
 extern "C" {
 #pragma explicit_zero_data on
-/*
- * The next six objects are read by script_native_game.cpp, not by this file. s_NsTextS5_6 and
- * s_NsAddItem_0 are one s8[6][4] table of dish score limits (row by kind of cooking; s_NsTextS5_9 is
- * the row of recipes 0x31..0x3D). s_NsTextS5_7 / _8 are the two bytes of 4 pairs
- * { map patch set, record flag }; the last word is the Item that native 0x105 reads at s_NsAddItem_0[5].
- */
-extern const u8 s_NsTextS5_6[][4] = {
+/* Read by src/script_native_game.cpp, not by this file: */
+/* Script command 0xA9: a dish of the cooking contest gets rank i (0 best) when its value is above limit i;
+   rows 0..5 by utensil (Recipe_GetUtensil), the last table for theme 7 (recipes 0x31..0x3D). */
+extern const u8 s_CookContestLimits[][4] = {
     { 100, 70, 50, 30 },
     { 100, 80, 60, 40 },
     {  70, 50, 30, 20 },
 };
-extern const u8 s_NsAddItem_0[][4] = {
-    { 80, 60, 40, 20 },
-    { 70, 50, 30, 20 },
-    { 70, 50, 30, 20 },
+extern const u8 s_CookContestLimits2[][4] = {  /* rows 3..5 */
+    {  80, 60, 40, 20 },
+    {  70, 50, 30, 20 },
+    {  70, 50, 30, 20 },
 };
-extern const DpBytes1 s_NsTextS5_7 = {{
-    0x17,
-}};
-extern const DpBytes11 s_NsTextS5_8 = {{
-    0x02, 0x18, 0x03, 0x19, 0x04, 0x1a, 0x05, 0x00, 0x00, 0x00, 0x01,
-}};
-extern const u32 s_NsTextS5_9[] = {
-    0x283c5064,
+/* Script command 0xB0: patch set to put on the map and record flag to set. */
+extern const PatchSetFlag s_PatchSetFlags[] = {
+    { 23, 2 }, { 24, 3 }, { 25, 4 }, { 26, 5 },
 };
+extern const ItemTemplate s_ScriptItemTemplate = { 0, 0, 1 };
+extern const U8Table<4> s_CookContestLimitsTheme7 = { { 100, 80, 60, 40 } };
 extern const U8Table<12> s_ClockHudSlideOffsets = { {
      0,  0,  1,  2,  3,  5,  9, 16, 24, 24,  0,  0,
 } };

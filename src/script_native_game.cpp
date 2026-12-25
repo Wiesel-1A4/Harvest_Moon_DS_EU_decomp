@@ -385,7 +385,8 @@ struct H2ByteBuf : H2VtBase {
     }
 };
 /* 0x105: Item table; the declared size (6 items) steers the copy's scheduling. */
-namespace h2v6 { extern "C" const Item s_NsAddItem_0[6]; }
+/* The Item template s_ScriptItemTemplate {-, -, 1}; the ROM addresses it from s_CookContestLimits2 (+0x14). */
+namespace h2v6 { extern "C" const Item s_CookContestLimits2[6]; }
 /* 0x9a, 0x9e: element of the IArray at self+0x36AC (const At, vtable +0x20). */
 struct H2Pair {
     s32 a;
@@ -395,8 +396,8 @@ struct H2Pair {
 struct H2Rec6 {
     u16 h[3];
 };
-extern "C" const s8 s_NsTextS5_9[4];
-extern "C" const s8 s_NsTextS5_6[];
+extern "C" const s8 s_CookContestLimitsTheme7[4];
+extern "C" const s8 s_CookContestLimits[];
 /* Message object constructed out of line (StateMsg_InitText & co.), destroyed by StateMsg_Dtor. */
 struct MsgBuf {
     u32 w[10];
@@ -642,8 +643,8 @@ struct NWindowMode4Data { u32 unk0; u32 unk4; NU32x4 unk8; u32 unk18; };
 #define WindowMode4Data NWindowMode4Data
 #define U32x6 NU32x6
 #define U32x4 NU32x4
-extern "C" const WindowMode3Data s_NsTextS5_5, s_NsTextS5_4, s_NsTextS5_3, s_NsTextS5_2;
-extern "C" const WindowMode4Data s_NsTextS5_1, s_NsTextS5_0;
+extern "C" const WindowMode3Data s_MenuTemplate2, s_MenuTemplate3, s_MenuTemplate4, s_MenuTemplate5;
+extern "C" const WindowMode4Data s_QuestionTemplate3, s_QuestionTemplate4;
 
 /* Message 9 (menu window, WindowMode3) with n rows and the flag in unk1C. */
 struct MenuRowsMsg {
@@ -767,17 +768,16 @@ void StateMsg_InitWindowMode3(MsgBuf *msg, const char *s1, const char *s2, const
 }
 
 extern "C" {
-extern char s_NsTextS5_7[];
-extern char s_NsTextS5_8[];
+extern char s_PatchSetFlags[];
 extern char s_EmptyString[];
-extern char s_NsTextS5_10[];
-extern char s_NsTextS5_12[];
-extern const char *const s_NsTextS5_IT[];  /* sold-animal text formats (one per language; one animal) */
-extern const char *const s_NsTextS5_1_IT[];  /* the same, several animals */
-extern const char *const s_NsTextS5_11[];  /* animal kind names, 3 per language */
-extern char s_Txt_NsTextS5_IT[];               /* Italian format */
+extern char s_script_native_game_10[];
+extern char s_Txt_WaitForKey[];
+extern const char *const s_AnimalDeathTexts[];  /* sold-animal text formats (one per language; one animal) */
+extern const char *const s_AnimalDeathTextsPlural[];  /* the same, several animals */
+extern const char *const s_AnimalDeathCauses[];  /* animal kind names, 3 per language */
+extern char s_Txt_AnimalDeathPlural_IT[];               /* Italian format */
 /* name of animal kind k (3 / 5 / other) for language lang: one load per arm in the ROM */
-#define NS_ANAME(k, lang) ((k) != 5 ? ((k) != 3 ? s_NsTextS5_11[(lang) * 3 - 3] : s_NsTextS5_11[(lang) * 3 - 2]) : s_NsTextS5_11[(lang) * 3 - 1])
+#define NS_ANAME(k, lang) ((k) != 5 ? ((k) != 3 ? s_AnimalDeathCauses[(lang) * 3 - 3] : s_AnimalDeathCauses[(lang) * 3 - 2]) : s_AnimalDeathCauses[(lang) * 3 - 1])
 extern char g_MapIcons[];
 extern char g_SpriteGfxCache[];
 extern char g_ObjCharSlotsMain[];
@@ -1260,7 +1260,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         int flag = POP();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, s_NsTextS5_5, 2, t1, t2, NULL, NULL, NULL, flag);
+        PostMenuRows(self, s_MenuTemplate2, 2, t1, t2, NULL, NULL, NULL, flag);
         return 1;
     }
     case 0x32: {
@@ -1268,7 +1268,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, s_NsTextS5_4, 3, t1, t2, t3, NULL, NULL, flag);
+        PostMenuRows(self, s_MenuTemplate3, 3, t1, t2, t3, NULL, NULL, flag);
         return 1;
     }
     case 0x33: {
@@ -1277,7 +1277,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, s_NsTextS5_3, 4, t1, t2, t3, t4, NULL, flag);
+        PostMenuRows(self, s_MenuTemplate4, 4, t1, t2, t3, t4, NULL, flag);
         return 1;
     }
     case 0x34: {
@@ -1287,7 +1287,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, s_NsTextS5_2, 5, t1, t2, t3, t4, t5, flag);
+        PostMenuRows(self, s_MenuTemplate5, 5, t1, t2, t3, t4, t5, flag);
         return 1;
     }
     case 0x35: {
@@ -1306,7 +1306,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenu4Rows(self, s_NsTextS5_1, 3, t1, t2, t3, NULL, flag);
+        PostMenu4Rows(self, s_QuestionTemplate3, 3, t1, t2, t3, NULL, flag);
         return 1;
     }
     case 0x37: {
@@ -1315,7 +1315,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenu4Rows(self, s_NsTextS5_0, 4, t1, t2, t3, t4, flag);
+        PostMenu4Rows(self, s_QuestionTemplate4, 4, t1, t2, t3, t4, flag);
         return 1;
     }
     case 0x38: {
@@ -1977,14 +1977,14 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         u32 i = 0;
         if ((u32)(recipe - 0x31) <= 0xc) {
             for (; i < 4; i++) {
-                if (s_NsTextS5_9[i] < diff) {
+                if (s_CookContestLimitsTheme7[i] < diff) {
                     res = i;
                     break;
                 }
             }
         } else {
             for (; i < 4; i++) {
-                if (s_NsTextS5_6[k * 4 + i] < diff) {
+                if (s_CookContestLimits[k * 4 + i] < diff) {
                     res = i;
                     break;
                 }
@@ -1999,8 +1999,8 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     }
     case 0xb0: {
         int a1 = POP();
-        Map_ApplyPatchSet(P(0xc90), LD(s8, PTR(s_NsTextS5_7, (a1 << 1)), 0));
-        RecordFlag_SetByIndex(LD(s8, PTR(s_NsTextS5_8, ((u32)a1 << 1)), 0));
+        Map_ApplyPatchSet(P(0xc90), LD(s8, PTR(s_PatchSetFlags, (a1 << 1)), 0));
+        RecordFlag_SetByIndex(LD(s8, PTR(s_PatchSetFlags + 1, ((u32)a1 << 1)), 0));
         return 1;
     }
     case 0xb1: {
@@ -2164,7 +2164,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         return 0;
     }
     case 0xce: {
-        StateMachine_ChangeState((StateMachine *)P(0x3680), 0x67, (StateArg *)&NsStateArg3(LD(s32, s_NsTextS5_10, 0x30)), 0);
+        StateMachine_ChangeState((StateMachine *)P(0x3680), 0x67, (StateArg *)&NsStateArg3(LD(s32, s_script_native_game_10, 0x30)), 0);
         return 1;
     }
     case 0xcf: {
@@ -2365,7 +2365,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         H2ByteBuf bufEF(0x100);
         int pos = 0;
         int n = bufEF.Arr()->Size();
-        memset(bufEF.Arr()->Begin(), LD(u8, s_NsTextS5_10, 0x98), n);
+        memset(bufEF.Arr()->Begin(), LD(u8, s_script_native_game_10, 0x98), n);
         int id;
         u8 count = 0;
         id = Animal_FindNext(a2, -1, a1, 0x37);
@@ -2381,15 +2381,15 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         if (count > 1) {
             int lang = LD(u8, GD, 0x8e60);
             if (lang == 4)
-                sprintf((char *)bufEF.data + pos, (const char *)s_Txt_NsTextS5_IT, NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, (const char *)s_Txt_AnimalDeathPlural_IT, NS_ANAME(a1, lang));
             else
-                sprintf((char *)bufEF.data + pos, s_NsTextS5_1_IT[lang - 1], NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, s_AnimalDeathTextsPlural[lang - 1], NS_ANAME(a1, lang));
         } else {
             int lang = LD(u8, GD, 0x8e60);
             if (lang == 4)
-                sprintf((char *)bufEF.data + pos, (const char *)s_Txt_NsTextS5_IT, NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, (const char *)s_Txt_AnimalDeathPlural_IT, NS_ANAME(a1, lang));
             else
-                sprintf((char *)bufEF.data + pos, s_NsTextS5_IT[lang - 1], NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, s_AnimalDeathTexts[lang - 1], NS_ANAME(a1, lang));
         }
         NsText((StateMachine *)P(0x3680), (const char *)&bufEF.Arr()->At(0), 2, 1, 1);
         bufEF.Destroy();
@@ -2399,7 +2399,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         H2ByteBuf bufF0(0x100);
         int pos = 0;
         int n = bufF0.Arr()->Size();
-        memset(bufF0.Arr()->Begin(), LD(u8, s_NsTextS5_10, 0x99), n);
+        memset(bufF0.Arr()->Begin(), LD(u8, s_script_native_game_10, 0x99), n);
         int id = Animal_FindNext(5, -1, 2, 0x37);
         while (id != -1) {
             bufF0.data[pos] = 0xff;
@@ -2408,7 +2408,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
             bufF0.data[pos++] = 10;
             id = Animal_FindNext(5, -1, 2, id + 1);
         }
-        sprintf((char *)bufF0.data + pos, (const char *)s_NsTextS5_12);
+        sprintf((char *)bufF0.data + pos, (const char *)s_Txt_WaitForKey);
         NsText((StateMachine *)P(0x3680), (const char *)&bufF0.Arr()->At(0), 2, 1, 1);
         bufF0.Destroy();
         return 1;
@@ -2554,7 +2554,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     case 0x105: {
         int a1 = POP();
         int a2 = POP();
-        PUSH(NsCountItem(NsItemV(h2v6::s_NsAddItem_0[5], a2, a1)));
+        PUSH(NsCountItem(NsItemV(h2v6::s_CookContestLimits2[5], a2, a1)));
         return 1;
     }
     case 0x106: {
@@ -3104,41 +3104,41 @@ void HeapArrayU8_AtConst(void);
 void HeapArrayU8_Offset(void);
 void Vt02174868_Dtor(void);
 void Vt02174868_DeletingDtor(void);
-extern char s_Txt_NsTextS5_IT_EN[];
-extern char s_Txt_NsTextS5_IT_FR[];
-extern char s_Txt_NsTextS5_IT_DE[];
-extern char s_Txt_NsTextS5_IT_IT[];
-extern char s_Txt_NsTextS5_IT_ES[];
-extern char s_Txt_NsTextS5_1_IT_FR[];
-extern char s_Txt_NsTextS5_11_0[];
-extern char s_Txt_NsTextS5_11_1[];
-extern char s_Txt_NsTextS5_11_2[];
-extern char s_Txt_NsTextS5_11_3[];
-extern char s_Txt_NsTextS5_11_4[];
-extern char s_Txt_NsTextS5_11_5[];
-extern char s_Txt_NsTextS5_11_6[];
-extern char s_Txt_NsTextS5_11_7[];
-extern char s_Txt_NsTextS5_11_8[];
-extern char s_Txt_NsTextS5_11_9[];
-extern char s_Txt_NsTextS5_11_10[];
-extern char s_Txt_NsTextS5_11_11[];
-extern char s_Txt_NsTextS5_11_12[];
-extern char s_Txt_NsTextS5_11_13[];
-extern char s_Txt_NsTextS5_11_14[];
+extern char s_Txt_AnimalDeath_EN[];
+extern char s_Txt_AnimalDeath_FR[];
+extern char s_Txt_AnimalDeath_DE[];
+extern char s_Txt_AnimalDeath_IT[];
+extern char s_Txt_AnimalDeath_ES[];
+extern char s_Txt_AnimalDeathPlural_FR[];
+extern char s_Txt_AnimalDeathCause_0[];
+extern char s_Txt_AnimalDeathCause_1[];
+extern char s_Txt_AnimalDeathCause_2[];
+extern char s_Txt_AnimalDeathCause_3[];
+extern char s_Txt_AnimalDeathCause_4[];
+extern char s_Txt_AnimalDeathCause_5[];
+extern char s_Txt_AnimalDeathCause_6[];
+extern char s_Txt_AnimalDeathCause_7[];
+extern char s_Txt_AnimalDeathCause_8[];
+extern char s_Txt_AnimalDeathCause_9[];
+extern char s_Txt_AnimalDeathCause_10[];
+extern char s_Txt_AnimalDeathCause_11[];
+extern char s_Txt_AnimalDeathCause_12[];
+extern char s_Txt_AnimalDeathCause_13[];
+extern char s_Txt_AnimalDeathCause_14[];
 #pragma explicit_zero_data on
-extern const NWindowMode4Data s_NsTextS5_0 = {
+extern const NWindowMode4Data s_QuestionTemplate4 = {
     {              0 },
     {              3 },
     { { 0, 0, 0, 0 } },
     {              0 },
 };
-extern const NWindowMode4Data s_NsTextS5_1 = {
+extern const NWindowMode4Data s_QuestionTemplate3 = {
     {              0 },
     {              2 },
     { { 0, 0, 0, 0 } },
     {              0 },
 };
-u32 s_NsTextS5_10[] = {
+u32 s_script_native_game_10[] = {
     0xffff0000, 0x00000002,
 };
 int s_IsFarmAnimal_0[] = {
@@ -3153,23 +3153,23 @@ int s_IsFarmAnimal_1 = 55;
 int s_IsStatusEntity_1[] = {
     174,   4,   1,
 };
-const char *s_NsTextS5_IT[] = {
-    s_Txt_NsTextS5_IT_EN, s_Txt_NsTextS5_IT_FR, s_Txt_NsTextS5_IT_DE, s_Txt_NsTextS5_IT_IT,
-    s_Txt_NsTextS5_IT_ES,
+const char *s_AnimalDeathTexts[] = {
+    s_Txt_AnimalDeath_EN, s_Txt_AnimalDeath_FR, s_Txt_AnimalDeath_DE, s_Txt_AnimalDeath_IT,
+    s_Txt_AnimalDeath_ES,
 };
-const char *s_NsTextS5_1_IT[] = {
-      s_Txt_NsTextS5_IT_EN, s_Txt_NsTextS5_1_IT_FR,   s_Txt_NsTextS5_IT_DE,   s_Txt_NsTextS5_IT_IT,
-      s_Txt_NsTextS5_IT_ES,
+const char *s_AnimalDeathTextsPlural[] = {
+      s_Txt_AnimalDeath_EN, s_Txt_AnimalDeathPlural_FR,   s_Txt_AnimalDeath_DE,   s_Txt_AnimalDeath_IT,
+      s_Txt_AnimalDeath_ES,
 };
-const char *s_NsTextS5_11[] = {
-                          s_Txt_NsTextS5_11_0,                       s_Txt_NsTextS5_11_1,
-                          s_Txt_NsTextS5_11_2,                       s_Txt_NsTextS5_11_3,
-                          s_Txt_NsTextS5_11_4,                       s_Txt_NsTextS5_11_5,
-                          s_Txt_NsTextS5_11_6,                       s_Txt_NsTextS5_11_7,
-                          s_Txt_NsTextS5_11_8,                       s_Txt_NsTextS5_11_9,
-                         s_Txt_NsTextS5_11_10,                      s_Txt_NsTextS5_11_11,
-                         s_Txt_NsTextS5_11_12,                      s_Txt_NsTextS5_11_13,
-                         s_Txt_NsTextS5_11_14,                                      NULL,
+const char *s_AnimalDeathCauses[] = {
+                          s_Txt_AnimalDeathCause_0,                       s_Txt_AnimalDeathCause_1,
+                          s_Txt_AnimalDeathCause_2,                       s_Txt_AnimalDeathCause_3,
+                          s_Txt_AnimalDeathCause_4,                       s_Txt_AnimalDeathCause_5,
+                          s_Txt_AnimalDeathCause_6,                       s_Txt_AnimalDeathCause_7,
+                          s_Txt_AnimalDeathCause_8,                       s_Txt_AnimalDeathCause_9,
+                         s_Txt_AnimalDeathCause_10,                      s_Txt_AnimalDeathCause_11,
+                         s_Txt_AnimalDeathCause_12,                      s_Txt_AnimalDeathCause_13,
+                         s_Txt_AnimalDeathCause_14,                                      NULL,
                                          NULL,                                      NULL,
                   (const char *)StateMsg_Dtor,       (const char *)StateMsg_DeletingDtor,
                                          NULL,                                      NULL,
@@ -3188,29 +3188,29 @@ const char *s_NsTextS5_11[] = {
                                          NULL,                                      NULL,
                                          NULL,                                      NULL,
 };
-char s_Txt_NsTextS5_IT_EN[] = "\npassed away of %s.\x05";
-char s_Txt_NsTextS5_IT_FR[] = "\nest morte %s.\x05";
-char s_Txt_NsTextS5_IT_DE[] = "\nTod durch %s.\x05";
-char s_Txt_NsTextS5_IT_IT[] = "\nmorto/a di %s.\x05";
-char s_Txt_NsTextS5_IT_ES[] = "\nmuerto(a) de %s.\x05";
-char s_Txt_NsTextS5_1_IT_FR[] = "\nsont mortes %s.\x05";
-char s_Txt_NsTextS5_11_0[] = "old age";
-char s_Txt_NsTextS5_11_1[] = "illness";
-char s_Txt_NsTextS5_11_2[] = "accident";
-char s_Txt_NsTextS5_11_3[] = "de vieillesse";
-char s_Txt_NsTextS5_11_4[] = "d'une maladie";
-char s_Txt_NsTextS5_11_5[] = "d'un accident";
-char s_Txt_NsTextS5_11_6[] = "Altersschw\xbf" "che";
-char s_Txt_NsTextS5_11_7[] = "Krankheit";
-char s_Txt_NsTextS5_11_8[] = "Unfall";
-char s_Txt_NsTextS5_11_9[] = "vecchiaia";
-char s_Txt_NsTextS5_11_10[] = "malattia";
-char s_Txt_NsTextS5_11_11[] = "incidente";
-char s_Txt_NsTextS5_11_12[] = "vejez";
-char s_Txt_NsTextS5_11_13[] = "enfermedad";
-char s_Txt_NsTextS5_11_14[] = "accidente";
-char s_Txt_NsTextS5_IT[] = "C'\xc1 stato un %s.\nNon c'\xc1 pi\xcd niente\nda fare.\x05";
-char s_NsTextS5_12[] = "\x05";
+char s_Txt_AnimalDeath_EN[] = "\npassed away of %s.\x05";
+char s_Txt_AnimalDeath_FR[] = "\nest morte %s.\x05";
+char s_Txt_AnimalDeath_DE[] = "\nTod durch %s.\x05";
+char s_Txt_AnimalDeath_IT[] = "\nmorto/a di %s.\x05";
+char s_Txt_AnimalDeath_ES[] = "\nmuerto(a) de %s.\x05";
+char s_Txt_AnimalDeathPlural_FR[] = "\nsont mortes %s.\x05";
+char s_Txt_AnimalDeathCause_0[] = "old age";
+char s_Txt_AnimalDeathCause_1[] = "illness";
+char s_Txt_AnimalDeathCause_2[] = "accident";
+char s_Txt_AnimalDeathCause_3[] = "de vieillesse";
+char s_Txt_AnimalDeathCause_4[] = "d'une maladie";
+char s_Txt_AnimalDeathCause_5[] = "d'un accident";
+char s_Txt_AnimalDeathCause_6[] = "Altersschw\xbf" "che";
+char s_Txt_AnimalDeathCause_7[] = "Krankheit";
+char s_Txt_AnimalDeathCause_8[] = "Unfall";
+char s_Txt_AnimalDeathCause_9[] = "vecchiaia";
+char s_Txt_AnimalDeathCause_10[] = "malattia";
+char s_Txt_AnimalDeathCause_11[] = "incidente";
+char s_Txt_AnimalDeathCause_12[] = "vejez";
+char s_Txt_AnimalDeathCause_13[] = "enfermedad";
+char s_Txt_AnimalDeathCause_14[] = "accidente";
+char s_Txt_AnimalDeathPlural_IT[] = "C'\xc1 stato un %s.\nNon c'\xc1 pi\xcd niente\nda fare.\x05";
+char s_Txt_WaitForKey[] = "\x05";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

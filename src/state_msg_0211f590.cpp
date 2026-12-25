@@ -50,22 +50,22 @@ extern const WindowMode3Data s_StateMsg_InitWindowMode3_0 = {
     {                    0 },
 };
 // the menus of 5, 4, 3 and 2 rows, posted by script_native_game.cpp
-extern const WindowMode3Data s_NsTextS5_2 = {
+extern const WindowMode3Data s_MenuTemplate5 = {
     {                    5 },
     { { 0, 0, 0, 0, 0, 0 } },
     {                    0 },
 };
-extern const WindowMode3Data s_NsTextS5_3 = {
+extern const WindowMode3Data s_MenuTemplate4 = {
     {                    4 },
     { { 0, 0, 0, 0, 0, 0 } },
     {                    0 },
 };
-extern const WindowMode3Data s_NsTextS5_4 = {
+extern const WindowMode3Data s_MenuTemplate3 = {
     {                    3 },
     { { 0, 0, 0, 0, 0, 0 } },
     {                    0 },
 };
-extern const WindowMode3Data s_NsTextS5_5 = {
+extern const WindowMode3Data s_MenuTemplate2 = {
     {                    2 },
     { { 0, 0, 0, 0, 0, 0 } },
     {                    0 },

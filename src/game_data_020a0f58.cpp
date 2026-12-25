@@ -41,7 +41,7 @@ struct Unk5E44 {
 
 extern "C" {
 
-extern const u8 s_Txt_FishRecord_Add_0;
+extern const u8 s_FishSizeMax;
 extern const u32 s_FishCountMax;
 extern const u8 s_FishGiantSizes[];
 extern const NewGameData s_NewGameData;
@@ -905,7 +905,7 @@ void FishRecord_Add(int id, int value, int slot) {
     flag = FishRecord_FlagIndex(id);
     if (best != -1) {
         u8 v = value;
-        rec->best[best] = Max(Min(v, s_Txt_FishRecord_Add_0), rec->best[best]);
+        rec->best[best] = Max(Min(v, s_FishSizeMax), rec->best[best]);
     }
     if (count != -1) {
         rec->count[count] = Min(rec->count[count] + 1, s_FishCountMax);
@@ -2274,7 +2274,7 @@ void ArrayItem30_Dtor(void);
 void ArrayItem30_DeletingDtor(void);
 #pragma explicit_zero_data on
 // not a text: the largest size FishRecord_Add stores
-extern const U8Table<4> s_Txt_FishRecord_Add_0 = { {
+extern const U8Table<4> s_FishSizeMax = { {
     255,   0,   0,   0,
 } };
 // the catch counters stop here (999999999)

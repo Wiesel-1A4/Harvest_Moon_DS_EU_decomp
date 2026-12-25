@@ -768,9 +768,6 @@ void RectObj_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
 extern char vtbl_CookResult[];
-extern char s_ArrayU16x9_DeletingDtor_1[];
-extern char s_ArrayU16x9_DeletingDtor_2[];
-extern char s_ArrayU16x9_DeletingDtor_0[];
 extern char s_Path_ArrayU16x9_DeletingDtor_0[];
 #pragma explicit_zero_data on
 extern const WholeMapArea s_WholeMapAreas[] = {

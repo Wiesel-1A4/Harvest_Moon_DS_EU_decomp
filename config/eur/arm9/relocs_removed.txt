@@ -267,3 +267,8 @@ from:0x021966c8 kind:load to:0x02020504 module:main  # gift reactions
 from:0x021966d4 kind:load to:0x02020504 module:main  # gift reactions
 from:0x0219b8cc kind:load to:0x02020504 module:main  # gift reactions
 from:0x0219b9e0 kind:load to:0x02020504 module:main  # gift reactions
+from:0x0214a31c kind:load to:0x02180118 module:main  # whole map areas: coordinates
+from:0x0214a32c kind:load to:0x02180190 module:main  # whole map areas: coordinates
+from:0x0214a33c kind:load to:0x02180268 module:main  # whole map areas: coordinates
+from:0x0214a55c kind:load to:0x02180178 module:main  # whole map areas: coordinates
+from:0x02155bb8 kind:load to:0x02020200 module:main  # fish tables: byte data
