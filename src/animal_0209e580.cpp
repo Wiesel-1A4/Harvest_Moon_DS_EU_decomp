@@ -1322,6 +1322,7 @@ void AnimalData_DeletingDtor(void);
 void DayStamp_Dtor(void);
 void DayStamp_DeletingDtor(void);
 #pragma explicit_zero_data on
+// entries 0..60 are not items (their bytes form a menu template block); the items start at 61
 extern const Item s_ProductItemTemplates[] = {
     { 0x000, 0, 0 },
     { 0x004, 0, 0 },
@@ -1387,9 +1388,13 @@ extern const Item s_ProductItemTemplates[] = {
     { 0x16F, 0, 1 },
     { 0x171, 0, 1 },
     { 0x170, 0, 1 },
-};
-extern const u32 data_02152c28[] = {
-    0x0100016f, 0x0100002e, 0x01000030, 0x0100002f, 0x0100002e, 0x01000000, 0x01000000,
+    { 0x16F, 0, 1 },
+    { 0x02E, 0, 1 },
+    { 0x030, 0, 1 },
+    { 0x02F, 0, 1 },
+    { 0x02E, 0, 1 },
+    { 0x000, 0, 1 },
+    { 0x000, 0, 1 },
 };
 u32 data_02189074[] = {
     0xffff0000, 0x00000002, 0x00000052, 0x00000037, 0x00000000, 0x00000004, 0x00000000, 0x00000000,

@@ -38,30 +38,32 @@ struct SpriteRefObj {
     SpriteRefData *Data() { return (SpriteRefData *)&dataVtable; }
 };
 
-/* s_Letter_Receive_0: game variable per letter id 0x6D..0x75 (4 bytes each). */
-struct EventVarRef {
-    u16 flag;  /* 0x0: game variable set to 1 */
-    u16 unk2;  /* 0x2 */
-};
-
 /* s_LetterNpcEvents: per letter id 0x6D..0x75 the villager and the game variable (Letter_Receive). */
 struct EventNpc {
     u16 npc;   /* 0x0 */
-    u16 var;   /* 0x2: s_Letter_Receive_0 */
+    u16 var;   /* 0x2: game variable set to 1 by Letter_Receive */
 };
 
 struct NpcRefVar;
 
+/*
+ * The data after s_LetterCandidates: that list has 14 entries (the marriage candidates, EntityId), the
+ * last 8 of which lie here; then the three materials of letters 0x5C..0x5E (100 of each).
+ */
+struct LetterItems {
+    u16 candidates6[8];  /* s_LetterCandidates[6..13] */
+    Item materials[3];
+};
+
 extern "C" {
 
 extern const u16 s_LetterCandidates[];  /* the 14 marriage candidates */
-extern const Item s_LetterMaterials[];
-extern const u16 s_Letter_CheckDaily_0[];
-extern const u16 s_Letter_CheckDaily_1[];
-extern const u16 s_Letter_CheckDaily_2[];
+extern const Item s_LetterMaterials[];  /* LetterItems: [4..6] are the materials */
+extern const u16 s_LetterShipItems_12C[];
+extern const u16 s_LetterShipGroups_136[];
+extern const u16 s_LetterShipItems_150[];
 extern const EventNpc s_LetterNpcEvents[];
-extern const EventVarRef s_Letter_Receive_0[];
-extern const u8 s_Letter_CheckDaily_3[];
+extern const u8 s_LetterAnniversaryYears[];
 extern char vtbl_StateMsg[];
 extern char vtbl_DayStamp[];
 extern char vtbl_ClockVar[];
@@ -611,9 +613,9 @@ void Letter_CheckDaily(void *scene) {
                 break;
             }
             int v = GameVar_Get(0x88);
-            if (v > s_Letter_CheckDaily_3[id - 0x2d]) {
+            if (v > s_LetterAnniversaryYears[id - 0x2d]) {
                 cond = TRUE;
-            } else if (v == s_Letter_CheckDaily_3[id - 0x2d]) {
+            } else if (v == s_LetterAnniversaryYears[id - 0x2d]) {
                 if (today >= (u16)((stamp.Season() << 8) | (stamp.Day() + 1))) {
                     cond = TRUE;
                 }
@@ -884,7 +886,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x12e:
         case 0x12f:
         case 0x130:
-            cond = Shipment_IsItemComplete(s_Letter_CheckDaily_0[id - 0x12c]);
+            cond = Shipment_IsItemComplete(s_LetterShipItems_12C[id - 0x12c]);
             break;
         case 0x131:
         case 0x132:
@@ -904,7 +906,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x13e:
         case 0x13f:
         case 0x140:
-            cond = Shipment_AreItemsComplete(s_Letter_CheckDaily_1[id - 0x136]);
+            cond = Shipment_AreItemsComplete(s_LetterShipGroups_136[id - 0x136]);
             break;
         case 0x141:
         case 0x142:
@@ -928,7 +930,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x152:
         case 0x153:
         case 0x154:
-            cond = Shipment_IsItemComplete(s_Letter_CheckDaily_2[id - 0x150]);
+            cond = Shipment_IsItemComplete(s_LetterShipItems_150[id - 0x150]);
             break;
         case 0x155:
             cond = Shipment_IsEveryItemRecorded();
@@ -1477,7 +1479,7 @@ void Letter_Deliver(int id) {
 int Letter_Receive(int id) {
     int result = 0;
     if (id >= 0x6d && id < 0x76) {
-        GameVar_Set(s_Letter_Receive_0[id - 0x6d].flag, 1);
+        GameVar_Set(s_LetterNpcEvents[id - 0x6d].var, 1);
         result |= 1;
     }
     GameFlag_Set(id + 0x4db);
@@ -1521,42 +1523,39 @@ int Newspaper_CountNew(void) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+// EntityId of the marriage candidates; continues in s_LetterMaterials.candidates6
 extern const u16 s_LetterCandidates[] = {
      2,  3,  4, 14,  7, 39,
 };
-extern const Item s_LetterMaterials[] = {
-    { 0x025, 36, 0 },
-    { 0x026, 35, 0 },
-    { 0x032, 49, 0 },
-    { 0x02D, 51, 0 },
-    { 0x18D,  0, 1 },
-    { 0x18E,  0, 1 },
-    { 0x18F,  0, 1 },
+extern const LetterItems s_LetterMaterials = {
+    { 37, 36, 38, 35, 50, 49, 45, 51 },
+    { { 0x18D, 0, 1 }, { 0x18E, 0, 1 }, { 0x18F, 0, 1 } },
 };
-extern const u16 s_Letter_CheckDaily_0[] = {
+// shipment conditions of letters 0x12C.., 0x136.. and 0x150..: item ids or groups
+extern const u16 s_LetterShipItems_12C[] = {
     242, 244, 246, 245, 243,
 };
-extern const u16 s_Letter_CheckDaily_1[] = {
+extern const u16 s_LetterShipGroups_136[] = {
     252, 258, 255, 370, 374, 364, 367, 358, 361,  46,  43,
 };
-extern const u16 s_Letter_CheckDaily_2[] = {
+extern const u16 s_LetterShipItems_150[] = {
     288, 290, 292, 291, 289,
 };
-extern const u16 s_LetterNpcEvents[] = {
-    0x0027,
+// letters 0x6D..0x75: { villager (EntityId), game variable }
+extern const EventNpc s_LetterNpcEvents[] = {
+    { 0x27, 25 },
+    { 0x25, 22 },
+    { 0x24, 24 },
+    { 0x26, 26 },
+    { 0x23, 23 },
+    { 0x2D, 27 },
+    { 0x33, 28 },
+    { 0x32, 29 },
+    { 0x31, 30 },
 };
-extern const EventVarRef s_Letter_Receive_0[] = {
-    { 0x19, 37 },
-    { 0x16, 36 },
-    { 0x18, 38 },
-    { 0x1A, 35 },
-    { 0x17, 45 },
-    { 0x1B, 51 },
-    { 0x1C, 50 },
-    { 0x1D, 49 },
-    { 0x1E,  0 },
-};
-extern const U8Table<28> s_Letter_CheckDaily_3 = { {
+extern const u16 data_02157b42 = 0;
+// by letter - 0x2D: years after the wedding day
+extern const U8Table<28> s_LetterAnniversaryYears = { {
      1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 20,
     25, 30, 35, 40, 45, 50, 55, 60, 75,  0,  0,  0,
 } };

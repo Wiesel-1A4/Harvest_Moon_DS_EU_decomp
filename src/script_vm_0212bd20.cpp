@@ -62,7 +62,7 @@ enum {
 
 extern "C" {
 
-extern const s32 s_ScriptVM_Step_0[3];  /* results of OP_CMP: greater, less, equal */
+extern const s32 s_CompareResults[3];  /* results of OP_CMP: greater, less, equal */
 extern char vtbl_ScriptVM[];        /* ScriptVM vtable */
 extern char vtbl_ScriptStack[];        /* ScriptStack vtable */
 void _ZdlPv(void *p);
@@ -431,11 +431,11 @@ self->stack.Push(self->vars[i]);
         s32 b = self->stack.Pop();
         s32 a = self->stack.Pop();
         if (a > b) {
-            self->stack.Push(s_ScriptVM_Step_0[0]);
+            self->stack.Push(s_CompareResults[0]);
         } else if (a < b) {
-            self->stack.Push(s_ScriptVM_Step_0[1]);
+            self->stack.Push(s_CompareResults[1]);
         } else {
-            self->stack.Push(s_ScriptVM_Step_0[2]);
+            self->stack.Push(s_CompareResults[2]);
         }
         self->pc += 1;
         break;
@@ -568,7 +568,8 @@ void _ZN8ScriptVM3RunEv(void);
 void ScriptStack_Dtor(void);
 void ScriptStack_DeletingDtor(void);
 #pragma explicit_zero_data on
-s32 s_ScriptVM_Step_0[] = {
+// pushed by OP_CMP: greater, less, equal (the other two words are not read)
+s32 s_CompareResults[] = {
      1, -1,  0,  0,  0,
 };
 void *vtbl_ScriptVM[] = {

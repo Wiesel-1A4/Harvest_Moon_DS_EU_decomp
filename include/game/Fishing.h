@@ -14,6 +14,11 @@
  * 0 < value <= (rod level + 1) * kind (kind > 0) or kind < 0, (rod level + 1) * kind <= value < 0.
  */
 
+/* One row (fish) of a season's fish table. */
+struct FishAreaRow {
+    s8 area[9];
+};
+
 /* s_FishSizes[fish]: size range of a fish (random size Rand_Range(min, max)). */
 struct FishSizeRange {
     u16 min;

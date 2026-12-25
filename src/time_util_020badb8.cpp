@@ -10,8 +10,8 @@ extern const s8 s_time_util_020badb8_0[];
 extern const s8 s_time_util_020badb8_1[];
 extern const s8 s_time_util_020badb8_2[];
 extern const s8 s_time_util_020badb8_3[];
-extern const int s_time_util_020badb8_4;  /* 0x52 */
-extern const int s_time_util_020badb8_5;  /* 0x37 */
+extern const int s_AnimalTextIdLast;  /* 0x52 */
+extern const int s_AnimalTextIdFirst;  /* 0x37 */
 BOOL InRange_IntE(const int *v, const int *lo, const int *hi);
 
 /* Farm animal accessor (12 bytes): {vptr, per-type object {vptr, entity}} (0x0209E764). */
@@ -62,7 +62,7 @@ const char *AnimalText_BirdVariant(int x) {
 // 0x020baddc
 const char *AnimalText_GetVariant(int entity) {
     int e = entity;
-    if (InRange_IntE(&e, &s_time_util_020badb8_5, &s_time_util_020badb8_4)) {
+    if (InRange_IntE(&e, &s_AnimalTextIdFirst, &s_AnimalTextIdLast)) {
         AnimalObj animal(entity);
         switch (AnimalRef_GetKind(&animal)) {
         case 1:

@@ -1175,6 +1175,7 @@ void _ZN2vt5Scene7vfunc10Ev(void);
 u32 data_0218c314[] = {
     0xffff0000, 0x00000002,
 };
+// id ranges (EntityId): human NPCs 1..0x33, helper sprites 0x53..0xA6, 0x53..0xAE the 0x3474 list
 int s_NpcIdLast[] = {
     51,  4,
 };

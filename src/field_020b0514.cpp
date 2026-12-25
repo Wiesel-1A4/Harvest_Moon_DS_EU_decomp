@@ -5,23 +5,25 @@
 #include "game/data_table.h"
 
 /*
- * Crop growth record, 12 bytes per crop kind at s_CropTypes (Field_PickUp);
- * s_Field_CutGrass_0 is the record of kind 0x14.
+ * Crop growth record, 12 bytes per crop kind (MapTile::a.kind) at s_CropTypes (Field_PickUp);
+ * kind 0x14 is grass.
  */
 struct CropDef {
     u16 patch;      /* 0x0: map patch of stage 1 (Field_PickUp) */
-    u8 vals[5];     /* 0x2: by stage, passed to Crop_AdjustStageDays */
+    u8 stageDays[5]; /* 0x2: days of each stage (Crop_AdjustStageDays), 0xFF = fully grown */
     u8 last;        /* 0x7: last stage, 0xFF = removed when harvested */
-    u16 unk8;       /* 0x8: halfword stored in tile bits 16-31 when the crop withers (Field_SeasonChange) */
-    u8 unkA;        /* 0xA: last season (0-based) the crop grows in (Field_SeasonChange) */
+    u16 witheredPatch; /* 0x8: halfword stored in tile bits 16-31 when the crop withers (Field_SeasonChange) */
+    u8 season;      /* 0xA: last season (0-based) the crop grows in, 4 = any (Field_SeasonChange) */
     u8 unkB;        /* 0xB */
 };
 
 /* s_FruitTreeTypes: per big (2x2) field object (10 bytes; Field_PickUp). */
 struct BigObjDef {
     u16 patch;      /* 0x0 */
-    u8 unk2[6];     /* 0x2 */
-    u8 unk8;        /* 0x8: stored in MapTile::b.unk18 */
+    u8 stageDays[4]; /* 0x2: days of sizes 0..3 */
+    u8 seasonSize4; /* 0x6: season in which size 3 grows to 4 */
+    u8 seasonSize5; /* 0x7: season in which size 4 grows to 5 */
+    u8 fruitDays;   /* 0x8: days of size 5 (stored in MapTile::b.unk18) */
     u8 unk9;        /* 0x9 */
 };
 
@@ -40,7 +42,6 @@ struct S16Pair {
 extern "C" {
 
 extern const u8 s_BuildingSize[];     /* per size: {width, height} */
-extern const u8 s_Field_CheckBuildArea_0[];     /* s_BuildingSize + 1 (height) */
 extern char s_FieldNewLitterPerDay[];
 extern char s_FieldNewLitterAtSeason[];
 extern const S16Pair s_TreeShadeOffsets[4];  /* neighbour offsets */
@@ -50,14 +51,9 @@ struct S8Pair {
 };
 extern const S8Pair s_GrazeOffsets[9];  /* 3x3 neighbourhood offsets */
 extern char s_CropTypes[];
-extern char s_Field_CutGrass_0[];
 extern char s_FruitTreeTypes[];
-extern DropDef g_DropDefs[];
-extern const s16 s_Field_PickUp_0[];   /* g_DropDefs[0] + 2: item id of a placed object (-1 = none) */
-extern const u8 s_Field_PutDownItem_0[];   /* g_DropDefs[0].unk6 */
-extern const u8 s_Field_UseSickle_0[];   /* g_DropDefs[0].unk7 */
-extern DropDef data_02154270[];  /* g_DropDefs[2] */
-extern char s_WinterSeedCrops[];
+extern const DropDef g_DropDefs[];
+extern char s_SeedKinds[];
 extern const u8 g_FieldMapIds[10];   /* map ids of the field maps */
 extern char vtbl_ClockVar[];
 extern const u16 g_FieldRectOffsets[];    /* per field map: byte offset of its MapRect list */
@@ -263,7 +259,7 @@ int Field_Sow(int mapId, int x, int y, int item, u32 quality) {
             return 0;
         }
     }
-    kind = ((const u8 *)s_WinterSeedCrops)[item - 0xc7];
+    kind = ((const u8 *)s_SeedKinds)[item - 0xc7];
     if (item < 0xdb) {
         if (t->lo.type == 0) {
             if (kind == 0x13 && (u8)Rand_Next32() <= 0xdd) {
@@ -273,7 +269,7 @@ int Field_Sow(int mapId, int x, int y, int item, u32 quality) {
             t->a.kind = kind;
             t->crop.unk13 = quality;
             t->a.stage = 0;
-            t->crop.stageDays = Crop_AdjustStageDays(((const CropDef *)s_CropTypes)[kind].vals[0], map, t);
+            t->crop.stageDays = Crop_AdjustStageDays(((const CropDef *)s_CropTypes)[kind].stageDays[0], map, t);
         } else if (t->lo.type == 1) {
             if (t->a.stage != 0) {
                 return 0;
@@ -323,7 +319,7 @@ int Field_Sow(int mapId, int x, int y, int item, u32 quality) {
         t->b.unk8 = kind;
         t->b.quality = quality;
         t->b.size = 0;
-        t->b.unk18 = Crop_AdjustStageDays(((const BigObjDef *)s_FruitTreeTypes)[kind].unk2[0], map, t);
+        t->b.unk18 = Crop_AdjustStageDays(((const BigObjDef *)s_FruitTreeTypes)[kind].stageDays[0], map, t);
         t->b.unk29 = 6;
         t->b.corner = 0;
         *t1 = *t;
@@ -416,7 +412,7 @@ int Field_PickUp(int mapId, int x, int y, FieldItem *out) {
             patch = 0x6500;
         } else {
             t->a.stage = def->last;
-            t->crop.stageDays = Crop_AdjustStageDays(def->vals[def->last], map, t);
+            t->crop.stageDays = Crop_AdjustStageDays(def->stageDays[def->last], map, t);
             patch = def->patch - 1 + t->a.stage;
         }
         break;
@@ -437,13 +433,13 @@ int Field_PickUp(int mapId, int x, int y, FieldItem *out) {
             patch = def->patch + 3 + 0x5000;
         }
         t->b.size = 5;
-        t->b.unk18 = def->unk8;
+        t->b.unk18 = def->fruitDays;
         t->lo.flag5 = 0;
         Field_GetTile(map, x0, y + 1)->lo.flag5 = 0;
         break;
     }
     case 3:
-        out->id = s_Field_PickUp_0[t->a.kind * 4];
+        out->id = g_DropDefs[t->a.kind].item;
         out->arg = 0;
         if (out->id == -1) {
             return 0;
@@ -507,7 +503,7 @@ int Field_PutDownItem(int mapId, int x, int y, int item) {
         return 0;
     }
     t->raw = (kind << 8) + 3;
-    t->raw += s_Field_PutDownItem_0[kind * 8] << 15;
+    t->raw += g_DropDefs[kind].hp << 15;
     if (g_FieldMaps[0] != NULL && g_FieldMaps[0]->id == mapId) {
         Map_DrawFieldTile(g_FieldMaps[0], x, y, patch);
         if (patch2 != 0xffff) {
@@ -546,7 +542,7 @@ int Field_UseSickle(int mapId, int x, int y) {
         }
         break;
     case 3:
-        if (s_Field_UseSickle_0[t->a.kind * 8] & 1) {
+        if (g_DropDefs[t->a.kind].tileFlags & 1) {
             result = 1;
             if ((u32)(t->a.kind - 0x13) <= 3) {
                 result = 2;
@@ -599,7 +595,7 @@ int Field_UseHammer(int mapId, int x, int y, int power, u8 flag) {
         }
         break;
     case 3: {
-        DropDef *d = &g_DropDefs[t->a.kind];
+        const DropDef *d = &g_DropDefs[t->a.kind];
         if (!(d->tileFlags & 2)) {
             break;
         }
@@ -706,7 +702,7 @@ int Field_UseAxe(int mapId, int x, int y, int power, u8 flag) {
         break;
     }
     case 3: {
-        DropDef *d = &g_DropDefs[t->a.kind];
+        const DropDef *d = &g_DropDefs[t->a.kind];
         if (!(d->tileFlags & 4)) {
             break;
         }
@@ -799,9 +795,9 @@ void Field_SpawnEffect(int map, int kind, int x, int y) {
 
 // 0x020b1d14
 void Field_CutGrass(MapTile *t, int map, int x, int y) {
-    const CropDef *def = (const CropDef *)s_Field_CutGrass_0;
+    const CropDef *def = (const CropDef *)(s_CropTypes + 0x14 * sizeof(CropDef));
     t->a.stage = def->last;
-    t->crop.stageDays = Crop_AdjustStageDays(def->vals[def->last], map, t);
+    t->crop.stageDays = Crop_AdjustStageDays(def->stageDays[def->last], map, t);
     t->lo.flag5 = 0;
     if (map == 0) {
         g_RipeGrassPerBlock[(u32)y / 8 + 1][(u32)x / 8 + 1]--;
@@ -943,7 +939,7 @@ void Field_DailyUpdate(void) {
                             }
                             int kind = t->a.kind;
                             const CropDef *cdef = &((const CropDef *)s_CropTypes)[kind];
-                            if (cdef->unkA != s && cdef->unkA != 4) {
+                            if (cdef->season != s && cdef->season != 4) {
                                 t->raw = raw & 0x48;
                                 break;
                             }
@@ -966,13 +962,13 @@ void Field_DailyUpdate(void) {
                                 }
                                 t->a.stage++;
                             }
-                            if (cdef->vals[t->a.stage] == 0xff) {
+                            if (cdef->stageDays[t->a.stage] == 0xff) {
                                 t->lo.flag5 = 1;
                                 if (t->a.kind != 0x14) {
                                     *c = (t->a.kind << 8) + t->crop.unk13 + 1;
                                 }
                             } else {
-                                t->crop.stageDays = Crop_AdjustStageDays(cdef->vals[t->a.stage], map, t);
+                                t->crop.stageDays = Crop_AdjustStageDays(cdef->stageDays[t->a.stage], map, t);
                             }
                             break;
                         }
@@ -1005,20 +1001,20 @@ void Field_DailyUpdate(void) {
                             switch (t->b.size) {
                             case 0:
                                 t->b.size++;
-                                t->b.unk18 = Crop_AdjustStageDays(def->unk2[t->b.size], map, t);
+                                t->b.unk18 = Crop_AdjustStageDays(def->stageDays[t->b.size], map, t);
                                 Field_Untill2x2(t, map, x, y);
                                 break;
                             case 1:
                                 t->b.size++;
-                                t->b.unk18 = Crop_AdjustStageDays(def->unk2[t->b.size], map, t);
+                                t->b.unk18 = Crop_AdjustStageDays(def->stageDays[t->b.size], map, t);
                                 Field_ShadeAround(map, x, y);
                                 break;
                             case 2:
                                 t->b.size++;
-                                t->b.unk18 = Crop_AdjustStageDays(def->unk2[t->b.size], map, t);
+                                t->b.unk18 = Crop_AdjustStageDays(def->stageDays[t->b.size], map, t);
                                 break;
                             case 3:
-                                if ((u8)s == def->unk2[4]) {
+                                if ((u8)s == def->seasonSize4) {
                                     t->b.unk18 = 1;
                                     t->b.size = 4;
                                 } else {
@@ -1026,9 +1022,9 @@ void Field_DailyUpdate(void) {
                                 }
                                 break;
                             case 4:
-                                if ((u8)s == def->unk2[5]) {
+                                if ((u8)s == def->seasonSize5) {
                                     t->b.size = 5;
-                                    t->b.unk18 = def->unk8;
+                                    t->b.unk18 = def->fruitDays;
                                     if (def->unk9 == 2) {
                                         MapTile *nb = Field_GetTile(map, x + 1, y);
                                         nb->b.size = t->b.size;
@@ -1141,9 +1137,9 @@ void Field_SeasonChange(int season) {
                         break;
                     case 1:
                         if (p->a.kind == 0x14 && p->a.stage != 0) {
-                            const CropDef *def = (const CropDef *)s_Field_CutGrass_0;
+                            const CropDef *def = (const CropDef *)(s_CropTypes + 0x14 * sizeof(CropDef));
                             p->a.stage = def->last;
-                            p->crop.stageDays = Crop_AdjustStageDays(def->vals[def->last], map, p);
+                            p->crop.stageDays = Crop_AdjustStageDays(def->stageDays[def->last], map, p);
                         } else {
                             p->raw &= 0x40;
                         }
@@ -1155,7 +1151,7 @@ void Field_SeasonChange(int season) {
                         }
                         break;
                     case 3:
-                        if (!(g_DropDefs[p->a.kind].unk0[4] & 8)) {
+                        if (!(g_DropDefs[p->a.kind].seasonMask & 8)) {
                             p->raw = raw & 0x40;
                         }
                         break;
@@ -1185,14 +1181,14 @@ void Field_SeasonChange(int season) {
             break;
         case 1: {
             const CropDef *def = &((const CropDef *)s_CropTypes)[t->a.kind];
-            int last = def->unkA + 1;
+            int last = def->season + 1;
             if (last == season) {
                 if (t->a.stage == 0) {
                     t->raw = raw & 0x48;
                 } else {
                     t->lo.type = 4;
                     t->lo.flag5 = 0;
-                    t->h.hi = def->unk8;
+                    t->h.hi = def->witheredPatch;
                 }
             } else if (last < season) {
                 t->raw = raw & 0x48;
@@ -1206,7 +1202,7 @@ void Field_SeasonChange(int season) {
             }
             break;
         case 3:
-            if (!(g_DropDefs[t->a.kind].unk0[4] & (1 << season))) {
+            if (!(g_DropDefs[t->a.kind].seasonMask & (1 << season))) {
                 t->raw = raw & 0x48;
             }
             break;
@@ -1220,7 +1216,7 @@ void Field_SeasonChange(int season) {
     for (int i = 0; i < 6; i++) {
         int id = g_FieldMapIds[i];
         Unk75B0Rec *rec = GameFlagRec_Get(id);
-        if (rec->unk2 != 0 && ((const CropDef *)s_CropTypes)[rec->unk2 - 0x111].unkA + 1 <= season) {
+        if (rec->unk2 != 0 && ((const CropDef *)s_CropTypes)[rec->unk2 - 0x111].season + 1 <= season) {
             Field_RemoveBigCrop(id);
         }
     }
@@ -1664,7 +1660,7 @@ void Field_RestoreArea(int x, int y, int w, int h) {
 // 0x020b3fb8
 int Field_CheckBuildArea(int x, int y, int size) {
     int x1 = x + s_BuildingSize[size * 2];
-    int y1 = y + s_Field_CheckBuildArea_0[size * 2];
+    int y1 = y + (s_BuildingSize + 1)[size * 2];
     int result = 2;
     for (; y < y1; y++) {
         for (int i = x; i < x1; i++) {
@@ -2079,9 +2075,9 @@ void Field_ResetGrownOnPlayerMap(void) {
                 if (type == 1 && t->crop.stage != 0) {
                     int arg;
                     if (t->crop.kind == 0x14) {
-                        const CropDef *def = (const CropDef *)s_Field_CutGrass_0;
+                        const CropDef *def = (const CropDef *)(s_CropTypes + 0x14 * sizeof(CropDef));
                         t->crop.stage = def->last;
-                        t->crop.stageDays = Crop_AdjustStageDays(def->vals[def->last], map, t);
+                        t->crop.stageDays = Crop_AdjustStageDays(def->stageDays[def->last], map, t);
                         arg = 0x403;
                     } else {
                         t->raw &= 0x48;
@@ -2190,11 +2186,10 @@ MapTile *Field_GetOriginTile(MapTile *t, int map, int *x, int *y) {
  * A namespace view: the code above keeps its own declarations of these names.
  */
 namespace dp_def {
-struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
-struct DpBytes9 { u8 b[9]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
 extern const char s_EmptyItem[] = "\xff\xff\xff";
+// by season: litter added per day, and the drop set scattered when the season starts
 extern const U8Table<4> s_FieldNewLitterPerDay = { {
      5,  7, 10, 12,
 } };
@@ -2218,54 +2213,74 @@ extern const S8Pair s_GrazeOffsets[] = {
     { -1, -1 },
     {  1, -1 },
 };
-extern const U8Table<240> s_CropTypes = { {
-      0,  54,   2,   2, 255,   0,   0, 255,   0,  54,   0,   0,   2,  54,   3,   4,
-    255,   0,   0, 255,   1,  54,   0,   0,   4,  54,   4,   3,   2, 255,   0,   1,
-      2,  54,   0,   0,   7,  54,   3,   3,   2, 255,   0,   2,   3,  54,   0,   0,
-     10,  54,   4,   5,   5, 255,   0, 255,   4,  54,   0,   0,   7,  54,   2,   2,
-      2,   3, 255,   3,   0,  54,   1,   0,  11,  54,   3,   4,   4,   3, 255,   3,
-      1,  54,   1,   0,  22,  54,   3,   4, 255,   0,   0, 255,   4,  54,   1,   0,
-     15,  54,   4,   5,   5, 255,   0, 255,   2,  54,   1,   0,  18,  54,   5,   5,
-      5,   5, 255,   3,   3,  54,   1,   0,   6,  54,   3,   3,   3, 255,   0,   2,
-      0,   0,   2,   0,  15,  54,   3,   4, 255,   0,   0, 255,   0,   0,   2,   0,
-      9,  54,   3,   2, 255,   0,   0,   1,   0,   0,   2,   0,  17,  54,   2,   3,
-    255,   0,   0, 255,   0,   0,   2,   0,  11,  54,   2,   1,   2,   2, 255,   3,
-      0,   0,   2,   0,  13,  54,   2,   2,   2, 255,   0, 255,   5,  54,   0,   0,
-     16,  54,   3,   3,   3,   3, 255, 255,   6,  54,   0,   0,  24,  54,   2,   2,
-      2, 255,   0, 255,   5,  54,   1,   0,  19,  54,   3,   3,   2,   2, 255, 255,
-      0,   0,   2,   0,  19,  54,   3,   3,   2,   2, 255, 255,   0,   0,   2,   0,
-} };
-extern const u16 s_Field_CutGrass_0[] = {
-    0x0403, 0x0303, 0x0404, 0x01ff, 0x0000, 0x0004,
+// { patch, stageDays[5], last, witheredPatch, season, unkB } by crop kind; kind 0x14 is grass
+extern const CropDef s_CropTypes[] = {
+    { 0x3600, { 2, 2, 255, 0, 0 }, 255, 0x3600, 0, 0 },
+    { 0x3602, { 3, 4, 255, 0, 0 }, 255, 0x3601, 0, 0 },
+    { 0x3604, { 4, 3, 2, 255, 0 },   1, 0x3602, 0, 0 },
+    { 0x3607, { 3, 3, 2, 255, 0 },   2, 0x3603, 0, 0 },
+    { 0x360A, { 4, 5, 5, 255, 0 }, 255, 0x3604, 0, 0 },
+    { 0x3607, { 2, 2, 2, 3, 255 },   3, 0x3600, 1, 0 },
+    { 0x360B, { 3, 4, 4, 3, 255 },   3, 0x3601, 1, 0 },
+    { 0x3616, { 3, 4, 255, 0, 0 }, 255, 0x3604, 1, 0 },
+    { 0x360F, { 4, 5, 5, 255, 0 }, 255, 0x3602, 1, 0 },
+    { 0x3612, { 5, 5, 5, 5, 255 },   3, 0x3603, 1, 0 },
+    { 0x3606, { 3, 3, 3, 255, 0 },   2, 0x0000, 2, 0 },
+    { 0x360F, { 3, 4, 255, 0, 0 }, 255, 0x0000, 2, 0 },
+    { 0x3609, { 3, 2, 255, 0, 0 },   1, 0x0000, 2, 0 },
+    { 0x3611, { 2, 3, 255, 0, 0 }, 255, 0x0000, 2, 0 },
+    { 0x360B, { 2, 1, 2, 2, 255 },   3, 0x0000, 2, 0 },
+    { 0x360D, { 2, 2, 2, 255, 0 }, 255, 0x3605, 0, 0 },
+    { 0x3610, { 3, 3, 3, 3, 255 }, 255, 0x3606, 0, 0 },
+    { 0x3618, { 2, 2, 2, 255, 0 }, 255, 0x3605, 1, 0 },
+    { 0x3613, { 3, 3, 2, 2, 255 }, 255, 0x0000, 2, 0 },
+    { 0x3613, { 3, 3, 2, 2, 255 }, 255, 0x0000, 2, 0 },
+    { 0x0403, { 3, 3, 4, 4, 255 },   1, 0x0000, 4, 0 },
 };
-extern const U8Table<50> s_FruitTreeTypes = { {
-    22, 85,  8, 10, 39,  3,  0,  1,  2,  1, 14, 85,  9,  6, 24,  3,
-     0,  1,  3,  1, 17, 85,  3, 21, 18,  3,  0,  1,  3,  2, 25, 85,
-     9, 12, 30,  3,  1,  2,  2,  1, 28, 85,  3, 21, 33,  3,  1,  2,
-     3,  2,
-} };
-extern const u16 g_DropDefs[] = {
-    0xb521,
+// { patch, stageDays[4], seasonSize4, seasonSize5, fruitDays, unk9 } by fruit tree kind
+extern const BigObjDef s_FruitTreeTypes[] = {
+    { 0x5516, { 8, 10, 39, 3 }, 0, 1, 2, 1 },
+    { 0x550E, { 9, 6, 24, 3 },  0, 1, 3, 1 },
+    { 0x5511, { 3, 21, 18, 3 }, 0, 1, 3, 2 },
+    { 0x5519, { 9, 12, 30, 3 }, 1, 2, 2, 1 },
+    { 0x551C, { 3, 21, 33, 3 }, 1, 2, 3, 2 },
 };
-extern const s16 s_Field_PickUp_0[] = {
-    393,   7,
+// by placed object kind (game/map_tile.h)
+extern const DropDef g_DropDefs[] = {
+    { 0xB521, 393,  7, 0, 0, 1 },
+    { 0xB500, 395, 15, 0, 1, 2 },
+    { 0xB502, 394, 15, 0, 1, 4 },
+    { 0xB508,  -1, 15, 1, 6, 4 },
+    { 0xB506,  -1, 15, 1, 3, 2 },
+    { 0xB507,  -1, 15, 2, 6, 2 },
+    { 0xB615, 242,  1, 0, 0, 1 },
+    { 0xB61C, 244,  2, 0, 0, 1 },
+    { 0xB61D, 245,  4, 0, 0, 1 },
+    { 0xB61C, 246,  4, 0, 0, 1 },
+    { 0xB616, 243,  1, 0, 0, 1 },
+    { 0xB61D, 263,  2, 0, 0, 1 },
+    { 0xB621, 264,  2, 0, 0, 1 },
+    { 0xB61E, 267,  6, 0, 0, 1 },
+    { 0xB617, 261,  1, 0, 0, 1 },
+    { 0xB619, 262,  5, 0, 0, 1 },
+    { 0xB61F, 266,  2, 0, 0, 1 },
+    { 0xB620, 265,  2, 0, 0, 1 },
+    { 0xB50E, 268,  8, 0, 0, 1 },
+    { 0xB61B, 258,  4, 0, 0, 1 },
+    { 0xB61A, 255,  4, 0, 0, 1 },
+    { 0xB614, 271,  1, 0, 0, 1 },
+    { 0xB61B, 272,  2, 0, 0, 1 },
+    { 0xB504,  -1, 15, 0, 1, 6 },
+    { 0xB501, 397, 15, 0, 1, 6 },
+    { 0xB505, 398, 15, 0, 1, 2 },
+    { 0xB503, 399, 15, 3, 6, 2 },
 };
-extern const DpBytes1 s_Field_PutDownItem_0 = {{
-    0x00,
-}};
-extern const DpBytes9 s_Field_UseSickle_0 = {{
-    0x01, 0x00, 0xb5, 0x8b, 0x01, 0x0f, 0x00, 0x01, 0x02,
-}};
-extern const u32 data_02154270[] = {
-    0x018ab502, 0x0401000f, 0xffffb508, 0x0406010f, 0xffffb506, 0x0203010f, 0xffffb507, 0x0206020f,
-    0x00f2b615, 0x01000001, 0x00f4b61c, 0x01000002, 0x00f5b61d, 0x01000004, 0x00f6b61c, 0x01000004,
-    0x00f3b616, 0x01000001, 0x0107b61d, 0x01000002, 0x0108b621, 0x01000002, 0x010bb61e, 0x01000006,
-    0x0105b617, 0x01000001, 0x0106b619, 0x01000005, 0x010ab61f, 0x01000002, 0x0109b620, 0x01000002,
-    0x010cb50e, 0x01000008, 0x0102b61b, 0x01000004, 0x00ffb61a, 0x01000004, 0x010fb614, 0x01000001,
-    0x0110b61b, 0x01000002, 0xffffb504, 0x0601000f, 0x018db501, 0x0601000f, 0x018eb505, 0x0201000f,
-    0x018fb503, 0x0206030f, 0x00000011, 0x00000017, 0x00000007,
+// not referenced by any code
+extern const u32 data_02154338[] = {
+    0x00000011, 0x00000017, 0x00000007,
 };
-extern const U8Table<28> s_WinterSeedCrops = { {
+// by seed item - 0xC7: crop kind (items 0xC7..0xDA), then fruit tree kind (from 0xDB)
+extern const U8Table<28> s_SeedKinds = { {
      0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15,
     16, 17, 19, 20,  0,  1,  2,  3,  4,  0,  0,  0,
 } };

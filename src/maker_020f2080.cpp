@@ -277,25 +277,24 @@ MakerRec *Maker_GetWithPos(int index, int *x, int *y) {
  * A namespace view: the code above keeps its own declarations of these names.
  */
 namespace dp_def {
-struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
-struct DpBytes7 { u8 b[7]; };  /* byte table outside a char-array section */
-struct DpBytes13 { u8 b[13]; };  /* byte table outside a char-array section */
-struct DpBytes23 { u8 b[23]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
-extern const DpBytes7 s_MushroomTypes = {{
-    0x0d, 0x11, 0x05, 0x0a, 0x14, 0x03, 0x03,
-}};
-extern const DpBytes23 data_02156773 = {{
-    0x03, 0x32, 0x00, 0x08, 0x11, 0x09, 0x14, 0x1e, 0x05, 0x06, 0x05, 0x0a, 0x00, 0x03, 0x11, 0x03,
-    0x15, 0x12, 0x03, 0x04, 0x04, 0x1e, 0x00,
-}};
-extern const DpBytes1 s_MushroomWoodPos = {{
-    0x07,
-}};
-extern const DpBytes13 data_0215678b = {{
-    0x07, 0x0e, 0x07, 0x15, 0x07, 0x07, 0x0d, 0x0e, 0x0d, 0x15, 0x0d, 0x00, 0x00,
-}};
+// by mushroom type 0..2
+extern const MakerInfo s_MushroomTypes[] = {
+    { 0x110D, { 5, 10, 20, 3, 3, 3 }, 50, 0 },
+    { 0x1108, { 9, 20, 30, 5, 6, 5 }, 10, 0 },
+    { 0x1103, { 3, 21, 18, 3, 4, 4 }, 30, 0 },
+};
+// tile positions of the mushroom woods (last entry unused)
+extern const MakerPos s_MushroomWoodPos[] = {
+    {  7,  7 },
+    { 14,  7 },
+    { 21,  7 },
+    {  7, 13 },
+    { 14, 13 },
+    { 21, 13 },
+    {  0,  0 },
+};
 u32 g_MakerMap[1];
 #pragma explicit_zero_data reset
 }  // extern "C"

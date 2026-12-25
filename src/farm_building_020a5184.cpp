@@ -1,5 +1,6 @@
 #include "game/GameData.h"
 #include "game/GameClock.h"
+#include "game/data_table.h"
 
 /*
  * Farm buildings (ids 3..15, records GameData::unk61EC[id - 3]): placing, finishing and removing
@@ -485,28 +486,36 @@ s16 Building_GetStock(int idx) {
  * A namespace view: the code above keeps its own declarations of these names.
  */
 namespace dp_def {
-struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
-struct DpBytes31 { u8 b[31]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
-extern const DpBytes1 s_BuildingSize = {{
-    0x00,
-}};
-extern const DpBytes31 s_Field_CheckBuildArea_0 = {{
-    0x00, 0x06, 0x06, 0x05, 0x06, 0x04, 0x05, 0x04, 0x05, 0x04, 0x05, 0x04, 0x05, 0x04, 0x05, 0x04,
-    0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x04,
-}};
-extern const u32 s_StormDamageChance[] = {
-    0x64191401, 0x01000080, 0x00001914, 0x00010100, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000,
+// { width, height } in tiles by building id 0..15
+extern const BuildingSize s_BuildingSize[] = {
+    { 0, 0 },
+    { 6, 6 },
+    { 5, 6 },
+    { 4, 5 },
+    { 4, 5 },
+    { 4, 5 },
+    { 4, 5 },
+    { 4, 5 },
+    { 4, 5 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+    { 0, 0 },
+    { 3, 4 },
 };
+// out of 256, rows by paletteVariant (building state), columns by weather; row 3 is not used
+extern const u8 s_StormDamageChance[][5] = {
+    { 1, 20, 25, 100, 128 },
+    { 0,  0,  1,  20,  25 },
+    { 0,  0,  0,   1,   1 },
+    { 0,  0,  0,   0,   0 },
+};
+extern const MenuTemplates s_MenuTemplates_02152d08 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 4 }, { 3 }, { 2 }, { 6 }, { 5 } } };
+extern const u32 data_02152dfc = 0;
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

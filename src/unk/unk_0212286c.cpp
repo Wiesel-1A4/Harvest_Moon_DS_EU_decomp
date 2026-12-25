@@ -12,10 +12,10 @@ extern "C" {
 
 extern const u16 s_SpriteWork_WorkerRescue_0;
 extern const s16 s_WaveTable[];
-extern const s16 s_WildAnimal_LoadGfx_0[];
-extern const s16 s_WildAnimal_LoadGfx_1[];
-extern const s16 s_WildAnimal_LoadGfx_2[];
-extern const s16 s_WildAnimal_LoadGfx_3[];
+extern const s16 s_WildAnimalSpots_18[];
+extern const s16 s_WildAnimalSpots_16[];
+extern const s16 s_WildAnimalSpots_1E[];
+extern const s16 s_WildAnimalSpots_17[];
 extern const u8 s_WildAnimalSpawnChances[];
 extern char vtbl_WildAnimalNone[];
 extern char vtbl_WildAnimal[];
@@ -625,21 +625,21 @@ void WildAnimal_LoadGfx(WildAnimalBase *self, void *scene, int which) {
         break;
     case 0x18: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_0[i], s_WildAnimal_LoadGfx_0[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimalSpots_18[i], s_WildAnimalSpots_18[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x16: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_1[i], s_WildAnimal_LoadGfx_1[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimalSpots_16[i], s_WildAnimalSpots_16[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x1e: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_2[i], s_WildAnimal_LoadGfx_2[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimalSpots_1E[i], s_WildAnimalSpots_1E[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
@@ -671,7 +671,7 @@ void WildAnimal_LoadGfx(WildAnimalBase *self, void *scene, int which) {
         break;
     case 0x17: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_3[i], s_WildAnimal_LoadGfx_3[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimalSpots_17[i], s_WildAnimalSpots_17[i + 1]);
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;
@@ -1198,25 +1198,54 @@ extern const s16 s_WaveTable[] = {
      -97,  -92,  -86,  -80,  -74,  -68,  -62,  -56,  -49,  -43,  -37,  -31,  -25,  -18,  -12,   -6,
        1,
 };
-extern const s16 s_WildAnimal_LoadGfx_0[] = {
-    359, 424, 359, 518, 359, 613, 143, 424, 143, 518, 143, 613,
+// tile positions { x, y }, one of them picked at random; the suffix is the animal kind
+extern const s16 s_WildAnimalSpots_18[][2] = {
+    { 359, 424 },
+    { 359, 518 },
+    { 359, 613 },
+    { 143, 424 },
+    { 143, 518 },
+    { 143, 613 },
 };
-extern const s16 s_WildAnimal_LoadGfx_1[] = {
-    132, 228, 145,  72, 360,  72,  64, 256,  24, 304,  24, 456,
+extern const s16 s_WildAnimalSpots_16[][2] = {
+    { 132, 228 },
+    { 145,  72 },
+    { 360,  72 },
+    {  64, 256 },
+    {  24, 304 },
+    {  24, 456 },
 };
-extern const s16 s_WildAnimal_LoadGfx_2[] = {
-    169, 223, 152,  90, 367,  90,  90, 415, 148, 160, 360, 160,
+extern const s16 s_WildAnimalSpots_1E[][2] = {
+    { 169, 223 },
+    { 152,  90 },
+    { 367,  90 },
+    {  90, 415 },
+    { 148, 160 },
+    { 360, 160 },
 };
-extern const s16 s_WildAnimal_LoadGfx_3[] = {
+extern const s16 s_WildAnimalSpots_17[] = {
     688, 315, 327, 187, 312, 278, 253, 288, 247, 350,  85, 379,   0,
 };
-extern const U8Table<68> s_WildAnimalSpawnChances = { {
-    20, 30, 10, 10,  0, 20,  0,  0,  0, 25,  0,  0,  0,  0, 30,  0,
-    20,  0,  0,  0,  0,  0, 30,  0, 20, 30,  0,  0, 20, 50, 30, 10,
-    25, 15,  0,  0, 30, 20,  0,  0, 10, 10, 25, 30, 30, 20,  0,  0,
-    10, 10, 20,  0, 15, 15,  0,  0, 10,  0,  0,  0,  5, 10,  5, 30,
-    30, 10, 20,  0,
-} };
+// percent, by spawn check (WildAnimalList_Spawn) and season
+extern const u8 s_WildAnimalSpawnChances[][4] = {
+    { 20, 30, 10, 10 },
+    {  0, 20,  0,  0 },
+    {  0, 25,  0,  0 },
+    {  0,  0, 30,  0 },
+    { 20,  0,  0,  0 },
+    {  0,  0, 30,  0 },
+    { 20, 30,  0,  0 },
+    { 20, 50, 30, 10 },
+    { 25, 15,  0,  0 },
+    { 30, 20,  0,  0 },
+    { 10, 10, 25, 30 },
+    { 30, 20,  0,  0 },
+    { 10, 10, 20,  0 },
+    { 15, 15,  0,  0 },
+    { 10,  0,  0,  0 },
+    {  5, 10,  5, 30 },
+    { 30, 10, 20,  0 },
+};
 u32 data_0218c780[] = {
     0xffff0000, 0x00000002, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
 };

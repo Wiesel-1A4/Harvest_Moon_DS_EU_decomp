@@ -32,11 +32,11 @@ public:
     u8 unk88;      /* 0x88 */
 };
 
-/* Kind 1: vtable data_0218b0ec, constructor FarmAnimal_CowInit. */
+/* Kind 1: vtable vtbl_FarmAnimalCow, constructor FarmAnimal_CowInit. */
 class FarmAnimalK1 : public FarmAnimalK12 {
 };
 
-/* Kind 2: vtable data_0218b04c, constructor FarmAnimal_SheepInit. */
+/* Kind 2: vtable vtbl_FarmAnimalSheep, constructor FarmAnimal_SheepInit. */
 class FarmAnimalK2 : public FarmAnimalK12 {
 };
 

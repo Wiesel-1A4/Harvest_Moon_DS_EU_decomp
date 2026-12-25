@@ -8,23 +8,23 @@
 extern "C" {
 
 extern char vtbl_HeapArrayU8[];
-extern const char *s_Font_Init_0;  /* "/font/font.bin" */
-extern const int s_Font_DrawGlyph8_0;
-extern const int s_Font_DrawGlyph8_1;
-extern const int s_Font_DrawGlyph8_2;
-extern const int s_Font_DrawGlyph8_3;
-extern const int s_Font_DrawGlyph8_4;
-extern const int s_Font_DrawGlyph8_5;
-extern const int s_Font_DrawGlyph8_6;
-extern const int s_Font_DrawGlyph8_7;
-extern const int s_Font_DrawGlyph16_0;
-extern const int s_Font_DrawGlyph16_1;
-extern const int s_Font_DrawGlyph16_2;
-extern const int s_Font_DrawGlyph16_3;
-extern const int s_Font_DrawGlyph16_4;
-extern const int s_Font_DrawGlyph16_5;
-extern const int s_Font_DrawGlyph16_6;
-extern const int s_Font_DrawGlyph16_7;
+extern const char *s_FontPathPtr;  /* "/font/font.bin" */
+extern const int s_ShadowRight8_Level3;
+extern const int s_ShadowBelow8_Level3;
+extern const int s_ShadowRight8_Level2;
+extern const int s_ShadowBelow8_Level2;
+extern const int s_ShadowRight8_Level1;
+extern const int s_ShadowBelow8_Level1;
+extern const int s_ShadowRight8_Level0;
+extern const int s_ShadowBelow8_Level0;
+extern const int s_ShadowRight16_Level3;
+extern const int s_ShadowBelow16_Level3;
+extern const int s_ShadowRight16_Level2;
+extern const int s_ShadowBelow16_Level2;
+extern const int s_ShadowRight16_Level1;
+extern const int s_ShadowBelow16_Level1;
+extern const int s_ShadowRight16_Level0;
+extern const int s_ShadowBelow16_Level0;
 extern char vtbl_Font[];
 extern char vtbl_CodeMap[];
 extern char vtbl_FontManager[];
@@ -117,7 +117,7 @@ static inline void Font_InitCodeMap(CodeMap *m, const void *data) {
 // 0x020be110
 Font *Font_Init(Font *self, int language) {
     self->vtable = vtbl_Font;
-    Font_InitArchive(&self->file, s_Font_Init_0);
+    Font_InitArchive(&self->file, s_FontPathPtr);
     Font_InitCodeMap(&self->map8, MemArchive_GetData(&self->file, 0));
     Font_InitCodeMap(&self->map16, MemArchive_GetData(&self->file, 1));
     return self;
@@ -245,23 +245,23 @@ void Font_DrawGlyph8(u32 *tiles, const u8 *bits, const TextStyleColors *colors) 
             switch (Font_MaxRef8(b & (u8)(1 << x) ? 3 : 0, level[row][x])) {
             case 3:
                 *tiles |= (colors->w0 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_0);
-                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_1);
+                lv[right] = Font_MaxRef8(lv[right], s_ShadowRight8_Level3);
+                lv[below] = Font_MaxRef8(lv[below], s_ShadowBelow8_Level3);
                 break;
             case 2:
                 *tiles |= (colors->w2 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_2);
-                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_3);
+                lv[right] = Font_MaxRef8(lv[right], s_ShadowRight8_Level2);
+                lv[below] = Font_MaxRef8(lv[below], s_ShadowBelow8_Level2);
                 break;
             case 1:
                 *tiles |= (colors->w3 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_4);
-                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_5);
+                lv[right] = Font_MaxRef8(lv[right], s_ShadowRight8_Level1);
+                lv[below] = Font_MaxRef8(lv[below], s_ShadowBelow8_Level1);
                 break;
             default:
                 *tiles |= (colors->w1 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_6);
-                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_7);
+                lv[right] = Font_MaxRef8(lv[right], s_ShadowRight8_Level0);
+                lv[below] = Font_MaxRef8(lv[below], s_ShadowBelow8_Level0);
                 break;
             }
             shift += 4;
@@ -310,23 +310,23 @@ void Font_DrawGlyph16(u32 *tiles, const u8 *bits, const TextStyleColors *colors)
             switch (Font_MaxRef16(b & (u8)(1 << i) ? 3 : 0, level[row][x])) {
             case 3:
                 *tiles |= (colors->w0 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_0);
-                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_1);
+                lv[right] = Font_MaxRef16(lv[right], s_ShadowRight16_Level3);
+                lv[below] = Font_MaxRef16(lv[below], s_ShadowBelow16_Level3);
                 break;
             case 2:
                 *tiles |= (colors->w2 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_2);
-                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_3);
+                lv[right] = Font_MaxRef16(lv[right], s_ShadowRight16_Level2);
+                lv[below] = Font_MaxRef16(lv[below], s_ShadowBelow16_Level2);
                 break;
             case 1:
                 *tiles |= (colors->w3 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_4);
-                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_5);
+                lv[right] = Font_MaxRef16(lv[right], s_ShadowRight16_Level1);
+                lv[below] = Font_MaxRef16(lv[below], s_ShadowBelow16_Level1);
                 break;
             default:
                 *tiles |= (colors->w1 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_6);
-                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_7);
+                lv[right] = Font_MaxRef16(lv[right], s_ShadowRight16_Level0);
+                lv[below] = Font_MaxRef16(lv[below], s_ShadowBelow16_Level0);
                 break;
             }
             x++;
@@ -428,26 +428,29 @@ void Vt0218ab78_Dtor(void);
 void Vt0218ab78_DeletingDtor(void);
 void FontManagerBase_Dtor(void);
 void FontManagerBase_DeletingDtor(void);
-extern char s_Path_FontManagerBase_DeletingDtor_0[];
+extern char s_FontPath[];
 #pragma explicit_zero_data on
-char s_Path_FontManagerBase_DeletingDtor_0[] = "/font/font.bin";
-const char *s_Font_Init_0 = s_Path_FontManagerBase_DeletingDtor_0;
-int s_Font_DrawGlyph8_0 = 2;
-int s_Font_DrawGlyph8_1 = 2;
-int s_Font_DrawGlyph8_2 = 1;
-int s_Font_DrawGlyph8_3 = 1;
-int s_Font_DrawGlyph8_4 = 0;
-int s_Font_DrawGlyph8_5 = 0;
-int s_Font_DrawGlyph8_6 = 0;
-int s_Font_DrawGlyph8_7 = 0;
-int s_Font_DrawGlyph16_0 = 2;
-int s_Font_DrawGlyph16_1 = 2;
-int s_Font_DrawGlyph16_2 = 1;
-int s_Font_DrawGlyph16_3 = 1;
-int s_Font_DrawGlyph16_4 = 0;
-int s_Font_DrawGlyph16_5 = 0;
-int s_Font_DrawGlyph16_6 = 0;
-int s_Font_DrawGlyph16_7[] = {
+char s_FontPath[] = "/font/font.bin";
+const char *s_FontPathPtr = s_FontPath;
+// Drop shadow of Font_DrawGlyph8/16: the level a pixel of level 0..3 (3 = glyph, 2 and 1 = the two
+// shadow colors) passes on to its right and lower neighbour.
+int s_ShadowRight8_Level3 = 2;
+int s_ShadowBelow8_Level3 = 2;
+int s_ShadowRight8_Level2 = 1;
+int s_ShadowBelow8_Level2 = 1;
+int s_ShadowRight8_Level1 = 0;
+int s_ShadowBelow8_Level1 = 0;
+int s_ShadowRight8_Level0 = 0;
+int s_ShadowBelow8_Level0 = 0;
+int s_ShadowRight16_Level3 = 2;
+int s_ShadowBelow16_Level3 = 2;
+int s_ShadowRight16_Level2 = 1;
+int s_ShadowBelow16_Level2 = 1;
+int s_ShadowRight16_Level1 = 0;
+int s_ShadowBelow16_Level1 = 0;
+int s_ShadowRight16_Level0 = 0;
+// only the first word is read
+int s_ShadowBelow16_Level0[] = {
     0, 0, 0,
 };
 void *vtbl_Font[] = {

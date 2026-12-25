@@ -24,8 +24,8 @@ struct FarmAnimalIcon {
 
 /*
  * Fields shared by kinds 3 and 4 (both constructors clear them the same way).
- * Kind 3: vtable data_0218afac (constructor FarmAnimal_ChickenInit, 0x020d11a8..0x020d3948);
- * kind 4: vtable data_0218af0c (constructor FarmAnimal_DuckInit, 0x020d3948..0x020d6908).
+ * Kind 3: vtable vtbl_FarmAnimalChicken (constructor FarmAnimal_ChickenInit, 0x020d11a8..0x020d3948);
+ * kind 4: vtable vtbl_FarmAnimalDuck (constructor FarmAnimal_DuckInit, 0x020d3948..0x020d6908).
  */
 class FarmAnimalK34 : public FarmAnimal {
 public:
@@ -47,14 +47,14 @@ public:
     u16 unk86;     /* 0x86 */
 };
 
-/* Kind 3 (vtable data_0218afac). */
+/* Kind 3 (vtable vtbl_FarmAnimalChicken). */
 class FarmAnimalK3 : public FarmAnimalK34 {
 public:
     FarmAnimalIcon icon;  /* 0x88: shown on map b.values[0] while AnimalRec::b.flag0 */
     u8 unkA0[0xCC - 0xA0];
 };
 
-/* Kind 4 (vtable data_0218af0c). */
+/* Kind 4 (vtable vtbl_FarmAnimalDuck). */
 class FarmAnimalK4 : public FarmAnimalK34 {
 public:
     MapSprite sprite;     /* 0x88: cell-animated, drawn while unk83 is set */

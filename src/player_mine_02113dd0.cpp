@@ -91,13 +91,16 @@ BOOL Mine_RunFloorEvent(Player *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+// bottom floor of each of the four mines (65535: none)
 extern const u16 s_MineBottom_1 = 10;
 extern const u16 s_MineBottom_2 = 255;
 extern const u16 s_MineBottom_3 = 999;
+// the words after the first are not referenced
 extern const u16 s_MineBottom_4[] = {
     65535,     6,     0,     7,     0,     8,     0,   768,     0,   512,     0,   256,     0,   256,
         0,
 };
+// pixels moved per update, by 0x3C - Player::unk325 (player_020fe49c.cpp)
 extern const U8Table<8> s_Player_UpdateAction_0 = { {
     8, 4, 4, 2, 1, 1, 0, 0,
 } };

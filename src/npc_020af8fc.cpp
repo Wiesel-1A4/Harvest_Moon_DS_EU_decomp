@@ -107,6 +107,7 @@ void DayStamp_DeletingDtor(void);
 u32 data_0218a1c8[] = {
     0xffff0000, 0x00000033, 0x00000001, 0x00000000,
 };
+// clamp limits of friendship and affection
 int s_SetFriendshipMax = 255;
 int s_SetFriendshipMin = 0;
 int s_AddFriendshipMax = 255;
@@ -114,8 +115,11 @@ int s_AddFriendshipMin = 0;
 int s_SetAffectionMax = 65535;
 int s_SetAffectionMin = 0;
 int s_AddAffectionMax = 65535;
-int s_AddAffectionMin[] = {
-    0x0000000, 0x0000000, 0x0000000, 0x200968C, 0x2009F74,
+int s_AddAffectionMin = 0;
+// vtable copy (DayStamp), not referenced
+u8 *data_0218a1f8[] = {
+                           NULL,                        NULL,         (u8 *)DayStamp_Dtor,
+    (u8 *)DayStamp_DeletingDtor,
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

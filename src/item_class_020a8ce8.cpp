@@ -266,6 +266,7 @@ void ConsMsg_DeletingDtor(void);
 u32 data_0218a0a0[] = {
     0xffff0000, 0x00000000, 0x00000063, 0x00000000,
 };
+// the item id ranges of Item_IsFood
 int s_FoodIds_0_Min = 0x51;
 int s_FoodIds_0_Max = 0xC2;
 int s_FoodIds_1_Min = 0xE3;
@@ -275,11 +276,23 @@ int s_FoodIds_2_Max = 0x111;
 int s_FoodIds_3_Min = 0x13F;
 int s_FoodIds_3_Max = 0x141;
 int s_FoodIds_4_Min = 0x148;
-int s_FoodIds_4_Max[] = {
-    0x0000181, 0x0000000, 0x0000000, 0x2010C14, 0x2017D34, 0x2017978, 0x2017970, 0x2017960, 0x2017950,
-    0x2017948, 0x2017D7C, 0x201793C, 0x2010C5C, 0x0000000, 0x0000000, 0x2017678, 0x2017664, 0x0000000,
-    0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x0000000,
-    0x2007388, 0x2008C24,
+int s_FoodIds_4_Max = 0x181;
+// vtable copies (HeapArray<char>, IArray<char>, ConsMsg), not referenced
+u8 *data_0218a0d8[] = {
+                                NULL,                             NULL,
+            (u8 *)HeapArrayChar_Dtor, (u8 *)HeapArrayChar_DeletingDtor,
+           (u8 *)HeapArrayChar_Begin,   (u8 *)HeapArrayChar_BeginConst,
+             (u8 *)HeapArrayChar_End,     (u8 *)HeapArrayChar_EndConst,
+            (u8 *)HeapArrayChar_Size,           (u8 *)HeapArrayChar_At,
+         (u8 *)HeapArrayChar_AtConst,       (u8 *)HeapArrayChar_Offset,
+                                NULL,                             NULL,
+               (u8 *)IArrayChar_Dtor,    (u8 *)IArrayChar_DeletingDtor,
+                                NULL,                             NULL,
+                                NULL,                             NULL,
+                                NULL,                             NULL,
+                                NULL,                             NULL,
+                                NULL,                             NULL,
+                  (u8 *)ConsMsg_Dtor,       (u8 *)ConsMsg_DeletingDtor,
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

@@ -11,8 +11,8 @@ extern "C" {
 
 extern const int s_EntityNameIds[];          /* tbl_EntityNameIds: 236 entity ids */
 extern const char *const s_EmptyCanNames[];  /* per language (1..5) */
-extern const int s_EntityName_GetItemName_0;
-extern const int s_EntityName_GetItemName_1;
+extern const int s_FishNameIndexFirst;
+extern const int s_FishNameIndexLast;
 extern const char *const s_PlayerTitle_Format_0[];  /* per language: sprintf formats */
 extern const char *const s_PlayerTitle_Format_1[];
 extern const char *const s_PlayerTitle_Format_2[];
@@ -228,7 +228,7 @@ int EntityName_GetItemName(s16 id) {
 
 // 0x020ba8a0
 const char *EntityName_GetFishName(int index) {
-    if (IsInRange(index, s_EntityName_GetItemName_0, s_EntityName_GetItemName_1)) {
+    if (IsInRange(index, s_FishNameIndexFirst, s_FishNameIndexLast)) {
         ConsMsgObj msg;
         ConsMsg_LoadBlock(&msg, 0, 0xB);
         return ConsMsg_Get(&msg, index + 0xEC);
@@ -428,10 +428,12 @@ extern char s_Txt_PlayerTitle_FormatLines_28[];
 extern char s_Txt_PlayerTitle_FormatLines_29[];
 extern char s_Txt_PlayerTitle_FormatLines_30[];
 #pragma explicit_zero_data on
-int s_time_util_020badb8_4 = 82;
-int s_time_util_020badb8_5[] = {
+// farm animal ids 0x37..0x52, read by time_util_020badb8.cpp
+int s_AnimalTextIdLast = 82;
+int s_AnimalTextIdFirst[] = {
     55,  0,
 };
+// entity of each name string of cons_msg block 11; fish names follow from string 0xEC
 int s_EntityNameIds[] = {
     0x002, 0x003, 0x004, 0x005, 0x006, 0x007, 0x008, 0x009, 0x00A, 0x00B, 0x00C, 0x00D, 0x00E, 0x00F,
     0x010, 0x011, 0x012, 0x013, 0x014, 0x015, 0x016, 0x017, 0x018, 0x019, 0x01A, 0x01B, 0x01C, 0x01D,
@@ -455,8 +457,8 @@ const char *s_EmptyCanNames[] = {
     s_Txt_EmptyCanNames_EN, s_Txt_EmptyCanNames_FR, s_Txt_EmptyCanNames_DE, s_Txt_EmptyCanNames_IT,
     s_Txt_EmptyCanNames_ES,
 };
-int s_EntityName_GetItemName_0 = 0;
-int s_EntityName_GetItemName_1 = 57;
+int s_FishNameIndexFirst = 0;
+int s_FishNameIndexLast = 57;
 const char *s_PlayerTitle_Format_0[] = {
     s_Txt_PlayerTitle_FormatLines_0, s_Txt_PlayerTitle_FormatLines_1, s_Txt_PlayerTitle_FormatLines_2,
     s_Txt_PlayerTitle_FormatLines_3, s_Txt_PlayerTitle_FormatLines_4,

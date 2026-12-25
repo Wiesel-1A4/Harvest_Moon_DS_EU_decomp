@@ -803,6 +803,8 @@ void ToolUse_UpdateSickle(ToolUseState *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+// All seven are indexed by the tool level (0..6). s_ToolTiles_*: value ToolAction::timer starts
+// with; HammerPower / AxeStrength: passed to ToolAction_HammerTile / AxeTile.
 extern const U8Table<8> s_ToolTiles_Sickle = { {
       1,   3,   6,   9,  25,  81, 225,   0,
 } };

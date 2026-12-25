@@ -11,8 +11,8 @@
  * per GameData::animals record (AnimalRec), built by FarmAnimal_ListConstruct(list, kind, id) on the record's
  * kind:
  *   kind 0: empty class vtbl_FarmAnimalNone (base slots only, D1 FarmAnimalNone_Dtor, D0 FarmAnimalNone_DeletingDtor)
- *   kind 1: data_0218b0ec (ctor FarmAnimal_CowInit)   kind 2: data_0218b04c (ctor FarmAnimal_SheepInit)
- *   kind 3: data_0218afac (ctor FarmAnimal_ChickenInit)   kind 4: data_0218af0c (ctor FarmAnimal_DuckInit)
+ *   kind 1: vtbl_FarmAnimalCow (ctor FarmAnimal_CowInit)   kind 2: vtbl_FarmAnimalSheep (ctor FarmAnimal_SheepInit)
+ *   kind 3: vtbl_FarmAnimalChicken (ctor FarmAnimal_ChickenInit)   kind 4: vtbl_FarmAnimalDuck (ctor FarmAnimal_DuckInit)
  * Base class FarmAnimal (vtable vtbl_FarmAnimal, D1 FarmAnimal_Destroy, D0 FarmAnimal_DeletingDtor) on MovingEntity
  * (constructor MovingEntity_Init). Virtual slots are named by their vtable offset; the comments name
  * the base implementation (most are empty) and the list function that calls the slot.
@@ -63,7 +63,7 @@ public:
 
 /*
  * The 28 animal objects of the field scene (scene + 0x35C8; constructor FarmAnimal_ListInit, vtable
- * s_FarmAnimal_ListInit_0 = {D1 FarmAnimal_ListDestroy, D0 FarmAnimal_ListDelete}).
+ * vtbl_FarmAnimalList = {D1 FarmAnimal_ListDestroy, D0 FarmAnimal_ListDelete}).
  */
 struct FarmAnimalList {
     void *vtable;             /* 0x00 */

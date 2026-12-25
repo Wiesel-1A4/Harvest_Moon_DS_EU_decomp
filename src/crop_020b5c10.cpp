@@ -40,12 +40,15 @@ u32 Crop_AdjustStageDays(u32 value, int i, MapTile *t) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+// MapId of the ten field maps
 extern const U8Table<12> g_FieldMapIds = { {
     0x01, 0x02, 0x03, 0x06, 0x07, 0x09, 0x2F, 0x31, 0x32, 0x33, 0x00, 0x00,
 } };
+// soil kind of each field map (same order)
 extern const U8Table<12> s_SoilOfFieldMap = { {
     0, 3, 2, 4, 1, 1, 5, 0, 0, 0, 0, 0,
 } };
+// by soil kind: -1 to -2 = a stage takes one day less, 1 = one day more (Crop_AdjustStageDays)
 extern const S8Table<8> s_SoilDays_Crops = { {
      0, -1,  1,  1,  1, -2,  0,  0,
 } };

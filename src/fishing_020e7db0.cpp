@@ -244,10 +244,12 @@ int Fishing_Resolve(Fishing *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+// fatigue added per kind of action (Fatigue_AddByKind)
 extern const S8Table<20> s_FatigueByKind = { {
      1,  1,  2,  3,  4,  5, 10,  2, 10, -1, -5, -2,  1,  2,  1,  1,
     -1,  1,  0,  0,
 } };
+// per water (area 0..7): { min, max } frames a bite lasts (timer8E)
 extern const U8Table<2> s_FishHookTime_LowerRiver = { {
      90, 180,
 } };
@@ -272,6 +274,7 @@ extern const U8Table<2> s_FishHookTime_Sea = { {
 extern const U8Table<2> s_FishHookTime_HotSpring = { {
      60, 150,
 } };
+// per water: { none, other, junk, fish, special } percent (game/Fishing.h)
 extern const FishRates s_FishRates_LowerRiver[] = {
     { 10, 0, 20, 70, 0 },
 };
@@ -296,6 +299,7 @@ extern const FishRates s_FishRates_HotSpring[] = {
 extern const FishRates s_FishRates_MountainPool[] = {
     { 9, 0, 0, 90, 1 },
 };
+// per water: frames until the bite test by the hour of the cast: 6..8, 9..16 (never read), 17..19, night
 extern const u16 s_FishWait_GoddessSpring[] = {
     180, 300, 180, 240,
 };

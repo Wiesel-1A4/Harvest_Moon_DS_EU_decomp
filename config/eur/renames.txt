@@ -12870,3 +12870,88 @@ s_FarmAssetsMenu_LayoutRecipes_0 s_FarmAssetsRecipeButtonIds
 s_WeatherChannel_Update_1 s_WeatherGreetings
 + main data_02148532 kind:data(any) addr:0x02148532
 s_ShoppingChannel_PickProduct_0 s_ShoppingProductTextIds
+s_MapArea_GetId_0 s_MapAreas_KeiraRoom
++ main data_02154c98 kind:data(any) addr:0x02154c98
+data_0218af0c vtbl_FarmAnimalDuck
+data_0218afac vtbl_FarmAnimalChicken
+data_0218b04c vtbl_FarmAnimalSheep
+data_0218b0ec vtbl_FarmAnimalCow
+s_FarmAnimal_ListInit_0 vtbl_FarmAnimalList
+s_Font_DrawGlyph8_0 s_ShadowRight8_Level3
+s_Font_DrawGlyph8_1 s_ShadowBelow8_Level3
+s_Font_DrawGlyph8_2 s_ShadowRight8_Level2
+s_Font_DrawGlyph8_3 s_ShadowBelow8_Level2
+s_Font_DrawGlyph8_4 s_ShadowRight8_Level1
+s_Font_DrawGlyph8_5 s_ShadowBelow8_Level1
+s_Font_DrawGlyph8_6 s_ShadowRight8_Level0
+s_Font_DrawGlyph8_7 s_ShadowBelow8_Level0
+s_Font_DrawGlyph16_0 s_ShadowRight16_Level3
+s_Font_DrawGlyph16_1 s_ShadowBelow16_Level3
+s_Font_DrawGlyph16_2 s_ShadowRight16_Level2
+s_Font_DrawGlyph16_3 s_ShadowBelow16_Level2
+s_Font_DrawGlyph16_4 s_ShadowRight16_Level1
+s_Font_DrawGlyph16_5 s_ShadowBelow16_Level1
+s_Font_DrawGlyph16_6 s_ShadowRight16_Level0
+s_Font_DrawGlyph16_7 s_ShadowBelow16_Level0
+s_Font_Init_0 s_FontPathPtr
+s_Path_FontManagerBase_DeletingDtor_0 s_FontPath
+fold s_Field_PickUp_0
+fold s_Field_PutDownItem_0
+fold s_Field_UseSickle_0
+fold data_02154270
++ main data_02154338 kind:data(any) addr:0x02154338
+fold s_Field_CutGrass_0
+s_WinterSeedCrops s_SeedKinds
++ main data_02189ba0 kind:data(any) addr:0x02189ba0
++ main data_02189bf0 kind:data(any) addr:0x02189bf0
++ main data_0218a0d8 kind:data(any) addr:0x0218a0d8
++ main data_0218a078 kind:data(any) addr:0x0218a078
++ main data_0218a1f8 kind:data(any) addr:0x0218a1f8
+fold s_Letter_Receive_0
+s_Letter_CheckDaily_0 s_LetterShipItems_12C
+s_Letter_CheckDaily_1 s_LetterShipGroups_136
+s_Letter_CheckDaily_2 s_LetterShipItems_150
+s_Letter_CheckDaily_3 s_LetterAnniversaryYears
++ main data_02157b42 kind:data(any) addr:0x02157b42
+s_ClockHud_ApplyScroll_0 s_ClockHudSlideOffsets
+s_ClockHud_ApplyScroll_1 s_ClockHudWindowHeights
+s_IsFarmAnimal_2 s_FarmAnimalIdLast
+s_IsVillager_2 s_VillagerIdLast
+s_IsStatusEntity_2 s_StatusEntityIdFirst
+s_IsVillager_3 s_VillagerIdFirst
+s_IsFarmAnimal_3 s_FarmAnimalIdFirst
+s_IsStatusEntity_3 s_StatusEntityIdLast
+s_Path_ScriptRunner_BaseDtor_0 s_ScriptPathE
+s_Path_ScriptRunner_BaseDtor_1 s_ScriptPathF
+s_Path_ScriptRunner_BaseDtor_2 s_ScriptPathG
+s_Path_ScriptRunner_BaseDtor_3 s_ScriptPathI
+s_Path_ScriptRunner_BaseDtor_4 s_ScriptPathS
+s_Path_ScriptRunner_BaseDtor_5 s_ScriptPathUS
+fold data_02155ac6
+s_EntityName_GetItemName_0 s_FishNameIndexFirst
+s_EntityName_GetItemName_1 s_FishNameIndexLast
+s_time_util_020badb8_4 s_AnimalTextIdLast
+s_time_util_020badb8_5 s_AnimalTextIdFirst
+fold data_02152e04
+fold data_02152e05
+fold data_02152e06
+fold data_02152e07
++ main data_021540fc kind:data(any) addr:0x021540fc
+fold data_02156773
+fold data_0215678b
+fold data_02152c28
+fold s_Field_CheckBuildArea_0
++ main data_02152dfc kind:data(any) addr:0x02152dfc
++ main s_MenuTemplates_02152d08 kind:data(any) addr:0x02152d08
+s_ClockHud_UpdateFriendPanel_0 s_HudNpcIdLast
+s_ClockHud_UpdateFriendPanel_1 s_HudNpcIdFirst
+s_ClockHud_Init_0 s_HudScreenPaths
+s_StaticEntity_Update_0 s_RandomAnimSets
+fold data_02188c08
++ main data_02189064 kind:data(any) addr:0x02189064
++ main data_021558f4 kind:data(any) addr:0x021558f4
+s_WildAnimal_LoadGfx_0 s_WildAnimalSpots_18
+s_WildAnimal_LoadGfx_1 s_WildAnimalSpots_16
+s_WildAnimal_LoadGfx_2 s_WildAnimalSpots_1E
+s_WildAnimal_LoadGfx_3 s_WildAnimalSpots_17
+s_ScriptVM_Step_0 s_CompareResults

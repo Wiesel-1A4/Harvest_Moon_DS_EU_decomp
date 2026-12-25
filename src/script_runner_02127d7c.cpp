@@ -93,32 +93,34 @@ void _ZN8ScriptVM3RunEv(void);
 void _ZN12ScriptRunner10CallNativeEi(void);
 void _ZN12ScriptRunner6OnLoadEv(void);
 void _ZN12ScriptRunner8OnUpdateEv(void);
-extern char s_Path_ScriptRunner_BaseDtor_0[];
-extern char s_Path_ScriptRunner_BaseDtor_1[];
-extern char s_Path_ScriptRunner_BaseDtor_2[];
-extern char s_Path_ScriptRunner_BaseDtor_3[];
-extern char s_Path_ScriptRunner_BaseDtor_4[];
-extern char s_Path_ScriptRunner_BaseDtor_5[];
+extern char s_ScriptPathE[];
+extern char s_ScriptPathF[];
+extern char s_ScriptPathG[];
+extern char s_ScriptPathI[];
+extern char s_ScriptPathS[];
+extern char s_ScriptPathUS[];
 #pragma explicit_zero_data on
 u32 s_ScriptRunner_CallNative_1[] = {
     0xffff0000, 0x00000002,
 };
-int s_IsFarmAnimal_2[] = {
+// EntityId ranges read by scriptvm_021280a0.cpp: farm animals 0x37..0x52, villagers 1..0x33, status 0x53..0xAE
+int s_FarmAnimalIdLast[] = {
     82,  0,
 };
-int s_IsVillager_2 = 51;
-int s_IsStatusEntity_2 = 83;
-int s_IsVillager_3[] = {
+int s_VillagerIdLast = 51;
+int s_StatusEntityIdFirst = 83;
+int s_VillagerIdFirst[] = {
       1,  83, 166,
 };
-int s_IsFarmAnimal_3 = 55;
-int s_IsStatusEntity_3[] = {
+int s_FarmAnimalIdFirst = 55;
+int s_StatusEntityIdLast[] = {
     174,   4,
 };
+// by GameData::language - 1; unreferenced vtable copies follow the six paths
 const char *tbl_ScriptFileByLang[] = {
-               s_Path_ScriptRunner_BaseDtor_0,            s_Path_ScriptRunner_BaseDtor_1,
-               s_Path_ScriptRunner_BaseDtor_2,            s_Path_ScriptRunner_BaseDtor_3,
-               s_Path_ScriptRunner_BaseDtor_4,            s_Path_ScriptRunner_BaseDtor_5,
+               s_ScriptPathE,            s_ScriptPathF,
+               s_ScriptPathG,            s_ScriptPathI,
+               s_ScriptPathS,            s_ScriptPathUS,
                                          NULL,                                      NULL,
                                          NULL,          (const char *)HeapArrayChar_Dtor,
      (const char *)HeapArrayChar_DeletingDtor,         (const char *)HeapArrayChar_Begin,
@@ -143,12 +145,12 @@ void *vtbl_ScriptRunner[] = {
     (void *)ScriptRunner_Dtor, (void *)ScriptRunner_DeletingDtor, (void *)_ZN8ScriptVM3RunEv,
     (void *)_ZN12ScriptRunner10CallNativeEi, (void *)_ZN12ScriptRunner6OnLoadEv, (void *)_ZN12ScriptRunner8OnUpdateEv,
 };
-char s_Path_ScriptRunner_BaseDtor_0[] = "script/ScriptE.bin";
-char s_Path_ScriptRunner_BaseDtor_1[] = "script/ScriptF.bin";
-char s_Path_ScriptRunner_BaseDtor_2[] = "script/ScriptG.bin";
-char s_Path_ScriptRunner_BaseDtor_3[] = "script/ScriptI.bin";
-char s_Path_ScriptRunner_BaseDtor_4[] = "script/ScriptS.bin";
-char s_Path_ScriptRunner_BaseDtor_5[] = "script/ScriptUS.bin";
+char s_ScriptPathE[] = "script/ScriptE.bin";
+char s_ScriptPathF[] = "script/ScriptF.bin";
+char s_ScriptPathG[] = "script/ScriptG.bin";
+char s_ScriptPathI[] = "script/ScriptI.bin";
+char s_ScriptPathS[] = "script/ScriptS.bin";
+char s_ScriptPathUS[] = "script/ScriptUS.bin";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

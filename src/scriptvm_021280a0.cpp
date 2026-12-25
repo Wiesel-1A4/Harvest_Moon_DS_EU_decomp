@@ -169,12 +169,12 @@ extern "C" {
 extern const ScriptRodata s_ScriptRunner_CallNative_0;
 extern const Item s_EmptyItem;  /* empty item */
 extern const ScriptData0218ca10 s_ScriptRunner_CallNative_1;
-extern const int s_IsFarmAnimal_2;  /* 0x52: last farm animal */
-extern const int s_IsVillager_2;  /* 0x33: last villager */
-extern const int s_IsStatusEntity_2;  /* 0x53: first status entity */
-extern const int s_IsVillager_3;  /* 1: first villager */
-extern const int s_IsFarmAnimal_3;  /* 0x37: first farm animal */
-extern const int s_IsStatusEntity_3;  /* 0xAE: last status entity */
+extern const int s_FarmAnimalIdLast;  /* 0x52: last farm animal */
+extern const int s_VillagerIdLast;  /* 0x33: last villager */
+extern const int s_StatusEntityIdFirst;  /* 0x53: first status entity */
+extern const int s_VillagerIdFirst;  /* 1: first villager */
+extern const int s_FarmAnimalIdFirst;  /* 0x37: first farm animal */
+extern const int s_StatusEntityIdLast;  /* 0xAE: last status entity */
 extern GameData *g_GameData;
 BOOL ItemView54_HasRoom(const RucksackViewObj &view, const Item *item, int count);
 int ItemView54_Add(const RucksackViewObj &view, const Item *item, int amount);
@@ -265,13 +265,13 @@ void ScriptVM_Push(ScriptVM *self, s32 value) {
 
 /* Entity id classes (InRange_IntE = v in [lo, hi]). */
 static inline BOOL IsVillager(int id) {
-    return InRange_IntE(id, s_IsVillager_3, s_IsVillager_2);
+    return InRange_IntE(id, s_VillagerIdFirst, s_VillagerIdLast);
 }
 static inline BOOL IsStatusEntity(int id) {
-    return InRange_IntE(id, s_IsStatusEntity_2, s_IsStatusEntity_3);
+    return InRange_IntE(id, s_StatusEntityIdFirst, s_StatusEntityIdLast);
 }
 static inline BOOL IsFarmAnimal(int id) {
-    return InRange_IntE(id, s_IsFarmAnimal_3, s_IsFarmAnimal_2);
+    return InRange_IntE(id, s_FarmAnimalIdFirst, s_FarmAnimalIdLast);
 }
 
 /* Day of the year (season * 30 + day, 0-based). */

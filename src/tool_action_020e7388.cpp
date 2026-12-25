@@ -325,6 +325,7 @@ void WateringCan_ClampWater(void) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+// by watering can level: capacity, then width and depth of the watered area in tiles
 extern const U8Table<8> s_WateringCanSize = { {
      30,  45,  60,  90, 150, 255, 255, 255,
 } };

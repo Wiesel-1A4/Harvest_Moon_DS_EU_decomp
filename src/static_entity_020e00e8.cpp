@@ -11,7 +11,7 @@
 extern "C" {
 
 extern const u16 s_SpriteWork_WorkerRescue_0;
-extern const s8 s_StaticEntity_Update_0[];
+extern const s8 s_RandomAnimSets[];
 extern char vtbl_StaticEntity[];
 extern GameData *g_GameData;
 extern u32 g_StaticEntityList_Init_0;
@@ -405,7 +405,7 @@ void StaticEntity_Update(Entity0218b310 *self, void *scene) {
         } else {
             self->timer = Rand_UpTo(0x78) + 0x3c;
             self->unk48 = 0;
-            Entity_SetAnimSet(self, s_StaticEntity_Update_0[Rand_UpTo(3)]);
+            Entity_SetAnimSet(self, s_RandomAnimSets[Rand_UpTo(3)]);
         }
     }
     self->timer--;
@@ -435,7 +435,7 @@ void StaticEntity_Draw(void);
 void Entity_NopShowIcon(void);
 void Entity_HideIcon(void);
 #pragma explicit_zero_data on
-extern const S8Table<4> s_StaticEntity_Update_0 = { {
+extern const S8Table<4> s_RandomAnimSets = { {
     0, 1, 2, 3,
 } };
 extern const MenuTemplates s_MenuTemplates_021555bc = { { { 0, 2 }, { 0, 4 }, { 0, 3 } }, { { 6 }, { 3 }, { 5 }, { 4 }, { 2 } } };

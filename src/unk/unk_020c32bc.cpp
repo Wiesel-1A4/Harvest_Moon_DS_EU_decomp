@@ -87,11 +87,11 @@ extern char vtbl_DayStamp[];
 extern char vtbl_ClockVar[];
 extern char s_FarmAnimal_0[];
 extern char vtbl_FarmAnimalNone[];
-extern char data_0218af0c[];
-extern char data_0218afac[];
-extern char data_0218b04c[];
-extern char data_0218b0ec[];
-extern char s_FarmAnimal_ListInit_0[];
+extern char vtbl_FarmAnimalDuck[];
+extern char vtbl_FarmAnimalChicken[];
+extern char vtbl_FarmAnimalSheep[];
+extern char vtbl_FarmAnimalCow[];
+extern char vtbl_FarmAnimalList[];
 extern char vtbl_FarmAnimal[];
 extern GameData *g_GameData;
 extern char g_KeysHeld[];
@@ -1908,7 +1908,7 @@ void Map_ChooseStepDirNoBlock3x(MapObj *map, s32 x, s32 y, s32 tx, s32 ty, u8 *d
 
 // 0x020c704c
 FarmAnimalList *FarmAnimal_ListInit(FarmAnimalList *self) {
-    self->vtable = s_FarmAnimal_ListInit_0;
+    self->vtable = vtbl_FarmAnimalList;
     self->animals = (FarmAnimalAny *)_Znam(0x1650);
     self->paused = 0;
     self->unkC = 0;
@@ -1923,7 +1923,7 @@ FarmAnimalList *FarmAnimal_ListInit(FarmAnimalList *self) {
 
 // 0x020c70a0
 FarmAnimalList *FarmAnimal_ListDestroy(FarmAnimalList *self) {
-    self->vtable = s_FarmAnimal_ListInit_0;
+    self->vtable = vtbl_FarmAnimalList;
     FarmAnimal_ListDestroyAll(self);
     _ZdaPv(self->animals);
     return self;
@@ -1932,7 +1932,7 @@ FarmAnimalList *FarmAnimal_ListDestroy(FarmAnimalList *self) {
 
 // 0x020c70c8
 FarmAnimalList *FarmAnimal_ListDelete(FarmAnimalList *self) {
-    self->vtable = s_FarmAnimal_ListInit_0;
+    self->vtable = vtbl_FarmAnimalList;
     FarmAnimal_ListDestroyAll(self);
     _ZdaPv(self->animals);
     _ZdlPv(self);
@@ -3440,7 +3440,7 @@ FarmAnimalK1 *FarmAnimal_CowInit(FarmAnimalK1 *self, int id) {
     MovingEntity_Init(self, id);
     *(void **)self = vtbl_FarmAnimal;
     self->kind = 1;
-    *(void **)self = data_0218b0ec;
+    *(void **)self = vtbl_FarmAnimalCow;
     self->state = 0;
     self->timer = 0;
     self->unk76 = 0;
@@ -4767,7 +4767,7 @@ FarmAnimalK2 *FarmAnimal_SheepInit(FarmAnimalK2 *self, int id) {
     MovingEntity_Init(self, id);
     *(void **)self = vtbl_FarmAnimal;
     self->kind = 2;
-    *(void **)self = data_0218b04c;
+    *(void **)self = vtbl_FarmAnimalSheep;
     self->state = 0;
     self->timer = 0;
     self->unk76 = 0;
@@ -6167,7 +6167,7 @@ FarmAnimalK3 *FarmAnimal_ChickenInit(FarmAnimalK3 *self, int id) {
     MovingEntity_Init(self, id);
     *(void **)self = vtbl_FarmAnimal;
     self->kind = 3;
-    *(void **)self = data_0218afac;
+    *(void **)self = vtbl_FarmAnimalChicken;
     self->walkStep = 0;
     self->waitFrames = 0;
     self->unk76 = 0;
@@ -7115,7 +7115,7 @@ FarmAnimalK4 *FarmAnimal_DuckInit(FarmAnimalK4 *self, int id) {
     MovingEntity_Init(self, id);
     *(void **)self = vtbl_FarmAnimal;
     self->kind = 4;
-    *(void **)self = data_0218af0c;
+    *(void **)self = vtbl_FarmAnimalDuck;
     self->walkStep = 0;
     self->waitFrames = 0;
     self->unk76 = 0;
@@ -8610,142 +8610,183 @@ void DayStamp_DeletingDtor(void);
 void _ZN2vt15PureVirtualBaseD1Ev(void);
 void _ZN2vt15PureVirtualBaseD0Ev(void);
 #pragma explicit_zero_data on
-extern const U8Table<48> s_Cow_GrownMoveMin = { {
-     60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,
-     60,   0,  60,   0, 180,   0, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    120,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0, 120,   0,  60,   0,
-} };
-extern const U8Table<48> s_Cow_GrownMoveMore = { {
-    120,   0, 120,   0, 120,   0, 120,   0, 120,   0,  60,   0, 120,   0,  60,   0,
-    120,   0, 120,   0, 120,   0, 120,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     60,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,  60,   0,
-} };
-extern const U8Table<32> s_Cow_CalfMoveMin = { {
-    180,   0,  60,   0, 180,   0,  60,   0,  60,   0,  60,   0, 180,   0,  44,   1,
-      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
-} };
-extern const U8Table<32> s_Cow_CalfMoveMore = { {
-    120,   0,  60,   0, 120,   0,  60,   0,  60,   0,  60,   0, 120,   0, 180,   0,
-      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
-} };
-extern const U8Table<48> s_Sheep_GrownMoveMin = { {
-     60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,  60,   0,
-     60,   0,  60,   0, 180,   0, 180,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    120,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0, 120,   0,  60,   0,
-} };
-extern const U8Table<48> s_Sheep_GrownMoveMore = { {
-    120,   0, 120,   0, 120,   0, 120,   0, 120,   0,  60,   0, 120,   0,  60,   0,
-    120,   0, 120,   0, 120,   0, 120,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     60,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,  60,   0,
-} };
-extern const U8Table<32> s_Sheep_LambMoveMin = { {
-    180,   0,  60,   0, 180,   0,  60,   0,  60,   0,  60,   0, 180,   0,  44,   1,
-      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
-} };
-extern const U8Table<32> s_Sheep_LambMoveMore = { {
-    120,   0,  60,   0, 120,   0,  60,   0,  60,   0,  60,   0, 120,   0, 180,   0,
-      0,   0,   0,   0,   0,   0,  60,   0,   0,   0,   0,   0,   0,   0,  60,   0,
-} };
-extern const U8Table<40> s_Chicken_GrownMoveMin = { {
-    60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0,
-    60,  0, 60,  0,  0,  0,  0,  0,  0,  0,  0,  0, 60,  0,  0,  0,
-     0,  0,  0,  0,  0,  0, 60,  0,
-} };
-extern const U8Table<40> s_Chicken_GrownMoveMore = { {
-    120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0,
-    120,   0, 240,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,  60,   0,
-} };
-extern const CharTable<24> s_Chicken_ChickMoveMin = { "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        ",\x01<\0"
-        "<\0"
-        ",\x01<\0"
-        "<" };
-extern const U8Table<24> s_Chicken_ChickMoveMore = { {
-    120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 180,   0, 120,   0,
-     60,   0, 180,   0, 120,   0,  60,   0,
-} };
-extern const U8Table<48> s_Duck_GrownMoveMin = { {
-    60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0, 60,  0,
-    60,  0, 60,  0, 60,  0, 60,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-    60,  0, 60,  0,  0,  0,  0,  0,  0,  0,  0,  0, 60,  0, 60,  0,
-} };
-extern const U8Table<48> s_Duck_GrownMoveMore = { {
-    120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0, 120,   0,
-    120,   0, 120,   0, 120,   0, 240,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     60,   0,  60,   0,   0,   0,   0,   0,   0,   0,   0,   0,  60,   0,  60,   0,
-} };
-extern const CharTable<32> s_Duck_DucklingMoveMin = { "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        "<\0"
-        ",\x01<\0"
-        "<\0"
-        "<\0"
-        ",\x01<\0"
-        "<\0"
-        "<" };
-extern const U8Table<48> s_Duck_DucklingMoveMore = { {
-    120,   0, 120,   0, 120,   0,  60,   0, 120,   0, 120,   0, 120,   0,  60,   0,
-    180,   0, 120,   0,  60,   0,  60,   0, 180,   0, 120,   0,  60,   0,  60,   0,
-      8,   0,   0,   0,   7,   0,   0,   0,   8,   0,   0,   0,   8,   0,   0,   0,
-} };
-extern const U8Table<24> s_Cow_GrownMoveOdds = { {
-     10,  30,  55,  85,  95, 100,  10,  15,  15,  30,  60, 100,   0,   0,   0,   0,
-      0, 100,   0,   0,   0,   0,   0, 100,
-} };
-extern const U8Table<16> s_Cow_CalfMoveOdds = { {
-     40,  70,  80, 100,  10,  20,  50, 100,   0,   0,   0, 100,   0,   0,   0, 100,
-} };
+/*
+ * Idle behaviour of the four animal kinds (*Update). Rows: day (6:00..20:59) healthy, day sick
+ * (AnimalRec::unk0_8 == 2), night healthy, night sick. *MoveOdds: rising percent limits for a roll of
+ * 0..99; the limit passed picks an animation set. *MoveMin / *MoveMore, indexed by that set: the
+ * action lasts Min + Rand_UpTo(More) updates.
+ */
+extern const u16 s_Cow_GrownMoveMin[][6] = {
+    { 60, 60, 60, 60,  60,  60 },
+    { 60, 60, 60, 60, 180, 180 },
+    {  0,  0,  0,  0, 120,  60 },
+    {  0,  0,  0,  0, 120,  60 },
+};
+extern const u16 s_Cow_GrownMoveMore[][6] = {
+    { 120, 120, 120, 120, 120,  60 },
+    { 120,  60, 120, 120, 120, 120 },
+    {   0,   0,   0,   0,  60,  60 },
+    {   0,   0,   0,   0,  60,  60 },
+};
+extern const u16 s_Cow_CalfMoveMin[][4] = {
+    { 180, 60, 180,  60 },
+    {  60, 60, 180, 300 },
+    {   0,  0,   0,  60 },
+    {   0,  0,   0,  60 },
+};
+extern const u16 s_Cow_CalfMoveMore[][4] = {
+    { 120, 60, 120,  60 },
+    {  60, 60, 120, 180 },
+    {   0,  0,   0,  60 },
+    {   0,  0,   0,  60 },
+};
+extern const u16 s_Sheep_GrownMoveMin[][6] = {
+    { 60, 60, 60, 60,  60,  60 },
+    { 60, 60, 60, 60, 180, 180 },
+    {  0,  0,  0,  0, 120,  60 },
+    {  0,  0,  0,  0, 120,  60 },
+};
+extern const u16 s_Sheep_GrownMoveMore[][6] = {
+    { 120, 120, 120, 120, 120,  60 },
+    { 120,  60, 120, 120, 120, 120 },
+    {   0,   0,   0,   0,  60,  60 },
+    {   0,   0,   0,   0,  60,  60 },
+};
+extern const u16 s_Sheep_LambMoveMin[][4] = {
+    { 180, 60, 180,  60 },
+    {  60, 60, 180, 300 },
+    {   0,  0,   0,  60 },
+    {   0,  0,   0,  60 },
+};
+extern const u16 s_Sheep_LambMoveMore[][4] = {
+    { 120, 60, 120,  60 },
+    {  60, 60, 120, 180 },
+    {   0,  0,   0,  60 },
+    {   0,  0,   0,  60 },
+};
+extern const u16 s_Chicken_GrownMoveMin[][5] = {
+    { 60, 60, 60, 60, 60 },
+    { 60, 60, 60, 60, 60 },
+    {  0,  0,  0,  0, 60 },
+    {  0,  0,  0,  0, 60 },
+};
+extern const u16 s_Chicken_GrownMoveMore[][5] = {
+    { 120, 120, 120, 120, 120 },
+    { 120, 120, 120, 120, 240 },
+    {   0,   0,   0,   0,  60 },
+    {   0,   0,   0,   0,  60 },
+};
+extern const u16 s_Chicken_ChickMoveMin[][3] = {
+    {  60, 60, 60 },
+    {  60, 60, 60 },
+    { 300, 60, 60 },
+    { 300, 60, 60 },
+};
+extern const u16 s_Chicken_ChickMoveMore[][3] = {
+    { 120, 120, 120 },
+    { 120, 120, 120 },
+    { 180, 120,  60 },
+    { 180, 120,  60 },
+};
+extern const u16 s_Duck_GrownMoveMin[][6] = {
+    { 60, 60, 60, 60, 60, 60 },
+    { 60, 60, 60, 60, 60, 60 },
+    {  0,  0,  0,  0, 60, 60 },
+    {  0,  0,  0,  0, 60, 60 },
+};
+extern const u16 s_Duck_GrownMoveMore[][6] = {
+    { 120, 120, 120, 120, 120, 120 },
+    { 120, 120, 120, 120, 120, 240 },
+    {   0,   0,   0,   0,  60,  60 },
+    {   0,   0,   0,   0,  60,  60 },
+};
+extern const u16 s_Duck_DucklingMoveMin[][4] = {
+    {  60, 60, 60, 60 },
+    {  60, 60, 60, 60 },
+    { 300, 60, 60, 60 },
+    { 300, 60, 60, 60 },
+};
+extern const u16 s_Duck_DucklingMoveMore[][4] = {
+    { 120, 120, 120, 60 },
+    { 120, 120, 120, 60 },
+    { 180, 120,  60, 60 },
+    { 180, 120,  60, 60 },
+};
+// not referenced by any code
+extern const u32 data_02154c98[] = {
+    0x00000008, 0x00000007, 0x00000008, 0x00000008,
+};
+extern const u8 s_Cow_GrownMoveOdds[][6] = {
+    { 10, 30, 55, 85, 95, 100 },
+    { 10, 15, 15, 30, 60, 100 },
+    {  0,  0,  0,  0,  0, 100 },
+    {  0,  0,  0,  0,  0, 100 },
+};
+extern const u8 s_Cow_CalfMoveOdds[][4] = {
+    { 40, 70, 80, 100 },
+    { 10, 20, 50, 100 },
+    {  0,  0,  0, 100 },
+    {  0,  0,  0, 100 },
+};
+// *FallsIllChance: percent per day while unk0_8 == 1, by days so far (unk4_3, 0..6).
+// *DiesIllChance: percent per day while unk0_8 == 2, by days so far (unk4_6, 0..4).
 extern const U8Table<8> s_Cow_FallsIllChance = { {
       0,   5,  15,  20,  25,  50, 100,   0,
 } };
 extern const U8Table<8> s_Cow_DiesIllChance = { {
      0,  0,  5, 10, 45,  0,  0,  0,
 } };
-extern const U8Table<24> s_Sheep_GrownMoveOdds = { {
-     10,  30,  55,  85,  95, 100,  10,  15,  15,  30,  60, 100,   0,   0,   0,   0,
-      0, 100,   0,   0,   0,   0,   0, 100,
-} };
-extern const U8Table<16> s_Sheep_LambMoveOdds = { {
-     30,  60,  90, 100,  10,  20,  50, 100,   0,   0,   0, 100,   0,   0,   0, 100,
-} };
+extern const u8 s_Sheep_GrownMoveOdds[][6] = {
+    { 10, 30, 55, 85, 95, 100 },
+    { 10, 15, 15, 30, 60, 100 },
+    {  0,  0,  0,  0,  0, 100 },
+    {  0,  0,  0,  0,  0, 100 },
+};
+extern const u8 s_Sheep_LambMoveOdds[][4] = {
+    { 30, 60, 90, 100 },
+    { 10, 20, 50, 100 },
+    {  0,  0,  0, 100 },
+    {  0,  0,  0, 100 },
+};
 extern const U8Table<8> s_Sheep_FallsIllChance = { {
       0,   5,  15,  20,  40,  50, 100,   0,
 } };
 extern const U8Table<8> s_Sheep_DiesIllChance = { {
      0,  0,  5, 30, 70,  0,  0,  0,
 } };
-extern const U8Table<20> s_Chicken_GrownMoveOdds = { {
-     10,  30,  60,  90, 100,  10,  20,  20,  50, 100,   0,   0,   0,   0, 100,   0,
-      0,   0,   0, 100,
+extern const u8 s_Chicken_GrownMoveOdds[][5] = {
+    { 10, 30, 60, 90, 100 },
+    { 10, 20, 20, 50, 100 },
+    {  0,  0,  0,  0, 100 },
+    {  0,  0,  0,  0, 100 },
+};
+extern const u8 s_Chicken_ChickMoveOdds[][3] = {
+    { 40,  65, 100 },
+    { 70, 100, 100 },
+    { 70, 100, 100 },
+    { 80, 100, 100 },
+};
+extern const U8Table<8> s_Chicken_FallsIllChance = { {
+      0,  10,  20,  50,  60, 100, 100,   0,
 } };
-extern const U8Table<12> s_Chicken_ChickMoveOdds = { {
-     40,  65, 100,  70, 100, 100,  70, 100, 100,  80, 100, 100,
-} };
-extern const CharTable<8> s_Chicken_FallsIllChance = { "\0"
-        "\n\x14" "2<dd" };
 extern const U8Table<8> s_Chicken_DiesIllChance = { {
      0,  5, 10, 30, 70,  0,  0,  0,
 } };
-extern const U8Table<24> s_Duck_GrownMoveOdds = { {
-      5,  25,  45,  65,  90, 100,  10,  20,  20,  20,  50, 100,   0,   0,   0,   0,
-      0, 100,   0,   0,   0,   0,   0, 100,
+extern const u8 s_Duck_GrownMoveOdds[][6] = {
+    {  5, 25, 45, 65, 90, 100 },
+    { 10, 20, 20, 20, 50, 100 },
+    {  0,  0,  0,  0,  0, 100 },
+    {  0,  0,  0,  0,  0, 100 },
+};
+extern const u8 s_Duck_DucklingMoveOdds[][4] = {
+    { 40,  60,  80, 100 },
+    { 70, 100, 100, 100 },
+    { 70, 100, 100, 100 },
+    { 80, 100, 100, 100 },
+};
+extern const U8Table<8> s_Duck_FallsIllChance = { {
+      0,  10,  20,  50,  60, 100, 100,   0,
 } };
-extern const U8Table<16> s_Duck_DucklingMoveOdds = { {
-     40,  60,  80, 100,  70, 100, 100, 100,  70, 100, 100, 100,  80, 100, 100, 100,
-} };
-extern const CharTable<8> s_Duck_FallsIllChance = { "\0"
-        "\n\x14" "2<dd" };
 extern const U8Table<8> s_Duck_DiesIllChance = { {
      0,  5, 10, 30, 70,  0,  0,  0,
 } };
@@ -8768,7 +8809,7 @@ void *vtbl_FarmAnimalNone[] = {
     (void *)FarmAnimal_BaseShearPatch, (void *)FarmAnimal_BaseHarvest, NULL,
     NULL,
 };
-void *data_0218af0c[] = {
+void *vtbl_FarmAnimalDuck[] = {
     (void *)FarmAnimal_DuckDtor, (void *)FarmAnimal_DuckDeletingDtor, (void *)FarmAnimal_DuckUpdate,
     (void *)FarmAnimal_DuckAnimate, (void *)FarmAnimal_DuckDraw, (void *)MovingEntity_ShowIcon,
     (void *)MovingEntity_HideIcon, (void *)FarmAnimal_DuckResetRecord, (void *)FarmAnimal_DuckLoadGfx,
@@ -8784,7 +8825,7 @@ void *data_0218af0c[] = {
     (void *)FarmAnimal_BaseShearPatch, (void *)FarmAnimal_BaseHarvest, NULL,
     NULL,
 };
-void *data_0218afac[] = {
+void *vtbl_FarmAnimalChicken[] = {
     (void *)FarmAnimal_ChickenDtor, (void *)FarmAnimal_ChickenDeletingDtor, (void *)FarmAnimal_ChickenUpdate,
     (void *)FarmAnimal_ChickenAnimate, (void *)FarmAnimal_ChickenDraw, (void *)MovingEntity_ShowIcon,
     (void *)MovingEntity_HideIcon, (void *)FarmAnimal_ChickenResetRecord, (void *)FarmAnimal_ChickenLoadGfx,
@@ -8800,7 +8841,7 @@ void *data_0218afac[] = {
     (void *)FarmAnimal_BaseShearPatch, (void *)FarmAnimal_BaseHarvest, NULL,
     NULL,
 };
-void *data_0218b04c[] = {
+void *vtbl_FarmAnimalSheep[] = {
     (void *)FarmAnimal_SheepDtor, (void *)FarmAnimal_SheepDeletingDtor, (void *)FarmAnimal_SheepUpdate,
     (void *)FarmAnimal_SheepAnimate, (void *)FarmAnimal_SheepDraw, (void *)MovingEntity_ShowIcon,
     (void *)MovingEntity_HideIcon, (void *)FarmAnimal_SheepResetRecord, (void *)FarmAnimal_SheepLoadGfx,
@@ -8816,7 +8857,7 @@ void *data_0218b04c[] = {
     (void *)FarmAnimal_SheepShearPatch, (void *)FarmAnimal_SheepHarvest, NULL,
     NULL,
 };
-void *data_0218b0ec[] = {
+void *vtbl_FarmAnimalCow[] = {
     (void *)FarmAnimal_CowDtor, (void *)FarmAnimal_CowDeletingDtor, (void *)FarmAnimal_CowUpdate,
     (void *)FarmAnimal_CowAnimate, (void *)FarmAnimal_CowDraw, (void *)MovingEntity_ShowIcon,
     (void *)MovingEntity_HideIcon, (void *)FarmAnimal_CowResetRecord, (void *)FarmAnimal_CowLoadGfx,
@@ -8832,7 +8873,7 @@ void *data_0218b0ec[] = {
     (void *)FarmAnimal_BaseShearPatch, (void *)FarmAnimal_BaseHarvest, NULL,
     NULL,
 };
-void *s_FarmAnimal_ListInit_0[] = {
+void *vtbl_FarmAnimalList[] = {
     (void *)FarmAnimal_ListDestroy, (void *)FarmAnimal_ListDelete, NULL,
     NULL,
 };

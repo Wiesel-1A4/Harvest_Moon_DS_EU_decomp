@@ -43,22 +43,32 @@ Msg0211f590 *StateMsg_InitWindowMode3(Msg0211f590 *self, u32 t0, u32 t1, u32 t2,
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+// { number of rows, up to 6 rows (filled in), last argument }: template of StateMsg_InitWindowMode3
 extern const WindowMode3Data s_StateMsg_InitWindowMode3_0 = {
     {                    6 },
     { { 0, 0, 0, 0, 0, 0 } },
     {                    0 },
 };
-extern const u32 s_NsTextS5_2[] = {
-    0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+// the menus of 5, 4, 3 and 2 rows, posted by script_native_game.cpp
+extern const WindowMode3Data s_NsTextS5_2 = {
+    {                    5 },
+    { { 0, 0, 0, 0, 0, 0 } },
+    {                    0 },
 };
-extern const u32 s_NsTextS5_3[] = {
-    0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const WindowMode3Data s_NsTextS5_3 = {
+    {                    4 },
+    { { 0, 0, 0, 0, 0, 0 } },
+    {                    0 },
 };
-extern const u32 s_NsTextS5_4[] = {
-    0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const WindowMode3Data s_NsTextS5_4 = {
+    {                    3 },
+    { { 0, 0, 0, 0, 0, 0 } },
+    {                    0 },
 };
-extern const u32 s_NsTextS5_5[] = {
-    0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+extern const WindowMode3Data s_NsTextS5_5 = {
+    {                    2 },
+    { { 0, 0, 0, 0, 0, 0 } },
+    {                    0 },
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

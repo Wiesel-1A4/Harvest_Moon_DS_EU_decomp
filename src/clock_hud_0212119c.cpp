@@ -8,8 +8,8 @@
 
 extern "C" {
 
-extern const u8 s_ClockHud_ApplyScroll_0[];  /* BG3 slide offsets */
-extern const u8 s_ClockHud_ApplyScroll_1[];  /* window heights */
+extern const u8 s_ClockHudSlideOffsets[];  /* BG3 slide offsets */
+extern const u8 s_ClockHudWindowHeights[];  /* window heights */
 extern GameData *g_GameData;
 BOOL Map_IsIndoors(int map);
 int Weather_GetToday(void);
@@ -106,13 +106,13 @@ static inline void SetWnd0(int x1, int y1, int x2, int y2) {
 void ClockHud_ApplyScroll(void) {
     u8 flags = g_ClockHud.flags;
     if (flags & 2) {
-        s16 v = -s_ClockHud_ApplyScroll_0[g_ClockHud.slide];
+        s16 v = -s_ClockHudSlideOffsets[g_ClockHud.slide];
         *(volatile u32 *)0x0400001C = (4 & 0x1ff) | (((v - 4) << 16) & 0x1ff0000);
     }
     if (!(flags & 8)) {
         return;
     }
-    int h = s_ClockHud_ApplyScroll_1[g_ClockHud.window];
+    int h = s_ClockHudWindowHeights[g_ClockHud.window];
     int top = ((0x18 - h) >> 1) + 0xa8;
     int bottom = top + h;
     if (bottom >= 0xc0) {
@@ -192,13 +192,21 @@ struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
 struct DpBytes11 { u8 b[11]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
-extern const U8Table<12> s_NsTextS5_6 = { {
-    100,  70,  50,  30, 100,  80,  60,  40,  70,  50,  30,  20,
-} };
-extern const Item s_NsAddItem_0[] = {
-    { 0x3C50, 40, 20 },
-    { 0x3246, 30, 20 },
-    { 0x3246, 30, 20 },
+/*
+ * The next six objects are read by script_native_game.cpp, not by this file. s_NsTextS5_6 and
+ * s_NsAddItem_0 are one s8[6][4] table of dish score limits (row by kind of cooking; s_NsTextS5_9 is
+ * the row of recipes 0x31..0x3D). s_NsTextS5_7 / _8 are the two bytes of 4 pairs
+ * { map patch set, record flag }; the last word is the Item that native 0x105 reads at s_NsAddItem_0[5].
+ */
+extern const u8 s_NsTextS5_6[][4] = {
+    { 100, 70, 50, 30 },
+    { 100, 80, 60, 40 },
+    {  70, 50, 30, 20 },
+};
+extern const u8 s_NsAddItem_0[][4] = {
+    { 80, 60, 40, 20 },
+    { 70, 50, 30, 20 },
+    { 70, 50, 30, 20 },
 };
 extern const DpBytes1 s_NsTextS5_7 = {{
     0x17,
@@ -209,10 +217,10 @@ extern const DpBytes11 s_NsTextS5_8 = {{
 extern const u32 s_NsTextS5_9[] = {
     0x283c5064,
 };
-extern const U8Table<12> s_ClockHud_ApplyScroll_0 = { {
+extern const U8Table<12> s_ClockHudSlideOffsets = { {
      0,  0,  1,  2,  3,  5,  9, 16, 24, 24,  0,  0,
 } };
-extern const U8Table<8> s_ClockHud_ApplyScroll_1 = { {
+extern const U8Table<8> s_ClockHudWindowHeights = { {
      0,  0,  4,  8, 16, 20, 24, 24,
 } };
 #pragma explicit_zero_data reset

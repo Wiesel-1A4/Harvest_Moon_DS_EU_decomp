@@ -79,7 +79,9 @@ struct MapRect {
 
 /* g_DropDefs: per dropped-object kind (8 bytes). */
 struct DropDef {
-    u8 unk0[5];
+    u16 patch;      /* 0x0: map patch of the object */
+    s16 item;       /* 0x2: item id it gives when picked up (-1 = none) */
+    u8 seasonMask;  /* 0x4: bit n: stays on the ground when season n (0 = spring) starts */
     u8 hardness;    /* 0x5: subtracted from the tool power (Field_UseHammer) */
     u8 hp;        /* 0x6: stored in tile bits 15+ (MapTile::obj.hp) */
     u8 tileFlags;        /* 0x7: bit 0 = can be picked up (Field_UseSickle), bit 1 = breakable (Field_UseHammer) */

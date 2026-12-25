@@ -2273,17 +2273,22 @@ void ArrayItemx256_DeletingDtor(void);
 void ArrayItem30_Dtor(void);
 void ArrayItem30_DeletingDtor(void);
 #pragma explicit_zero_data on
+// not a text: the largest size FishRecord_Add stores
 extern const U8Table<4> s_Txt_FishRecord_Add_0 = { {
     255,   0,   0,   0,
 } };
+// the catch counters stop here (999999999)
 extern const u32 s_FishCountMax = 0x3B9ACA00;
-extern const CharTable<8> s_FishGiantSizes = { "\0"
-        "\x96" "dxP\x9b" "2" };
+// sizes of the catches 0x33..0x39 (GameRecords::flags), returned by FishRecord_GetBestSize
+extern const U8Table<8> s_FishGiantSizes = { {
+      0, 150, 100, 120,  80, 155,  50,   0,
+} };
 extern const NewGameData s_NewGameData = {
     { 0, 100, 100, 0, 500, 0, { 65535, 255 }, { 65535, 255 }, { 65535, 255 }, 0xFFFFFFFF, 0, 100, { 0, 0 } },
     { { 0x004, 0, 1 }, { 0x000, 0, 1 }, { 0x003, 0, 1 }, { 0x002, 0, 1 }, { 0x005, 0, 1 }, { 0x0C7, 0, 2 }, { 0x12F, 0, 1 }, { 0x126, 0, 1 } },
     { { 256, 192 }, { 404, 532 }, { 792, 264 }, { 1234, 188 }, { 292, 138 }, { 976, 246 }, { 538, 190 }, { 538, 270 }, { 266, 216 } },
 };
+// limits of GameVar_Clamp, per variable kind
 int s_GameVarU32Of_C0_Max = 0x3B9ACA00;
 int s_GameVarU32Of_C0_Min = 0;
 int s_GameVarU8_Max = 255;
@@ -2291,12 +2296,21 @@ int s_GameVarU8_Min = 0;
 int s_GameVarS16_Max = 32767;
 int s_GameVarS16_Min = -32768;
 int s_GameVarU32_Max = 0x7FFFFFFF;
-int s_GameVarU32_Min[] = {
-    0x0000000, 0x0000000, 0x0000000, 0x2009F58, 0x2017D20, 0x2017D00, 0x2017D08, 0x0000000, 0x0000000,
-    0x2009F5C, 0x2009F60, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x209D3EC, 0x209D67C,
+int s_GameVarU32_Min = 0;
+// copies of the Date, PureVirtualBase and BitRef vtables, not referenced
+u8 *data_02189ba0[] = {
+                                 NULL,                              NULL,
+                 (u8 *)Date_EmptyDtor,                (u8 *)_ZN4DateD0Ev,
+            (u8 *)_ZNK4Date7GetTimeEv,          (u8 *)_ZN4Date7SetTimeEj,
+                                 NULL,                              NULL,
+    (u8 *)_ZN2vt15PureVirtualBaseD1Ev, (u8 *)_ZN2vt15PureVirtualBaseD0Ev,
+                                 NULL,                              NULL,
+                                 NULL,                              NULL,
+                 (u8 *)_ZN6BitRefD1Ev,              (u8 *)_ZN6BitRefD0Ev,
 };
-u32 s_GameVarDefaults[] = {
-    0xffff0000, 0x00000033, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
+GameVarDefaults s_GameVarDefaults = { 0, 0, -1, 51, 1, 0 };
+u32 data_02189bf0[] = {
+    0, 0,
 };
 void *vtbl_GameData[] = {
     (void *)GameData_Destroy, (void *)GameData_Delete, NULL,

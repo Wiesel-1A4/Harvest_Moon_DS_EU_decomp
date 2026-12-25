@@ -6532,6 +6532,8 @@ extern char s_Txt_Player_ThrowCarriedEntity_2[];
 extern char s_Txt_Player_ThrowCarriedEntity_3[];
 extern char s_Txt_Player_ThrowCarriedEntity_4[];
 #pragma explicit_zero_data on
+// entries 0..60 are not items (their bytes form a menu template block); [61] is item 391 (counted in
+// Player_OnNewDay). player_0210e8b4.cpp reads a template {0, 0, 1} at byte 0xFE, across [63] and data_021576b8.
 extern const Item s_Player_OnNewDay_0[] = {
     {   0,  0, 0 },
     {   3,  0, 0 },
