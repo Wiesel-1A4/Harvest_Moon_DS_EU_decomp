@@ -12,6 +12,12 @@ structs, bit fields; a struct with unions or methods is refused).
 
 Byte tables become U8Table<N> / S8Table<N> (include/game/data_table.h). After the rewrite the file is
 compiled and compared like tools/dmatch.py; tables that break the layout get their raw form back.
+
+A symbol named on the command line is rewritten whatever its definition looks like now (retype):
+    python tools/datapass/typed.py src/x.cpp s_Foo=FooEntry s_Bar=u8[7][5]
+To cut a table in two, add a symbol at the cut first (tools/rename.py --add "NAME kind:data(any)
+addr:0x...") and retype the first half: symbols inside the old extent get definitions of their own
+(types from the command line, else u32/u16/bytes).
 """
 import argparse
 import bisect
@@ -255,6 +261,23 @@ RAW = re.compile(r"^(?P<ext>extern )?(?P<const>const )?(?P<ty>u32|u16|u8|void \*
                  r"(?P<dim>\[\])? = \{.*?^\};\n", re.M | re.S)
 
 
+def find_def(block, name):
+    """the definition of `name` in the block (any form), as a match object"""
+    return re.search(rf"^(?:extern )?(?:const )?[A-Za-z_][\w<> ]*?[ *]+(?:const )?{re.escape(name)}(?:\[\w*\])* = "
+                     rf"(?:\{{\n.*?^\}}(?: \}})?;|\{{ \{{\n.*?^\}} \}};|[^\n]*;(?=\n)|[^\n]*\n(?:        \"[^\n]*\n)*?        \"[^\n]*;(?=\n))\n",
+                     block, re.M | re.S)
+
+
+def raw_def(tgt, syms, a, e, const):
+    """raw definition of the bytes [a, e) under its symbol name"""
+    n, b, c = syms[a], tgt.read(a, e - a), "extern const " if const else ""
+    if a % 4 == 0 and len(b) % 4 == 0:
+        return f"{c}u32 {n}[] = {{\n    " + ", ".join(f"0x{int.from_bytes(b[i:i + 4], 'little'):08x}" for i in range(0, len(b), 4)) + ",\n};\n"
+    if a % 2 == 0 and len(b) % 2 == 0:
+        return f"{c}u16 {n}[] = {{\n    " + ", ".join(f"0x{int.from_bytes(b[i:i + 2], 'little'):04x}" for i in range(0, len(b), 2)) + ",\n};\n"
+    return f"{c}U8Table<{len(b)}> {n} = {{ {{\n    " + ", ".join(map(str, b)) + ",\n} };\n"
+
+
 def parse_type(s):
     s = s.strip()
     dims = [int(x, 0) if x else None for x in re.findall(r"\[\s*(\w*)\s*\]", s)]
@@ -288,6 +311,35 @@ def main():
         for r in csv.DictReader(open(a.tsv, encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
             if r["type"] and r["type"] != "?":
                 tsv[int(r["address"], 16)] = (r["type"], r["length"] or "")
+    # retype: bring the named definitions back to raw form, cut at the symbols inside them
+    if want:
+        by_addr = {v[0]: k for k, v in sorted(tgt.syms.items(), reverse=True)}
+        defined = sorted(tgt.syms[n][0] for n in set(re.findall(r"\b(\w+)(?:\[\w*\])* = ", block)) if n in tgt.syms)
+        ends = [int(x, 16) for f in ("config/eur/arm9/delinks.txt", "docs/tu_split_delinks.txt")
+                for x in re.findall(r"start:0x\w+ end:0x(\w+)", re.search(rf"^{re.escape(a.file)}:\n((?:[ \t]+[^\n]*\n?)*)",
+                                                                       open(f).read(), re.M)[1])]
+        for n in list(want):
+            if n not in tgt.syms:
+                sys.exit(f"{n} is not in symbols.txt")
+            m = find_def(block, n)
+            if m is None:
+                continue
+            ad = tgt.syms[n][0]
+            end = min(x for x in defined + ends if x > ad)
+            cuts = sorted(x for x in by_addr if ad <= x < end)
+            const = bool(re.match(r"extern const |const |extern \w+ \*\s*const|extern void \*const", m[0]))
+            if any(ad <= f < end for f in tgt.relocs):
+                const_txt = "const " if const else ""
+                txt = "".join(("extern " if const else "") + f"void *{const_txt}{by_addr[x]}[] = {{\n    "
+                              + ", ".join(["NULL"] * ((y - x) // 4)) + ",\n};\n" for x, y in zip(cuts, cuts[1:] + [end]))
+            else:
+                txt = "".join(raw_def(tgt, by_addr, x, y, const) for x, y in zip(cuts, cuts[1:] + [end]))
+            block = block[:m.start()] + txt + block[m.end():]
+            for x in cuts[1:]:
+                want.setdefault(by_addr[x], "")
+        only = set(want)
+    else:
+        only = None
     code_nc = re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", " ", code, flags=re.S))
     decl = {}
     for m in re.finditer(r"^\s*extern\s+(?:\"C\"\s+)?((?:const\s+)?(?:struct\s+)?\w+(?:\s+(?:int|char|short))?(?:\s*\*+)?(?:\s*const)?)\s*"
@@ -311,6 +363,8 @@ def main():
     added = []
     for m in RAW.finditer(block):
         name = m["name"]
+        if only is not None and name not in only:
+            continue
         ad = tgt.syms[name][0]
         size = addrs[bisect.bisect_right(addrs, ad)] - ad
         raw_n = len(re.findall(r"0x[0-9a-fA-F]+|\(void \*\)|NULL|\b\d+\b", m[0].split("=", 1)[1]))
@@ -335,7 +389,7 @@ def main():
             added.append((nm, o))
             size = k
         got = None
-        if name in want:
+        if want.get(name):
             got = want[name]
         elif name in decl and re.sub(r"const|\s", "", decl[name][0]) not in ("char", "void*", "void"):
             got = re.sub(r"^const\s+(?!.*\*)", "", decl[name][0]) + re.sub(r"\[\s*[A-Za-z_]\w*[^\]]*\]", "[]", decl[name][1])
@@ -358,8 +412,6 @@ def main():
                 if size % (es * n):
                     raise Refuse(f"{size} bytes are no multiple of {ty} ({es * n})")
                 dims = [size // (es * n)] + dims[1:]
-            if ty in (m["ty"].strip(),) and len(dims) == 1 and ty in ("u32",):
-                pass
             body = em.table(ty, dims, ad, name)
         except (Refuse, KeyError, IndexError) as e:
             skipped.append((name, str(e)))
