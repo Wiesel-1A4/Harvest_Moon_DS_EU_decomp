@@ -1,6 +1,8 @@
 #ifndef GAME_DATA_TABLE_H
 #define GAME_DATA_TABLE_H
 
+#include "types.h"
+
 /*
  * Byte tables. mwcc puts every array of char type (also u8 and s8) into a section of its own; inside a
  * struct it stays with the other tables, where the original has it.

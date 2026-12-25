@@ -12698,3 +12698,6 @@ fold s_MineGrid_RandomPos_0
 + main s_MenuTemplates_02154820 kind:data(any) addr:0x02154820
 + main s_MenuTemplates_02154f30 kind:data(any) addr:0x02154f30
 s_TouchFx_ParticlesSpawn_0 FX_SinCosTable_
++ main vtbl_PureVirtualBase_0218ac70 kind:data(any) addr:0x0218ac70
+data_021bf8dc thandler
++ main uhandler kind:data(any) addr:0x021bf8e0

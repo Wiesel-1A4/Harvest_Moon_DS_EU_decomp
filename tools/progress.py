@@ -1,4 +1,4 @@
-"""Decompilation progress: functions/bytes written in C/C++ vs still asm baseline.
+"""Decompilation progress: functions/bytes written in C/C++ vs still asm baseline, data defined in source.
 
 usage: python tools/progress.py [--files] [--version eur]
 """
@@ -13,6 +13,25 @@ from paths import REPO  # noqa: E402
 import srcmeta  # noqa: E402
 
 ASM_DEF = re.compile(r'^\s*(?:extern\s+"C"\s+)?asm\s+[^(]*\b(\w+)\s*\(', re.M)
+
+
+# Pictures inside the program (window frames, cells, palettes, resident graphics of the player): they are
+# taken from the ROM at build time and stay out of the source on purpose.
+PICTURES = ("src/data/data_0218cd3c.c", "src/data/data_0219dedc.c")
+
+
+def data_progress(delinks: str) -> tuple[int, int, int]:
+    """(bytes of .rodata/.data defined in source, total without pictures, picture bytes)"""
+    head = delinks.split("\n\n", 1)[0]
+    total = sum(int(m[3], 16) - int(m[2], 16) for m in re.finditer(r"(\.rodata|\.data) +start:0x(\w+) end:0x(\w+)", head))
+    done = pictures = 0
+    for m in re.finditer(r"^(\S+):\n((?:[ \t]+[^\n]*\n?)*)", delinks, re.M):
+        size = sum(int(e, 16) - int(s, 16) for s, e in re.findall(r"\.(?:rodata|data) +start:0x(\w+) end:0x(\w+)", m[2]))
+        if m[1] in PICTURES:
+            pictures += size
+        elif (REPO / m[1]).exists():
+            done += size
+    return done, total - pictures, pictures
 
 
 def main() -> int:
@@ -66,6 +85,8 @@ def main() -> int:
                 print(f"{fd:4}/{ft:<4} {100 * bd / max(bt, 1):5.1f}%  {path}")
     print(f"functions decompiled: {done_f}/{total_f} ({100 * done_f / max(total_f, 1):.2f}%)")
     print(f"code bytes decompiled: {done_b:#x}/{total_b:#x} ({100 * done_b / max(total_b, 1):.2f}%)")
+    d, dt, pic = data_progress(delinks)
+    print(f"data bytes in source: {d:#x}/{dt:#x} ({100 * d / dt:.2f}%), besides {pic:#x} bytes of pictures taken from the ROM")
     return 0
 
 

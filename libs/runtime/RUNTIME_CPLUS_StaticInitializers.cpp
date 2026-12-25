@@ -23,7 +23,7 @@ void terminate();
 extern "C" {
 
 extern StaticInitializer ARM9_CTOR_START[];         // .ctor section start (linker script)
-extern std::terminate_handler data_021bf8dc;        // terminate handler (initially dthandler)
+extern std::terminate_handler thandler;        // terminate handler (initially dthandler)
 extern DestructorChain *data_022c206c;              // __global_destructor_chain
 void abort(void);
 void __end__catch(void);
@@ -121,7 +121,7 @@ void duhandler() {
 
 // 0x02147538
 void std::terminate() {
-    data_021bf8dc();
+    thandler();
 }
 
 // 0x02147550
@@ -131,4 +131,10 @@ extern "C" void *__register_global_object(void *object, void *destructor, Destru
     link->object = object;
     data_022c206c = link;
     return object;
+}
+
+// .data: the default handlers (the rest of the range is the padding at the end of the section)
+extern "C" {
+std::terminate_handler thandler = dthandler;
+std::terminate_handler uhandler = duhandler;  // unexpected handler, never called
 }

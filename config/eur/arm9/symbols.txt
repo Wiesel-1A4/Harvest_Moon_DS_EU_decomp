@@ -12384,7 +12384,7 @@ data_021bf8cc kind:data(any) addr:0x021bf8cc
 data_021bf8d0 kind:data(any) addr:0x021bf8d0
 data_021bf8d4 kind:data(any) addr:0x021bf8d4
 data_021bf8d8 kind:data(any) addr:0x021bf8d8
-data_021bf8dc kind:data(any) addr:0x021bf8dc
+thandler kind:data(any) addr:0x021bf8dc
 g_SceneManager kind:bss addr:0x021bf900
 g_TextLanguage kind:bss addr:0x021bf904
 g_FileLanguage kind:bss addr:0x021bf905
@@ -13228,3 +13228,5 @@ s_MineNoItem kind:data(any) addr:0x021567b8
 s_MenuTemplates_02157468 kind:data(any) addr:0x02157468
 s_MenuTemplates_02154820 kind:data(any) addr:0x02154820
 s_MenuTemplates_02154f30 kind:data(any) addr:0x02154f30
+vtbl_PureVirtualBase_0218ac70 kind:data(any) addr:0x0218ac70
+uhandler kind:data(any) addr:0x021bf8e0

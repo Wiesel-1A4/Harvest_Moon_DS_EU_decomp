@@ -172,6 +172,8 @@ class Emit:
         if ty.endswith("*"):
             return (path, self.ptr(a, ty))
         if ty in BASE:
+            if BASE[ty][0] == 4 and a in self.t.relocs:     # an address in an integer member stays an address
+                return (path, self.ptr(a, ty))
             return (path, self.num(a, ty))
         return [self.leaves(t2, d2, a + o, path + "." + n) for o, n, t2, d2 in self.types.layout(ty)[2]]
 

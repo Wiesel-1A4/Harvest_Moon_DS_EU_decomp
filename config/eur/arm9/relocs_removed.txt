@@ -250,3 +250,20 @@ from:0x02173c68 kind:load to:0x021701db module:main  # SDK volume table: byte da
 from:0x0219e1b8 kind:load to:0x0218010c module:main  # picture data
 from:0x0219e848 kind:load to:0x02187fe8 add:0x19 module:main  # picture data
 from:0x021a0894 kind:load to:0x020a01fc module:main  # picture data
+from:0x02170800 kind:load to:0x02150fdd module:main  # FX_SinCosTable_: sine values
+from:0x02194a88 kind:load to:0x02020504 module:main  # gift reactions
+from:0x02194a94 kind:load to:0x02020504 module:main  # gift reactions
+from:0x02194aa0 kind:load to:0x02020504 module:main  # gift reactions
+from:0x02194aac kind:load to:0x02020504 module:main  # gift reactions
+from:0x02194ab8 kind:load to:0x02020504 module:main  # gift reactions
+from:0x02194ac4 kind:load to:0x02020504 module:main  # gift reactions
+from:0x02194ad0 kind:load to:0x02020504 module:main  # gift reactions
+from:0x0219668c kind:load to:0x02020504 module:main  # gift reactions
+from:0x02196698 kind:load to:0x02020504 module:main  # gift reactions
+from:0x021966a4 kind:load to:0x02020504 module:main  # gift reactions
+from:0x021966b0 kind:load to:0x02020504 module:main  # gift reactions
+from:0x021966bc kind:load to:0x02020504 module:main  # gift reactions
+from:0x021966c8 kind:load to:0x02020504 module:main  # gift reactions
+from:0x021966d4 kind:load to:0x02020504 module:main  # gift reactions
+from:0x0219b8cc kind:load to:0x02020504 module:main  # gift reactions
+from:0x0219b9e0 kind:load to:0x02020504 module:main  # gift reactions
