@@ -91,7 +91,7 @@ inline int StateMachine_Post(StateMachine *sm, int type, u32 v, int a, int b, in
 
 /*
  * Posts message 8 with a constant text address (`if (language == 2) StateMachine_PostText(sm,
- * data_0218161c, 2, 1, 1); else ...`). The text goes through a local that StateMsg uses twice
+ * s_Txt_FarmKingChannel_Construct_FR, 2, 1, 1); else ...`). The text goes through a local that StateMsg uses twice
  * (temporary and copy), so mwcc keeps it as a variable created before the message: the ROM loads
  * it before the vptr and allocates it first. A constant passed straight to StateMachine_Post is
  * folded into its uses inside the constructor instead (vptr first; that form exists too, e.g.
@@ -147,7 +147,7 @@ public:
 };
 
 /*
- * The in-game state machine (0x38 bytes, created by FieldScene_Construct), vtable data_021747f4 =
+ * The in-game state machine (0x38 bytes, created by FieldScene_Construct), vtable vtbl_StateMachine =
  * {D1 StateMachine_Dtor, D0 StateMachine_DeletingDtor}; constructor StateMachine_Construct.
  */
 struct StateMachine {

@@ -37,14 +37,14 @@ struct FarmBuildingRec {
     s16 animal;     /* 0x6: barn: entity id, -1 = none */
 };
 
-/* data_0215652e[kind - 4]: roof / front patch of the farm buildings 4..6 (Map_DrawFarmBuilding). */
+/* s_ShedPatches[kind - 4]: roof / front patch of the farm buildings 4..6 (Map_DrawFarmBuilding). */
 struct MapPatchPair {
     u16 a;
     u16 b;
 };
 
 /*
- * data_02156698[]: removable map obstacles (Map_PlaceObstacle places one unless its flag
+ * s_MapObstacles[]: removable map obstacles (Map_PlaceObstacle places one unless its flag
  * (GameFlag_Test) is set; Map_RemoveObstacle sets the flag, removes it and spawns an effect).
  */
 struct MapObstacle {
@@ -54,7 +54,7 @@ struct MapObstacle {
 };
 
 /*
- * Door table data_0215659c[42] (6 bytes; Map_SetDoor(map, door, open)): door id = index * 2 + side,
+ * Door table s_DoorPatches[42] (6 bytes; Map_SetDoor(map, door, open)): door id = index * 2 + side,
  * side 0 = the door seen from map[0] (outside: patch drawn at x, y), side 1 = from map[1] (inside).
  * x == 2: the patch set is applied by Map_ApplyPatchSet; x == 1: position from the building records
  * (index 0xB/0xC: GameData::unk61EC[4/5].pos, else the farm building of map index + 0x34).
@@ -85,7 +85,7 @@ struct MapHeader {
 inline u32 Map_BuildingIndex(int id) { return id - 0x25; }
 
 /*
- * Per-season parts of /map/ground.bin (data_0215653c[season], 0x20 bytes; Map_LoadGround):
+ * Per-season parts of /map/ground.bin (s_SeasonGroundGfx[season], 0x20 bytes; Map_LoadGround):
  * {offset, size} of BG tiles, more tiles, palettes and a patch block.
  */
 struct GroundGfxRec {
@@ -166,7 +166,7 @@ struct MapSprite {
 };
 
 /*
- * Map+0x1C (0x34 bytes): sprite loaded from a file (MapTv_ReadFile, data_0218bfe0), drawn by
+ * Map+0x1C (0x34 bytes): sprite loaded from a file (MapTv_ReadFile, s_Path_MapTv_ReadFile_0), drawn by
  * MapTv_Draw; MapTv_Free releases it (the inline destructor calls it).
  */
 struct MapObj1C {

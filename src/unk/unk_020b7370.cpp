@@ -13,7 +13,7 @@ struct ShipScene {
     u8 runner[0x360];      /* 0x008 */
     int unk368;            /* 0x368 */
 };
-/* data_02154498: shipped-item ids for the 300 / 100000 milestones, -1 terminated (0x98 bytes). */
+/* s_ShipIds: shipped-item ids for the 300 / 100000 milestones, -1 terminated (0x98 bytes). */
 struct ShipIdList {
     int v[38];
 };
@@ -25,7 +25,7 @@ int Item_GetSellPrice(int item);
 
 extern "C" {
 
-extern const ShipIdList data_02154498;
+extern const ShipIdList s_ShipIds;
 int Shipment_GetItemId(int i);
 int Item_GetFlagB(int item);
 BOOL GameFlag_Test(int flag);
@@ -245,7 +245,7 @@ int Shipment_ShipItem(UnkFD0 *bin, Item *item, int type, ShipScene *scene, u8 qu
             return 1;
         }
     }
-    ShipIdList ids = data_02154498;
+    ShipIdList ids = s_ShipIds;
     for (i = 0;; i++) {
         int crop = ids.v[i];
         if (crop == -1) {

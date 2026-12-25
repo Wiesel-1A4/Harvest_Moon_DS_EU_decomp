@@ -3,7 +3,7 @@
 #include "game/ShopState.h"
 
 /*
- * State 0x47 (vtable data_02187118): goods with unkC set are bought with a quantity
+ * State 0x47 (vtable vtbl_Shop47): goods with unkC set are bought with a quantity
  * (ListCursor_UpdateQuantity), the others directly.
  */
 struct Shop47 : TalkScreenState {
@@ -34,12 +34,12 @@ SHOP_ASSERT_OFFSET(Shop47, leaveState, 0x2E30);
 extern "C" {
 extern char vtbl_ArrayU8_92[];
 struct Shop47Data { u8 unk0[0xF4]; ShopEntry items[1]; };
-extern const Shop47Data data_0214fbf0;
-extern const ShopEntry data_0214fce4[];
-extern const char data_02187278[];
+extern const Shop47Data s_ShopState47_ShopState47_0;
+extern const ShopEntry s_Goods_VestaFarm[];
+extern const char s_Txt_ShopState47_ShopState47_0[];
 
-extern char data_02187118[];        /* vtable */
-extern const char data_02187270[];  /* "%10dG" */
+extern char vtbl_Shop47[];        /* vtable */
+extern const char s_Txt_Shop47_DrawMoney_0[];  /* "%10dG" */
 extern ShopEntry g_Shop47EntriesShown[];   /* the entries shown (.bss) */
 void TextWindow_Update(TextWindow *self, int a1);
 void Shop_CalcBuyLimits(ShopStock *self, int icon, int variant, u32 price, int a4);
@@ -50,7 +50,7 @@ int Shop47_Buy(Shop47 *self, ShopScene *scene, const ShopEntry *e);
 static inline void Shop47_DrawMoney(Shop47 *self) {
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, data_02187270,
+        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, s_Txt_Shop47_DrawMoney_0,
                       g_GameData->money);
     }
     TextRenderer_UseArea1(&self->text);
@@ -71,7 +71,7 @@ struct ShopBase47 {
 
     ShopBase47(StateMachine *owner, const TalkArg &arg) {
         TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x47, (TalkArg *)&arg, 3);
-        vtable = data_02187118;
+        vtable = vtbl_Shop47;
     }
 };
 
@@ -174,7 +174,7 @@ ShopState47::ShopState47(StateMachine *owner, int next)
     TextRenderer_SetArea0Chr(&S->text, chr2);
     TextRenderer_UseArea0(&S->text);
     if (g_GameData->language) {
-        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, data_02187270, g_GameData->money);
+        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, s_Txt_Shop47_DrawMoney_0, g_GameData->money);
     }
     TextRenderer_SetArea1Chr(&S->text, chr2);
     TextRenderer_UseArea1(&S->text);
@@ -184,14 +184,14 @@ ShopState47::ShopState47(StateMachine *owner, int next)
     const ShopEntry *p;
     s8 icon = 0;
     s8 n = 0;
-    if (data_0214fbf0.items[0].text != -1) {
-        p = data_0214fce4;
+    if (s_ShopState47_ShopState47_0.items[0].text != -1) {
+        p = s_Goods_VestaFarm;
         do {
             if (!Shop_IsGoodsAvailable(&S->stock, p->item)) {
                 y -= 2;
             } else {
                 if (p->icon.id != -1) {
-                    TextRenderer_Print(&S->text, &S->window, 0x16, y, data_02187278, p->price);
+                    TextRenderer_Print(&S->text, &S->window, 0x16, y, s_Txt_ShopState47_ShopState47_0, p->price);
                     Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], p->icon.id, 0, icon * 4 + 0x20, icon, 1);
                     S->icons[icon].pos.x = 0x2000;
                     S->icons[icon].pos.y = (y * 8 + 8) << 8;
@@ -201,7 +201,7 @@ ShopState47::ShopState47(StateMachine *owner, int next)
                     icon++;
                 } else {
                     TextRenderer_Print(&S->text, &S->window, 3, y, ConsMsg_Get(&msg, p->text + 0x200));
-                    TextRenderer_Print(&S->text, &S->window, 0x16, y, data_02187278, p->price);
+                    TextRenderer_Print(&S->text, &S->window, 0x16, y, s_Txt_ShopState47_ShopState47_0, p->price);
                 }
                 g_Shop47EntriesShown[n] = *p;
                 n++;

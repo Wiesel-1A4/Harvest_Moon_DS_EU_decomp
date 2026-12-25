@@ -256,7 +256,7 @@ struct DpBytes3 { u8 b[3]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
 DpBytes1 g_TouchFlags;
-DpBytes3 data_021c0e95;
+DpBytes3 g_MenuTabState_Construct_0;
 u16 g_KeysHeld[1];
 u16 g_KeysPressed[1];
 u16 g_TouchY[1];

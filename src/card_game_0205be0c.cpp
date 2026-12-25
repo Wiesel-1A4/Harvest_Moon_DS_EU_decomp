@@ -7,7 +7,7 @@
 
 extern "C" {
 
-extern const u8 data_0214d744[];  /* width (in tiles) per language - 1 */
+extern const u8 s_CardTable_DrawTitleTiles_0[];  /* width (in tiles) per language - 1 */
 extern u32 g_VramFreeOffset;
 extern GameData *g_GameData;
 void ConsBg_Load(int index, void *tileDst, void *mapDst, int palSlot, u8 mainScreen);
@@ -20,7 +20,7 @@ void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 void CardTable_DrawTitleTiles(CardTable *self, u32 x0, u32 y0) {
     u32 chr = g_VramFreeOffset >> 5;
     for (int y = y0; y < y0 + 2; y++) {
-        for (int x = x0; x < x0 + data_0214d744[g_GameData->language - 1]; x++) {
+        for (int x = x0; x < x0 + s_CardTable_DrawTitleTiles_0[g_GameData->language - 1]; x++) {
             int ofs = g_GameData->language == 1 ? 0x16 : 0;
             ((ScreenBuf *)&self->base[0x1DA4 - 0xC])->Set(x, y, chr + ofs + 0x4000);
             chr++;

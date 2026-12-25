@@ -18,7 +18,7 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217e624[];  /* defined at the end of the file */
+extern void *s_PlayerRecordMenu_Construct_0[];  /* defined at the end of the file */
 void PlayerRecordMenu_BuildLines(PlayerRecordMenu *self, int type);
 BOOL Inventory_HasItemAnyVariant(u16 item);
 int Marriage_GetSpouse(void);
@@ -28,7 +28,7 @@ BOOL Child_Exists(void);
 // 0x0203faf4
 PlayerRecordMenu *PlayerRecordMenu_Construct(PlayerRecordMenu *self, StateMachine *owner, int id) {
     ListMenuBase_Construct(self, owner, id, 1, 1, 0);
-    self->vtable = data_0217e624;
+    self->vtable = s_PlayerRecordMenu_Construct_0;
     return self;
 }
 
@@ -90,7 +90,7 @@ extern "C" void ListMenuBase_Vfunc3C(void);
 #pragma explicit_zero_data on
 static void *s_unk0217e61c[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217e624[] = {
+extern "C" void *s_PlayerRecordMenu_Construct_0[] = {
     (void *)vtfn::PlayerRecordMenu_Dtor, (void *)vtfn::PlayerRecordMenu_DeletingDtor, (void *)vtfn::ListMenuBase_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

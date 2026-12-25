@@ -30,11 +30,11 @@ void G2x_SetBlendAlpha_(u32 *ptr, int plane1, int plane2, int ev1, int ev2);
 void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 u16 MusicPlayer_GetUnk8(void);
 void Fade_Start(int a0, int a1, int a2);
-extern char data_021819a8[];
+extern char s_Txt_MusicPlayer_Construct_0[];
 extern u32 g_VramFreeOffset;
-extern char data_021819ac[];
-extern char data_02191dfc[];
-extern char data_02191ffc[];
+extern char s_Txt_MusicPlayer_Construct_1[];
+extern char s_TalkState_Construct_1[];
+extern char s_WindowMode1_Construct_0[];
 void MusicPlayer_SetUnk8(u16 bgm);
 int Sound_PlaySeq(int se, int a1);
 int MenuState_Update(void *self, void *scene);
@@ -49,7 +49,7 @@ extern char g_TouchX[];
 extern char g_TouchY[];
 
 extern char vtbl_HeapArrayU8[];
-extern char data_021818b0[];
+extern char vtbl_MusicPlayer[];
 void MusicPlayerEntry_Dtor(MusicPlayerEntry *self);
 MusicPlayerEntry *MusicPlayerEntry_Construct(MusicPlayerEntry *self);
 void SizeBase_Dtor(void *self);
@@ -89,7 +89,7 @@ extern "C" TextRenderer *TextRenderer_Construct(TextRenderer *self, int main);
 /* draft: */
 MusicPlayer *MusicPlayer_Construct(MusicPlayer *self, StateMachine *owner) {
     MenuState_Construct(self, owner, 0x3d, 1);
-    self->vtable = data_021818b0;
+    self->vtable = vtbl_MusicPlayer;
     mpret::ConsObj_Construct(&self->res23B4);
     UI_BUTTON_CONSTRUCT(p, self->button23C0, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
     UI_BUTTON_CONSTRUCT(p, self->button2400, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
@@ -99,7 +99,7 @@ MusicPlayer *MusicPlayer_Construct(MusicPlayer *self, StateMachine *owner) {
     mpret::TextWindow_Construct(E20C_WINDOW(self), 0);
     mpret::TextRenderer_Construct(E20C_TEXT(self), 0);
     mpret::ConsMsg_Init(&self->text2DB8);
-    StateMachine_PostText(owner, data_021819a8, 0, 0, 0);
+    StateMachine_PostText(owner, s_Txt_MusicPlayer_Construct_0, 0, 0, 0);
     ConsMsg_LoadBlock(&self->text2DB8, 3, 4);
     ConsObj_LoadSub(&self->res2444, 0x17, 8, 1, 1);
     CellSprite_LoadCells(&self->obj2450, &self->res2444, 0);
@@ -144,7 +144,7 @@ MusicPlayer *MusicPlayer_Construct(MusicPlayer *self, StateMachine *owner) {
             tile = Sprite_GetEndTile((IconSpriteView *)((const u8 *)&self->elems[0].obj + i * 32));
             TextRenderer_Print(E20C_TEXT(self), E20C_WINDOW(self), 6, i * 2 + 1, ConsMsg_Get(&self->text2DB8, i + 2));
         } else {
-            int chr = TextRenderer_Print(E20C_TEXT(self), E20C_WINDOW(self), 6, i * 2 + 1, data_021819ac);
+            int chr = TextRenderer_Print(E20C_TEXT(self), E20C_WINDOW(self), 6, i * 2 + 1, s_Txt_MusicPlayer_Construct_1);
             for (int j = 0; j < 20; j += 2) {
                 c0 = chr;
                 c1 = chr + 1;
@@ -154,7 +154,7 @@ MusicPlayer *MusicPlayer_Construct(MusicPlayer *self, StateMachine *owner) {
         }
     }
     G2x_SetBlendAlpha_((u32 *)0x04001050, 0, 2, 0x10, 0);
-    MIi_CpuCopyFast(data_02191dfc, &((IArray<u16> *)((u8 *)self + 0x1db0))->At(0), data_02191ffc - data_02191dfc);
+    MIi_CpuCopyFast(s_TalkState_Construct_1, &((IArray<u16> *)((u8 *)self + 0x1db0))->At(0), s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
     self->selected = 0x1a;
     self->state = 0;
     self->closing = 0;
@@ -176,7 +176,7 @@ MusicPlayerEntry *MusicPlayerEntry_Construct(MusicPlayerEntry *self) {
 
 // 0x0204e854
 MusicPlayer *MusicPlayer_Dtor(MusicPlayer *self) {
-    self->vtable = data_021818b0;
+    self->vtable = vtbl_MusicPlayer;
     *(vu16 *)0x04001050 = 0;
     self->text2DB8.Destroy();
     HeapArrayU8_Destroy(&self->obj2D84);
@@ -193,7 +193,7 @@ MusicPlayer *MusicPlayer_Dtor(MusicPlayer *self) {
 
 // 0x0204e968
 MusicPlayer *MusicPlayer_DeletingDtor(MusicPlayer *self) {
-    self->vtable = data_021818b0;
+    self->vtable = vtbl_MusicPlayer;
     *(vu16 *)0x04001050 = 0;
     self->text2DB8.Destroy();
     HeapArrayU8_Destroy(&self->obj2D84);

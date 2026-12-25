@@ -131,11 +131,11 @@ public:
 
 /*
  * g_MineGrid (8 bytes): grid of GameData::mineCells (width x height bytes, rows from y = 4,
- * columns from x = 1; Mine_GetCell), count of the entries of data_022bc08c, and an entity.
+ * columns from x = 1; Mine_GetCell), count of the entries of g_MineGrid_PickFreeTile_0, and an entity.
  */
 struct MineGrid {
     u8 width;      /* 0x0 */
-    s8 count;      /* 0x1: entries used in data_022bc08c */
+    s8 count;      /* 0x1: entries used in g_MineGrid_PickFreeTile_0 */
     u8 height;     /* 0x2 */
     u8 unk3;
     Entity *obj;   /* 0x4 */
@@ -147,7 +147,7 @@ struct MineGrid {
  * riding animations 0x12..0x14, so probably the horse; 0x35/0x36 can be carried, GameData::unk24).
  * Only the fields used there are named.
  */
-class Horse : public MovingEntity {  /* entity 0x34, vtable data_0218c12c = {D1 Horse_Dtor, D0 Horse_DeletingDtor, FarmAnimal_BaseUpdate, Horse_Animate, Horse_Draw, ...} */
+class Horse : public MovingEntity {  /* entity 0x34, vtable vtbl_Horse = {D1 Horse_Dtor, D0 Horse_DeletingDtor, FarmAnimal_BaseUpdate, Horse_Animate, Horse_Draw, ...} */
 public:
     void *scene;         /* 0x70 */
     u8 unk74[4];
@@ -172,7 +172,7 @@ public:
     u8 unkAA[2];
 };
 
-class Pet35 : public MovingEntity {  /* entity 0x35, vtable data_0218c108 = {D1 Pet35_Dtor, D0 Pet35_DeletingDtor, FarmAnimal_BaseUpdate, Pet35_Animate, Pet35_Draw, ...} */
+class Pet35 : public MovingEntity {  /* entity 0x35, vtable vtbl_Pet35 = {D1 Pet35_Dtor, D0 Pet35_DeletingDtor, FarmAnimal_BaseUpdate, Pet35_Animate, Pet35_Draw, ...} */
 public:
     void *scene;         /* 0x70 */
     u8 unk74[4];
@@ -204,7 +204,7 @@ public:
     u8 unkDB;            /* 0xDB */
 };
 
-class Pet36 : public MovingEntity {  /* entity 0x36, vtable data_0218c0e4 = {D1 Pet36_Dtor, D0 Pet36_DeletingDtor, FarmAnimal_BaseUpdate, Pet36_Animate, Pet36_Draw, ...} */
+class Pet36 : public MovingEntity {  /* entity 0x36, vtable vtbl_Pet36 = {D1 Pet36_Dtor, D0 Pet36_DeletingDtor, FarmAnimal_BaseUpdate, Pet36_Animate, Pet36_Draw, ...} */
 public:
     void *scene;         /* 0x70 */
     u8 unk74[4];
@@ -252,7 +252,7 @@ struct MineGridTables {
     u16 *unkC;     /* 0xC: per grid value kind (1..15); 0x1000 = kind is cleared by Mine_ClearCell */
 };
 
-/* data_0215734c[4] (0x18 bytes each), indexed by GameData::sub5234.unk1 (Mine_EnterFloor). */
+/* s_MineFloorDefs[4] (0x18 bytes each), indexed by GameData::sub5234.unk1 (Mine_EnterFloor). */
 struct MineFloorDef {
     u8 *levels;    /* 0x00: 3-byte records indexed by Mine_GetFloorType(kind, value) */
     u8 *unk4[4];   /* 0x04 */

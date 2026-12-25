@@ -15,7 +15,7 @@
  * ScriptRunner base at +8 that runs the title scripts. Vtables: _ZTVN2vt10TitleSceneE+0x8 = {D1 _ZN2vt10TitleSceneD1Ev,
  * D0 _ZN2vt10TitleSceneD0Ev, vfunc08 _ZN2vt10TitleScene7vfunc08Ev, vfunc0C _ZN2vt10TitleScene7vfunc0CEv, vfunc10 _ZN2vt5Scene7vfunc10Ev};
  * ScriptRunner part _ZTVN2vt10TitleSceneE+0x24 = {thunks _ZThn8_N2vt10TitleSceneD1Ev / _ZThn8_N2vt10TitleSceneD0Ev (this - 8), Run, natives
- * _ZN12ScriptRunner10CallNativeEi, OnLoad, OnUpdate}. Graphics come from /title/title.bin (data_0218cd10).
+ * _ZN12ScriptRunner10CallNativeEi, OnLoad, OnUpdate}. Graphics come from /title/title.bin (s_Path_Title_LoadBgChar_0).
  */
 
 extern "C" char _ZTVN2vt11TitleBufferE[];   /* TitleBuffer vtable */
@@ -255,22 +255,22 @@ public:
 
 extern "C" {
 
-extern void *data_021580e4[];
-extern const TitleRect data_0216f780[];  /* touch rectangles (TU .rodata) */
-extern const TitleRect data_0216f7d4[];  /* = data_0216f780[21]: the five language buttons */
-extern char data_02174714[];
-extern char data_02174a7c[];
-extern char data_021766a8[];
+extern void *s_HeadSignCells[];
+extern const TitleRect s_ZN2vt10TitleScene7vfunc08Ev_0[];  /* touch rectangles (TU .rodata) */
+extern const TitleRect s_ZN2vt10TitleScene7vfunc08Ev_1[];  /* = s_ZN2vt10TitleScene7vfunc08Ev_0[21]: the five language buttons */
+extern char vtbl_Scene[];
+extern char vtbl_ClosingFile[];
+extern char vtbl_ClosingFileB[];
 extern char _ZTVN2vt10TitleSceneE[];        /* TitleScene vtable */
 extern char _ZTVN2vt11TitleBufferE[];
-extern char data_0218cc80[];
-extern char data_0218cc98[];
-extern char data_0218ccb0[];
-extern char data_0218ccc8[];
-extern char data_0218cce0[];
-extern char data_0218ccf8[];
-extern const char data_0218cd10[];  /* "/title/title.bin" */
-extern char data_0218cd24[];
+extern char s_Path_ZN2vt10TitleScene7vfunc08Ev_0[];
+extern char s_Path_ZN2vt10TitleScene7vfunc08Ev_1[];
+extern char s_Path_ZN2vt10TitleScene7vfunc08Ev_2[];
+extern char s_Path_ZN2vt10TitleScene7vfunc08Ev_3[];
+extern char s_Path_ZN2vt10TitleScene7vfunc08Ev_4[];
+extern char s_Path_ZN2vt10TitleScene7vfunc08Ev_5[];
+extern const char s_Path_Title_LoadBgChar_0[];  /* "/title/title.bin" */
+extern char s_Path_TitleScene_UpdateSequence_0[];
 extern GameData *g_GameData;
 extern ItemMsgArchive *g_ItemMsgArchive;
 extern void *g_FontManager;        /* FontManager singleton */
@@ -278,9 +278,9 @@ extern u8 g_TouchFlags;           /* touch flags (bit 3: new touch) */
 extern u16 g_KeysPressed;          /* keys pressed this frame */
 extern u16 g_TouchY;          /* touch y */
 extern u16 g_TouchX;          /* touch x */
-extern void (*data_022bc134)(int);
-extern void (*data_022bc138)(int);
-extern void (*data_022bc13c)(int);
+extern void (*g_SconMap_Init_0)(int);
+extern void (*g_SconMap_Init_1)(int);
+extern void (*g_SconMap_Init_2)(int);
 extern u8 g_MainOamBuffer[0x400];     /* main OAM buffer */
 extern u8 g_SubOamBuffer[0x400];     /* sub OAM buffer */
 extern char g_SpriteGfxCache[];
@@ -429,7 +429,7 @@ BOOL CTRDG_IsAgbCartridge(void);
 TitleScene *TitleScene_Construct(TitleScene *self) {
     int i;
     u8 j;
-    self->vtable = data_02174714;
+    self->vtable = vtbl_Scene;
     self->next = 1;
     ScriptRunner_Construct(&self->runner);
     self->vtable = (_ZTVN2vt10TitleSceneE + 0x8);
@@ -657,7 +657,7 @@ TitleScene *TitleScene_Construct(TitleScene *self) {
     s0->visible = 1;
     s0->unk58 = 0;
     CharaAnim_InitFixedTile(s0->obj.anim, 1, 2, 0);
-    void *cells = data_021580e4[0];
+    void *cells = s_HeadSignCells[0];
     SpriteAnim_InitFromData(cells, s0->obj2.anim);
     s0->obj.unkD = 2;
     s0->obj.unkC = 2;
@@ -765,9 +765,9 @@ TitleScene *TitleScene_Construct(TitleScene *self) {
     Sound_SaveHeapState();
     Sound_LoadGroup(0x2f);
     Sound_SaveHeapState();
-    data_022bc134 = FieldScene_NopHook;
-    data_022bc138 = FieldScene_NopHook;
-    data_022bc13c = FieldScene_NopHook;
+    g_SconMap_Init_0 = FieldScene_NopHook;
+    g_SconMap_Init_1 = FieldScene_NopHook;
+    g_SconMap_Init_2 = FieldScene_NopHook;
     self->events[0].isFree = 1;
     self->events[1].isFree = 1;
     self->events[2].isFree = 1;
@@ -865,20 +865,20 @@ void _ZN2vt10TitleScene7vfunc08Ev(TitleScene *self) {
         if (self->unk341A == 0) {
             if (self->language < 0) {
                 for (i = 0; i < 5; i++) {
-                    if (g_TouchX > data_0216f7d4[i].x0 && g_TouchY > data_0216f7d4[i].y0 &&
-                        g_TouchX < data_0216f7d4[i].x1 && g_TouchY < data_0216f7d4[i].y1) {
+                    if (g_TouchX > s_ZN2vt10TitleScene7vfunc08Ev_1[i].x0 && g_TouchY > s_ZN2vt10TitleScene7vfunc08Ev_1[i].y0 &&
+                        g_TouchX < s_ZN2vt10TitleScene7vfunc08Ev_1[i].x1 && g_TouchY < s_ZN2vt10TitleScene7vfunc08Ev_1[i].y1) {
                         self->language = i;
                         *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & ~0x1F00) | (0x1F << 8);
                         Title_LoadBgScreen(self, i + 0x39, G2_GetBG2ScrPtr());
                     }
                 }
             } else if (self->language < 6) {
-                if (g_TouchX > data_0216f780[27].x0 && g_TouchY > data_0216f780[27].y0 &&
-                    g_TouchX < data_0216f780[27].x1 && g_TouchY < data_0216f780[27].y1) {
+                if (g_TouchX > s_ZN2vt10TitleScene7vfunc08Ev_0[27].x0 && g_TouchY > s_ZN2vt10TitleScene7vfunc08Ev_0[27].y0 &&
+                    g_TouchX < s_ZN2vt10TitleScene7vfunc08Ev_0[27].x1 && g_TouchY < s_ZN2vt10TitleScene7vfunc08Ev_0[27].y1) {
                     *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & ~0x1F00) | (0x1B << 8);
                     self->language = -1;
-                } else if (g_TouchX > data_0216f780[26].x0 && g_TouchY > data_0216f780[26].y0 &&
-                           g_TouchX < data_0216f780[26].x1 && g_TouchY < data_0216f780[26].y1) {
+                } else if (g_TouchX > s_ZN2vt10TitleScene7vfunc08Ev_0[26].x0 && g_TouchY > s_ZN2vt10TitleScene7vfunc08Ev_0[26].y0 &&
+                           g_TouchX < s_ZN2vt10TitleScene7vfunc08Ev_0[26].x1 && g_TouchY < s_ZN2vt10TitleScene7vfunc08Ev_0[26].y1) {
                     g_GameData->language = self->language + 1;
                     self->unk341C = -1;
                     self->timer = 0;
@@ -894,22 +894,22 @@ void _ZN2vt10TitleScene7vfunc08Ev(TitleScene *self) {
                     ScriptRunner_OpenArchive(&self->runner);
                     switch (g_GameData->language) {
                     case 1:
-                        new TitleSingleton(data_0218cc80);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_0);
                         break;
                     case 2:
-                        new TitleSingleton(data_0218cc98);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_1);
                         break;
                     case 3:
-                        new TitleSingleton(data_0218ccb0);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_2);
                         break;
                     case 4:
-                        new TitleSingleton(data_0218ccc8);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_3);
                         break;
                     case 5:
-                        new TitleSingleton(data_0218cce0);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_4);
                         break;
                     default:
-                        new TitleSingleton(data_0218ccf8);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_5);
                         break;
                     }
                 }
@@ -923,7 +923,7 @@ void _ZN2vt10TitleScene7vfunc08Ev(TitleScene *self) {
     if (self->unk3460 == 0) {
         TitleScene_UpdateScreenEvents(self);
     }
-    data_022bc134(0);
+    g_SconMap_Init_0(0);
     SpriteMgr_Begin(g_SpriteMgr, g_MainOamBuffer, 0x80, 1);
     SpriteMgr_SetScroll(g_SpriteMgr, 0, 0);
     for (i = 0; i < 39; i++) {
@@ -947,7 +947,7 @@ void _ZN2vt10TitleScene7vfunc08Ev(TitleScene *self) {
         }
         SpriteMgr_Add(g_SpriteMgr, 0, 0, &self->objs498[i].obj, 0);
     }
-    data_022bc13c(0);
+    g_SconMap_Init_2(0);
     SpriteMgr_Flush(g_SpriteMgr);
     SpriteMgr_Begin(g_SpriteMgr, g_SubOamBuffer, 0x80, 0);
     SpriteMgr_SetScroll(g_SpriteMgr, 0, 0);
@@ -985,7 +985,7 @@ void vt::TitleScene::vfunc0C() {
     GX_LoadOAM(g_MainOamBuffer, 0, sizeof(g_MainOamBuffer));
     DC_FlushRange(g_SubOamBuffer, sizeof(g_SubOamBuffer));
     GXS_LoadOAM(g_SubOamBuffer, 0, sizeof(g_SubOamBuffer));
-    data_022bc138(0);
+    g_SconMap_Init_1(0);
     DmaQueue_Flush();
 }
 
@@ -994,7 +994,7 @@ extern "C" {
 // 0x0212e838
 void Title_LoadBgChar(TitleScene *self, int index, void *dst, int palette, u8 screen) {
     u32 offsets[3];
-    FileStreamObj file(data_0218cd10);
+    FileStreamObj file(s_Path_Title_LoadBgChar_0);
     Map_ReadAt(&file, index * 4 + 4, sizeof(offsets), offsets);
     u32 size = offsets[1] - offsets[0];
     u8 *pltt = Pal_GetBg(screen) + palette * 32;
@@ -1008,7 +1008,7 @@ void Title_LoadBgChar(TitleScene *self, int index, void *dst, int palette, u8 sc
 // 0x0212e914
 void Title_LoadBgScreen(TitleScene *self, int index, void *dst) {
     u32 offsets[2];
-    FileStreamObj file(data_0218cd10);
+    FileStreamObj file(s_Path_Title_LoadBgChar_0);
     Map_ReadAt(&file, index * 4 + 4, sizeof(offsets), offsets);
     Map_ReadLZFlush(&file, offsets[0], offsets[1] - offsets[0], dst);
 }
@@ -1021,7 +1021,7 @@ void TitleScene_LoadSpriteGfx(TitleBuffer *self, int index, int tile, int palett
     _ZdaPv(self->data);
     self->data = NULL;
     u32 offsets[4];
-    FileStreamObj file(data_0218cd10);
+    FileStreamObj file(s_Path_Title_LoadBgChar_0);
     Map_ReadAt(&file, 4 + index * 4, sizeof(offsets), offsets);
     u32 size = offsets[1] - offsets[0];
     u8 *pltt = Pal_GetObj(ms) + palette * 32;
@@ -1153,25 +1153,25 @@ void TitleScene_UpdateSequence(TitleScene *self) {
                     delete g_ItemMsgArchive;
                     switch (g_GameData->language) {
                     case 0:
-                        new TitleSingleton(data_0218cd24);
+                        new TitleSingleton(s_Path_TitleScene_UpdateSequence_0);
                         break;
                     case 1:
-                        new TitleSingleton(data_0218cc80);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_0);
                         break;
                     case 2:
-                        new TitleSingleton(data_0218cc98);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_1);
                         break;
                     case 3:
-                        new TitleSingleton(data_0218ccb0);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_2);
                         break;
                     case 4:
-                        new TitleSingleton(data_0218ccc8);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_3);
                         break;
                     case 5:
-                        new TitleSingleton(data_0218cce0);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_4);
                         break;
                     default:
-                        new TitleSingleton(data_0218cc80);
+                        new TitleSingleton(s_Path_ZN2vt10TitleScene7vfunc08Ev_0);
                         break;
                     }
                 } else {
@@ -2057,12 +2057,12 @@ void _ZN11ClosingFileD0Ev(void);
 void _ZN2vt5SceneD1Ev(void);
 void _ZN2vt5SceneD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 data_0216f780[] = {
+extern const u32 s_ZN2vt10TitleScene7vfunc08Ev_0[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern const u32 data_0216f7d4[] = {
+extern const u32 s_ZN2vt10TitleScene7vfunc08Ev_1[] = {
     0x567b2e18, 0x46e8238a, 0x6ee84e8a, 0x8c7b6610, 0x9af0768a, 0x787b6464, 0x789e6480, 0x00000006,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
@@ -2074,14 +2074,14 @@ u32 data_0218cbb8[] = {
     0xffff0000, 0x00000002, 0x00000004, 0x00000000,
 };
 /* then the compiler vtables (_ZTVN2vt10TitleSceneE .. _ZTVN2vt5SceneE, 0x0218CBC8..0x0218CC80) */
-char data_0218cc80[] = "/message/itemmsgE.bin";
-char data_0218cc98[] = "/message/itemmsgF.bin";
-char data_0218ccb0[] = "/message/itemmsgG.bin";
-char data_0218ccc8[] = "/message/itemmsgI.bin";
-char data_0218cce0[] = "/message/itemmsgS.bin";
-char data_0218ccf8[] = "/message/itemmsgeE.bin";
-char data_0218cd10[] = "/title/title.bin";
-char data_0218cd24[] = "/message/itemmsg.bin";
+char s_Path_ZN2vt10TitleScene7vfunc08Ev_0[] = "/message/itemmsgE.bin";
+char s_Path_ZN2vt10TitleScene7vfunc08Ev_1[] = "/message/itemmsgF.bin";
+char s_Path_ZN2vt10TitleScene7vfunc08Ev_2[] = "/message/itemmsgG.bin";
+char s_Path_ZN2vt10TitleScene7vfunc08Ev_3[] = "/message/itemmsgI.bin";
+char s_Path_ZN2vt10TitleScene7vfunc08Ev_4[] = "/message/itemmsgS.bin";
+char s_Path_ZN2vt10TitleScene7vfunc08Ev_5[] = "/message/itemmsgeE.bin";
+char s_Path_Title_LoadBgChar_0[] = "/title/title.bin";
+char s_Path_TitleScene_UpdateSequence_0[] = "/message/itemmsg.bin";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

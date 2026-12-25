@@ -125,7 +125,7 @@ struct TextRenderer {
 };
 
 /*
- * Draws strings into a glyph buffer and a u16 screen (0x34 bytes, vtable data_0217ada8):
+ * Draws strings into a glyph buffer and a u16 screen (0x34 bytes, vtable vtbl_TextPrinter):
  * constructor TextPrinter_Construct(screen, first character, glyph buffer, style), printf-like draw at
  * a tile position TextPrinter_Printf(x, y, format, ...). Destroyed without code.
  */

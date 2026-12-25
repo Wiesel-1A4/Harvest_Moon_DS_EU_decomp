@@ -20,13 +20,13 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217ec34[];  /* defined at the end of the file */
+extern void *s_SpouseRecordMenu_Construct_0[];  /* defined at the end of the file */
 
 /* Spouse page. */
 // 0x02042528
 TextListMenu *SpouseRecordMenu_Construct(TextListMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, FALSE);
-    self->vtable = data_0217ec34;
+    self->vtable = s_SpouseRecordMenu_Construct_0;
     return self;
 }
 
@@ -56,7 +56,7 @@ extern "C" void DayStamp_DeletingDtor(void);
 #pragma explicit_zero_data on
 static void *s_unk0217ec2c[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217ec34[] = {
+extern "C" void *s_SpouseRecordMenu_Construct_0[] = {
     (void *)vtfn::SpouseRecordMenu_Dtor, (void *)vtfn::SpouseRecordMenu_DeletingDtor, (void *)vtfn::TextListMenu_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

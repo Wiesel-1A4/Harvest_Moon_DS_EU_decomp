@@ -1,5 +1,5 @@
 /*
- * Map icons (data_022b6cc8: sprites shown on the field maps, e.g. by Field_InitScene's tiles and the
+ * Map icons (g_MapIcons: sprites shown on the field maps, e.g. by Field_InitScene's tiles and the
  * maker/map code through MapIcons_Spawn) and the carpenter's work orders (GameData+0x783C): placing
  * an order (WorkOrder_Place), starting it (WorkOrder_Start), the carpenter's route / position while
  * working (WorkOrder_SelectCarpenterRoute, WorkOrder_PlaceCarpenter) and the script run when talking to him (WorkOrder_RunTalkScript).
@@ -500,5 +500,5 @@ BOOL WorkOrder_PlaceCarpenter(HumanNpc *npc) {
 /* The map icons object (.bss); MapSprite's inline constructor makes the TU's static initialiser
    __sinit_02147ba8 (.init, pointer in .ctor) [DP2]. */
 extern "C" {
-MapIcons data_022b6cc8;
+MapIcons g_MapIcons;
 }

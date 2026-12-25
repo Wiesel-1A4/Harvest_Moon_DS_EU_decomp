@@ -62,9 +62,9 @@ enum {
 
 extern "C" {
 
-extern const s32 data_0218cb84[3];  /* results of OP_CMP: greater, less, equal */
-extern char data_0218cb98[];        /* ScriptVM vtable */
-extern char data_0218cbb0[];        /* ScriptStack vtable */
+extern const s32 s_ScriptVM_Step_0[3];  /* results of OP_CMP: greater, less, equal */
+extern char vtbl_ScriptVM[];        /* ScriptVM vtable */
+extern char vtbl_ScriptStack[];        /* ScriptStack vtable */
 void _ZdlPv(void *p);
 int ScriptVM_GetOpcode(ScriptVM *self);
 BOOL ScriptVM_IsFrameRelative(ScriptVM *self);
@@ -84,9 +84,9 @@ ScriptStack *ScriptStack_Dtor(ScriptStack *self) {
 
 // 0x0212bd24
 ScriptVM *ScriptVM_Construct(ScriptVM *self) {
-    *(void **)self = data_0218cb98;
+    *(void **)self = vtbl_ScriptVM;
     self->state = 0;
-    self->stack.vtable = data_0218cbb0;
+    self->stack.vtable = vtbl_ScriptStack;
     self->stack.sp = 0;
     return self;
 }
@@ -431,11 +431,11 @@ self->stack.Push(self->vars[i]);
         s32 b = self->stack.Pop();
         s32 a = self->stack.Pop();
         if (a > b) {
-            self->stack.Push(data_0218cb84[0]);
+            self->stack.Push(s_ScriptVM_Step_0[0]);
         } else if (a < b) {
-            self->stack.Push(data_0218cb84[1]);
+            self->stack.Push(s_ScriptVM_Step_0[1]);
         } else {
-            self->stack.Push(data_0218cb84[2]);
+            self->stack.Push(s_ScriptVM_Step_0[2]);
         }
         self->pc += 1;
         break;

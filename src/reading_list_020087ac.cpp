@@ -43,11 +43,11 @@ extern "C" {
 extern const FestivalDay s_FestivalDays[];
 extern GameData *g_GameData;
 extern const u32 g_VramFreeOffset;  /* const: the load is not ordered after the firstWeekday store */
-extern const char *const data_02175228[];
-extern const char *const data_02175238[];
-extern const char *const data_02175248[];
-extern const char *const data_02175258[];
-extern const char *const data_02175268[];
+extern const char *const s_CalendarState_Construct_IT[];
+extern const char *const s_CalendarState_Construct_DE[];
+extern const char *const s_CalendarState_Construct_FR[];
+extern const char *const s_CalendarState_Construct_ES[];
+extern const char *const s_CalendarState_Construct_EN[];
 void UiPos_SetShown(UiPos *pos, int show);
 void CalendarState_PlaceOnDay(CalendarState *self, SpritePos *spr, int day);
 BOOL Marriage_FindPendingWedding(int *season, int *day, void *a2);
@@ -70,13 +70,13 @@ extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
-extern char data_02175028[];
-extern char data_021752a8[];
-extern char data_0217540c[];
-extern char data_0217541c[];
-extern char data_02175428[];
-extern char data_02175434[];
-extern char data_02175440[];
+extern char vtbl_HeapArrayU16[];
+extern char vtbl_CalendarState[];
+extern char s_Txt_CalendarState_Construct_FR[];
+extern char s_Txt_CalendarState_Construct_DE[];
+extern char s_Txt_CalendarState_Construct_IT[];
+extern char s_Txt_CalendarState_Construct_ES[];
+extern char s_Txt_CalendarState_Construct_EN[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
 extern char vtbl_ClockVar[];
@@ -111,7 +111,7 @@ static inline void CalendarState_Destroy(CalendarState *self) {
     ConsObj_Free(&self->cells2410);
     self->cells23C4.vtable = vtbl_ConsObj;
     ConsObj_Free(&self->cells23C4);
-    self->msg.vtable = data_02174f6c;
+    self->msg.vtable = vtbl_ConsMsg;
     ConsMsg_Free(&self->msg);
     MenuState_DtorBody(self);
 }
@@ -214,7 +214,7 @@ void ReadingList_CollectNewspapers(ReadingList *self) {
     }
 }
 
-/* Array<u8, 12000> D0 (vtable data_02174f3c) */
+/* Array<u8, 12000> D0 (vtable vtbl_ArrayU8x12000) */
 // 0x02008b60
 void *ArrayU8x12000_DeletingDtor(void *self) {
     _ZdlPv(self);
@@ -272,7 +272,7 @@ u8 *ArrayU8x12000_Begin(ByteArray12000 *self) {
 /* HeapArray<u16> D1 (second copy) */
 // 0x02008bc8
 HeapArray<u16> *HeapArrayU16_Dtor2(HeapArray<u16> *self) {
-    *(void **)self = data_02175028;
+    *(void **)self = vtbl_HeapArrayU16;
     if (!self->Offset()) {
         _ZdaPv(self->data);
         self->count = 0;
@@ -287,10 +287,10 @@ BOOL _ZNK9HeapArrayItE6OffsetEv(const HeapArray<u16> *self) {
     return self->data == NULL;
 }
 
-/* D0 of the class with vtable data_02174f6c */
+/* D0 of the class with vtable vtbl_ConsMsg */
 // 0x02008c24
 void *ConsMsg_DeletingDtor(void *self) {
-    *(void **)self = data_02174f6c;
+    *(void **)self = vtbl_ConsMsg;
     ConsMsg_Free((ConsMsgObj *)self);
     _ZdlPv(self);
     return self;
@@ -299,7 +299,7 @@ void *ConsMsg_DeletingDtor(void *self) {
 /* HeapArray<u16> D1 */
 // 0x02008c4c
 HeapArray<u16> *HeapArrayU16_Dtor(HeapArray<u16> *self) {
-    *(void **)self = data_02175028;
+    *(void **)self = vtbl_HeapArrayU16;
     if (!self->Offset()) {
         _ZdaPv(self->data);
         self->count = 0;
@@ -341,7 +341,7 @@ int _ZNK9HeapArrayItE4SizeEv(const HeapArray<u16> *self) {
 /* HeapArray<u16> D0 */
 // 0x02008ccc
 HeapArray<u16> *HeapArrayU16_DeletingDtor(HeapArray<u16> *self) {
-    *(void **)self = data_02175028;
+    *(void **)self = vtbl_HeapArrayU16;
     if (!self->Offset()) {
         _ZdaPv(self->data);
         self->count = 0;
@@ -385,7 +385,7 @@ static inline int CalToday() {
 // 0x02008d2c
 CalendarState *CalendarState_Construct(CalendarState *self, StateMachine *owner) {
     MenuState_Construct(self, owner, 0x6c, 1);
-    self->vtable = data_021752a8;
+    self->vtable = vtbl_CalendarState;
     ConsMsg_Init(&self->msg);
     ConsObj_Construct(&self->cells23C4);
     UI_BUTTON_CONSTRUCT(p, *(UiButton *)&self->button, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
@@ -427,15 +427,15 @@ CalendarState *CalendarState_Construct(CalendarState *self, StateMachine *owner)
         x--;
     }
     if (g_GameData->language == 2) {
-        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, data_0217540c, data_02175248[self->season], year);
+        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, s_Txt_CalendarState_Construct_FR, s_CalendarState_Construct_FR[self->season], year);
     } else if (g_GameData->language == 3) {
-        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, data_0217541c, data_02175238[self->season], year);
+        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, s_Txt_CalendarState_Construct_DE, s_CalendarState_Construct_DE[self->season], year);
     } else if (g_GameData->language == 4) {
-        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, data_02175428, data_02175228[self->season], year);
+        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, s_Txt_CalendarState_Construct_IT, s_CalendarState_Construct_IT[self->season], year);
     } else if (g_GameData->language == 5) {
-        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, data_02175434, data_02175258[self->season], year);
+        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, s_Txt_CalendarState_Construct_ES, s_CalendarState_Construct_ES[self->season], year);
     } else if (g_GameData->language == 1) {
-        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, data_02175440, data_02175268[self->season], year);
+        TextRenderer_Print(CAL_TEXT(self), &CAL_SCREEN(self), x, 1, s_Txt_CalendarState_Construct_EN, s_CalendarState_Construct_EN[self->season], year);
     }
     ConsObj_Load(&self->cells23C4, 0x12, 0x20, 4, 0);
     CellSprite_LoadCells(CAL_SPR(&self->button), &self->cells23C4, 2);

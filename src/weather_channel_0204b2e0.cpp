@@ -31,12 +31,12 @@ UI_GD_ASSERT_OFFSET(WeatherChannel, state, 0x1EB0);
 
 extern "C" {
 
-extern const u8 data_0214d0ac;
+extern const u8 s_WeatherChannel_Update_0;
 extern char vtbl_BottomWindow[];
 extern char vtbl_WindowModeMsg[];
 extern char vtbl_FieldStateBase[];
-extern const char *data_0218129c[];
-extern char data_021812f8[];
+extern const char *s_WeatherChannel_Update_1[];
+extern char vtbl_WeatherChannel[];
 extern GameData *g_GameData;
 void State_Dtor(void *self);
 
@@ -70,7 +70,7 @@ FieldStateBaseView *CookResult_DeletingDtor(FieldStateBaseView *self) {
 // 0x0204b3c0
 WeatherChannel *WeatherChannel_Construct(WeatherChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x34, 1, 0);
-    self->vtable = data_021812f8;
+    self->vtable = vtbl_WeatherChannel;
     ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     ConsObj_Construct(&self->res1E74);
@@ -123,11 +123,11 @@ BOOL WeatherChannel_Update(WeatherChannel *self, int arg) {
         int hour = clock->GetTime() / 1500 % 24;
         const char *text;
         if (hour < 12) {
-            text = data_0218129c[g_GameData->language * 3 - 3];
+            text = s_WeatherChannel_Update_1[g_GameData->language * 3 - 3];
         } else if (hour < 19) {
-            text = data_0218129c[g_GameData->language * 3 - 2];
+            text = s_WeatherChannel_Update_1[g_GameData->language * 3 - 2];
         } else {
-            text = data_0218129c[g_GameData->language * 3 - 1];
+            text = s_WeatherChannel_Update_1[g_GameData->language * 3 - 1];
         }
         TextSlot_Set(0, text);
         WeatherChannel_ShowText(self, 0);
@@ -165,7 +165,7 @@ BOOL WeatherChannel_Update(WeatherChannel *self, int arg) {
             index = (((int)season >> 1) * 3 + 0x2f) + Rand_UpTo(2);
             break;
         }
-        SpriteAnim_Play(self->obj1E44.unk14, data_0214d0ac, 0);
+        SpriteAnim_Play(self->obj1E44.unk14, s_WeatherChannel_Update_0, 0);
         WeatherChannel_ShowText(self, index);
         self->state++;
         return FALSE;

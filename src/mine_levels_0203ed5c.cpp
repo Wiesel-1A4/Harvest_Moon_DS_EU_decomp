@@ -6,28 +6,28 @@
 
 extern "C" {
 
-extern char data_0217e26c[];
-extern char data_0217e2ac[];
-extern char data_0217e2c0[];
-extern char data_0217e2cc[];
-extern char data_0217e2dc[];
-extern char data_0217e2f0[];
-extern char data_0217e2fc[];
-extern char data_0217e30c[];
-extern char data_0217e31c[];
-extern char data_0217e330[];
-extern char data_0217e340[];
-extern char data_0217e350[];
-extern char data_0217e360[];
-extern char data_0217e370[];
-extern char data_0217e37c[];
-extern char data_0217e388[];
-extern char data_0217e394[];
-extern char data_0217e3a4[];
-extern char data_0217e3b8[];
-extern char data_0217e3c0[];
-extern char data_0217e3d0[];
-extern char data_0217e3e0[];
+extern char vtbl_MineLevelsMenu[];
+extern char s_Txt_MineLevelsMenu_DrawTitle_FR[];
+extern char s_Txt_MineLevelsMenu_DrawTitle_DE[];
+extern char s_Txt_MineLevelsMenu_DrawTitle_IT[];
+extern char s_Txt_MineLevelsMenu_DrawTitle_ES[];
+extern char s_Txt_MineLevelsMenu_DrawTitle_EN[];
+extern char s_Txt_MineLevelsMenu_BuildLines_EN[];
+extern char s_Txt_MineLevelsMenu_BuildLines_FR[];
+extern char s_Txt_MineLevelsMenu_BuildLines_DE[];
+extern char s_Txt_MineLevelsMenu_BuildLines_IT[];
+extern char s_Txt_MineLevelsMenu_BuildLines_ES[];
+extern char s_Txt_MineLevelsMenu_BuildLines_1_EN[];
+extern char s_Txt_MineLevelsMenu_BuildLines_1_FR[];
+extern char s_Txt_MineLevelsMenu_BuildLines_1_DE[];
+extern char s_Txt_MineLevelsMenu_BuildLines_1_IT[];
+extern char s_Txt_MineLevelsMenu_BuildLines_1_ES[];
+extern char s_Txt_MineLevelsMenu_BuildLines_2_EN[];
+extern char s_Txt_MineLevelsMenu_BuildLines_2_FR[];
+extern char s_Txt_MineLevelsMenu_BuildLines_2_DE[];
+extern char s_Txt_MineLevelsMenu_BuildLines_2_IT[];
+extern char s_Txt_MineLevelsMenu_BuildLines_2_ES[];
+extern char s_Fmt_MineLevelsMenu_BuildLines_DE[];
 extern GameData *g_GameData;
 void MineLevelsMenu_BuildLines(TextListMenu *self);
 void MineLevelsMenu_AddAchievement(TextListMenu *self, int x, int y, int i);
@@ -48,7 +48,7 @@ TextListMenu *MineItemsMenu_DeletingDtor(TextListMenu *self) {
 // 0x0203ed8c
 TextListMenu *MineLevelsMenu_Construct(TextListMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, FALSE);
-    self->vtable = data_0217e26c;
+    self->vtable = vtbl_MineLevelsMenu;
     return self;
 }
 
@@ -80,15 +80,15 @@ void MineLevelsMenu_InitCommands(TextListMenu *self) {
 // 0x0203eea4
 void MineLevelsMenu_DrawTitle(TextListMenu *self) {
     if (g_GameData->language == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217e2ac);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_MineLevelsMenu_DrawTitle_FR);
     } else if (g_GameData->language == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217e2c0);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_MineLevelsMenu_DrawTitle_DE);
     } else if (g_GameData->language == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217e2cc);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_MineLevelsMenu_DrawTitle_IT);
     } else if (g_GameData->language == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217e2dc);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_MineLevelsMenu_DrawTitle_ES);
     } else if (g_GameData->language == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217e2f0);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_MineLevelsMenu_DrawTitle_EN);
     }
 }
 
@@ -110,43 +110,43 @@ void MineLevelsMenu_BuildLines(TextListMenu *self) {
     ListMenuBase_AddGraphicIcon(self, 0x30, 8, &self->icons[self->iconCount++], 0x18c, 0, 1);
     TextListMenu_AddListIcon(self, 0x30, 8, 0x18c, 0, 0, 0);
     if (g_GameData->language == 1) {
-        TextListMenu_AddLine(self, 3, y, data_0217e2fc);
+        TextListMenu_AddLine(self, 3, y, s_Txt_MineLevelsMenu_BuildLines_EN);
     } else if (g_GameData->language == 2) {
-        TextListMenu_AddLine(self, 3, y, data_0217e30c);
+        TextListMenu_AddLine(self, 3, y, s_Txt_MineLevelsMenu_BuildLines_FR);
     } else if (g_GameData->language == 3) {
-        TextListMenu_AddLine(self, 3, y, data_0217e31c);
+        TextListMenu_AddLine(self, 3, y, s_Txt_MineLevelsMenu_BuildLines_DE);
     } else if (g_GameData->language == 4) {
-        TextListMenu_AddLine(self, 3, y, data_0217e330);
+        TextListMenu_AddLine(self, 3, y, s_Txt_MineLevelsMenu_BuildLines_IT);
     } else if (g_GameData->language == 5) {
-        TextListMenu_AddLine(self, 3, y, data_0217e340);
+        TextListMenu_AddLine(self, 3, y, s_Txt_MineLevelsMenu_BuildLines_ES);
     }
     if (g_GameData->language == 1) {
-        TextListMenu_AddLine(self, 3, 2, data_0217e350, stone);
+        TextListMenu_AddLine(self, 3, 2, s_Txt_MineLevelsMenu_BuildLines_1_EN, stone);
     } else if (g_GameData->language == 2) {
-        TextListMenu_AddLine(self, 3, 2, data_0217e360, stone);
+        TextListMenu_AddLine(self, 3, 2, s_Txt_MineLevelsMenu_BuildLines_1_FR, stone);
     } else if (g_GameData->language == 3) {
-        TextListMenu_AddLine(self, 3, 2, data_0217e370, stone);
+        TextListMenu_AddLine(self, 3, 2, s_Txt_MineLevelsMenu_BuildLines_1_DE, stone);
     } else if (g_GameData->language == 4) {
-        TextListMenu_AddLine(self, 3, 2, data_0217e37c, stone);
+        TextListMenu_AddLine(self, 3, 2, s_Txt_MineLevelsMenu_BuildLines_1_IT, stone);
     } else if (g_GameData->language == 5) {
-        TextListMenu_AddLine(self, 3, 2, data_0217e388, stone);
+        TextListMenu_AddLine(self, 3, 2, s_Txt_MineLevelsMenu_BuildLines_1_ES, stone);
     }
     TextListMenu_AddListIcon(self, 0x30, 0x30, 0x2a, 1, 0, 0);
     if (g_GameData->language == 1) {
-        TextListMenu_AddLine(self, 3, 5, data_0217e394);
+        TextListMenu_AddLine(self, 3, 5, s_Txt_MineLevelsMenu_BuildLines_2_EN);
     } else if (g_GameData->language == 2) {
-        TextListMenu_AddLine(self, 3, 5, data_0217e3a4);
+        TextListMenu_AddLine(self, 3, 5, s_Txt_MineLevelsMenu_BuildLines_2_FR);
     } else if (g_GameData->language == 3) {
-        TextListMenu_AddLine(self, 3, 5, data_0217e3b8);
+        TextListMenu_AddLine(self, 3, 5, s_Txt_MineLevelsMenu_BuildLines_2_DE);
     } else if (g_GameData->language == 4) {
-        TextListMenu_AddLine(self, 3, 5, data_0217e3c0);
+        TextListMenu_AddLine(self, 3, 5, s_Txt_MineLevelsMenu_BuildLines_2_IT);
     } else if (g_GameData->language == 5) {
-        TextListMenu_AddLine(self, 3, 5, data_0217e3d0);
+        TextListMenu_AddLine(self, 3, 5, s_Txt_MineLevelsMenu_BuildLines_2_ES);
     }
     if (g_GameData->language == 3) {
-        TextListMenu_AddLine(self, 3, 7, data_0217e370, soil);
+        TextListMenu_AddLine(self, 3, 7, s_Txt_MineLevelsMenu_BuildLines_1_DE, soil);
     } else {
-        TextListMenu_AddLine(self, 3, 7, data_0217e3e0, soil);
+        TextListMenu_AddLine(self, 3, 7, s_Fmt_MineLevelsMenu_BuildLines_DE, soil);
     }
     y += 10;
     for (int i = 0; i < 4; i++, y += 4) {
@@ -180,49 +180,49 @@ void MineLevelsMenu_InitCommands(void);
 void MineLevelsMenu_DrawTitle(void);
 void MineLevelsMenu_Refresh(void);
 void ListMenuBase_Vfunc3C(void);
-extern char data_0217e3e8[];
-extern char data_0217e3f0[];
-extern char data_0217e3f8[];
-extern char data_0217e400[];
-extern char data_0217e408[];
-extern char data_0217e410[];
-extern char data_0217e418[];
-extern char data_0217e420[];
-extern char data_0217e42c[];
-extern char data_0217e434[];
-extern char data_0217e43c[];
-extern char data_0217e444[];
-extern char data_0217e450[];
-extern char data_0217e460[];
-extern char data_0217e468[];
-extern char data_0217e474[];
-extern char data_0217e47c[];
-extern char data_0217e488[];
-extern char data_0217e490[];
-extern char data_0217e498[];
+extern char s_MineLevelsMenu_BuildLines_0[];
+extern char s_MineLevelsMenu_BuildLines_1[];
+extern char s_MineLevelsMenu_BuildLines_2[];
+extern char s_MineLevelsMenu_BuildLines_3[];
+extern char s_Txt_MineLevelsMenu_BuildLines_0[];
+extern char s_Txt_MineLevelsMenu_BuildLines_1[];
+extern char s_Txt_MineLevelsMenu_BuildLines_2[];
+extern char s_Txt_MineLevelsMenu_BuildLines_3[];
+extern char s_Txt_MineLevelsMenu_BuildLines_4[];
+extern char s_Txt_MineLevelsMenu_BuildLines_5[];
+extern char s_Txt_MineLevelsMenu_BuildLines_6[];
+extern char s_Txt_MineLevelsMenu_BuildLines_7[];
+extern char s_Txt_MineLevelsMenu_BuildLines_8[];
+extern char s_Txt_MineLevelsMenu_BuildLines_9[];
+extern char s_Txt_MineLevelsMenu_BuildLines_10[];
+extern char s_Txt_MineLevelsMenu_BuildLines_11[];
+extern char s_Txt_MineLevelsMenu_BuildLines_12[];
+extern char s_Txt_MineLevelsMenu_BuildLines_13[];
+extern char s_Txt_MineLevelsMenu_BuildLines_14[];
+extern char s_Txt_MineLevelsMenu_BuildLines_15[];
 #pragma explicit_zero_data on
 void *data_0217e204[] = {
     (void *)0xffff0000, (void *)0x2, NULL,
-    (void *)0x4, (void *)data_0217e3e8, (void *)data_0217e3f0,
-    (void *)data_0217e3f8, (void *)data_0217e400,
+    (void *)0x4, (void *)s_MineLevelsMenu_BuildLines_0, (void *)s_MineLevelsMenu_BuildLines_1,
+    (void *)s_MineLevelsMenu_BuildLines_2, (void *)s_MineLevelsMenu_BuildLines_3,
 };
-void *data_0217e224[] = {
-    (void *)data_0217e408, (void *)data_0217e410, (void *)data_0217e418,
-    (void *)data_0217e420,
+void *s_MineLevelsMenu_AddAchievement_DE[] = {
+    (void *)s_Txt_MineLevelsMenu_BuildLines_0, (void *)s_Txt_MineLevelsMenu_BuildLines_1, (void *)s_Txt_MineLevelsMenu_BuildLines_2,
+    (void *)s_Txt_MineLevelsMenu_BuildLines_3,
 };
-void *data_0217e234[] = {
-    (void *)data_0217e42c, (void *)data_0217e434, (void *)data_0217e43c,
-    (void *)data_0217e444,
+void *s_MineLevelsMenu_AddAchievement_IT[] = {
+    (void *)s_Txt_MineLevelsMenu_BuildLines_4, (void *)s_Txt_MineLevelsMenu_BuildLines_5, (void *)s_Txt_MineLevelsMenu_BuildLines_6,
+    (void *)s_Txt_MineLevelsMenu_BuildLines_7,
 };
-void *data_0217e244[] = {
-    (void *)data_0217e450, (void *)data_0217e460, (void *)data_0217e468,
-    (void *)data_0217e474,
+void *s_MineLevelsMenu_AddAchievement_ES[] = {
+    (void *)s_Txt_MineLevelsMenu_BuildLines_8, (void *)s_Txt_MineLevelsMenu_BuildLines_9, (void *)s_Txt_MineLevelsMenu_BuildLines_10,
+    (void *)s_Txt_MineLevelsMenu_BuildLines_11,
 };
-void *data_0217e254[] = {
-    (void *)data_0217e47c, (void *)data_0217e488, (void *)data_0217e490,
-    (void *)data_0217e498, NULL, NULL,
+void *s_MineLevelsMenu_AddAchievement_EN[] = {
+    (void *)s_Txt_MineLevelsMenu_BuildLines_12, (void *)s_Txt_MineLevelsMenu_BuildLines_13, (void *)s_Txt_MineLevelsMenu_BuildLines_14,
+    (void *)s_Txt_MineLevelsMenu_BuildLines_15, NULL, NULL,
 };
-void *data_0217e26c[] = {
+void *vtbl_MineLevelsMenu[] = {
     (void *)MineLevelsMenu_Dtor, (void *)MineLevelsMenu_DeletingDtor, (void *)TextListMenu_Update,
     (void *)ListMenuBase_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -230,47 +230,47 @@ void *data_0217e26c[] = {
     (void *)MineLevelsMenu_InitCommands, (void *)MineLevelsMenu_DrawTitle, (void *)MineLevelsMenu_Refresh,
     (void *)ListMenuBase_Vfunc3C,
 };
-char data_0217e2ac[] = "Liste de la mine";
-char data_0217e2c0[] = "Minenliste";
-char data_0217e2cc[] = "Elenco miniera";
-char data_0217e2dc[] = "Lista de la mina";
-char data_0217e2f0[] = "Mine List";
-char data_0217e2fc[] = "Broken Stone";
-char data_0217e30c[] = "Pierre bris\xc2" "e";
-char data_0217e31c[] = "Geborstener Stein";
-char data_0217e330[] = "Pietra rotta";
-char data_0217e340[] = "Piedra partida";
-char data_0217e350[] = "%10d Piece(s)";
-char data_0217e360[] = "%10d pi\xc1" "ce(s)";
-char data_0217e370[] = "%10d mal";
-char data_0217e37c[] = "%10d unit\xbc";
-char data_0217e388[] = "%10d unid.";
-char data_0217e394[] = "Unearthed Soil";
-char data_0217e3a4[] = "Terre d'excavation ";
-char data_0217e3b8[] = "Aushub";
-char data_0217e3c0[] = "Zolle smosse:";
-char data_0217e3d0[] = "Tierra excavada";
-char data_0217e3e0[] = "%10d";
-char data_0217e3e8[] = "D\xc2" "but";
-char data_0217e3f0[] = "Moyen";
-char data_0217e3f8[] = "Elev\xc2";
-char data_0217e400[] = "Maximum";
-char data_0217e408[] = "Anfang";
-char data_0217e410[] = "Mitte";
-char data_0217e418[] = "Hoch";
-char data_0217e420[] = "H\xcc" "chstwert";
-char data_0217e42c[] = "Inizio";
-char data_0217e434[] = "Centro";
-char data_0217e43c[] = "Alto";
-char data_0217e444[] = "Altissimo";
-char data_0217e450[] = "principiante";
-char data_0217e460[] = "medio";
-char data_0217e468[] = "avanzado";
-char data_0217e474[] = "experto";
-char data_0217e47c[] = "Beginning";
-char data_0217e488[] = "Middle";
-char data_0217e490[] = "High";
-char data_0217e498[] = "Highest";
+char s_Txt_MineLevelsMenu_DrawTitle_FR[] = "Liste de la mine";
+char s_Txt_MineLevelsMenu_DrawTitle_DE[] = "Minenliste";
+char s_Txt_MineLevelsMenu_DrawTitle_IT[] = "Elenco miniera";
+char s_Txt_MineLevelsMenu_DrawTitle_ES[] = "Lista de la mina";
+char s_Txt_MineLevelsMenu_DrawTitle_EN[] = "Mine List";
+char s_Txt_MineLevelsMenu_BuildLines_EN[] = "Broken Stone";
+char s_Txt_MineLevelsMenu_BuildLines_FR[] = "Pierre bris\xc2" "e";
+char s_Txt_MineLevelsMenu_BuildLines_DE[] = "Geborstener Stein";
+char s_Txt_MineLevelsMenu_BuildLines_IT[] = "Pietra rotta";
+char s_Txt_MineLevelsMenu_BuildLines_ES[] = "Piedra partida";
+char s_Txt_MineLevelsMenu_BuildLines_1_EN[] = "%10d Piece(s)";
+char s_Txt_MineLevelsMenu_BuildLines_1_FR[] = "%10d pi\xc1" "ce(s)";
+char s_Txt_MineLevelsMenu_BuildLines_1_DE[] = "%10d mal";
+char s_Txt_MineLevelsMenu_BuildLines_1_IT[] = "%10d unit\xbc";
+char s_Txt_MineLevelsMenu_BuildLines_1_ES[] = "%10d unid.";
+char s_Txt_MineLevelsMenu_BuildLines_2_EN[] = "Unearthed Soil";
+char s_Txt_MineLevelsMenu_BuildLines_2_FR[] = "Terre d'excavation ";
+char s_Txt_MineLevelsMenu_BuildLines_2_DE[] = "Aushub";
+char s_Txt_MineLevelsMenu_BuildLines_2_IT[] = "Zolle smosse:";
+char s_Txt_MineLevelsMenu_BuildLines_2_ES[] = "Tierra excavada";
+char s_Fmt_MineLevelsMenu_BuildLines_DE[] = "%10d";
+char s_MineLevelsMenu_BuildLines_0[] = "D\xc2" "but";
+char s_MineLevelsMenu_BuildLines_1[] = "Moyen";
+char s_MineLevelsMenu_BuildLines_2[] = "Elev\xc2";
+char s_MineLevelsMenu_BuildLines_3[] = "Maximum";
+char s_Txt_MineLevelsMenu_BuildLines_0[] = "Anfang";
+char s_Txt_MineLevelsMenu_BuildLines_1[] = "Mitte";
+char s_Txt_MineLevelsMenu_BuildLines_2[] = "Hoch";
+char s_Txt_MineLevelsMenu_BuildLines_3[] = "H\xcc" "chstwert";
+char s_Txt_MineLevelsMenu_BuildLines_4[] = "Inizio";
+char s_Txt_MineLevelsMenu_BuildLines_5[] = "Centro";
+char s_Txt_MineLevelsMenu_BuildLines_6[] = "Alto";
+char s_Txt_MineLevelsMenu_BuildLines_7[] = "Altissimo";
+char s_Txt_MineLevelsMenu_BuildLines_8[] = "principiante";
+char s_Txt_MineLevelsMenu_BuildLines_9[] = "medio";
+char s_Txt_MineLevelsMenu_BuildLines_10[] = "avanzado";
+char s_Txt_MineLevelsMenu_BuildLines_11[] = "experto";
+char s_Txt_MineLevelsMenu_BuildLines_12[] = "Beginning";
+char s_Txt_MineLevelsMenu_BuildLines_13[] = "Middle";
+char s_Txt_MineLevelsMenu_BuildLines_14[] = "High";
+char s_Txt_MineLevelsMenu_BuildLines_15[] = "Highest";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

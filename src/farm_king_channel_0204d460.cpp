@@ -3,31 +3,31 @@
 
 extern "C" {
 
-extern char data_021815c0[];
-extern char data_02181634[];
-extern char data_0218161c[];
-extern char data_0218164c[];
-extern char data_02181664[];
-extern char data_0218167c[];
+extern char vtbl_FarmKingChannel[];
+extern char s_Txt_FarmKingChannel_Construct_DE[];
+extern char s_Txt_FarmKingChannel_Construct_FR[];
+extern char s_Txt_FarmKingChannel_Construct_IT[];
+extern char s_Txt_FarmKingChannel_Construct_ES[];
+extern char s_Txt_FarmKingChannel_Construct_EN[];
 extern GameData *g_GameData;
 
 // 0x0204d460
 FarmKingChannel *FarmKingChannel_Construct(FarmKingChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x37, 4, 0);
-    self->vtable = data_021815c0;
+    self->vtable = vtbl_FarmKingChannel;
     ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     ConsMsg_Init(&self->text1E78);
     if (g_GameData->language == 2) {
-        StateMachine_PostText(owner, data_0218161c, 2, 1, 1);
+        StateMachine_PostText(owner, s_Txt_FarmKingChannel_Construct_FR, 2, 1, 1);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(owner, data_02181634, 2, 1, 1);
+        StateMachine_PostText(owner, s_Txt_FarmKingChannel_Construct_DE, 2, 1, 1);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(owner, data_0218164c, 2, 1, 1);
+        StateMachine_PostText(owner, s_Txt_FarmKingChannel_Construct_IT, 2, 1, 1);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(owner, data_02181664, 2, 1, 1);
+        StateMachine_PostText(owner, s_Txt_FarmKingChannel_Construct_ES, 2, 1, 1);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(owner, data_0218167c, 2, 1, 1);
+        StateMachine_PostText(owner, s_Txt_FarmKingChannel_Construct_EN, 2, 1, 1);
     }
     ConsMsg_LoadBlock(&self->text1E78, 3, 3);
     ConsObj_LoadSub(&self->res1E38, 0x17, 4, self->res1DF8.tileSlot + self->res1DF8.tileBlocks, 4);
@@ -84,7 +84,7 @@ void ConsObj_DeletingDtor(void);
 u32 data_021815a8[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_021815c0[] = {
+void *vtbl_FarmKingChannel[] = {
     (void *)FarmKingChannel_Dtor, (void *)FarmKingChannel_DeletingDtor, (void *)FarmKingChannel_Update,
     (void *)FarmKingChannel_Draw, (void *)State_DefaultDrawMain, (void *)FarmKingChannel_Load,
     (void *)FarmKingChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
@@ -94,19 +94,19 @@ void *data_021815c0[] = {
     (void *)ConsMsg_DeletingDtor, NULL, NULL,
     (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
 };
-u32 data_0218161c[] = {
+u32 s_Txt_FarmKingChannel_Construct_FR[] = {
     0x20654c22, 0x20696f72, 0x6c206564, 0x65662061, 0x22656d72, 0x00000005,
 };
-u32 data_02181634[] = {
+u32 s_Txt_FarmKingChannel_Construct_DE[] = {
     0x6ecc4b22, 0x64206769, 0x42207365, 0x72657561, 0x666f686e, 0x00052273,
 };
-u32 data_0218164c[] = {
+u32 s_Txt_FarmKingChannel_Construct_IT[] = {
     0x206c4922, 0x64206572, 0x616c6c65, 0x74616620, 0x69726f74, 0x00052261,
 };
-u32 data_02181664[] = {
+u32 s_Txt_FarmKingChannel_Construct_ES[] = {
     0x206c4522, 0x20796572, 0x6c206564, 0x72672061, 0x616a6e61, 0x00000522,
 };
-u32 data_0218167c[] = {
+u32 s_Txt_FarmKingChannel_Construct_EN[] = {
     0x65685422, 0x72614620, 0x694b206d, 0x0522676e, 0x00000000,
 };
 #pragma explicit_zero_data reset

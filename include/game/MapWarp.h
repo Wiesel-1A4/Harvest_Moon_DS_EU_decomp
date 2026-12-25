@@ -4,7 +4,7 @@
 #include "types.h"
 
 /*
- * Warp table data_0219d740 (src/map_warp_020eacfc.cpp): u16 byte offsets per map (0x48 maps + end),
+ * Warp table s_MapWarps (src/map_warp_020eacfc.cpp): u16 byte offsets per map (0x48 maps + end),
  * followed by the 12-byte warp records of every map. A warp is a trigger rectangle in 8x8 tiles;
  * Warp_Find(map, x, y, &index) finds the warp under a position (fx 8.8 pixels),
  * Warp_GetArrivalPos computes the arrival position on the destination map.

@@ -66,16 +66,16 @@ typedef void (*SconHook)(void *arg);
 
 extern "C" {
 
-extern const u8 data_021558f8[];
-extern const char *const data_0218b420[];
-extern const char data_0218b454[];
-extern const char data_0218b46c[];
+extern const u8 s_Txt_SconMap_Init_0[];
+extern const char *const s_SconMap_LoadStrip_0[];
+extern const char s_Path_SconMap_Init_EN[];
+extern const char s_Path_SconMap_Init_1_EN[];
 extern GameData *g_GameData;
 extern SconMap g_SconMap;
 extern SconMapStrip g_SconMapStrips[3];  /* = g_SconMap.strips (SconMap_IsBusy and asm) */
-extern SconHook data_022bc134;
-extern SconHook data_022bc138;
-extern SconHook data_022bc13c;
+extern SconHook g_SconMap_Init_0;
+extern SconHook g_SconMap_Init_1;
+extern SconHook g_SconMap_Init_2;
 SconAnimal *AnimalRef_Init(SconAnimal *self, int id);
 SconAnimal *AnimalRef_Destroy(SconAnimal *self);
 int AnimalRef_GetKind(SconAnimal *self);
@@ -291,7 +291,7 @@ void SconMap_Init(void) {
         g_SconMapStrips[i].flags = 0;
         g_SconMapStrips[i].winLeft = 0;
         g_SconMapStrips[i].winRight = 0x100;
-        g_SconMapStrips[i].y = data_021558f8[i];
+        g_SconMapStrips[i].y = s_Txt_SconMap_Init_0[i];
         g_SconMapStrips[i].top = g_SconMapStrips[i].y + 0xf;
         g_SconMapStrips[i].bottom = g_SconMapStrips[i].top + 2;
     }
@@ -307,9 +307,9 @@ void SconMap_Init(void) {
     {
         FileStreamObj file;
         if (g_GameData->language == 1) {
-            file.Open(data_0218b454);
+            file.Open(s_Path_SconMap_Init_EN);
         } else {
-            file.Open(data_0218b46c);
+            file.Open(s_Path_SconMap_Init_1_EN);
         }
         Map_SeekRecord(&file, 1);
         file.Read(sizeof(hdr), hdr);
@@ -333,7 +333,7 @@ void SconMap_Init(void) {
         g_SconMap.brightTarget = -0x800;
         g_SconMap.oldIrq = OS_GetIrqFunction(4);
         OS_SetIrqFunction(4, SconMap_VCountIrq);
-        u8 line = data_021558f8[0] - 1;
+        u8 line = s_Txt_SconMap_Init_0[0] - 1;
         GX_SetVCountEqVal(line);
         while (REG_VCOUNT <= line) {
         }
@@ -342,9 +342,9 @@ void SconMap_Init(void) {
         REG_DISPSTAT |= 0x20;
         g_SconMap.flags = 2;
         g_SconMap.dirty = 1;
-        data_022bc134 = SconMap_Update;
-        data_022bc138 = SconMap_VBlank;
-        data_022bc13c = FieldScene_NopHook;
+        g_SconMap_Init_0 = SconMap_Update;
+        g_SconMap_Init_1 = SconMap_VBlank;
+        g_SconMap_Init_2 = FieldScene_NopHook;
     }
 }
 
@@ -432,9 +432,9 @@ void SconMap_Shutdown(void) {
     if (sv::g_SconMap.oldIrq == NULL) {
         return;
     }
-    data_022bc134 = FieldScene_NopHook;
-    data_022bc138 = FieldScene_NopHook;
-    data_022bc13c = FieldScene_NopHook;
+    g_SconMap_Init_0 = FieldScene_NopHook;
+    g_SconMap_Init_1 = FieldScene_NopHook;
+    g_SconMap_Init_2 = FieldScene_NopHook;
     sv::g_SconMap.flags = 0;
     REG_DISPSTAT &= ~0x20;
     OS_DisableIrqMask(4);
@@ -459,7 +459,7 @@ void SconMap_LoadStrip(int index, int id, int flip, int scrollSpeed) {
     int sub = SconMap_GetPictureId(id);
     FileStreamObj file;
 
-    file.Open(data_0218b420[g_GameData->language - 1]);
+    file.Open(s_SconMap_LoadStrip_0[g_GameData->language - 1]);
     Map_SeekRecord(&file, sub + 2);
     file.Read(sizeof(hdr), hdr);
     u32 size = hdr[1] - hdr[0];

@@ -16,29 +16,29 @@ struct ConsGfxHeader {
 
 extern "C" {
 extern GameData *g_GameData;
-extern const char data_0217971c[];  /* "/console/cons_obj_E.bin" */
-extern const char data_02179734[];  /* "/console/cons_obj_F.bin" */
-extern const char data_0217974c[];  /* "/console/cons_obj_G.bin" */
-extern const char data_02179764[];  /* "/console/cons_obj_I.bin" */
-extern const char data_0217977c[];  /* "/console/cons_obj_S.bin" */
-extern const char data_02179794[];  /* "/console/cons_obj.bin" */
+extern const char s_Path_OpenConsObj_ES[];  /* "/console/cons_obj_E.bin" */
+extern const char s_Path_OpenConsObj_FR[];  /* "/console/cons_obj_F.bin" */
+extern const char s_Path_OpenConsObj_DE[];  /* "/console/cons_obj_G.bin" */
+extern const char s_Path_OpenConsObj_IT[];  /* "/console/cons_obj_I.bin" */
+extern const char s_Path_OpenConsObj_1_ES[];  /* "/console/cons_obj_S.bin" */
+extern const char s_Path_OpenConsObj_0[];  /* "/console/cons_obj.bin" */
 }
 
 /* Opens the cons_obj file of the current language (Japanese file for language 0). */
 static inline void OpenConsObj(FileStreamObj &file) {
     int lang = g_GameData->language;
     if (lang == 0) {
-        file.Open(data_02179794);
+        file.Open(s_Path_OpenConsObj_0);
     } else if (lang == 2) {
-        file.Open(data_02179734);
+        file.Open(s_Path_OpenConsObj_FR);
     } else if (lang == 3) {
-        file.Open(data_0217974c);
+        file.Open(s_Path_OpenConsObj_DE);
     } else if (lang == 4) {
-        file.Open(data_02179764);
+        file.Open(s_Path_OpenConsObj_IT);
     } else if (lang == 5) {
-        file.Open(data_0217977c);
+        file.Open(s_Path_OpenConsObj_1_ES);
     } else {
-        file.Open(data_0217971c);
+        file.Open(s_Path_OpenConsObj_ES);
     }
 }
 
@@ -113,11 +113,11 @@ void Map_ReadAt(FileObj *file, u32 offset, u32 size, void *dst);
 void Cells_ApplyTileOffset(void *cells, int tileSlot, int palSlot);
 void DC_FlushRange(const void *p, u32 size);
 void MIi_CpuCopy32(const void *src, void *dst, u32 size);
-extern const char data_021797ac[];
+extern const char s_Path_ConsObj_LoadFarmBuilding_0[];
 void ConsBg_Load(int index, void *tileDst, void *mapDst, int palSlot, u8 mainScreen);
 void ConsObj_LoadTiles(int index, void *tileDst, int palSlot, BOOL mainScreen);
-extern const char *data_021795dc[];
-extern const char *data_021795f0[];
+extern const char *s_ConsBg_Load_0[];
+extern const char *s_ConsObj_LoadTiles_0[];
 u8 *Pal_GetBg(u8 mainScreen);
 u8 *Pal_GetBgBase(u8 mainScreen);
 void Pal_MarkBgDirty(u8 mainScreen);
@@ -128,13 +128,13 @@ void Oam_SetDefaultAffine(OamAttr *oam);
 
 /*
  * BG3 frame characters (0x460 bytes each). The ROM takes the size from an end symbol at 0x021928CC that
- * is a different relocation target than data_021928cc (two literal-pool words): written as
- * `data_02192d2c - 0x460` (same address, no new symbol needed).
+ * is a different relocation target than s_TabTiles_FR (two literal-pool words): written as
+ * `s_TabPalette - 0x460` (same address, no new symbol needed).
  */
-extern char data_0219246c[];
-extern char data_021928cc[];  /* BG3 frame characters, language 2 */
-extern char data_02192d2c[];  /* frame palette (BG and OBJ) */
-extern char data_02192d6c[];  /* end of the palette */
+extern char s_TabTiles[];
+extern char s_TabTiles_FR[];  /* BG3 frame characters, language 2 */
+extern char s_TabPalette[];  /* frame palette (BG and OBJ) */
+extern char s_BuildPlacement_Construct_FR[];  /* end of the palette */
 void Pal_LoadBg(const void *src, u32 offset, u32 size, BOOL mainScreen);
 void Pal_LoadObj(const void *src, u32 offset, u32 size, BOOL mainScreen);
 void GXS_LoadBG3Char(const void *src, u32 offset, u32 size);
@@ -196,13 +196,13 @@ void SubScreen_InitDisplay(void) {
     CB_SETUP_BGS(0x04001000);
     MI_DmaFill32(3, (void *)0x06200000, 0, 0x20000);
     if (g_GameData->language == 2) {
-        GXS_LoadBG3Char(data_021928cc, 0, (data_02192d2c - 0x460) - data_0219246c);
+        GXS_LoadBG3Char(s_TabTiles_FR, 0, (s_TabPalette - 0x460) - s_TabTiles);
     } else {
-        GXS_LoadBG3Char(data_0219246c, 0, (data_02192d2c - 0x460) - data_0219246c);
+        GXS_LoadBG3Char(s_TabTiles, 0, (s_TabPalette - 0x460) - s_TabTiles);
     }
-    u32 size = data_02192d6c - data_02192d2c;
-    Pal_LoadBg(data_02192d2c, 0, size, FALSE);
-    Pal_LoadObj(data_02192d2c, 0, size, FALSE);
+    u32 size = s_BuildPlacement_Construct_FR - s_TabPalette;
+    Pal_LoadBg(s_TabPalette, 0, size, FALSE);
+    Pal_LoadObj(s_TabPalette, 0, size, FALSE);
 }
 
 /* Main screen: the same layout (BG and OBJ VRAM cleared, the BG offsets of DISPCNT reset). */
@@ -217,13 +217,13 @@ void MainScreen_InitDisplay(void) {
     DC_FlushRange((void *)0x06000000, 0x4000);
     MI_DmaFill32(3, (void *)0x06000000, 0, 0x4000);
     if (g_GameData->language == 2) {
-        GXS_LoadBG3Char(data_021928cc, 0, (data_02192d2c - 0x460) - data_0219246c);
+        GXS_LoadBG3Char(s_TabTiles_FR, 0, (s_TabPalette - 0x460) - s_TabTiles);
     } else {
-        GXS_LoadBG3Char(data_0219246c, 0, (data_02192d2c - 0x460) - data_0219246c);
+        GXS_LoadBG3Char(s_TabTiles, 0, (s_TabPalette - 0x460) - s_TabTiles);
     }
-    u32 size = data_02192d6c - data_02192d2c;
-    Pal_LoadBg(data_02192d2c, 0, size, TRUE);
-    Pal_LoadObj(data_02192d2c, 0, size, TRUE);
+    u32 size = s_BuildPlacement_Construct_FR - s_TabPalette;
+    Pal_LoadBg(s_TabPalette, 0, size, TRUE);
+    Pal_LoadObj(s_TabPalette, 0, size, TRUE);
 }
 /* Sets OBJ affine parameter groups 0 (identity) and 1 (scale 0x119A = 1.1) in an OAM buffer. */
 // 0x020258f4
@@ -264,7 +264,7 @@ void BgChar_LoadSolid(void (*load)(const void *src, u32 offset, u32 size), int s
 // 0x02025acc
 void ConsBg_Load(int index, void *tileDst, void *mapDst, int palSlot, u8 mainScreen) {
     FileStreamObj file;
-    file.Open(data_021795dc[g_GameData->language - 1]);
+    file.Open(s_ConsBg_Load_0[g_GameData->language - 1]);
     Map_SeekRecord(&file, index);
     ConsGfxHeader hdr;
     file.Read(sizeof(hdr), &hdr);
@@ -293,12 +293,12 @@ void ConsBg_Load(int index, void *tileDst, void *mapDst, int palSlot, u8 mainScr
 
 /*
  * Loads the palette (into OBJ palette slot `palSlot`) and the LZ-compressed tiles (to `tileDst`)
- * of entry `index` of the per-language cons_obj table data_021795f0.
+ * of entry `index` of the per-language cons_obj table s_ConsObj_LoadTiles_0.
  */
 // 0x02025c14
 void ConsObj_LoadTiles(int index, void *tileDst, int palSlot, BOOL mainScreen) {
     FileStreamObj file;
-    file.Open(data_021795f0[g_GameData->language - 1]);
+    file.Open(s_ConsObj_LoadTiles_0[g_GameData->language - 1]);
     Map_SeekRecord(&file, index);
     u32 hdr[3];
     file.Read(sizeof(hdr), hdr);
@@ -411,7 +411,7 @@ void ConsObj_LoadFarmBuilding(ConsObj *self, int building, int variant, u16 tile
         break;
     }
     FileObj file;
-    file.Open(data_021797ac);
+    file.Open(s_Path_ConsObj_LoadFarmBuilding_0);
     u32 buf[4];
     FileObj_Seek(&file, entry * 4, 0);
     file.Read(4, &buf[0]);

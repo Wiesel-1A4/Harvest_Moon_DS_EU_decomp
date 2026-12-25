@@ -8,7 +8,7 @@
 
 extern "C" {
 
-u8 data_021bf910[2];  /* [0] = result of the last update, [1] = the one before */
+u8 g_TalkScreenSub_Update_0[2];  /* [0] = result of the last update, [1] = the one before */
 extern char g_SubOamBuffer[];
 int TalkState_Update(TalkState *self, int arg);
 void TalkState_DrawMain(TalkState *self, int arg);
@@ -22,9 +22,9 @@ void GXS_LoadBG0Scr(const void *src, u32 offset, u32 size);
 /* Update: returns 1 while the window was busy in this or the previous frame. */
 // 0x020180a0
 int TalkScreenSub_Update(TalkScreenState *self, int arg) {
-    data_021bf910[1] = data_021bf910[0];
-    data_021bf910[0] = TalkState_Update(self, arg);
-    if (data_021bf910[1] == 1 || data_021bf910[0] == 1) {
+    g_TalkScreenSub_Update_0[1] = g_TalkScreenSub_Update_0[0];
+    g_TalkScreenSub_Update_0[0] = TalkState_Update(self, arg);
+    if (g_TalkScreenSub_Update_0[1] == 1 || g_TalkScreenSub_Update_0[0] == 1) {
         return 1;
     }
     Fade_IsActive(0);

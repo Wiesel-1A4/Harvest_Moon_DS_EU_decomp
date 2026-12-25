@@ -44,42 +44,42 @@ void *FieldScene_GetEntity(GameScene *scene, int which);
 void Entity_SetDir(void *obj, int a1);
 void __cxa_vec_cleanup(void *arr, u32 n, u32 size, void (*dtor)(void *));
 
-extern WindowMode4Data data_0214d66c;
-extern WindowMode3Data data_0214d6e4;
-extern WindowMode3Data data_0214d704;
+extern WindowMode4Data s_CT_PostMenuC_0;
+extern WindowMode3Data s_CT_PostMenuC_1;
+extern WindowMode3Data s_CT_PostMenuC_2;
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char vtbl_StateMsg[];
 extern const u32 g_VramFreeOffset;
-extern const char *data_021828ec[];
-extern const char *data_021828f8[];
-extern const char *data_0218290c[];
-extern const char *data_02182920[];
-extern const char *data_02182934[];
-extern const char *data_02182948[];
-extern const char *data_0218295c[];
-extern const char *data_02182970[];
-extern const char *data_02182984[];
-extern const char *data_02182998[];
-extern const char *data_021829ac[];
-extern char data_021829f0[];
-extern char data_02183174[];
-extern char data_0218317c[];
-extern char data_02183180[];
-extern char data_02183188[];
-extern char data_0218319c[];
-extern char data_021831b0[];
-extern char data_021831b8[];
-extern char data_021831d0[];
-extern char data_021831f0[];
-extern char data_021831f8[];
-extern char data_02183210[];
-extern char data_0218322c[];
-extern char data_02183238[];
-extern char data_02183244[];
-extern char data_02183258[];
-extern char data_02183260[];
-extern char data_02183280[];
+extern const char *s_CardTable_Construct_0[];
+extern const char *s_CT_PostMenuC_3[];
+extern const char *s_CT_PostMenuC_4[];
+extern const char *s_CardTable_Update_0[];
+extern const char *s_CardTable_Update_1[];
+extern const char *s_CT_PostMenuC_5[];
+extern const char *s_CardTable_Construct_1[];
+extern const char *s_CardTable_Update_2[];
+extern const char *s_CardTable_Update_3[];
+extern const char *s_CardTable_Update_4[];
+extern const char *s_CT_PostMenuC_6[];
+extern char vtbl_CardTable[];
+extern char s_Fmt_CardTable_Construct_0[];
+extern char s_Fmt_CardTable_Construct_1[];
+extern char s_Txt_CardTable_Update_0[];
+extern char s_Txt_CardTable_Update_1[];
+extern char s_Txt_CardTable_Update_2[];
+extern char s_Txt_CardTable_Update_3[];
+extern char s_Txt_CardTable_Update_4[];
+extern char s_Txt_CardTable_Update_5[];
+extern char s_Txt_CardTable_Update_6[];
+extern char s_Txt_CardTable_Update_7[];
+extern char s_Txt_CardTable_Update_8[];
+extern char s_Txt_CardTable_Update_9[];
+extern char s_Txt_CardTable_Update_10[];
+extern char s_Txt_CardTable_Update_11[];
+extern char s_Txt_CardTable_Update_12[];
+extern char s_Txt_CardTable_Update_13[];
+extern char s_Txt_CardTable_Update_14[];
 extern GameData *g_GameData;
 extern u8 g_TouchFlags;
 extern u16 g_KeysPressed;
@@ -205,7 +205,7 @@ CardTable *CardTable_Construct(CardTable *self, StateMachine *owner, int id, int
     u32 chr;
 
     CardScreenBase_Construct(self, owner, id, 3);
-    self->vtable = data_021829f0;
+    self->vtable = vtbl_CardTable;
     self->nextState = id;
     self->closing = 0;
     TextWindow_Construct(&self->window, 1);
@@ -241,16 +241,16 @@ CardTable *CardTable_Construct(CardTable *self, StateMachine *owner, int id, int
     TextRenderer_SetArea1Chr(&self->text, chr);
     TextRenderer_UseArea0(&self->text);
     self->medalsChr = self->text.chr;
-    TextRenderer_PrintAt(&self->text, self->medalsChr, &self->base[0x1DA4 - 0xC], 0x12, 1, data_02183174,
+    TextRenderer_PrintAt(&self->text, self->medalsChr, &self->base[0x1DA4 - 0xC], 0x12, 1, s_Fmt_CardTable_Construct_0,
                          GetMedals());
     TextRenderer_DrawFrameBox(&self->text, &self->base[0x1DA4 - 0xC], 0, 0x14, 0x20, 4);
     CardTable_DrawTitleTiles(self, 1, 0x15);
     self->winningsChr = self->text.chr + 100;
-    TextRenderer_PrintAt(&self->text, self->winningsChr, &self->base[0x1DA4 - 0xC], 0x12, 0x15, data_02183174, 0);
+    TextRenderer_PrintAt(&self->text, self->winningsChr, &self->base[0x1DA4 - 0xC], 0x12, 0x15, s_Fmt_CardTable_Construct_0, 0);
     TextRenderer_UseArea1(&self->text);
-    TextRenderer_Print(&self->text, &self->window, 5, 2, data_021828ec[variant]);
-    TextRenderer_Print(&self->text, &self->window, 0xd, 7, data_0218295c[g_GameData->language - 1]);
-    TextRenderer_Print(&self->text, &self->window, 0x14, 0xc, data_0218317c, EntityName_Get(1));
+    TextRenderer_Print(&self->text, &self->window, 5, 2, s_CardTable_Construct_0[variant]);
+    TextRenderer_Print(&self->text, &self->window, 0xd, 7, s_CardTable_Construct_1[g_GameData->language - 1]);
+    TextRenderer_Print(&self->text, &self->window, 0x14, 0xc, s_Fmt_CardTable_Construct_1, EntityName_Get(1));
 
     ConsObj_Load(&self->cells30AC, 0x2e, 0x20, 4, 1);
     CellSprite_LoadCells(Drawable(&self->arr30B8[0]), &self->cells30AC, 0);
@@ -557,21 +557,21 @@ inline int CT_PostMenuC(StateMachine *sm, const WindowMode3Data &tmpl, u32 t1, u
 #define LANG() (g_GameData->language)
 
 #define MENU_TBL3(self)                                                                        \
-    CT_PostMenu3((self)->owner, data_0214d6e4, data_0218290c[LANG() - 1],                      \
-                 data_02182948[LANG() - 1], data_021828f8[LANG() - 1])
+    CT_PostMenu3((self)->owner, s_CT_PostMenuC_1, s_CT_PostMenuC_4[LANG() - 1],                      \
+                 s_CT_PostMenuC_5[LANG() - 1], s_CT_PostMenuC_3[LANG() - 1])
 #define MENU_TBL2(self) \
-    CT_PostMenu2((self)->owner, data_0214d704, data_02182948[LANG() - 1], data_021828f8[LANG() - 1])
+    CT_PostMenu2((self)->owner, s_CT_PostMenuC_2, s_CT_PostMenuC_5[LANG() - 1], s_CT_PostMenuC_3[LANG() - 1])
 #define MENU_LANG(self, a, b, c)                                                               \
     do {                                                                                       \
         u32 c_ = (u32)(c);                                                                     \
         u32 a_ = (u32)(a);                                                                     \
         u32 b_ = (u32)(b);                                                                     \
-        CT_PostMenuC((self)->owner, data_0214d6e4, a_, b_, c_);                                \
+        CT_PostMenuC((self)->owner, s_CT_PostMenuC_1, a_, b_, c_);                                \
     } while (0)
-/* Message 10 (bet menu), texts data_021829ac[lang * 3 - 3 .. - 1] ([GD] index form). */
+/* Message 10 (bet menu), texts s_CT_PostMenuC_6[lang * 3 - 3 .. - 1] ([GD] index form). */
 #define MENU_BET(self)                                                                         \
-    StateMachine_PostMenu4((self)->owner, data_0214d66c, data_021829ac[LANG() * 3 - 3],        \
-                           data_021829ac[LANG() * 3 - 2], data_021829ac[LANG() * 3 - 1], 0)
+    StateMachine_PostMenu4((self)->owner, s_CT_PostMenuC_0, s_CT_PostMenuC_6[LANG() * 3 - 3],        \
+                           s_CT_PostMenuC_6[LANG() * 3 - 2], s_CT_PostMenuC_6[LANG() * 3 - 1], 0)
 
 /* Result of the two sub-games (0 = still running). */
 static inline s8 Result2B78(CardTable *self) {
@@ -582,13 +582,13 @@ static inline s8 Result29C4(CardTable *self) {
     return *((s8 *)&self->pick + 0x1A4);
 }
 
-/* Bottom-screen counters: winnings (row 0x15) and medals (row 1), format data_02183174. */
+/* Bottom-screen counters: winnings (row 0x15) and medals (row 1), format s_Fmt_CardTable_Construct_0. */
 #define DRAW_WINNINGS(self) \
     TextRenderer_PrintAt(&(self)->text, (self)->winningsChr, &(self)->base[0x1DA4 - 0xC], 0x12, 0x15, \
-                  data_02183174, (self)->winnings)
+                  s_Fmt_CardTable_Construct_0, (self)->winnings)
 #define DRAW_MEDALS(self) \
     TextRenderer_PrintAt(&(self)->text, (self)->medalsChr, &(self)->base[0x1DA4 - 0xC], 0x12, 1, \
-                  data_02183174, (self)->medals)
+                  s_Fmt_CardTable_Construct_0, (self)->medals)
 
 /* Calls of asm functions of this file that are still declared `void f(void)`. */
 
@@ -631,7 +631,7 @@ int CardTable_Update(CardTable *self) {
                         DRAW_WINNINGS(self);
                     }
                 } else if (self->medals == 0) {
-                    StateMachine_Post(self->owner, 8, (u32)data_02182934[LANG() - 1], 0, 1, 1);
+                    StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_1[LANG() - 1], 0, 1, 1);
                     self->step = 4;
                     self->medals = 0;
                 } else {
@@ -661,7 +661,7 @@ int CardTable_Update(CardTable *self) {
                     }
                     DRAW_WINNINGS(self);
                 } else if (self->medals == 0) {
-                    StateMachine_Post(self->owner, 8, (u32)data_02182934[LANG() - 1], 0, 1, 1);
+                    StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_1[LANG() - 1], 0, 1, 1);
                     self->step = 4;
                     self->medals = 0;
                 } else {
@@ -679,15 +679,15 @@ int CardTable_Update(CardTable *self) {
             if (StateMachine_Post(self->owner, 2) == 0) {
                 self->step = 2;
                 if (LANG() == 1) {
-                    MENU_LANG(self, data_0218319c, data_02183188, data_02183180);
+                    MENU_LANG(self, s_Txt_CardTable_Update_2, s_Txt_CardTable_Update_1, s_Txt_CardTable_Update_0);
                 } else if (LANG() == 2) {
-                    MENU_LANG(self, data_021831d0, data_021831b8, data_021831b0);
+                    MENU_LANG(self, s_Txt_CardTable_Update_5, s_Txt_CardTable_Update_4, s_Txt_CardTable_Update_3);
                 } else if (LANG() == 3) {
-                    MENU_LANG(self, data_02183210, data_021831f8, data_021831f0);
+                    MENU_LANG(self, s_Txt_CardTable_Update_8, s_Txt_CardTable_Update_7, s_Txt_CardTable_Update_6);
                 } else if (LANG() == 4) {
-                    MENU_LANG(self, data_02183244, data_02183238, data_0218322c);
+                    MENU_LANG(self, s_Txt_CardTable_Update_11, s_Txt_CardTable_Update_10, s_Txt_CardTable_Update_9);
                 } else if (LANG() == 5) {
-                    MENU_LANG(self, data_02183280, data_02183260, data_02183258);
+                    MENU_LANG(self, s_Txt_CardTable_Update_14, s_Txt_CardTable_Update_13, s_Txt_CardTable_Update_12);
                 }
             } else if (StateMachine_Post(self->owner, 2) == 1) {
                 self->medals += self->winnings;
@@ -708,7 +708,7 @@ int CardTable_Update(CardTable *self) {
                 self->winnings = 0;
                 DRAW_MEDALS(self);
                 DRAW_WINNINGS(self);
-                StateMachine_Post(self->owner, 8, (u32)data_02182920[LANG() - 1], 0, 1, 1);
+                StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_0[LANG() - 1], 0, 1, 1);
                 self->step = 4;
             }
         } else if (self->step == 2) {
@@ -737,7 +737,7 @@ int CardTable_Update(CardTable *self) {
                 Fade_Start(6, 1, 0);
                 self->unk33CA = 1;
             } else {
-                StateMachine_Post(self->owner, 8, (u32)data_02182920[LANG() - 1], 0, 1, 1);
+                StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_0[LANG() - 1], 0, 1, 1);
                 self->step = 4;
             }
         } else if (self->step == 4) {
@@ -772,7 +772,7 @@ int CardTable_Update(CardTable *self) {
         }
     }
     if (g_KeysPressed & 2) {
-        StateMachine_Post(self->owner, 8, (u32)data_02182920[LANG() - 1], 0, 1, 1);
+        StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_0[LANG() - 1], 0, 1, 1);
         if (self->betState == 2) {
             self->medals += 10;
             self->winnings = 0;
@@ -782,12 +782,12 @@ int CardTable_Update(CardTable *self) {
         return 0;
     }
     if (self->medals < 10) {
-        StateMachine_Post(self->owner, 8, (u32)data_02182998[LANG() - 1], 0, 1, 1);
+        StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_4[LANG() - 1], 0, 1, 1);
         self->step = 4;
         self->unk33EC = 1;
         return 0;
     }
-    StateMachine_Post(self->owner, 8, (u32)data_02182970[LANG() - 1], 0, 1, 1);
+    StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_2[LANG() - 1], 0, 1, 1);
     if (((g_KeysPressed & 1) || (g_KeysPressed & 0x40) || (g_KeysPressed & 0x80) ||
          (g_KeysPressed & 0x20) || (g_KeysPressed & 0x10) || (g_TouchFlags & 8) ||
          (g_KeysPressed & 0x400) || (g_KeysPressed & 0x800) || (g_KeysPressed & 0x200) ||
@@ -803,7 +803,7 @@ int CardTable_Update(CardTable *self) {
             MENU_BET(self);
             self->betState = 1;
         } else {
-            StateMachine_Post(self->owner, 8, (u32)data_02182984[LANG() - 1], 0, 1, 1);
+            StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_3[LANG() - 1], 0, 1, 1);
             self->betState = 2;
         }
     }
@@ -824,7 +824,7 @@ void CardTable_DrawMain(CardTable *self) {
 
 }  // extern "C"
 
-/* Message 9 with two menu rows (template data_0214d704). */
+/* Message 9 with two menu rows (template s_CT_PostMenuC_2). */
 struct CardMenu2Msg {
     void *vtable;  /* 0x00: vtbl_StateMsg */
     int type;      /* 0x04: 9 */
@@ -852,13 +852,13 @@ static inline int CardTable_PostMenu2(StateMachine *sm, const WindowMode3Data &t
 
 #define CT_LANG() (g_GameData->language)
 
-/* Bottom-screen counters: winnings (row 0x15) and medals (row 1), format data_02183174. */
+/* Bottom-screen counters: winnings (row 0x15) and medals (row 1), format s_Fmt_CardTable_Construct_0. */
 #define CT_DRAW_WINNINGS(self) \
     TextRenderer_PrintAt(&(self)->text, (self)->winningsChr, &(self)->base[0x1DA4 - 0xC], 0x12, 0x15, \
-                         data_02183174, (self)->winnings)
+                         s_Fmt_CardTable_Construct_0, (self)->winnings)
 #define CT_DRAW_MEDALS(self) \
     TextRenderer_PrintAt(&(self)->text, (self)->medalsChr, &(self)->base[0x1DA4 - 0xC], 0x12, 1, \
-                         data_02183174, (self)->medals)
+                         s_Fmt_CardTable_Construct_0, (self)->medals)
 
 #define CT_CALL_02058c04(self) ((void (*)(CardTable *))CardMatch_OpponentChoose)(self)
 
@@ -952,23 +952,23 @@ void CardTable_Draw(CardTable *self) {
             CardScreen_ClearPicture(self);
             if (self->unk33ED == 0) {
                 if (self->medals == 0) {
-                    StateMachine_Post(self->owner, 8, (u32)data_02182934[CT_LANG() - 1], 0, 1, 1);
+                    StateMachine_Post(self->owner, 8, (u32)s_CardTable_Update_1[CT_LANG() - 1], 0, 1, 1);
                     self->step = 4;
                     self->medals = 0;
                 } else {
-                    CardTable_PostMenu2(self->owner, data_0214d704, data_02182948[CT_LANG() - 1],
-                                        data_021828f8[CT_LANG() - 1]);
+                    CardTable_PostMenu2(self->owner, s_CT_PostMenuC_2, s_CT_PostMenuC_5[CT_LANG() - 1],
+                                        s_CT_PostMenuC_3[CT_LANG() - 1]);
                     self->step = 3;
                 }
                 GameVar_Set(0x65, 1);
             } else if (self->unk33ED == 1) {
-                StateMachine_PostMenu(self->owner, data_0214d6e4, data_0218290c[CT_LANG() - 1],
-                                      data_02182948[CT_LANG() - 1], data_021828f8[CT_LANG() - 1]);
+                StateMachine_PostMenu(self->owner, s_CT_PostMenuC_1, s_CT_PostMenuC_4[CT_LANG() - 1],
+                                      s_CT_PostMenuC_5[CT_LANG() - 1], s_CT_PostMenuC_3[CT_LANG() - 1]);
                 self->step = 1;
                 GameVar_Set(0x65, 0);
             } else if (self->unk33ED == 2) {
-                CardTable_PostMenu2(self->owner, data_0214d704, data_02182948[CT_LANG() - 1],
-                                    data_021828f8[CT_LANG() - 1]);
+                CardTable_PostMenu2(self->owner, s_CT_PostMenuC_2, s_CT_PostMenuC_5[CT_LANG() - 1],
+                                    s_CT_PostMenuC_3[CT_LANG() - 1]);
                 self->step = 3;
                 GameVar_Set(0x65, 0);
             }

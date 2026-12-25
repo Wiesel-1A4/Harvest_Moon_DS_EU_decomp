@@ -1,7 +1,7 @@
 #include "game/UiScreen.h"
 #include "game/GameData.h"
 
-/* Screen 0x0204DC10 (vtable data_02181708). */
+/* Screen 0x0204DC10 (vtable vtbl_MusicChannel). */
 struct MusicChannel : StationProgram {
     ConsObj res1E38;  /* 0x1E38 */
     ButtonSpriteView obj1E44;  /* 0x1E44 */
@@ -17,13 +17,13 @@ extern "C" {
 void Sound_PlaySeq(int a0, int a1);
 void Fade_Start(int a0, int a1, int a2);
 extern GameData *g_GameData;
-extern char data_02181790[];
-extern char data_021817d4[];
-extern char data_02181804[];
-extern char data_02181830[];
-extern char data_0218186c[];
+extern char s_Txt_MusicChannel_Update_FR[];
+extern char s_Txt_MusicChannel_Update_DE[];
+extern char s_Txt_MusicChannel_Update_IT[];
+extern char s_Txt_MusicChannel_Update_ES[];
+extern char s_Txt_MusicChannel_Update_EN[];
 
-extern char data_02181708[];
+extern char vtbl_MusicChannel[];
 BOOL _Z12GetEventFlagj(int flag);
 int GameCounter_Get(int id);
 void GameCounter_Set(int id, u8 value);
@@ -51,7 +51,7 @@ extern "C" {
 // 0x0204dc10
 MusicChannel *MusicChannel_Construct(MusicChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x38, 5, 0);
-    self->vtable = data_02181708;
+    self->vtable = vtbl_MusicChannel;
     mcview::ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     mcview::ConsObj_Construct(&self->res1E74);
@@ -107,15 +107,15 @@ BOOL MusicChannel_Update(MusicChannel *self, int arg) {
     switch (self->state) {
     case 0:
         if (g_GameData->language == 2) {
-            StateMachine_PostText(self->owner, data_02181790, 2, 1, 0);
+            StateMachine_PostText(self->owner, s_Txt_MusicChannel_Update_FR, 2, 1, 0);
         } else if (g_GameData->language == 3) {
-            StateMachine_PostText(self->owner, data_021817d4, 2, 1, 0);
+            StateMachine_PostText(self->owner, s_Txt_MusicChannel_Update_DE, 2, 1, 0);
         } else if (g_GameData->language == 4) {
-            StateMachine_PostText(self->owner, data_02181804, 2, 1, 0);
+            StateMachine_PostText(self->owner, s_Txt_MusicChannel_Update_IT, 2, 1, 0);
         } else if (g_GameData->language == 5) {
-            StateMachine_PostText(self->owner, data_02181830, 2, 1, 0);
+            StateMachine_PostText(self->owner, s_Txt_MusicChannel_Update_ES, 2, 1, 0);
         } else if (g_GameData->language == 1) {
-            StateMachine_PostText(self->owner, data_0218186c, 2, 1, 0);
+            StateMachine_PostText(self->owner, s_Txt_MusicChannel_Update_EN, 2, 1, 0);
         }
         self->state++;
         return FALSE;

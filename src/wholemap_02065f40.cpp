@@ -16,21 +16,21 @@ extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
-extern char data_02174a7c[];
+extern char vtbl_ClosingFile[];
 extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
-extern const char *data_02185c40[];
-extern char data_02185d64[];
+extern const char *s_SpriteMapScreen_Init_0[];
+extern char vtbl_SpriteMapScreen[];
 extern char vtbl_ClockVar[];
-extern char data_0219246c[];
-extern char data_021928cc[];
-extern char data_02192d6c[];
-extern char data_0219336c[];
-extern u16 data_0219396c[];
+extern char s_TabTiles[];
+extern char s_TabTiles_FR[];
+extern char s_BuildPlacement_Construct_FR[];
+extern char s_WholeMap_Construct_1[];
+extern u16 s_WholeMap_Construct_2[];
 extern u8 g_ChosenMapCount;
 extern u8 g_ChosenMaps[];
 void SizeBase_Construct(void *self, int width, int height);
@@ -103,7 +103,7 @@ SpriteMapScreen *SpriteMapScreen_Init(SpriteMapScreen *self, StateMachine *owner
     arg.unk0 = 1;
     arg.sub = TalkArgSub(0xa7, -1, 0xa7, -1, 0, 0, 0x29);
     TalkScreenSub_Construct(self, owner, 0x4f, &arg, 7);
-    self->vtable = data_02185d64;
+    self->vtable = vtbl_SpriteMapScreen;
     {
         U16Buf<768> *s = &self->screen2514;
         SizeBase_Construct(s, 0x20, 0x18);
@@ -148,7 +148,7 @@ SpriteMapScreen *SpriteMapScreen_Init(SpriteMapScreen *self, StateMachine *owner
     REG_DB_BG2CNT = (REG_DB_BG2CNT & 0x43) | 0x8 | 0x400;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 2;
     REG_DB_BG2CNT = (REG_DB_BG2CNT & ~3) | 1;
-    const char *path = data_02185c40[4];
+    const char *path = s_SpriteMapScreen_Init_0[4];
     FileObj f;
     f.Open(path);
     u8 *buf = (u8 *)_Znwm(0x66c0);
@@ -160,14 +160,14 @@ SpriteMapScreen *SpriteMapScreen_Init(SpriteMapScreen *self, StateMachine *owner
     Pal_LoadBg(buf + 0x6600, 0x80, 0xc0, 0);
     _ZdaPv(buf);
     if (g_GameData->language == 2) {
-        GX_LoadBG3Char(data_02192d6c - 0x4a0, 0, data_021928cc - data_0219246c);
+        GX_LoadBG3Char(s_BuildPlacement_Construct_FR - 0x4a0, 0, s_TabTiles_FR - s_TabTiles);
     } else {
-        GX_LoadBG3Char(data_0219246c, 0, data_021928cc - data_0219246c);
+        GX_LoadBG3Char(s_TabTiles, 0, s_TabTiles_FR - s_TabTiles);
     }
-    U16BUF_COPY(data_02192d6c, self->screen2514);
-    U16BUF_COPY(data_0219336c, self->screen2B24);
-    self->screen2B24.Buf()->At(self->screen2B24.width + 0x17) = data_0219396c[0];
-    self->screen2B24.Buf()->At(self->screen2B24.width + 0x1a) = data_0219396c[0];
+    U16BUF_COPY(s_BuildPlacement_Construct_FR, self->screen2514);
+    U16BUF_COPY(s_WholeMap_Construct_1, self->screen2B24);
+    self->screen2B24.Buf()->At(self->screen2B24.width + 0x17) = s_WholeMap_Construct_2[0];
+    self->screen2B24.Buf()->At(self->screen2B24.width + 0x1a) = s_WholeMap_Construct_2[0];
     ScreenBuf_Load(&self->screen2514, GXS_LoadBG1Scr, 0);
     ScreenBuf_Load(&self->screen2B24, GXS_LoadBG2Scr, 0);
     ConsObj_Load(&self->res31F4, 0x2b, 1, 1, 0);

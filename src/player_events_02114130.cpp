@@ -37,30 +37,30 @@ struct SpriteRefObj {
     SpriteRefData *Data() { return (SpriteRefData *)&dataVtable; }
 };
 
-/* data_02157b20: game variable per letter id 0x6D..0x75 (4 bytes each). */
+/* s_Letter_Receive_0: game variable per letter id 0x6D..0x75 (4 bytes each). */
 struct EventVarRef {
     u16 flag;  /* 0x0: game variable set to 1 */
     u16 unk2;  /* 0x2 */
 };
 
-/* data_02157b1e: per letter id 0x6D..0x75 the villager and the game variable (Letter_Receive). */
+/* s_LetterNpcEvents: per letter id 0x6D..0x75 the villager and the game variable (Letter_Receive). */
 struct EventNpc {
     u16 npc;   /* 0x0 */
-    u16 var;   /* 0x2: data_02157b20 */
+    u16 var;   /* 0x2: s_Letter_Receive_0 */
 };
 
 struct NpcRefVar;
 
 extern "C" {
 
-extern const u16 data_02157acc[];  /* the 14 marriage candidates */
-extern const Item data_02157ad8[];
-extern const u16 data_02157af4[];
-extern const u16 data_02157afe[];
-extern const u16 data_02157b14[];
-extern const EventNpc data_02157b1e[];
-extern const EventVarRef data_02157b20[];
-extern const u8 data_02157b44[];
+extern const u16 s_LetterCandidates[];  /* the 14 marriage candidates */
+extern const Item s_LetterMaterials[];
+extern const u16 s_Letter_CheckDaily_0[];
+extern const u16 s_Letter_CheckDaily_1[];
+extern const u16 s_Letter_CheckDaily_2[];
+extern const EventNpc s_LetterNpcEvents[];
+extern const EventVarRef s_Letter_Receive_0[];
+extern const u8 s_Letter_CheckDaily_3[];
 extern char vtbl_StateMsg[];
 extern char vtbl_DayStamp[];
 extern char vtbl_ClockVar[];
@@ -610,9 +610,9 @@ void Letter_CheckDaily(void *scene) {
                 break;
             }
             int v = GameVar_Get(0x88);
-            if (v > data_02157b44[id - 0x2d]) {
+            if (v > s_Letter_CheckDaily_3[id - 0x2d]) {
                 cond = TRUE;
-            } else if (v == data_02157b44[id - 0x2d]) {
+            } else if (v == s_Letter_CheckDaily_3[id - 0x2d]) {
                 if (today >= (u16)((stamp.Season() << 8) | (stamp.Day() + 1))) {
                     cond = TRUE;
                 }
@@ -629,7 +629,7 @@ void Letter_CheckDaily(void *scene) {
             break;
         case 0x4b:
             for (u32 k = 0; k < 14; k++) {
-                if (NpcAffection(data_02157acc[k]) >= 50000) {
+                if (NpcAffection(s_LetterCandidates[k]) >= 50000) {
                     cond = TRUE;
                     break;
                 }
@@ -727,7 +727,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x5c:
             if (!g_GameData->unk61EC[1].flag) {
                 Item item;
-                CopyItem(&item, &data_02157ad8[4]);
+                CopyItem(&item, &s_LetterMaterials[4]);
                 if (Inventory_CountItem(&item) >= 100) {
                     cond = TRUE;
                 }
@@ -736,7 +736,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x5d:
             if (!g_GameData->unk61EC[2].flag) {
                 Item item;
-                CopyItem(&item, &data_02157ad8[5]);
+                CopyItem(&item, &s_LetterMaterials[5]);
                 if (Inventory_CountItem(&item) >= 100) {
                     cond = TRUE;
                 }
@@ -745,7 +745,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x5e:
             if (!g_GameData->unk61EC[3].flag) {
                 Item item;
-                CopyItem(&item, &data_02157ad8[6]);
+                CopyItem(&item, &s_LetterMaterials[6]);
                 if (Inventory_CountItem(&item) >= 100) {
                     cond = TRUE;
                 }
@@ -883,7 +883,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x12e:
         case 0x12f:
         case 0x130:
-            cond = Shipment_IsItemComplete(data_02157af4[id - 0x12c]);
+            cond = Shipment_IsItemComplete(s_Letter_CheckDaily_0[id - 0x12c]);
             break;
         case 0x131:
         case 0x132:
@@ -903,7 +903,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x13e:
         case 0x13f:
         case 0x140:
-            cond = Shipment_AreItemsComplete(data_02157afe[id - 0x136]);
+            cond = Shipment_AreItemsComplete(s_Letter_CheckDaily_1[id - 0x136]);
             break;
         case 0x141:
         case 0x142:
@@ -927,7 +927,7 @@ void Letter_CheckDaily(void *scene) {
         case 0x152:
         case 0x153:
         case 0x154:
-            cond = Shipment_IsItemComplete(data_02157b14[id - 0x150]);
+            cond = Shipment_IsItemComplete(s_Letter_CheckDaily_2[id - 0x150]);
             break;
         case 0x155:
             cond = Shipment_IsEveryItemRecorded();
@@ -1281,7 +1281,7 @@ void Letter_CheckDaily(void *scene) {
 
     if (today == 0x30e && Letter_AreNineFlagsClear()) {
         for (id = 0x6d; id < 0x76; id++) {
-            if (NpcAffection(data_02157b1e[id - 0x6d].npc) >= 20000) {
+            if (NpcAffection(s_LetterNpcEvents[id - 0x6d].npc) >= 20000) {
                 Letter_Deliver(id);
             }
         }
@@ -1476,7 +1476,7 @@ void Letter_Deliver(int id) {
 int Letter_Receive(int id) {
     int result = 0;
     if (id >= 0x6d && id < 0x76) {
-        GameVar_Set(data_02157b20[id - 0x6d].flag, 1);
+        GameVar_Set(s_Letter_Receive_0[id - 0x6d].flag, 1);
         result |= 1;
     }
     GameFlag_Set(id + 0x4db);
@@ -1520,29 +1520,29 @@ int Newspaper_CountNew(void) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_02157acc[] = {
+extern const u32 s_LetterCandidates[] = {
     0x00030002, 0x000e0004, 0x00270007,
 };
-extern const u32 data_02157ad8[] = {
+extern const u32 s_LetterMaterials[] = {
     0x00240025, 0x00230026, 0x00310032, 0x0033002d, 0x0100018d, 0x0100018e, 0x0100018f,
 };
-extern const u16 data_02157af4[] = {
+extern const u16 s_Letter_CheckDaily_0[] = {
     0x00f2, 0x00f4, 0x00f6, 0x00f5, 0x00f3,
 };
-extern const u16 data_02157afe[] = {
+extern const u16 s_Letter_CheckDaily_1[] = {
     0x00fc, 0x0102, 0x00ff, 0x0172, 0x0176, 0x016c, 0x016f, 0x0166, 0x0169, 0x002e, 0x002b,
 };
-extern const u16 data_02157b14[] = {
+extern const u16 s_Letter_CheckDaily_2[] = {
     0x0120, 0x0122, 0x0124, 0x0123, 0x0121,
 };
-extern const u16 data_02157b1e[] = {
+extern const u16 s_LetterNpcEvents[] = {
     0x0027,
 };
-extern const u32 data_02157b20[] = {
+extern const u32 s_Letter_Receive_0[] = {
     0x00250019, 0x00240016, 0x00260018, 0x0023001a, 0x002d0017, 0x0033001b, 0x0032001c, 0x0031001d,
     0x0000001e,
 };
-extern const u32 data_02157b44[] = {
+extern const u32 s_Letter_CheckDaily_3[] = {
     0x04030201, 0x08070605, 0x0c0b0a09, 0x140f0e0d, 0x28231e19, 0x3c37322d, 0x0000004b,
 };
 #pragma explicit_zero_data reset

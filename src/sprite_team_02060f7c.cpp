@@ -17,12 +17,12 @@ struct SpriteTeamEntry {
 
 extern "C" {
 
-extern char data_0214d8a4[];
-extern SpriteTeamEntry data_0214d998[];
-extern SpriteTeamEntry data_0214da28[];
-extern SpriteTeamEntry data_0214dab8[];
-extern SpriteTeamEntry data_0214db48[];
-extern SpriteTeamEntry data_0214dbd8[];
+extern char s_HSprite_TeamScreenInit_0[];
+extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_DE[];
+extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_ES[];
+extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_IT[];
+extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_FR[];
+extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_EN[];
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
@@ -31,32 +31,32 @@ extern char _ZTV11UiTouchBase[];
 extern char vtbl_StateMsg[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
-extern const u32 data_021795a4;
+extern const u32 s_HSprite_DaysScreenInit_0;
 extern const u32 g_VramFreeOffset;
-extern char data_02184e30[];
-extern char data_02184f18[];
-extern char data_02184f20[];
-extern char data_02184f28[];
-extern char data_02184f30[];
-extern char data_02184f38[];
-extern char data_021851ac[];
-extern char data_021851b8[];
-extern char data_021851c8[];
-extern char data_021851d8[];
-extern char data_021851e8[];
-extern char data_021851f4[];
-extern char data_02185204[];
-extern char data_02185208[];
-extern char data_02185224[];
-extern char data_02185248[];
-extern char data_0218525c[];
-extern char data_02185278[];
-extern char data_02185290[];
-extern char data_021852ac[];
-extern char data_021852cc[];
-extern char data_021852e8[];
-extern char data_02185308[];
-extern char data_02185320[];
+extern char s_HSprite_TeamScreenInit_1[];
+extern char s_Txt_HSprite_TeamScreenUpdate_EN[];
+extern char s_Txt_HSprite_TeamScreenUpdate_IT[];
+extern char s_Txt_HSprite_TeamScreenUpdate_ES[];
+extern char s_Txt_HSprite_TeamScreenUpdate_DE[];
+extern char s_Txt_HSprite_TeamScreenUpdate_FR[];
+extern char s_Txt_HSprite_TeamScreenInit_EN[];
+extern char s_Txt_HSprite_TeamScreenInit_FR[];
+extern char s_Txt_HSprite_TeamScreenInit_DE[];
+extern char s_Txt_HSprite_TeamScreenInit_IT[];
+extern char s_Txt_HSprite_TeamScreenInit_ES[];
+extern char s_Fmt_HSprite_TeamScreenInit_ES[];
+extern char s_Fmt_HSprite_TeamScreenInit_0[];
+extern char s_Txt_HSprite_TeamScreenUpdate_1_FR[];
+extern char s_Txt_HSprite_TeamScreenUpdate_1_DE[];
+extern char s_Txt_HSprite_TeamScreenUpdate_1_IT[];
+extern char s_Txt_HSprite_TeamScreenUpdate_1_ES[];
+extern char s_Txt_HSprite_TeamScreenUpdate_1_EN[];
+extern char s_Txt_HSprite_TeamScreenUpdate_0[];
+extern char s_Txt_HSprite_TeamScreenUpdate_1[];
+extern char s_Txt_HSprite_TeamScreenUpdate_2[];
+extern char s_Txt_HSprite_TeamScreenUpdate_3[];
+extern char s_Txt_HSprite_TeamScreenUpdate_2_EN[];
+extern char s_Txt_HSprite_TeamScreenUpdate_4[];
 extern SpriteTeamEntry g_SpriteTeams[];
 extern char data_021bf95c[];
 TalkScreenState *TalkScreenMain_Construct(TalkScreenState *self, StateMachine *owner, int id, TalkArg *arg, int screen);
@@ -121,15 +121,15 @@ extern "C" TextRenderer *TextRenderer_Print(TextRenderer *self, void *screen, in
 #define TEAM_NAME()                                                                              \
     do {                                                                                         \
         if (g_GameData->language == 1) {                                                         \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214dbd8[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_EN[i].name); \
         } else if (g_GameData->language == 2) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214db48[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_FR[i].name); \
         } else if (g_GameData->language == 3) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214d998[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_DE[i].name); \
         } else if (g_GameData->language == 4) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214dab8[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_IT[i].name); \
         } else if (g_GameData->language == 5) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214da28[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_ES[i].name); \
         }                                                                                        \
     } while (0)
 
@@ -169,7 +169,7 @@ SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *o
     arg.unk0 = 1;
     arg.sub = TalkArgSub(0xa7, -1, 0xa7, -1, 0, 0, 0x29);
     TalkScreenMain_Construct(self, owner, 0x4f, &arg, 7);
-    self->vtable = data_02184e30;
+    self->vtable = s_HSprite_TeamScreenInit_1;
     self->prevState = prevState;
     self->unk251E = 0;
     ConsObj_Construct(&self->res2524);
@@ -195,9 +195,9 @@ SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *o
     TextWindow_Setup(&self->window, 4, 4, 0x1c, 0x14, 0x80);
     TextWindow_FillFrame(&self->window, &self->screen.arr.At(0), 3);
     TextWindow_SetScrollSpeed(&self->window, 0x20, 0);
-    ConsBg_Load(0x17, (void *)((*(u32 *)&g_VramFreeOffset & ~0x1f) + 0x6018000), 0, data_021795a4 >> 5, 1);
+    ConsBg_Load(0x17, (void *)((*(u32 *)&g_VramFreeOffset & ~0x1f) + 0x6018000), 0, s_HSprite_DaysScreenInit_0 >> 5, 1);
     ConsBg_Load(0x19, (void *)(((TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x20) << 5) + 0x6018000), 0, 0, 1);
-    TextRenderer_SetGaugeTiles(&self->text, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x20, (data_021795a4 >> 5) + 4);
+    TextRenderer_SetGaugeTiles(&self->text, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x20, (s_HSprite_DaysScreenInit_0 >> 5) + 4);
     TextRenderer_SetArea0Chr(&self->text, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x2a);
     TextRenderer_UseArea0(&self->text);
     Icon_LoadGraphic(&self->icon25D0, 0x33, 0, 0x20, 0, 1);
@@ -206,17 +206,17 @@ SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *o
     self->icon25D0.pos.unkC = 1;
     UiPos_SetVisible(&self->icon25D0.pos, 1);
     if (g_GameData->language == 1) {
-        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851ac, g_GameData->medals);
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_TeamScreenInit_EN, g_GameData->medals);
     } else if (g_GameData->language == 2) {
-        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851b8, g_GameData->medals);
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_TeamScreenInit_FR, g_GameData->medals);
     } else if (g_GameData->language == 3) {
-        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851c8, g_GameData->medals);
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_TeamScreenInit_DE, g_GameData->medals);
     } else if (g_GameData->language == 4) {
-        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851d8, g_GameData->medals);
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_TeamScreenInit_IT, g_GameData->medals);
     } else if (g_GameData->language == 5) {
-        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851e8, g_GameData->medals);
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_TeamScreenInit_ES, g_GameData->medals);
     } else {
-        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851f4, g_GameData->medals);
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Fmt_HSprite_TeamScreenInit_ES, g_GameData->medals);
     }
     TextRenderer_SetArea1Chr(&self->text, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x2a);
     TextRenderer_UseArea1(&self->text);
@@ -233,18 +233,18 @@ SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *o
     i = 0;
     n = 0;
     row = 2;
-    if (*(const char *const *)(data_0214d8a4 + 0x334) != 0) {
+    if (*(const char *const *)(s_HSprite_TeamScreenInit_0 + 0x334) != 0) {
         do {
-            if (!Shop_IsGoodsAvailable(&self->cursor, data_0214dbd8[i].unkC)) {
+            if (!Shop_IsGoodsAvailable(&self->cursor, s_SpriteTeamScreen_Destroy_EN[i].unkC)) {
                 row = row - 4;
                 self->enabled[i] = 0;
             } else {
-                kind0 = data_0214dbd8[i].kind;
+                kind0 = s_SpriteTeamScreen_Destroy_EN[i].kind;
                 if (kind0 != -1) {
                     self->enabled[i] = 1;
                     TEAM_NAME();
-                    kind = data_0214dbd8[i].kind;
-                    tmview::TextRenderer_Print(&self->text, &self->window, 0x1b, row, data_02185204,
+                    kind = s_SpriteTeamScreen_Destroy_EN[i].kind;
+                    tmview::TextRenderer_Print(&self->text, &self->window, 0x1b, row, s_Fmt_HSprite_TeamScreenInit_0,
                         SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), kind));
                     count = 0;
                     if (kind == 0) {
@@ -284,21 +284,21 @@ SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *o
                     TEAM_NAME();
                 }
                 if (g_GameData->language == 1) {
-                    TEAM_COPY(data_0214dbd8);
+                    TEAM_COPY(s_SpriteTeamScreen_Destroy_EN);
                 } else if (g_GameData->language == 2) {
-                    TEAM_COPY(data_0214db48);
+                    TEAM_COPY(s_SpriteTeamScreen_Destroy_FR);
                 } else if (g_GameData->language == 3) {
-                    TEAM_COPY(data_0214d998);
+                    TEAM_COPY(s_SpriteTeamScreen_Destroy_DE);
                 } else if (g_GameData->language == 4) {
-                    TEAM_COPY(data_0214dab8);
+                    TEAM_COPY(s_SpriteTeamScreen_Destroy_IT);
                 } else if (g_GameData->language == 5) {
-                    TEAM_COPY(data_0214da28);
+                    TEAM_COPY(s_SpriteTeamScreen_Destroy_ES);
                 }
                 n++;
             }
             i++;
             row = row + 4;
-        } while (data_0214dbd8[i].name != 0);
+        } while (s_SpriteTeamScreen_Destroy_EN[i].name != 0);
     }
     TextWindow_SetRows(&self->window, n * 4);
     UiPos_SetShown((UiPos *)&self->window.up.x, 0);
@@ -354,15 +354,15 @@ int HSprite_TeamScreenUpdate(SpriteTeamScreen *self, PhoneMenuScene *scene) {
         self->unk251E = one;
         self->nextState = one;
         if (g_GameData->language == 2) {
-            StateMachine_PostText(self->owner, data_02185208, 2, one, one);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_FR, 2, one, one);
         } else if (g_GameData->language == 3) {
-            StateMachine_PostText(self->owner, data_02185224, 2, one, one);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_DE, 2, one, one);
         } else if (g_GameData->language == 4) {
-            StateMachine_PostText(self->owner, data_02185248, 2, one, one);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_IT, 2, one, one);
         } else if (g_GameData->language == 5) {
-            StateMachine_PostText(self->owner, data_0218525c, 2, one, one);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_ES, 2, one, one);
         } else if (g_GameData->language == 1) {
-            StateMachine_PostText(self->owner, data_02185278, 2, one, one);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_EN, 2, one, one);
         }
         return 1;
     }
@@ -374,63 +374,63 @@ int HSprite_TeamScreenUpdate(SpriteTeamScreen *self, PhoneMenuScene *scene) {
     if (sel != -1 && self->unk251E == 0) {
         GameData *gd = g_GameData;
         if (gd->language == 2) {
-            if (strcmp(g_SpriteTeams[sel].name, data_02184f38) == 0) {
+            if (strcmp(g_SpriteTeams[sel].name, s_Txt_HSprite_TeamScreenUpdate_FR) == 0) {
                 self->unk251E = 1;
                 self->nextState = 1;
-                StateMachine_PostText(self->owner, data_02185208, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_FR, 2, 1, 1);
                 return 1;
             }
             s8 *rec = (s8 *)gd->unk5A34;
             if (rec[2] != -1 && rec[0xc] != -1) {
-                StateMachine_PostText(self->owner, data_02185290, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_0, 2, 1, 1);
                 return 1;
             }
         } else if (gd->language == 3) {
-            if (strcmp(g_SpriteTeams[sel].name, data_02184f30) == 0) {
+            if (strcmp(g_SpriteTeams[sel].name, s_Txt_HSprite_TeamScreenUpdate_DE) == 0) {
                 self->unk251E = 1;
                 self->nextState = 1;
-                StateMachine_PostText(self->owner, data_02185224, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_DE, 2, 1, 1);
                 return 1;
             }
             s8 *rec = (s8 *)gd->unk5A34;
             if (rec[2] != -1 && rec[0xc] != -1) {
-                StateMachine_PostText(self->owner, data_021852ac, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1, 2, 1, 1);
                 return 1;
             }
         } else if (gd->language == 4) {
-            if (strcmp(g_SpriteTeams[sel].name, data_02184f20) == 0) {
+            if (strcmp(g_SpriteTeams[sel].name, s_Txt_HSprite_TeamScreenUpdate_IT) == 0) {
                 self->unk251E = 1;
                 self->nextState = 1;
-                StateMachine_PostText(self->owner, data_02185248, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_IT, 2, 1, 1);
                 return 1;
             }
             s8 *rec = (s8 *)gd->unk5A34;
             if (rec[2] != -1 && rec[0xc] != -1) {
-                StateMachine_PostText(self->owner, data_021852cc, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_2, 2, 1, 1);
                 return 1;
             }
         } else if (gd->language == 5) {
-            if (strcmp(g_SpriteTeams[sel].name, data_02184f28) == 0) {
+            if (strcmp(g_SpriteTeams[sel].name, s_Txt_HSprite_TeamScreenUpdate_ES) == 0) {
                 self->unk251E = 1;
                 self->nextState = 1;
-                StateMachine_PostText(self->owner, data_0218525c, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_1_ES, 2, 1, 1);
                 return 1;
             }
             s8 *rec = (s8 *)gd->unk5A34;
             if (rec[2] != -1 && rec[0xc] != -1) {
-                StateMachine_PostText(self->owner, data_021852e8, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_3, 2, 1, 1);
                 return 1;
             }
         } else if (gd->language == 1) {
-            if (strcmp(g_SpriteTeams[sel].name, data_02184f18) == 0) {
+            if (strcmp(g_SpriteTeams[sel].name, s_Txt_HSprite_TeamScreenUpdate_EN) == 0) {
                 self->unk251E = 1;
                 self->nextState = 1;
-                StateMachine_PostText(self->owner, data_02185308, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_2_EN, 2, 1, 1);
                 return 1;
             }
             s8 *rec = (s8 *)gd->unk5A34;
             if (rec[2] != -1 && rec[0xc] != -1) {
-                StateMachine_PostText(self->owner, data_02185320, 2, 1, 1);
+                StateMachine_PostText(self->owner, s_Txt_HSprite_TeamScreenUpdate_4, 2, 1, 1);
                 return 1;
             }
         }

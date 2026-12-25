@@ -13,38 +13,38 @@ BOOL GetEventFlag(u32 id);
 extern "C" {
 void _Z12GetEventFlagj(void);
 
-extern MapArea data_0218b5dc[];
-extern MapArea data_0218b5f4[];
-extern MapArea data_0218b60c[];
-extern MapArea data_0218b624[];
-extern MapArea data_0218b63c[];
-extern MapArea data_0218b654[];
-extern MapArea data_0218b66c[];
-extern MapArea data_0218b684[];
-extern MapArea data_0218b69c[];
-extern MapArea data_0218b6b4[];
-extern MapArea data_0218b6cc[];
-extern MapArea data_0218b6e4[];
-extern MapArea data_0218b6fc[];
-extern MapArea data_0218b720[];
-extern MapArea data_0218b744[];
-extern MapArea data_0218b768[];
-extern MapArea data_0218b78c[];
-extern MapArea data_0218b7b0[];
-extern MapArea data_0218b7e0[];
-extern MapArea data_0218b810[];
-extern MapArea data_0218b84c[];
-extern MapArea data_0218b888[];
-extern MapArea data_0218b8c4[];
-extern MapArea data_0218b90c[];
-extern MapArea data_0218b96c[];
-extern MapArea data_0218b9cc[];
-extern MapArea data_0218ba2c[];
-extern MapArea data_0218ba8c[];
-extern MapArea data_0218bb1c[];
-extern MapArea data_0218bbb8[];
-extern MapArea data_0218bc84[];
-extern MapArea data_0218bd74[];
+extern MapArea s_MapAreas_DarylsCellar[];
+extern MapArea s_MapAreas_VestaShop[];
+extern MapArea s_MapAreas_BlueBar[];
+extern MapArea s_MapAreas_Inn[];
+extern MapArea s_MapAreas_BoatLanding[];
+extern MapArea s_MapAreas_FireworksHouse[];
+extern MapArea s_MapAreas_BeachRoad[];
+extern MapArea s_MapAreas_MountainPath[];
+extern MapArea s_MapAreas_InnUpstairsHall[];
+extern MapArea s_MapAreas_VillaFront[];
+extern MapArea s_MapAreas_DarylsHouse[];
+extern MapArea s_MapAreas_Cottage[];
+extern MapArea s_MapAreas_HomeRoom1[];
+extern MapArea s_MapAreas_HomeRoom3[];
+extern MapArea s_MapArea_GetId_0[];
+extern MapArea s_MapAreas_Village[];
+extern MapArea s_MapAreas_HomeRoom2[];
+extern MapArea s_MapAreas_Beach[];
+extern MapArea s_MapAreas_BarnInside[];
+extern MapArea s_MapAreas_Forest[];
+extern MapArea s_MapAreas_CoopInside[];
+extern MapArea s_MapAreas_SpriteCasino[];
+extern MapArea s_MapAreas_Lake[];
+extern MapArea s_MapAreas_BarnSigns[];
+extern MapArea s_MapAreas_CoopSigns[];
+extern MapArea s_MapAreas_FoodStorage[];
+extern MapArea s_MapAreas_MushroomHouse[];
+extern MapArea s_MapAreas_SpriteTree[];
+extern MapArea s_MapAreas_HomeSmall[];
+extern MapArea s_MapAreas_HomeMiddle[];
+extern MapArea s_MapAreas_Farm[];
+extern MapArea s_MapAreas_HomeLarge[];
 extern GameData *g_GameData;
 int Building_GetHouseLevel(void);
 int Mine_GetId(void);
@@ -67,7 +67,7 @@ int MapArea_GetId(int x, int y, int map) {
     u8 i;
 
     if (map == 1) {
-        tbl = data_0218b90c;
+        tbl = s_MapAreas_BarnSigns;
         for (i = 0;; i++) {
             a = &tbl[i];
             if (a->id == -1) {
@@ -77,7 +77,7 @@ int MapArea_GetId(int x, int y, int map) {
                 return a->id;
             }
         }
-        tbl = data_0218b96c;
+        tbl = s_MapAreas_CoopSigns;
         for (i = 0;; i++) {
             a = &tbl[i];
             if (a->id == -1) {
@@ -91,11 +91,11 @@ int MapArea_GetId(int x, int y, int map) {
     switch (map) {
     case 0x30:
         if (Building_GetHouseLevel() == 0) {
-            tbl = data_0218bb1c;
+            tbl = s_MapAreas_HomeSmall;
         } else if (Building_GetHouseLevel() == 1) {
-            tbl = data_0218bbb8;
+            tbl = s_MapAreas_HomeMiddle;
         } else if (Building_GetHouseLevel() == 2) {
-            tbl = data_0218bd74;
+            tbl = s_MapAreas_HomeLarge;
         }
         break;
     case 0x41:
@@ -108,89 +108,89 @@ int MapArea_GetId(int x, int y, int map) {
         FarmBuildingRec *b = (FarmBuildingRec *)g_GameData->farmBuildings;
         b += map - 0x41;
         if (b->type == 1) {
-            tbl = data_0218b7e0;
+            tbl = s_MapAreas_BarnInside;
         } else if (b->type == 2) {
-            tbl = data_0218b84c;
+            tbl = s_MapAreas_CoopInside;
         } else {
             return -1;
         }
         break;
     }
     case 0x1d:
-        tbl = data_0218b69c;
+        tbl = s_MapAreas_InnUpstairsHall;
         break;
     case 0x31:
-        tbl = data_0218b6fc;
+        tbl = s_MapAreas_HomeRoom1;
         break;
     case 0x32:
-        tbl = data_0218b78c;
+        tbl = s_MapAreas_HomeRoom2;
         break;
     case 0x33:
-        tbl = data_0218b720;
+        tbl = s_MapAreas_HomeRoom3;
         break;
     case 0x38:
-        tbl = data_0218b6e4;
+        tbl = s_MapAreas_Cottage;
         break;
     case 0x29:
-        tbl = data_0218b5f4;
+        tbl = s_MapAreas_VestaShop;
         break;
     case 1:
-        tbl = data_0218bc84;
+        tbl = s_MapAreas_Farm;
         break;
     case 0x19:
-        tbl = data_0218b624;
+        tbl = s_MapAreas_Inn;
         break;
     case 0x2d:
-        tbl = data_0218ba8c;
+        tbl = s_MapAreas_SpriteTree;
         break;
     case 0x2e:
-        tbl = data_0218b888;
+        tbl = s_MapAreas_SpriteCasino;
         break;
     case 0x36:
-        tbl = data_0218b9cc;
+        tbl = s_MapAreas_FoodStorage;
         break;
     case 0x35:
-        tbl = data_0218ba2c;
+        tbl = s_MapAreas_MushroomHouse;
         break;
     case 9:
-        tbl = data_0218b810;
+        tbl = s_MapAreas_Forest;
         break;
     case 3:
-        tbl = data_0218b66c;
+        tbl = s_MapAreas_BeachRoad;
         break;
     case 0x22:
-        tbl = data_0218b654;
+        tbl = s_MapAreas_FireworksHouse;
         break;
     case 0x16:
-        tbl = data_0218b60c;
+        tbl = s_MapAreas_BlueBar;
         break;
     case 0x24:
-        tbl = data_0218b6cc;
+        tbl = s_MapAreas_DarylsHouse;
         break;
     case 0x25:
-        tbl = data_0218b5dc;
+        tbl = s_MapAreas_DarylsCellar;
         break;
     case 0:
-        tbl = data_0218b6b4;
+        tbl = s_MapAreas_VillaFront;
         break;
     case 2:
-        tbl = data_0218b768;
+        tbl = s_MapAreas_Village;
         break;
     case 6:
-        tbl = data_0218b8c4;
+        tbl = s_MapAreas_Lake;
         break;
     case 4:
-        tbl = data_0218b7b0;
+        tbl = s_MapAreas_Beach;
         break;
     case 7:
-        tbl = data_0218b684;
+        tbl = s_MapAreas_MountainPath;
         break;
     case 5:
-        tbl = data_0218b63c;
+        tbl = s_MapAreas_BoatLanding;
         break;
     case 0x40:
         if (Mine_GetId() == 2 && Mine_GetFloor() == 0xff) {
-            tbl = data_0218b744;
+            tbl = s_MapArea_GetId_0;
             break;
         }
     default:
@@ -257,11 +257,11 @@ s8 MapArea_FindIndex(int x, int y, int map) {
     switch (map) {
     case 0x30:
         if (Building_GetHouseLevel() == 0) {
-            tbl = data_0218bb1c;
+            tbl = s_MapAreas_HomeSmall;
         } else if (Building_GetHouseLevel() == 1) {
-            tbl = data_0218bbb8;
+            tbl = s_MapAreas_HomeMiddle;
         } else if (Building_GetHouseLevel() == 2) {
-            tbl = data_0218bd74;
+            tbl = s_MapAreas_HomeLarge;
         }
         break;
     case 0x41:
@@ -274,52 +274,52 @@ s8 MapArea_FindIndex(int x, int y, int map) {
         FarmBuildingRec *b = (FarmBuildingRec *)g_GameData->farmBuildings;
         b += map - 0x41;
         if (b->type == 1) {
-            tbl = data_0218b7e0;
+            tbl = s_MapAreas_BarnInside;
         } else if (b->type == 1) {
-            tbl = data_0218b84c;
+            tbl = s_MapAreas_CoopInside;
         } else {
             return -1;
         }
         break;
     }
     case 0x1d:
-        tbl = data_0218b69c;
+        tbl = s_MapAreas_InnUpstairsHall;
         break;
     case 0x31:
-        tbl = data_0218b6fc;
+        tbl = s_MapAreas_HomeRoom1;
         break;
     case 0x32:
-        tbl = data_0218b78c;
+        tbl = s_MapAreas_HomeRoom2;
         break;
     case 0x33:
-        tbl = data_0218b720;
+        tbl = s_MapAreas_HomeRoom3;
         break;
     case 0x38:
-        tbl = data_0218b6e4;
+        tbl = s_MapAreas_Cottage;
         break;
     case 0x29:
-        tbl = data_0218b5f4;
+        tbl = s_MapAreas_VestaShop;
         break;
     case 1:
-        tbl = data_0218bc84;
+        tbl = s_MapAreas_Farm;
         break;
     case 0x19:
-        tbl = data_0218b624;
+        tbl = s_MapAreas_Inn;
         break;
     case 0x2d:
-        tbl = data_0218ba8c;
+        tbl = s_MapAreas_SpriteTree;
         break;
     case 0x2e:
-        tbl = data_0218b888;
+        tbl = s_MapAreas_SpriteCasino;
         break;
     case 0x36:
-        tbl = data_0218b9cc;
+        tbl = s_MapAreas_FoodStorage;
         break;
     case 0x35:
-        tbl = data_0218ba2c;
+        tbl = s_MapAreas_MushroomHouse;
         break;
     case 9:
-        tbl = data_0218b810;
+        tbl = s_MapAreas_Forest;
         break;
     default:
         return -1;
@@ -336,9 +336,9 @@ s8 MapArea_FindIndex(int x, int y, int map) {
 }
 
 // 0x020ebb3c
-/* Index - 1 of the area of data_0218ba2c that contains (x, y), -1 if none or area 0x1cf. */
+/* Index - 1 of the area of s_MapAreas_MushroomHouse that contains (x, y), -1 if none or area 0x1cf. */
 s8 MapArea_FindIndex35(int x, int y) {
-    MapArea *tbl = data_0218ba2c;
+    MapArea *tbl = s_MapAreas_MushroomHouse;
     u8 i;
     MapArea *a;
 
@@ -357,10 +357,10 @@ s8 MapArea_FindIndex35(int x, int y) {
 }
 
 // 0x020ebbc8
-/* Moves the area of kind 3..6 / 15 of data_0218bc84. */
+/* Moves the area of kind 3..6 / 15 of s_MapAreas_Farm. */
 void MapArea_MoveBuildingAreaA(int kind, int x0, int y0, int x1, int y1) {
     u8 i;
-    MapArea *tbl = data_0218bc84;
+    MapArea *tbl = s_MapAreas_Farm;
     int id;
     MapArea *a;
 
@@ -399,10 +399,10 @@ void MapArea_MoveBuildingAreaA(int kind, int x0, int y0, int x1, int y1) {
 }
 
 // 0x020ebc90
-/* Moves the area of kind 3..8 of data_0218bc84. */
+/* Moves the area of kind 3..8 of s_MapAreas_Farm. */
 void MapArea_MoveBuildingAreaB(int kind, int x0, int y0, int x1, int y1) {
     u8 i;
-    MapArea *tbl = data_0218bc84;
+    MapArea *tbl = s_MapAreas_Farm;
     int id;
     MapArea *a;
 
@@ -445,7 +445,7 @@ void MapArea_MoveBuildingAreaB(int kind, int x0, int y0, int x1, int y1) {
 
 // 0x020ebd60
 void MapArea_SetFarmArea(int index, int x0, int y0, int x1, int y1) {
-    MapArea *a = &data_0218b90c[index];
+    MapArea *a = &s_MapAreas_BarnSigns[index];
 
     a->x0 = x0;
     a->y0 = y0;
@@ -455,7 +455,7 @@ void MapArea_SetFarmArea(int index, int x0, int y0, int x1, int y1) {
 
 // 0x020ebd90
 void MapArea_SetFarmArea2(int index, int x0, int y0, int x1, int y1) {
-    MapArea *a = &data_0218b96c[index];
+    MapArea *a = &s_MapAreas_CoopSigns[index];
 
     a->x0 = x0;
     a->y0 = y0;

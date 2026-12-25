@@ -13,14 +13,14 @@
 /* Animal record at GameData+0x6170 (8 bytes, ids 0x41..0x47). */
 struct ScrAnimal {
     u8 unk0_0 : 6;
-    u8 kind : 2;   /* 0x0 bits 6-7: icon (data_0214a86c) */
+    u8 kind : 2;   /* 0x0 bits 6-7: icon (s_MaterialIcons) */
     u8 building;   /* 0x1: 1 = chicken coop, 0xFF = none */
     u8 unk2[6];    /* 0x2 */
 };
 
 extern "C" {
 
-extern const int data_0214a86c[];          /* icon per animal kind */
+extern const int s_MaterialIcons[];          /* icon per animal kind */
 extern const char *const data_0214a87c[];  /* building names (English) */
 extern const char *const data_0217b1b0[];  /* (French) */
 extern const char *const data_0217b1b8[];  /* (German) */
@@ -29,7 +29,7 @@ extern char data_0217b2e4[];  /* "%s x%d" */
 extern char data_0217b2ec[];
 extern char data_0217b2f8[];
 extern char data_0217b308[];  /* "%s Shed x %d" */
-extern char data_0217b318[];  /* "???" */
+extern char s_Txt_BuildingListMenu_AddBuildingLines_0[];  /* "???" */
 extern GameData *g_GameData;
 
 }  // extern "C"
@@ -68,11 +68,11 @@ extern "C" void BuildingListMenu_DrawAnimals(TextListMenu *self, int x, int y) {
                 TextListMenu_AddLine(self, x - 2, y, data_0217b308, data_0214a87c[i], n);
             }
             for (j = 0, c = 12; j < count[i]; j++, c += 2) {
-                TextListMenu_AddListIcon(self, (x + c) * 8 + 0x28, (y + 2) * 8 + 8, data_0214a86c[row[j]], 0, 0, 0);
+                TextListMenu_AddListIcon(self, (x + c) * 8 + 0x28, (y + 2) * 8 + 8, s_MaterialIcons[row[j]], 0, 0, 0);
             }
         } else {
-            TextListMenu_AddLine(self, x - 2, y + 2, data_0217b318);
-            TextListMenu_AddLine(self, x - 2, y, data_0217b318);
+            TextListMenu_AddLine(self, x - 2, y + 2, s_Txt_BuildingListMenu_AddBuildingLines_0);
+            TextListMenu_AddLine(self, x - 2, y, s_Txt_BuildingListMenu_AddBuildingLines_0);
         }
         row += 7;
         y += 4;

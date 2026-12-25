@@ -8,7 +8,7 @@
  * Top-level game mode ("scene"): the scene manager constructs one at a time with placement new
  * into its 0x3904-byte buffer (SceneManager_CreateScene: 1 = title screen TitleScene_Construct, 2 = FieldScene_Construct,
  * otherwise an empty scene) and the main loop calls three of its virtual functions per frame.
- * Base vtable data_02174714 = {D1 _ZN2vt5SceneD1Ev, D0 _ZN2vt5SceneD0Ev, pure, pure, _ZN2vt5Scene7vfunc10Ev};
+ * Base vtable vtbl_Scene = {D1 _ZN2vt5SceneD1Ev, D0 _ZN2vt5SceneD0Ev, pure, pure, _ZN2vt5Scene7vfunc10Ev};
  * empty scene vtable data_021746e8 = {D1 EmptyScene_Dtor, D0 EmptyScene_DeletingDtor, EmptyScene_Update,
  * EmptyScene_VBlank, _ZN2vt5Scene7vfunc10Ev}.
  */
@@ -35,7 +35,7 @@ public:
 #define SCENE_BUFFER_SIZE 0x3904
 
 /*
- * Owner of the current scene (0xC bytes, created by main), vtable data_02174704 = {D1 SceneManager_Dtor,
+ * Owner of the current scene (0xC bytes, created by main), vtable vtbl_SceneManager = {D1 SceneManager_Dtor,
  * D0 SceneManager_DeletingDtor}. Its base class SingletonBase (src/unk/unk_02001588.cpp, vtable _ZTV13SingletonBase),
  * ctor SceneManagerBase_Construct) registers the instance in g_SceneManager.
  */

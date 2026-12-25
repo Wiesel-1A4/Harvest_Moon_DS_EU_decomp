@@ -24,13 +24,13 @@ bool Collection_HasFlag(u32 index);
 extern "C" {
 
 extern const CardPos s_CardSlotPos[6];
-extern const CategoryRanges data_0214aaac;
-extern char data_0217b704[];
-extern char data_0217b718[];
-extern char data_0217b724[];
-extern char data_0217b734[];
-extern char data_0217b744[];
-extern char data_0217b750[];
+extern const CategoryRanges s_CardList_GetCategoryRange_0;
+extern char s_Txt_CardListMenu_DrawTitle_FR[];
+extern char s_Txt_CardListMenu_DrawTitle_DE[];
+extern char s_Txt_CardListMenu_DrawTitle_IT[];
+extern char s_Txt_CardListMenu_DrawTitle_ES[];
+extern char s_Txt_CardListMenu_DrawTitle_EN[];
+extern char s_Txt_CardListMenu_DrawPage_0[];
 extern GameData *g_GameData;
 extern volatile u8 g_TouchFlags;
 extern volatile u16 g_TouchY;
@@ -507,15 +507,15 @@ void CardListMenu_InitCommands(Screen02032e24 *self) {
 void CardListMenu_DrawTitle(Screen02032e24 *self) {
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b704);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_CardListMenu_DrawTitle_FR);
     } else if (lang == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b718);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_CardListMenu_DrawTitle_DE);
     } else if (lang == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b724);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_CardListMenu_DrawTitle_IT);
     } else if (lang == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b734);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_CardListMenu_DrawTitle_ES);
     } else if (lang == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b744);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_CardListMenu_DrawTitle_EN);
     }
 }
 
@@ -541,7 +541,7 @@ void CardListMenu_DrawPage(Screen02032e24 *self, int a1, int y) {
     int count;
     int total;
     CardList_CountCollected(self->category, &count, &total);
-    TextRenderer_PrintAt(&self->text, self->firstChr, &self->window, 0x18, y, data_0217b750, count, total);
+    TextRenderer_PrintAt(&self->text, self->firstChr, &self->window, 0x18, y, s_Txt_CardListMenu_DrawPage_0, count, total);
     for (int i = 0; i < 6; i++) {
         self->elems[i].enabled = 0;
     }
@@ -589,7 +589,7 @@ void CardList_CountCollected(int category, int *count, int *total) {
 
 // 0x02033b98
 void CardList_GetCategoryRange(int category, int *start, int *end) {
-    CategoryRanges ranges = data_0214aaac;
+    CategoryRanges ranges = s_CardList_GetCategoryRange_0;
     *start = ranges.r[category].start;
     *end = ranges.r[category].end;
 }

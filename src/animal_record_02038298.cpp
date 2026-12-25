@@ -10,13 +10,13 @@ struct ListCmdDef {
 
 extern "C" {
 
-extern const ListCmdDef data_0214b2b4[];  /* per animal kind - 1 */
+extern const ListCmdDef s_AnimalRecordMenu_InitCommands_0[];  /* per animal kind - 1 */
 
 // 0x02038298
 void AnimalRecordMenu_InitCommands(AnimalRecordMenu *self) {
     ListMenuBase_LoadCommandCells(self, 9);
     ListMenuBase_AddCommand(self, 4, 5);
-    ListMenuBase_AddCommand(self, data_0214b2b4[self->kind - 1].slot, data_0214b2b4[self->kind - 1].textId);
+    ListMenuBase_AddCommand(self, s_AnimalRecordMenu_InitCommands_0[self->kind - 1].slot, s_AnimalRecordMenu_InitCommands_0[self->kind - 1].textId);
     if (self->count >= 2) {
         ListMenuBase_AddCommand(self, 6, 0x11);
         ListMenuBase_AddCommand(self, 5, 0x12);
@@ -32,7 +32,7 @@ void AnimalRecordMenu_InitCommands(AnimalRecordMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214b2b4[] = {
+extern const u32 s_AnimalRecordMenu_InitCommands_0[] = {
     0x00000002,
 };
 extern const u32 data_0214b2b8[] = {

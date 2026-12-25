@@ -6,8 +6,8 @@
 
 /*
  * States 0x6E..0x73: the book / letter / newspaper list screens (titles "Book List",
- * "Letter List", "Newspaper List" in five languages, data_02175050..). Constructor
- * ReadingList_Construct, vtable data_02174f08, D1 ReadingList_Dtor, D0 ReadingList_DeletingDtor; derived from the
+ * "Letter List", "Newspaper List" in five languages, s_Txt_ReadingList_RebuildPage_FR..). Constructor
+ * ReadingList_Construct, vtable vtbl_ReadingList, D1 ReadingList_Dtor, D0 ReadingList_DeletingDtor; derived from the
  * menu-like state base of MenuState_Construct. 0x6E/0x71 = books, 0x6F/0x72 = letters,
  * 0x70/0x73 = newspapers (the second id of each pair shows only the new entries).
  * Only used fields are named.
@@ -48,7 +48,7 @@ struct ReadingList {
     ConsMsgObj titles;         /* 0x3078: entry names */
     ConsMsgObj texts;          /* 0x3080: entry texts (newspapers) */
     char title[0x20];        /* 0x3088: name of the opened entry */
-    Array<u8, LIST_TEXT_SIZE> text; /* 0x30A8: text of the opened entry (vtable data_02174f3c) */
+    Array<u8, LIST_TEXT_SIZE> text; /* 0x30A8: text of the opened entry (vtable vtbl_ArrayU8x12000) */
     char *lines[LIST_MAX_ENTRIES]; /* 0x5F8C: lines of `text` */
     int lineCount;           /* 0x6568 */
     u8 unk656C;              /* 0x656C */

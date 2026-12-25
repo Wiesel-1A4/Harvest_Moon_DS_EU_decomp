@@ -12,8 +12,8 @@ struct DmaRequest {
 
 extern "C" {
 
-extern u32 data_022b6814;  /* DMA queue length */
-extern DmaRequest data_022b6818[100];
+extern u32 g_DmaQueue_Add_0;  /* DMA queue length */
+extern DmaRequest g_DmaQueue_Add_1[100];
 fx32 FX_Sqrt(fx32 x);
 inline fx32 FX_Mul(fx32 v1, fx32 v2) {
     return (fx32)(((s64)v1 * v2 + 0x800LL) >> 12);
@@ -107,23 +107,23 @@ BOOL Mover_Step(Mover *m) {
 
 // 0x020c0cb8
 void DmaQueue_Add(const void *src, void *dst, u32 size) {
-    u32 n = data_022b6814;
+    u32 n = g_DmaQueue_Add_0;
     if (n >= 100) {
         return;
     }
-    data_022b6818[n].src = src;
-    data_022b6818[n].dst = dst;
-    data_022b6818[n].size = size;
-    data_022b6814 = n + 1;
+    g_DmaQueue_Add_1[n].src = src;
+    g_DmaQueue_Add_1[n].dst = dst;
+    g_DmaQueue_Add_1[n].size = size;
+    g_DmaQueue_Add_0 = n + 1;
 }
 
 // 0x020c0d08
 void DmaQueue_Flush(void) {
-    DmaRequest *req = data_022b6818;
-    while (data_022b6814 != 0) {
+    DmaRequest *req = g_DmaQueue_Add_1;
+    while (g_DmaQueue_Add_0 != 0) {
         MI_DmaCopy32(3, req->src, req->dst, req->size);
         req++;
-        data_022b6814--;
+        g_DmaQueue_Add_0--;
     }
 }
 
@@ -136,8 +136,8 @@ void DmaQueue_Flush(void) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-u32 data_022b6814[1];
-u32 data_022b6818[1];
+u32 g_DmaQueue_Add_0[1];
+u32 g_DmaQueue_Add_1[1];
 u32 data_022b681c[1];
 u32 data_022b6820[298];
 #pragma explicit_zero_data reset

@@ -9,7 +9,7 @@
  * dialog + script 0x3A0, 1: one item, script 0x39C, 2: the whole stack, script 0x39D; script
  * 0x39E for items that cannot be sold), a text window, a message window and price tables
  * (0x0214F368..). The item is removed once the money changed (Update). Constructor
- * _ZN10SellMenu60C1EP12StateMachine(self, owner), vtable data_02186828 =
+ * _ZN10SellMenu60C1EP12StateMachine(self, owner), vtable vtbl_SellMenu =
  * {D1 SellMenu_Dtor, D0 SellMenu_DeletingDtor, Update SellMenu_Update, Draw SellMenu_Draw, SellMenu_DrawMain,
  * SellMenu_LoadVram (VRAM load), SellMenu_Leave, State defaults, OnMessage TalkState_OnMessage}.
  */
@@ -33,8 +33,8 @@ struct State0206fc2c : TalkScreenState {
     u8 pad42B6[2];
     UiButtonY pageUp;          /* 0x42B8 */
     UiButtonY pageDown;        /* 0x42FC */
-    BgTileRef frameTiles;      /* 0x4340: vtable data_0218689c, tile 1, palette 1 */
-    BgTileRef digitTiles;      /* 0x434C: vtable data_0218688c, tile 0x13, palette 0 */
+    BgTileRef frameTiles;      /* 0x4340: vtable vtbl_BgTileRef0218689c, tile 1, palette 1 */
+    BgTileRef digitTiles;      /* 0x434C: vtable vtbl_BgTileRef0218688c, tile 0x13, palette 0 */
     IconSpriteView icons[21];     /* 0x4358 */
     ItemSlotView slots[21];    /* 0x45A4 */
     u8 chars[0x3000];          /* 0x464C: BG1 character data of the item grid */
@@ -106,7 +106,7 @@ struct TalkScreenView {
 
 #define TALK_SCREEN(self) (((TalkScreenView *)(self))->screen)
 
-/* Slot cell position {x, y} in pixels (data_0214f314). */
+/* Slot cell position {x, y} in pixels (s_SellMenuSlotPos). */
 struct SlotCell {
     u16 x;
     u16 y;
@@ -114,19 +114,19 @@ struct SlotCell {
 
 extern "C" {
 
-extern const SlotCell data_0214f314[];
-extern const u32 data_0214f368[];
-extern const u32 data_0214f388[];
-extern const u32 data_0214f390[];
-extern const u32 data_0214f3a0[];
-extern const u32 data_0214f3b0[];
-extern const u32 data_0214f3b8[];
-extern const u32 data_0214f3c8[];
-extern const u32 data_0214f3d8[];
-extern const u32 data_0214f3e8[];
-extern const u32 data_0214f3f0[];
-extern const u32 data_0214f400[];
-extern char data_0214f430[];
+extern const SlotCell s_SellMenuSlotPos[];
+extern const u32 s_SellPrice_Item12F[];
+extern const u32 s_SellPrice_Item129[];
+extern const u32 s_SellPrice_Item130[];
+extern const u32 s_SellPrice_Item131[];
+extern const u32 s_SellPrice_Item132[];
+extern const u32 s_SellPrice_Item133[];
+extern const u32 s_SellPrice_Item134[];
+extern const u32 s_SellPrice_Item135[];
+extern const u32 s_SellPrice_Item136[];
+extern const u32 s_SellPrice_Item137[];
+extern const u32 s_SellPrice_Item138[];
+extern char s_SellMenu60_SellMenu60_0[];
 extern const Item s_EmptyItem;
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_TouchRect[];
@@ -150,25 +150,25 @@ extern char vtbl_ArrayU8_92[];
 extern char vtbl_MenuButton[];
 extern char vtbl_MenuButton_Touch[];
 extern const u32 g_MenuTextFirstChr;
-extern char data_021795a8[];
+extern char s_CookConfirm_Redraw_0[];
 extern const u32 g_VramFreeOffset;
 extern char g_TextStyle[];
-extern char data_02186744[];
-extern char data_02186758[];
-extern const char *data_0218676c[];
-extern const char *data_02186794[];
-extern char data_02186828[];
-extern char data_0218688c[];
-extern char data_0218689c[];
-extern const char data_02186b74[];
-extern const char data_02186c6c[];
-extern const char data_02186c70[];
-extern char data_02190400[];
-extern char data_02191dfc[];
-extern char data_02191ffc[];
+extern char s_SellMenu60_SellMenu60_1[];
+extern char s_SellMenu60_SellMenu60_2[];
+extern const char *s_SellMenu_Update_0[];
+extern const char *s_SellMenu_Update_1[];
+extern char vtbl_SellMenu[];
+extern char vtbl_BgTileRef0218688c[];
+extern char vtbl_BgTileRef0218689c[];
+extern const char s_Txt_SellMenu60_SellMenu60_0[];
+extern const char s_Fmt_SellMenu_Update_0[];
+extern const char s_Txt_SellMenu_DrawPage_0[];
+extern char s_TalkState_Construct_0[];
+extern char s_TalkState_Construct_1[];
+extern char s_WindowMode1_Construct_0[];
 extern char s_RucksackBg1Chars[];
-extern char data_021923a8[];
-extern char data_021923c8[];
+extern char s_PickIsValidPos_1[];
+extern char s_CardListMenu_Construct_0[];
 extern GameData *g_GameData;
 extern volatile u8 g_TouchFlags;
 extern u16 g_KeysPressed;
@@ -396,10 +396,10 @@ extern "C" void *_Znam(u32 size);
 extern "C" void _ZdaPv(void *p);
 extern "C" IconSpriteView *UiIconSprite_Construct(IconSpriteView *self);
 extern "C" void _ZN12UiIconSpriteD1Ev(void *self);
-extern "C" const u32 data_021795a8;
+extern "C" const u32 s_CookConfirm_Redraw_0;
 extern "C" char g_TextStyle[];
-extern "C" const char *const data_02186744[];
-extern "C" const char *const data_02186758[];
+extern "C" const char *const s_SellMenu60_SellMenu60_1[];
+extern "C" const char *const s_SellMenu60_SellMenu60_2[];
 /* const: the outgoing stack-argument store of TextPrinter_Construct must not depend on the chr load
    (a writable global load orders every later outgoing-argument store behind it, scheduling.md [MX]) */
 }
@@ -417,7 +417,7 @@ struct SellBase60 {
 
     SellBase60(StateMachine *owner, const TalkArg &arg) {
         s60t::TalkScreenSub_Construct((TalkScreenState *)this, owner, 0x60, (TalkArg *)&arg, 2);
-        vtable = data_02186828;
+        vtable = vtbl_SellMenu;
     }
 };
 
@@ -672,21 +672,21 @@ S60_ASSERT(cursor, 0x84F0);
 S60_ASSERT(row, 0x8534);
 
 #define S60 ((State0206fc2c *)this)
-#define S60_CELLS (data_021923a8 + 0x20)
+#define S60_CELLS (s_PickIsValidPos_1 + 0x20)
 #define S60_REG_DB_BG1CNT (*(vu16 *)0x0400100a)
 
 // 0x0206fc2c
 SellMenu60::SellMenu60(StateMachine *owner)
     : SellBase60(owner, TalkArg60()), level(Rucksack_GetLevel()), page(0), selected(-1), holdTimer(0), redraw(1),
-      frameTiles(data_0218689c, 1, 1), digitTiles(data_0218688c, 0x13, 0) {
+      frameTiles(vtbl_BgTileRef0218689c, 1, 1), digitTiles(vtbl_BgTileRef0218688c, 0x13, 0) {
     S60_REG_DB_BG1CNT = (u16)((S60_REG_DB_BG1CNT & 0x43) | (2 << 2) | (2 << 8));
     S60_REG_DB_BG1CNT = (u16)((S60_REG_DB_BG1CNT & ~3) | 2);
     s60::TextRenderer_SetArea0Chr(&S60->renderer, (g_VramFreeOffset >> 5) + 0x30);
     s60::TextRenderer_UseArea0(&S60->renderer);
-    s60::ScreenBuf_CopyFrom(&bg1Screen, data_0214f430);
+    s60::ScreenBuf_CopyFrom(&bg1Screen, s_SellMenu60_SellMenu60_0);
     s60::BgChar_LoadSolid(GXS_LoadBG1Char, 0, 1, 0);
-    GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (data_021923c8 - 0x20) - s_RucksackBg1Chars);
-    s60::Pal_LoadBg(data_021923a8, 0x20, data_021923c8 - data_021923a8, 0);
+    GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (s_CardListMenu_Construct_0 - 0x20) - s_RucksackBg1Chars);
+    s60::Pal_LoadBg(s_PickIsValidPos_1, 0x20, s_CardListMenu_Construct_0 - s_PickIsValidPos_1, 0);
     s60::CellSprite_SetAnimation(&pageUp, S60_CELLS, 0, 0);
     s60::CellSprite_SetAnimation(&pageDown, S60_CELLS, 1, 0);
     if (level >= 1) {
@@ -701,11 +701,11 @@ SellMenu60::SellMenu60(StateMachine *owner)
     UiPos_SetShown(&S60->button8470.pos, 0);
     UiPos_SetShown(&S60->button84B0.pos, 0);
     SellByteBuf60 glyphs((g_GameData->language != 0 ? 2 : 1) * 0x300);
-    u32 chr = s60::data_021795a8;
+    u32 chr = s60::s_CookConfirm_Redraw_0;
     TextPrinter printer;
     TextPrinter_Construct(&printer, &bg1Screen, chr, glyphs.data, s60::g_TextStyle);
-    TextPrinter_Printf(&printer, 5, 9, s60::data_02186744[g_GameData->language - 1]);
-    TextPrinter_Printf(&printer, 0xc, 9, s60::data_02186758[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer, 5, 9, s60::s_SellMenu60_SellMenu60_1[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer, 0xc, 9, s60::s_SellMenu60_SellMenu60_2[g_GameData->language - 1]);
     u32 size = glyphs.Arr()->Size();
     DC_FlushRange(&glyphs.Arr()->At(0), size);
     size = glyphs.Arr()->Size();
@@ -716,14 +716,14 @@ SellMenu60::SellMenu60(StateMachine *owner)
     }
     {
         StateMsgArg arg;
-        arg.value = (u32)data_02186b74;
+        arg.value = (u32)s_Txt_SellMenu60_SellMenu60_0;
         arg.b4 = 0;
         arg.b5 = 0;
         arg.b6 = 0;
         arg.b7 = 0;
         BottomWindow_ShowText(&S60->window, arg);
     }
-    s60::MIi_CpuCopyFast(data_02191dfc, &S60->screen.Arr()->At(0), data_02191ffc - data_02191dfc);
+    s60::MIi_CpuCopyFast(s_TalkState_Construct_1, &S60->screen.Arr()->At(0), s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
     u16 y = 0x6c;
     ConsObj_Load(&S60->res8324, 0x14, 1, 1, 0);
     CellSprite_LoadCells(&S60->buttons[0], &S60->res8324, 4);
@@ -764,7 +764,7 @@ SellMenu60::SellMenu60(StateMachine *owner)
     S60->buttons[4].touch.y = -0xc;
     S60->buttons[4].touch.w = 0x20;
     S60->buttons[4].touch.h = 0x18;
-    s60::CellSprite_SetAnimation(&cursor, data_02190400, 0, 0);
+    s60::CellSprite_SetAnimation(&cursor, s_TalkState_Construct_0, 0, 0);
     done = 0;
     dialog = 0;
     mode = 0;
@@ -784,13 +784,13 @@ SellMenu60::SellMenu60(StateMachine *owner)
 extern "C" {
 
 
-/* D1 of the BgTileRef with vtable data_0218688c (digit tiles; empty). */
+/* D1 of the BgTileRef with vtable vtbl_BgTileRef0218688c (digit tiles; empty). */
 // 0x02070878
 void *BgTileRef0218688c_Dtor(void *self) {
     return self;
 }
 
-/* D1 of the BgTileRef with vtable data_0218689c (frame tiles; empty). */
+/* D1 of the BgTileRef with vtable vtbl_BgTileRef0218689c (frame tiles; empty). */
 // 0x0207087c
 void *BgTileRef0218689c_Dtor(void *self) {
     return self;
@@ -875,14 +875,14 @@ int SellMenu_Update(State0206fc2c *self, GameScene0206 *scene) {
         self->buttons[3].VCall3();
         chr = g_VramFreeOffset >> 5;
         TextRenderer_PrintAt(&self->renderer, chr + 0x30, &TALK_SCREEN(self), 1, 1,
-                      data_0218676c[g_GameData->language * 2 - 2]);
+                      s_SellMenu_Update_0[g_GameData->language * 2 - 2]);
         TextRenderer_PrintAt(&self->renderer, chr + 0x4e, &TALK_SCREEN(self), 1, 3,
-                      data_0218676c[g_GameData->language * 2 - 1]);
-        TextRenderer_PrintAt(&self->renderer, chr + 0x6e, &TALK_SCREEN(self), 0x10, 3, data_02186c6c, self->count);
+                      s_SellMenu_Update_0[g_GameData->language * 2 - 1]);
+        TextRenderer_PrintAt(&self->renderer, chr + 0x6e, &TALK_SCREEN(self), 0x10, 3, s_Fmt_SellMenu_Update_0, self->count);
         TextRenderer_PrintAt(&self->renderer, chr + 0x74, &TALK_SCREEN(self), 0x16, 3,
-                      data_02186794[g_GameData->language * 2 - 2]);
+                      s_SellMenu_Update_1[g_GameData->language * 2 - 2]);
         TextRenderer_PrintAt(&self->renderer, chr + 0x86, &TALK_SCREEN(self), 0x16, 5,
-                      data_02186794[g_GameData->language * 2 - 1]);
+                      s_SellMenu_Update_1[g_GameData->language * 2 - 1]);
         if ((keys & 0x40) || (self->button8470.touch.state & 2)) {
             self->count++;
             if (view->item.unk3 < self->count) {
@@ -925,7 +925,7 @@ int SellMenu_Update(State0206fc2c *self, GameScene0206 *scene) {
             UiPos_SetShown(&self->button8470.pos, 0);
             UiPos_SetShown(&self->button84B0.pos, 0);
             StateMsgArg arg;
-            arg.value = (u32)data_02186b74;
+            arg.value = (u32)s_Txt_SellMenu60_SellMenu60_0;
             arg.b4 = 0;
             arg.b5 = 0;
             arg.b6 = 0;
@@ -1090,7 +1090,7 @@ void SellMenu_DrawPage(State0206fc2c *self) {
     if (self->level != 0) {
         TextPrinter printer;
         TextPrinter_Construct(&printer, &self->bg1Screen, g_MenuTextFirstChr, self->chars, g_TextStyle);
-        TextPrinter_Printf(&printer, 0x1b, 9, data_02186c70, self->page + 1, self->level + 1);
+        TextPrinter_Printf(&printer, 0x1b, 9, s_Txt_SellMenu_DrawPage_0, self->page + 1, self->level + 1);
     }
     for (int i = 0; i < NUM_SLOTS; i++) {
         SellMenu_DrawSlotFrame(self, i);
@@ -1320,11 +1320,11 @@ u16 SellMenu_GetIconPalette(int slot, BOOL first) {
     return slot + (first ? 0 : 0x15);
 }
 
-/* Slot under the touch position (x, y), -1 if none (24x24 cells at data_0214f314). */
+/* Slot under the touch position (x, y), -1 if none (24x24 cells at s_SellMenuSlotPos). */
 // 0x02072300
 int SellMenu_SlotAt(u16 x, u16 y) {
     for (u32 i = 0; i < NUM_SLOTS; i++) {
-        if (TouchRect(data_0214f314[i].x, data_0214f314[i].y, 0x18, 0x18).Contains(x, y)) {
+        if (TouchRect(s_SellMenuSlotPos[i].x, s_SellMenuSlotPos[i].y, 0x18, 0x18).Contains(x, y)) {
             return i;
         }
     }
@@ -1518,7 +1518,7 @@ void SellMenu_OpenQuantityDialog(State0206fc2c *self, GameScene0206 *scene) {
         return;
     }
     StateMsgArg arg;
-    arg.value = (u32)data_02186b74;
+    arg.value = (u32)s_Txt_SellMenu60_SellMenu60_0;
     arg.b4 = 0;
     arg.b5 = 0;
     arg.b6 = 1;
@@ -1576,67 +1576,67 @@ void SellMenu_Close(State0206fc2c *self, GameScene0206 *scene) {
 
 // 0x02072cf0
 u32 SellMenu_PriceOf12F(State0206fc2c *self, int i) {
-    return data_0214f368[i];
+    return s_SellPrice_Item12F[i];
 }
 
 // 0x02072d00
 u32 SellMenu_PriceOf129(State0206fc2c *self, int i) {
-    return data_0214f388[i];
+    return s_SellPrice_Item129[i];
 }
 
 // 0x02072d10
 u32 SellMenu_PriceOf130(State0206fc2c *self, int i) {
-    return data_0214f390[i];
+    return s_SellPrice_Item130[i];
 }
 
 // 0x02072d20
 u32 SellMenu_PriceOf131(State0206fc2c *self, int i) {
-    return data_0214f3a0[i];
+    return s_SellPrice_Item131[i];
 }
 
 // 0x02072d30
 u32 SellMenu_PriceOf132(State0206fc2c *self, int i) {
-    return data_0214f3b0[i];
+    return s_SellPrice_Item132[i];
 }
 
 // 0x02072d40
 u32 SellMenu_PriceOf133(State0206fc2c *self, int i) {
-    return data_0214f3b8[i];
+    return s_SellPrice_Item133[i];
 }
 
 // 0x02072d50
 u32 SellMenu_PriceOf134(State0206fc2c *self, int i) {
-    return data_0214f3c8[i];
+    return s_SellPrice_Item134[i];
 }
 
 // 0x02072d60
 u32 SellMenu_PriceOf135(State0206fc2c *self, int i) {
-    return data_0214f3d8[i];
+    return s_SellPrice_Item135[i];
 }
 
 // 0x02072d70
 u32 SellMenu_PriceOf136(State0206fc2c *self, int i) {
-    return data_0214f3e8[i];
+    return s_SellPrice_Item136[i];
 }
 
 // 0x02072d80
 u32 SellMenu_PriceOf137(State0206fc2c *self, int i) {
-    return data_0214f3f0[i];
+    return s_SellPrice_Item137[i];
 }
 
 // 0x02072d90
 u32 SellMenu_PriceOf138(State0206fc2c *self, int i) {
-    return data_0214f400[i];
+    return s_SellPrice_Item138[i];
 }
 
-/* D0 of the BgTileRef with vtable data_0218689c. */
+/* D0 of the BgTileRef with vtable vtbl_BgTileRef0218689c. */
 // 0x02072da0
 void *BgTileRef0218689c_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D0 of the BgTileRef with vtable data_0218688c. */
+/* D0 of the BgTileRef with vtable vtbl_BgTileRef0218688c. */
 // 0x02072db4
 void *BgTileRef0218688c_DeletingDtor(void *self) {
     _ZdlPv(self);

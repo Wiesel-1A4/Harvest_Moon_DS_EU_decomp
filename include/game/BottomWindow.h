@@ -48,7 +48,7 @@ public:
     WindowAnyMsg msg;  /* 0x220 */
 };
 
-/* Mode 2 (text message, vtable data_021790d4; base vtable data_02179444). */
+/* Mode 2 (text message, vtable vtbl_WindowMode2; base vtable vtbl_WindowMode2Base). */
 class WindowMode2 : public WindowMode {
 public:
     u8 unkC[6];
@@ -66,7 +66,7 @@ public:
     u32 charsPerFrame;            /* 0x16F0: characters per frame */
 };
 
-/* Mode 3 (menu, vtable data_021790b4 / data_02179424; base vtable data_02179508). */
+/* Mode 3 (menu, vtable vtbl_WindowMode3 / vtbl_WindowMode3Menu; base vtable vtbl_WindowMode3Base). */
 class WindowMode3 : public WindowMode {
 public:
     u8 unkC[0x2C - 0xC];
@@ -79,7 +79,7 @@ public:
     UiDrawable *Cursor() { return (UiDrawable *)cursor; }
 };
 
-/* Mode 4 (menu, vtable data_02179094 / data_02179404; base vtable data_021794e8). */
+/* Mode 4 (menu, vtable vtbl_WindowMode4 / vtbl_WindowMode4Menu; base vtable vtbl_WindowMode4Base). */
 class WindowMode4 : public WindowMode {
 public:
     u8 unkC[0x28 - 0xC];

@@ -13,13 +13,13 @@ struct U16Point {
 
 extern "C" {
 
-extern const U16Point data_02149c98[];
+extern const U16Point s_StorageMenu_RucksackCellAt_0[];
 
-/* Index (+3) of the 24x24 cell of data_02149c98 that contains (x, y), -1 if none. */
+/* Index (+3) of the 24x24 cell of s_StorageMenu_RucksackCellAt_0 that contains (x, y), -1 if none. */
 // 0x0201f46c
 int StorageMenu_RucksackCellAt(void *self, u16 x, u16 y) {
     for (u32 i = 0; i < 21; i++) {
-        if (TouchRect(data_02149c98[i].x, data_02149c98[i].y, 0x18, 0x18).Contains(x, y)) {
+        if (TouchRect(s_StorageMenu_RucksackCellAt_0[i].x, s_StorageMenu_RucksackCellAt_0[i].y, 0x18, 0x18).Contains(x, y)) {
             return i + 3;
         }
     }
@@ -35,13 +35,13 @@ int StorageMenu_RucksackCellAt(void *self, u16 x, u16 y) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_02149c98[] = {
+extern const u32 s_StorageMenu_RucksackCellAt_0[] = {
     0x005c0034, 0x007c0034, 0x009c0034, 0x005c005c, 0x007c005c, 0x009c005c, 0x005c0074, 0x007c0074,
     0x009c0074, 0x005c008c, 0x007c008c, 0x009c008c, 0x005c00a4, 0x007c00a4, 0x009c00a4, 0x005c00bc,
     0x007c00bc, 0x009c00bc, 0x005c00d4, 0x007c00d4, 0x009c00d4, 0x00180020, 0x00180018, 0x005c005c,
     0x00100034, 0x00100008, 0x00600010, 0x00380060, 0x00040004,
 };
-extern const u32 data_02149d0c[] = {
+extern const u32 s_StoreMenu61_StoreMenu61_3[] = {
     0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,

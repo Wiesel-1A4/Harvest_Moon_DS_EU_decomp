@@ -7,10 +7,10 @@
 
 extern "C" {
 
-extern const MakerInfo data_0215676c[];
-extern const MakerPos data_0215678a[];
+extern const MakerInfo s_MushroomTypes[];
+extern const MakerPos s_MushroomWoodPos[];
 extern GameData *g_GameData;
-extern char data_022b6cc8[];
+extern char g_MapIcons[];
 extern Map *g_MakerMap;
 void _ZdaPv(void *p);
 int Rand_Next32(void);
@@ -109,7 +109,7 @@ BOOL Maker_PutItems(int index, int item, u32 count) {
         }
         return FALSE;
     }
-    const MakerInfo *info = &data_0215676c[type];
+    const MakerInfo *info = &s_MushroomTypes[type];
     m->active = 1;
     m->type = type;
     m->count = count;
@@ -163,8 +163,8 @@ BOOL Maker_TakeProduct(u32 index, MakerProduct *out) {
         m->unk2 = 1;
     } else {
         m->stage = 2;
-        m->timer = data_0215676c[m->type].stageTime[5];
-        Map_PutPatch(g_MakerMap, px, y, data_0215676c[m->type].patch + 1);
+        m->timer = s_MushroomTypes[m->type].stageTime[5];
+        Map_PutPatch(g_MakerMap, px, y, s_MushroomTypes[m->type].patch + 1);
     }
     return TRUE;
 }
@@ -187,7 +187,7 @@ int Maker_Remove(u32 index) {
     m->productsLeft = 0;
     m->ready = 0;
     m->bonus = 0;
-    MapIcons_Spawn(data_022b6cc8, 0x35, 0xb, (x + 2) << 11, (y + 3) << 11);
+    MapIcons_Spawn(g_MapIcons, 0x35, 0xb, (x + 2) << 11, (y + 3) << 11);
     if (g_MakerMap != NULL) {
         Map_PutPatch(g_MakerMap, x + 1, y + 1, index % 3 + 6);
         Map *map = g_MakerMap;
@@ -204,7 +204,7 @@ void Maker_DailyUpdate(void) {
             m->timer = m->timer - 1;
             if (m->timer == 0) {
                 m->stage = m->stage + 1;
-                m->timer = data_0215676c[m->type].stageTime[m->stage];
+                m->timer = s_MushroomTypes[m->type].stageTime[m->stage];
                 if (m->stage >= 3) {
                     m->ready = 1;
                 }
@@ -220,8 +220,8 @@ void Maker_DailyUpdate(void) {
 void Maker_DrawAll(Map *map) {
     MakerRec *m = (MakerRec *)g_GameData->makers;
     for (int i = 0; i < 6; i++) {
-        int x = data_0215678a[i].x;
-        int y = data_0215678a[i].y;
+        int x = s_MushroomWoodPos[i].x;
+        int y = s_MushroomWoodPos[i].y;
         if (m->used) {
             int b = !m->unk1 ? 0 : 1;
             int base = i % 3;
@@ -238,7 +238,7 @@ void Maker_DrawAll(Map *map) {
                     if (m->type == 0) {
                         x += 2;
                     }
-                    patch = m->stage + data_0215676c[m->type].patch - 1;
+                    patch = m->stage + s_MushroomTypes[m->type].patch - 1;
                 }
                 Map_PutPatch(map, x, y, patch);
             }
@@ -265,8 +265,8 @@ MakerRec *Maker_Get(int index) {
 
 // 0x020f2914
 MakerRec *Maker_GetWithPos(int index, int *x, int *y) {
-    *x = data_0215678a[index].x;
-    *y = data_0215678a[index].y;
+    *x = s_MushroomWoodPos[index].x;
+    *y = s_MushroomWoodPos[index].y;
     return &((MakerRec *)g_GameData->makers)[index];
 }
 

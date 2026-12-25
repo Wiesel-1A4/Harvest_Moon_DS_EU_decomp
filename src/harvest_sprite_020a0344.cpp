@@ -1,9 +1,9 @@
 /*
  * Entity status accessor (SpriteRef, game/ListMenu.h): a stack object {vptr vtbl_SpriteRef,
  * inner object {vptr, id}} built by SpriteRef_Init. Entity ids 0x53..0xA6 (HSprite_IsWorkerId) use
- * the 0xC-byte records at GameData+0x5A54 (vtable data_02189ac8), the others (0xA7..0xAE)
- * the 4-byte records at GameData+0x5E44 (vtable data_02189a90); both derive from the
- * abstract base with vtable data_02189b00.
+ * the 0xC-byte records at GameData+0x5A54 (vtable vtbl_HSpriteStatusA), the others (0xA7..0xAE)
+ * the 4-byte records at GameData+0x5E44 (vtable vtbl_HSpriteStatusB); both derive from the
+ * abstract base with vtable vtbl_HSpriteStatus.
  * Probably the Harvest Sprites: the sprite list (SpriteListMenu, src/unk/unk_02034f48.cpp)
  * shows the ids 0x53..0xAE whose slot 8 is set (92) plus the event flags 0xAD..0xB5 (9) = 101;
  * slot 2 is drawn as a bar (max 255), slot 4 (ids < 0xA7) as a second bar.
@@ -20,12 +20,12 @@ struct StatusBase;
 
 extern "C" {
 
-extern const int data_02189a70;  /* 0x53 */
-extern const int data_02189a74;  /* 0xA6 */
+extern const int s_WorkerId_Min;  /* 0x53 */
+extern const int s_WorkerId_Max;  /* 0xA6 */
 extern char vtbl_SpriteRef[];
-extern char data_02189a90[];
-extern char data_02189ac8[];
-extern char data_02189b00[];
+extern char vtbl_HSpriteStatusB[];
+extern char vtbl_HSpriteStatusA[];
+extern char vtbl_HSpriteStatus[];
 extern GameData *g_GameData;
 BOOL InRange_IntE(const int &v, const int &lo, const int &hi);
 BOOL HSprite_IsWorkerId(int id);
@@ -36,7 +36,7 @@ void _ZdlPv(void *p);
 
 /*
  * Inner object of SpriteRef (stand-ins without real vtables, the virtual functions below are
- * extern "C" functions taking the object): abstract base (vtable data_02189b00 = {0, D0
+ * extern "C" functions taking the object): abstract base (vtable vtbl_HSpriteStatus = {0, D0
  * HSpriteStatus_DeletingDtor, HSpriteStatus_DefaultGetFriendship, HSpriteStatus_DefaultSetFriendship, HSpriteStatus_DefaultGetExperience, HSpriteStatus_DefaultSetExperience, HSpriteStatus_DefaultSetRescuedFlags,
  * HSpriteStatus_DefaultSetRescued, HSpriteStatus_DefaultIsRescued, HSpriteStatus_DefaultGetBit3, HSpriteStatus_DefaultGetBit4, HSpriteStatus_DefaultGetFlag16}).
  */
@@ -44,25 +44,25 @@ struct StatusBase {
     void *vtable;  /* 0x0 */
     int id;        /* 0x4: entity id */
 
-    StatusBase() { vtable = data_02189b00; }
+    StatusBase() { vtable = vtbl_HSpriteStatus; }
 };
 
-/* Entities 0x53..0xA6, vtable data_02189ac8 = {D1 HSpriteStatusA_Dtor, D0 HSpriteStatusA_DeletingDtor, GetValue2
+/* Entities 0x53..0xA6, vtable vtbl_HSpriteStatusA = {D1 HSpriteStatusA_Dtor, D0 HSpriteStatusA_DeletingDtor, GetValue2
    HSprite_GetFriendship, SetValue2 HSprite_SetFriendship, GetValue3 HSprite_GetExperience, SetValue3 HSprite_SetExperience,
    HSprite_SetRescuedFlags, HSprite_SetRescued, HSprite_IsRescued, HSprite_GetBit3, HSprite_GetBit4, HSpriteStatus_DefaultGetFlag16}. */
 struct StatusA : StatusBase {
     StatusA(int id_) {
-        vtable = data_02189ac8;
+        vtable = vtbl_HSpriteStatusA;
         id = id_;
     }
 };
 
-/* Entities 0xA7..0xAE, vtable data_02189a90 = {D1 HSpriteStatusB_Dtor, D0 HSpriteStatusB_DeletingDtor, GetValue
+/* Entities 0xA7..0xAE, vtable vtbl_HSpriteStatusB = {D1 HSpriteStatusB_Dtor, D0 HSpriteStatusB_DeletingDtor, GetValue
    HSprite_ExtraGetFriendship, SetValue HSprite_ExtraSetFriendship, HSpriteStatus_DefaultGetExperience, HSpriteStatus_DefaultSetExperience, HSprite_ExtraSetRescuedFlags,
    HSprite_ExtraSetRescued, HSprite_ExtraIsRescued, HSprite_ExtraGetFlag1, HSprite_ExtraGetFlag2, HSprite_ExtraGetFlag16}. */
 struct StatusB : StatusBase {
     StatusB(int id_) {
-        vtable = data_02189a90;
+        vtable = vtbl_HSpriteStatusB;
         id = id_;
     }
 };
@@ -86,7 +86,7 @@ extern "C" {
 /* Entity id 0x53..0xA6 (records at GameData+0x5A54). */
 // 0x020a0344
 BOOL HSprite_IsWorkerId(int id) {
-    return InRange_IntE(id, data_02189a70, data_02189a74);
+    return InRange_IntE(id, s_WorkerId_Min, s_WorkerId_Max);
 }
 
 /* Constructor: the inner object's class depends on the id. */
@@ -526,31 +526,31 @@ void HSpriteStatus_DefaultGetBit4(void);
 u32 data_02189a60[] = {
     0xffff0000, 0x000000ae, 0x00000000, 0x00000053,
 };
-u32 data_02189a70[] = {
+u32 s_WorkerId_Min[] = {
     0x00000053,
 };
-u32 data_02189a74[] = {
+u32 s_WorkerId_Max[] = {
     0x000000a6, 0x00000000, 0x00000000,
 };
 void *vtbl_SpriteRef[] = {
     (void *)SpriteRef_Destroy, (void *)SpriteRef_Delete, NULL,
     NULL,
 };
-void *data_02189a90[] = {
+void *vtbl_HSpriteStatusB[] = {
     (void *)HSpriteStatusB_Dtor, (void *)HSpriteStatusB_DeletingDtor, (void *)HSprite_ExtraGetFriendship,
     (void *)HSprite_ExtraSetFriendship, (void *)HSpriteStatus_DefaultGetExperience, (void *)HSpriteStatus_DefaultSetExperience,
     (void *)HSprite_ExtraSetRescuedFlags, (void *)HSprite_ExtraSetRescued, (void *)HSprite_ExtraIsRescued,
     (void *)HSprite_ExtraGetFlag1, (void *)HSprite_ExtraGetFlag2, (void *)HSprite_ExtraGetFlag16,
     NULL, NULL,
 };
-void *data_02189ac8[] = {
+void *vtbl_HSpriteStatusA[] = {
     (void *)HSpriteStatusA_Dtor, (void *)HSpriteStatusA_DeletingDtor, (void *)HSprite_GetFriendship,
     (void *)HSprite_SetFriendship, (void *)HSprite_GetExperience, (void *)HSprite_SetExperience,
     (void *)HSprite_SetRescuedFlags, (void *)HSprite_SetRescued, (void *)HSprite_IsRescued,
     (void *)HSprite_GetBit3, (void *)HSprite_GetBit4, (void *)HSpriteStatus_DefaultGetFlag16,
     NULL, NULL,
 };
-void *data_02189b00[] = {
+void *vtbl_HSpriteStatus[] = {
     NULL, (void *)HSpriteStatus_DeletingDtor, (void *)HSpriteStatus_DefaultGetFriendship,
     (void *)HSpriteStatus_DefaultSetFriendship, (void *)HSpriteStatus_DefaultGetExperience, (void *)HSpriteStatus_DefaultSetExperience,
     (void *)HSpriteStatus_DefaultSetRescuedFlags, (void *)HSpriteStatus_DefaultSetRescued, (void *)HSpriteStatus_DefaultIsRescued,

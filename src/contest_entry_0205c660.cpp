@@ -8,151 +8,151 @@
 
 extern "C" {
 
-extern const WindowMode3Data data_0214d7e0;
+extern const WindowMode3Data s_StateMachine_PostMenu2_0;
 extern const u32 g_VramFreeOffset;
-extern char data_02183530[];
-extern char data_02183534[];
-extern char data_02183538[];
-extern char data_02183540[];
-extern char data_02183544[];
-extern char data_02183548[];
-extern char data_0218354c[];
-extern char data_02183550[];
-extern char data_02183554[];
-extern char data_02183578[];
-extern char data_0218359c[];
-extern char data_021835c0[];
-extern char data_021835e0[];
-extern char data_02183600[];
-extern char data_02183620[];
-extern char data_02183640[];
-extern char data_02183660[];
-extern char data_0218368c[];
-extern char data_021836b8[];
-extern char data_021836e4[];
-extern char data_02183710[];
-extern char data_0218372c[];
-extern char data_02183748[];
-extern char data_02183764[];
-extern char data_02183780[];
-extern char data_021837a8[];
-extern char data_021837d4[];
-extern char data_02183800[];
-extern char data_0218382c[];
-extern char data_02183850[];
-extern char data_02183878[];
-extern char data_0218389c[];
-extern char data_021838c0[];
-extern char data_021838e0[];
-extern char data_02183900[];
-extern char data_02183920[];
-extern char data_02183940[];
-extern char data_02183960[];
-extern char data_02183984[];
-extern char data_021839a4[];
-extern char data_021839c4[];
-extern char data_021839d8[];
-extern char data_021839ec[];
-extern char data_02183a00[];
-extern char data_02183a10[];
-extern char data_02183a28[];
-extern char data_02183a40[];
-extern char data_02183a5c[];
-extern char data_02183a74[];
-extern char data_02183aa0[];
-extern char data_02183ad4[];
-extern char data_02183b00[];
-extern char data_02183b28[];
-extern char data_02183b58[];
-extern char data_02183b78[];
-extern char data_02183b98[];
-extern char data_02183bb8[];
-extern char data_02183bd8[];
-extern char data_02183bec[];
-extern char data_02183c04[];
-extern char data_02183c14[];
-extern char data_02183c28[];
-extern char data_02183c44[];
-extern char data_02183c84[];
-extern char data_02183cc4[];
-extern char data_02183d04[];
-extern char data_02183d3c[];
-extern char data_02183d70[];
-extern char data_02183db4[];
-extern char data_02183de8[];
-extern char data_02183e28[];
-extern char data_02183e5c[];
-extern char data_02183e90[];
-extern char data_02183ed0[];
-extern char data_02183f00[];
-extern char data_02183f40[];
-extern char data_02183f74[];
-extern char data_02183fa4[];
-extern char data_02183fcc[];
-extern char data_02183ff4[];
-extern char data_02184014[];
-extern char data_02184038[];
-extern char data_02184058[];
-extern char data_02184098[];
-extern char data_021840dc[];
-extern char data_0218411c[];
-extern char data_02184154[];
-extern char data_0218418c[];
-extern char data_021841d0[];
-extern char data_02184204[];
-extern char data_02184244[];
-extern char data_02184278[];
-extern char data_021842b0[];
-extern char data_021842e8[];
-extern char data_0218432c[];
-extern char data_02184360[];
-extern char data_021843a0[];
-extern char data_021843d8[];
-extern char data_0218440c[];
-extern char data_02184450[];
-extern char data_02184480[];
-extern char data_021844c0[];
-extern char data_021844f4[];
-extern char data_02184528[];
-extern char data_02184558[];
-extern char data_02184580[];
-extern char data_021845a8[];
-extern char data_021845c8[];
-extern char data_021845ec[];
-extern char data_02184610[];
-extern char data_02184638[];
-extern char data_02184678[];
-extern char data_021846b8[];
-extern char data_021846e0[];
-extern char data_02184724[];
-extern char data_02184754[];
-extern char data_0218477c[];
-extern char data_021847bc[];
-extern char data_021847f8[];
-extern char data_02184814[];
-extern char data_0218484c[];
-extern char data_02184884[];
-extern char data_021848ac[];
-extern char data_021848e4[];
-extern char data_02184918[];
-extern char data_0218493c[];
-extern char data_02184970[];
-extern char data_021849a0[];
-extern char data_021849c4[];
-extern char data_021849fc[];
-extern char data_02184a3c[];
-extern char data_02184a80[];
-extern char data_02184ac0[];
-extern char data_02184af4[];
-extern char data_02184b28[];
-extern char data_02184b68[];
-extern char data_02184b98[];
-extern char data_02184bd8[];
-extern char data_02184c0c[];
-extern char data_02184c30[];
-extern char data_02184c54[];
-extern char data_02184c7c[];
-extern char data_02184c9c[];
+extern char s_Txt_ContestEntry_Update_FR[];
+extern char s_Txt_ContestEntry_Update_1_FR[];
+extern char s_Txt_ContestEntry_Update_DE[];
+extern char s_Txt_ContestEntry_Update_1_DE[];
+extern char s_Txt_ContestEntry_Update_IT[];
+extern char s_Txt_ContestEntry_Update_1_IT[];
+extern char s_Txt_ContestEntry_Update_ES[];
+extern char s_Txt_ContestEntry_Update_EN[];
+extern char s_Txt_ContestEntry_Update_2_FR[];
+extern char s_Txt_ContestEntry_Update_0[];
+extern char s_Txt_ContestEntry_Update_1[];
+extern char s_Txt_ContestEntry_Update_2[];
+extern char s_Txt_ContestEntry_Update_2_DE[];
+extern char s_Txt_ContestEntry_Update_3[];
+extern char s_Txt_ContestEntry_Update_4[];
+extern char s_Txt_ContestEntry_Update_5[];
+extern char s_Txt_ContestEntry_Update_2_IT[];
+extern char s_Txt_ContestEntry_Update_6[];
+extern char s_Txt_ContestEntry_Update_7[];
+extern char s_Txt_ContestEntry_Update_8[];
+extern char s_Txt_ContestEntry_Update_1_ES[];
+extern char s_Txt_ContestEntry_Update_9[];
+extern char s_Txt_ContestEntry_Update_10[];
+extern char s_Txt_ContestEntry_Update_11[];
+extern char s_Txt_ContestEntry_Update_1_EN[];
+extern char s_Txt_ContestEntry_Update_12[];
+extern char s_Txt_ContestEntry_Update_13[];
+extern char s_Txt_ContestEntry_Update_14[];
+extern char s_Txt_ContestEntry_Update_3_FR[];
+extern char s_Txt_ContestEntry_Update_15[];
+extern char s_Txt_ContestEntry_Update_16[];
+extern char s_Txt_ContestEntry_Update_17[];
+extern char s_Txt_ContestEntry_Update_3_DE[];
+extern char s_Txt_ContestEntry_Update_18[];
+extern char s_Txt_ContestEntry_Update_19[];
+extern char s_Txt_ContestEntry_Update_20[];
+extern char s_Txt_ContestEntry_Update_3_IT[];
+extern char s_Txt_ContestEntry_Update_21[];
+extern char s_Txt_ContestEntry_Update_22[];
+extern char s_Txt_ContestEntry_Update_23[];
+extern char s_Txt_ContestEntry_Update_2_ES[];
+extern char s_Txt_ContestEntry_Update_24[];
+extern char s_Txt_ContestEntry_Update_25[];
+extern char s_Txt_ContestEntry_Update_26[];
+extern char s_Txt_ContestEntry_Update_2_EN[];
+extern char s_Txt_ContestEntry_Update_27[];
+extern char s_Txt_ContestEntry_Update_28[];
+extern char s_Txt_ContestEntry_Update_29[];
+extern char s_Txt_ContestEntry_Update_4_FR[];
+extern char s_Txt_ContestEntry_Update_4_DE[];
+extern char s_Txt_ContestEntry_Update_4_IT[];
+extern char s_Txt_ContestEntry_Update_3_ES[];
+extern char s_Txt_ContestEntry_Update_3_EN[];
+extern char s_Txt_ContestEntry_Update_5_DE[];
+extern char s_Txt_ContestEntry_Update_30[];
+extern char s_Txt_ContestEntry_Update_31[];
+extern char s_Txt_ContestEntry_Update_32[];
+extern char s_Txt_ContestEntry_Update_5_FR[];
+extern char s_Txt_ContestEntry_Update_6_DE[];
+extern char s_Txt_ContestEntry_Update_5_IT[];
+extern char s_Txt_ContestEntry_Update_4_ES[];
+extern char s_Txt_ContestEntry_Update_4_EN[];
+extern char s_Txt_ContestEntry_Update_6_FR[];
+extern char s_Txt_ContestEntry_Update_7_DE[];
+extern char s_Txt_ContestEntry_Update_6_IT[];
+extern char s_Txt_ContestEntry_Update_5_ES[];
+extern char s_Txt_ContestEntry_Update_5_EN[];
+extern char s_Txt_ContestEntry_Update_7_FR[];
+extern char s_Txt_ContestEntry_Update_8_DE[];
+extern char s_Txt_ContestEntry_Update_7_IT[];
+extern char s_Txt_ContestEntry_Update_6_ES[];
+extern char s_Txt_ContestEntry_Update_6_EN[];
+extern char s_Txt_ContestEntry_Update_8_FR[];
+extern char s_Txt_ContestEntry_Update_9_DE[];
+extern char s_Txt_ContestEntry_Update_8_IT[];
+extern char s_Txt_ContestEntry_Update_7_ES[];
+extern char s_Txt_ContestEntry_Update_7_EN[];
+extern char s_Txt_ContestEntry_Update_9_FR[];
+extern char s_Txt_ContestEntry_Update_10_DE[];
+extern char s_Txt_ContestEntry_Update_9_IT[];
+extern char s_Txt_ContestEntry_Update_8_ES[];
+extern char s_Txt_ContestEntry_Update_8_EN[];
+extern char s_Txt_ContestEntry_Update_10_FR[];
+extern char s_Txt_ContestEntry_Update_11_DE[];
+extern char s_Txt_ContestEntry_Update_10_IT[];
+extern char s_Txt_ContestEntry_Update_9_ES[];
+extern char s_Txt_ContestEntry_Update_9_EN[];
+extern char s_Txt_ContestEntry_Update_11_FR[];
+extern char s_Txt_ContestEntry_Update_12_DE[];
+extern char s_Txt_ContestEntry_Update_11_IT[];
+extern char s_Txt_ContestEntry_Update_10_ES[];
+extern char s_Txt_ContestEntry_Update_10_EN[];
+extern char s_Txt_ContestEntry_Update_11_EN[];
+extern char s_Txt_ContestEntry_Update_12_FR[];
+extern char s_Txt_ContestEntry_Update_13_DE[];
+extern char s_Txt_ContestEntry_Update_12_IT[];
+extern char s_Txt_ContestEntry_Update_11_ES[];
+extern char s_Txt_ContestEntry_Update_12_EN[];
+extern char s_Txt_ContestEntry_Update_13_FR[];
+extern char s_Txt_ContestEntry_Update_14_DE[];
+extern char s_Txt_ContestEntry_Update_13_IT[];
+extern char s_Txt_ContestEntry_Update_12_ES[];
+extern char s_Txt_ContestEntry_Update_13_EN[];
+extern char s_Txt_ContestEntry_Update_14_EN[];
+extern char s_Txt_ContestEntry_Update_14_FR[];
+extern char s_Txt_ContestEntry_Update_15_DE[];
+extern char s_Txt_ContestEntry_Update_14_IT[];
+extern char s_Txt_ContestEntry_Update_13_ES[];
+extern char s_Txt_ContestEntry_Update_15_EN[];
+extern char s_Txt_ContestEntry_Update_16_EN[];
+extern char s_Txt_ContestEntry_Update_15_FR[];
+extern char s_Txt_ContestEntry_Update_33[];
+extern char s_Txt_ContestEntry_Update_34[];
+extern char s_Txt_ContestEntry_Update_16_DE[];
+extern char s_Txt_ContestEntry_Update_35[];
+extern char s_Txt_ContestEntry_Update_36[];
+extern char s_Txt_ContestEntry_Update_15_IT[];
+extern char s_Txt_ContestEntry_Update_37[];
+extern char s_Txt_ContestEntry_Update_38[];
+extern char s_Txt_ContestEntry_Update_14_ES[];
+extern char s_Txt_ContestEntry_Update_39[];
+extern char s_Txt_ContestEntry_Update_40[];
+extern char s_Txt_ContestEntry_Update_17_EN[];
+extern char s_Txt_ContestEntry_Update_41[];
+extern char s_Txt_ContestEntry_Update_42[];
+extern char s_Txt_ContestEntry_Update_43[];
+extern char s_Txt_ContestEntry_Update_44[];
+extern char s_Txt_ContestEntry_Update_45[];
+extern char s_Txt_ContestEntry_Update_18_EN[];
+extern char s_Txt_ContestEntry_Update_16_FR[];
+extern char s_Txt_ContestEntry_Update_17_DE[];
+extern char s_Txt_ContestEntry_Update_16_IT[];
+extern char s_Txt_ContestEntry_Update_15_ES[];
+extern char s_Txt_ContestEntry_Update_19_EN[];
+extern char s_Txt_ContestEntry_Update_17_FR[];
+extern char s_Txt_ContestEntry_Update_18_DE[];
+extern char s_Txt_ContestEntry_Update_17_IT[];
+extern char s_Txt_ContestEntry_Update_16_ES[];
+extern char s_Txt_ContestEntry_Update_20_EN[];
+extern char s_Txt_ContestEntry_Update_18_FR[];
+extern char s_Txt_ContestEntry_Update_19_DE[];
+extern char s_Txt_ContestEntry_Update_18_IT[];
+extern char s_Txt_ContestEntry_Update_17_ES[];
 extern GameData *g_GameData;
 void StateMsg_Dtor(StateMsg *self);
 struct ContestScene;
@@ -202,7 +202,7 @@ BOOL ScriptRunner_IsRunning(ScriptRunner *self);
  * calls); the ROM needs the pass-1 leaf order `ldr owner; add sp (msg); ...; mov r3 ... mov r2`,
  * ours picks `mov r3, #1` right after the owner load (scheduling.md [CE2], unsolved.md).
  * To use it, switch the file to typed declarations (these:
- * data_0214d7e0 = const WindowMode3Data, g_VramFreeOffset = const u32, g_GameData = GameData *,
+ * s_StateMachine_PostMenu2_0 = const WindowMode3Data, g_VramFreeOffset = const u32, g_GameData = GameData *,
  * StateMsg_Dtor(StateMsg *), TalkScreenMain_Update(TalkScreenState *, ContestScene *),
  * TextRenderer_SetArea1Chr/UseArea1, TextWindow_SetScrollSpeed/ScrollTo, ContestEntry_BuildList,
  * GameVar_Set(int, int), Fade_Start(int, int, int), ScriptMgr_RunScript(ScriptRunner *, 8 x int),
@@ -253,7 +253,7 @@ inline int StateMachine_PostMenu2(StateMachine *sm, const WindowMode3Data &tmpl,
     return StateMachine_Message(sm, (StateMsg *)&msg);
 }
 
-#define CE_MENU(sm, t1, t2) StateMachine_PostMenu2(sm, data_0214d7e0, t2, t1)
+#define CE_MENU(sm, t1, t2) StateMachine_PostMenu2(sm, s_StateMachine_PostMenu2_0, t2, t1)
 
 /*
  * Message 8 {text, 2, 1, 1}. This 16 KB function is too big for mwcc to inline everything: the
@@ -375,15 +375,15 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
     }
     if (self->askEnter) {
         if (g_GameData->language == 2) {
-            CE_MENU(self->owner, data_02183534, data_02183530);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_1_FR, s_Txt_ContestEntry_Update_FR);
         } else if (g_GameData->language == 3) {
-            CE_MENU(self->owner, data_02183540, data_02183538);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_1_DE, s_Txt_ContestEntry_Update_DE);
         } else if (g_GameData->language == 4) {
-            CE_MENU(self->owner, data_02183548, data_02183544);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_1_IT, s_Txt_ContestEntry_Update_IT);
         } else if (g_GameData->language == 5) {
-            CE_MENU(self->owner, data_0218354c, data_02183544);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_ES, s_Txt_ContestEntry_Update_IT);
         } else if (g_GameData->language == 1) {
-            CE_MENU(self->owner, data_02183550, data_02183544);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_EN, s_Txt_ContestEntry_Update_IT);
         }
         if (StateMachine_Post(self->owner, 2) == 0) {
             GameVar_Set(0x9a, self->chosen);
@@ -394,16 +394,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183554);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2_FR);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183578);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_0);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_0218359c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_1);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_021835c0);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2);
                     break;
                 }
             } else if (g_GameData->language == 3) {
@@ -411,16 +411,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_021835e0);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2_DE);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183600);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183620);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_4);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183640);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_5);
                     break;
                 }
             } else if (g_GameData->language == 4) {
@@ -428,16 +428,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183660);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2_IT);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_0218368c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_6);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_021836b8);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_7);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_021836e4);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_8);
                     break;
                 }
             } else if (g_GameData->language == 5) {
@@ -445,16 +445,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183710);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_1_ES);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_0218372c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_9);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183748);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_10);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183764);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_11);
                     break;
                 }
             } else if (g_GameData->language == 1) {
@@ -462,16 +462,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183780);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_1_EN);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_021837a8);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_12);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_021837d4);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_13);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183800);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_14);
                     break;
                 }
             }
@@ -482,16 +482,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_0218382c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3_FR);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183850);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_15);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183878);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_16);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_0218389c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_17);
                     break;
                 }
             } else if (g_GameData->language == 3) {
@@ -499,16 +499,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_021838c0);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3_DE);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_021838e0);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_18);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183900);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_19);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183920);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_20);
                     break;
                 }
             } else if (g_GameData->language == 4) {
@@ -516,16 +516,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183940);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3_IT);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183960);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_21);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183984);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_22);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_021839a4);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_23);
                     break;
                 }
             } else if (g_GameData->language == 5) {
@@ -533,16 +533,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_021839c4);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2_ES);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_021839d8);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_24);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_021839ec);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_25);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183a00);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_26);
                     break;
                 }
             } else if (g_GameData->language == 1) {
@@ -550,16 +550,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183a10);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2_EN);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183a28);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_27);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183a40);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_28);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183a5c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_29);
                     break;
                 }
             }
@@ -569,27 +569,27 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
     }
     if (self->askQuit) {
         if (g_GameData->language == 2) {
-            CE_MENU(self->owner, data_02183534, data_02183530);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_1_FR, s_Txt_ContestEntry_Update_FR);
         } else if (g_GameData->language == 3) {
-            CE_MENU(self->owner, data_02183540, data_02183538);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_1_DE, s_Txt_ContestEntry_Update_DE);
         } else if (g_GameData->language == 4) {
-            CE_MENU(self->owner, data_02183548, data_02183544);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_1_IT, s_Txt_ContestEntry_Update_IT);
         } else if (g_GameData->language == 5) {
-            CE_MENU(self->owner, data_0218354c, data_02183544);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_ES, s_Txt_ContestEntry_Update_IT);
         } else if (g_GameData->language == 1) {
-            CE_MENU(self->owner, data_02183550, data_02183544);
+            CE_MENU(self->owner, s_Txt_ContestEntry_Update_EN, s_Txt_ContestEntry_Update_IT);
         }
         if (StateMachine_Post(self->owner, 2) == 0) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02183a74);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_4_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02183aa0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_4_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02183ad4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_4_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02183b00);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02183b28);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3_EN);
             }
             self->askQuit = 0;
             self->fadeOut = 1;
@@ -600,16 +600,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_0218382c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3_FR);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183850);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_15);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183878);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_16);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_0218389c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_17);
                     break;
                 }
             } else if (g_GameData->language == 3) {
@@ -617,16 +617,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183b58);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_5_DE);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183b78);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_30);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183b98);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_31);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183bb8);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_32);
                     break;
                 }
             } else if (g_GameData->language == 4) {
@@ -634,16 +634,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183940);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_3_IT);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183960);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_21);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183984);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_22);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_021839a4);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_23);
                     break;
                 }
             } else if (g_GameData->language == 5) {
@@ -651,16 +651,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_021839c4);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2_ES);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_021839d8);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_24);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_021839ec);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_25);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183a00);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_26);
                     break;
                 }
             } else if (g_GameData->language == 1) {
@@ -668,16 +668,16 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
                 case 0:
                     break;
                 case 1:
-                    CE_TEXT(self->owner, data_02183a10);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_2_EN);
                     break;
                 case 2:
-                    CE_TEXT(self->owner, data_02183a28);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_27);
                     break;
                 case 3:
-                    CE_TEXT(self->owner, data_02183a40);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_28);
                     break;
                 case 4:
-                    CE_TEXT(self->owner, data_02183a5c);
+                    CE_TEXT(self->owner, s_Txt_ContestEntry_Update_29);
                     break;
                 }
             }
@@ -689,15 +689,15 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
     if (ListCursor_Update(&self->cursor, &self->window, 1) == -1) {
         if (self->prevState != 0x42 && self->prevState != 0x43) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02183bd8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_5_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02183bec);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_6_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02183c04);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_5_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02183c14);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_4_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02183c28);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_4_EN);
             }
             self->askQuit = 1;
             return 0;
@@ -743,55 +743,55 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
     case 1:
         if (AnimalVar(self->ids[sel]).Data()->vfunc0C() == 2 || AnimalVar(self->ids[sel]).Data()->vfunc0C() == 1) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02183c44);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_6_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02183c84);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_7_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02183cc4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_6_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02183d04);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_5_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02183d3c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_5_EN);
             }
         } else {
             int k1 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
             if (k1 == 3) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02183d70);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_7_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02183db4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_8_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02183de8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_7_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02183e28);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_6_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02183e5c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_6_EN);
             }
         } else {
             int k2 = AnimalVar(self->ids[sel]).Data()->vfunc10();
             if (k2 == 2) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02183e90);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_8_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02183ed0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_9_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02183f00);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_8_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02183f40);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_7_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02183f74);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_7_EN);
             }
         } else {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02183fa4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_9_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02183fcc);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_10_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02183ff4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_9_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02184014);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_8_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02184038);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_8_EN);
             }
             self->chosen = self->ids[sel];
             self->askEnter = 1;
@@ -802,75 +802,75 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
     case 2:
         if (AnimalVar(self->ids[sel]).Data()->vfunc0C() == 2 || AnimalVar(self->ids[sel]).Data()->vfunc0C() == 1) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02184058);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_10_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02184098);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_11_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_021840dc);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_10_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_0218411c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_9_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02184154);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_9_EN);
             }
         } else {
             int k3 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
             if (k3 == 3) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_0218418c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_11_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_021841d0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_12_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02184204);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_11_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02184244);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_10_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02184278);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_10_EN);
             } else {
-                CE_TEXT(self->owner, data_021842b0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_11_EN);
             }
         } else {
             int k4 = AnimalVar(self->ids[sel]).Data()->vfunc34();
             if (k4 == 0) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_021842e8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_12_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_0218432c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_13_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02184360);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_12_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_021843a0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_11_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_021843d8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_12_EN);
             }
         } else {
             int k5 = AnimalVar(self->ids[sel]).Data()->vfunc10();
             if (k5 == 2) {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_0218440c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_13_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02184450);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_14_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02184480);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_13_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_021844c0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_12_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_021844f4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_13_EN);
             } else {
-                CE_TEXT(self->owner, data_02184528);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_14_EN);
             }
         } else {
             if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02184558);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_14_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02184580);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_15_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_021845a8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_14_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_021845c8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_13_ES);
             } else if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_021845ec);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_15_EN);
             } else {
-                CE_TEXT(self->owner, data_02184610);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_16_EN);
             }
             self->chosen = self->ids[sel];
             self->askEnter = 1;
@@ -884,13 +884,13 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
             {
                 int k6 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
                 if (k6 == 2) {
-                CE_TEXT(self->owner, data_02184638);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_15_FR);
             } else {
                 int k7 = AnimalVar(self->ids[sel]).Data()->vfunc10();
                 if (k7 == 2) {
-                CE_TEXT(self->owner, data_02184678);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_33);
             } else {
-                CE_TEXT(self->owner, data_021846b8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_34);
                 self->chosen = self->ids[sel];
                 self->askEnter = 1;
             }
@@ -900,13 +900,13 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
             {
                 int k8 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
                 if (k8 == 2) {
-                CE_TEXT(self->owner, data_021846e0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_16_DE);
             } else {
                 int k9 = AnimalVar(self->ids[sel]).Data()->vfunc10();
                 if (k9 == 2) {
-                CE_TEXT(self->owner, data_02184724);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_35);
             } else {
-                CE_TEXT(self->owner, data_02184754);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_36);
                 self->chosen = self->ids[sel];
                 self->askEnter = 1;
             }
@@ -916,13 +916,13 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
             {
                 int k10 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
                 if (k10 == 2) {
-                CE_TEXT(self->owner, data_0218477c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_15_IT);
             } else {
                 int k11 = AnimalVar(self->ids[sel]).Data()->vfunc10();
                 if (k11 == 2) {
-                CE_TEXT(self->owner, data_021847bc);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_37);
             } else {
-                CE_TEXT(self->owner, data_021847f8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_38);
                 self->chosen = self->ids[sel];
                 self->askEnter = 1;
             }
@@ -932,13 +932,13 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
             {
                 int k12 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
                 if (k12 == 2) {
-                CE_TEXT(self->owner, data_02184814);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_14_ES);
             } else {
                 int k13 = AnimalVar(self->ids[sel]).Data()->vfunc10();
                 if (k13 == 2) {
-                CE_TEXT(self->owner, data_0218484c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_39);
             } else {
-                CE_TEXT(self->owner, data_02184884);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_40);
                 self->chosen = self->ids[sel];
                 self->askEnter = 1;
             }
@@ -948,13 +948,13 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
             {
                 int k14 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
                 if (k14 == 2) {
-                CE_TEXT(self->owner, data_021848ac);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_17_EN);
             } else {
                 int k15 = AnimalVar(self->ids[sel]).Data()->vfunc10();
                 if (k15 == 2) {
-                CE_TEXT(self->owner, data_021848e4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_41);
             } else {
-                CE_TEXT(self->owner, data_02184918);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_42);
                 self->chosen = self->ids[sel];
                 self->askEnter = 1;
             }
@@ -964,13 +964,13 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
             {
                 int k16 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
                 if (k16 == 2) {
-                CE_TEXT(self->owner, data_0218493c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_43);
             } else {
                 int k17 = AnimalVar(self->ids[sel]).Data()->vfunc10();
                 if (k17 == 2) {
-                CE_TEXT(self->owner, data_02184970);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_44);
             } else {
-                CE_TEXT(self->owner, data_021849a0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_45);
                 self->chosen = self->ids[sel];
                 self->askEnter = 1;
             }
@@ -983,41 +983,41 @@ int ContestEntry_Update(ContestEntryState *self, ContestScene *scene) {
             int k18 = AnimalVar(self->ids[sel]).Data()->vfunc0C();
             if (k18 == 2) {
             if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_021849c4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_18_EN);
             } else if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_021849fc);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_16_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02184a3c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_17_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02184a80);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_16_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02184ac0);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_15_ES);
             }
         } else {
             int k19 = AnimalVar(self->ids[sel]).Data()->vfunc10();
             if (k19 == 2) {
             if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02184af4);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_19_EN);
             } else if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02184b28);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_17_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02184b68);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_18_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02184b98);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_17_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02184bd8);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_16_ES);
             }
         } else {
             if (g_GameData->language == 1) {
-                CE_TEXT(self->owner, data_02184c0c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_20_EN);
             } else if (g_GameData->language == 2) {
-                CE_TEXT(self->owner, data_02184c30);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_18_FR);
             } else if (g_GameData->language == 3) {
-                CE_TEXT(self->owner, data_02184c54);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_19_DE);
             } else if (g_GameData->language == 4) {
-                CE_TEXT(self->owner, data_02184c7c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_18_IT);
             } else if (g_GameData->language == 5) {
-                CE_TEXT(self->owner, data_02184c9c);
+                CE_TEXT(self->owner, s_Txt_ContestEntry_Update_17_ES);
             }
             self->chosen = self->ids[sel];
             self->askEnter = 1;

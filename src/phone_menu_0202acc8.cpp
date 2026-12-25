@@ -5,46 +5,46 @@
 
 extern "C" {
 
-extern char data_0217a22c[];  /* PhoneMenuState vtable */
-extern const char data_0217a2f4[];
-extern const char data_0217a30c[];
-extern const char data_0217a31c[];
-extern const char data_0217a330[];
-extern const char data_0217a33c[];
-extern const char data_0217a350[];
-extern const char data_0217a364[];
-extern const char data_0217a36c[];
-extern const char data_0217a378[];
-extern const char data_0217a384[];
-extern const char data_0217a394[];
-extern const char data_0217a3a0[];
-extern const char data_0217a3ac[];
-extern const char data_0217a3c0[];
-extern const char data_0217a3d8[];
-extern const char data_0217a3e0[];
-extern const char data_0217a3ec[];
-extern const char data_0217a3f8[];
-extern const char data_0217a410[];
-extern const char data_0217a420[];
-extern const char data_0217a430[];
-extern const char data_0217a444[];
-extern const char data_0217a458[];
-extern const char data_0217a460[];
-extern const char data_0217a470[];
-extern const char data_0217a484[];
-extern const char data_0217a4a0[];
-extern const char data_0217a4b0[];
-extern const char data_0217a4c0[];
-extern const char data_0217a4d4[];
-extern const char data_0217a4e4[];
-extern const char data_0217a4ec[];
-extern const char data_0217a4fc[];
-extern const char data_0217a510[];
-extern const char data_0217a520[];
-extern const char data_0217a52c[];
-extern const char data_0217a538[];
-extern const char data_0217a550[];
-extern char data_02190400[];
+extern char vtbl_PhoneMenu[];  /* PhoneMenuState vtable */
+extern const char s_Txt_PhoneMenu_Construct_FR[];
+extern const char s_Txt_PhoneMenu_Construct_1_FR[];
+extern const char s_Txt_PhoneMenu_Construct_2_FR[];
+extern const char s_Txt_PhoneMenu_Construct_3_FR[];
+extern const char s_Txt_PhoneMenu_Construct_4_FR[];
+extern const char s_Txt_PhoneMenu_Construct_5_FR[];
+extern const char s_Txt_PhoneMenu_Construct_6_FR[];
+extern const char s_Txt_PhoneMenu_Construct_7_FR[];
+extern const char s_Txt_PhoneMenu_Construct_DE[];
+extern const char s_Txt_PhoneMenu_Construct_1_DE[];
+extern const char s_Txt_PhoneMenu_Construct_2_DE[];
+extern const char s_Txt_PhoneMenu_Construct_3_DE[];
+extern const char s_Txt_PhoneMenu_Construct_4_DE[];
+extern const char s_Txt_PhoneMenu_Construct_5_DE[];
+extern const char s_Txt_PhoneMenu_Construct_6_DE[];
+extern const char s_Txt_PhoneMenu_Construct_7_DE[];
+extern const char s_Txt_PhoneMenu_Construct_IT[];
+extern const char s_Txt_PhoneMenu_Construct_1_IT[];
+extern const char s_Txt_PhoneMenu_Construct_2_IT[];
+extern const char s_Txt_PhoneMenu_Construct_3_IT[];
+extern const char s_Txt_PhoneMenu_Construct_4_IT[];
+extern const char s_Txt_PhoneMenu_Construct_5_IT[];
+extern const char s_Txt_PhoneMenu_Construct_6_IT[];
+extern const char s_Txt_PhoneMenu_Construct_7_IT[];
+extern const char s_Txt_PhoneMenu_Construct_ES[];
+extern const char s_Txt_PhoneMenu_Construct_1_ES[];
+extern const char s_Txt_PhoneMenu_Construct_2_ES[];
+extern const char s_Txt_PhoneMenu_Construct_3_ES[];
+extern const char s_Txt_PhoneMenu_Construct_4_ES[];
+extern const char s_Txt_PhoneMenu_Construct_5_ES[];
+extern const char s_Txt_PhoneMenu_Construct_6_ES[];
+extern const char s_Txt_PhoneMenu_Construct_7_ES[];
+extern const char s_Txt_PhoneMenu_Construct_EN[];
+extern const char s_Txt_PhoneMenu_Construct_1_EN[];
+extern const char s_Txt_PhoneMenu_Construct_2_EN[];
+extern const char s_Txt_PhoneMenu_Construct_3_EN[];
+extern const char s_Txt_PhoneMenu_Construct_4_EN[];
+extern const char s_Txt_PhoneMenu_Construct_5_EN[];
+extern char s_TalkState_Construct_0[];
 extern u32 g_VramFreeOffset;
 extern GameData *g_GameData;
 void HeapArrayU16_Dtor2(void *self);
@@ -91,7 +91,7 @@ static inline void PhoneMenu_DrawTexts(PhoneMenuState *self, const char *title, 
 // 0x0202acc8
 PhoneMenuState *PhoneMenu_Construct(PhoneMenuState *self, StateMachine *owner) {
     MenuState_Construct(self, owner, 0x41, 1);
-    self->vtable = data_0217a22c;
+    self->vtable = vtbl_PhoneMenu;
     {
         UiButton *p = &self->cursor;
         UiButtonSprite_ConstructAt(p, 0, 0, 0, 0, 0);
@@ -111,22 +111,22 @@ PhoneMenuState *PhoneMenu_Construct(PhoneMenuState *self, StateMachine *owner) {
     self->scroll = 0;
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        PhoneMenu_DrawTexts(self, data_0217a2f4, data_0217a30c, data_0217a31c, data_0217a330, data_0217a33c,
-                            data_0217a350, data_0217a364, data_0217a36c);
+        PhoneMenu_DrawTexts(self, s_Txt_PhoneMenu_Construct_FR, s_Txt_PhoneMenu_Construct_1_FR, s_Txt_PhoneMenu_Construct_2_FR, s_Txt_PhoneMenu_Construct_3_FR, s_Txt_PhoneMenu_Construct_4_FR,
+                            s_Txt_PhoneMenu_Construct_5_FR, s_Txt_PhoneMenu_Construct_6_FR, s_Txt_PhoneMenu_Construct_7_FR);
     } else if (lang == 3) {
-        PhoneMenu_DrawTexts(self, data_0217a378, data_0217a384, data_0217a394, data_0217a3a0, data_0217a3ac,
-                            data_0217a3c0, data_0217a3d8, data_0217a3e0);
+        PhoneMenu_DrawTexts(self, s_Txt_PhoneMenu_Construct_DE, s_Txt_PhoneMenu_Construct_1_DE, s_Txt_PhoneMenu_Construct_2_DE, s_Txt_PhoneMenu_Construct_3_DE, s_Txt_PhoneMenu_Construct_4_DE,
+                            s_Txt_PhoneMenu_Construct_5_DE, s_Txt_PhoneMenu_Construct_6_DE, s_Txt_PhoneMenu_Construct_7_DE);
     } else if (lang == 4) {
-        PhoneMenu_DrawTexts(self, data_0217a3ec, data_0217a3f8, data_0217a410, data_0217a420, data_0217a430,
-                            data_0217a444, data_0217a458, data_0217a460);
+        PhoneMenu_DrawTexts(self, s_Txt_PhoneMenu_Construct_IT, s_Txt_PhoneMenu_Construct_1_IT, s_Txt_PhoneMenu_Construct_2_IT, s_Txt_PhoneMenu_Construct_3_IT, s_Txt_PhoneMenu_Construct_4_IT,
+                            s_Txt_PhoneMenu_Construct_5_IT, s_Txt_PhoneMenu_Construct_6_IT, s_Txt_PhoneMenu_Construct_7_IT);
     } else if (lang == 5) {
-        PhoneMenu_DrawTexts(self, data_0217a470, data_0217a484, data_0217a4a0, data_0217a4b0, data_0217a4c0,
-                            data_0217a4d4, data_0217a4e4, data_0217a4ec);
+        PhoneMenu_DrawTexts(self, s_Txt_PhoneMenu_Construct_ES, s_Txt_PhoneMenu_Construct_1_ES, s_Txt_PhoneMenu_Construct_2_ES, s_Txt_PhoneMenu_Construct_3_ES, s_Txt_PhoneMenu_Construct_4_ES,
+                            s_Txt_PhoneMenu_Construct_5_ES, s_Txt_PhoneMenu_Construct_6_ES, s_Txt_PhoneMenu_Construct_7_ES);
     } else if (lang == 1) {
-        PhoneMenu_DrawTexts(self, data_0217a4fc, data_0217a510, data_0217a520, data_0217a52c, data_0217a538,
-                            data_0217a550, data_0217a364, data_0217a3e0);
+        PhoneMenu_DrawTexts(self, s_Txt_PhoneMenu_Construct_EN, s_Txt_PhoneMenu_Construct_1_EN, s_Txt_PhoneMenu_Construct_2_EN, s_Txt_PhoneMenu_Construct_3_EN, s_Txt_PhoneMenu_Construct_4_EN,
+                            s_Txt_PhoneMenu_Construct_5_EN, s_Txt_PhoneMenu_Construct_6_FR, s_Txt_PhoneMenu_Construct_7_DE);
     }
-    CellSprite_SetAnimation(&self->cursor, data_02190400, 0, 0);
+    CellSprite_SetAnimation(&self->cursor, s_TalkState_Construct_0, 0, 0);
     self->cursorX = 6;
     self->cursorY = 6;
     self->selected = 0;
@@ -234,7 +234,7 @@ void _ZNK9HeapArrayItE6OffsetEv(void);
 u32 data_0217a214[] = {
     0xffff0000, 0x00000002, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
 };
-void *data_0217a22c[] = {
+void *vtbl_PhoneMenu[] = {
     (void *)PhoneMenu_Dtor, (void *)PhoneMenu_DeletingDtor, (void *)PhoneMenu_Update,
     (void *)PhoneMenu_Draw, (void *)State_DefaultDrawMain, (void *)PhoneMenu_Load,
     (void *)PhoneMenu_PostVBlank, (void *)PhoneMenu_OnNewDay, (void *)State_DefaultVfunc20,
@@ -253,44 +253,44 @@ void *data_0217a22c[] = {
     (void *)_ZNK9HeapArrayItE3EndEv, (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi,
     (void *)_ZNK9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE6OffsetEv,
 };
-char data_0217a2f4[] = "Passer un coup de fil ?";
-char data_0217a30c[] = "Ferme avicole";
-char data_0217a31c[] = "Ferme tyrolienne";
-char data_0217a330[] = "Supermarch\xc2";
-char data_0217a33c[] = "Saibara le forgeron";
-char data_0217a350[] = "Gotz le charpentier";
-char data_0217a364[] = "Temple";
-char data_0217a36c[] = "T\xc2l\xc2-achat";
-char data_0217a378[] = "Anrufen?";
-char data_0217a384[] = "Gefl\xd0gelfarm";
-char data_0217a394[] = "Jodel-Ranch";
-char data_0217a3a0[] = "Supermarkt";
-char data_0217a3ac[] = "Gray, der Schmied";
-char data_0217a3c0[] = "G\xcctz, der Holzf\xbfller";
-char data_0217a3d8[] = "Tempel";
-char data_0217a3e0[] = "TV-Shopping";
-char data_0217a3ec[] = "Telefonare?";
-char data_0217a3f8[] = "Allevamento di polli";
-char data_0217a410[] = "Fattoria Yodel";
-char data_0217a420[] = "Supermercato";
-char data_0217a430[] = "Saibara il fabbro";
-char data_0217a444[] = "Gotz il taglialegna";
-char data_0217a458[] = "Tempio";
-char data_0217a460[] = "Shopping in TV";
-char data_0217a470[] = "\xd3Hacer una llamada?";
-char data_0217a484[] = "Granja de aves de corral";
-char data_0217a4a0[] = "Rancho Yodel";
-char data_0217a4b0[] = "Supermercado";
-char data_0217a4c0[] = "Saibara el herrero";
-char data_0217a4d4[] = "Gotz el le\xc8" "ador";
-char data_0217a4e4[] = "Templo";
-char data_0217a4ec[] = "Compras de TV";
-char data_0217a4fc[] = "Make a phone call?";
-char data_0217a510[] = "Poultry Farm";
-char data_0217a520[] = "Yodel Ranch";
-char data_0217a52c[] = "Supermarket";
-char data_0217a538[] = "Saibara the Blacksmith";
-char data_0217a550[] = "Gotz the Woodcutter";
+char s_Txt_PhoneMenu_Construct_FR[] = "Passer un coup de fil ?";
+char s_Txt_PhoneMenu_Construct_1_FR[] = "Ferme avicole";
+char s_Txt_PhoneMenu_Construct_2_FR[] = "Ferme tyrolienne";
+char s_Txt_PhoneMenu_Construct_3_FR[] = "Supermarch\xc2";
+char s_Txt_PhoneMenu_Construct_4_FR[] = "Saibara le forgeron";
+char s_Txt_PhoneMenu_Construct_5_FR[] = "Gotz le charpentier";
+char s_Txt_PhoneMenu_Construct_6_FR[] = "Temple";
+char s_Txt_PhoneMenu_Construct_7_FR[] = "T\xc2l\xc2-achat";
+char s_Txt_PhoneMenu_Construct_DE[] = "Anrufen?";
+char s_Txt_PhoneMenu_Construct_1_DE[] = "Gefl\xd0gelfarm";
+char s_Txt_PhoneMenu_Construct_2_DE[] = "Jodel-Ranch";
+char s_Txt_PhoneMenu_Construct_3_DE[] = "Supermarkt";
+char s_Txt_PhoneMenu_Construct_4_DE[] = "Gray, der Schmied";
+char s_Txt_PhoneMenu_Construct_5_DE[] = "G\xcctz, der Holzf\xbfller";
+char s_Txt_PhoneMenu_Construct_6_DE[] = "Tempel";
+char s_Txt_PhoneMenu_Construct_7_DE[] = "TV-Shopping";
+char s_Txt_PhoneMenu_Construct_IT[] = "Telefonare?";
+char s_Txt_PhoneMenu_Construct_1_IT[] = "Allevamento di polli";
+char s_Txt_PhoneMenu_Construct_2_IT[] = "Fattoria Yodel";
+char s_Txt_PhoneMenu_Construct_3_IT[] = "Supermercato";
+char s_Txt_PhoneMenu_Construct_4_IT[] = "Saibara il fabbro";
+char s_Txt_PhoneMenu_Construct_5_IT[] = "Gotz il taglialegna";
+char s_Txt_PhoneMenu_Construct_6_IT[] = "Tempio";
+char s_Txt_PhoneMenu_Construct_7_IT[] = "Shopping in TV";
+char s_Txt_PhoneMenu_Construct_ES[] = "\xd3Hacer una llamada?";
+char s_Txt_PhoneMenu_Construct_1_ES[] = "Granja de aves de corral";
+char s_Txt_PhoneMenu_Construct_2_ES[] = "Rancho Yodel";
+char s_Txt_PhoneMenu_Construct_3_ES[] = "Supermercado";
+char s_Txt_PhoneMenu_Construct_4_ES[] = "Saibara el herrero";
+char s_Txt_PhoneMenu_Construct_5_ES[] = "Gotz el le\xc8" "ador";
+char s_Txt_PhoneMenu_Construct_6_ES[] = "Templo";
+char s_Txt_PhoneMenu_Construct_7_ES[] = "Compras de TV";
+char s_Txt_PhoneMenu_Construct_EN[] = "Make a phone call?";
+char s_Txt_PhoneMenu_Construct_1_EN[] = "Poultry Farm";
+char s_Txt_PhoneMenu_Construct_2_EN[] = "Yodel Ranch";
+char s_Txt_PhoneMenu_Construct_3_EN[] = "Supermarket";
+char s_Txt_PhoneMenu_Construct_4_EN[] = "Saibara the Blacksmith";
+char s_Txt_PhoneMenu_Construct_5_EN[] = "Gotz the Woodcutter";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

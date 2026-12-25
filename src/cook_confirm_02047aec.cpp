@@ -17,30 +17,30 @@ extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
-extern const u32 data_021795a8;
+extern const u32 s_CookConfirm_Redraw_0;
 extern char g_TextStyle[];
-extern const char *data_0217fd34[];
-extern const char *data_0217fd4c[];
-extern const char *data_0217fd64[];
-extern const char *data_0217fd7c[];
-extern const char *data_0217fd94[];
-extern char data_0217fdb4[];
-extern char data_0217fff4[];
-extern char data_0218000c[];
-extern char data_02180018[];
-extern char data_0218002c[];
-extern char data_02180044[];
-extern char data_02180054[];
-extern char data_02180058[];
-extern char data_02180068[];
-extern char data_02180070[];
-extern char data_0218007c[];
-extern char data_0218008c[];
-extern char data_02180098[];
-extern char data_021800ac[];
-extern char data_021800c0[];
-extern char data_021800cc[];
-extern char data_021800e8[];
+extern const char *s_CookConfirm_Redraw_FR[];
+extern const char *s_CookConfirm_Redraw_DE[];
+extern const char *s_CookConfirm_Redraw_IT[];
+extern const char *s_CookConfirm_Redraw_ES[];
+extern const char *s_CookConfirm_Redraw_EN[];
+extern char vtbl_CookConfirm[];
+extern char s_Txt_CookConfirm_Redraw_FR[];
+extern char s_Txt_CookConfirm_Redraw_DE[];
+extern char s_Txt_CookConfirm_Redraw_IT[];
+extern char s_Txt_CookConfirm_Redraw_ES[];
+extern char s_Txt_CookConfirm_Redraw_EN[];
+extern char s_Fmt_CookConfirm_Redraw_FR[];
+extern char s_Txt_CookConfirm_Redraw_1_FR[];
+extern char s_Txt_CookConfirm_Redraw_1_DE[];
+extern char s_Txt_CookConfirm_Redraw_1_IT[];
+extern char s_Txt_CookConfirm_Redraw_1_ES[];
+extern char s_Txt_CookConfirm_Redraw_1_EN[];
+extern char s_Txt_CookConfirm_Redraw_2_FR[];
+extern char s_Txt_CookConfirm_Redraw_2_DE[];
+extern char s_Txt_CookConfirm_Redraw_2_IT[];
+extern char s_Txt_CookConfirm_Redraw_2_ES[];
+extern char s_Txt_CookConfirm_Redraw_2_EN[];
 extern int g_CookUtensil;
 extern GameData *g_GameData;
 void RecipeScreen_UpdateSlots(ItemListMenu *self);
@@ -112,7 +112,7 @@ extern "C" {
 // 0x02047aec
 CookConfirmScreen *CookConfirm_Construct(CookConfirmScreen *self, StateMachine *owner, int id) {
     _ZN12RecipeScreenC2EP12StateMachineii(self, owner, id);
-    self->vtable = data_0217fdb4;
+    self->vtable = vtbl_CookConfirm;
     ConsObj_Construct(&self->cells5C6C);
     LIST_BUTTON_CONSTRUCT(b0, self->btns[0], 5, 0x10, 0x6c);
     LIST_BUTTON_CONSTRUCT(b1, self->btns[1], 5, 0x10, 0x84);
@@ -136,53 +136,53 @@ void CookConfirm_Redraw(CookConfirmScreen *self) {
     }
     ByteBuf glyphs(0xd00);
     TextPrinter printer;
-    TextPrinter_Construct(&printer, &self->screen2, data_021795a8, glyphs.data, &g_TextStyle);
+    TextPrinter_Construct(&printer, &self->screen2, s_CookConfirm_Redraw_0, glyphs.data, &g_TextStyle);
     if (g_GameData->language == 2) {
-        printer.Draw(6, 0xd, data_0217fff4);
+        printer.Draw(6, 0xd, s_Txt_CookConfirm_Redraw_FR);
     } else if (g_GameData->language == 3) {
-        printer.Draw(6, 0xd, data_0218000c);
+        printer.Draw(6, 0xd, s_Txt_CookConfirm_Redraw_DE);
     } else if (g_GameData->language == 4) {
-        printer.Draw(6, 0xd, data_02180018);
+        printer.Draw(6, 0xd, s_Txt_CookConfirm_Redraw_IT);
     } else if (g_GameData->language == 5) {
-        printer.Draw(6, 0xd, data_0218002c);
+        printer.Draw(6, 0xd, s_Txt_CookConfirm_Redraw_ES);
     } else if (g_GameData->language == 1) {
-        printer.Draw(6, 0xd, data_02180044);
+        printer.Draw(6, 0xd, s_Txt_CookConfirm_Redraw_EN);
     }
     if (g_GameData->language == 2) {
-        TextPrinter_Printf(&printer, 6, 0xf, data_02180054, data_0217fd34[self->tool]);
-        printer.Draw(6, 0x13, data_02180058);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_CookConfirm_Redraw_FR, s_CookConfirm_Redraw_FR[self->tool]);
+        printer.Draw(6, 0x13, s_Txt_CookConfirm_Redraw_1_FR);
     } else if (g_GameData->language == 3) {
-        TextPrinter_Printf(&printer, 6, 0xf, data_02180054, data_0217fd4c[self->tool]);
-        printer.Draw(6, 0x13, data_02180068);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_CookConfirm_Redraw_FR, s_CookConfirm_Redraw_DE[self->tool]);
+        printer.Draw(6, 0x13, s_Txt_CookConfirm_Redraw_1_DE);
     } else if (g_GameData->language == 4) {
-        TextPrinter_Printf(&printer, 6, 0xf, data_02180054, data_0217fd64[self->tool]);
-        printer.Draw(6, 0x13, data_02180070);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_CookConfirm_Redraw_FR, s_CookConfirm_Redraw_IT[self->tool]);
+        printer.Draw(6, 0x13, s_Txt_CookConfirm_Redraw_1_IT);
     } else if (g_GameData->language == 5) {
-        TextPrinter_Printf(&printer, 6, 0xf, data_02180054, data_0217fd7c[self->tool]);
-        printer.Draw(6, 0x13, data_0218007c);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_CookConfirm_Redraw_FR, s_CookConfirm_Redraw_ES[self->tool]);
+        printer.Draw(6, 0x13, s_Txt_CookConfirm_Redraw_1_ES);
     } else if (g_GameData->language == 1) {
-        TextPrinter_Printf(&printer, 6, 0xf, data_02180054, data_0217fd94[self->tool]);
-        printer.Draw(6, 0x13, data_0218008c);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_CookConfirm_Redraw_FR, s_CookConfirm_Redraw_EN[self->tool]);
+        printer.Draw(6, 0x13, s_Txt_CookConfirm_Redraw_1_EN);
     }
     u32 size = glyphs.Arr()->Size();
     DC_FlushRange(&glyphs.Arr()->At(0), size);
     size = glyphs.Arr()->Size();
-    GXS_LoadBG1Char(&glyphs.Arr()->At(0), data_021795a8 << 5, size);
+    GXS_LoadBG1Char(&glyphs.Arr()->At(0), s_CookConfirm_Redraw_0 << 5, size);
     glyphs.Destroy();
     RecipeScreen_UpdateSlots(self);
     for (int i = 1; i < self->ingredientCount + 2; i++) {
         SlotsView(self)->slots[i].changed = SlotsView(self)->slots[i].redraw = 1;
     }
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_02180098, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_CookConfirm_Redraw_2_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_021800ac, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_CookConfirm_Redraw_2_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_021800c0, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_CookConfirm_Redraw_2_IT, 0, 0, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_021800cc, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_CookConfirm_Redraw_2_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_021800e8, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_CookConfirm_Redraw_2_EN, 0, 0, 0);
     }
 }
 
@@ -232,60 +232,60 @@ void _ZThn48_N12UiButtonBaseD1Ev(void);
 void _ZThn48_N12UiButtonBaseD0Ev(void);
 void _ZN11UiTouchBaseD1Ev(void);
 void _ZN11UiTouchBaseD0Ev(void);
-extern char data_0217fea4[];
-extern char data_0217feb4[];
-extern char data_0217fec0[];
-extern char data_0217fec8[];
-extern char data_0217fed4[];
-extern char data_0217fee8[];
-extern char data_0217fefc[];
-extern char data_0217ff0c[];
-extern char data_0217ff14[];
-extern char data_0217ff1c[];
-extern char data_0217ff30[];
-extern char data_0217ff3c[];
-extern char data_0217ff4c[];
-extern char data_0217ff58[];
-extern char data_0217ff64[];
-extern char data_0217ff6c[];
-extern char data_0217ff74[];
-extern char data_0217ff88[];
-extern char data_0217ff90[];
-extern char data_0217ff9c[];
-extern char data_0217ffa4[];
-extern char data_0217ffac[];
-extern char data_0217ffb8[];
-extern char data_0217ffc4[];
-extern char data_0217ffc8[];
-extern char data_0217ffd8[];
-extern char data_0217ffe0[];
-extern char data_0217ffe8[];
+extern char s_Txt_CookConfirm_Redraw_0[];
+extern char s_Txt_CookConfirm_Redraw_1[];
+extern char s_Txt_CookConfirm_Redraw_2[];
+extern char s_Txt_CookConfirm_Redraw_3[];
+extern char s_Txt_CookConfirm_Redraw_4[];
+extern char s_Txt_CookConfirm_Redraw_5[];
+extern char s_Txt_CookConfirm_Redraw_6[];
+extern char s_Txt_CookConfirm_Redraw_7[];
+extern char s_Txt_CookConfirm_Redraw_8[];
+extern char s_Txt_CookConfirm_Redraw_9[];
+extern char s_Txt_CookConfirm_Redraw_10[];
+extern char s_Txt_CookConfirm_Redraw_11[];
+extern char s_Txt_CookConfirm_Redraw_12[];
+extern char s_Txt_CookConfirm_Redraw_13[];
+extern char s_Txt_CookConfirm_Redraw_14[];
+extern char s_Txt_CookConfirm_Redraw_15[];
+extern char s_Txt_CookConfirm_Redraw_16[];
+extern char s_Txt_CookConfirm_Redraw_17[];
+extern char s_Txt_CookConfirm_Redraw_18[];
+extern char s_Txt_CookConfirm_Redraw_19[];
+extern char s_Txt_CookConfirm_Redraw_20[];
+extern char s_Txt_CookConfirm_Redraw_21[];
+extern char s_Txt_CookConfirm_Redraw_22[];
+extern char s_Txt_CookConfirm_Redraw_23[];
+extern char s_Txt_CookConfirm_Redraw_24[];
+extern char s_Txt_CookConfirm_Redraw_25[];
+extern char s_Txt_CookConfirm_Redraw_26[];
+extern char s_Txt_CookConfirm_Redraw_27[];
 #pragma explicit_zero_data on
 u32 data_0217fd24[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *data_0217fd34[] = {
-    (void *)data_0217fea4, (void *)data_0217feb4, (void *)data_0217fec0,
-    (void *)data_0217fec8, (void *)data_0217fed4, (void *)data_0217fee8,
+void *s_CookConfirm_Redraw_FR[] = {
+    (void *)s_Txt_CookConfirm_Redraw_0, (void *)s_Txt_CookConfirm_Redraw_1, (void *)s_Txt_CookConfirm_Redraw_2,
+    (void *)s_Txt_CookConfirm_Redraw_3, (void *)s_Txt_CookConfirm_Redraw_4, (void *)s_Txt_CookConfirm_Redraw_5,
 };
-void *data_0217fd4c[] = {
-    (void *)data_0217fefc, (void *)data_0217ff0c, (void *)data_0217ff14,
-    (void *)data_0217ff1c, (void *)data_0217ff30, (void *)data_0217ff3c,
+void *s_CookConfirm_Redraw_DE[] = {
+    (void *)s_Txt_CookConfirm_Redraw_6, (void *)s_Txt_CookConfirm_Redraw_7, (void *)s_Txt_CookConfirm_Redraw_8,
+    (void *)s_Txt_CookConfirm_Redraw_9, (void *)s_Txt_CookConfirm_Redraw_10, (void *)s_Txt_CookConfirm_Redraw_11,
 };
-void *data_0217fd64[] = {
-    (void *)data_0217ff4c, (void *)data_0217ff58, (void *)data_0217ff64,
-    (void *)data_0217ff6c, (void *)data_0217ff74, (void *)data_0217ff88,
+void *s_CookConfirm_Redraw_IT[] = {
+    (void *)s_Txt_CookConfirm_Redraw_12, (void *)s_Txt_CookConfirm_Redraw_13, (void *)s_Txt_CookConfirm_Redraw_14,
+    (void *)s_Txt_CookConfirm_Redraw_15, (void *)s_Txt_CookConfirm_Redraw_16, (void *)s_Txt_CookConfirm_Redraw_17,
 };
-void *data_0217fd7c[] = {
-    (void *)data_0217ff90, (void *)data_0217ff9c, (void *)data_0217ffa4,
-    (void *)data_0217ffac, (void *)data_0217ffb8, (void *)data_0217ffc4,
+void *s_CookConfirm_Redraw_ES[] = {
+    (void *)s_Txt_CookConfirm_Redraw_18, (void *)s_Txt_CookConfirm_Redraw_19, (void *)s_Txt_CookConfirm_Redraw_20,
+    (void *)s_Txt_CookConfirm_Redraw_21, (void *)s_Txt_CookConfirm_Redraw_22, (void *)s_Txt_CookConfirm_Redraw_23,
 };
-void *data_0217fd94[] = {
-    (void *)data_0217ffc8, (void *)data_0217ffd8, (void *)data_0217ffe0,
-    (void *)data_0217ff6c, (void *)data_0217ffe8, (void *)data_0217ffc4,
+void *s_CookConfirm_Redraw_EN[] = {
+    (void *)s_Txt_CookConfirm_Redraw_24, (void *)s_Txt_CookConfirm_Redraw_25, (void *)s_Txt_CookConfirm_Redraw_26,
+    (void *)s_Txt_CookConfirm_Redraw_15, (void *)s_Txt_CookConfirm_Redraw_27, (void *)s_Txt_CookConfirm_Redraw_23,
     NULL, NULL,
 };
-void *data_0217fdb4[] = {
+void *vtbl_CookConfirm[] = {
     (void *)CookConfirm_Dtor, (void *)CookConfirm_DeletingDtor, (void *)CookConfirm_Update,
     (void *)CookConfirm_Draw, (void *)State_DefaultDrawMain, (void *)RecipeScreen_Load,
     (void *)RecipeScreen_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -307,50 +307,50 @@ void *data_0217fdb4[] = {
     (void *)_ZThn48_N12UiButtonBaseD1Ev, (void *)_ZThn48_N12UiButtonBaseD0Ev, NULL,
     NULL, (void *)_ZN11UiTouchBaseD1Ev, (void *)_ZN11UiTouchBaseD0Ev,
 };
-char data_0217fea4[] = "\x81@Po\xc3le \xbc frire";
-char data_0217feb4[] = "\x81@Marmite";
-char data_0217fec0[] = "\x81@Four";
-char data_0217fec8[] = "\x81@Mixeur";
-char data_0217fed4[] = "\x81@Cocotte-minute";
-char data_0217fee8[] = "   Sans ustensile";
-char data_0217fefc[] = "\x81@Bratpfanne";
-char data_0217ff0c[] = "\x81@Topf";
-char data_0217ff14[] = "\x81@Ofen";
-char data_0217ff1c[] = "\x81@K\xd0" "chenmaschine";
-char data_0217ff30[] = "\x81@D\xbfmpfer";
-char data_0217ff3c[] = "  Ohne Ger\xbft";
-char data_0217ff4c[] = "\x81@Padella";
-char data_0217ff58[] = "\x81@Pentola";
-char data_0217ff64[] = "\x81@Forno";
-char data_0217ff6c[] = "\x81@Mixer";
-char data_0217ff74[] = "\x81@Pentola a vapore";
-char data_0217ff88[] = "Nessuno";
-char data_0217ff90[] = "\x81@Sart\xc2n";
-char data_0217ff9c[] = "\x81@Olla";
-char data_0217ffa4[] = "\x81@Horno";
-char data_0217ffac[] = "\x81@Batidora";
-char data_0217ffb8[] = "\x81@Vaporera";
-char data_0217ffc4[] = "N/A";
-char data_0217ffc8[] = "\x81@Frying Pan";
-char data_0217ffd8[] = "\x81@Pot";
-char data_0217ffe0[] = "\x81@Oven";
-char data_0217ffe8[] = "\x81@Steamer";
-char data_0217fff4[] = "Ustensile de cuisine";
-char data_0218000c[] = "Kochutensil";
-char data_02180018[] = "Utensili da cucina";
-char data_0218002c[] = "Utensilios de cocina";
-char data_02180044[] = " Cooking Tools";
-char data_02180054[] = "%s";
-char data_02180058[] = "Ingr\xc2" "dients ";
-char data_02180068[] = "Zutaten";
-char data_02180070[] = "Ingredienti";
-char data_0218007c[] = "Ingredientes";
-char data_0218008c[] = "Ingredients";
-char data_02180098[] = "Pr\xc3t \xbc cuisiner ?";
-char data_021800ac[] = "Bereit zum Kochen?";
-char data_021800c0[] = "Confermi?";
-char data_021800cc[] = "\xd3" "Est\xbds listo para cocinar?";
-char data_021800e8[] = "Ready to start cooking?";
+char s_Txt_CookConfirm_Redraw_0[] = "\x81@Po\xc3le \xbc frire";
+char s_Txt_CookConfirm_Redraw_1[] = "\x81@Marmite";
+char s_Txt_CookConfirm_Redraw_2[] = "\x81@Four";
+char s_Txt_CookConfirm_Redraw_3[] = "\x81@Mixeur";
+char s_Txt_CookConfirm_Redraw_4[] = "\x81@Cocotte-minute";
+char s_Txt_CookConfirm_Redraw_5[] = "   Sans ustensile";
+char s_Txt_CookConfirm_Redraw_6[] = "\x81@Bratpfanne";
+char s_Txt_CookConfirm_Redraw_7[] = "\x81@Topf";
+char s_Txt_CookConfirm_Redraw_8[] = "\x81@Ofen";
+char s_Txt_CookConfirm_Redraw_9[] = "\x81@K\xd0" "chenmaschine";
+char s_Txt_CookConfirm_Redraw_10[] = "\x81@D\xbfmpfer";
+char s_Txt_CookConfirm_Redraw_11[] = "  Ohne Ger\xbft";
+char s_Txt_CookConfirm_Redraw_12[] = "\x81@Padella";
+char s_Txt_CookConfirm_Redraw_13[] = "\x81@Pentola";
+char s_Txt_CookConfirm_Redraw_14[] = "\x81@Forno";
+char s_Txt_CookConfirm_Redraw_15[] = "\x81@Mixer";
+char s_Txt_CookConfirm_Redraw_16[] = "\x81@Pentola a vapore";
+char s_Txt_CookConfirm_Redraw_17[] = "Nessuno";
+char s_Txt_CookConfirm_Redraw_18[] = "\x81@Sart\xc2n";
+char s_Txt_CookConfirm_Redraw_19[] = "\x81@Olla";
+char s_Txt_CookConfirm_Redraw_20[] = "\x81@Horno";
+char s_Txt_CookConfirm_Redraw_21[] = "\x81@Batidora";
+char s_Txt_CookConfirm_Redraw_22[] = "\x81@Vaporera";
+char s_Txt_CookConfirm_Redraw_23[] = "N/A";
+char s_Txt_CookConfirm_Redraw_24[] = "\x81@Frying Pan";
+char s_Txt_CookConfirm_Redraw_25[] = "\x81@Pot";
+char s_Txt_CookConfirm_Redraw_26[] = "\x81@Oven";
+char s_Txt_CookConfirm_Redraw_27[] = "\x81@Steamer";
+char s_Txt_CookConfirm_Redraw_FR[] = "Ustensile de cuisine";
+char s_Txt_CookConfirm_Redraw_DE[] = "Kochutensil";
+char s_Txt_CookConfirm_Redraw_IT[] = "Utensili da cucina";
+char s_Txt_CookConfirm_Redraw_ES[] = "Utensilios de cocina";
+char s_Txt_CookConfirm_Redraw_EN[] = " Cooking Tools";
+char s_Fmt_CookConfirm_Redraw_FR[] = "%s";
+char s_Txt_CookConfirm_Redraw_1_FR[] = "Ingr\xc2" "dients ";
+char s_Txt_CookConfirm_Redraw_1_DE[] = "Zutaten";
+char s_Txt_CookConfirm_Redraw_1_IT[] = "Ingredienti";
+char s_Txt_CookConfirm_Redraw_1_ES[] = "Ingredientes";
+char s_Txt_CookConfirm_Redraw_1_EN[] = "Ingredients";
+char s_Txt_CookConfirm_Redraw_2_FR[] = "Pr\xc3t \xbc cuisiner ?";
+char s_Txt_CookConfirm_Redraw_2_DE[] = "Bereit zum Kochen?";
+char s_Txt_CookConfirm_Redraw_2_IT[] = "Confermi?";
+char s_Txt_CookConfirm_Redraw_2_ES[] = "\xd3" "Est\xbds listo para cocinar?";
+char s_Txt_CookConfirm_Redraw_2_EN[] = "Ready to start cooking?";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

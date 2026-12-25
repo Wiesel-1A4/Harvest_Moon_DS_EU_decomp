@@ -35,13 +35,13 @@ extern char vtbl_State[];
 extern char vtbl_BottomWindow[];
 extern char vtbl_WindowModeMsg[];
 extern char vtbl_ConsObj[];
-extern char data_02175480[];
+extern char vtbl_BuildPlacement[];
 extern char vtbl_FieldStateBase[];
-extern char data_02191c08[];
-extern char data_0219246c[];
-extern char data_021928cc[];
-extern char data_02192d2c[];
-extern char data_02192d6c[];
+extern char s_ArrowCells[];
+extern char s_TabTiles[];
+extern char s_TabTiles_FR[];
+extern char s_TabPalette[];
+extern char s_BuildPlacement_Construct_FR[];
 extern GameData *g_GameData;
 extern char g_SpriteGfxCache[];
 extern char g_ObjCharSlotsSub[];
@@ -83,7 +83,7 @@ void MI_DmaFill32(u32 dma, void *dst, u32 data, u32 size);
 
 /* Inlined destructor chain of state 0x67 (members, field-state base, State). */
 static inline void BuildPlacement_DestroyInline(BuildPlacement *self) {
-    self->vtable = data_02175480;
+    self->vtable = vtbl_BuildPlacement;
     Tint_SetSubEnabled(0);
     Field_DetachMap(0);
     SpriteGfxCache_ReleaseScreen(g_SpriteGfxCache, 0);
@@ -118,7 +118,7 @@ BuildPlacement *BuildPlacement_Construct(BuildPlacement *self, StateMachine *own
     self->owner = owner;
     self->vtable = vtbl_FieldStateBase;
     bpcret::BottomWindow_Construct(self->unkC);
-    self->vtable = data_02175480;
+    self->vtable = vtbl_BuildPlacement;
     bpcret::ConsObj_Construct(&self->cells);
     bpcret::UiButtonSprite_Construct2(&self->marker);
     bpcret::UiButtonSprite_ConstructAt2(&self->arrows[0], 5, 0, 1, 0x7f, 0x10);
@@ -140,20 +140,20 @@ BuildPlacement *BuildPlacement_Construct(BuildPlacement *self, StateMachine *own
     REG_DB_BG3OFS = 0;
     MI_DmaFill32(3, G2S_GetBG3ScrPtr(), 0, 0x800);
     if (g_GameData->language == 2) {
-        GXS_LoadBG3Char(data_021928cc, 0, (data_02192d2c - 0x460) - data_0219246c);
+        GXS_LoadBG3Char(s_TabTiles_FR, 0, (s_TabPalette - 0x460) - s_TabTiles);
     } else {
-        GXS_LoadBG3Char(data_0219246c, 0, (data_02192d2c - 0x460) - data_0219246c);
+        GXS_LoadBG3Char(s_TabTiles, 0, (s_TabPalette - 0x460) - s_TabTiles);
     }
-    int size = data_02192d6c - data_02192d2c;
-    Pal_LoadBg(data_02192d2c, 0, size, 0);
-    Pal_LoadObj(data_02192d2c, 0, size, 0);
+    int size = s_BuildPlacement_Construct_FR - s_TabPalette;
+    Pal_LoadBg(s_TabPalette, 0, size, 0);
+    Pal_LoadObj(s_TabPalette, 0, size, 0);
     ObjGfx_LoadCommon(0);
     SpritePal_LoadFieldPalettes(0);
     ObjCharSlots_Init(g_ObjCharSlotsSub, 0x138, 0x3ff);
-    CellSprite_SetAnimation(&self->arrows[0], data_02191c08, 0, 0);
-    CellSprite_SetAnimation(&self->arrows[1], data_02191c08, 1, 0);
-    CellSprite_SetAnimation(&self->arrows[2], data_02191c08, 2, 0);
-    CellSprite_SetAnimation(&self->arrows[3], data_02191c08, 3, 0);
+    CellSprite_SetAnimation(&self->arrows[0], s_ArrowCells, 0, 0);
+    CellSprite_SetAnimation(&self->arrows[1], s_ArrowCells, 1, 0);
+    CellSprite_SetAnimation(&self->arrows[2], s_ArrowCells, 2, 0);
+    CellSprite_SetAnimation(&self->arrows[3], s_ArrowCells, 3, 0);
     self->markerId = BuildCursor_GetBuilding();
     if (self->markerId != 0xff) {
         u16 tile = ObjCharSlots_Alloc(g_ObjCharSlotsSub, 0x64);
@@ -198,61 +198,61 @@ BuildPlacement *BuildPlacement_DeletingDtor(BuildPlacement *self) {
 
 extern "C" {
 
-extern WindowMode4Data data_021485a8;
+extern WindowMode4Data s_BuildPlacement_Update_FR;
 extern char vtbl_StateMsg[];
-extern char data_02175520[];
-extern char data_0217554c[];
-extern char data_02175578[];
-extern char data_021755a4[];
-extern char data_021755cc[];
-extern char data_021755f4[];
-extern char data_02175618[];
-extern char data_02175644[];
-extern char data_02175668[];
-extern char data_0217568c[];
-extern char data_021756b4[];
-extern char data_021756f4[];
-extern char data_02175720[];
-extern char data_02175760[];
-extern char data_02175798[];
-extern char data_021757d0[];
-extern char data_021757f0[];
-extern char data_02175828[];
-extern char data_02175860[];
-extern char data_0217589c[];
-extern char data_021758d4[];
-extern char data_021758d8[];
-extern char data_021758dc[];
-extern char data_021758f0[];
-extern char data_021758f8[];
-extern char data_021758fc[];
-extern char data_02175908[];
-extern char data_0217590c[];
-extern char data_02175910[];
-extern char data_02175920[];
-extern char data_02175924[];
-extern char data_02175940[];
-extern char data_02175944[];
-extern char data_02175954[];
-extern char data_02175960[];
-extern char data_0217596c[];
-extern char data_02175978[];
-extern char data_02175984[];
-extern char data_02175994[];
-extern char data_021759a8[];
-extern char data_021759b8[];
-extern char data_021759d4[];
-extern char data_021759f0[];
-extern char data_02175a0c[];
-extern char data_02175a24[];
-extern char data_02175a40[];
-extern char data_02175a58[];
-extern char data_02175a74[];
-extern char data_02175a90[];
-extern char data_02175aa8[];
-extern char data_02175abc[];
-extern char data_02175ad4[];
-extern char data_02175af0[];
+extern char s_Txt_BuildPlacement_Update_FR[];
+extern char s_Txt_BuildPlacement_Update_DE[];
+extern char s_Txt_BuildPlacement_Update_IT[];
+extern char s_Txt_BuildPlacement_Update_ES[];
+extern char s_Txt_BuildPlacement_Update_EN[];
+extern char s_Txt_BuildPlacement_Update_1_FR[];
+extern char s_Txt_BuildPlacement_Update_1_DE[];
+extern char s_Txt_BuildPlacement_Update_1_IT[];
+extern char s_Txt_BuildPlacement_Update_1_ES[];
+extern char s_Txt_BuildPlacement_Update_1_EN[];
+extern char s_Txt_BuildPlacement_Update_2_FR[];
+extern char s_Txt_BuildPlacement_Update_2_DE[];
+extern char s_Txt_BuildPlacement_Update_2_IT[];
+extern char s_Txt_BuildPlacement_Update_2_ES[];
+extern char s_Txt_BuildPlacement_Update_2_EN[];
+extern char s_Txt_BuildPlacement_Update_3_FR[];
+extern char s_Txt_BuildPlacement_Update_3_DE[];
+extern char s_Txt_BuildPlacement_Update_3_IT[];
+extern char s_Txt_BuildPlacement_Update_3_ES[];
+extern char s_Txt_BuildPlacement_Update_3_EN[];
+extern char s_Txt_BuildPlacement_Update_4_FR[];
+extern char s_Txt_BuildPlacement_Update_5_FR[];
+extern char s_Txt_BuildPlacement_Update_6_FR[];
+extern char s_Txt_BuildPlacement_Update_4_DE[];
+extern char s_Txt_BuildPlacement_Update_5_DE[];
+extern char s_Txt_BuildPlacement_Update_6_DE[];
+extern char s_Txt_BuildPlacement_Update_4_IT[];
+extern char s_Txt_BuildPlacement_Update_5_IT[];
+extern char s_Txt_BuildPlacement_Update_6_IT[];
+extern char s_Txt_BuildPlacement_Update_4_ES[];
+extern char s_Txt_BuildPlacement_Update_5_ES[];
+extern char s_Txt_BuildPlacement_Update_4_EN[];
+extern char s_Txt_BuildPlacement_Update_5_EN[];
+extern char s_Txt_BuildPlacement_Update_7_FR[];
+extern char s_Txt_BuildPlacement_Update_7_DE[];
+extern char s_Txt_BuildPlacement_Update_7_IT[];
+extern char s_Txt_BuildPlacement_Update_6_ES[];
+extern char s_Txt_BuildPlacement_Update_6_EN[];
+extern char s_Txt_BuildPlacement_Update_8_FR[];
+extern char s_Txt_BuildPlacement_Update_8_DE[];
+extern char s_Txt_BuildPlacement_Update_8_IT[];
+extern char s_Txt_BuildPlacement_Update_7_ES[];
+extern char s_Txt_BuildPlacement_Update_7_EN[];
+extern char s_Txt_BuildPlacement_Update_9_FR[];
+extern char s_Txt_BuildPlacement_Update_10_FR[];
+extern char s_Txt_BuildPlacement_Update_9_DE[];
+extern char s_Txt_BuildPlacement_Update_10_DE[];
+extern char s_Txt_BuildPlacement_Update_9_IT[];
+extern char s_Txt_BuildPlacement_Update_10_IT[];
+extern char s_Txt_BuildPlacement_Update_8_ES[];
+extern char s_Txt_BuildPlacement_Update_9_ES[];
+extern char s_Txt_BuildPlacement_Update_8_EN[];
+extern char s_Txt_BuildPlacement_Update_9_EN[];
 extern GameData *g_GameData;
 extern char g_SubOamBuffer[];
 extern char g_SpriteMgr[];
@@ -278,7 +278,7 @@ void SpriteMgr_Flush(void *);
 
 }  // extern "C"
  /* 0x0200a52c: 96.0%. Everything matches except the ten message-0xA posts (menu from
- * template data_021485a8 with a title and two choices): the ROM loads the second choice (w[1])
+ * template s_BuildPlacement_Update_FR with a title and two choices): the ROM loads the second choice (w[1])
  * before the first but stores the first one first, and stores the vtable before `add r0, sp,
  * #d.unk8`; every order of the 6 constructor statements (720 tried), copy orders, param orders,
  * by-value template, pointer/reference aliases and casted vtable stores give the same
@@ -346,36 +346,36 @@ int BuildPlacement_Update(BuildPlacement *self, void *scene) {
         case 1:
             if (self->markerId != 0xff) {
                 if (g_GameData->language == 2) {
-                    u32 text = (u32)data_02175520;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_FR;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 3) {
-                    u32 text = (u32)data_0217554c;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_DE;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 4) {
-                    u32 text = (u32)data_02175578;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_IT;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 5) {
-                    u32 text = (u32)data_021755a4;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_ES;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 1) {
-                    u32 text = (u32)data_021755cc;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_EN;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 }
             } else {
                 if (g_GameData->language == 2) {
-                    u32 text = (u32)data_021755f4;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_1_FR;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 3) {
-                    u32 text = (u32)data_02175618;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_1_DE;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 4) {
-                    u32 text = (u32)data_02175644;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_1_IT;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 5) {
-                    u32 text = (u32)data_02175668;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_1_ES;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 1) {
-                    u32 text = (u32)data_0217568c;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_1_EN;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 }
             }
@@ -384,19 +384,19 @@ int BuildPlacement_Update(BuildPlacement *self, void *scene) {
         case 2:
             if (self->markerId != 0xff) {
                 if (g_GameData->language == 2) {
-                    u32 text = (u32)data_021756b4;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_2_FR;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 3) {
-                    u32 text = (u32)data_021756f4;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_2_DE;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 4) {
-                    u32 text = (u32)data_02175720;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_2_IT;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 5) {
-                    u32 text = (u32)data_02175760;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_2_ES;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 1) {
-                    u32 text = (u32)data_02175798;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_2_EN;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 }
                 self->phase = 0;
@@ -405,19 +405,19 @@ int BuildPlacement_Update(BuildPlacement *self, void *scene) {
         case 3:
             if (self->markerId != 0xff) {
                 if (g_GameData->language == 2) {
-                    u32 text = (u32)data_021757d0;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_3_FR;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 3) {
-                    u32 text = (u32)data_021757f0;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_3_DE;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 4) {
-                    u32 text = (u32)data_02175828;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_3_IT;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 5) {
-                    u32 text = (u32)data_02175860;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_3_ES;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 1) {
-                    u32 text = (u32)data_0217589c;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_3_EN;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 }
                 self->phase = 2;
@@ -435,27 +435,27 @@ int BuildPlacement_Update(BuildPlacement *self, void *scene) {
     case 2:
         if (self->markerId != 0xff) {
             if (g_GameData->language == 2) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_021758dc, data_021758d8, data_021758d4);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_6_FR, s_Txt_BuildPlacement_Update_5_FR, s_Txt_BuildPlacement_Update_4_FR);
             } else if (g_GameData->language == 3) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_021758fc, data_021758f8, data_021758f0);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_6_DE, s_Txt_BuildPlacement_Update_5_DE, s_Txt_BuildPlacement_Update_4_DE);
             } else if (g_GameData->language == 4) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_02175910, data_0217590c, data_02175908);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_6_IT, s_Txt_BuildPlacement_Update_5_IT, s_Txt_BuildPlacement_Update_4_IT);
             } else if (g_GameData->language == 5) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_02175924, data_02175920, data_02175908);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_5_ES, s_Txt_BuildPlacement_Update_4_ES, s_Txt_BuildPlacement_Update_4_IT);
             } else if (g_GameData->language == 1) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_02175944, data_02175940, data_02175908);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_5_EN, s_Txt_BuildPlacement_Update_4_EN, s_Txt_BuildPlacement_Update_4_IT);
             }
         } else {
             if (g_GameData->language == 2) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_02175954, data_021758d8, data_021758d4);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_7_FR, s_Txt_BuildPlacement_Update_5_FR, s_Txt_BuildPlacement_Update_4_FR);
             } else if (g_GameData->language == 3) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_02175960, data_021758f8, data_021758f0);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_7_DE, s_Txt_BuildPlacement_Update_5_DE, s_Txt_BuildPlacement_Update_4_DE);
             } else if (g_GameData->language == 4) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_0217596c, data_0217590c, data_02175908);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_7_IT, s_Txt_BuildPlacement_Update_5_IT, s_Txt_BuildPlacement_Update_4_IT);
             } else if (g_GameData->language == 5) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_02175978, data_02175920, data_02175908);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_6_ES, s_Txt_BuildPlacement_Update_4_ES, s_Txt_BuildPlacement_Update_4_IT);
             } else if (g_GameData->language == 1) {
-                StateMachine_PostMenu(self->owner, data_021485a8, data_02175984, data_02175940, data_02175908);
+                StateMachine_PostMenu(self->owner, s_BuildPlacement_Update_FR, s_Txt_BuildPlacement_Update_6_EN, s_Txt_BuildPlacement_Update_4_EN, s_Txt_BuildPlacement_Update_4_IT);
             }
         }
         self->phase = 3;
@@ -464,19 +464,19 @@ int BuildPlacement_Update(BuildPlacement *self, void *scene) {
         if (StateMachine_Post(self->owner, 2) == 0) {
             if (self->markerId != 0xff || BuildCursor_GetResult() != 5) {
                 if (g_GameData->language == 2) {
-                    u32 text = (u32)data_02175994;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_8_FR;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 3) {
-                    u32 text = (u32)data_021759a8;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_8_DE;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 4) {
-                    u32 text = (u32)data_021759b8;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_8_IT;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 5) {
-                    u32 text = (u32)data_021759d4;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_7_ES;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 } else if (g_GameData->language == 1) {
-                    u32 text = (u32)data_021759f0;
+                    u32 text = (u32)s_Txt_BuildPlacement_Update_7_EN;
                     StateMachine_Post(self->owner, 8, text, 2, 1, 1);
                 }
             }
@@ -485,46 +485,46 @@ int BuildPlacement_Update(BuildPlacement *self, void *scene) {
         }
         if (g_GameData->language == 2) {
             if (self->markerId != 0xff) {
-                u32 text = (u32)data_02175a0c;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_9_FR;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             } else {
-                u32 text = (u32)data_02175a24;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_10_FR;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             }
             self->phase = 0;
         } else if (g_GameData->language == 3) {
             if (self->markerId != 0xff) {
-                u32 text = (u32)data_02175a40;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_9_DE;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             } else {
-                u32 text = (u32)data_02175a58;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_10_DE;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             }
             self->phase = 0;
         } else if (g_GameData->language == 4) {
             if (self->markerId != 0xff) {
-                u32 text = (u32)data_02175a74;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_9_IT;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             } else {
-                u32 text = (u32)data_02175a90;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_10_IT;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             }
             self->phase = 0;
         } else if (g_GameData->language == 5) {
             if (self->markerId != 0xff) {
-                u32 text = (u32)data_02175aa8;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_8_ES;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             } else {
-                u32 text = (u32)data_02175abc;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_9_ES;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             }
             self->phase = 0;
         } else if (g_GameData->language == 1) {
             if (self->markerId != 0xff) {
-                u32 text = (u32)data_02175ad4;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_8_EN;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             } else {
-                u32 text = (u32)data_02175af0;
+                u32 text = (u32)s_Txt_BuildPlacement_Update_9_EN;
                 StateMachine_Post(self->owner, 8, text, 2, 1, 1);
             }
             self->phase = 0;
@@ -585,7 +585,7 @@ struct BpArrowPos {
     u8 x;
     u8 y;
 };
-extern const BpArrowPos data_02148680[];
+extern const BpArrowPos s_BuildPlacementArrowPos[];
 
 extern volatile u8 g_TouchFlags;
 extern u16 g_KeysPressed;
@@ -640,7 +640,7 @@ BOOL BuildPlacement_HandleInput(BuildPlacement *self) {
     u32 mask = 0;
     if (g_TouchFlags & 0xc) {
         for (u32 i = 0; i < 4; i++) {
-            if (BpTouchRect(data_02148680[i].x, data_02148680[i].y, w, h)
+            if (BpTouchRect(s_BuildPlacementArrowPos[i].x, s_BuildPlacementArrowPos[i].y, w, h)
                     .Contains(g_TouchX, g_TouchY)) {
                 mask += 1 << i;
             }
@@ -715,7 +715,7 @@ void WindowModeMsg_DeletingDtor(void);
 void ConsObj_Dtor(void);
 void ConsObj_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 data_021485a8[] = {
+extern const u32 s_BuildPlacement_Update_FR[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
@@ -724,7 +724,7 @@ extern const u32 data_021485a8[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern const u32 data_02148680[] = {
+extern const u32 s_BuildPlacementArrowPos[] = {
     0xa8740074, 0x54e85400, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
@@ -738,7 +738,7 @@ extern const u32 data_02148680[] = {
 void *data_02175468[] = {
     NULL, NULL, (void *)TouchRect_Dtor, (void *)TouchRect_DeletingDtor, NULL, NULL,
 };
-void *data_02175480[] = {
+void *vtbl_BuildPlacement[] = {
     (void *)BuildPlacement_Dtor, (void *)BuildPlacement_DeletingDtor, (void *)BuildPlacement_Update,
     (void *)BuildPlacement_Draw, (void *)State_DefaultDrawMain, (void *)BuildPlacement_Load,
     (void *)BuildPlacement_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -754,59 +754,59 @@ void *data_02175480[] = {
     NULL, NULL, (void *)ConsObj_Dtor,
     (void *)ConsObj_DeletingDtor,
 };
-char data_02175520[] = "Non.\nCet espace est d\xc2j\xbc utilis\xc2.\nRegarde.\x05";
-char data_0217554c[] = "Nein.\nPlatz ist schon besetzt!\nPass auf!\x05";
-char data_02175578[] = "No.\nQuella zona \xc1 gi\xbc occupata.\nGuarda.\x05";
-char data_021755a4[] = "No.\nEse espacio ya fue usado.\nMira.\x05";
-char data_021755cc[] = "No.\nThat space is used already.\nLook.\x05";
-char data_021755f4[] = "H\xc2 ! \nTu ne peux pas d\xc2molir \xc0" "a.\x05";
-char data_02175618[] = "Hey, Kumpel. Der Abriss ist\nnicht m\xccglich!\x05";
-char data_02175644[] = "Ehi, amico. \nNon puoi demolirlo.\x05";
-char data_02175668[] = "Oye, amigo.\nNo puedes demoler eso.\x05";
-char data_0217568c[] = "Hey, dude. \nYou can't demolish that.\x05";
-char data_021756b4[] = "Le sol de cet espace n'est pas\nadapt\xc2 \xbc cette construction.\x05";
-char data_021756f4[] = "Der Boden hier ist nicht\ndaf\xd0r geeignet!\x05";
-char data_02175720[] = "La terra in quella zona non \xc1\nadatta per quella costruzione.\x05";
-char data_02175760[] = "La tierra en ese espacio no\nsirve para construir eso.\x05";
-char data_02175798[] = "The soil in that space is not\nsuitable to build that.\x05";
-char data_021757d0[] = "Cet emplacement convient-il ?\x05";
-char data_021757f0[] = "Alles auf dieser Position\nwird entfernt. In Ordnung?\x05";
-char data_02175828[] = "Eliminer\xc9 tutto ci\xc9 che\nsi trova gi\xbc su quel terreno.\x05";
-char data_02175860[] = "Se eliminar\xbd todo lo que hay\nen esta parte del terreno.\x05";
-char data_0217589c[] = "The existing building will be\nremoved. Is that okay?\x05";
-char data_021758d4[] = "Non";
-char data_021758d8[] = "Oui";
-char data_021758dc[] = "Construire ici ?";
-char data_021758f0[] = "Nein";
-char data_021758f8[] = "Ja";
-char data_021758fc[] = "Hier bauen?";
-char data_02175908[] = "No";
-char data_0217590c[] = "S\xc4";
-char data_02175910[] = "Costruire qui?";
-char data_02175920[] = "S\xc5";
-char data_02175924[] = "\xd3Quieres construir aqu\xc5?";
-char data_02175940[] = "Yes";
-char data_02175944[] = "Build it here?";
-char data_02175954[] = "D\xc2truire ?";
-char data_02175960[] = "Abrei\xbb" "en?";
-char data_0217596c[] = "Demolire?";
-char data_02175978[] = "\xd3" "Demoler?";
-char data_02175984[] = "Demolish it?";
-char data_02175994[] = "OK, commen\xc0ons.\x05";
-char data_021759a8[] = "Ich verstehe.\x05";
-char data_021759b8[] = "Ok, mettiamoci al lavoro.\x05";
-char data_021759d4[] = "De acuerdo, comencemos.\x05";
-char data_021759f0[] = "Okay, let's get started.\x05";
-char data_02175a0c[] = "O\xcd veux-tu placer \xc0" "a ?\x05";
-char data_02175a24[] = "Choisis un emplacement.\x05";
-char data_02175a40[] = "Wo soll es dann hin?\x05";
-char data_02175a58[] = "Was willst du abrei\xbb" "en?\x05";
-char data_02175a74[] = "Allora dove vuoi metterlo?\x05";
-char data_02175a90[] = "Cosa vuoi demolire?\x05";
-char data_02175aa8[] = "\xd3" "D\xcande lo quieres?\x05";
-char data_02175abc[] = "\xd3Qu\xc2 quieres demoler?\x05";
-char data_02175ad4[] = "Where do you want it then?\x05";
-char data_02175af0[] = "What do you want to demolish?\x05";
+char s_Txt_BuildPlacement_Update_FR[] = "Non.\nCet espace est d\xc2j\xbc utilis\xc2.\nRegarde.\x05";
+char s_Txt_BuildPlacement_Update_DE[] = "Nein.\nPlatz ist schon besetzt!\nPass auf!\x05";
+char s_Txt_BuildPlacement_Update_IT[] = "No.\nQuella zona \xc1 gi\xbc occupata.\nGuarda.\x05";
+char s_Txt_BuildPlacement_Update_ES[] = "No.\nEse espacio ya fue usado.\nMira.\x05";
+char s_Txt_BuildPlacement_Update_EN[] = "No.\nThat space is used already.\nLook.\x05";
+char s_Txt_BuildPlacement_Update_1_FR[] = "H\xc2 ! \nTu ne peux pas d\xc2molir \xc0" "a.\x05";
+char s_Txt_BuildPlacement_Update_1_DE[] = "Hey, Kumpel. Der Abriss ist\nnicht m\xccglich!\x05";
+char s_Txt_BuildPlacement_Update_1_IT[] = "Ehi, amico. \nNon puoi demolirlo.\x05";
+char s_Txt_BuildPlacement_Update_1_ES[] = "Oye, amigo.\nNo puedes demoler eso.\x05";
+char s_Txt_BuildPlacement_Update_1_EN[] = "Hey, dude. \nYou can't demolish that.\x05";
+char s_Txt_BuildPlacement_Update_2_FR[] = "Le sol de cet espace n'est pas\nadapt\xc2 \xbc cette construction.\x05";
+char s_Txt_BuildPlacement_Update_2_DE[] = "Der Boden hier ist nicht\ndaf\xd0r geeignet!\x05";
+char s_Txt_BuildPlacement_Update_2_IT[] = "La terra in quella zona non \xc1\nadatta per quella costruzione.\x05";
+char s_Txt_BuildPlacement_Update_2_ES[] = "La tierra en ese espacio no\nsirve para construir eso.\x05";
+char s_Txt_BuildPlacement_Update_2_EN[] = "The soil in that space is not\nsuitable to build that.\x05";
+char s_Txt_BuildPlacement_Update_3_FR[] = "Cet emplacement convient-il ?\x05";
+char s_Txt_BuildPlacement_Update_3_DE[] = "Alles auf dieser Position\nwird entfernt. In Ordnung?\x05";
+char s_Txt_BuildPlacement_Update_3_IT[] = "Eliminer\xc9 tutto ci\xc9 che\nsi trova gi\xbc su quel terreno.\x05";
+char s_Txt_BuildPlacement_Update_3_ES[] = "Se eliminar\xbd todo lo que hay\nen esta parte del terreno.\x05";
+char s_Txt_BuildPlacement_Update_3_EN[] = "The existing building will be\nremoved. Is that okay?\x05";
+char s_Txt_BuildPlacement_Update_4_FR[] = "Non";
+char s_Txt_BuildPlacement_Update_5_FR[] = "Oui";
+char s_Txt_BuildPlacement_Update_6_FR[] = "Construire ici ?";
+char s_Txt_BuildPlacement_Update_4_DE[] = "Nein";
+char s_Txt_BuildPlacement_Update_5_DE[] = "Ja";
+char s_Txt_BuildPlacement_Update_6_DE[] = "Hier bauen?";
+char s_Txt_BuildPlacement_Update_4_IT[] = "No";
+char s_Txt_BuildPlacement_Update_5_IT[] = "S\xc4";
+char s_Txt_BuildPlacement_Update_6_IT[] = "Costruire qui?";
+char s_Txt_BuildPlacement_Update_4_ES[] = "S\xc5";
+char s_Txt_BuildPlacement_Update_5_ES[] = "\xd3Quieres construir aqu\xc5?";
+char s_Txt_BuildPlacement_Update_4_EN[] = "Yes";
+char s_Txt_BuildPlacement_Update_5_EN[] = "Build it here?";
+char s_Txt_BuildPlacement_Update_7_FR[] = "D\xc2truire ?";
+char s_Txt_BuildPlacement_Update_7_DE[] = "Abrei\xbb" "en?";
+char s_Txt_BuildPlacement_Update_7_IT[] = "Demolire?";
+char s_Txt_BuildPlacement_Update_6_ES[] = "\xd3" "Demoler?";
+char s_Txt_BuildPlacement_Update_6_EN[] = "Demolish it?";
+char s_Txt_BuildPlacement_Update_8_FR[] = "OK, commen\xc0ons.\x05";
+char s_Txt_BuildPlacement_Update_8_DE[] = "Ich verstehe.\x05";
+char s_Txt_BuildPlacement_Update_8_IT[] = "Ok, mettiamoci al lavoro.\x05";
+char s_Txt_BuildPlacement_Update_7_ES[] = "De acuerdo, comencemos.\x05";
+char s_Txt_BuildPlacement_Update_7_EN[] = "Okay, let's get started.\x05";
+char s_Txt_BuildPlacement_Update_9_FR[] = "O\xcd veux-tu placer \xc0" "a ?\x05";
+char s_Txt_BuildPlacement_Update_10_FR[] = "Choisis un emplacement.\x05";
+char s_Txt_BuildPlacement_Update_9_DE[] = "Wo soll es dann hin?\x05";
+char s_Txt_BuildPlacement_Update_10_DE[] = "Was willst du abrei\xbb" "en?\x05";
+char s_Txt_BuildPlacement_Update_9_IT[] = "Allora dove vuoi metterlo?\x05";
+char s_Txt_BuildPlacement_Update_10_IT[] = "Cosa vuoi demolire?\x05";
+char s_Txt_BuildPlacement_Update_8_ES[] = "\xd3" "D\xcande lo quieres?\x05";
+char s_Txt_BuildPlacement_Update_9_ES[] = "\xd3Qu\xc2 quieres demoler?\x05";
+char s_Txt_BuildPlacement_Update_8_EN[] = "Where do you want it then?\x05";
+char s_Txt_BuildPlacement_Update_9_EN[] = "What do you want to demolish?\x05";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

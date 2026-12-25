@@ -6,12 +6,12 @@
 
 extern "C" {
 
-extern const s8 data_021545d0[];
-extern const s8 data_021545e4[];
-extern const s8 data_021545f8[];
-extern const s8 data_0215460c[];
-extern const int data_0218a3a0;  /* 0x52 */
-extern const int data_0218a3a4;  /* 0x37 */
+extern const s8 s_time_util_020badb8_0[];
+extern const s8 s_time_util_020badb8_1[];
+extern const s8 s_time_util_020badb8_2[];
+extern const s8 s_time_util_020badb8_3[];
+extern const int s_time_util_020badb8_4;  /* 0x52 */
+extern const int s_time_util_020badb8_5;  /* 0x37 */
 BOOL InRange_IntE(const int *v, const int *lo, const int *hi);
 
 /* Farm animal accessor (12 bytes): {vptr, per-type object {vptr, entity}} (0x0209E764). */
@@ -62,7 +62,7 @@ const char *AnimalText_BirdVariant(int x) {
 // 0x020baddc
 const char *AnimalText_GetVariant(int entity) {
     int e = entity;
-    if (InRange_IntE(&e, &data_0218a3a4, &data_0218a3a0)) {
+    if (InRange_IntE(&e, &s_time_util_020badb8_5, &s_time_util_020badb8_4)) {
         AnimalObj animal(entity);
         switch (AnimalRef_GetKind(&animal)) {
         case 1:
@@ -77,13 +77,13 @@ const char *AnimalText_GetVariant(int entity) {
         int i = (entity - 0xC3) % 20;
         switch ((entity - 0xC3) / 20 + 1) {
         case 1:
-            return AnimalText_CowVariant(data_021545d0[i]);
+            return AnimalText_CowVariant(s_time_util_020badb8_0[i]);
         case 2:
-            return AnimalText_SheepVariant(data_021545e4[i]);
+            return AnimalText_SheepVariant(s_time_util_020badb8_1[i]);
         case 3:
-            return AnimalText_BirdVariant(data_021545f8[i]);
+            return AnimalText_BirdVariant(s_time_util_020badb8_2[i]);
         case 4:
-            return AnimalText_BirdVariant(data_0215460c[i]);
+            return AnimalText_BirdVariant(s_time_util_020badb8_3[i]);
         }
     }
     return "";
@@ -166,7 +166,7 @@ Date &Date::operator=(const TimeBase &other) {
 }
 
 /* Defined after their user (keeps the source order). */
-extern "C" const s8 data_021545d0[] = {26, 24, 17, 1, 25, 30, 23, 2, 18, 21, 27, 3, 20, 19, 28, 4, 31, 22, 29, 5};
-extern "C" const s8 data_021545e4[] = {31, 19, 22, 1, 28, 21, 25, 2, 18, 27, 30, 3, 24, 26, 20, 4, 23, 17, 29, 5};
-extern "C" const s8 data_021545f8[] = {24, 18, 30, 1, 19, 22, 20, 2, 21, 27, 29, 3, 28, 25, 26, 4, 17, 23, 31, 5};
-extern "C" const s8 data_0215460c[] = {22, 18, 17, 1, 19, 24, 26, 2, 25, 20, 23, 3, 31, 21, 29, 4, 27, 30, 28, 5};
+extern "C" const s8 s_time_util_020badb8_0[] = {26, 24, 17, 1, 25, 30, 23, 2, 18, 21, 27, 3, 20, 19, 28, 4, 31, 22, 29, 5};
+extern "C" const s8 s_time_util_020badb8_1[] = {31, 19, 22, 1, 28, 21, 25, 2, 18, 27, 30, 3, 24, 26, 20, 4, 23, 17, 29, 5};
+extern "C" const s8 s_time_util_020badb8_2[] = {24, 18, 30, 1, 19, 22, 20, 2, 21, 27, 29, 3, 28, 25, 26, 4, 17, 23, 31, 5};
+extern "C" const s8 s_time_util_020badb8_3[] = {22, 18, 17, 1, 19, 24, 26, 2, 25, 20, 23, 3, 31, 21, 29, 4, 27, 30, 28, 5};

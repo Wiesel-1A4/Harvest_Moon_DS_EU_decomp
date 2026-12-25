@@ -3,7 +3,7 @@
 #include "game/ShopState.h"
 
 /*
- * State 0x4B (vtable data_02187a28): goods bought with medals (AddMedals); the recipe books
+ * State 0x4B (vtable vtbl_Shop4B): goods bought with medals (AddMedals); the recipe books
  * (goods 0x12) show a title per language.
  */
 struct Shop4B : TalkScreenState {
@@ -28,57 +28,57 @@ SHOP_ASSERT_OFFSET(Shop4B, icons, 0x25DC);
 SHOP_ASSERT_OFFSET(Shop4B, window, 0x27B8);
 SHOP_ASSERT_OFFSET(Shop4B, nextState, 0x2DC0);
 
-/* Static data of this TU (.rodata at data_021507fc): the goods table at +0xF4. */
+/* Static data of this TU (.rodata at s_ShopState4B_ShopState4B_0): the goods table at +0xF4. */
 struct Shop4BData {
     u8 unk0[0xF4];
-    ShopEntry items[1];  /* 0xF4 (data_021508f0) */
+    ShopEntry items[1];  /* 0xF4 (s_Goods_Roller) */
 };
 
 u32 AddMedals(int amount);
 
 extern "C" {
 
-extern const Shop4BData data_021507fc;   /* .rodata of this TU */
-extern ShopEntry data_021508f0[];  /* = data_021507fc.items (not const: the constructor reloads entry fields after calls) */
-extern char data_02174f6c[];
+extern const Shop4BData s_ShopState4B_ShopState4B_0;   /* .rodata of this TU */
+extern ShopEntry s_Goods_Roller[];  /* = s_ShopState4B_ShopState4B_0.items (not const: the constructor reloads entry fields after calls) */
+extern char vtbl_ConsMsg[];
 extern char vtbl_ArrayU8_92[];
-extern char data_02187a28[];        /* vtable */
-extern const char data_02187b60[];  /* "%10d" */
-extern const char data_02187b68[];
-extern const char data_02187bbc[];
-extern const char data_02187bdc[];
-extern const char data_02187c00[];
-extern const char data_02187c20[];
-extern const char data_02187c40[];
-extern const char data_02187c68[];
-extern const char data_02187c94[];
-extern const char data_02187cd0[];
-extern const char data_02187cf4[];
-extern const char data_02187d10[];
-extern const char data_02187d2c[];
-extern const char data_02187d58[];
-extern const char data_02187d78[];
-extern const char data_02187da0[];
-extern const char data_02187de0[];
-extern const char data_02187e08[];
-extern const char data_02187e30[];
-extern const char data_02187e58[];
-extern const char data_02187e84[];
-extern const char data_02187eac[];
-extern const char data_02187ed8[];
-extern const char data_02187f18[];
-extern const char data_02187f3c[];
-extern const char data_02187f5c[];
-extern const char data_02187f7c[];
-extern const char data_02187fa0[];
-extern const char data_02187fc4[];
-extern const char data_02187fe8[];
-extern const char data_0218802c[];
-extern const char data_02188050[];
-extern const char data_0218806c[];
-extern const char data_02188088[];
-extern const char data_021880a8[];
-extern const char data_021880c8[];
+extern char vtbl_Shop4B[];        /* vtable */
+extern const char s_Fmt_ShopState4B_ShopState4B_0[];  /* "%10d" */
+extern const char s_Txt_Shop4B_Update_FR[];
+extern const char s_Txt_Shop4B_Update_1_FR[];
+extern const char s_Txt_Shop4B_Update_2_FR[];
+extern const char s_Txt_Shop4B_Update_3_FR[];
+extern const char s_Txt_Shop4B_Update_4_FR[];
+extern const char s_Txt_Shop4B_Update_5_FR[];
+extern const char s_Txt_Shop4B_Update_6_FR[];
+extern const char s_Txt_Shop4B_Update_DE[];
+extern const char s_Txt_Shop4B_Update_1_DE[];
+extern const char s_Txt_Shop4B_Update_2_DE[];
+extern const char s_Txt_Shop4B_Update_3_DE[];
+extern const char s_Txt_Shop4B_Update_4_DE[];
+extern const char s_Txt_Shop4B_Update_5_DE[];
+extern const char s_Txt_Shop4B_Update_6_DE[];
+extern const char s_Txt_Shop4B_Update_IT[];
+extern const char s_Txt_Shop4B_Update_1_IT[];
+extern const char s_Txt_Shop4B_Update_2_IT[];
+extern const char s_Txt_Shop4B_Update_3_IT[];
+extern const char s_Txt_Shop4B_Update_4_IT[];
+extern const char s_Txt_Shop4B_Update_5_IT[];
+extern const char s_Txt_Shop4B_Update_6_IT[];
+extern const char s_Txt_Shop4B_Update_ES[];
+extern const char s_Txt_Shop4B_Update_1_ES[];
+extern const char s_Txt_Shop4B_Update_2_ES[];
+extern const char s_Txt_Shop4B_Update_3_ES[];
+extern const char s_Txt_Shop4B_Update_4_ES[];
+extern const char s_Txt_Shop4B_Update_5_ES[];
+extern const char s_Txt_Shop4B_Update_6_ES[];
+extern const char s_Txt_Shop4B_Update_EN[];
+extern const char s_Txt_Shop4B_Update_1_EN[];
+extern const char s_Txt_Shop4B_Update_2_EN[];
+extern const char s_Txt_Shop4B_Update_3_EN[];
+extern const char s_Txt_Shop4B_Update_4_EN[];
+extern const char s_Txt_Shop4B_Update_5_EN[];
+extern const char s_Txt_Shop4B_Update_6_EN[];
 extern ShopEntry g_Shop4BEntriesShown[];   /* the entries shown (.bss) */
 extern char data_021c0a14[];
 extern char data_021c0a18[];
@@ -109,7 +109,7 @@ struct ShopBase4B {
 
     ShopBase4B(StateMachine *owner, const TalkArg &arg) {
         TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x4b, (TalkArg *)&arg, 3);
-        vtable = data_02187a28;
+        vtable = vtbl_Shop4B;
     }
 };
 
@@ -186,7 +186,7 @@ ShopState4B::ShopState4B(StateMachine *owner, int next) : ShopBase4B(owner, Talk
     TextRenderer_SetArea0Chr(&S->text, chr2);
     TextRenderer_UseArea0(&S->text);
     if (g_GameData->language) {
-        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, data_02187b60, g_GameData->medals);
+        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, s_Fmt_ShopState4B_ShopState4B_0, g_GameData->medals);
     }
     TextRenderer_SetArea1Chr(&S->text, chr2);
     TextRenderer_UseArea1(&S->text);
@@ -194,14 +194,14 @@ ShopState4B::ShopState4B(StateMachine *owner, int next) : ShopBase4B(owner, Talk
     u8 i = 0;
     u8 icon = 0;
     u8 n = 0;
-    if (data_021507fc.items[0].text != -1) {
+    if (s_ShopState4B_ShopState4B_0.items[0].text != -1) {
         do {
-            if (!Shop_IsGoodsAvailable(&S->stock, data_021508f0[i].item)) {
+            if (!Shop_IsGoodsAvailable(&S->stock, s_Goods_Roller[i].item)) {
                 y -= 2;
             } else {
-                if (data_021508f0[i].icon.id != -1) {
-                    TextRenderer_Print(&S->text, &S->window, 0x12, y, data_02187b60, data_021508f0[i].price);
-                    Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], data_021508f0[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
+                if (s_Goods_Roller[i].icon.id != -1) {
+                    TextRenderer_Print(&S->text, &S->window, 0x12, y, s_Fmt_ShopState4B_ShopState4B_0, s_Goods_Roller[i].price);
+                    Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], s_Goods_Roller[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
                     S->icons[icon].pos.x = 0x2000;
                     S->icons[icon].pos.y = (y * 8 + 8) << 8;
                     S->icons[icon].pos.unkC = 3;
@@ -209,12 +209,12 @@ ShopState4B::ShopState4B(StateMachine *owner, int next) : ShopBase4B(owner, Talk
                     TextWindow_AddItem(&S->window, (IconSpriteView *)&icons.icons[icon]);
                     icon++;
                 }
-                g_Shop4BEntriesShown[n] = data_021508f0[i];
+                g_Shop4BEntriesShown[n] = s_Goods_Roller[i];
                 n++;
             }
             y += 2;
             i++;
-        } while (data_021508f0[i].text != -1);
+        } while (s_Goods_Roller[i].text != -1);
     }
     TextWindow_SetRows(&S->window, n * 2);
     ListCursor_Init(&S->stock.cursor, &S->cursor, 2, 5, n);
@@ -258,7 +258,7 @@ Shop4B *Shop4B_DeletingDtor(Shop4B *self) {
 static inline void Shop4B_DrawMedals(Shop4B *self) {
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, data_02187b60,
+        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, s_Fmt_ShopState4B_ShopState4B_0,
                       g_GameData->medals);
     }
     TextRenderer_UseArea1(&self->text);
@@ -329,20 +329,20 @@ int Shop4B_Update(Shop4B *self, ShopScene *scene) {
         if (item != -1) {
             if (item == 0x12) {
                 if (g_GameData->language == 2) {
-                    SHOP4B_BOOKS(data_02187b68, data_02187bbc, data_02187bdc, data_02187c00, data_02187c20,
-                                 data_02187c40, data_02187c68)
+                    SHOP4B_BOOKS(s_Txt_Shop4B_Update_FR, s_Txt_Shop4B_Update_1_FR, s_Txt_Shop4B_Update_2_FR, s_Txt_Shop4B_Update_3_FR, s_Txt_Shop4B_Update_4_FR,
+                                 s_Txt_Shop4B_Update_5_FR, s_Txt_Shop4B_Update_6_FR)
                 } else if (g_GameData->language == 3) {
-                    SHOP4B_BOOKS(data_02187c94, data_02187cd0, data_02187cf4, data_02187d10, data_02187d2c,
-                                 data_02187d58, data_02187d78)
+                    SHOP4B_BOOKS(s_Txt_Shop4B_Update_DE, s_Txt_Shop4B_Update_1_DE, s_Txt_Shop4B_Update_2_DE, s_Txt_Shop4B_Update_3_DE, s_Txt_Shop4B_Update_4_DE,
+                                 s_Txt_Shop4B_Update_5_DE, s_Txt_Shop4B_Update_6_DE)
                 } else if (g_GameData->language == 4) {
-                    SHOP4B_BOOKS(data_02187da0, data_02187de0, data_02187e08, data_02187e30, data_02187e58,
-                                 data_02187e84, data_02187eac)
+                    SHOP4B_BOOKS(s_Txt_Shop4B_Update_IT, s_Txt_Shop4B_Update_1_IT, s_Txt_Shop4B_Update_2_IT, s_Txt_Shop4B_Update_3_IT, s_Txt_Shop4B_Update_4_IT,
+                                 s_Txt_Shop4B_Update_5_IT, s_Txt_Shop4B_Update_6_IT)
                 } else if (g_GameData->language == 5) {
-                    SHOP4B_BOOKS(data_02187ed8, data_02187f18, data_02187f3c, data_02187f5c, data_02187f7c,
-                                 data_02187fa0, data_02187fc4)
+                    SHOP4B_BOOKS(s_Txt_Shop4B_Update_ES, s_Txt_Shop4B_Update_1_ES, s_Txt_Shop4B_Update_2_ES, s_Txt_Shop4B_Update_3_ES, s_Txt_Shop4B_Update_4_ES,
+                                 s_Txt_Shop4B_Update_5_ES, s_Txt_Shop4B_Update_6_ES)
                 } else if (g_GameData->language == 1) {
-                    SHOP4B_BOOKS(data_02187fe8, data_0218802c, data_02188050, data_0218806c, data_02188088,
-                                 data_021880a8, data_021880c8)
+                    SHOP4B_BOOKS(s_Txt_Shop4B_Update_EN, s_Txt_Shop4B_Update_1_EN, s_Txt_Shop4B_Update_2_EN, s_Txt_Shop4B_Update_3_EN, s_Txt_Shop4B_Update_4_EN,
+                                 s_Txt_Shop4B_Update_5_EN, s_Txt_Shop4B_Update_6_EN)
                 }
             } else {
                 Item it;
@@ -436,7 +436,7 @@ void Shop4B_Leave(Shop4B *self, ShopScene *scene) {
         TextRenderer_SetArea0Chr(&self->text, chr);                                                            \
         TextRenderer_UseArea0(&self->text);                                                                 \
         if (g_GameData->language) {                                                              \
-            TextRenderer_Print(&self->text, &self->screen, 0x12, 1, data_02187b60, g_GameData->medals); \
+            TextRenderer_Print(&self->text, &self->screen, 0x12, 1, s_Fmt_ShopState4B_ShopState4B_0, g_GameData->medals); \
         }                                                                                           \
         TextRenderer_SetArea1Chr(&self->text, chr);                                                            \
         TextRenderer_UseArea1(&self->text);                                                                 \
@@ -444,15 +444,15 @@ void Shop4B_Leave(Shop4B *self, ShopScene *scene) {
         u8 i = 0;                                                                                   \
         u8 icon = 0;                                                                                \
         u8 n = 0;                                                                                   \
-        if (data_021507fc.items[0].text != -1) {                                                    \
+        if (s_ShopState4B_ShopState4B_0.items[0].text != -1) {                                                    \
             do {                                                                                    \
                 IconSpriteView *ic;                                                                    \
-                const ShopEntry *p = &data_021508f0[i];                                             \
+                const ShopEntry *p = &s_Goods_Roller[i];                                             \
                 if (!Shop_IsGoodsAvailable(&self->stock, p->item)) {                                        \
                     y -= 2;                                                                         \
                 } else {                                                                            \
                     if (p->icon.id != -1) {                                                         \
-                        TextRenderer_Print(&self->text, &self->window, 0x12, y, data_02187b60, p->price); \
+                        TextRenderer_Print(&self->text, &self->window, 0x12, y, s_Fmt_ShopState4B_ShopState4B_0, p->price); \
                         ic = &self->icons[icon];                                                    \
                         Icon_LoadGraphic(ic, p->icon.id, 0, icon * 4 + 0x20, icon, 1);                 \
                         self->icons[icon].pos.x = 0x2000;                                           \
@@ -467,7 +467,7 @@ void Shop4B_Leave(Shop4B *self, ShopScene *scene) {
                 }                                                                                   \
                 y += 2;                                                                             \
                 i++;                                                                                \
-            } while (data_021508f0[i].text != -1);                                                  \
+            } while (s_Goods_Roller[i].text != -1);                                                  \
         }                                                                                           \
         TextWindow_ScrollTo(&self->window, 0);                                                            \
         TextWindow_SetRows(&self->window, n * 2);                                                        \

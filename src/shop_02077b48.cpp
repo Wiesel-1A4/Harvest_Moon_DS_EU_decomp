@@ -3,7 +3,7 @@
 #include "game/ShopState.h"
 
 /*
- * State 0x44 (vtable data_02187298), reached from the telephone menu (Supermarket): goods with
+ * State 0x44 (vtable vtbl_Shop44), reached from the telephone menu (Supermarket): goods with
  * unkC set are bought with a quantity (ListCursor_UpdateQuantity), the others directly; goods 0x188 shows
  * a text per language.
  */
@@ -30,31 +30,31 @@ SHOP_ASSERT_OFFSET(Shop44, icons, 0x2624);
 SHOP_ASSERT_OFFSET(Shop44, window, 0x28FC);
 SHOP_ASSERT_OFFSET(Shop44, leaveState, 0x2F08);
 
-/* Static data of this TU (.rodata at data_0214feac): the goods table at +0xF4. */
+/* Static data of this TU (.rodata at s_ShopState44_ShopState44_0): the goods table at +0xF4. */
 struct Shop44Data {
     u8 unk0[0xF4];
-    ShopEntry items[1];  /* 0xF4 (data_0214ffa0) */
+    ShopEntry items[1];  /* 0xF4 (s_Goods_Supermarket) */
 };
 
 extern "C" {
 extern char vtbl_ArrayU8_92[];
-extern const char data_021873f0[];
-extern const Shop44Data data_0214feac;   /* .rodata of this TU */
-extern const ShopEntry data_0214ffa0[];  /* = data_0214feac.items */
+extern const char s_Txt_ShopState44_ShopState44_0[];
+extern const Shop44Data s_ShopState44_ShopState44_0;   /* .rodata of this TU */
+extern const ShopEntry s_Goods_Supermarket[];  /* = s_ShopState44_ShopState44_0.items */
 extern ShopEntry g_Shop44EntriesShown[];   /* the entries shown (.bss) */
-extern const char data_021873f8[];  /* "%6dG" */
+extern const char s_Txt_ShopState44_ShopState44_1[];  /* "%6dG" */
 int Shop44_Buy(Shop44 *self, ShopScene *scene, const ShopEntry *e);
 extern char data_021c03e4[];
-extern const char data_02187400[];
-extern const char data_02187424[];
-extern const char data_0218744c[];
-extern const char data_0218746c[];
-extern const char data_0218748c[];
+extern const char s_Txt_Shop44_Update_FR[];
+extern const char s_Txt_Shop44_Update_DE[];
+extern const char s_Txt_Shop44_Update_IT[];
+extern const char s_Txt_Shop44_Update_ES[];
+extern const char s_Txt_Shop44_Update_EN[];
 extern char data_021c03e8[];
 extern char data_021c03f0[];
 extern char data_021c03ec[];
 
-extern char data_02187298[];        /* vtable */
+extern char vtbl_Shop44[];        /* vtable */
 void Shop_CalcBuyLimits(ShopStock *self, int icon, int variant, u32 price, int a4);
 void TextWindow_Update(TextWindow *self, int a1);
 int ListCursor_UpdateQuantity(ListCursor *self, TextWindow *window, TextRenderer *renderer, int unused, u8 max, u8 redraw);
@@ -73,7 +73,7 @@ struct ShopBase44 {
 
     ShopBase44(StateMachine *owner, const TalkArg &arg) {
         TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x44, (TalkArg *)&arg, 3);
-        vtable = data_02187298;
+        vtable = vtbl_Shop44;
     }
 };
 
@@ -168,7 +168,7 @@ ShopState44::ShopState44(StateMachine *owner, int next)
     TextRenderer_SetArea0Chr(&S->text, chr2);
     TextRenderer_UseArea0(&S->text);
     if (g_GameData->language) {
-        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, data_021873f0, g_GameData->money);
+        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, s_Txt_ShopState44_ShopState44_0, g_GameData->money);
     }
     TextRenderer_SetArea1Chr(&S->text, chr2);
     TextRenderer_UseArea1(&S->text);
@@ -178,14 +178,14 @@ ShopState44::ShopState44(StateMachine *owner, int next)
     const ShopEntry *p;
     s8 icon = 0;
     s8 n = 0;
-    if (data_0214feac.items[0].text != -1) {
-        p = data_0214ffa0;
+    if (s_ShopState44_ShopState44_0.items[0].text != -1) {
+        p = s_Goods_Supermarket;
         do {
             if (!Shop_IsGoodsAvailable(&S->stock, p->item)) {
                 y -= 2;
             } else {
                 if (p->icon.id != -1) {
-                    TextRenderer_Print(&S->text, &S->window, 0x16, y, data_021873f8, p->price);
+                    TextRenderer_Print(&S->text, &S->window, 0x16, y, s_Txt_ShopState44_ShopState44_1, p->price);
                     Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], p->icon.id, 0, icon * 4 + 0x20, icon, 1);
                     S->icons[icon].pos.x = 0x2000;
                     S->icons[icon].pos.y = (y * 8 + 8) << 8;
@@ -195,7 +195,7 @@ ShopState44::ShopState44(StateMachine *owner, int next)
                     icon++;
                 } else {
                     TextRenderer_Print(&S->text, &S->window, 3, y, ConsMsg_Get(&msg, p->text + 0x212));
-                    TextRenderer_Print(&S->text, &S->window, 0x16, y, data_021873f8, p->price);
+                    TextRenderer_Print(&S->text, &S->window, 0x16, y, s_Txt_ShopState44_ShopState44_1, p->price);
                 }
                 g_Shop44EntriesShown[n] = *p;
                 n++;
@@ -252,7 +252,7 @@ Shop44 *Shop44_DeletingDtor(Shop44 *self) {
 static inline void Shop44_DrawMoney(Shop44 *self) {
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, data_021873f0,
+        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, s_Txt_ShopState44_ShopState44_0,
                       g_GameData->money);
     }
     TextRenderer_UseArea1(&self->text);
@@ -300,15 +300,15 @@ int Shop44_Update(Shop44 *self, ShopScene *scene) {
         if (item != -1) {
             if (item == 0x188) {
                 if (g_GameData->language == 2) {
-                    SHOP44_TEXT(data_02187400)
+                    SHOP44_TEXT(s_Txt_Shop44_Update_FR)
                 } else if (g_GameData->language == 3) {
-                    SHOP44_TEXT(data_02187424)
+                    SHOP44_TEXT(s_Txt_Shop44_Update_DE)
                 } else if (g_GameData->language == 4) {
-                    SHOP44_TEXT(data_0218744c)
+                    SHOP44_TEXT(s_Txt_Shop44_Update_IT)
                 } else if (g_GameData->language == 5) {
-                    SHOP44_TEXT(data_0218746c)
+                    SHOP44_TEXT(s_Txt_Shop44_Update_ES)
                 } else if (g_GameData->language == 1) {
-                    SHOP44_TEXT(data_0218748c)
+                    SHOP44_TEXT(s_Txt_Shop44_Update_EN)
                 }
             } else {
                 Item it;
@@ -401,14 +401,14 @@ void Shop44_Leave(Shop44 *self, ShopScene *scene) {
         u8 i = 0;                                                                                   \
         u8 icon = 0;                                                                                \
         u8 n = 0;                                                                                   \
-        if (data_0214feac.items[0].text != -1) {                                                    \
+        if (s_ShopState44_ShopState44_0.items[0].text != -1) {                                                    \
             do {                                                                                    \
-                const ShopEntry *p = &data_0214ffa0[i];                                             \
+                const ShopEntry *p = &s_Goods_Supermarket[i];                                             \
                 if (!Shop_IsGoodsAvailable(&self->stock, p->item)) {                                        \
                     y -= 2;                                                                         \
                 } else {                                                                            \
                     if (p->icon.id != -1) {                                                         \
-                        TextRenderer_Print(&self->text, &self->window, 0x16, y, data_021873f8, p->price); \
+                        TextRenderer_Print(&self->text, &self->window, 0x16, y, s_Txt_ShopState44_ShopState44_1, p->price); \
                         Icon_LoadGraphic(&self->icons[icon], p->icon.id, 0, icon * 4 + 0x20, icon, 1); \
                         self->icons[icon].pos.x = 0x2000;                                           \
                         self->icons[icon].pos.y = (y * 8 + 8) << 8;                                 \
@@ -418,14 +418,14 @@ void Shop44_Leave(Shop44 *self, ShopScene *scene) {
                         icon++;                                                                     \
                     } else {                                                                        \
                         TextRenderer_Print(&self->text, &self->window, 3, y, ConsMsg_Get(&msg, p->text + 0x212)); \
-                        TextRenderer_Print(&self->text, &self->window, 0x16, y, data_021873f8, p->price); \
+                        TextRenderer_Print(&self->text, &self->window, 0x16, y, s_Txt_ShopState44_ShopState44_1, p->price); \
                     }                                                                               \
                     g_Shop44EntriesShown[n] = *p;                                                          \
                     n++;                                                                            \
                 }                                                                                   \
                 y += 2;                                                                             \
                 i++;                                                                                \
-            } while (data_0214ffa0[i].text != -1);                                                  \
+            } while (s_Goods_Supermarket[i].text != -1);                                                  \
         }                                                                                           \
         TextWindow_ScrollTo(&self->window, 0);                                                            \
         TextWindow_SetRows(&self->window, n * 2);                                                        \

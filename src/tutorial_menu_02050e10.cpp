@@ -56,13 +56,13 @@ void TextRenderer_UseArea1(void *self);
 int TextRenderer_Print(void *self, void *screen, int x, int y, const char *fmt, ...);
 void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 void Fade_Start(int a0, int a1, int a2);
-extern char data_02181f74[];
-extern char data_021821f4[];
+extern char vtbl_AnimalTutorialMenu[];
+extern char s_AnimalTutorialMenu_Construct_1[];
 extern u32 g_VramFreeOffset;
 extern GameData *g_GameData;
-extern const char *const data_02181eb8[];  /* 9 texts per language */
-extern char data_02191dfc[];
-extern char data_02191ffc[];
+extern const char *const s_AnimalTutorialMenu_Construct_0[];  /* 9 texts per language */
+extern char s_TalkState_Construct_1[];
+extern char s_WindowMode1_Construct_0[];
 int Sound_PlaySeq(int se, int a1);
 int MenuState_Update(void *self, GameScene *scene);
 void TextWindow_Update(void *self, int a1);
@@ -95,12 +95,12 @@ extern "C" {
    the 100-pcode block split back in its place (scheduling.md [DR3]). */
 AnimalTutorialMenu *AnimalTutorialMenu_Construct(AnimalTutorialMenu *self, StateMachine *owner) {
     MenuState_Construct(self, owner, 0x3f, 1);
-    self->vtable = data_02181f74;
+    self->vtable = vtbl_AnimalTutorialMenu;
     ConsObj_Construct(&self->res23B4);
     UI_BUTTON_CONSTRUCT(b, self->button23C0, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
     TextWindow_Construct(self->obj240C, 0);
     TextRenderer_Construct(&self->obj29E4, 0);
-    StateMachine_PostText(owner, data_021821f4, 0, 0, 0);
+    StateMachine_PostText(owner, s_AnimalTutorialMenu_Construct_1, 0, 0, 0);
     ConsObj_Load(&self->res23B4, 5, 0x20, 3, 0);
     CellSprite_LoadCells(&self->button23C0, &self->res23B4, 0);
     self->button23C0.pos.x = 0x1000;
@@ -136,22 +136,22 @@ AnimalTutorialMenu *AnimalTutorialMenu_Construct(AnimalTutorialMenu *self, State
     TextWindow_SetScrollSpeed(self->obj240C, 0x10, 0);
     TextRenderer_SetArea1Chr(&self->obj29E4, g_VramFreeOffset >> 5);
     TextRenderer_UseArea1(&self->obj29E4);
-    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 1, data_02181eb8[(1 - g_GameData->language) * -9]);
-    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 3, data_02181eb8[g_GameData->language * 9 - 8]);
-    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 5, data_02181eb8[g_GameData->language * 9 - 7]);
-    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 7, data_02181eb8[g_GameData->language * 9 - 6]);
+    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 1, s_AnimalTutorialMenu_Construct_0[(1 - g_GameData->language) * -9]);
+    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 3, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 8]);
+    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 5, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 7]);
+    TextRenderer_Print(&self->obj29E4, self->obj240C, 4, 7, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 6]);
     int y = 9;
     if (f1) {
-        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y, data_02181eb8[g_GameData->language * 9 - 5]);
+        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 5]);
         y += 2;
     }
     if (f2) {
-        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y, data_02181eb8[g_GameData->language * 9 - 4]);
-        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 2, data_02181eb8[g_GameData->language * 9 - 3]);
-        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 4, data_02181eb8[g_GameData->language * 9 - 2]);
-        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 6, data_02181eb8[g_GameData->language * 9 - 1]);
+        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 4]);
+        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 2, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 3]);
+        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 4, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 2]);
+        TextRenderer_Print(&self->obj29E4, self->obj240C, 4, y + 6, s_AnimalTutorialMenu_Construct_0[g_GameData->language * 9 - 1]);
     }
-    MIi_CpuCopyFast(data_02191dfc, &((IArray<u16> *)((u8 *)self + 0x1DB0))->At(0), data_02191ffc - data_02191dfc);
+    MIi_CpuCopyFast(s_TalkState_Construct_1, &((IArray<u16> *)((u8 *)self + 0x1DB0))->At(0), s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
     self->selected = -1;
     self->closing = 0;
     Fade_Start(2, 1, 0);

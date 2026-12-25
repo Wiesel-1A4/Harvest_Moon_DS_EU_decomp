@@ -3,7 +3,7 @@
 #include "game/file_stream.h"
 
 /*
- * State 0x6B ("/console/background.bin"), constructor BackgroundState_Construct, vtable data_02174a14 =
+ * State 0x6B ("/console/background.bin"), constructor BackgroundState_Construct, vtable vtbl_BackgroundState =
  * {D1 BackgroundState_Dtor, D0 BackgroundState_DeletingDtor, BackgroundState_Update, BackgroundState_Draw, State default,
  * BackgroundState_Load, BackgroundState_PostVBlank, State defaults...}.
  */
@@ -18,7 +18,7 @@ struct BackgroundState {
     u16 screen[0x600];     /* 0x14: sub BG2 screen */
 };
 
-/* FSFile with a virtual destructor that closes it (vtable data_02174a7c). */
+/* FSFile with a virtual destructor that closes it (vtable vtbl_ClosingFile). */
 struct File {
     void *vtable;
     u8 file[0x48];
@@ -38,13 +38,13 @@ struct PathFile : FileObj {
 
 extern "C" {
 
-extern const s8 data_021481f8[];
-extern const u16 data_021511a4[];
-extern u32 data_02151438[];
-extern u32 data_021514e8[];
+extern const s8 s_Txt_BackgroundState_Construct_0[];
+extern const u16 s_BackgroundState_Draw_0[];
+extern u32 s_BackgroundState_Construct_0[];
+extern u32 s_BackgroundState_Construct_1[];
 extern const char *s_TouchAnimalPathByLang[];
 extern char vtbl_State[];
-extern char data_02174a14[];
+extern char vtbl_BackgroundState[];
 extern u8 g_FileLanguage[];
 extern volatile u8 g_TouchFlags;
 extern volatile u16 g_KeysPressed;
@@ -120,7 +120,7 @@ BackgroundState *BackgroundState_Construct(BackgroundState *self, StateMachine *
     self->vtable = vtbl_State;
     self->id = 0x6b;
     self->owner = owner;
-    self->vtable = data_02174a14;
+    self->vtable = vtbl_BackgroundState;
     self->timer = 0;
     self->done = 0;
     self->unkC = BgArgWord0(arg->sub);
@@ -159,7 +159,7 @@ BackgroundState *BackgroundState_Construct(BackgroundState *self, StateMachine *
         frame = 0;
         break;
     }
-    REG_DB_BG2OFS = (u32)(((0 << 0) & 0x1ff) | ((data_021481f8[row] << 16) & 0x1ff0000));
+    REG_DB_BG2OFS = (u32)(((0 << 0) & 0x1ff) | ((s_Txt_BackgroundState_Construct_0[row] << 16) & 0x1ff0000));
 
     u8 *buf = (u8 *)_Znwm(0x6620);
     PathFile f1("/console/background.bin");
@@ -172,8 +172,8 @@ BackgroundState *BackgroundState_Construct(BackgroundState *self, StateMachine *
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_TouchAnimalPathByLang[g_FileLanguage[0]]);
-    FileObj_Seek(&f2, data_021514e8[self->unkC * 2], 0);
-    f2.Read(data_021514e8[self->unkC * 2 + 1], buf);
+    FileObj_Seek(&f2, s_BackgroundState_Construct_1[self->unkC * 2], 0);
+    f2.Read(s_BackgroundState_Construct_1[self->unkC * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GXS_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 0);
@@ -183,8 +183,8 @@ BackgroundState *BackgroundState_Construct(BackgroundState *self, StateMachine *
     const char *path_f3 = s_TouchAnimalPathByLang[g_FileLanguage[0]];
     FileObj f3;
     f3.Open(path_f3);
-    FileObj_Seek(&f3, data_02151438[self->unkC * 2], 0);
-    f3.Read(data_02151438[self->unkC * 2 + 1], buf);
+    FileObj_Seek(&f3, s_BackgroundState_Construct_0[self->unkC * 2], 0);
+    f3.Read(s_BackgroundState_Construct_0[self->unkC * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 0);
     Pal_LoadObj(buf, 0, 0x200, 0);
     _ZdaPv(buf);
@@ -196,7 +196,7 @@ BackgroundState *BackgroundState_Construct(BackgroundState *self, StateMachine *
 
 // 0x02005820
 File *_ZN11ClosingFileD1Ev(File *self) {
-    self->vtable = data_02174a7c;
+    self->vtable = vtbl_ClosingFile;
     FileObj_Close((FileObj *)self);
     return self;
 }
@@ -222,7 +222,7 @@ void BackgroundState_Draw(BackgroundState *self, int a) {
         self->done = TRUE;
     }
     if (g_TouchFlags & 8) {
-        Console_PutTiles(self->screen, data_021511a4[self->unkC], 0x310, 8, 8, 5);
+        Console_PutTiles(self->screen, s_BackgroundState_Draw_0[self->unkC], 0x310, 8, 8, 5);
     }
     if (self->timer != 0) {
         self->timer--;
@@ -254,7 +254,7 @@ void BackgroundState_PostVBlank(BackgroundState *self) {
 
 // 0x020059c4
 File *_ZN11ClosingFileD0Ev(File *self) {
-    self->vtable = data_02174a7c;
+    self->vtable = vtbl_ClosingFile;
     FileObj_Close((FileObj *)self);
     _ZdlPv(self);
     return self;
@@ -292,8 +292,8 @@ void State_DefaultPostVBlank(void);
 void _ZN11ClosingFileD1Ev(void);
 void _ZN11ClosingFileD0Ev(void);
 #pragma explicit_zero_data on
-extern const char data_021481f8[] = "\xe0\xe8\xf8\xf8\xf8\xf4";
-void *data_02174a14[] = {
+extern const char s_Txt_BackgroundState_Construct_0[] = "\xe0\xe8\xf8\xf8\xf8\xf4";
+void *vtbl_BackgroundState[] = {
     (void *)BackgroundState_Dtor, (void *)BackgroundState_DeletingDtor, (void *)BackgroundState_Update,
     (void *)BackgroundState_Draw, (void *)State_DefaultDrawMain, (void *)BackgroundState_Load,
     (void *)BackgroundState_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -304,7 +304,7 @@ void *data_02174a14[] = {
     (void *)State_DefaultVfunc20, (void *)State_DefaultVfunc24, (void *)State_DefaultOnMessage,
     NULL, NULL,
 };
-void *data_02174a7c[] = {
+void *vtbl_ClosingFile[] = {
     (void *)_ZN11ClosingFileD1Ev, (void *)_ZN11ClosingFileD0Ev,
 };
 #pragma explicit_zero_data reset

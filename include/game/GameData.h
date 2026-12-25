@@ -129,7 +129,7 @@ struct GameVars {
     Array<s16, 44> s16s;     /* 0x104 (+0x73C4) */
 };
 
-/* Reset values of the GameVars arrays (data_02189be0; probably separate static constants). */
+/* Reset values of the GameVars arrays (s_GameVarDefaults; probably separate static constants). */
 struct GameVarDefaults {
     u8 u8Default;            /* 0x0: 0 */
     u8 pad1;
@@ -208,7 +208,7 @@ struct GameStats {
 
 /* Recipe book at GameData+0x7848. */
 struct RecipeBook {
-    BitArray<140> known;     /* 0x0000 (+0x7848): vtable data_02189e60 */
+    BitArray<140> known;     /* 0x0000 (+0x7848): vtable vtbl_BitArray140 */
     Item ingredients[140][8]; /* 0x0018 (+0x7860): id -1 ends a list */
     u32 dishStats[140][2];     /* 0x1198 (+0x89E0): not saved */
 };

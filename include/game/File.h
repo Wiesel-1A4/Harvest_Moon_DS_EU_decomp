@@ -24,13 +24,13 @@ typedef char __check_FSFile_size[(sizeof(FSFile) == 0x48) ? 1 : -1];
 #define FS_FILE_STATUS_IS_FILE 0x10
 
 /*
- * ROM file wrapper (0x4C bytes): vtable data_02174a7c + FSFile. Methods (src/sys/file_020bde2c.cpp):
+ * ROM file wrapper (0x4C bytes): vtable vtbl_ClosingFile + FSFile. Methods (src/sys/file_020bde2c.cpp):
  * Init 0x020BDE78 (FS_InitFile), Open 0x020BDE88 (FS_OpenFile by path), OpenFast 0x020BDEC4
  * (by FSFileID), Close 0x020BDF00, GetLength 0x020BDF40, Read 0x020BDFA4 (size, buffer),
  * Seek 0x020BDFB8. Usually a stack object; the constructor/destructor are inline (vptr store +
  * Init / vptr store + Close).
  */
-extern "C" char data_02174a7c[];
+extern "C" char vtbl_ClosingFile[];
 
 struct FileObj;
 extern "C" {
@@ -52,11 +52,11 @@ struct FileObj {
     FSFile fsFile;   /* 0x04 */
 
     FileObj() {
-        vtable = data_02174a7c;
+        vtable = vtbl_ClosingFile;
         FileObj_Init(this);
     }
     ~FileObj() {
-        vtable = data_02174a7c;
+        vtable = vtbl_ClosingFile;
         FileObj_Close(this);
     }
     BOOL Open(const char *path) { return FileObj_Open(this, path); }

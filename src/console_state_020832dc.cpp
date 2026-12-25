@@ -23,7 +23,7 @@ struct ConsoleStateTail {
     int unkC;   /* +0xC: StateArg::sub.unk4 */
 };
 
-/* State 0x2E (vtable data_0218882c). */
+/* State 0x2E (vtable vtbl_ConsoleStateA). */
 struct ConsoleStateA {
     void *vtable;           /* 0x0000 */
     int id;                 /* 0x0004 */
@@ -32,7 +32,7 @@ struct ConsoleStateA {
     ConsoleStateTail tail;  /* 0x93E4 */
 };
 
-/* State 0x30 (vtable data_021887f8). */
+/* State 0x30 (vtable vtbl_ConsoleStateB). */
 struct ConsoleStateB {
     void *vtable;           /* 0x0000 */
     int id;                 /* 0x0004 */
@@ -41,7 +41,7 @@ struct ConsoleStateB {
     ConsoleStateTail tail;  /* 0xD534 */
 };
 
-/* State 0x2F (vtable data_021887c4). */
+/* State 0x2F (vtable vtbl_ConsoleStateC). */
 struct ConsoleStateC {
     void *vtable;           /* 0x0000 */
     int id;                 /* 0x0004 */
@@ -50,7 +50,7 @@ struct ConsoleStateC {
     ConsoleStateTail tail;  /* 0x9520 */
 };
 
-/* State 0x31 (vtable data_02188790). */
+/* State 0x31 (vtable vtbl_ConsoleStateD). */
 struct ConsoleStateD {
     void *vtable;           /* 0x0000 */
     int id;                 /* 0x0004 */
@@ -163,18 +163,18 @@ CG_ASSERT_OFFSET(ConsoleStateD, tail, 0x71A8);
 
 extern "C" {
 
-extern u32 data_02151174[];
-extern u32 data_02151388[];
-extern u32 data_02151438[];
-extern u32 data_021514e8[];
+extern u32 s_ConsoleStateA_Construct_0[];
+extern u32 s_ConsoleScreenGameA_Start_0[];
+extern u32 s_BackgroundState_Construct_0[];
+extern u32 s_BackgroundState_Construct_1[];
 extern const char *s_ConsoleGamePathByLang[];
 extern char vtbl_State[];
-extern char data_02174a7c[];
-extern char data_02188790[];
-extern char data_021887c4[];
-extern char data_021887f8[];
-extern char data_0218882c[];
-extern char data_0218892c[];
+extern char vtbl_ClosingFile[];
+extern char vtbl_ConsoleStateD[];
+extern char vtbl_ConsoleStateC[];
+extern char vtbl_ConsoleStateB[];
+extern char vtbl_ConsoleStateA[];
+extern char vtbl_ConsoleGameA[];
 extern u8 g_TextLanguage;
 extern GameData *g_GameData;
 int StateMachine_ChangeState(StateMachine *self, int id, StateArg *arg, int arg4);
@@ -295,35 +295,35 @@ void State_DefaultPostVBlank(void);
 void _ZN11ClosingFileD1Ev(void);
 void _ZN11ClosingFileD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 data_02151174[] = {
+extern const u32 s_ConsoleStateA_Construct_0[] = {
     0x00008000, 0x00008000, 0x00010000, 0x00008000, 0x00018000, 0x00008000, 0x00020000, 0x00008000,
     0x00028000, 0x00008000,
 };
 u32 data_02188770[] = {
     0xffff0000, 0x00000004, 0x00000052, 0x00000037, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
 };
-void *data_021887c4[] = {
+void *vtbl_ConsoleStateC[] = {
     (void *)ConsoleStateC_Dtor, (void *)ConsoleStateC_DeletingDtor, (void *)ConsoleStateC_Update,
     (void *)ConsoleStateC_DrawSub, (void *)State_DefaultDrawMain, (void *)ConsoleStateC_VBlank,
     (void *)ConsoleStateC_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
     (void *)State_DefaultVfunc24, (void *)State_DefaultOnMessage, NULL,
     NULL,
 };
-void *data_02188790[] = {
+void *vtbl_ConsoleStateD[] = {
     (void *)ConsoleStateD_Dtor, (void *)ConsoleStateD_DeletingDtor, (void *)ConsoleStateD_Update,
     (void *)ConsoleStateD_DrawSub, (void *)State_DefaultDrawMain, (void *)ConsoleStateD_VBlank,
     (void *)ConsoleStateD_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
     (void *)State_DefaultVfunc24, (void *)State_DefaultOnMessage, NULL,
     NULL,
 };
-void *data_021887f8[] = {
+void *vtbl_ConsoleStateB[] = {
     (void *)ConsoleStateB_Dtor, (void *)ConsoleStateB_DeletingDtor, (void *)ConsoleStateB_Update,
     (void *)ConsoleStateB_DrawSub, (void *)State_DefaultDrawMain, (void *)ConsoleStateB_VBlank,
     (void *)ConsoleStateB_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
     (void *)State_DefaultVfunc24, (void *)State_DefaultOnMessage, NULL,
     NULL,
 };
-void *data_0218882c[] = {
+void *vtbl_ConsoleStateA[] = {
     (void *)ConsoleStateA_Dtor, (void *)ConsoleStateA_DeletingDtor, (void *)ConsoleStateA_Update,
     (void *)ConsoleStateA_DrawSub, (void *)State_DefaultDrawMain, (void *)ConsoleStateA_VBlank,
     (void *)ConsoleStateA_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -351,7 +351,7 @@ ConsoleStateA *ConsoleStateA_Construct(ConsoleStateA *self, StateMachine *owner,
     self->vtable = vtbl_State;
     self->id = 0x2e;
     self->owner = owner;
-    self->vtable = data_0218882c;
+    self->vtable = vtbl_ConsoleStateA;
     ConsoleGameA_Construct(&self->game);
     self->tail.kind = ArgWord8(arg->sub);
     self->tail.unk8 = ArgWord0(arg->sub);
@@ -376,8 +376,8 @@ ConsoleStateA *ConsoleStateA_Construct(ConsoleStateA *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f2, data_02151388[self->tail.kind * 2], 0);
-    f2.Read(data_02151388[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f2, s_ConsoleScreenGameA_Start_0[self->tail.kind * 2], 0);
+    f2.Read(s_ConsoleScreenGameA_Start_0[self->tail.kind * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GXS_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 0xc, 0);
@@ -397,8 +397,8 @@ ConsoleStateA *ConsoleStateA_Construct(ConsoleStateA *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f4(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f4, data_02151174[g_GameData->language * 2 - 2], 0);
-    f4.Read(data_02151174[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f4, s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 2], 0);
+    f4.Read(s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GXS_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -414,8 +414,8 @@ ConsoleStateA *ConsoleStateA_Construct(ConsoleStateA *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x800);
     PathFile f6(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f6, data_02151438[self->tail.kind * 2], 0);
-    f6.Read(data_02151438[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f6, s_BackgroundState_Construct_0[self->tail.kind * 2], 0);
+    f6.Read(s_BackgroundState_Construct_0[self->tail.kind * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 0);
     Pal_LoadObj(buf, 0, 0x200, 0);
     _ZdaPv(buf);
@@ -495,7 +495,7 @@ ConsoleStateB *ConsoleStateB_Construct(ConsoleStateB *self, StateMachine *owner,
     self->vtable = vtbl_State;
     self->id = 0x30;
     self->owner = owner;
-    self->vtable = data_021887f8;
+    self->vtable = vtbl_ConsoleStateB;
     ConsoleGameB_Construct(&self->game);
     self->tail.kind = ArgWord8(arg->sub);
     self->tail.unk8 = ArgWord0(arg->sub);
@@ -519,8 +519,8 @@ ConsoleStateB *ConsoleStateB_Construct(ConsoleStateB *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f2, data_021514e8[self->tail.kind * 2], 0);
-    f2.Read(data_021514e8[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f2, s_BackgroundState_Construct_1[self->tail.kind * 2], 0);
+    f2.Read(s_BackgroundState_Construct_1[self->tail.kind * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GXS_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 0);
@@ -539,8 +539,8 @@ ConsoleStateB *ConsoleStateB_Construct(ConsoleStateB *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f4(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f4, data_02151174[g_GameData->language * 2 - 2], 0);
-    f4.Read(data_02151174[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f4, s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 2], 0);
+    f4.Read(s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GXS_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -556,8 +556,8 @@ ConsoleStateB *ConsoleStateB_Construct(ConsoleStateB *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x800);
     PathFile f6(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f6, data_02151438[self->tail.kind * 2], 0);
-    f6.Read(data_02151438[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f6, s_BackgroundState_Construct_0[self->tail.kind * 2], 0);
+    f6.Read(s_BackgroundState_Construct_0[self->tail.kind * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 0);
     Pal_LoadObj(buf, 0, 0x200, 0);
     _ZdaPv(buf);
@@ -658,7 +658,7 @@ ConsoleStateC *ConsoleStateC_Construct(ConsoleStateC *self, StateMachine *owner,
     self->vtable = vtbl_State;
     self->id = 0x2f;
     self->owner = owner;
-    self->vtable = data_021887c4;
+    self->vtable = vtbl_ConsoleStateC;
     ConsoleGameC_Construct(&self->game);
     self->tail.kind = ArgWord8(arg->sub);
     self->tail.unk8 = ArgWord0(arg->sub);
@@ -682,8 +682,8 @@ ConsoleStateC *ConsoleStateC_Construct(ConsoleStateC *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f2, data_021514e8[self->tail.kind * 2], 0);
-    f2.Read(data_021514e8[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f2, s_BackgroundState_Construct_1[self->tail.kind * 2], 0);
+    f2.Read(s_BackgroundState_Construct_1[self->tail.kind * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GXS_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 0);
@@ -702,8 +702,8 @@ ConsoleStateC *ConsoleStateC_Construct(ConsoleStateC *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f4(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f4, data_02151174[g_GameData->language * 2 - 2], 0);
-    f4.Read(data_02151174[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f4, s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 2], 0);
+    f4.Read(s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GXS_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -719,8 +719,8 @@ ConsoleStateC *ConsoleStateC_Construct(ConsoleStateC *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x800);
     PathFile f6(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f6, data_02151438[self->tail.kind * 2], 0);
-    f6.Read(data_02151438[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f6, s_BackgroundState_Construct_0[self->tail.kind * 2], 0);
+    f6.Read(s_BackgroundState_Construct_0[self->tail.kind * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 0);
     Pal_LoadObj(buf, 0, 0x200, 0);
     _ZdaPv(buf);
@@ -794,7 +794,7 @@ ConsoleStateD *ConsoleStateD_Construct(ConsoleStateD *self, StateMachine *owner,
     self->vtable = vtbl_State;
     self->id = 0x31;
     self->owner = owner;
-    self->vtable = data_02188790;
+    self->vtable = vtbl_ConsoleStateD;
     ConsoleGameD_Construct(&self->game);
     self->tail.kind = ArgWord8(arg->sub);
     self->tail.unk8 = ArgWord0(arg->sub);
@@ -818,8 +818,8 @@ ConsoleStateD *ConsoleStateD_Construct(ConsoleStateD *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f2, data_021514e8[self->tail.kind * 2], 0);
-    f2.Read(data_021514e8[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f2, s_BackgroundState_Construct_1[self->tail.kind * 2], 0);
+    f2.Read(s_BackgroundState_Construct_1[self->tail.kind * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GXS_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 0);
@@ -839,8 +839,8 @@ ConsoleStateD *ConsoleStateD_Construct(ConsoleStateD *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f4(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f4, data_02151174[g_GameData->language * 2 - 2], 0);
-    f4.Read(data_02151174[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f4, s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 2], 0);
+    f4.Read(s_ConsoleStateA_Construct_0[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GXS_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -856,8 +856,8 @@ ConsoleStateD *ConsoleStateD_Construct(ConsoleStateD *self, StateMachine *owner,
 
     buf = (u8 *)_Znam(0x800);
     PathFile f6(s_ConsoleGamePathByLang[g_TextLanguage]);
-    FileObj_Seek(&f6, data_02151438[self->tail.kind * 2], 0);
-    f6.Read(data_02151438[self->tail.kind * 2 + 1], buf);
+    FileObj_Seek(&f6, s_BackgroundState_Construct_0[self->tail.kind * 2], 0);
+    f6.Read(s_BackgroundState_Construct_0[self->tail.kind * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 0);
     Pal_LoadObj(buf, 0, 0x200, 0);
     _ZdaPv(buf);
@@ -953,7 +953,7 @@ int ConsoleStateD_Update(ConsoleStateD *self, void *scene) {
 // 0x020856a8
 /* ConsoleGameA constructor. */
 ConsoleGameA *ConsoleGameA_Construct(ConsoleGameA *self) {
-    self->vtable = data_0218892c;
+    self->vtable = vtbl_ConsoleGameA;
     ConsoleSprite *p = self->sprites;
     do {
         p->unk08 = 0;

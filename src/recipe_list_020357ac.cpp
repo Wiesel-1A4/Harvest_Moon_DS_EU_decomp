@@ -1,4 +1,4 @@
-/* List menu: recipes of a category (RecipeListMenu, vtable data_0217bb68). */
+/* List menu: recipes of a category (RecipeListMenu, vtable s_RecipeListMenu_Construct_0). */
 
 #include "game/ListMenu.h"
 
@@ -16,7 +16,7 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217bb68[];  /* defined at the end of the file */
+extern void *s_RecipeListMenu_Construct_0[];  /* defined at the end of the file */
 extern int g_RecipeShown;  /* recipe shown by state 0x1A */
 extern volatile u8 g_TouchFlags;
 extern volatile u16 g_TouchY;
@@ -37,7 +37,7 @@ extern "C" {
 // 0x020357ac
 RecipeListMenu *RecipeListMenu_Construct(RecipeListMenu *self, StateMachine *owner, int id, int category) {
     TextListMenu_Construct(self, owner, id, 1, 1);
-    self->vtable = data_0217bb68;
+    self->vtable = s_RecipeListMenu_Construct_0;
     self->unkBAC0 = -1;
     self->category = category;
     self->count = Recipe_CountForUtensil(category);
@@ -47,7 +47,7 @@ RecipeListMenu *RecipeListMenu_Construct(RecipeListMenu *self, StateMachine *own
 // 0x020357f8
 RecipeListMenu *RecipeListMenu_ConstructAlt(RecipeListMenu *self, StateMachine *owner, int id, int category) {
     TextListMenu_Construct(self, owner, id, 1, 1);
-    self->vtable = data_0217bb68;
+    self->vtable = s_RecipeListMenu_Construct_0;
     self->unkBAC0 = -1;
     self->category = category;
     self->count = Recipe_CountForUtensil(category);
@@ -150,7 +150,7 @@ extern "C" void ListMenuBase_Vfunc3C(void);
 #pragma explicit_zero_data on
 static void *s_unk0217bb60[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217bb68[] = {
+extern "C" void *s_RecipeListMenu_Construct_0[] = {
     (void *)vtfn::RecipeListMenu_Dtor, (void *)vtfn::RecipeListMenu_DeletingDtor, (void *)vtfn::RecipeListMenu_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::RecipeListMenu_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

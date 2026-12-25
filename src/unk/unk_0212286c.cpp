@@ -9,16 +9,16 @@
 
 extern "C" {
 
-extern const u16 data_0215559c;
+extern const u16 s_SpriteWork_WorkerRescue_0;
 extern const s16 s_WaveTable[];
-extern const s16 data_02157fe2[];
-extern const s16 data_02157ffa[];
-extern const s16 data_02158012[];
-extern const s16 data_0215802a[];
+extern const s16 s_WildAnimal_LoadGfx_0[];
+extern const s16 s_WildAnimal_LoadGfx_1[];
+extern const s16 s_WildAnimal_LoadGfx_2[];
+extern const s16 s_WildAnimal_LoadGfx_3[];
 extern const u8 s_WildAnimalSpawnChances[];
-extern char data_0218c798[];
-extern char data_0218c7c8[];
-extern char data_0218c7f8[];
+extern char vtbl_WildAnimalNone[];
+extern char vtbl_WildAnimal[];
+extern char vtbl_WildAnimalBase[];
 extern GameData *g_GameData;
 void UiPos_SetShown(void *pos, int show);
 void *_Znam(u32 size);
@@ -383,18 +383,18 @@ void WildAnimalList_Construct(WildAnimalList *self, int real, u16 id) {
     if (!real) {
         if (obj != NULL) {
             Entity_Init(obj, id);
-            *(void **)obj = data_0218c7f8;
+            *(void **)obj = vtbl_WildAnimalBase;
             obj->unk40[0] = 1;
-            *(void **)obj = data_0218c798;
+            *(void **)obj = vtbl_WildAnimalNone;
             *(int *)&obj->unk40[4] = id;
             obj->rec = &g_GameData->wildAnimals[id - 0xb0];
         }
     } else {
         if (obj != NULL) {
             Entity_Init(obj, id);
-            *(void **)obj = data_0218c7f8;
+            *(void **)obj = vtbl_WildAnimalBase;
             obj->unk40[0] = 0;
-            *(void **)obj = data_0218c7c8;
+            *(void **)obj = vtbl_WildAnimal;
             *(int *)&obj->unk40[4] = id;
             obj->rec = &g_GameData->wildAnimals[id - 0xb0];
         }
@@ -482,7 +482,7 @@ void WildAnimal_Place(WildAnimalBase *self, void *scene) {
     Entity_SetAnimSetDir(self, 0, 0);
     Entity_SetObjPriority(self, 3);
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
     self->unk4C = 0;
     self->timer = 0;
     self->soundTimer = 300;
@@ -611,7 +611,7 @@ void WildAnimal_LoadGfx(WildAnimalBase *self, void *scene, int which) {
     Entity_SetAnimSetDir(self, 0, 0);
     Entity_SetObjPriority(self, 3);
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
     self->unk4C = 0;
     self->timer = 0;
     self->soundTimer = 300;
@@ -624,21 +624,21 @@ void WildAnimal_LoadGfx(WildAnimalBase *self, void *scene, int which) {
         break;
     case 0x18: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, data_02157fe2[i], data_02157fe2[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_0[i], s_WildAnimal_LoadGfx_0[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x16: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, data_02157ffa[i], data_02157ffa[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_1[i], s_WildAnimal_LoadGfx_1[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x1e: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, data_02158012[i], data_02158012[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_2[i], s_WildAnimal_LoadGfx_2[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
@@ -670,7 +670,7 @@ void WildAnimal_LoadGfx(WildAnimalBase *self, void *scene, int which) {
         break;
     case 0x17: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, data_0215802a[i], data_0215802a[i + 1]);
+        Entity_SetTilePos(self, s_WildAnimal_LoadGfx_3[i], s_WildAnimal_LoadGfx_3[i + 1]);
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;

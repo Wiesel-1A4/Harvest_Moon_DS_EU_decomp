@@ -22,7 +22,7 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_021580e4;
+extern void *s_HeadSignCells;
 extern void *data_0218b594[];  /* defined at the end of the file */
 extern void *data_0218b5b8[];  /* defined at the end of the file */
 extern GameData *g_GameData;
@@ -476,7 +476,7 @@ void MovingEntity_DrawIcon(MovingEntity *self, MapObj *map, int prio, int layer)
 
 // 0x020eab14
 void MovingEntity_ShowIcon(MovingEntity *self, int anim, int time) {
-    SpriteAnim_InitFromData(data_021580e4, &IconSprite(self)->anim);
+    SpriteAnim_InitFromData(s_HeadSignCells, &IconSprite(self)->anim);
     /* per-language variants of the icons 9 and 10 */
     if (g_GameData->language == 1) {
         if (anim == 9) anim = 0xc;

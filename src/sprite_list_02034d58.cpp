@@ -1,4 +1,4 @@
-/* List menu: Harvest Sprites (SpriteListMenu, vtable data_0217b964) - constructor, window. */
+/* List menu: Harvest Sprites (SpriteListMenu, vtable s_SpriteListMenu_Construct_0) - constructor, window. */
 
 #include "game/ListMenu.h"
 
@@ -20,13 +20,13 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217b964[];  /* defined at the end of the file */
+extern void *s_SpriteListMenu_Construct_0[];  /* defined at the end of the file */
 void HSprite_CollectExisting(int *ids, int *count, int *flagCount);
 
 // 0x02034d58
 SpriteListMenu *SpriteListMenu_Construct(SpriteListMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, 0);
-    self->vtable = data_0217b964;
+    self->vtable = s_SpriteListMenu_Construct_0;
     return self;
 }
 
@@ -67,7 +67,7 @@ extern "C" void ListMenuBase_Vfunc3C(void);
 #pragma explicit_zero_data on
 static void *s_unk0217b95c[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217b964[] = {
+extern "C" void *s_SpriteListMenu_Construct_0[] = {
     (void *)vtfn::SpriteListMenu_Dtor, (void *)vtfn::SpriteListMenu_DeletingDtor, (void *)vtfn::TextListMenu_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

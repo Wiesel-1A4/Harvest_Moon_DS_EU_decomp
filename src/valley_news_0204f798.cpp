@@ -7,7 +7,7 @@ int ValleyNews_GetPlayerPlace(ValleyNewsChannel *self, int a, int b, int c);
 void TextSlot_SetDate(int a0, int season, int day);
 int GameVar_Get(int id);
 const char *_Z14Entity_GetNamei(int id);
-extern const u8 data_0214d280[];
+extern const u8 s_ValleyNews_PickNews_0[];
 
 /* Contest result: texts for the three winners (game variables v1..v3 hold entity ids). */
 static inline void ShowWinners(ValleyNewsChannel *self, int text2, int v1, int v2, int v3, int animal1,
@@ -44,7 +44,7 @@ void ValleyNews_PickNews(ValleyNewsChannel *self) {
     int hour = clock3->GetTime() / 1500 % 24;
     TextSlot_SetDate(3, season, day);
     self->text1 = 0;
-    self->text2 = data_0214d280[season * 30 + day];
+    self->text2 = s_ValleyNews_PickNews_0[season * 30 + day];
     self->text3 = 0x41;
     if (season == 3 && day == 30) {
         self->text1 = 1;
@@ -111,7 +111,7 @@ int ValleyNews_GetPlayerPlace(ValleyNewsChannel *self, int a, int b, int c) {
 }  // extern "C"
 
 /* .rodata of the TU, defined after the functions (an initialiser seen before a use is folded). */
-extern "C" const u8 data_0214d280[] = {
+extern "C" const u8 s_ValleyNews_PickNews_0[] = {
     0, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
     4, 5, 6, 4, 4, 7, 8, 9, 9, 0xa, 0xb, 0xc,
     0xc, 0xc, 0xc, 0xc, 0xc, 0xc, 0xd, 0xe, 0xf, 0xf, 0xf, 0xf,

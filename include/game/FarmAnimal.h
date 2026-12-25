@@ -10,7 +10,7 @@
  * Farm animals on the map (src/unk/unk_020c32bc.cpp): entities 0x37..0x52, one 0xCC-byte object
  * per GameData::animals record (AnimalRec), built by FarmAnimal_ListConstruct(list, kind, id) on the record's
  * kind:
- *   kind 0: empty class data_0218ae6c (base slots only, D1 FarmAnimalNone_Dtor, D0 FarmAnimalNone_DeletingDtor)
+ *   kind 0: empty class vtbl_FarmAnimalNone (base slots only, D1 FarmAnimalNone_Dtor, D0 FarmAnimalNone_DeletingDtor)
  *   kind 1: data_0218b0ec (ctor FarmAnimal_CowInit)   kind 2: data_0218b04c (ctor FarmAnimal_SheepInit)
  *   kind 3: data_0218afac (ctor FarmAnimal_ChickenInit)   kind 4: data_0218af0c (ctor FarmAnimal_DuckInit)
  * Base class FarmAnimal (vtable vtbl_FarmAnimal, D1 FarmAnimal_Destroy, D0 FarmAnimal_DeletingDtor) on MovingEntity
@@ -63,7 +63,7 @@ public:
 
 /*
  * The 28 animal objects of the field scene (scene + 0x35C8; constructor FarmAnimal_ListInit, vtable
- * data_0218b18c = {D1 FarmAnimal_ListDestroy, D0 FarmAnimal_ListDelete}).
+ * s_FarmAnimal_ListInit_0 = {D1 FarmAnimal_ListDestroy, D0 FarmAnimal_ListDelete}).
  */
 struct FarmAnimalList {
     void *vtable;             /* 0x00 */
@@ -79,9 +79,9 @@ struct FarmAnimalList {
 };
 
 /*
- * The .data section of src/unk/unk_020c32bc.cpp (data_0218ae24): +0x18..+0x3C hold ten function-
+ * The .data section of src/unk/unk_020c32bc.cpp (s_FarmAnimal_0): +0x18..+0x3C hold ten function-
  * local statics initialised at run time (half sizes of the hit boxes of FarmAnimal_ListFindFacing / 0x020c7544
- * / 0x020c774c), each with a guard word in the .bss data_022b72ec[10] (bit 0 = initialised).
+ * / 0x020c774c), each with a guard word in the .bss g_FarmAnimal_1[10] (bit 0 = initialised).
  * Written out by hand until the data pass (FA_STATIC_INIT).
  */
 struct FarmAnimalStatics {
@@ -90,9 +90,9 @@ struct FarmAnimalStatics {
 };
 
 #define FA_STATIC_INIT(k, value)                \
-    if (!(data_022b72ec[k] & 1)) {              \
-        data_0218ae24.v[k] = (value);           \
-        data_022b72ec[k] |= 1;                  \
+    if (!(g_FarmAnimal_1[k] & 1)) {              \
+        s_FarmAnimal_0.v[k] = (value);           \
+        g_FarmAnimal_1[k] |= 1;                  \
     }
 
 /* The animal record of an entity id 0x37..0x52. */

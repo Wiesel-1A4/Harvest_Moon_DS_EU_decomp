@@ -25,13 +25,13 @@ struct CookRecipe {
 
 typedef char __check_CookRecipe_size[(sizeof(CookRecipe) == 0x2D4) ? 1 : -1];
 
-/* Recipe file per utensil (data_0214d060, 6 entries). */
+/* Recipe file per utensil (s_RecipeFiles, 6 entries). */
 struct CookFileDesc {
     const char *path;
     int count;
 };
 
-/* Result per utensil when no recipe matches (data_0214d090: a local array initializer). */
+/* Result per utensil when no recipe matches (s_FailedDishes: a local array initializer). */
 struct CookFailed {
     int dish[6];
 };
@@ -43,8 +43,8 @@ struct Cooking {
 
 extern "C" {
 
-extern const CookFileDesc data_0214d060[];
-extern const struct CookFailed data_0214d090;
+extern const CookFileDesc s_RecipeFiles[];
+extern const struct CookFailed s_FailedDishes;
 int Cooking_TakeRequired(Cooking *self, Item *out, const Item *in, int count, const int *list);
 int Cooking_TakeAnyOf(Cooking *self, Item *out, const Item *in, int count, const int *list);
 BOOL Cooking_OnlyExtrasLeft(Cooking *self, const Item *in, int count, const CookExtra *list);
@@ -55,9 +55,9 @@ int Item_GetFatigue(const Item *item);
 // 0x0204abdc
 int Cooking_MatchRecipe(Cooking *self, int utensil, const Item *in, int count, int *valueA, int *valueB) {
     FileObj file;
-    file.Open(data_0214d060[utensil].path);
-    file.Read(data_0214d060[utensil].count * sizeof(CookRecipe), self->recipes);
-    for (int i = 0; i < data_0214d060[utensil].count; i++) {
+    file.Open(s_RecipeFiles[utensil].path);
+    file.Read(s_RecipeFiles[utensil].count * sizeof(CookRecipe), self->recipes);
+    for (int i = 0; i < s_RecipeFiles[utensil].count; i++) {
         Item dish;
         Item left[8];
         dish.id = Recipe_GetDish(self->recipes[i].recipe);
@@ -85,7 +85,7 @@ int Cooking_MatchRecipe(Cooking *self, int utensil, const Item *in, int count, i
         Cooking_AddExtraValues(self, self->recipes[i].extras, left, n, valueA, valueB);
         return self->recipes[i].recipe;
     }
-    CookFailed failed = data_0214d090;
+    CookFailed failed = s_FailedDishes;
     return failed.dish[utensil];
 }
 

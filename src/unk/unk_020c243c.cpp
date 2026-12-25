@@ -9,8 +9,8 @@
 extern "C" {
 
 extern const BuildSize s_BuildingSize[];
-extern const BuildLot data_02154914[];  /* lot rectangles (Building_GetHouseLevel() + 5 entries used) */
-extern const s8 data_02154930[];        /* building id per order kind */
+extern const BuildLot s_FarmFixedLots[];  /* lot rectangles (Building_GetHouseLevel() + 5 entries used) */
+extern const s8 s_OrderBuilding[];        /* building id per order kind */
 extern GameData *g_GameData;
 extern u8 g_TouchFlags;   /* touch flags (bit 3: new touch) */
 extern u16 g_KeysPressed;  /* keys pressed this frame */
@@ -67,7 +67,7 @@ void BuildCursor_Init(void) {
     case 14:
     case 15:
     case 17:
-        g_BuildCursor.building = data_02154930[order->kind];
+        g_BuildCursor.building = s_OrderBuilding[order->kind];
         break;
     default:
         g_BuildCursor.building = 0xff;
@@ -523,8 +523,8 @@ BOOL BuildCursor_HitsReservedArea(int x, int y) {
     int i;
 
     for (i = 0; i < n; i++) {
-        if (data_02154914[i].x0 <= x && x < data_02154914[i].x1 && data_02154914[i].y0 <= y &&
-            y < data_02154914[i].y1) {
+        if (s_FarmFixedLots[i].x0 <= x && x < s_FarmFixedLots[i].x1 && s_FarmFixedLots[i].y0 <= y &&
+            y < s_FarmFixedLots[i].y1) {
             return TRUE;
         }
     }
@@ -563,7 +563,7 @@ void BuildCursor_ClearResult(void) {
 
 // 0x020c32ac
 int BuildOrder_GetBuilding(int order) {
-    return data_02154930[order];
+    return s_OrderBuilding[order];
 }
 
 }  // extern "C"
@@ -575,10 +575,10 @@ int BuildOrder_GetBuilding(int order) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_02154914[] = {
+extern const u32 s_FarmFixedLots[] = {
     0x21141c0f, 0x212d1c28, 0x21241f22, 0x240e1f0a, 0x211b1b16, 0x211f1b16, 0x21221b16,
 };
-extern const u32 data_02154930[] = {
+extern const u32 s_OrderBuilding[] = {
     0x0affffff, 0x0e0d0c0b, 0x07030102, 0x06050408, 0x00ff0f09, 0x00000000, 0x00000004, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,

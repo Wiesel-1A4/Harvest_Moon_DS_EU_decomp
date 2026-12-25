@@ -48,8 +48,8 @@ struct ConsoleAnimal {
 };
 
 /*
- * Per-kind score thresholds (4 s16 per kind, data_02151228); the code addresses the
- * first three columns through the symbols data_02151228/2a/2c.
+ * Per-kind score thresholds (4 s16 per kind, s_ConsoleGameA_UpdateResult_0); the code addresses the
+ * first three columns through the symbols s_ConsoleGameA_UpdateResult_0/2a/2c.
  */
 struct ConsoleScoreTbl {
     s16 score;
@@ -76,33 +76,33 @@ static inline void SetObjAffine(OamAttr *oam, const MtxFx22 *m) {
 
 extern "C" {
 
-extern const u8 data_0215119c[];
-extern const u16 data_021511a4[];
-extern const s16 data_021511d0[];
-extern const ConsoleScoreTbl data_02151228[];
-extern const ConsoleScoreTbl data_0215122a[];
-extern const ConsoleScoreTbl data_0215122c[];
+extern const u8 s_ConsoleGameB_Init_0[];
+extern const u16 s_BackgroundState_Draw_0[];
+extern const s16 s_ConsoleGameD_Init_0[];
+extern const ConsoleScoreTbl s_ConsoleGameA_UpdateResult_0[];
+extern const ConsoleScoreTbl s_ConsoleGameA_UpdateResult_1[];
+extern const ConsoleScoreTbl s_ConsoleGameA_UpdateResult_2[];
 extern const ConsoleRankLimits s_ConsoleRankLimits[];
 extern char data_021512da[];
 extern char data_021512dc[];
-extern const u32 data_021514e8[];
-extern const u32 data_02151598[][2];
-extern char data_02151b18[];
-extern const u8 data_02152618[];
+extern const u32 s_BackgroundState_Construct_1[];
+extern const u32 s_ConsoleGameA_UpdateResult_3[][2];
+extern char s_ConsoleGameD_Init_1[];
+extern const u8 s_ConsoleGameA_Init_0[];
 extern const char *s_ConsoleGamePathByLang[];
-extern char data_02174a7c[];
+extern char vtbl_ClosingFile[];
 extern char vtbl_StateMsg[];
 extern s16 data_021888b4[];
-extern char data_021888d8[];
-extern char data_021888f4[];
-extern char data_02188910[];
-extern char data_0218892c[];
-extern char data_0218897c[];
-extern char data_02188980[];
-extern char data_02188984[];
-extern char data_0218898c[];
-extern char data_02188990[];
-extern char data_02188994[];
+extern char vtbl_ConsoleGameD[];
+extern char vtbl_ConsoleGameC[];
+extern char vtbl_ConsoleGameB[];
+extern char vtbl_ConsoleGameA[];
+extern char s_Fmt_ConsoleGameA_Update_0[];
+extern char s_Fmt_ConsoleGameA_Update_1[];
+extern char s_Fmt_ConsoleGameA_Update_2[];
+extern char s_Fmt_ConsoleGameB_Update_0[];
+extern char s_Txt_ConsoleGameD_Update_0[];
+extern char s_Txt_ConsoleGameD_Update_1[];
 extern u8 g_TextLanguage[];
 extern GameData *g_GameData;
 extern u8 g_TouchFlags;
@@ -228,7 +228,7 @@ u32 data_021888b4[] = {
 
 extern "C" {
 static inline void ConsoleGameA_Destroy(ConsoleGameA *self) {
-    self->vtable = data_0218892c;
+    self->vtable = vtbl_ConsoleGameA;
     ConsoleSprites *p = self->touchFxSprites;
     if (p != NULL) {
         HighScoreFx_Dtor(p);
@@ -296,8 +296,8 @@ void ConsoleGameA_Init(ConsoleGameA *self, int kind, int arg) {
     self->unk1DAA = 0xf0;
     self->unk1DAC = 0xaf;
     u8 idx = Rand_UpTo(3) * 2 + kind * 8;
-    self->unk1DB4 = data_02152618[idx];
-    self->unk1DB6 = data_02152618[idx + 1];
+    self->unk1DB4 = s_ConsoleGameA_Init_0[idx];
+    self->unk1DB6 = s_ConsoleGameA_Init_0[idx + 1];
     self->unk1DB8 = self->unk1DB4;
     self->unk1DBA = self->unk1DB6;
     self->unk1DAE = 0;
@@ -395,12 +395,12 @@ void ConsoleGameA_Update(ConsoleGameA *self, void *scene) {
     self->unk1DA8 = g_TouchFlags;
     self->obj15F0.x = (s16)self->unk1DA0 << 8;
     self->obj15F0.y = (s16)self->unk1DA2 << 8;
-    Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, data_0218897c, self->unk1D84);
+    Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->unk1D84);
     if (self->unk1DAE == 1) {
         Console_PutTiles(self->screen1DBE, 0x268, 0xa, 1, 2, 9);
-        Console_PrintDigits(self->screen1DBE, 0x266, 2, 9, data_02188980, self->unk1D90);
-        Console_PrintDigits(self->screen1DBE, 0x269, 2, 9, data_02188984, self->unk1D94);
-        Console_PutTiles(self->screen2DBE, data_021511a4[self->kind], 0x300, 8, 8, 0xc);
+        Console_PrintDigits(self->screen1DBE, 0x266, 2, 9, s_Fmt_ConsoleGameA_Update_1, self->unk1D90);
+        Console_PrintDigits(self->screen1DBE, 0x269, 2, 9, s_Fmt_ConsoleGameA_Update_2, self->unk1D94);
+        Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[self->kind], 0x300, 8, 8, 0xc);
         self->countdown--;
         self->unk1D90 = self->countdown / 60;
         self->unk1D94 = self->countdown % 60;
@@ -426,8 +426,8 @@ void ConsoleGameA_Update(ConsoleGameA *self, void *scene) {
             MIi_CpuClear16(0x801f, self->screen1DBE, 0x1000);
             Console_PutTiles(self->screen1DBE, 0x2a1, 0xe, 4, 2, 8);
             Console_PutTiles(self->screen1DBE, 0x3b, 0x12, 4, 2, 8);
-            Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, data_0218897c, self->unk1D84);
-            u16 t = data_021511a4[self->kind];
+            Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->unk1D84);
+            u16 t = s_BackgroundState_Draw_0[self->kind];
             Console_PutTiles(self->screen2DBE, t, t, 8, 8, 0xc);
         }
     }
@@ -454,8 +454,8 @@ void ConsoleGameA_Draw(ConsoleGameA *self) {
     const char *path = s_ConsoleGamePathByLang[g_TextLanguage[0]];
     FileObj file;
     file.Open(path);
-    FileObj_Seek(&file, data_021514e8[self->kind * 2], 0);
-    file.Read(data_021514e8[self->kind * 2 + 1], G2S_GetBG2CharPtr());
+    FileObj_Seek(&file, s_BackgroundState_Construct_1[self->kind * 2], 0);
+    file.Read(s_BackgroundState_Construct_1[self->kind * 2 + 1], G2S_GetBG2CharPtr());
     Console_FillScreenBuf(self->screen2DBE, 5);
     if (self->kind == 0x11) {
         const char *path2 = s_ConsoleGamePathByLang[g_TextLanguage[0]];
@@ -480,7 +480,7 @@ void ConsoleGameA_Intro(ConsoleGameA *self) {
     MIi_CpuClear16(0x801f, self->screen1DBE, 0x1000);
     Console_PutTiles(self->screen1DBE, 0x2a1, 0xe, 4, 2, 8);
     Console_PutTiles(self->screen1DBE, 0x3b, 0x12, 4, 2, 8);
-    Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, data_0218897c, 0);
+    Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, 0);
     self->unk1D98++;
     if (self->unk1D98 >= 0x5a) {
         self->unk1D9A = 1;
@@ -511,9 +511,9 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
                 Unk5E64Rec *rec = &g_GameData->sub5E64.recs[0];
                 s16 score = self->highScore;
                 int v = rec->unk6;
-                if (score >= data_02151228[self->kind].score) {
+                if (score >= s_ConsoleGameA_UpdateResult_0[self->kind].score) {
                     v += 3;
-                } else if (score >= data_0215122a[self->kind].score) {
+                } else if (score >= s_ConsoleGameA_UpdateResult_1[self->kind].score) {
                     v += 2;
                 } else {
                     v += 1;
@@ -525,19 +525,19 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
                 StateMachine_Post((StateMachine *)((u8 *)scene + 0x3680), 0x11);
             } else {
                 s16 score = self->highScore;
-                if (score >= data_02151228[self->kind].score) {
+                if (score >= s_ConsoleGameA_UpdateResult_0[self->kind].score) {
                     ConsoleAnimal a;
                     AnimalRef_Init(&a, self->initArg);
                     a.Data()->SetValue(a.Data()->GetValue() + 2);
                     a.Data()->GetValue();
                     AnimalRef_Destroy(&a);
-                } else if (score >= data_0215122a[self->kind].score) {
+                } else if (score >= s_ConsoleGameA_UpdateResult_1[self->kind].score) {
                     ConsoleAnimal a;
                     AnimalRef_Init(&a, self->initArg);
                     a.Data()->SetValue(a.Data()->GetValue() + 1);
                     a.Data()->GetValue();
                     AnimalRef_Destroy(&a);
-                } else if (score >= data_0215122c[self->kind].score) {
+                } else if (score >= s_ConsoleGameA_UpdateResult_2[self->kind].score) {
                     ConsoleAnimal a;
                     AnimalRef_Init(&a, self->initArg);
                     a.Data()->SetValue(a.Data()->GetValue());
@@ -569,8 +569,8 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
         Console_PutTiles(self->screen1DBE, 0x2a1, 0xe, 4, 2, 8);
         Console_PutTiles(self->screen1DBE, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen1DBE, 0x108, 0x51, 0xf, 5, 8);
-        Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, data_0218897c, self->finalScore);
-        u16 t = data_021511a4[self->kind];
+        Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->finalScore);
+        u16 t = s_BackgroundState_Draw_0[self->kind];
         Console_PutTiles(self->screen2DBE, t, t, 8, 8, 0xc);
     }
     if (self->unk1D9C == 0x5a) {
@@ -605,7 +605,7 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
             MIi_CpuClear16(0x801f, self->screen1DBE, 0x1000);
             Console_PutTiles(self->screen1DBE, 0x2a1, 0xe, 4, 2, 8);
             Console_PutTiles(self->screen1DBE, 0x3b, 0x12, 4, 2, 8);
-            Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, data_0218897c, self->finalScore);
+            Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->finalScore);
             self->unk1D88 = 0;
             self->bgScroll = 0;
             self->count1A08 = 0;
@@ -618,23 +618,23 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
         if (self->initArg != -1) {
             FieldScene_GetEntity(scene, self->initArg)->vfunc14(1, 0x78);
         }
-        Console_PutTiles(self->screen2DBE, data_021511a4[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
         self->unk93C0 = 1;
-        if (self->finalScore >= data_02151228[self->kind].score) {
-            ConsoleSprites_Start(self->spriteSet, data_02151598[self->kind * 8], 8);
-        } else if (self->finalScore >= data_0215122a[self->kind].score) {
-            ConsoleSprites_Start(self->spriteSet, data_02151598[self->kind * 8 + 4], 4);
-        } else if (self->finalScore >= data_0215122c[self->kind].score) {
-            ConsoleSprites_Start(self->spriteSet, data_02151598[self->kind * 8], 4);
+        if (self->finalScore >= s_ConsoleGameA_UpdateResult_0[self->kind].score) {
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
+        } else if (self->finalScore >= s_ConsoleGameA_UpdateResult_1[self->kind].score) {
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
+        } else if (self->finalScore >= s_ConsoleGameA_UpdateResult_2[self->kind].score) {
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->spriteSet, data_02151598[self->kind * 8], 0);
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
         }
         Console_PlayKindJingle(self->kind);
     }
     if (self->unk1D9C == 0x118 && self->highScore < self->finalScore) {
-        Console_PutTiles(self->screen2DBE, data_021511a4[self->kind], 0x310, 8, 8, 5);
+        Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
         Console_PutTiles(self->screen1DBE, 0x47, 0xec, 0x11, 3, 8);
-        Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 9, data_0218897c, self->finalScore);
+        Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 9, s_Fmt_ConsoleGameA_Update_0, self->finalScore);
         Sound_PlaySeq(0xc5, 2);
     }
     if (self->unk1D9C == 0x154 && self->highScore < self->finalScore) {
@@ -886,7 +886,7 @@ void ConsoleGameA_UpdateSprites(ConsoleGameA *self) {
 
 // 0x0208759c
 ConsoleGameB *ConsoleGameB_Construct(ConsoleGameB *self) {
-    self->vtable = data_02188910;
+    self->vtable = vtbl_ConsoleGameB;
     ConsoleSprite_Construct(&self->spr04);
     ConsoleObj_Construct(&self->obj30);
     ConsoleObj_Construct(&self->obj48);
@@ -895,7 +895,7 @@ ConsoleGameB *ConsoleGameB_Construct(ConsoleGameB *self) {
 }
 
 static inline void ConsoleGameB_Destroy(ConsoleGameB *self) {
-    self->vtable = data_02188910;
+    self->vtable = vtbl_ConsoleGameB;
     void *q = self->touchFxParticles;
     if (q != NULL) {
         TouchFx_ParticlesDestroy(q);
@@ -927,7 +927,7 @@ ConsoleGameB *ConsoleGameB_DeletingDtor(ConsoleGameB *self) {
 }
 
 static inline void ConsoleGameC_Destroy(ConsoleGameC *self) {
-    self->vtable = data_021888f4;
+    self->vtable = vtbl_ConsoleGameC;
     ConsoleSprites *p = self->touchFxSprites;
     if (p != NULL) {
         HighScoreFx_Dtor(p);
@@ -992,8 +992,8 @@ void ConsoleGameB_Init(ConsoleGameB *self, int kind, int arg) {
     self->touchFlags = 0;
     self->score = 0;
     u8 idx = Rand_UpTo(3) * 2;
-    self->unk8A0 = data_0215119c[idx];
-    self->unk8A2 = data_0215119c[idx + 1];
+    self->unk8A0 = s_ConsoleGameB_Init_0[idx];
+    self->unk8A2 = s_ConsoleGameB_Init_0[idx + 1];
     self->unk8A4 = self->unk8A0;
     self->unk8A6 = self->unk8A2;
     self->unk898 = 0;
@@ -1127,10 +1127,10 @@ void ConsoleGameB_Update(ConsoleGameB *self, void *scene) {
         }
         Console_PutTiles(self->screen8B2, 0x26c, 0xc, 2, 2, 9);
         Console_PutTiles(self->screen8B2, 0x26f, 0xa, 1, 2, 9);
-        Console_PrintDigits(self->screen8B2, 0x26e, 2, 9, data_0218898c, self->countdownSecs);
-        Console_PrintDigits(self->screen8B2, 0x270, 2, 9, data_02188984, self->countdownRem);
+        Console_PrintDigits(self->screen8B2, 0x26e, 2, 9, s_Fmt_ConsoleGameB_Update_0, self->countdownSecs);
+        Console_PrintDigits(self->screen8B2, 0x270, 2, 9, s_Fmt_ConsoleGameA_Update_2, self->countdownRem);
         Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
-        Console_PutTiles(self->screenEB2, data_021511a4[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screenEB2, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
         if (self->countdown - self->countdown / 4 * 4 == 0) {
             self->unk8A6--;
         }
@@ -1143,7 +1143,7 @@ void ConsoleGameB_Update(ConsoleGameB *self, void *scene) {
             Console_PutTiles(self->screen8B2, 0x3b, 0x12, 4, 2, 8);
             Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
             self->unk898 = 0;
-            u16 t = data_021511a4[self->kind];
+            u16 t = s_BackgroundState_Draw_0[self->kind];
             Console_PutTiles(self->screenEB2, t, t, 8, 8, 5);
         } else if (self->countdown == 0x3c) {
             self->unk8A4 = 0x200;
@@ -1161,9 +1161,9 @@ void ConsoleGameB_Update(ConsoleGameB *self, void *scene) {
         }
     }
     Console_PutTiles(self->screen8B2, 0x268, 0xa, 1, 2, 8);
-    Console_PrintDigits(self->screen8B2, 0x266, 2, 8, data_02188980, self->timeLeftSecs);
-    Console_PrintDigits(self->screen8B2, 0x269, 2, 8, data_02188984, self->timeLeftRem);
-    Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, data_0218897c, self->score);
+    Console_PrintDigits(self->screen8B2, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timeLeftSecs);
+    Console_PrintDigits(self->screen8B2, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timeLeftRem);
+    Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
     ConsoleGameB_UpdateProgress(self, 0);
     MtxFx22 m;
     fx32 sy = FxSM_Make32(1, (u16)self->scale);
@@ -1199,9 +1199,9 @@ void ConsoleGameB_Intro(ConsoleGameB *self) {
     Console_PutTiles(self->screen8B2, 0x2a1, 0xe, 4, 2, 8);
     Console_PutTiles(self->screen8B2, 0x3b, 0x12, 4, 2, 8);
     Console_PutTiles(self->screen8B2, 0x268, 0xa, 1, 2, 8);
-    Console_PrintDigits(self->screen8B2, 0x266, 2, 8, data_02188980, 10);
-    Console_PrintDigits(self->screen8B2, 0x269, 2, 8, data_02188984, 0);
-    Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, data_0218897c, 0);
+    Console_PrintDigits(self->screen8B2, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, 10);
+    Console_PrintDigits(self->screen8B2, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, 0);
+    Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, 0);
     Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
     self->unk884++;
     if (self->unk884 >= 0x5a) {
@@ -1255,13 +1255,13 @@ void ConsoleGameB_UpdateResult(ConsoleGameB *self, void *scene) {
         Console_PutTiles(self->screen8B2, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen8B2, 0x108, 0x51, 0xf, 5, 8);
         Console_PutTiles(self->screen8B2, 0x268, 0xa, 1, 2, 8);
-        Console_PrintDigits(self->screen8B2, 0x266, 2, 8, data_02188980, self->timeLeftSecs);
-        Console_PrintDigits(self->screen8B2, 0x269, 2, 8, data_02188984, self->timeLeftRem);
-        Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, data_0218897c, self->score);
+        Console_PrintDigits(self->screen8B2, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timeLeftSecs);
+        Console_PrintDigits(self->screen8B2, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timeLeftRem);
+        Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
         self->spr04.x = 0xf000;
         self->spr04.y = 0xaf00;
-        u16 t = data_021511a4[self->kind];
+        u16 t = s_BackgroundState_Draw_0[self->kind];
         Console_PutTiles(self->screenEB2, t, t, 8, 8, 5);
         if (self->highScore < self->score) {
             GameVar_Set(0xbd, self->score);
@@ -1303,30 +1303,30 @@ void ConsoleGameB_UpdateResult(ConsoleGameB *self, void *scene) {
         Console_PutTiles(self->screen8B2, 0x2a1, 0xe, 4, 2, 8);
         Console_PutTiles(self->screen8B2, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen8B2, 0x268, 0xa, 1, 2, 8);
-        Console_PrintDigits(self->screen8B2, 0x266, 2, 8, data_02188980, self->timeLeftSecs);
-        Console_PrintDigits(self->screen8B2, 0x269, 2, 8, data_02188984, self->timeLeftRem);
-        Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, data_0218897c, self->score);
+        Console_PrintDigits(self->screen8B2, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timeLeftSecs);
+        Console_PrintDigits(self->screen8B2, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timeLeftRem);
+        Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
-        Console_PutTiles(self->screenEB2, data_021511a4[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screenEB2, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
         if (self->score >= 0x42f7) {
-            ConsoleSprites_Start(self->sprites, data_02151598[self->kind * 8], 8);
+            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
         } else if (self->score >= 10000) {
-            ConsoleSprites_Start(self->sprites, data_02151598[self->kind * 8 + 4], 4);
+            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
         } else if (self->score >= 4000) {
-            ConsoleSprites_Start(self->sprites, data_02151598[self->kind * 8], 4);
+            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->sprites, data_02151598[self->kind * 8], 0);
+            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
         }
         self->unkD4C0 = 1;
         Console_PlayKindJingle(self->kind);
     } else if (self->unk888 == 0xd2) {
         if (self->highScore < self->score) {
-            Console_PutTiles(self->screenEB2, data_021511a4[self->kind], 0x310, 8, 8, 5);
+            Console_PutTiles(self->screenEB2, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
             Console_PutTiles(self->screen8B2, 0x47, 0xec, 0x11, 3, 8);
             Console_PutTiles(self->screen8B2, 0x268, 0xa, 1, 2, 8);
-            Console_PrintDigits(self->screen8B2, 0x266, 2, 8, data_02188980, self->timeLeftSecs);
-            Console_PrintDigits(self->screen8B2, 0x269, 2, 8, data_02188984, self->timeLeftRem);
-            Console_PrintDigits(self->screen8B2, 0x2a6, 5, 9, data_0218897c, self->score);
+            Console_PrintDigits(self->screen8B2, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timeLeftSecs);
+            Console_PrintDigits(self->screen8B2, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timeLeftRem);
+            Console_PrintDigits(self->screen8B2, 0x2a6, 5, 9, s_Fmt_ConsoleGameA_Update_0, self->score);
             Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
             Sound_PlaySeq(0xc5, 2);
         }
@@ -2146,7 +2146,7 @@ void ConsoleGameB_UpdateProgress(ConsoleGameB *self, int arg) {
 
 // 0x0208b114
 ConsoleGameC *ConsoleGameC_Construct(ConsoleGameC *self) {
-    self->vtable = data_021888f4;
+    self->vtable = vtbl_ConsoleGameC;
     ConsoleSprite_Construct(&self->spr04);
     ConsoleSprite_Construct(&self->spr30);
     ConsoleSprite_Construct(&self->spr5C);
@@ -2169,7 +2169,7 @@ ConsoleGameC *ConsoleGameC_DeletingDtor(ConsoleGameC *self) {
 }
 
 static inline void ConsoleGameD_Destroy(ConsoleGameD *self) {
-    self->vtable = data_021888d8;
+    self->vtable = vtbl_ConsoleGameD;
     void *q = self->touchFxRising;
     if (q != NULL) {
         TouchFx_RisingDestroy(q);
@@ -2368,9 +2368,9 @@ void ConsoleGameC_Update(ConsoleGameC *self, void *scene) {
     self->timerSecs = (u32)self->timer / 60;
     self->timerRem = (u32)self->timer % 60;
     Console_PutTiles(self->screen28FA, 0x268, 0xa, 1, 2, 8);
-    Console_PrintDigits(self->screen28FA, 0x266, 2, 8, data_02188980, self->timerSecs);
-    Console_PrintDigits(self->screen28FA, 0x269, 2, 8, data_02188984, self->timerRem);
-    Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, data_0218897c, self->score);
+    Console_PrintDigits(self->screen28FA, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timerSecs);
+    Console_PrintDigits(self->screen28FA, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timerRem);
+    Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
     SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->spr04, 0);
     SpriteMgr_Add(g_SpriteMgr, 0, 0x7e, &self->spr30, 0);
     SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->spr5C, 0);
@@ -2398,9 +2398,9 @@ void ConsoleGameC_Intro(ConsoleGameC *self) {
     Console_PutTiles(self->screen28FA, 0x2a1, 0xe, 4, 2, 8);
     Console_PutTiles(self->screen28FA, 0x3b, 0x12, 4, 2, 8);
     Console_PutTiles(self->screen28FA, 0x268, 0xa, 1, 2, 8);
-    Console_PrintDigits(self->screen28FA, 0x266, 2, 8, data_02188980, 10);
-    Console_PrintDigits(self->screen28FA, 0x269, 2, 8, data_02188984, 0);
-    Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, data_0218897c, 0);
+    Console_PrintDigits(self->screen28FA, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, 10);
+    Console_PrintDigits(self->screen28FA, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, 0);
+    Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, 0);
     Console_DrawFrame(self->screen28FA, 0x181, 7, 7, 7);
     self->introTimer++;
     if (self->introTimer >= 0x5a) {
@@ -2450,9 +2450,9 @@ void ConsoleGameC_UpdateResult(ConsoleGameC *self, void *scene) {
         Console_PutTiles(self->screen28FA, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen28FA, 0x108, 0x51, 0xf, 5, 8);
         Console_PutTiles(self->screen28FA, 0x268, 0xa, 1, 2, 8);
-        Console_PrintDigits(self->screen28FA, 0x266, 2, 8, data_02188980, self->timerSecs);
-        Console_PrintDigits(self->screen28FA, 0x269, 2, 8, data_02188984, self->timerRem);
-        Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, data_0218897c, self->score);
+        Console_PrintDigits(self->screen28FA, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timerSecs);
+        Console_PrintDigits(self->screen28FA, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timerRem);
+        Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen28FA, 0x181, 7, 7, 7);
         self->spr04.x = 0xf000;
         self->spr04.y = 0xaf00;
@@ -2485,19 +2485,19 @@ void ConsoleGameC_UpdateResult(ConsoleGameC *self, void *scene) {
         Console_PutTiles(self->screen28FA, 0x2a1, 0xe, 4, 2, 8);
         Console_PutTiles(self->screen28FA, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen28FA, 0x268, 0xa, 1, 2, 8);
-        Console_PrintDigits(self->screen28FA, 0x266, 2, 8, data_02188980, self->timerSecs);
-        Console_PrintDigits(self->screen28FA, 0x269, 2, 8, data_02188984, self->timerRem);
-        Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, data_0218897c, self->score);
+        Console_PrintDigits(self->screen28FA, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timerSecs);
+        Console_PrintDigits(self->screen28FA, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timerRem);
+        Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen28FA, 0x181, 7, 7, 7);
-        Console_PutTiles(self->screen2EFA, data_021511a4[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screen2EFA, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
         if (self->score >= 22500) {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8], 8);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
         } else if (self->score >= 10000) {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8 + 4], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
         } else if (self->score >= 3000) {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8], 0);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
         }
         self->unk9504 = 1;
         Console_PlayKindJingle(self->kind);
@@ -2505,11 +2505,11 @@ void ConsoleGameC_UpdateResult(ConsoleGameC *self, void *scene) {
         if (self->unk28F8 < self->score) {
             Console_PutTiles(self->screen28FA, 0x47, 0xec, 0x11, 3, 8);
             Console_PutTiles(self->screen28FA, 0x268, 0xa, 1, 2, 8);
-            Console_PrintDigits(self->screen28FA, 0x266, 2, 8, data_02188980, self->timerSecs);
-            Console_PrintDigits(self->screen28FA, 0x269, 2, 8, data_02188984, self->timerRem);
-            Console_PrintDigits(self->screen28FA, 0x2a6, 5, 9, data_0218897c, self->score);
+            Console_PrintDigits(self->screen28FA, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timerSecs);
+            Console_PrintDigits(self->screen28FA, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timerRem);
+            Console_PrintDigits(self->screen28FA, 0x2a6, 5, 9, s_Fmt_ConsoleGameA_Update_0, self->score);
             Console_DrawFrame(self->screen28FA, 0x181, 7, 7, 7);
-            Console_PutTiles(self->screen2EFA, data_021511a4[self->kind], 0x310, 8, 8, 5);
+            Console_PutTiles(self->screen2EFA, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
             self->spr30.unk0C = 1;
             Sound_PlaySeq(0xc5, 2);
         }
@@ -2646,7 +2646,7 @@ void ConsoleGameC_UpdateScore(ConsoleGameC *self) {
 
 // 0x0208ca8c
 ConsoleGameD *ConsoleGameD_Construct(ConsoleGameD *self) {
-    self->vtable = data_021888d8;
+    self->vtable = vtbl_ConsoleGameD;
     ConsoleObj_Construct(&self->obj04);
     ConsoleObj_Construct(&self->obj1C);
     ConsoleSprite_Construct(&self->spr34);
@@ -2703,8 +2703,8 @@ void ConsoleGameD_Init(ConsoleGameD *self, int kind, int arg) {
     self->obj60.unk12 = 0xf8;
     self->obj60.unk14 = 0x41f8;
     self->obj60.unk16 = 0xb258;
-    self->obj60.x = data_021511d0[kind * 2] << 8;
-    self->obj60.y = data_021511d0[kind * 2 + 1] << 8;
+    self->obj60.x = s_ConsoleGameD_Init_0[kind * 2] << 8;
+    self->obj60.y = s_ConsoleGameD_Init_0[kind * 2 + 1] << 8;
     self->obj60.unk0C = 1;
     self->obj60.unk0E = 0;
 
@@ -2749,7 +2749,7 @@ void ConsoleGameD_Init(ConsoleGameD *self, int kind, int arg) {
     self->obj60HideTimer = 0;
     self->unk7194 = 0;
     self->unk7194Timer = 0;
-    MI_CpuCopy8(data_02151b18 + kind * 0x80, self->unk7114, 0x80);
+    MI_CpuCopy8(s_ConsoleGameD_Init_1 + kind * 0x80, self->unk7114, 0x80);
     self->spr34Anim = 0;
     self->nextJingleScore = 0x40;
     self->unk7104 = 0;
@@ -2868,7 +2868,7 @@ void ConsoleGameD_Update(ConsoleGameD *self, void *scene) {
     if (self->obj60HideTimer != 0) {
         self->obj60HideTimer--;
         if (self->obj60HideTimer == 0) {
-            Console_PutTiles(self->screenAF4, data_021511a4[self->kind], data_021511a4[self->kind], 8, 8, 5);
+            Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], s_BackgroundState_Draw_0[self->kind], 8, 8, 5);
             self->obj60.unk0E = 0;
         }
     }
@@ -2882,17 +2882,17 @@ void ConsoleGameD_Update(ConsoleGameD *self, void *scene) {
     self->unk04C4 = (u32)self->timer / 60;
     self->unk04C8 = (u32)self->timer % 60;
     Console_PutTiles(self->screen4F4, 0x268, 0xa, 1, 2, 8);
-    Console_PrintDigits(self->screen4F4, 0x266, 2, 8, data_02188980, self->unk04C4);
-    Console_PrintDigits(self->screen4F4, 0x269, 2, 8, data_02188984, self->unk04C8);
-    Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, data_0218897c, self->score);
+    Console_PrintDigits(self->screen4F4, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->unk04C4);
+    Console_PrintDigits(self->screen4F4, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->unk04C8);
+    Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
     if (self->unk7194Timer != 0) {
         self->unk7194Timer--;
         Console_PutTiles(self->screen4F4, 0x2ac, 0xb, 1, 2, 9);
-        Console_PrintDigits(self->screen4F4, 0x2ad, 5, 8, data_0218898c, self->unk7194);
+        Console_PrintDigits(self->screen4F4, 0x2ad, 5, 8, s_Fmt_ConsoleGameB_Update_0, self->unk7194);
     } else {
         self->unk7194 = 0;
-        Console_PrintDigits(self->screen4F4, 0x2ac, 1, 8, data_02188990);
-        Console_PrintDigits(self->screen4F4, 0x2ad, 5, 8, data_02188994);
+        Console_PrintDigits(self->screen4F4, 0x2ac, 1, 8, s_Txt_ConsoleGameD_Update_0);
+        Console_PrintDigits(self->screen4F4, 0x2ad, 5, 8, s_Txt_ConsoleGameD_Update_1);
     }
     MtxFx22 m;
     fx32 sy = FxSM_Make32(0, 0x800);
@@ -2929,9 +2929,9 @@ void ConsoleGameD_Intro(ConsoleGameD *self) {
     Console_PutTiles(self->screen4F4, 0x2a1, 0xe, 4, 2, 8);
     Console_PutTiles(self->screen4F4, 0x3b, 0x12, 4, 2, 8);
     Console_PutTiles(self->screen4F4, 0x268, 0xa, 1, 2, 8);
-    Console_PrintDigits(self->screen4F4, 0x266, 2, 8, data_02188980, 10);
-    Console_PrintDigits(self->screen4F4, 0x269, 2, 8, data_02188984, 0);
-    Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, data_0218897c, 0);
+    Console_PrintDigits(self->screen4F4, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, 10);
+    Console_PrintDigits(self->screen4F4, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, 0);
+    Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, 0);
     Console_DrawFrame(self->screen4F4, 0x1a1, 6, 6, 7);
     self->introTimer++;
     if (self->introTimer >= 0x5a) {
@@ -2971,7 +2971,7 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
         fx32 sx = FxSM_Make32(0, 0x800);
         MTX_Scale22_(&m, sx, sy);
         SetObjAffine((OamAttr *)g_SubOamBuffer, &m);
-        Console_PutTiles(self->screenAF4, data_021511a4[self->kind], 0x300, 8, 8, 5);
+        Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x300, 8, 8, 5);
         SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->spr34, 0);
         SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->obj04, 1);
         SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->obj60, 1);
@@ -3041,12 +3041,12 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
         Console_PutTiles(self->screen4F4, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen4F4, 0x108, 0x51, 0xf, 5, 8);
         Console_PutTiles(self->screen4F4, 0x268, 0xa, 1, 2, 8);
-        Console_PrintDigits(self->screen4F4, 0x266, 2, 8, data_02188980, self->unk04C4);
-        Console_PrintDigits(self->screen4F4, 0x269, 2, 8, data_02188984, self->unk04C8);
-        Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, data_0218897c, self->score);
+        Console_PrintDigits(self->screen4F4, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->unk04C4);
+        Console_PrintDigits(self->screen4F4, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->unk04C8);
+        Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen4F4, 0x1a1, 6, 6, 7);
         self->obj60.unk0E = 0;
-        Console_PutTiles(self->screenAF4, data_021511a4[self->kind], data_021511a4[self->kind], 8, 8, 5);
+        Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], s_BackgroundState_Draw_0[self->kind], 8, 8, 5);
         if (*(s16 *)&self->highScore < self->score) {
             GameVar_Set(0xba, self->score);
         }
@@ -3056,9 +3056,9 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
         Console_PutTiles(self->screen4F4, 0x2a1, 0xe, 4, 2, 8);
         Console_PutTiles(self->screen4F4, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen4F4, 0x268, 0xa, 1, 2, 8);
-        Console_PrintDigits(self->screen4F4, 0x266, 2, 8, data_02188980, self->unk04C4);
-        Console_PrintDigits(self->screen4F4, 0x269, 2, 8, data_02188984, self->unk04C8);
-        Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, data_0218897c, self->score);
+        Console_PrintDigits(self->screen4F4, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->unk04C4);
+        Console_PrintDigits(self->screen4F4, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->unk04C8);
+        Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen4F4, 0x1a1, 6, 6, 7);
         if (self->unk04E8 == 0) {
             self->done = 1;
@@ -3069,27 +3069,27 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
         if (self->unk7198 == 1 && self->arg != -1) {
             FieldScene_GetEntity(scene, self->arg)->vfunc14(1, 0x78);
         }
-        Console_PutTiles(self->screenAF4, data_021511a4[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
         self->unk7104 = 1;
         if (self->score >= s_ConsoleRankLimits[self->kind].rank3) {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8], 8);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
         } else if (self->score >= s_ConsoleRankLimits[self->kind].rank2) {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8 + 4], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
         } else if (self->score >= s_ConsoleRankLimits[self->kind].rank1) {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->sprites, &data_02151598[self->kind * 8], 0);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
         }
         Console_PlayKindJingle(self->kind);
     } else if (self->unk04D0 == 0xd2) {
         if (*(s16 *)&self->highScore < self->score) {
             TouchFx_SpritesReset(self->touchFxSprites);
-            Console_PutTiles(self->screenAF4, data_021511a4[self->kind], 0x310, 8, 8, 5);
+            Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
             Console_PutTiles(self->screen4F4, 0x47, 0xec, 0x11, 3, 8);
             Console_PutTiles(self->screen4F4, 0x268, 0xa, 1, 2, 8);
-            Console_PrintDigits(self->screen4F4, 0x266, 2, 8, data_02188980, self->unk04C4);
-            Console_PrintDigits(self->screen4F4, 0x269, 2, 8, data_02188984, self->unk04C8);
-            Console_PrintDigits(self->screen4F4, 0x2a6, 5, 9, data_0218897c, self->score);
+            Console_PrintDigits(self->screen4F4, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->unk04C4);
+            Console_PrintDigits(self->screen4F4, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->unk04C8);
+            Console_PrintDigits(self->screen4F4, 0x2a6, 5, 9, s_Fmt_ConsoleGameA_Update_0, self->score);
             Console_DrawFrame(self->screen4F4, 0x1a1, 6, 6, 7);
             Sound_PlaySeq(0xc5, 2);
         }
@@ -3119,7 +3119,7 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
 }
 
 
-/* The 16 touch targets of ConsoleGameD (u8 unk7114[0x80] in the header: data_02151b18[kind]) [EX]. */
+/* The 16 touch targets of ConsoleGameD (u8 unk7114[0x80] in the header: s_ConsoleGameD_Init_1[kind]) [EX]. */
 struct CGDTarget {
     u32 state; /* 0: bonus, 1: penalty, 2: used */
     s16 x;
@@ -3151,7 +3151,7 @@ void ConsoleGameD_PenAt(ConsoleGameD *self, int x, int y) {
                 self->unk7194 += 500;
                 self->unk7194Timer = 0x78;
                 if (self->obj60HideTimer == 0) {
-                    Console_PutTiles(self->screenAF4, data_021511a4[self->kind], 0x308, 8, 8, 5);
+                    Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
                     self->obj60HideTimer = 0x78;
                     Console_PlayKindJingle(self->kind);
                     self->obj60.unk0E = 0;
@@ -3164,8 +3164,8 @@ void ConsoleGameD_PenAt(ConsoleGameD *self, int x, int y) {
                     self->unk7194 = 0;
                     self->unk7194Timer = 0;
                 }
-                Console_PrintDigits(self->screen4F4, 0x2ac, 1, 8, data_02188990);
-                Console_PrintDigits(self->screen4F4, 0x2ad, 5, 8, data_02188994);
+                Console_PrintDigits(self->screen4F4, 0x2ac, 1, 8, s_Txt_ConsoleGameD_Update_0);
+                Console_PrintDigits(self->screen4F4, 0x2ad, 5, 8, s_Txt_ConsoleGameD_Update_1);
                 if (self->lifeIcons == 0) {
                     self->unk04D2 = 1;
                     self->unk04E4 = 1;
@@ -3180,7 +3180,7 @@ void ConsoleGameD_PenAt(ConsoleGameD *self, int x, int y) {
                 }
                 if (self->obj60HideTimer == 0) {
                     self->obj60.unk0E = 1;
-                    Console_PutTiles(self->screenAF4, data_021511a4[self->kind], 0x300, 8, 8, 5);
+                    Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x300, 8, 8, 5);
                     self->obj60HideTimer = 0x78;
                     switch (self->kind) {
                     case 0:
@@ -3299,10 +3299,10 @@ void ConsoleGameD_UpdateRankAnim(ConsoleGameD *self) {
         Console_PutTiles(self->screen4F4, 0x2a1, 0xe, 4, 2, 8);
         Console_PutTiles(self->screen4F4, 0x3b, 0x12, 4, 2, 8);
         Console_DrawFrame(self->screen4F4, 0x1a1, 6, 6, 7);
-        Console_PrintDigits(self->screen4F4, 0x266, 2, 8, data_02188980, self->unk04C4);
+        Console_PrintDigits(self->screen4F4, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->unk04C4);
         Console_PutTiles(self->screen4F4, 0x268, 0xa, 1, 2, 8);
-        Console_PrintDigits(self->screen4F4, 0x269, 2, 8, data_02188984, self->unk04C8);
-        Console_PrintDigits(self->screen4F4, 0x2a6, 5, 9, data_0218897c, self->score);
+        Console_PrintDigits(self->screen4F4, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->unk04C8);
+        Console_PrintDigits(self->screen4F4, 0x2a6, 5, 9, s_Fmt_ConsoleGameA_Update_0, self->score);
         SpriteAnim_Play(&self->spr34.unk10, self->spr34Anim - 1, 0);
         self->obj60.unk0E = 1;
     } else if (self->unk04E8 == 0x78) {
@@ -3457,25 +3457,25 @@ void StateMsg_DeletingDtor(void);
 void _ZN11ClosingFileD1Ev(void);
 void _ZN11ClosingFileD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 data_0215119c[] = {
+extern const u32 s_ConsoleGameB_Init_0[] = {
     0x794b434b, 0x43bf7975,
 };
-extern const u32 data_021511a4[] = {
+extern const u32 s_BackgroundState_Draw_0[] = {
     0x00e900cc, 0x0069008a, 0x006400c5, 0x00640064, 0x006400c5, 0x00640064, 0x006400c5, 0x00640064,
     0x01050127, 0x00e70105, 0x008200a7,
 };
-extern const u32 data_021511d0[] = {
+extern const u32 s_ConsoleGameD_Init_0[] = {
     0x002c007b, 0x00140072, 0x001d006f, 0x000f0071, 0x0014004c, 0x000f0047, 0x00180020, 0x00180020,
     0x0014004c, 0x000f0047, 0x00180020, 0x00180020, 0x0014004c, 0x000f0047, 0x00180020, 0x00180020,
     0x002b004f, 0x00100039, 0x0014003d, 0x001f0061, 0x002d004b, 0x00120023,
 };
-extern const u16 data_02151228[] = {
+extern const u16 s_ConsoleGameA_UpdateResult_0[] = {
     0x2710,
 };
-extern const u16 data_0215122a[] = {
+extern const u16 s_ConsoleGameA_UpdateResult_1[] = {
     0x2710,
 };
-extern const u32 data_0215122c[] = {
+extern const u32 s_ConsoleGameA_UpdateResult_2[] = {
     0x00002710, 0x27102710, 0x00002710, 0x27102710, 0x00002710, 0x27102710, 0x00002710, 0x0bb81f40,
     0x000003e8, 0x0fa0251c, 0x000003e8, 0x0fa030d4, 0x000003e8, 0x0fa034bc, 0x000003e8, 0x0bb81f40,
     0x000003e8, 0x0fa0251c, 0x000003e8, 0x0fa030d4, 0x000003e8, 0x0fa034bc, 0x000003e8, 0x0bb81f40,
@@ -3497,7 +3497,7 @@ extern const u32 data_021512dc[] = {
     0x000003e8, 0x138836b0, 0x000003e8, 0x13883c8c, 0x000003e8, 0x0fa01f40, 0x000003e8, 0x0fa01f40,
     0x000003e8, 0x0fa02904, 0x000003e8,
 };
-extern const u32 data_02151388[] = {
+extern const u32 s_ConsoleScreenGameA_Start_0[] = {
     0x00048000, 0x00008000, 0x00050000, 0x00008000, 0x00058000, 0x00008000, 0x00060000, 0x00008000,
     0x00088000, 0x00008000, 0x00090000, 0x00008000, 0x00098000, 0x00008000, 0x000a0000, 0x00008000,
     0x000c8000, 0x00008000, 0x000d0000, 0x00008000, 0x000d8000, 0x00008000, 0x000e0000, 0x00008000,
@@ -3505,7 +3505,7 @@ extern const u32 data_02151388[] = {
     0x00148000, 0x00008000, 0x00150000, 0x00008000, 0x00160000, 0x00008000, 0x00168000, 0x00008000,
     0x00170000, 0x00008000, 0x00180000, 0x00008000,
 };
-extern const u32 data_02151438[] = {
+extern const u32 s_BackgroundState_Construct_0[] = {
     0x0018a000, 0x00000200, 0x0018a200, 0x00000200, 0x0018a400, 0x00000200, 0x0018a600, 0x00000200,
     0x0018a800, 0x00000200, 0x0018a800, 0x00000200, 0x0018a800, 0x00000200, 0x0018a800, 0x00000200,
     0x0018aa00, 0x00000200, 0x0018aa00, 0x00000200, 0x0018aa00, 0x00000200, 0x0018aa00, 0x00000200,
@@ -3513,7 +3513,7 @@ extern const u32 data_02151438[] = {
     0x0018ae00, 0x00000200, 0x0018ae00, 0x00000200, 0x0018ae00, 0x00000200, 0x0018b000, 0x00000200,
     0x0018b200, 0x00000200, 0x0018b400, 0x00000200,
 };
-extern const u32 data_021514e8[] = {
+extern const u32 s_BackgroundState_Construct_1[] = {
     0x00048000, 0x00008000, 0x00050000, 0x00008000, 0x00058000, 0x00008000, 0x00060000, 0x00008000,
     0x00068000, 0x00008000, 0x00070000, 0x00008000, 0x00078000, 0x00008000, 0x00080000, 0x00008000,
     0x000a8000, 0x00008000, 0x000b0000, 0x00008000, 0x000b8000, 0x00008000, 0x000c0000, 0x00008000,
@@ -3521,7 +3521,7 @@ extern const u32 data_021514e8[] = {
     0x00128000, 0x00008000, 0x00130000, 0x00008000, 0x00140000, 0x00008000, 0x00168000, 0x00008000,
     0x00170000, 0x00008000, 0x00178000, 0x00008000,
 };
-extern const u32 data_02151598[] = {
+extern const u32 s_ConsoleGameA_UpdateResult_3[] = {
     0x00000002, 0x005b006d, 0x00000002, 0x00560095, 0x00000002, 0x0069007a, 0x00000002, 0x00670099,
     0x00000003, 0x005e007d, 0x00000003, 0x00640078, 0x00000003, 0x00570093, 0x00000003, 0x00500078,
     0x00000002, 0x00560071, 0x00000002, 0x00730074, 0x00000002, 0x005d008c, 0x00000002, 0x007b008c,
@@ -3567,7 +3567,7 @@ extern const u32 data_02151598[] = {
     0x00000002, 0x004a00bb, 0x00000002, 0x009b006f, 0x00000002, 0x00510097, 0x00000002, 0x00460020,
     0x00000003, 0x00200045, 0x00000003, 0x00560067, 0x00000003, 0x006b00e1, 0x00000003, 0x009b00b0,
 };
-extern const u32 data_02151b18[] = {
+extern const u32 s_ConsoleGameD_Init_1[] = {
     0x00000000, 0x0061006a, 0x00000000, 0x00420083, 0x00000000, 0x00540083, 0x00000000, 0x00610083,
     0x00000000, 0x00700092, 0x00000000, 0x006100a3, 0x00000001, 0x0054006a, 0x00000001, 0x00800083,
     0x00000001, 0x00800092, 0x00000002, 0x00000000, 0x00000002, 0x00000000, 0x00000002, 0x00000000,
@@ -3657,7 +3657,7 @@ extern const u32 data_02151b18[] = {
     0x00000000, 0x004c009a, 0x00000001, 0x0069009a, 0x00000001, 0x003b00b9, 0x00000001, 0x006900b9,
     0x00000001, 0x00a800b9, 0x00000002, 0x00000000, 0x00000002, 0x00000000, 0x00000002, 0x00000000,
 };
-extern const u32 data_02152618[] = {
+extern const u32 s_ConsoleGameA_Init_0[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x552b2b45, 0x39b86770, 0x42192733, 0x666531b6, 0x40131646, 0x30b76061, 0x40131646, 0x30b76061,
     0x552b2b45, 0x39b86770, 0x42192733, 0x666531b6, 0x40131646, 0x30b76061, 0x40131646, 0x30b76061,
@@ -3667,22 +3667,22 @@ extern const u32 data_02152618[] = {
 };
 /* .data after ConsoleGameA_PenAt's static (+0x1C): the {0, 0} header of the D vtable [EX]. */
 static u32 s_vtHeadD[2] = {0, 0};
-void *data_021888d8[] = {
+void *vtbl_ConsoleGameD[] = {
     (void *)ConsoleGameD_Dtor, (void *)ConsoleGameD_DeletingDtor, (void *)ConsoleGameD_Init,
     (void *)ConsoleGameD_Update, (void *)ConsoleGameD_Draw, NULL,
     NULL,
 };
-void *data_021888f4[] = {
+void *vtbl_ConsoleGameC[] = {
     (void *)ConsoleGameC_Dtor, (void *)ConsoleGameC_DeletingDtor, (void *)ConsoleGameC_Init,
     (void *)ConsoleGameC_Update, (void *)ConsoleGameC_Draw, NULL,
     NULL,
 };
-void *data_02188910[] = {
+void *vtbl_ConsoleGameB[] = {
     (void *)ConsoleGameB_Dtor, (void *)ConsoleGameB_DeletingDtor, (void *)ConsoleGameB_Init,
     (void *)ConsoleGameB_Update, (void *)ConsoleGameB_Draw, NULL,
     NULL,
 };
-void *data_0218892c[] = {
+void *vtbl_ConsoleGameA[] = {
     (void *)ConsoleGameA_Dtor, (void *)ConsoleGameA_DeletingDtor, (void *)ConsoleGameA_Init,
     (void *)ConsoleGameA_Update, (void *)ConsoleGameA_Draw, NULL,
     NULL, (void *)Vt02188948_Dtor, (void *)Vt02188948_DeletingDtor,
@@ -3691,12 +3691,12 @@ void *data_0218892c[] = {
     (void *)StateMsg_DeletingDtor, NULL, NULL,
     (void *)_ZN11ClosingFileD1Ev, (void *)_ZN11ClosingFileD0Ev,
 };
-char data_0218897c[] = "%5d";
-char data_02188980[] = "%2d";
-char data_02188984[] = "%02d";
-char data_0218898c[] = "%d";
-char data_02188990[] = " ";
-char data_02188994[] = "     ";
+char s_Fmt_ConsoleGameA_Update_0[] = "%5d";
+char s_Fmt_ConsoleGameA_Update_1[] = "%2d";
+char s_Fmt_ConsoleGameA_Update_2[] = "%02d";
+char s_Fmt_ConsoleGameB_Update_0[] = "%d";
+char s_Txt_ConsoleGameD_Update_0[] = " ";
+char s_Txt_ConsoleGameD_Update_1[] = "     ";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

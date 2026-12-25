@@ -2,7 +2,7 @@
 #include "game/GameData.h"
 #include "game/UiScreen.h"
 
-/* Screen 0x0204FDD4 (vtable data_02181b78). */
+/* Screen 0x0204FDD4 (vtable vtbl_DramaChannel). */
 struct DramaChannel : StationProgram {
     ConsObj res1E38;  /* 0x1E38 */
     ButtonSpriteView obj1E44;  /* 0x1E44 */
@@ -49,19 +49,19 @@ extern "C" ConsObj *ConsObj_LoadSub(ConsObj *self, int index, int palEntry, u16 
 extern "C" UiDrawable *CellSprite_LoadCells(UiDrawable *self, ConsObj *res, int a2);
 }
 extern "C" {
-extern char data_02181b78[];
+extern char vtbl_DramaChannel[];
 void G2x_SetBlendBrightnessExt_(void *reg, int a1, int a2, int a3, int a4, int a5);
 extern GameData *g_GameData;
-extern const char *const data_02181b44[];  /* const: the text load does not alias the stack-argument store */
+extern const char *const s_DramaState_DramaState_1[];  /* const: the text load does not alias the stack-argument store */
 void G2x_ChangeBlendBrightness_(u16 *ptr, int brightness);
-extern char data_02181c50[];
-extern char data_02181c8c[];
-extern char data_02181cc0[];
-extern char data_02181cf0[];
-extern char data_02181d1c[];
+extern char s_Txt_DramaChannel_Update_FR[];
+extern char s_Txt_DramaChannel_Update_DE[];
+extern char s_Txt_DramaChannel_Update_IT[];
+extern char s_Txt_DramaChannel_Update_ES[];
+extern char s_Txt_DramaChannel_Update_EN[];
 
 extern Global022bcf4c g_SpriteMgr;
-extern const u8 data_0214d2fc[];
+extern const u8 s_DramaState_DramaState_0[];
 BOOL _Z12GetEventFlagj(int flag);
 int GameCounter_Get(int id);
 void GameCounter_Set(int id, u8 value);
@@ -75,7 +75,7 @@ struct DcBase {
     u8 rest[0x1E34];
     DcBase(StateMachine *owner) {
         StationProgram_Construct((StationProgram *)this, owner, 0x3a, 7, 0);
-        vtable = data_02181b78;
+        vtable = vtbl_DramaChannel;
     }
 };
 struct DcRes {
@@ -120,8 +120,8 @@ DramaState::DramaState(StateMachine *owner) : DcBase(owner) {
     int week = (GameClockObj()->GetTime() / 36000 - 1) / 7;
     self->unk1EC8 = 8;
     self->unk1ECC = week % 23;
-    self->unk1ED0 = data_0214d2fc[4];
-    const char *text = data_02181b44[g_GameData->language - 1];
+    self->unk1ED0 = s_DramaState_DramaState_0[4];
+    const char *text = s_DramaState_DramaState_1[g_GameData->language - 1];
     dcview::ConsObj_Load(&self->res1E74, 0x26, self->res1E38.tileSlot + self->res1E38.tileBlocks, 6, 0);
     TextSlot_Set(0, text);
     CellSprite_LoadCells(&self->obj1E80, &self->res1E74, 0);
@@ -172,19 +172,19 @@ int DramaChannel_Update(DramaChannel *self, int arg) {
     switch (self->state) {
     case 0:
         if (g_GameData->language == 2) {
-            u32 text = (u32)data_02181c50;
+            u32 text = (u32)s_Txt_DramaChannel_Update_FR;
             StateMachine_Post(self->owner, 8, text, 2, 1, 1);
         } else if (g_GameData->language == 3) {
-            u32 text = (u32)data_02181c8c;
+            u32 text = (u32)s_Txt_DramaChannel_Update_DE;
             StateMachine_Post(self->owner, 8, text, 2, 1, 1);
         } else if (g_GameData->language == 4) {
-            u32 text = (u32)data_02181cc0;
+            u32 text = (u32)s_Txt_DramaChannel_Update_IT;
             StateMachine_Post(self->owner, 8, text, 2, 1, 1);
         } else if (g_GameData->language == 5) {
-            u32 text = (u32)data_02181cf0;
+            u32 text = (u32)s_Txt_DramaChannel_Update_ES;
             StateMachine_Post(self->owner, 8, text, 2, 1, 1);
         } else if (g_GameData->language == 1) {
-            u32 text = (u32)data_02181d1c;
+            u32 text = (u32)s_Txt_DramaChannel_Update_EN;
             StateMachine_Post(self->owner, 8, text, 2, 1, 1);
         }
         self->state++;
@@ -291,7 +291,7 @@ void DramaChannel_DailyUpdate(void) {
     int weekday = clock->GetTime() / 36000 % 7;
     int index = (weekday + 6) % 7;
     int v = GameCounter_Get(index + 6) + 1;
-    if (v >= data_0214d2fc[index]) {
+    if (v >= s_DramaState_DramaState_0[index]) {
         v = 0;
     }
     GameCounter_Set(index + 6, v);

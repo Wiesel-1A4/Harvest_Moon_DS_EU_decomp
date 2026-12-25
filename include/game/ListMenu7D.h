@@ -6,11 +6,11 @@
 #include "game/ListMenu.h"
 
 /*
- * State 0x7D (ctor UtensilMenu_Construct, vtable data_0217fafc = {D1 UtensilMenu_Dtor, D0 UtensilMenu_DeletingDtor,
+ * State 0x7D (ctor UtensilMenu_Construct, vtable vtbl_UtensilMenu = {D1 UtensilMenu_Dtor, D0 UtensilMenu_DeletingDtor,
  * Update UtensilMenu_Update, Draw UtensilMenu_Draw, State default, ListMenuBase_Load, ListMenuBase_PostVBlank, State
  * defaults, MenuState_OnMessage, InitWindow ListMenuBase_InitWindow, InitCommands UtensilMenu_InitCommands, DrawTitle
  * ListMenuBase_DrawTitle, Refresh UtensilMenu_Refresh, ListMenuBase_Vfunc3C}): a list of up to six cooking entries
- * (data_0214cda0) over the list menu base (ListMenuBase in game/ListMenu.h). Touching a row
+ * (s_Utensils) over the list menu base (ListMenuBase in game/ListMenu.h). Touching a row
  * stores its entry index in g_CookUtensil and leaves for state 0x7E.
  */
 struct UtensilMenu : ListMenuBase {
@@ -30,7 +30,7 @@ LM7D_ASSERT_OFFSET(phase, 0x3830);
 LM7D_ASSERT_OFFSET(busy, 0x3840);
 LM7D_ASSERT_OFFSET(rowEntry, 0x384C);
 
-/* Entry of the list (data_0214cda0, 6 entries of 0x1C bytes). */
+/* Entry of the list (s_Utensils, 6 entries of 0x1C bytes). */
 struct UtensilEntry {
     int flag;              /* 0x00: Building_GetOwnedBit index of the utensil that enables the entry; 0x18 = always */
     int icon;              /* 0x04: utensil item id, shown as an icon (ListMenuBase_AddGraphicIcon) */

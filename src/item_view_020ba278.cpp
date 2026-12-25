@@ -18,8 +18,8 @@ static void Unused() {
 extern "C" {
 
 extern const Item s_EmptyItem;  /* empty item */
-extern void *data_0218a37c[];  /* defined at the end of the file */      /* ItemView<162> vtable */
-extern void *data_0218a390[];  /* defined at the end of the file */      /* ItemView<54> vtable */
+extern void *s_ItemView162_Construct_0[];  /* defined at the end of the file */      /* ItemView<162> vtable */
+extern void *s_ItemView54_Construct_0[];  /* defined at the end of the file */      /* ItemView<54> vtable */
 BOOL Item_Equals(const Item *a, const Item *b);  /* same id and variant */
 void _ZdlPv(void *p);
 
@@ -81,7 +81,7 @@ extern "C" {
 
 // 0x020ba3a0
 void ItemView54_Construct(ItemViewObj *self, IArray<Item> *items) {  // ItemView<54>::ItemView
-    self->vtable = data_0218a390;
+    self->vtable = s_ItemView54_Construct_0;
     self->items = items;
 }
 
@@ -113,7 +113,7 @@ extern "C" {
 
 // 0x020ba478
 void ItemView162_Construct(ItemViewObj *self, IArray<Item> *items) {  // ItemView<162>::ItemView
-    self->vtable = data_0218a37c;
+    self->vtable = s_ItemView162_Construct_0;
     self->items = items;
 }
 
@@ -158,42 +158,42 @@ extern "C" void ItemView54_Size(void);
 #pragma explicit_zero_data on
 static void *s_unk0218a310[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0218a318[] = {
+extern "C" void *s_BeautyBoxView_Construct_0[] = {
     (void *)vtfn::BeautyBoxView_Dtor, (void *)vtfn::BeautyBoxView_DeletingDtor, (void *)vtfn::ItemView162_Size,
 };
 #pragma explicit_zero_data on
 static void *s_unk0218a324[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0218a32c[] = {
+extern "C" void *s_ShelfView_Construct_0[] = {
     (void *)vtfn::ShelfView_Dtor, (void *)vtfn::ShelfView_DeletingDtor, (void *)vtfn::ItemView162_Size,
 };
 #pragma explicit_zero_data on
 static void *s_unk0218a338[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0218a340[] = {
+extern "C" void *s_ToolBoxView_Construct_0[] = {
     (void *)vtfn::ToolBoxView_Dtor, (void *)vtfn::ToolBoxView_DeletingDtor, (void *)vtfn::ItemView162_Size,
 };
 #pragma explicit_zero_data on
 static void *s_unk0218a34c[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0218a354[] = {
+extern "C" void *s_FridgeView_Construct_0[] = {
     (void *)vtfn::FridgeView_Dtor, (void *)vtfn::FridgeView_DeletingDtor, (void *)vtfn::ItemView162_Size,
 };
 #pragma explicit_zero_data on
 static void *s_unk0218a360[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0218a368[] = {
+extern "C" void *s_RucksackView_Construct_0[] = {
     (void *)vtfn::RucksackView_Dtor, (void *)vtfn::RucksackView_DeletingDtor, (void *)vtfn::RucksackView_Size,
 };
 #pragma explicit_zero_data on
 static void *s_unk0218a374[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0218a37c[] = {
+extern "C" void *s_ItemView162_Construct_0[] = {
     (void *)vtfn::ItemView162_Dtor, (void *)vtfn::ItemView162_DeletingDtor, (void *)vtfn::ItemView162_Size,
 };
 #pragma explicit_zero_data on
 static void *s_unk0218a388[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0218a390[] = {
+extern "C" void *s_ItemView54_Construct_0[] = {
     (void *)vtfn::ItemView54_Dtor, (void *)vtfn::ItemView54_DeletingDtor, (void *)vtfn::ItemView54_Size,
 };

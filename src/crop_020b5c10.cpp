@@ -2,23 +2,23 @@
 
 extern "C" {
 
-extern const u8 data_02154388[];
-extern const s8 data_02154394[];
-extern const s8 data_0215439c[];
+extern const u8 s_SoilOfFieldMap[];
+extern const s8 s_SoilDays_Crops[];
+extern const s8 s_SoilDays_Trees[];
 
-/* Adjusts `value` by one step depending on table data_02154388[i] and the tile's stage/size. */
+/* Adjusts `value` by one step depending on table s_SoilOfFieldMap[i] and the tile's stage/size. */
 // 0x020b5c10
 u32 Crop_AdjustStageDays(u32 value, int i, MapTile *t) {
-    int v = data_02154388[i];
+    int v = s_SoilOfFieldMap[i];
     int level;
     if (t->lo.type == 1) {
-        v = data_02154394[v];
+        v = s_SoilDays_Crops[v];
         level = t->a.stage;
         if (t->a.kind == 0x14 && level > 0) {
             level--;
         }
     } else if (t->lo.type == 2) {
-        v = data_0215439c[v];
+        v = s_SoilDays_Trees[v];
         level = t->b.size;
     }
     if (v < -level && value > 1) {
@@ -42,13 +42,13 @@ extern "C" {
 extern const u32 g_FieldMapIds[] = {
     0x06030201, 0x312f0907, 0x00003332,
 };
-extern const u32 data_02154388[] = {
+extern const u32 s_SoilOfFieldMap[] = {
     0x04020300, 0x00050101, 0x00000000,
 };
-extern const u32 data_02154394[] = {
+extern const u32 s_SoilDays_Crops[] = {
     0x0101ff00, 0x0000fe01,
 };
-extern const u32 data_0215439c[] = {
+extern const u32 s_SoilDays_Trees[] = {
     0x0101ff00, 0x0000fe01, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,

@@ -5,7 +5,7 @@
 #include "game/UiScreen.h"
 #include "game/UiScreenMsg.h"
 
-/* Screen 0x02052594 (vtable data_02182530). */
+/* Screen 0x02052594 (vtable vtbl_QuizChannel). */
 struct QuizChannel : StationProgram {
     ConsObj res1E38;  /* 0x1E38 */
     ButtonSpriteView obj1E44;  /* 0x1E44 */
@@ -14,7 +14,7 @@ struct QuizChannel : StationProgram {
     u16 unk1E80;          /* 0x1E80: number of set flags (QuizChannel_CountAnswered) */
     u16 unk1E82;          /* 0x1E82: 0x23 - unk1E80 */
     u16 unk1E84;          /* 0x1E84: random unset flag index (QuizChannel_PickQuestion) */
-    u16 unk1E86;          /* 0x1E86: data_0214d4fc[unk1E84]: the right menu row */
+    u16 unk1E86;          /* 0x1E86: s_QuizChannel_Construct_0[unk1E84]: the right menu row */
     u8 flags[0x23];       /* 0x1E88: flag 0xB + i */
 };
 
@@ -28,11 +28,11 @@ struct ItemHalves {
 
 extern "C" {
 
-extern const Item data_0214d404[];
-extern const WindowMode3Data data_0214d498;
-extern const u8 data_0214d4fc[];
-extern char data_02182530[];
-extern char data_0218258c[];
+extern const Item s_QuizChannel_Update_0[];
+extern const WindowMode3Data s_QuizChannel_ShowChoices_0;
+extern const u8 s_QuizChannel_Construct_0[];
+extern char vtbl_QuizChannel[];
+extern char s_Txt_QuizChannel_Construct_0[];
 void QuizChannel_CountAnswered(QuizChannel *self);
 int QuizChannel_PickQuestion(QuizChannel *self);
 void QuizChannel_ShowText(QuizChannel *self, int index);
@@ -48,11 +48,11 @@ void GameFlag_Clear(int id);
 // 0x02052594
 QuizChannel *QuizChannel_Construct(QuizChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x3c, 9, 0);
-    self->vtable = data_02182530;
+    self->vtable = vtbl_QuizChannel;
     ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     ConsMsg_Init(&self->text1E78);
-    StateMachine_PostText(owner, data_0218258c, 0, 0, 0);
+    StateMachine_PostText(owner, s_Txt_QuizChannel_Construct_0, 0, 0, 0);
     ConsMsg_LoadBlock(&self->text1E78, 3, 6);
     ConsObj_LoadSub(&self->res1E38, 0x17, 7, self->res1DF8.tileSlot + self->res1DF8.tileBlocks, 4);
     CellSprite_LoadCells(&self->obj1E44, &self->res1E38, 0);
@@ -60,7 +60,7 @@ QuizChannel *QuizChannel_Construct(QuizChannel *self, StateMachine *owner) {
     self->obj1E44.pos.y = 0x5000;
     QuizChannel_CountAnswered(self);
     self->unk1E84 = QuizChannel_PickQuestion(self);
-    self->unk1E86 = data_0214d4fc[self->unk1E84];
+    self->unk1E86 = s_QuizChannel_Construct_0[self->unk1E84];
     self->state = 0;
     return self;
 }
@@ -148,7 +148,7 @@ int QuizChannel_Update(QuizChannel *self, int arg) {
             QuizChannel_ShowText(self, 0x92);
         } else {
             ItemHalves item;
-            const ItemHalves &src = ((const ItemHalves *)data_0214d404)[0x3d];
+            const ItemHalves &src = ((const ItemHalves *)s_QuizChannel_Update_0)[0x3d];
             item.hi = src.hi;
             item.lo = src.lo;
             Player_SetHeldItem((Item *)&item);
@@ -218,7 +218,7 @@ void QuizChannel_ShowChoices(QuizChannel *self, int index) {
     const char *text1 = ConsMsg_Get(&self->text1E78, index + 1);
     const char *text2 = ConsMsg_Get(&self->text1E78, index + 2);
     const char *text3 = ConsMsg_Get(&self->text1E78, index + 3);
-    StateMachine_PostMenu(self->owner, data_0214d498, text1, text2, text3);
+    StateMachine_PostMenu(self->owner, s_QuizChannel_ShowChoices_0, text1, text2, text3);
 }
 
 /* Text variable `slot` = n as one or two full-width digits. */
@@ -266,26 +266,26 @@ void ConsMsg_DeletingDtor(void);
 void ConsObj_Dtor(void);
 void ConsObj_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 data_0214d404[] = {
+extern const u32 s_QuizChannel_Update_0[] = {
     0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern const u32 data_0214d498[] = {
+extern const u32 s_QuizChannel_ShowChoices_0[] = {
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x01000181,
 };
-extern const u32 data_0214d4fc[] = {
+extern const u32 s_QuizChannel_Construct_0[] = {
     0x00010200, 0x02000202, 0x02020002, 0x00020202, 0x01000200, 0x00000202, 0x01020201, 0x01000001,
 };
 u32 data_02182518[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_02182530[] = {
+void *vtbl_QuizChannel[] = {
     (void *)QuizChannel_Dtor, (void *)QuizChannel_DeletingDtor, (void *)QuizChannel_Update,
     (void *)QuizChannel_Draw, (void *)State_DefaultDrawMain, (void *)QuizChannel_Load,
     (void *)QuizChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
@@ -295,7 +295,7 @@ void *data_02182530[] = {
     (void *)ConsMsg_DeletingDtor, NULL, NULL,
     (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
 };
-u32 data_0218258c[] = {
+u32 s_Txt_QuizChannel_Construct_0[] = {
     0x00000000, 0x00000004, 0x00000002, 0x00000037, 0x00000052,
 };
 #pragma explicit_zero_data reset

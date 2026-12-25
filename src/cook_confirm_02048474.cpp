@@ -8,7 +8,7 @@
 #include "game/ItemListMenu.h"
 
 extern "C" {
-extern const int data_0214cf54[];
+extern const int s_CookConfirm_Update_0[];
 extern CookSession g_CookSession;
 extern char g_SpriteMgr[];
 int MenuState_Update(void *self, void *scene);
@@ -42,7 +42,7 @@ int CookConfirm_Update(CookConfirmScreen *self, void *scene) {
                     break;
                 }
             }
-            self->nextState = data_0214cf54[k];
+            self->nextState = s_CookConfirm_Update_0[k];
             Sound_PlaySeq(0x6d, 2);
         }
     } else if (self->btns[1].touch.state == 1) {
@@ -126,7 +126,7 @@ CookConfirmScreen *CookConfirm_DeletingDtor(CookConfirmScreen *self) {
 }  // extern "C"
 
 /* .rodata of the TU, defined after the functions (an initialiser seen before a use is folded). */
-extern "C" const int data_0214cf54[] = {
+extern "C" const int s_CookConfirm_Update_0[] = {
     0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0, 3, 0, 0, 0, 0,
     0, 0, 2, 0, 0, 0, 0, 0, 0, 4, 0, 0,
     0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 6,

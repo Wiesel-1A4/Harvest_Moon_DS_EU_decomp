@@ -14,12 +14,12 @@ extern "C" {
 
 extern u32 g_VramFreeOffset;
 #define REG_DB_BG0CNT_F (*(vu16 *)0x04001008)
-extern const char data_0217d004[];  /* "Biens de la ferme %s" */
-extern const char data_0217d01c[];  /* "%s Bauernhof - Bestand" */
-extern const char data_0217d034[];  /* "Risorse fattoria %s" */
-extern const char data_0217d048[];  /* "Recursos de la granja %s" */
-extern const char data_0217d064[];  /* "%s Farm Assets" */
-extern int data_021bf920;           /* scroll position of the page */
+extern const char s_Txt_FarmAssetsMenu_DrawTitle_FR[];  /* "Biens de la ferme %s" */
+extern const char s_Txt_FarmAssetsMenu_DrawTitle_DE[];  /* "%s Bauernhof - Bestand" */
+extern const char s_Txt_FarmAssetsMenu_DrawTitle_IT[];  /* "Risorse fattoria %s" */
+extern const char s_Txt_FarmAssetsMenu_DrawTitle_ES[];  /* "Recursos de la granja %s" */
+extern const char s_Txt_FarmAssetsMenu_DrawTitle_EN[];  /* "%s Farm Assets" */
+extern int g_FarmAssetsMenu_Construct_0;           /* scroll position of the page */
 extern GameData *g_GameData;
 MenuState *MenuTabState_Construct(MenuState *self, StateMachine *owner, int a2, int a3);
 void MenuTabState_DtorBody(MenuState *self);
@@ -39,7 +39,7 @@ void TextWindow_Update(TextWindow *self, int a1);
 void TextWindow_Draw(TextWindow *self, int a1);
 void TextWindow_LoadVram(TextWindow *self);
 void *IconButton_Construct(void *self);
-extern char data_0217ceb8[];
+extern char vtbl_FarmAssetsMenu[];
 void _ZN12UiIconButtonD1Ev(void *self);
 void _ZN12UiIconSpriteD1Ev(void *self);
 void FarmAssetsMenu_DrawTitle(FarmAssetsMenu *self);
@@ -71,7 +71,7 @@ void _ZdlPv(void *p);
 // 0x02039bbc
 FarmAssetsMenu *FarmAssetsMenu_Construct(FarmAssetsMenu *self, StateMachine *owner) {
     MenuTabState_Construct(self, owner, 5, 1);
-    self->vtable = data_0217ceb8;
+    self->vtable = vtbl_FarmAssetsMenu;
     self->nextState = 0;
     TextWindow_Construct(&self->window, 0);
     TextRenderer_Construct(&self->text, 0);
@@ -96,7 +96,7 @@ FarmAssetsMenu *FarmAssetsMenu_Construct(FarmAssetsMenu *self, StateMachine *own
     }
     TextWindow_Setup(&self->window, 4, 4, 0x1c, 0x14, rows);
     TextWindow_FillFrame(&self->window, &self->screen.arr.At(0), 1);
-    TextWindow_ScrollTo(&self->window, data_021bf920);
+    TextWindow_ScrollTo(&self->window, g_FarmAssetsMenu_Construct_0);
     TextRenderer_SetArea1Chr(&self->text, tile + 0x20);
     self->baseChr = self->text.chr;
     TextRenderer_UseArea0(&self->text);
@@ -109,7 +109,7 @@ FarmAssetsMenu *FarmAssetsMenu_Construct(FarmAssetsMenu *self, StateMachine *own
 
 // 0x02039db4
 FarmAssetsMenu *FarmAssetsMenu_Dtor(FarmAssetsMenu *self) {
-    data_021bf920 = 0;
+    g_FarmAssetsMenu_Construct_0 = 0;
     __cxa_vec_cleanup(self->icons, 6, 0x1c, _ZN12UiIconSpriteD1Ev);
     __cxa_vec_cleanup(self->buttons, 0x12, 0x2c, _ZN12UiIconButtonD1Ev);
     HeapArrayU8_Destroy(&self->text.buf);
@@ -123,7 +123,7 @@ FarmAssetsMenu *FarmAssetsMenu_Dtor(FarmAssetsMenu *self) {
 
 // 0x02039e88
 FarmAssetsMenu *FarmAssetsMenu_DeletingDtor(FarmAssetsMenu *self) {
-    data_021bf920 = 0;
+    g_FarmAssetsMenu_Construct_0 = 0;
     __cxa_vec_cleanup(self->icons, 6, 0x1c, _ZN12UiIconSpriteD1Ev);
     __cxa_vec_cleanup(self->buttons, 0x12, 0x2c, _ZN12UiIconButtonD1Ev);
     HeapArrayU8_Destroy(&self->text.buf);
@@ -201,15 +201,15 @@ int FarmAssetsMenu_OnMessage(FarmAssetsMenu *self, StateMsg *msg) {
 void FarmAssetsMenu_DrawTitle(FarmAssetsMenu *self) {
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217d004, EntityName_Get(0));
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_FarmAssetsMenu_DrawTitle_FR, EntityName_Get(0));
     } else if (lang == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217d01c, EntityName_Get(0));
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_FarmAssetsMenu_DrawTitle_DE, EntityName_Get(0));
     } else if (lang == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217d034, EntityName_Get(0));
+        TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_FarmAssetsMenu_DrawTitle_IT, EntityName_Get(0));
     } else if (lang == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217d048, EntityName_Get(0));
+        TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_FarmAssetsMenu_DrawTitle_ES, EntityName_Get(0));
     } else if (lang == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217d064, EntityName_Get(0));
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_FarmAssetsMenu_DrawTitle_EN, EntityName_Get(0));
     }
 }
 

@@ -14,17 +14,17 @@ struct SpriteDaysEntry {
 
 extern "C" {
 
-extern char data_0214dc68[];
-extern WindowMode4Data data_0214dca0;
-extern const SpriteDaysEntry data_0214dd5c[];
+extern char s_SpriteDaysScreen_Destroy_0[];
+extern WindowMode4Data s_StateMachine_PostMenu4_0;
+extern const SpriteDaysEntry s_HSprite_DaysScreenInit_ES[];
 extern char data_0214dd66[];
-extern const SpriteDaysEntry data_0214ddbc[];
+extern const SpriteDaysEntry s_HSprite_DaysScreenInit_IT[];
 extern char data_0214ddc6[];
-extern const SpriteDaysEntry data_0214de1c[];
+extern const SpriteDaysEntry s_HSprite_DaysScreenInit_FR[];
 extern char data_0214de26[];
-extern const SpriteDaysEntry data_0214de7c[];
+extern const SpriteDaysEntry s_HSprite_DaysScreenInit_DE[];
 extern char data_0214de86[];
-extern const SpriteDaysEntry data_0214dedc[];
+extern const SpriteDaysEntry s_HSprite_DaysScreenInit_EN[];
 extern char data_0214dee6[];
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
@@ -34,68 +34,68 @@ extern char _ZTV11UiTouchBase[];
 extern char vtbl_StateMsg[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
-extern const u32 data_021795a4;
+extern const u32 s_HSprite_DaysScreenInit_0;
 extern const u32 g_VramFreeOffset;
-extern char data_02185770[];
-extern char data_02185858[];
-extern char data_02185860[];
-extern char data_02185868[];
-extern char data_02185870[];
-extern char data_02185878[];
-extern char data_02185880[];
-extern char data_02185888[];
-extern char data_02185890[];
-extern char data_02185898[];
-extern char data_021858a0[];
-extern char data_021858a8[];
-extern char data_021858b0[];
-extern char data_021858b8[];
-extern char data_021858c0[];
-extern char data_021858c8[];
-extern char data_021858d0[];
-extern char data_021858d8[];
-extern char data_021858e0[];
-extern char data_021858e8[];
-extern char data_021858f0[];
-extern char data_021858f8[];
-extern char data_02185900[];
-extern char data_0218590c[];
-extern char data_02185918[];
-extern char data_02185924[];
-extern char data_02185930[];
-extern char data_0218593c[];
-extern char data_02185950[];
-extern char data_02185960[];
-extern char data_02185970[];
-extern char data_02185980[];
-extern char data_02185984[];
-extern char data_021859a8[];
-extern char data_021859c8[];
-extern char data_021859ec[];
-extern char data_02185a08[];
-extern char data_02185a2c[];
-extern char data_02185a44[];
-extern char data_02185a60[];
-extern char data_02185a84[];
-extern char data_02185a98[];
-extern char data_02185ab4[];
-extern char data_02185ab8[];
-extern char data_02185abc[];
-extern char data_02185acc[];
-extern char data_02185afc[];
-extern char data_02185b00[];
-extern char data_02185b04[];
-extern char data_02185b10[];
-extern char data_02185b4c[];
-extern char data_02185b54[];
-extern char data_02185b58[];
-extern char data_02185b68[];
-extern char data_02185ba4[];
-extern char data_02185ba8[];
-extern char data_02185bb4[];
-extern char data_02185bec[];
-extern char data_02185bf0[];
-extern char data_02185c00[];
+extern char s_HSprite_DaysScreenInit_1[];
+extern char s_Txt_HSprite_DaysScreenUpdate_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_1_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_2_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_1_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_1_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_2_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_3_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_3_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_4_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_4_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_1_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_2_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_3_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_2_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_3_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_4_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_4_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_1_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_2_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_3_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_4_IT[];
+extern char s_Txt_HSprite_DaysScreenInit_EN[];
+extern char s_Txt_HSprite_DaysScreenInit_FR[];
+extern char s_Txt_HSprite_DaysScreenInit_DE[];
+extern char s_Txt_HSprite_DaysScreenInit_IT[];
+extern char s_Txt_HSprite_DaysScreenInit_ES[];
+extern char s_Fmt_SpriteDaysScreen_Destroy_0[];
+extern char s_Txt_HSprite_DaysScreenUpdate_5_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_5_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_5_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_5_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_5_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_6_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_6_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_6_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_6_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_6_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_7_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_8_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_9_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_10_EN[];
+extern char s_Txt_HSprite_DaysScreenUpdate_7_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_8_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_9_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_10_FR[];
+extern char s_Txt_HSprite_DaysScreenUpdate_7_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_8_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_9_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_10_DE[];
+extern char s_Txt_HSprite_DaysScreenUpdate_7_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_8_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_9_IT[];
+extern char s_Txt_HSprite_DaysScreenUpdate_7_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_8_ES[];
+extern char s_Txt_HSprite_DaysScreenUpdate_9_ES[];
 TalkScreenState *TalkScreenMain_Construct(TalkScreenState *self, StateMachine *owner, int id, TalkArg *arg, int screen);
 TalkScreenState *TalkScreenMain_DtorBody(TalkScreenState *self);
 int TalkScreenMain_Update(TalkScreenState *self, PhoneMenuScene *scene);
@@ -149,11 +149,11 @@ extern "C" TextRenderer *TextRenderer_Print(TextRenderer *self, void *screen, in
     do {                                                                                         \
         row = 2;                                                                                 \
         n = 0;                                                                                   \
-        if (*(const char *const *)(data_0214dc68 + (off)) != 0) {                                \
+        if (*(const char *const *)(s_SpriteDaysScreen_Destroy_0 + (off)) != 0) {                                \
             do {                                                                                 \
                 dyview::TextRenderer_Print(&self->text, &self->window, 3, row, tbl[n].name);     \
                 if (n < 3) {                                                                     \
-                    dyview::TextRenderer_Print(&self->text, &self->window, 0x18, row, data_02185980, \
+                    dyview::TextRenderer_Print(&self->text, &self->window, 0x18, row, s_Fmt_SpriteDaysScreen_Destroy_0, \
                         tbl[n].price * SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), self->value)); \
                 }                                                                                \
                 n++;                                                                             \
@@ -174,7 +174,7 @@ SpriteDaysScreen *HSprite_DaysScreenInit(SpriteDaysScreen *self, StateMachine *o
     arg.unk0 = 1;
     arg.sub = TalkArgSub(0xa7, -1, 0xa7, -1, 0, 0, 0x29);
     TalkScreenMain_Construct(self, owner, 0x51, &arg, 7);
-    self->vtable = data_02185770;
+    self->vtable = s_HSprite_DaysScreenInit_1;
     self->prevState = prevState;
     self->value = value;
     self->unk2516 = 0;
@@ -201,7 +201,7 @@ SpriteDaysScreen *HSprite_DaysScreenInit(SpriteDaysScreen *self, StateMachine *o
     TextWindow_Setup(&self->window, 4, 4, 0x1c, 0x14, 0x48);
     TextWindow_FillFrame(&self->window, &self->screen.arr.At(0), 3);
     TextWindow_SetScrollSpeed(&self->window, 0, 0);
-    ConsBg_Load(0x17, (void *)((*(u32 *)&g_VramFreeOffset & ~0x1f) + 0x6018000), 0, data_021795a4 >> 5, 1);
+    ConsBg_Load(0x17, (void *)((*(u32 *)&g_VramFreeOffset & ~0x1f) + 0x6018000), 0, s_HSprite_DaysScreenInit_0 >> 5, 1);
     TextRenderer_SetArea0Chr(&self->text, (g_GameData->language != 0 ? 0x74 : 0x57) + (g_VramFreeOffset >> 5));
     TextRenderer_UseArea0(&self->text);
     Icon_LoadGraphic(&DAYS_ICON(self), 0x33, 0, 0x20, 0, 1);
@@ -210,15 +210,15 @@ SpriteDaysScreen *HSprite_DaysScreenInit(SpriteDaysScreen *self, StateMachine *o
     DAYS_ICON(self).pos.unkC = 1;
     UiPos_SetVisible((UiPos *)&self->unk25CC[4], 1);
     if (g_GameData->language == 1) {
-        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_02185930, g_GameData->medals);
+        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_DaysScreenInit_EN, g_GameData->medals);
     } else if (g_GameData->language == 2) {
-        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0218593c, g_GameData->medals);
+        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_DaysScreenInit_FR, g_GameData->medals);
     } else if (g_GameData->language == 3) {
-        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_02185950, g_GameData->medals);
+        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_DaysScreenInit_DE, g_GameData->medals);
     } else if (g_GameData->language == 4) {
-        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_02185960, g_GameData->medals);
+        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_DaysScreenInit_IT, g_GameData->medals);
     } else if (g_GameData->language == 5) {
-        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_02185970, g_GameData->medals);
+        dyview::TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_HSprite_DaysScreenInit_ES, g_GameData->medals);
     }
     TextRenderer_SetArea1Chr(&self->text, (g_GameData->language != 0 ? 0x74 : 0x57) + (g_VramFreeOffset >> 5));
     TextRenderer_UseArea1(&self->text);
@@ -235,15 +235,15 @@ SpriteDaysScreen *HSprite_DaysScreenInit(SpriteDaysScreen *self, StateMachine *o
         }
     }
     if (g_GameData->language == 1) {
-        DAYS_LIST(0x274, data_0214dedc);
+        DAYS_LIST(0x274, s_HSprite_DaysScreenInit_EN);
     } else if (g_GameData->language == 2) {
-        DAYS_LIST(0x1b4, data_0214de1c);
+        DAYS_LIST(0x1b4, s_HSprite_DaysScreenInit_FR);
     } else if (g_GameData->language == 3) {
-        DAYS_LIST(0x214, data_0214de7c);
+        DAYS_LIST(0x214, s_HSprite_DaysScreenInit_DE);
     } else if (g_GameData->language == 4) {
-        DAYS_LIST(0x154, data_0214ddbc);
+        DAYS_LIST(0x154, s_HSprite_DaysScreenInit_IT);
     } else if (g_GameData->language == 5) {
-        DAYS_LIST(0xf4, data_0214dd5c);
+        DAYS_LIST(0xf4, s_HSprite_DaysScreenInit_ES);
     }
     ListCursor_Init(&self->cursor, &self->button2570, 2, 7, n);
     self->cursor.step = 4;
@@ -329,7 +329,7 @@ inline int StateMachine_PostMenu4(StateMachine *sm, const WindowMode4Data &tmpl,
         if (strcmp(tbl[sel].name, a) == 0 || strcmp(tbl[sel].name, b) == 0 || strcmp(tbl[sel].name, c) == 0) {               \
             if (tbl[sel].price * SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), self->value) <= \
                 gd->medals) {                                                                     \
-                StateMachine_PostMenu4(self->owner, data_0214dca0, t1, t2, t3);                   \
+                StateMachine_PostMenu4(self->owner, s_StateMachine_PostMenu4_0, t1, t2, t3);                   \
                 if (strcmp(tbl[sel].name, a) == 0) {                                                       \
                     self->days = 1;                                                               \
                 } else if (strcmp(tbl[sel].name, b) == 0) {                                                \
@@ -381,15 +381,15 @@ int HSprite_DaysScreenUpdate(SpriteDaysScreen *self, PhoneMenuScene *scene) {
     sel = self->cursor.selected;
     if (StateMachine_Post(self->owner, 2) == 0) {
         if (g_GameData->language == 1) {
-            POST_TEXT(self->owner, data_02185984, 2, 1, 1);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_5_EN, 2, 1, 1);
         } else if (g_GameData->language == 2) {
-            POST_TEXT(self->owner, data_021859a8, 2, 1, 1);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_5_FR, 2, 1, 1);
         } else if (g_GameData->language == 3) {
-            POST_TEXT(self->owner, data_021859c8, 2, 1, 1);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_5_DE, 2, 1, 1);
         } else if (g_GameData->language == 4) {
-            POST_TEXT(self->owner, data_021859ec, 2, 1, 1);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_5_IT, 2, 1, 1);
         } else if (g_GameData->language == 5) {
-            POST_TEXT(self->owner, data_02185a08, 2, 1, 1);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_5_ES, 2, 1, 1);
         }
         self->unk2516 = 1;
         self->nextState = 1;
@@ -405,15 +405,15 @@ int HSprite_DaysScreenUpdate(SpriteDaysScreen *self, PhoneMenuScene *scene) {
         self->unk2516 = one;
         self->nextState = one;
         if (g_GameData->language == 1) {
-            POST_TEXT(self->owner, data_02185a2c, 2, one, one);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_6_EN, 2, one, one);
         } else if (g_GameData->language == 2) {
-            POST_TEXT(self->owner, data_02185a44, 2, one, one);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_6_FR, 2, one, one);
         } else if (g_GameData->language == 3) {
-            POST_TEXT(self->owner, data_02185a60, 2, one, one);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_6_DE, 2, one, one);
         } else if (g_GameData->language == 4) {
-            POST_TEXT(self->owner, data_02185a84, 2, one, one);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_6_IT, 2, one, one);
         } else if (g_GameData->language == 5) {
-            POST_TEXT(self->owner, data_02185a98, 2, one, one);
+            POST_TEXT(self->owner, s_Txt_HSprite_DaysScreenUpdate_6_ES, 2, one, one);
         }
         SpriteWork_ClearPickedMaps(self);
         return 1;
@@ -421,25 +421,25 @@ int HSprite_DaysScreenUpdate(SpriteDaysScreen *self, PhoneMenuScene *scene) {
     if (sel != -1 && (u32)(BottomWindow_GetMode(self->unkC) - 2) > 2) {
         gd = g_GameData;
         if (gd->language == 1) {
-            HIRE_OPTION(data_0214dedc, data_02185878, data_021858b0, data_021858b8, data_02185abc,
-                        data_02185ab8, data_02185ab4, data_02185acc, data_02185858, data_02185860,
-                        data_02185a2c);
+            HIRE_OPTION(s_HSprite_DaysScreenInit_EN, s_Txt_HSprite_DaysScreenUpdate_2_EN, s_Txt_HSprite_DaysScreenUpdate_3_EN, s_Txt_HSprite_DaysScreenUpdate_4_EN, s_Txt_HSprite_DaysScreenUpdate_9_EN,
+                        s_Txt_HSprite_DaysScreenUpdate_8_EN, s_Txt_HSprite_DaysScreenUpdate_7_EN, s_Txt_HSprite_DaysScreenUpdate_10_EN, s_Txt_HSprite_DaysScreenUpdate_EN, s_Txt_HSprite_DaysScreenUpdate_1_EN,
+                        s_Txt_HSprite_DaysScreenUpdate_6_EN);
         } else if (gd->language == 2) {
-            HIRE_OPTION(data_0214de1c, data_02185890, data_021858e0, data_021858e8, data_02185b04,
-                        data_02185b00, data_02185afc, data_02185b10, data_02185898, data_021858f0,
-                        data_02185a44);
+            HIRE_OPTION(s_HSprite_DaysScreenInit_FR, s_Txt_HSprite_DaysScreenUpdate_FR, s_Txt_HSprite_DaysScreenUpdate_2_FR, s_Txt_HSprite_DaysScreenUpdate_3_FR, s_Txt_HSprite_DaysScreenUpdate_9_FR,
+                        s_Txt_HSprite_DaysScreenUpdate_8_FR, s_Txt_HSprite_DaysScreenUpdate_7_FR, s_Txt_HSprite_DaysScreenUpdate_10_FR, s_Txt_HSprite_DaysScreenUpdate_1_FR, s_Txt_HSprite_DaysScreenUpdate_4_FR,
+                        s_Txt_HSprite_DaysScreenUpdate_6_FR);
         } else if (gd->language == 3) {
-            HIRE_OPTION(data_0214de7c, data_02185880, data_021858d8, data_021858d0, data_02185b58,
-                        data_02185b54, data_02185b4c, data_02185b68, data_021858c8, data_021858f8,
-                        data_02185a60);
+            HIRE_OPTION(s_HSprite_DaysScreenInit_DE, s_Txt_HSprite_DaysScreenUpdate_DE, s_Txt_HSprite_DaysScreenUpdate_3_DE, s_Txt_HSprite_DaysScreenUpdate_2_DE, s_Txt_HSprite_DaysScreenUpdate_9_DE,
+                        s_Txt_HSprite_DaysScreenUpdate_8_DE, s_Txt_HSprite_DaysScreenUpdate_7_DE, s_Txt_HSprite_DaysScreenUpdate_10_DE, s_Txt_HSprite_DaysScreenUpdate_1_DE, s_Txt_HSprite_DaysScreenUpdate_4_DE,
+                        s_Txt_HSprite_DaysScreenUpdate_6_DE);
         } else if (gd->language == 4) {
-            HIRE_OPTION(data_0214ddbc, data_0218590c, data_02185918, data_02185924, data_02185ba8,
-                        data_02185ba4, data_02185ab4, data_02185bb4, data_02185900, data_02185868,
-                        data_02185a84);
+            HIRE_OPTION(s_HSprite_DaysScreenInit_IT, s_Txt_HSprite_DaysScreenUpdate_2_IT, s_Txt_HSprite_DaysScreenUpdate_3_IT, s_Txt_HSprite_DaysScreenUpdate_4_IT, s_Txt_HSprite_DaysScreenUpdate_8_IT,
+                        s_Txt_HSprite_DaysScreenUpdate_7_IT, s_Txt_HSprite_DaysScreenUpdate_7_EN, s_Txt_HSprite_DaysScreenUpdate_9_IT, s_Txt_HSprite_DaysScreenUpdate_1_IT, s_Txt_HSprite_DaysScreenUpdate_IT,
+                        s_Txt_HSprite_DaysScreenUpdate_6_IT);
         } else if (gd->language == 5) {
-            HIRE_OPTION(data_0214dd5c, data_02185870, data_021858a0, data_021858a8, data_02185bf0,
-                        data_02185bec, data_02185ab4, data_02185c00, data_021858c0, data_02185888,
-                        data_02185a98);
+            HIRE_OPTION(s_HSprite_DaysScreenInit_ES, s_Txt_HSprite_DaysScreenUpdate_ES, s_Txt_HSprite_DaysScreenUpdate_2_ES, s_Txt_HSprite_DaysScreenUpdate_3_ES, s_Txt_HSprite_DaysScreenUpdate_8_ES,
+                        s_Txt_HSprite_DaysScreenUpdate_7_ES, s_Txt_HSprite_DaysScreenUpdate_7_EN, s_Txt_HSprite_DaysScreenUpdate_9_ES, s_Txt_HSprite_DaysScreenUpdate_4_ES, s_Txt_HSprite_DaysScreenUpdate_1_ES,
+                        s_Txt_HSprite_DaysScreenUpdate_6_ES);
         }
     }
     return 0;

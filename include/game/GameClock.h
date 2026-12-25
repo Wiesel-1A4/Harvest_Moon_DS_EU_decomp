@@ -23,7 +23,7 @@ public:
     int GetSeason() const { return GetTime() / 1080000 % 4; }
     int GetYear() const { return GetTime() / 4320000; }          /* 0-based */
 
-    /* Index of today's festival in tbl_Festivals (data_02152970), -1 if none (0x02099090). */
+    /* Index of today's festival in tbl_Festivals (s_TimeBase_GetFestivalToday_0), -1 if none (0x02099090). */
     int GetFestivalToday() const;
 
     TimeBase &AddMinutes(int n);         /* 0x020BB024 */
@@ -118,7 +118,7 @@ inline u8 DayOfYear(u32 days) {
     return (days % 120) / 30 * 30 + days % 30;
 }
 
-/* tbl_Festivals data_02152970: 14 records. */
+/* tbl_Festivals s_TimeBase_GetFestivalToday_0: 14 records. */
 struct FestivalRec {
     u8 dayOfYear;    /* season*30 + day (0-based) */
     u8 isGathering;  /* 1 = villagers gather (event festival), 0 = Thanksgiving / Pumpkin day */

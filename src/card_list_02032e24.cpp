@@ -48,7 +48,7 @@ extern char _ZTV15UiTouchButtonUp[];
 extern char vtbl_MenuButton[];
 extern char vtbl_MenuButton_Touch[];
 extern void *data_0217b62c[];  /* defined at the end of the file */
-extern char data_021923c8[];
+extern char s_CardListMenu_Construct_0[];
 PictureIcon *PictureIcon_Construct(PictureIcon *self);
 void _ZN14UiButtonSpriteD1Ev(void *self);
 void *UiButtonSprite_ConstructAt(void *self, int a1, int a2, int a3, int x, int y);
@@ -74,8 +74,8 @@ Screen02032e24 *CardListMenu_Construct(Screen02032e24 *self, StateMachine *owner
     __cxa_vec_ctor(self->elems, 6, sizeof(CardElem), (void *)CardElem_Construct, (void *)CardElem_Dtor);
     UiButtonSprite_Construct2(&self->cursor);
     self->showing = 0;
-    CellSprite_SetAnimation(&self->prevButton, data_021923c8, 0, 0);
-    CellSprite_SetAnimation(&self->nextButton, data_021923c8, 1, 0);
+    CellSprite_SetAnimation(&self->prevButton, s_CardListMenu_Construct_0, 0, 0);
+    CellSprite_SetAnimation(&self->nextButton, s_CardListMenu_Construct_0, 1, 0);
     self->selCol = -1;
     self->selRow = -1;
     return self;

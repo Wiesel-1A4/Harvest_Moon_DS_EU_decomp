@@ -1,7 +1,7 @@
 /*
  * _ZN11StoreMenu61C1EP12StateMachinei (0x0201AFEC) [UX] draft: the storage menu (states 0x60..0x64) as a real C++
  * constructor in the SellMenu60 pattern (src/sell_menu_0206fc2c.cpp draft): base StoreBase61
- * (MenuState_Construct(self, owner, id, 2) + vptr data_02177ecc), then the members' inline
+ * (MenuState_Construct(self, owner, id, 2) + vptr vtbl_StorageMenu), then the members' inline
  * constructors in member order (message window, level..done init list, page buttons, two
  * ConstructAt2 sprites, tile refs, three touch buttons, cursor, cells, 39 icons, 39 slots, the
  * storage view slot (placement new in the body), two glyph areas, four U16Buf<768> screens without
@@ -20,7 +20,7 @@
  * Left: (a) last screen arr vptr / name vptr (ROM pass-1 order `ldr vt1; [add c000]; str vt1; ldr vt2`
  * = address of the name store selected before its value; ~15 forms + dead-double splits: no change);
  * (b) glyphs1 `add r6, sp, #0xb8` before the field stores and the TextPrinter `str r0, [sp]` slot.
- * The pool words shown as `data_X+-0x20` / `+0x20` / `data_0219246c+0x460` are the twice-used
+ * The pool words shown as `data_X+-0x20` / `+0x20` / `s_TabTiles+0x460` are the twice-used
  * addresses written as offsets of their neighbours (globals_data.md [TL]); same values.
  */
 
@@ -32,10 +32,10 @@
 #include "game/PlacementNew.h"
 
 extern "C" {
-extern char data_02177ecc[];
+extern char vtbl_StorageMenu[];
 extern char vtbl_ArrayU8_92[];
-extern char data_02177f30[];
-extern char data_02177f40[];
+extern char vtbl_BgTileRef02177f30[];
+extern char vtbl_BgTileRef02177f40[];
 extern char vtbl_MenuButton[];
 extern char vtbl_MenuButton_Touch[];
 extern char vtbl_HeapArrayU8[];
@@ -44,41 +44,41 @@ extern char _ZTV15UiTouchButtonUp[];
 extern char _ZTV17UiTouchButtonDown[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern const Item s_EmptyItem;
-extern const ArgWords data_02149b20;
-extern const char *const data_02149b28[];
-extern const char *const data_02149b3c[];
+extern const ArgWords s_StoreMenu61_StoreMenu61_0;
+extern const char *const s_StoreMenu61_StoreMenu61_1[];
+extern const char *const s_StoreMenu61_StoreMenu61_2[];
 extern const void *const s_WindowFrameTemplates[];
-extern const char data_02149d0c[];
+extern const char s_StoreMenu61_StoreMenu61_3[];
 extern const char s_EmptyString[];
-extern char data_021781c8[];
-extern char data_021781fc[];
-extern char data_0217820c[];
-extern char data_02178214[];
-extern char data_02178224[];
-extern char data_02178234[];
-extern char data_02178244[];
-extern char data_0217824c[];
-extern char data_02178258[];
-extern char data_02178268[];
-extern char data_02178280[];
-extern char data_0217828c[];
-extern char data_02178298[];
-extern char data_021782a4[];
-extern char data_021782bc[];
-extern char data_021782c4[];
-extern char data_021782d0[];
-extern char data_021782e4[];
-extern char data_021782f0[];
-extern char data_021782f8[];
-extern char data_02178308[];
-extern const u32 data_021795a8; /* const: TextPrinter outgoing-argument store not ordered behind the chr load ([MX]) */
+extern char s_Txt_StoreMenu61_StoreMenu61_0[];
+extern char s_Txt_StoreMenu61_StoreMenu61_FR[];
+extern char s_Txt_StoreMenu61_StoreMenu61_1_FR[];
+extern char s_Txt_StoreMenu61_StoreMenu61_2_FR[];
+extern char s_Txt_StoreMenu61_StoreMenu61_3_FR[];
+extern char s_Txt_StoreMenu61_StoreMenu61_DE[];
+extern char s_Txt_StoreMenu61_StoreMenu61_1_DE[];
+extern char s_Txt_StoreMenu61_StoreMenu61_2_DE[];
+extern char s_Txt_StoreMenu61_StoreMenu61_3_DE[];
+extern char s_Txt_StoreMenu61_StoreMenu61_IT[];
+extern char s_Txt_StoreMenu61_StoreMenu61_1_IT[];
+extern char s_Txt_StoreMenu61_StoreMenu61_2_IT[];
+extern char s_Txt_StoreMenu61_StoreMenu61_3_IT[];
+extern char s_Txt_StoreMenu61_StoreMenu61_ES[];
+extern char s_Txt_StoreMenu61_StoreMenu61_1_ES[];
+extern char s_Txt_StoreMenu61_StoreMenu61_2_ES[];
+extern char s_Txt_StoreMenu61_StoreMenu61_3_ES[];
+extern char s_Txt_StoreMenu61_StoreMenu61_EN[];
+extern char s_Txt_StoreMenu61_StoreMenu61_1_EN[];
+extern char s_Txt_StoreMenu61_StoreMenu61_2_EN[];
+extern char s_Txt_StoreMenu61_StoreMenu61_3_EN[];
+extern const u32 s_CookConfirm_Redraw_0; /* const: TextPrinter outgoing-argument store not ordered behind the chr load ([MX]) */
 extern char g_TextStyle[];
-extern char data_02190400[];
+extern char s_TalkState_Construct_0[];
 extern char s_RucksackBg1Chars[];
-extern char data_021923a8[];
-extern char data_021923c8[];
-extern char data_0219246c[];
-extern char data_021928cc[];
+extern char s_PickIsValidPos_1[];
+extern char s_CardListMenu_Construct_0[];
+extern char s_TabTiles[];
+extern char s_TabTiles_FR[];
 extern GameData *g_GameData;
 
 MenuState *MenuState_Construct(MenuState *self, StateMachine *owner, int id, int screen);
@@ -113,7 +113,7 @@ ItemViewObj *BeautyBoxView_Construct(ItemViewObj *self);
 #define ST_REG_DB_BG1CNT (*(vu16 *)0x0400100a)
 #define ST_REG_BG0CNT (*(vu16 *)0x04000008)
 #define ST_REG_BG1CNT (*(vu16 *)0x0400000a)
-#define ST_CELLS (data_021923a8 + 0x20)
+#define ST_CELLS (s_PickIsValidPos_1 + 0x20)
 
 struct StoreBase61 {
     void *vtable;
@@ -121,7 +121,7 @@ struct StoreBase61 {
 
     StoreBase61(StateMachine *owner, int id) {
         MenuState_Construct((MenuState *)this, owner, id, 2);
-        vtable = data_02177ecc;
+        vtable = vtbl_StorageMenu;
     }
 };
 
@@ -393,18 +393,18 @@ static inline void StCopyScreen(const void *src, StoreScreen61 &s) {
 StoreMenu61::StoreMenu61(StateMachine *owner, int id)
     : StoreBase61(owner, id), level(Rucksack_GetLevel()), pageSecond(0), pageFirst(0), cursor(0x18),
       unk415C(6), unk4160(0), selected(-1), cursorTimer(0), redrawSecond(1), redrawFirst(1), done(0),
-      spr41F4(0x50), spr4224(0xb0), frameTiles(data_02177f40, 1, 1), digitTiles(data_02177f30, 0x13, 0) {
+      spr41F4(0x50), spr4224(0xb0), frameTiles(vtbl_BgTileRef02177f40, 1, 1), digitTiles(vtbl_BgTileRef02177f30, 0x13, 0) {
     ST_SM->owner->unk28 = 1;
     ((u8 *)this)[0x1DA0] = 1;
     StCopyScreen(s_WindowFrameTemplates[2], countsFirst);
     ST_REG_DB_BG1CNT = (u16)((ST_REG_DB_BG1CNT & 0x43) | (2 << 2) | (2 << 8));
     ST_REG_DB_BG1CNT = (u16)((ST_REG_DB_BG1CNT & ~3) | 2);
-    ScreenBuf_CopyFrom(&framesFirst, data_02149d0c);
+    ScreenBuf_CopyFrom(&framesFirst, s_StoreMenu61_StoreMenu61_3);
     BgChar_LoadSolid(GXS_LoadBG1Char, 0, 1, 0);
-    u32 chrSize = (data_021923c8 - 0x20) - s_RucksackBg1Chars;
+    u32 chrSize = (s_CardListMenu_Construct_0 - 0x20) - s_RucksackBg1Chars;
     GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, chrSize);
-    u32 palSize = data_021923c8 - data_021923a8;
-    Pal_LoadBg(data_021923a8, 0x20, palSize, 0);
+    u32 palSize = s_CardListMenu_Construct_0 - s_PickIsValidPos_1;
+    Pal_LoadBg(s_PickIsValidPos_1, 0x20, palSize, 0);
     CellSprite_SetAnimation(&btn416C, ST_CELLS, 0, 0);
     CellSprite_SetAnimation(&btn41B0, ST_CELLS, 1, 0);
     CellSprite_SetAnimation(&spr41F4, ST_CELLS, 0, 0);
@@ -412,12 +412,12 @@ StoreMenu61::StoreMenu61(StateMachine *owner, int id)
     UiPos_SetShown(&ST_SM->btn416C.pos, level != 0 ? 1 : 0);
     UiPos_SetShown(&ST_SM->btn41B0.pos, level != 0 ? 1 : 0);
     StoreByteBuf61 glyphs1(0x600, 1);
-    u32 chr = data_021795a8;
+    u32 chr = s_CookConfirm_Redraw_0;
     chr = (u32)(int)chr; /* twice assigned: keeps chr its own node with the const read ([MX]) */
     TextPrinter printer1;
     TextPrinter_Construct(&printer1, &framesFirst, chr, glyphs1.data, g_TextStyle);
-    TextPrinter_Printf(&printer1, 5, 9, data_02149b3c[g_GameData->language - 1]);
-    TextPrinter_Printf(&printer1, 0xc, 9, data_02149b28[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer1, 5, 9, s_StoreMenu61_StoreMenu61_2[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer1, 0xc, 9, s_StoreMenu61_StoreMenu61_1[g_GameData->language - 1]);
     u32 size = glyphs1.Arr()->Size();
     DC_FlushRange(&glyphs1.Arr()->At(0), size);
     size = glyphs1.Arr()->Size();
@@ -428,31 +428,31 @@ StoreMenu61::StoreMenu61(StateMachine *owner, int id)
     StCopyScreen(s_WindowFrameTemplates[0], countsSecond);
     MainScreen_InitDisplay();
     if (g_GameData->language == 2) {
-        GX_LoadBG0Char(data_0219246c + 0x460, 0, data_021928cc - data_0219246c);
+        GX_LoadBG0Char(s_TabTiles + 0x460, 0, s_TabTiles_FR - s_TabTiles);
     } else {
-        GX_LoadBG0Char(data_0219246c, 0, data_021928cc - data_0219246c);
+        GX_LoadBG0Char(s_TabTiles, 0, s_TabTiles_FR - s_TabTiles);
     }
     ST_REG_BG0CNT = (u16)((ST_REG_BG0CNT & 0x43) | 0x204);
     ST_REG_BG1CNT = (u16)((ST_REG_BG1CNT & 0x43) | 8);
     ST_REG_BG1CNT = (u16)((ST_REG_BG1CNT & ~3) | 1);
-    ScreenBuf_CopyFrom(&framesSecond, data_02149d0c);
+    ScreenBuf_CopyFrom(&framesSecond, s_StoreMenu61_StoreMenu61_3);
     BgChar_LoadSolid(GX_LoadBG1Char, 0, 1, 0);
     GX_LoadBG1Char(s_RucksackBg1Chars, 0x20, chrSize);
-    Pal_LoadBg(data_021923a8, 0x20, palSize, 1);
+    Pal_LoadBg(s_PickIsValidPos_1, 0x20, palSize, 1);
     StoreByteBuf61 glyphs2(0x600);
     TextPrinter printer2;
     TextPrinter_Construct(&printer2, &framesSecond, chr, glyphs2.data, g_TextStyle);
-    TextPrinter_Printf(&printer2, 5, 9, data_021781c8);
+    TextPrinter_Printf(&printer2, 5, 9, s_Txt_StoreMenu61_StoreMenu61_0);
     if (g_GameData->language == 2) {
-        ST_LANG(data_021781fc, data_0217820c, data_02178214, data_02178224)
+        ST_LANG(s_Txt_StoreMenu61_StoreMenu61_FR, s_Txt_StoreMenu61_StoreMenu61_1_FR, s_Txt_StoreMenu61_StoreMenu61_2_FR, s_Txt_StoreMenu61_StoreMenu61_3_FR)
     } else if (g_GameData->language == 3) {
-        ST_LANG(data_02178234, data_02178244, data_0217824c, data_02178258)
+        ST_LANG(s_Txt_StoreMenu61_StoreMenu61_DE, s_Txt_StoreMenu61_StoreMenu61_1_DE, s_Txt_StoreMenu61_StoreMenu61_2_DE, s_Txt_StoreMenu61_StoreMenu61_3_DE)
     } else if (g_GameData->language == 4) {
-        ST_LANG(data_02178268, data_02178280, data_0217828c, data_02178298)
+        ST_LANG(s_Txt_StoreMenu61_StoreMenu61_IT, s_Txt_StoreMenu61_StoreMenu61_1_IT, s_Txt_StoreMenu61_StoreMenu61_2_IT, s_Txt_StoreMenu61_StoreMenu61_3_IT)
     } else if (g_GameData->language == 5) {
-        ST_LANG(data_021782a4, data_021782bc, data_021782c4, data_021782d0)
+        ST_LANG(s_Txt_StoreMenu61_StoreMenu61_ES, s_Txt_StoreMenu61_StoreMenu61_1_ES, s_Txt_StoreMenu61_StoreMenu61_2_ES, s_Txt_StoreMenu61_StoreMenu61_3_ES)
     } else if (g_GameData->language == 1) {
-        ST_LANG(data_021782e4, data_021782f0, data_021782f8, data_02178308)
+        ST_LANG(s_Txt_StoreMenu61_StoreMenu61_EN, s_Txt_StoreMenu61_StoreMenu61_1_EN, s_Txt_StoreMenu61_StoreMenu61_2_EN, s_Txt_StoreMenu61_StoreMenu61_3_EN)
     }
     size = glyphs2.Arr()->Size();
     DC_FlushRange(&glyphs2.Arr()->At(0), size);
@@ -466,13 +466,13 @@ StoreMenu61::StoreMenu61(StateMachine *owner, int id)
         slots[i].redraw = 1;
     }
     StateMachine_Post(ST_SM->owner, 8, (u32)s_EmptyString, 0, 0, 0);
-    ArgWords arg = data_02149b20;
+    ArgWords arg = s_StoreMenu61_StoreMenu61_0;
     BottomWindow_ShowText(&msgWindow, &arg);
     ConsObj_Load(&cells436C.obj, 0x13, 1, 1, 0);
     CellSprite_LoadCells((UiDrawable *)&btn426C, &cells436C.obj, 0);
     CellSprite_LoadCells((UiDrawable *)&btn42AC, &cells436C.obj, 1);
     CellSprite_LoadCells((UiDrawable *)&btn42EC, &cells436C.obj, 2);
-    CellSprite_SetAnimation(&cursorSpr, data_02190400, 0, 0);
+    CellSprite_SetAnimation(&cursorSpr, s_TalkState_Construct_0, 0, 0);
     Fade_Start(1, 1, 1);
     Fade_Start(1, 1, 0);
 }

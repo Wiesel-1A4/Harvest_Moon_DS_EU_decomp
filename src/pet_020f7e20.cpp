@@ -83,7 +83,7 @@ struct PetGd8E40 {
 };
 #define PET_GD8E40() ((PetGd8E40 *)g_GameData->unk8E40)
 
-/* Animation table data_0215755c (14 words), copied to the stack by PetIcon_PlayAt. */
+/* Animation table s_PetIconAnims (14 words), copied to the stack by PetIcon_PlayAt. */
 struct PetAnimTable {
     int v[14];
 };
@@ -118,35 +118,35 @@ struct PetPets {
 extern "C" {
 
 extern GridSize s_GridSizeByMap[];
-extern u8 data_021567bd[];  /* = &s_GridSizeByMap[0].height */
-extern u8 data_021573c0[];
-extern u8 data_021573c8[];
-extern u8 data_021573d0[];
-extern u8 data_021573d8[];
-extern u8 data_021573e0[];
-extern u8 data_021573e8[];
-extern u8 data_021573f0[];
-extern u8 data_021573f8[];
-extern u8 data_02157400[];
-extern u8 data_02157408[];
-extern u8 data_02157410[];
-extern u8 data_02157418[];
-extern u8 data_02157420[];
-extern u8 data_0215742c[];
-extern u8 data_02157438[];
-extern u8 data_02157444[];
-extern u8 data_02157450[];
-extern u8 data_0215745c[];
-extern PetAnimTable data_0215755c;
-extern void *data_021580e4[];
+extern u8 s_MineGrid_RandomPos_0[];  /* = &s_GridSizeByMap[0].height */
+extern u8 s_Cat_NightOdds[];
+extern u8 s_Cat_NightSecondsMax[];
+extern u8 s_Cat_DayOdds[];
+extern u8 s_Cat_DaySecondsMin[];
+extern u8 s_Cat_NightSecondsMin[];
+extern u8 s_Cat_DaySecondsMax[];
+extern u8 s_Horse_NightSecondsMax[];
+extern u8 s_Horse_DaySecondsMin[];
+extern u8 s_Horse_DayOdds[];
+extern u8 s_Horse_DaySecondsMax[];
+extern u8 s_Horse_NightOdds[];
+extern u8 s_Horse_NightSecondsMin[];
+extern u8 s_Dog_DayOdds[];
+extern u8 s_Dog_DaySecondsMin[];
+extern u8 s_Dog_DaySecondsMax[];
+extern u8 s_Dog_NightOdds[];
+extern u8 s_Dog_NightSecondsMin[];
+extern u8 s_Dog_NightSecondsMax[];
+extern PetAnimTable s_PetIconAnims;
+extern void *s_HeadSignCells[];
 extern char vtbl_StateMsg[];
 extern char vtbl_ClockVar[];
-extern int data_0218c084[];
-extern int data_0218c098[];
-extern int data_0218c0b0[];
-extern char data_0218c0e4[];
-extern char data_0218c108[];
-extern char data_0218c12c[];
+extern int s_Cat_AnimSets[];
+extern int s_Horse_AnimSets[];
+extern int s_Dog_AnimSets[];
+extern char vtbl_Pet36[];
+extern char vtbl_Pet35[];
+extern char vtbl_Horse[];
 extern GameData *g_GameData;
 extern u16 g_KeysHeld;
 extern u16 g_KeysPressed;
@@ -220,7 +220,7 @@ void MineGrid_RandomPos(int id, s32 *x, s32 *y) {
     int col;
     int idx = id - 0x39;
     col = Rand_UpTo(s_GridSizeByMap[idx].width - 1) + 1;
-    int row = Rand_UpTo(data_021567bd[idx * 2] - 1) + 4;
+    int row = Rand_UpTo(s_MineGrid_RandomPos_0[idx * 2] - 1) + 4;
     *x = (col << 12) + 0x800;
     *y = (row << 12) + 0x800;
 }
@@ -267,9 +267,9 @@ void MineGrid_DrawFieldTile(int x, int y) {
 // 0x020f8004
 Pets *Pets_Construct(Pets *self, void *scene) {
     MovingEntity_Init(&self->a, 0x34);
-    *(void **)&self->a = data_0218c12c;
+    *(void **)&self->a = vtbl_Horse;
     MovingEntity_Init(&self->b, 0x35);
-    *(void **)&self->b = data_0218c108;
+    *(void **)&self->b = vtbl_Pet35;
     self->b.unkB0 = 0;
     self->b.unkB4 = 0;
     self->b.unkB5 = 0;
@@ -277,7 +277,7 @@ Pets *Pets_Construct(Pets *self, void *scene) {
     self->b.unkB7 = 0;
     self->b.unkB8 = 0;
     MovingEntity_Init(&self->c, 0x36);
-    *(void **)&self->c = data_0218c0e4;
+    *(void **)&self->c = vtbl_Pet36;
     self->scene = scene;
     self->a.scene = self->scene;
     self->b.scene = self->scene;
@@ -650,25 +650,25 @@ void Horse_Animate(Horse *self, void *scene) {  // Horse::vfunc0C
                 if (day) {
                     i = 0;
                     do {
-                        sum += data_02157400[i];
+                        sum += s_Horse_DayOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 6);
-                    Entity_SetAnimSet(self, data_0218c098[i]);
-                    self->unk98 = Rand_Range(data_021573f8[i], data_02157408[i]) * 60;
+                    Entity_SetAnimSet(self, s_Horse_AnimSets[i]);
+                    self->unk98 = Rand_Range(s_Horse_DaySecondsMin[i], s_Horse_DaySecondsMax[i]) * 60;
                 } else {
                     i = 0;
                     do {
-                        sum += data_02157410[i];
+                        sum += s_Horse_NightOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 6);
-                    Entity_SetAnimSet(self, data_0218c098[i]);
-                    self->unk98 = Rand_Range(data_02157418[i], data_021573f0[i]) * 60;
+                    Entity_SetAnimSet(self, s_Horse_AnimSets[i]);
+                    self->unk98 = Rand_Range(s_Horse_NightSecondsMin[i], s_Horse_NightSecondsMax[i]) * 60;
                 }
             }
         } else {
@@ -1530,25 +1530,25 @@ void Pet35_Animate(Pet35 *self, void *scene) {  // Pet35::vfunc0C
                 if (day) {
                     i = 0;
                     do {
-                        sum += data_02157420[i];
+                        sum += s_Dog_DayOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 11);
-                    Entity_SetAnimSet(self, data_0218c0b0[i]);
-                    self->unk9C = Rand_Range(data_0215742c[i], data_02157438[i]) * 60;
+                    Entity_SetAnimSet(self, s_Dog_AnimSets[i]);
+                    self->unk9C = Rand_Range(s_Dog_DaySecondsMin[i], s_Dog_DaySecondsMax[i]) * 60;
                 } else {
                     i = 0;
                     do {
-                        sum += data_02157444[i];
+                        sum += s_Dog_NightOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 11);
-                    Entity_SetAnimSet(self, data_0218c0b0[i]);
-                    self->unk9C = Rand_Range(data_02157450[i], data_0215745c[i]) * 60;
+                    Entity_SetAnimSet(self, s_Dog_AnimSets[i]);
+                    self->unk9C = Rand_Range(s_Dog_NightSecondsMin[i], s_Dog_NightSecondsMax[i]) * 60;
                 }
             }
         } else {
@@ -2150,7 +2150,7 @@ void Pet35_NoticePlayer(Pet35 *self) {
 
 // 0x020fc930
 void PetIcon_Init(PetIcon *self) {
-    SpriteAnim_InitFromData(data_021580e4[8], self->anim);
+    SpriteAnim_InitFromData(s_HeadSignCells[8], self->anim);
     SpriteAnim_Play(self->anim, 0x1c, 0);
     self->unk0 = 0;
     self->unk4 = 0;
@@ -2173,7 +2173,7 @@ void PetIcon_Show(PetIcon *self) {
 
 // 0x020fc9c4
 void PetIcon_PlayAt(PetIcon *self, int kind, int frame, int x, int y) {
-    PetAnimTable tbl = data_0215755c;
+    PetAnimTable tbl = s_PetIconAnims;
     if (!self->unk33) {
         return;
     }
@@ -2345,24 +2345,24 @@ void Pet36_Animate(Pet36 *self, void *scene) {  // Pet36::vfunc0C
                 u8 i = 0;
                 if (day) {
                     do {
-                        sum += data_021573d0[i];
+                        sum += s_Cat_DayOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 5);
-                    Entity_SetAnimSet(self, data_0218c084[i]);
-                    self->unk98 = Rand_Range(data_021573d8[i], data_021573e8[i]) * 60;
+                    Entity_SetAnimSet(self, s_Cat_AnimSets[i]);
+                    self->unk98 = Rand_Range(s_Cat_DaySecondsMin[i], s_Cat_DaySecondsMax[i]) * 60;
                 } else {
                     do {
-                        sum += data_021573c0[i];
+                        sum += s_Cat_NightOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 5);
-                    Entity_SetAnimSet(self, data_0218c084[i]);
-                    self->unk98 = Rand_Range(data_021573e0[i], data_021573c8[i]) * 60;
+                    Entity_SetAnimSet(self, s_Cat_AnimSets[i]);
+                    self->unk98 = Rand_Range(s_Cat_NightSecondsMin[i], s_Cat_NightSecondsMax[i]) * 60;
                 }
             }
         } else {
@@ -2698,25 +2698,25 @@ void Pet36_Animate(Pet36 *self, void *scene) {  // Pet36::vfunc0C
                 if (day) {
                     i = 0;
                     do {
-                        sum += data_021573d0[i];
+                        sum += s_Cat_DayOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 5);
-                    Entity_SetAnimSet(self, data_0218c084[i]);
-                    self->unk98 = Rand_Range(data_021573d8[i], data_021573e8[i]) * 60;
+                    Entity_SetAnimSet(self, s_Cat_AnimSets[i]);
+                    self->unk98 = Rand_Range(s_Cat_DaySecondsMin[i], s_Cat_DaySecondsMax[i]) * 60;
                 } else {
                     i = 0;
                     do {
-                        sum += data_021573c0[i];
+                        sum += s_Cat_NightOdds[i];
                         if (r <= sum) {
                             break;
                         }
                         i++;
                     } while (i < 5);
-                    Entity_SetAnimSet(self, data_0218c084[i]);
-                    self->unk98 = Rand_Range(data_021573e0[i], data_021573c8[i]) * 60;
+                    Entity_SetAnimSet(self, s_Cat_AnimSets[i]);
+                    self->unk98 = Rand_Range(s_Cat_NightSecondsMin[i], s_Cat_NightSecondsMax[i]) * 60;
                 }
             }
         } else {

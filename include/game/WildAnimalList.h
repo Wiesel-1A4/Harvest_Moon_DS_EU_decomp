@@ -11,13 +11,13 @@
  * (GameData::wildAnimals[id - 0xB0].kind) that WildAnimalList_Spawn spawns at random on the maps 0..9
  * depending on the hour and the season (chances s_WildAnimalSpawnChances), each with its own sprite.
  *
- * Base class WildAnimalBase (0x54 bytes, vtable data_0218c7f8 = {D1 WildAnimalBase_Dtor, D0 WildAnimalBase_DeletingDtor,
+ * Base class WildAnimalBase (0x54 bytes, vtable vtbl_WildAnimalBase = {D1 WildAnimalBase_Dtor, D0 WildAnimalBase_DeletingDtor,
  * FarmAnimal_BaseUpdate, Entity_AnimateDefault, Entity_DrawDefault, Entity_NopShowIcon, Entity_HideIcon, 3 pure virtual}),
  * built by WildAnimalList_Construct as one of:
- *   WildAnimal (unk40 = 0, vtable data_0218c7c8 = {D1 WildAnimal_Dtor, D0 WildAnimal_DeletingDtor,
+ *   WildAnimal (unk40 = 0, vtable vtbl_WildAnimal = {D1 WildAnimal_Dtor, D0 WildAnimal_DeletingDtor,
  *       Update WildAnimal_Update, WildAnimal_Animate, Entity_DrawDefault, Entity_NopShowIcon, Entity_HideIcon,
  *       Reset WildAnimal_Reset, WildAnimal_LoadGfx, WildAnimal_Place}): an active creature;
- *   WildAnimalNone (unk40 = 1, vtable data_0218c798: only empty functions): an unused slot.
+ *   WildAnimalNone (unk40 = 1, vtable vtbl_WildAnimalNone: only empty functions): an unused slot.
  * The constructors/destructors are written as free functions with explicit vptr stores.
  */
 

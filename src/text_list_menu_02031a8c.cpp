@@ -17,9 +17,9 @@ struct ListLineBuf {
 
 extern "C" {
 
-extern const ListLineBuf data_0214a75c;
+extern const ListLineBuf s_TextListMenu_AddLine_0;
 extern char vtbl_StateMsg[];
-extern char data_0217b19c[];  /* "%s" */
+extern char s_Fmt_TextListMenu_Update_0[];  /* "%s" */
 void TextWindow_SetItemPos(TextWindow *self, void *sprite, int x, int y);
 int vsprintf(char *dst, const char *fmt, va_list va);
 u32 strlen(const char *s);
@@ -78,7 +78,7 @@ int TextListMenu_Update(TextListMenu *self, int arg) {
     }
     if (line >= 0 && line != self->curLine) {
         ListLine *l = &self->lines[line];
-        TextRenderer_PrintAt(&self->text, self->firstChr + (line % 13) * 64, &self->window, 4, l->y, data_0217b19c,
+        TextRenderer_PrintAt(&self->text, self->firstChr + (line % 13) * 64, &self->window, 4, l->y, s_Fmt_TextListMenu_Update_0,
                       l->text);
         self->curLine = line;
         StateMachine_Post(&((ListUpdateArg *)arg)->sm, 0xE);
@@ -107,7 +107,7 @@ void TextListMenu_AddLine(TextListMenu *self, int x, int y, const char *fmt, ...
     va_list va;
     va_start(va, fmt);
     vsprintf(text, fmt, va);
-    ListLineBuf buf = data_0214a75c;
+    ListLineBuf buf = s_TextListMenu_AddLine_0;
     strncpy(buf.s + x, text, strlen(text));
     ListLine *line = &self->lines[self->lineCount];
     line->x = x;
@@ -133,7 +133,7 @@ void TextListMenu_DrawLines(TextListMenu *self) {
                     return;
                 }
                 TextRenderer_PrintAt(&self->text, self->firstChr + (i % 13) * 64, &self->window, 4, line->y,
-                              data_0217b19c, line->text);
+                              s_Fmt_TextListMenu_Update_0, line->text);
             }
         }
     }
@@ -148,7 +148,7 @@ void TextListMenu_DrawLines(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214a75c[] = {
+extern const u32 s_TextListMenu_AddLine_0[] = {
     0x20202020, 0x20202020, 0x20202020, 0x20202020, 0x20202020, 0x20202020, 0x00202020, 0x00000000,
     0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
@@ -159,7 +159,7 @@ extern const u32 data_0214a75c[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-char data_0217b19c[] = "%s";
+char s_Fmt_TextListMenu_Update_0[] = "%s";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

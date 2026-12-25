@@ -69,7 +69,7 @@ public:
     u8 file[0x48];
 };
 
-/* Abstract class with vtable data_02175290 (calendar_02009e54.cpp: empty D1, D0, two pure slots);
+/* Abstract class with vtable vtbl_PureVirtualBase (calendar_02009e54.cpp: empty D1, D0, two pure slots);
    copies in field_scene_02117154 and many DP2 files. */
 class PureVirtualBase {
 public:

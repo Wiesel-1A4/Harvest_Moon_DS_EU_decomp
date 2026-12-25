@@ -18,7 +18,7 @@ extern "C" {
 
 extern const FestivalDay s_FestivalDays[];
 extern char vtbl_StateMsg[];
-extern char data_0217544c[];
+extern char s_Txt_CalendarState_Update_0[];
 extern u8 g_TouchFlags;
 extern u16 g_KeysPressed;
 extern u16 g_TouchY;
@@ -59,7 +59,7 @@ int CalendarState_Update(CalendarState *self, int arg) {
     if (g_TouchFlags & 8) {
         if (self->unk23B4) {
             self->unk23B4 = 0;
-            StateMachine_PostText(self->owner, data_0217544c, 2, 1, 1);
+            StateMachine_PostText(self->owner, s_Txt_CalendarState_Update_0, 2, 1, 1);
             return 1;
         }
         u32 col = ((g_TouchX >> 3) - 4) >> 2;

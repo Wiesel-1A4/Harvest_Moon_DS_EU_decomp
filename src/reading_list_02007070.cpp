@@ -47,8 +47,8 @@ extern "C" {
 
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
-extern char data_02174f08[];
-extern char data_02174f3c[];
+extern char vtbl_ReadingList[];
+extern char vtbl_ArrayU8x12000[];
 extern char g_TouchFlags[];
 extern char g_KeysPressed[];
 extern char g_TouchY[];
@@ -95,7 +95,7 @@ void Player_LiftItemInFront(void *ctx, int, int, int);
 /* Constructor of the list states 0x6E..0x73: three touch buttons, text window and renderer, entries. */
 RLView *ReadingList_Construct(RLView *self, StateMachine *owner, int id) {
     MenuState_Construct((MenuState *)self, owner, id, 1);
-    self->vtable = data_02174f08;
+    self->vtable = vtbl_ReadingList;
     ConsObj_Construct(&self->res23B4);
     UI_BUTTON_CONSTRUCT(b0, self->button23C0, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
     UI_BUTTON_CONSTRUCT(b1, self->button2404, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
@@ -104,7 +104,7 @@ RLView *ReadingList_Construct(RLView *self, StateMachine *owner, int id) {
     TextRenderer_Construct(self->text3044, 0);
     ConsMsg_Init(&self->titles);
     ConsMsg_Init(&self->texts);
-    *(void **)&self->text30A8 = data_02174f3c;
+    *(void **)&self->text30A8 = vtbl_ArrayU8x12000;
     self->count = 0;
     switch (self->id) {
     case 0x6e:
@@ -158,7 +158,7 @@ void *ArrayU8x12000_Dtor(void *self) {
 
 // 0x02007388
 void *ConsMsg_Dtor(void *self) {
-    *(void **)self = data_02174f6c;
+    *(void **)self = vtbl_ConsMsg;
     ConsMsg_Free((ConsMsgObj *)self);
     return self;
 }
@@ -167,9 +167,9 @@ void *ConsMsg_Dtor(void *self) {
 
 /* Destructor body (inlined into D1 and D0): messages, text buffer, window screens, cells, base. */
 static inline void ReadingList_Destroy(RLView *self) {
-    self->texts.vtable = data_02174f6c;
+    self->texts.vtable = vtbl_ConsMsg;
     ConsMsg_Free(&self->texts);
-    self->titles.vtable = data_02174f6c;
+    self->titles.vtable = vtbl_ConsMsg;
     ConsMsg_Free(&self->titles);
     *(void **)self->text3044 = vtbl_HeapArrayU8;
     if (((IArray<u8> *)self->text3044)->Offset() == 0) {

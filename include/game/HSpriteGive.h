@@ -25,7 +25,7 @@ struct Cursor02020820 {
 };
 
 /*
- * States 0x54..0x5A (base id 0x53, no case in StateMachine_CreateState; constructor HSprite_GiveScreenInit, vtable data_0217895c = {D1 HSprite_GiveScreenDestroy,
+ * States 0x54..0x5A (base id 0x53, no case in StateMachine_CreateState; constructor HSprite_GiveScreenInit, vtable s_HSprite_GiveScreenInit_0 = {D1 HSprite_GiveScreenDestroy,
  * D0 HSprite_GiveScreenDelete, HSprite_GiveScreenUpdate, base TalkScreenMain_Draw, HSprite_GiveScreenDrawMain, HSprite_GiveScreenLoad,
  * HSprite_GiveScreenPostVBlank, State defaults}); derived from the screen base with ctor TalkScreenMain_Construct
  * (TalkScreenState: screen at 0x1F00). Only the fields used by the decompiled functions are named.

@@ -6,21 +6,21 @@
 
 extern "C" {
 
-extern char data_02175050[];
-extern char data_0217506c[];
-extern char data_02175088[];
-extern char data_021750a4[];
-extern char data_021750c0[];
-extern char data_021750dc[];
-extern char data_021750f8[];
-extern char data_02175114[];
-extern char data_02175130[];
-extern char data_0217514c[];
-extern char data_02175168[];
-extern char data_02175184[];
-extern char data_021751a0[];
-extern char data_021751bc[];
-extern char data_021751d8[];
+extern char s_Txt_ReadingList_RebuildPage_FR[];
+extern char s_Txt_ReadingList_RebuildPage_DE[];
+extern char s_Txt_ReadingList_RebuildPage_IT[];
+extern char s_Txt_ReadingList_RebuildPage_ES[];
+extern char s_Txt_ReadingList_RebuildPage_EN[];
+extern char s_Txt_ReadingList_RebuildPage_1_FR[];
+extern char s_Txt_ReadingList_RebuildPage_1_DE[];
+extern char s_Txt_ReadingList_RebuildPage_1_IT[];
+extern char s_Txt_ReadingList_RebuildPage_1_ES[];
+extern char s_Txt_ReadingList_RebuildPage_1_EN[];
+extern char s_Txt_ReadingList_RebuildPage_2_FR[];
+extern char s_Txt_ReadingList_RebuildPage_2_DE[];
+extern char s_Txt_ReadingList_RebuildPage_2_IT[];
+extern char s_Txt_ReadingList_RebuildPage_2_ES[];
+extern char s_Txt_ReadingList_RebuildPage_2_EN[];
 extern u32 g_VramFreeOffset;
 extern TextStyle g_TextStyle;
 extern TextStyle g_TextStyle2;
@@ -87,67 +87,67 @@ void ReadingList_RebuildPage(ReadingList *self) {
     switch (self->id) {
     case 0x6e:
         if (g_GameData->language == 2) {
-            title = data_02175050;
+            title = s_Txt_ReadingList_RebuildPage_FR;
             break;
         }
         if (g_GameData->language == 3) {
-            title = data_0217506c;
+            title = s_Txt_ReadingList_RebuildPage_DE;
             break;
         }
         if (g_GameData->language == 4) {
-            title = data_02175088;
+            title = s_Txt_ReadingList_RebuildPage_IT;
             break;
         }
         if (g_GameData->language == 5) {
-            title = data_021750a4;
+            title = s_Txt_ReadingList_RebuildPage_ES;
             break;
         }
         if (g_GameData->language == 1) {
-            title = data_021750c0;
+            title = s_Txt_ReadingList_RebuildPage_EN;
             break;
         }
     case 0x6f:
     case 0x72:
         if (g_GameData->language == 2) {
-            title = data_021750dc;
+            title = s_Txt_ReadingList_RebuildPage_1_FR;
             break;
         }
         if (g_GameData->language == 3) {
-            title = data_021750f8;
+            title = s_Txt_ReadingList_RebuildPage_1_DE;
             break;
         }
         if (g_GameData->language == 4) {
-            title = data_02175114;
+            title = s_Txt_ReadingList_RebuildPage_1_IT;
             break;
         }
         if (g_GameData->language == 5) {
-            title = data_02175130;
+            title = s_Txt_ReadingList_RebuildPage_1_ES;
             break;
         }
         if (g_GameData->language == 1) {
-            title = data_0217514c;
+            title = s_Txt_ReadingList_RebuildPage_1_EN;
             break;
         }
     case 0x70:
     case 0x73:
         if (g_GameData->language == 2) {
-            title = data_02175168;
+            title = s_Txt_ReadingList_RebuildPage_2_FR;
             break;
         }
         if (g_GameData->language == 3) {
-            title = data_02175184;
+            title = s_Txt_ReadingList_RebuildPage_2_DE;
             break;
         }
         if (g_GameData->language == 4) {
-            title = data_021751a0;
+            title = s_Txt_ReadingList_RebuildPage_2_IT;
             break;
         }
         if (g_GameData->language == 5) {
-            title = data_021751bc;
+            title = s_Txt_ReadingList_RebuildPage_2_ES;
             break;
         }
         if (g_GameData->language == 1) {
-            title = data_021751d8;
+            title = s_Txt_ReadingList_RebuildPage_2_EN;
             break;
         }
     }

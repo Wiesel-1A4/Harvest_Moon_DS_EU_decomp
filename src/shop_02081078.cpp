@@ -2,7 +2,7 @@
 
 #include "game/ShopState.h"
 
-/* State 0x49 (vtable data_021884a0): meals (Stamina_Add / Fatigue_Add effects). */
+/* State 0x49 (vtable vtbl_Shop49): meals (Stamina_Add / Fatigue_Add effects). */
 struct Shop49 : TalkScreenState {
     u8 started;             /* 0x2510: first update done */
     u8 active;              /* 0x2511: set by every update until leaving */
@@ -28,10 +28,10 @@ SHOP_ASSERT_OFFSET(Shop49, icons, 0x2628);
 SHOP_ASSERT_OFFSET(Shop49, window, 0x267C);
 SHOP_ASSERT_OFFSET(Shop49, nextState, 0x2C84);
 
-/* Static data of this TU (.rodata at data_02150d30): the goods table at +0xF4. */
+/* Static data of this TU (.rodata at s_Shop49_Construct_0): the goods table at +0xF4. */
 struct Shop49Data {
     u8 unk0[0xF4];
-    ShopEntry items[1];  /* 0xF4 (data_02150e24) */
+    ShopEntry items[1];  /* 0xF4 (s_Goods_Thomas) */
 };
 
 extern "C" {
@@ -39,15 +39,15 @@ extern char data_021c0ccc[];
 extern char data_021c0cd0[];
 extern char data_021c0cd8[];
 
-extern const Shop49Data data_02150d30;   /* .rodata of this TU */
-extern const ShopEntry data_02150e24[];  /* = data_02150d30.items */
+extern const Shop49Data s_Shop49_Construct_0;   /* .rodata of this TU */
+extern const ShopEntry s_Goods_Thomas[];  /* = s_Shop49_Construct_0.items */
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
 extern char vtbl_ArrayU8_92[];
-extern char data_021884a0[];        /* vtable */
-extern const char data_021885e8[];  /* "%10dG" */
-extern const char data_021885f0[];  /* "%6dG" */
-extern ShopEntry data_021c0cc8[];   /* the entries shown (.bss) */
+extern char vtbl_Shop49[];        /* vtable */
+extern const char s_Txt_Shop49_Construct_0[];  /* "%10dG" */
+extern const char s_Txt_Shop49_Construct_1[];  /* "%6dG" */
+extern ShopEntry g_Shop49EntriesShown[];   /* the entries shown (.bss) */
 void TextWindow_Update(TextWindow *self, int a1);
 void Shop49_Buy(Shop49 *self, ShopScene *scene, const ShopEntry *e);
 void Fatigue_Add(int amount);
@@ -385,7 +385,7 @@ asm void Shop49_Construct(void) {
     dcd 0xe5c12512  // strb r2, [r1, #0x512]
     dcd 0xe28dd038  // add sp, sp, #0x38
     dcd 0xe8bd8ff8  // pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd data_021884a0
+    dcd vtbl_Shop49
     dcd _ZTV11UiTouchBase+0x8
     dcd _ZTV12UiButtonBase+0x8
     dcd _ZTV12UiButtonBase+0x24
@@ -397,14 +397,14 @@ asm void Shop49_Construct(void) {
     dcd 0x04000008  // streq r0, [r0], #-8
     dcd g_VramFreeOffset
     dcd g_GameData
-    dcd data_021885e8
-    dcd data_02150d30
-    dcd data_02150e24
-    dcd data_021885f0
-    dcd data_021c0cc8
+    dcd s_Txt_Shop49_Construct_0
+    dcd s_Shop49_Construct_0
+    dcd s_Goods_Thomas
+    dcd s_Txt_Shop49_Construct_1
+    dcd g_Shop49EntriesShown
 }
 
-#if 0  /* [SH, SH2] real-class draft, 99.7 %: only the loop test multiply differs (ROM mul, here smulbb; unsolved.md "Shop constructors"). Needs data_02150d30 / data_02150e24 declared non-const; rename to _ZN11ShopState49C1EP12StateMachinei */
+#if 0  /* [SH, SH2] real-class draft, 99.7 %: only the loop test multiply differs (ROM mul, here smulbb; unsolved.md "Shop constructors"). Needs s_Shop49_Construct_0 / s_Goods_Thomas declared non-const; rename to _ZN11ShopState49C1EP12StateMachinei */
 }  // extern "C"
 struct TalkArg49 : TalkArg {
     TalkArg49() {
@@ -419,7 +419,7 @@ struct ShopBase49 {
 
     ShopBase49(StateMachine *owner, const TalkArg &arg) {
         TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x49, (TalkArg *)&arg, 3);
-        vtable = data_021884a0;
+        vtable = vtbl_Shop49;
     }
 };
 
@@ -521,7 +521,7 @@ ShopState49::ShopState49(StateMachine *owner, int next) : ShopBase49(owner, Talk
     TextRenderer_SetArea0Chr(&self->text, chr);
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_Print(&self->text, &self->screen, 0x12, 1, data_021885e8, g_GameData->money);
+        TextRenderer_Print(&self->text, &self->screen, 0x12, 1, s_Txt_Shop49_Construct_0, g_GameData->money);
     }
     TextRenderer_SetArea1Chr(&self->text, chr);
     TextRenderer_UseArea1(&self->text);
@@ -529,11 +529,11 @@ ShopState49::ShopState49(StateMachine *owner, int next) : ShopBase49(owner, Talk
     u8 i = 0;
     u8 icon = 0;
     u8 n = 0;
-    if (data_02150d30.items[0].text != -1) {
+    if (s_Shop49_Construct_0.items[0].text != -1) {
         do {
-            if (data_02150e24[i].icon.id != -1) {
-                TextRenderer_Print(&self->text, &self->window, 0x16, y, data_021885f0, data_02150e24[i].price);
-                Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], data_02150e24[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
+            if (s_Goods_Thomas[i].icon.id != -1) {
+                TextRenderer_Print(&self->text, &self->window, 0x16, y, s_Txt_Shop49_Construct_1, s_Goods_Thomas[i].price);
+                Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], s_Goods_Thomas[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
                 self->icons[icon].pos.x = 0x2000;
                 self->icons[icon].pos.y = (y * 8 + 8) << 8;
                 self->icons[icon].pos.unkC = 3;
@@ -541,11 +541,11 @@ ShopState49::ShopState49(StateMachine *owner, int next) : ShopBase49(owner, Talk
                 TextWindow_AddItem(&self->window, (IconSpriteView *)&icons.icons[icon]);
                 icon++;
             }
-            data_021c0cc8[n] = data_02150e24[i];
+            g_Shop49EntriesShown[n] = s_Goods_Thomas[i];
             n++;
             y += 2;
             i++;
-        } while (data_02150e24[i].text != -1);
+        } while (s_Goods_Thomas[i].text != -1);
     }
     TextWindow_SetRows(&self->window, n * 2);
     ListCursor_Init(&self->stock.cursor, &self->cursor, 2, 5, n);
@@ -582,7 +582,7 @@ static inline void Shop49_Destroy(Shop49 *self) {
 static inline void Shop49_DrawMoney(Shop49 *self) {
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_PrintAt(&self->text, g_VramFreeOffset >> 5, &self->screen, 0x12, 1, data_021885e8,
+        TextRenderer_PrintAt(&self->text, g_VramFreeOffset >> 5, &self->screen, 0x12, 1, s_Txt_Shop49_Construct_0,
                       g_GameData->money);
     }
     TextRenderer_UseArea1(&self->text);
@@ -630,11 +630,11 @@ int Shop49_Update(Shop49 *self, ShopScene *scene) {
     idx = ListCursor_Update(&self->stock.cursor, &self->window, 1);
     if (self->stock.cursor.unk18 == 0) {
         self->stock.cursor.unk18 = 1;
-        int item = data_021c0cc8[idx].icon.id;
+        int item = g_Shop49EntriesShown[idx].icon.id;
         if (item != -1) {
             Item it;
             it.id = item;
-            it.variant = data_021c0cc8[idx].icon.variant;
+            it.variant = g_Shop49EntriesShown[idx].icon.variant;
             it.unk3 = 1;
             if (_Z12Item_GetNamePK4ItemPc(&it, &self->buf.At(0))) {
                 StateMachine_Post(self->owner, 8, (u32)&self->buf.At(0), 0, 0, 0);
@@ -649,11 +649,11 @@ int Shop49_Update(Shop49 *self, ShopScene *scene) {
         return 1;
     }
     if (sel != -1) {
-        if (!Shop_CanAfford(&self->stock, data_021c0cc8[sel].price)) {
+        if (!Shop_CanAfford(&self->stock, g_Shop49EntriesShown[sel].price)) {
             Shop_RunScript(scene, 0x40e);
             self->stock.cursor.selected = -1;
         } else {
-            Shop49_Buy(self, scene, &data_021c0cc8[sel]);
+            Shop49_Buy(self, scene, &g_Shop49EntriesShown[sel]);
             Shop49_DrawMoney(self);
             self->stock.cursor.selected = -1;
         }

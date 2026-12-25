@@ -8,7 +8,7 @@
 extern "C" {
 
 extern const char *const tbl_ScriptFileByLang[];  /* script/Script{E,F,G,I,S,US}.bin by language - 1 */
-extern char data_0218caec[];               /* ScriptRunner vtable */
+extern char vtbl_ScriptRunner[];               /* ScriptRunner vtable */
 extern GameData *g_GameData;
 void *_Znwm(u32 size);
 void _ZdlPv(void *p);
@@ -20,7 +20,7 @@ void GX_SetBankForLCDC(int banks);
 // 0x02127d7c
 ScriptRunner *ScriptRunner_Construct(ScriptRunner *self) {
     ScriptVM_Construct(self);
-    *(void **)self = data_0218caec;
+    *(void **)self = vtbl_ScriptRunner;
     self->waitCount = 0;
     self->waitFrames = -1;
     self->language = 0;
@@ -93,37 +93,37 @@ void _ZN8ScriptVM3RunEv(void);
 void _ZN12ScriptRunner10CallNativeEi(void);
 void _ZN12ScriptRunner6OnLoadEv(void);
 void _ZN12ScriptRunner8OnUpdateEv(void);
-extern char data_0218cb04[];
-extern char data_0218cb18[];
-extern char data_0218cb2c[];
-extern char data_0218cb40[];
-extern char data_0218cb54[];
-extern char data_0218cb68[];
+extern char s_Path_ScriptRunner_BaseDtor_0[];
+extern char s_Path_ScriptRunner_BaseDtor_1[];
+extern char s_Path_ScriptRunner_BaseDtor_2[];
+extern char s_Path_ScriptRunner_BaseDtor_3[];
+extern char s_Path_ScriptRunner_BaseDtor_4[];
+extern char s_Path_ScriptRunner_BaseDtor_5[];
 #pragma explicit_zero_data on
-u32 data_0218ca10[] = {
+u32 s_ScriptRunner_CallNative_1[] = {
     0xffff0000, 0x00000002,
 };
-u32 data_0218ca18[] = {
+u32 s_IsFarmAnimal_2[] = {
     0x00000052, 0x00000000,
 };
-u32 data_0218ca20[] = {
+u32 s_IsVillager_2[] = {
     0x00000033,
 };
-u32 data_0218ca24[] = {
+u32 s_IsStatusEntity_2[] = {
     0x00000053,
 };
-u32 data_0218ca28[] = {
+u32 s_IsVillager_3[] = {
     0x00000001, 0x00000053, 0x000000a6,
 };
-u32 data_0218ca34[] = {
+u32 s_IsFarmAnimal_3[] = {
     0x00000037,
 };
-u32 data_0218ca38[] = {
+u32 s_IsStatusEntity_3[] = {
     0x000000ae, 0x00000004,
 };
 void *tbl_ScriptFileByLang[] = {
-    (void *)data_0218cb04, (void *)data_0218cb18, (void *)data_0218cb2c,
-    (void *)data_0218cb40, (void *)data_0218cb54, (void *)data_0218cb68,
+    (void *)s_Path_ScriptRunner_BaseDtor_0, (void *)s_Path_ScriptRunner_BaseDtor_1, (void *)s_Path_ScriptRunner_BaseDtor_2,
+    (void *)s_Path_ScriptRunner_BaseDtor_3, (void *)s_Path_ScriptRunner_BaseDtor_4, (void *)s_Path_ScriptRunner_BaseDtor_5,
     NULL, NULL, NULL,
     (void *)HeapArrayChar_Dtor, (void *)HeapArrayChar_DeletingDtor, (void *)HeapArrayChar_Begin,
     (void *)HeapArrayChar_BeginConst, (void *)HeapArrayChar_End, (void *)HeapArrayChar_EndConst,
@@ -138,16 +138,16 @@ void *tbl_ScriptFileByLang[] = {
     NULL, NULL, NULL,
     NULL,
 };
-void *data_0218caec[] = {
+void *vtbl_ScriptRunner[] = {
     (void *)ScriptRunner_Dtor, (void *)ScriptRunner_DeletingDtor, (void *)_ZN8ScriptVM3RunEv,
     (void *)_ZN12ScriptRunner10CallNativeEi, (void *)_ZN12ScriptRunner6OnLoadEv, (void *)_ZN12ScriptRunner8OnUpdateEv,
 };
-char data_0218cb04[] = "script/ScriptE.bin";
-char data_0218cb18[] = "script/ScriptF.bin";
-char data_0218cb2c[] = "script/ScriptG.bin";
-char data_0218cb40[] = "script/ScriptI.bin";
-char data_0218cb54[] = "script/ScriptS.bin";
-char data_0218cb68[] = "script/ScriptUS.bin";
+char s_Path_ScriptRunner_BaseDtor_0[] = "script/ScriptE.bin";
+char s_Path_ScriptRunner_BaseDtor_1[] = "script/ScriptF.bin";
+char s_Path_ScriptRunner_BaseDtor_2[] = "script/ScriptG.bin";
+char s_Path_ScriptRunner_BaseDtor_3[] = "script/ScriptI.bin";
+char s_Path_ScriptRunner_BaseDtor_4[] = "script/ScriptS.bin";
+char s_Path_ScriptRunner_BaseDtor_5[] = "script/ScriptUS.bin";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

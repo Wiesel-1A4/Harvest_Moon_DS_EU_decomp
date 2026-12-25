@@ -7,7 +7,7 @@ extern "C" {
 
 extern GameData *g_GameData;
 extern MineGrid g_MineGrid;
-extern u32 data_022bc08c[];  /* tiles already taken (g_MineGrid.count entries) */
+extern u32 g_MineGrid_PickFreeTile_0[];  /* tiles already taken (g_MineGrid.count entries) */
 int Rand_UpTo(int n);
 
 /*
@@ -31,7 +31,7 @@ void MineGrid_PickFreeTile(int *x, int *y, BOOL any) {
     for (;;) {
         BOOL ok = TRUE;
         for (s8 i = 0; i < count; i++) {
-            if (pos == data_022bc08c[i]) {
+            if (pos == g_MineGrid_PickFreeTile_0[i]) {
                 ok = FALSE;
                 break;
             }
@@ -42,7 +42,7 @@ void MineGrid_PickFreeTile(int *x, int *y, BOOL any) {
                 *x = (pos % w + 1) * 0x1000 + 0x800;
                 *y = (pos / w + 4) * 0x1000 + 0x800;
                 if (px + 0x3000 < *x || px - 0x3000 > *x || py + 0x3000 < *y || py - 0x3000 > *y) {
-                    data_022bc08c[count] = pos;
+                    g_MineGrid_PickFreeTile_0[count] = pos;
                     g_MineGrid.count++;
                     return;
                 }

@@ -8,28 +8,28 @@
 extern "C" {
 
 extern char vtbl_HeapArrayU8[];
-extern const char *data_0218aa9c;  /* "/font/font.bin" */
-extern const int data_0218aaa0;
-extern const int data_0218aaa4;
-extern const int data_0218aaa8;
-extern const int data_0218aaac;
-extern const int data_0218aab0;
-extern const int data_0218aab4;
-extern const int data_0218aab8;
-extern const int data_0218aabc;
-extern const int data_0218aac0;
-extern const int data_0218aac4;
-extern const int data_0218aac8;
-extern const int data_0218aacc;
-extern const int data_0218aad0;
-extern const int data_0218aad4;
-extern const int data_0218aad8;
-extern const int data_0218aadc;
-extern char data_0218aae8[];
-extern char data_0218aaf8[];
-extern char data_0218ab08[];
-extern char data_0218aba0[];
-extern char data_0218ad6c[];
+extern const char *s_Font_Init_0;  /* "/font/font.bin" */
+extern const int s_Font_DrawGlyph8_0;
+extern const int s_Font_DrawGlyph8_1;
+extern const int s_Font_DrawGlyph8_2;
+extern const int s_Font_DrawGlyph8_3;
+extern const int s_Font_DrawGlyph8_4;
+extern const int s_Font_DrawGlyph8_5;
+extern const int s_Font_DrawGlyph8_6;
+extern const int s_Font_DrawGlyph8_7;
+extern const int s_Font_DrawGlyph16_0;
+extern const int s_Font_DrawGlyph16_1;
+extern const int s_Font_DrawGlyph16_2;
+extern const int s_Font_DrawGlyph16_3;
+extern const int s_Font_DrawGlyph16_4;
+extern const int s_Font_DrawGlyph16_5;
+extern const int s_Font_DrawGlyph16_6;
+extern const int s_Font_DrawGlyph16_7;
+extern char vtbl_Font[];
+extern char vtbl_CodeMap[];
+extern char vtbl_FontManager[];
+extern char vtbl_FontManagerBase[];
+extern char vtbl_MemArchive[];
 void Base_EmptyDtor(void *self);  /* IArray<u8> base destructor (empty) */
 BOOL InRange_U16(const u16 *v, const u16 *min, const u16 *max);
 const int &Font_MaxRef8(const int &a, const int &b);
@@ -87,7 +87,7 @@ static inline void Font_FreeArray(HeapArray<u8> *a) {
     }
 }
 
-/* MemArchive D1 (the inline copy emitted here; MemArchive's vtable data_0218ad6c points to it) */
+/* MemArchive D1 (the inline copy emitted here; MemArchive's vtable vtbl_MemArchive points to it) */
 // 0x020be0c4
 MemArchive *MemArchive_Dtor(MemArchive *self) {
     Font_FreeArray(&self->data);
@@ -96,7 +96,7 @@ MemArchive *MemArchive_Dtor(MemArchive *self) {
 }
 
 static inline void Font_InitArchive(MemArchive *a, const char *path) {
-    *(void **)a = data_0218ad6c;
+    *(void **)a = vtbl_MemArchive;
     *(void **)&a->data = vtbl_HeapArrayU8;
     a->data.count = 0;
     a->data.data = NULL;
@@ -104,7 +104,7 @@ static inline void Font_InitArchive(MemArchive *a, const char *path) {
 }
 
 static inline void Font_InitCodeMap(CodeMap *m, const void *data) {
-    m->vtable = data_0218aaf8;
+    m->vtable = vtbl_CodeMap;
     m->header = NULL;
     m->ranges = NULL;
     m->table = NULL;
@@ -116,8 +116,8 @@ static inline void Font_InitCodeMap(CodeMap *m, const void *data) {
 /* Font constructor (the language is not used) */
 // 0x020be110
 Font *Font_Init(Font *self, int language) {
-    self->vtable = data_0218aae8;
-    Font_InitArchive(&self->file, data_0218aa9c);
+    self->vtable = vtbl_Font;
+    Font_InitArchive(&self->file, s_Font_Init_0);
     Font_InitCodeMap(&self->map8, MemArchive_GetData(&self->file, 0));
     Font_InitCodeMap(&self->map16, MemArchive_GetData(&self->file, 1));
     return self;
@@ -127,7 +127,7 @@ Font *Font_Init(Font *self, int language) {
 // 0x020be1f8
 FontManager *FontManager_Init(FontManager *self, int language) {
     FontManagerBase_Construct(self);
-    self->vtable = data_0218ab08;
+    self->vtable = vtbl_FontManager;
     self->font = NULL;
     Font *font = (Font *)operator new(sizeof(Font));
     if (font != NULL) {
@@ -140,7 +140,7 @@ FontManager *FontManager_Init(FontManager *self, int language) {
 /* FontManager D1 */
 // 0x020be240
 FontManager *FontManager_Dtor(FontManager *self) {
-    self->vtable = data_0218ab08;
+    self->vtable = vtbl_FontManager;
     delete (FontBase *)self->font;
     FontManagerBase_BaseDtor(self);
     return self;
@@ -149,7 +149,7 @@ FontManager *FontManager_Dtor(FontManager *self) {
 /* FontManager D0 */
 // 0x020be27c
 FontManager *FontManager_DeletingDtor(FontManager *self) {
-    self->vtable = data_0218ab08;
+    self->vtable = vtbl_FontManager;
     delete (FontBase *)self->font;
     FontManagerBase_BaseDtor(self);
     operator delete(self);
@@ -245,23 +245,23 @@ void Font_DrawGlyph8(u32 *tiles, const u8 *bits, const TextStyleColors *colors) 
             switch (Font_MaxRef8(b & (u8)(1 << x) ? 3 : 0, level[row][x])) {
             case 3:
                 *tiles |= (colors->w0 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], data_0218aaa0);
-                lv[below] = Font_MaxRef8(lv[below], data_0218aaa4);
+                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_0);
+                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_1);
                 break;
             case 2:
                 *tiles |= (colors->w2 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], data_0218aaa8);
-                lv[below] = Font_MaxRef8(lv[below], data_0218aaac);
+                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_2);
+                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_3);
                 break;
             case 1:
                 *tiles |= (colors->w3 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], data_0218aab0);
-                lv[below] = Font_MaxRef8(lv[below], data_0218aab4);
+                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_4);
+                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_5);
                 break;
             default:
                 *tiles |= (colors->w1 & 0xf) << shift;
-                lv[right] = Font_MaxRef8(lv[right], data_0218aab8);
-                lv[below] = Font_MaxRef8(lv[below], data_0218aabc);
+                lv[right] = Font_MaxRef8(lv[right], s_Font_DrawGlyph8_6);
+                lv[below] = Font_MaxRef8(lv[below], s_Font_DrawGlyph8_7);
                 break;
             }
             shift += 4;
@@ -310,23 +310,23 @@ void Font_DrawGlyph16(u32 *tiles, const u8 *bits, const TextStyleColors *colors)
             switch (Font_MaxRef16(b & (u8)(1 << i) ? 3 : 0, level[row][x])) {
             case 3:
                 *tiles |= (colors->w0 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], data_0218aac0);
-                lv[below] = Font_MaxRef16(lv[below], data_0218aac4);
+                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_0);
+                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_1);
                 break;
             case 2:
                 *tiles |= (colors->w2 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], data_0218aac8);
-                lv[below] = Font_MaxRef16(lv[below], data_0218aacc);
+                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_2);
+                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_3);
                 break;
             case 1:
                 *tiles |= (colors->w3 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], data_0218aad0);
-                lv[below] = Font_MaxRef16(lv[below], data_0218aad4);
+                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_4);
+                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_5);
                 break;
             default:
                 *tiles |= (colors->w1 & 0xf) << shift;
-                lv[right] = Font_MaxRef16(lv[right], data_0218aad8);
-                lv[below] = Font_MaxRef16(lv[below], data_0218aadc);
+                lv[right] = Font_MaxRef16(lv[right], s_Font_DrawGlyph16_6);
+                lv[below] = Font_MaxRef16(lv[below], s_Font_DrawGlyph16_7);
                 break;
             }
             x++;
@@ -345,7 +345,7 @@ const int &Font_MaxRef16(const int &a, const int &b) {
 /* FontManager base: constructor (registers the instance) */
 // 0x020be9c0
 FontManager *FontManagerBase_Construct(FontManager *self) {
-    self->vtable = data_0218aba0;
+    self->vtable = vtbl_FontManagerBase;
     g_FontManager = self;
     return self;
 }
@@ -428,69 +428,69 @@ void Vt0218ab78_Dtor(void);
 void Vt0218ab78_DeletingDtor(void);
 void FontManagerBase_Dtor(void);
 void FontManagerBase_DeletingDtor(void);
-extern char data_0218aa8c[];
+extern char s_Path_FontManagerBase_DeletingDtor_0[];
 #pragma explicit_zero_data on
-char data_0218aa8c[] = "/font/font.bin";
-void *data_0218aa9c[] = {
-    (void *)data_0218aa8c,
+char s_Path_FontManagerBase_DeletingDtor_0[] = "/font/font.bin";
+void *s_Font_Init_0[] = {
+    (void *)s_Path_FontManagerBase_DeletingDtor_0,
 };
-u32 data_0218aaa0[] = {
+u32 s_Font_DrawGlyph8_0[] = {
     0x00000002,
 };
-u32 data_0218aaa4[] = {
+u32 s_Font_DrawGlyph8_1[] = {
     0x00000002,
 };
-u32 data_0218aaa8[] = {
+u32 s_Font_DrawGlyph8_2[] = {
     0x00000001,
 };
-u32 data_0218aaac[] = {
+u32 s_Font_DrawGlyph8_3[] = {
     0x00000001,
 };
-u32 data_0218aab0[] = {
+u32 s_Font_DrawGlyph8_4[] = {
     0x00000000,
 };
-u32 data_0218aab4[] = {
+u32 s_Font_DrawGlyph8_5[] = {
     0x00000000,
 };
-u32 data_0218aab8[] = {
+u32 s_Font_DrawGlyph8_6[] = {
     0x00000000,
 };
-u32 data_0218aabc[] = {
+u32 s_Font_DrawGlyph8_7[] = {
     0x00000000,
 };
-u32 data_0218aac0[] = {
+u32 s_Font_DrawGlyph16_0[] = {
     0x00000002,
 };
-u32 data_0218aac4[] = {
+u32 s_Font_DrawGlyph16_1[] = {
     0x00000002,
 };
-u32 data_0218aac8[] = {
+u32 s_Font_DrawGlyph16_2[] = {
     0x00000001,
 };
-u32 data_0218aacc[] = {
+u32 s_Font_DrawGlyph16_3[] = {
     0x00000001,
 };
-u32 data_0218aad0[] = {
+u32 s_Font_DrawGlyph16_4[] = {
     0x00000000,
 };
-u32 data_0218aad4[] = {
+u32 s_Font_DrawGlyph16_5[] = {
     0x00000000,
 };
-u32 data_0218aad8[] = {
+u32 s_Font_DrawGlyph16_6[] = {
     0x00000000,
 };
-u32 data_0218aadc[] = {
+u32 s_Font_DrawGlyph16_7[] = {
     0x00000000, 0x00000000, 0x00000000,
 };
-void *data_0218aae8[] = {
+void *vtbl_Font[] = {
     (void *)Font_Dtor, (void *)Font_DeletingDtor, NULL,
     NULL,
 };
-void *data_0218aaf8[] = {
+void *vtbl_CodeMap[] = {
     (void *)CodeMap_Dtor, (void *)CodeMap_DeletingDtor, NULL,
     NULL,
 };
-void *data_0218ab08[] = {
+void *vtbl_FontManager[] = {
     (void *)FontManager_Dtor, (void *)FontManager_DeletingDtor, NULL,
     NULL, (void *)HeapArrayU8_Dtor, (void *)HeapArrayU8_DeletingDtor,
     (void *)HeapArrayU8_Begin, (void *)HeapArrayU8_BeginConst, (void *)HeapArrayU8_End,
@@ -505,7 +505,7 @@ void *data_0218ab08[] = {
     NULL, NULL, NULL,
     NULL, NULL,
 };
-void *data_0218aba0[] = {
+void *vtbl_FontManagerBase[] = {
     (void *)FontManagerBase_Dtor, (void *)FontManagerBase_DeletingDtor,
 };
 u32 g_FontManager[1];

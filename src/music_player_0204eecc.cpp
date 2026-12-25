@@ -1,7 +1,7 @@
 #include "game/UiScreen.h"
 
 extern "C" {
-extern const u8 data_0214d150[];  /* per item, passed to MusicPlayer_PlayBgm */
+extern const u8 s_MusicPlayer_SelectSong_0[];  /* per item, passed to MusicPlayer_PlayBgm */
 
 void MusicPlayer_HighlightRow(MusicPlayer *self, int index);
 void MusicPlayer_PlayBgm(MusicPlayer *self, int bgm);
@@ -20,7 +20,7 @@ void MusicPlayer_SelectSong(MusicPlayer *self, int index) {
     }
     MusicPlayer_HighlightRow(self, index);
     StateMachine_Post(self->owner, 8, (u32)ConsMsg_Get(&self->text2DB8, index + 0x1c), 0, 0, 0);
-    MusicPlayer_PlayBgm(self, data_0214d150[index]);
+    MusicPlayer_PlayBgm(self, s_MusicPlayer_SelectSong_0[index]);
 }
 
 // 0x0204ef8c
@@ -59,7 +59,7 @@ void MusicPlayer_PlayBgm(MusicPlayer *self, int bgm) {
 }  // extern "C"
 
 /* .rodata of the TU, defined after the functions (an initialiser seen before a use is folded). */
-extern "C" const u8 data_0214d150[] = {
+extern "C" const u8 s_MusicPlayer_SelectSong_0[] = {
     0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f,
     0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x2e, 0x2f, 0x26, 0x27, 0x28, 0x29,
     0x30, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,

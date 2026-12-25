@@ -18,12 +18,12 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217d148[];  /* defined at the end of the file */
+extern void *s_BalanceSheetMenu_Construct_0[];  /* defined at the end of the file */
 
 // 0x0203bdd4
 TextListMenu *BalanceSheetMenu_Construct(TextListMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, FALSE);
-    self->vtable = data_0217d148;
+    self->vtable = s_BalanceSheetMenu_Construct_0;
     return self;
 }
 
@@ -51,7 +51,7 @@ extern "C" void ListMenuBase_Vfunc3C(void);
 #pragma explicit_zero_data on
 static void *s_unk0217d140[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217d148[] = {
+extern "C" void *s_BalanceSheetMenu_Construct_0[] = {
     (void *)vtfn::BalanceSheetMenu_Dtor, (void *)vtfn::BalanceSheetMenu_DeletingDtor, (void *)vtfn::TextListMenu_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

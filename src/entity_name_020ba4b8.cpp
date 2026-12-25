@@ -10,18 +10,18 @@
 extern "C" {
 
 extern const int s_EntityNameIds[];          /* tbl_EntityNameIds: 236 entity ids */
-extern const char *const data_0218a75c[];  /* per language (1..5) */
-extern const int data_0218a770;
-extern const int data_0218a774;
-extern const char *const data_0218a778[];  /* per language: sprintf formats */
-extern const char *const data_0218a78c[];
-extern const char *const data_0218a7a0[];
-extern const char *const data_0218a7b4[];
-extern const char *const data_0218a7c8[];
-extern const char *const data_0218a7dc[];
-extern const char *const data_0218a7f0[];
-extern const char *const data_0218a804[];
-extern const char *const data_0218a818[];
+extern const char *const s_EmptyCanNames[];  /* per language (1..5) */
+extern const int s_EntityName_GetItemName_0;
+extern const int s_EntityName_GetItemName_1;
+extern const char *const s_PlayerTitle_Format_0[];  /* per language: sprintf formats */
+extern const char *const s_PlayerTitle_Format_1[];
+extern const char *const s_PlayerTitle_Format_2[];
+extern const char *const s_PlayerTitle_FormatLines_0[];
+extern const char *const s_PlayerTitle_FormatLines_1[];
+extern const char *const s_PlayerTitle_FormatLines_2[];
+extern const char *const s_PlayerTitle_FormatLines_3[];
+extern const char *const s_PlayerTitle_FormatLines_4[];
+extern const char *const s_PlayerTitle_FormatLines_5[];
 extern const char data_0218a83c[];         /* "??" */
 extern GameData *g_GameData;
 int PlayerTitle_GetLevel();
@@ -228,12 +228,12 @@ int EntityName_GetItemName(s16 id) {
 
 // 0x020ba8a0
 const char *EntityName_GetFishName(int index) {
-    if (IsInRange(index, data_0218a770, data_0218a774)) {
+    if (IsInRange(index, s_EntityName_GetItemName_0, s_EntityName_GetItemName_1)) {
         ConsMsgObj msg;
         ConsMsg_LoadBlock(&msg, 0, 0xB);
         return ConsMsg_Get(&msg, index + 0xEC);
     }
-    return data_0218a75c[g_GameData->language - 1];
+    return s_EmptyCanNames[g_GameData->language - 1];
 }
 
 }  // extern "C"
@@ -273,7 +273,7 @@ void PlayerTitle_Format(char *buf) {
     case 8:
     case 9:
         lang = g_GameData->language;
-        sprintf(buf, data_0218a78c[lang - 1], ConsMsg_Get(&msg, v + 0x196));
+        sprintf(buf, s_PlayerTitle_Format_1[lang - 1], ConsMsg_Get(&msg, v + 0x196));
         break;
     case 10:
     case 11:
@@ -286,7 +286,7 @@ void PlayerTitle_Format(char *buf) {
     case 18:
     case 19:
         lang = g_GameData->language;
-        sprintf(buf, data_0218a7a0[lang - 1], ConsMsg_Get(&msg, v + 0x196));
+        sprintf(buf, s_PlayerTitle_Format_2[lang - 1], ConsMsg_Get(&msg, v + 0x196));
         break;
     case 20:
     case 21:
@@ -311,7 +311,7 @@ void PlayerTitle_Format(char *buf) {
     case 40:
         lang = g_GameData->language;
         a = ConsMsg_Get(&msg, GameVar86_Get() + 0x126);
-        sprintf(buf, data_0218a778[lang - 1], a, ConsMsg_Get(&msg, v + 0x196));
+        sprintf(buf, s_PlayerTitle_Format_0[lang - 1], a, ConsMsg_Get(&msg, v + 0x196));
         break;
     }
 }
@@ -333,9 +333,9 @@ void PlayerTitle_FormatLines(char *buf1, char *buf2) {
     case 7:
     case 8:
     case 9:
-        sprintf(buf1, data_0218a7dc[g_GameData->language - 1]);
+        sprintf(buf1, s_PlayerTitle_FormatLines_2[g_GameData->language - 1]);
         lang = g_GameData->language;
-        sprintf(buf2, data_0218a7f0[lang - 1], ConsMsg_Get(&msg, v + 0x196));
+        sprintf(buf2, s_PlayerTitle_FormatLines_3[lang - 1], ConsMsg_Get(&msg, v + 0x196));
         break;
     case 10:
     case 11:
@@ -347,9 +347,9 @@ void PlayerTitle_FormatLines(char *buf1, char *buf2) {
     case 17:
     case 18:
     case 19:
-        sprintf(buf1, data_0218a804[g_GameData->language - 1]);
+        sprintf(buf1, s_PlayerTitle_FormatLines_4[g_GameData->language - 1]);
         lang = g_GameData->language;
-        sprintf(buf2, data_0218a818[lang - 1], ConsMsg_Get(&msg, v + 0x196));
+        sprintf(buf2, s_PlayerTitle_FormatLines_5[lang - 1], ConsMsg_Get(&msg, v + 0x196));
         break;
     case 20:
     case 21:
@@ -373,9 +373,9 @@ void PlayerTitle_FormatLines(char *buf1, char *buf2) {
     case 39:
     case 40:
         lang = g_GameData->language;
-        sprintf(buf1, data_0218a7b4[lang - 1], ConsMsg_Get(&msg, GameVar86_Get() + 0x126));
+        sprintf(buf1, s_PlayerTitle_FormatLines_0[lang - 1], ConsMsg_Get(&msg, GameVar86_Get() + 0x126));
         lang = g_GameData->language;
-        sprintf(buf2, data_0218a7c8[lang - 1], ConsMsg_Get(&msg, v + 0x196));
+        sprintf(buf2, s_PlayerTitle_FormatLines_1[lang - 1], ConsMsg_Get(&msg, v + 0x196));
         break;
     }
 }
@@ -390,48 +390,48 @@ namespace dp_def {
 extern "C" {
 void ConsMsg_Dtor(void);
 void ConsMsg_DeletingDtor(void);
-extern char data_0218a84c[];
-extern char data_0218a858[];
-extern char data_0218a864[];
-extern char data_0218a870[];
-extern char data_0218a880[];
-extern char data_0218a88c[];
-extern char data_0218a898[];
-extern char data_0218a8a8[];
-extern char data_0218a8bc[];
-extern char data_0218a8cc[];
-extern char data_0218a8dc[];
-extern char data_0218a8e8[];
-extern char data_0218a8f4[];
-extern char data_0218a900[];
-extern char data_0218a914[];
-extern char data_0218a920[];
-extern char data_0218a930[];
-extern char data_0218a93c[];
-extern char data_0218a948[];
-extern char data_0218a958[];
-extern char data_0218a964[];
-extern char data_0218a974[];
-extern char data_0218a984[];
-extern char data_0218a988[];
-extern char data_0218a990[];
-extern char data_0218a99c[];
-extern char data_0218a9a8[];
-extern char data_0218a9b8[];
-extern char data_0218a9c0[];
-extern char data_0218a9c8[];
-extern char data_0218a9d0[];
-extern char data_0218a9d8[];
-extern char data_0218a9e0[];
-extern char data_0218a9ec[];
-extern char data_0218a9f8[];
-extern char data_0218aa04[];
-extern char data_0218aa10[];
+extern char s_Txt_EmptyCanNames_EN[];
+extern char s_Txt_EmptyCanNames_FR[];
+extern char s_Txt_EmptyCanNames_DE[];
+extern char s_Txt_EmptyCanNames_IT[];
+extern char s_Txt_EmptyCanNames_ES[];
+extern char s_Txt_PlayerTitle_FormatLines_0[];
+extern char s_Txt_PlayerTitle_FormatLines_1[];
+extern char s_Txt_PlayerTitle_FormatLines_2[];
+extern char s_Txt_PlayerTitle_FormatLines_3[];
+extern char s_Txt_PlayerTitle_FormatLines_4[];
+extern char s_Txt_PlayerTitle_FormatLines_5[];
+extern char s_Txt_PlayerTitle_FormatLines_6[];
+extern char s_Txt_PlayerTitle_FormatLines_7[];
+extern char s_Txt_PlayerTitle_FormatLines_8[];
+extern char s_Txt_PlayerTitle_FormatLines_9[];
+extern char s_Txt_PlayerTitle_FormatLines_10[];
+extern char s_Txt_PlayerTitle_FormatLines_11[];
+extern char s_Txt_PlayerTitle_FormatLines_12[];
+extern char s_Txt_PlayerTitle_FormatLines_13[];
+extern char s_Txt_PlayerTitle_FormatLines_14[];
+extern char s_Txt_PlayerTitle_FormatLines_15[];
+extern char s_Txt_PlayerTitle_FormatLines_16[];
+extern char s_Fmt_PlayerTitle_FormatLines_0[];
+extern char s_Txt_PlayerTitle_FormatLines_17[];
+extern char s_Txt_PlayerTitle_FormatLines_18[];
+extern char s_Txt_PlayerTitle_FormatLines_19[];
+extern char s_Txt_PlayerTitle_FormatLines_20[];
+extern char s_Txt_PlayerTitle_FormatLines_21[];
+extern char s_Txt_PlayerTitle_FormatLines_22[];
+extern char s_Txt_PlayerTitle_FormatLines_23[];
+extern char s_Txt_PlayerTitle_FormatLines_24[];
+extern char s_Txt_PlayerTitle_FormatLines_25[];
+extern char s_Txt_PlayerTitle_FormatLines_26[];
+extern char s_Txt_PlayerTitle_FormatLines_27[];
+extern char s_Txt_PlayerTitle_FormatLines_28[];
+extern char s_Txt_PlayerTitle_FormatLines_29[];
+extern char s_Txt_PlayerTitle_FormatLines_30[];
 #pragma explicit_zero_data on
-u32 data_0218a3a0[] = {
+u32 s_time_util_020badb8_4[] = {
     0x00000052,
 };
-u32 data_0218a3a4[] = {
+u32 s_time_util_020badb8_5[] = {
     0x00000037, 0x00000000,
 };
 u32 s_EntityNameIds[] = {
@@ -466,90 +466,90 @@ u32 s_EntityNameIds[] = {
     0x00000116, 0x00000117, 0x00000118, 0x00000119, 0x0000011b, 0x0000011c, 0x0000011d, 0x0000011e,
     0x0000011f, 0x00000120, 0x00000121, 0x00000122,
 };
-void *data_0218a75c[] = {
-    (void *)data_0218a84c, (void *)data_0218a858, (void *)data_0218a864,
-    (void *)data_0218a870, (void *)data_0218a880,
+void *s_EmptyCanNames[] = {
+    (void *)s_Txt_EmptyCanNames_EN, (void *)s_Txt_EmptyCanNames_FR, (void *)s_Txt_EmptyCanNames_DE,
+    (void *)s_Txt_EmptyCanNames_IT, (void *)s_Txt_EmptyCanNames_ES,
 };
-u32 data_0218a770[] = {
+u32 s_EntityName_GetItemName_0[] = {
     0x00000000,
 };
-u32 data_0218a774[] = {
+u32 s_EntityName_GetItemName_1[] = {
     0x00000039,
 };
-void *data_0218a778[] = {
-    (void *)data_0218a88c, (void *)data_0218a898, (void *)data_0218a8a8,
-    (void *)data_0218a8bc, (void *)data_0218a8cc,
+void *s_PlayerTitle_Format_0[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_0, (void *)s_Txt_PlayerTitle_FormatLines_1, (void *)s_Txt_PlayerTitle_FormatLines_2,
+    (void *)s_Txt_PlayerTitle_FormatLines_3, (void *)s_Txt_PlayerTitle_FormatLines_4,
 };
-void *data_0218a78c[] = {
-    (void *)data_0218a8dc, (void *)data_0218a8e8, (void *)data_0218a8f4,
-    (void *)data_0218a900, (void *)data_0218a914,
+void *s_PlayerTitle_Format_1[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_5, (void *)s_Txt_PlayerTitle_FormatLines_6, (void *)s_Txt_PlayerTitle_FormatLines_7,
+    (void *)s_Txt_PlayerTitle_FormatLines_8, (void *)s_Txt_PlayerTitle_FormatLines_9,
 };
-void *data_0218a7a0[] = {
-    (void *)data_0218a920, (void *)data_0218a930, (void *)data_0218a93c,
-    (void *)data_0218a948, (void *)data_0218a958,
+void *s_PlayerTitle_Format_2[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_10, (void *)s_Txt_PlayerTitle_FormatLines_11, (void *)s_Txt_PlayerTitle_FormatLines_12,
+    (void *)s_Txt_PlayerTitle_FormatLines_13, (void *)s_Txt_PlayerTitle_FormatLines_14,
 };
-void *data_0218a7b4[] = {
-    (void *)data_0218a88c, (void *)data_0218a898, (void *)data_0218a964,
-    (void *)data_0218a974, (void *)data_0218a8cc,
+void *s_PlayerTitle_FormatLines_0[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_0, (void *)s_Txt_PlayerTitle_FormatLines_1, (void *)s_Txt_PlayerTitle_FormatLines_15,
+    (void *)s_Txt_PlayerTitle_FormatLines_16, (void *)s_Txt_PlayerTitle_FormatLines_4,
 };
-void *data_0218a7c8[] = {
-    (void *)data_0218a984, (void *)data_0218a984, (void *)data_0218a984,
-    (void *)data_0218a984, (void *)data_0218a984,
+void *s_PlayerTitle_FormatLines_1[] = {
+    (void *)s_Fmt_PlayerTitle_FormatLines_0, (void *)s_Fmt_PlayerTitle_FormatLines_0, (void *)s_Fmt_PlayerTitle_FormatLines_0,
+    (void *)s_Fmt_PlayerTitle_FormatLines_0, (void *)s_Fmt_PlayerTitle_FormatLines_0,
 };
-void *data_0218a7dc[] = {
-    (void *)data_0218a988, (void *)data_0218a990, (void *)data_0218a99c,
-    (void *)data_0218a9a8, (void *)data_0218a9b8,
+void *s_PlayerTitle_FormatLines_2[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_17, (void *)s_Txt_PlayerTitle_FormatLines_18, (void *)s_Txt_PlayerTitle_FormatLines_19,
+    (void *)s_Txt_PlayerTitle_FormatLines_20, (void *)s_Txt_PlayerTitle_FormatLines_21,
 };
-void *data_0218a7f0[] = {
-    (void *)data_0218a9c0, (void *)data_0218a9c8, (void *)data_0218a9c0,
-    (void *)data_0218a9d0, (void *)data_0218a9d8,
+void *s_PlayerTitle_FormatLines_3[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_22, (void *)s_Txt_PlayerTitle_FormatLines_23, (void *)s_Txt_PlayerTitle_FormatLines_22,
+    (void *)s_Txt_PlayerTitle_FormatLines_24, (void *)s_Txt_PlayerTitle_FormatLines_25,
 };
-void *data_0218a804[] = {
-    (void *)data_0218a9e0, (void *)data_0218a9ec, (void *)data_0218a9f8,
-    (void *)data_0218aa04, (void *)data_0218aa10,
+void *s_PlayerTitle_FormatLines_4[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_26, (void *)s_Txt_PlayerTitle_FormatLines_27, (void *)s_Txt_PlayerTitle_FormatLines_28,
+    (void *)s_Txt_PlayerTitle_FormatLines_29, (void *)s_Txt_PlayerTitle_FormatLines_30,
 };
-void *data_0218a818[] = {
-    (void *)data_0218a9c0, (void *)data_0218a9c8, (void *)data_0218a9c0,
-    (void *)data_0218a9d0, (void *)data_0218a9d8, NULL,
+void *s_PlayerTitle_FormatLines_5[] = {
+    (void *)s_Txt_PlayerTitle_FormatLines_22, (void *)s_Txt_PlayerTitle_FormatLines_23, (void *)s_Txt_PlayerTitle_FormatLines_22,
+    (void *)s_Txt_PlayerTitle_FormatLines_24, (void *)s_Txt_PlayerTitle_FormatLines_25, NULL,
     NULL, (void *)ConsMsg_Dtor, (void *)ConsMsg_DeletingDtor,
 };
-char data_0218a84c[] = "Empty Can";
-char data_0218a858[] = "Bo\xc6te vide";
-char data_0218a864[] = "Leere Dose";
-char data_0218a870[] = "Lattina vuota";
-char data_0218a880[] = "Lata vac\xc5" "a";
-char data_0218a88c[] = "%s's Farm";
-char data_0218a898[] = "La ferme %s de";
-char data_0218a8a8[] = "Bauernhof %s von";
-char data_0218a8bc[] = "Fattoria %s di";
-char data_0218a8cc[] = "La granja de %s";
-char data_0218a8dc[] = "Learner Lv";
-char data_0218a8e8[] = "D\xc2" "butant n.";
-char data_0218a8f4[] = "Anf\xbfnger Lv";
-char data_0218a900[] = "Principiante Liv";
-char data_0218a914[] = "Alumno Nv";
-char data_0218a920[] = "Apprentice Lv";
-char data_0218a930[] = "Apprenti n.";
-char data_0218a93c[] = "Lehrling Lv";
-char data_0218a948[] = "Apprendista Liv";
-char data_0218a958[] = "Aprendiz Nv";
-char data_0218a964[] = "Bauernhof%s von";
-char data_0218a974[] = "Fattoria%s di";
-char data_0218a984[] = "%s";
-char data_0218a988[] = "Learner";
-char data_0218a990[] = "D\xc2" "butant";
-char data_0218a99c[] = "Anf\xbfnger";
-char data_0218a9a8[] = "Principiante";
-char data_0218a9b8[] = "Alumno";
-char data_0218a9c0[] = "Lv %s";
-char data_0218a9c8[] = "n. %s";
-char data_0218a9d0[] = "Liv %s";
-char data_0218a9d8[] = "Nv %s";
-char data_0218a9e0[] = "Apprentice";
-char data_0218a9ec[] = "Apprenti";
-char data_0218a9f8[] = "Lehrling";
-char data_0218aa04[] = "Apprendista";
-char data_0218aa10[] = "Aprendiz";
+char s_Txt_EmptyCanNames_EN[] = "Empty Can";
+char s_Txt_EmptyCanNames_FR[] = "Bo\xc6te vide";
+char s_Txt_EmptyCanNames_DE[] = "Leere Dose";
+char s_Txt_EmptyCanNames_IT[] = "Lattina vuota";
+char s_Txt_EmptyCanNames_ES[] = "Lata vac\xc5" "a";
+char s_Txt_PlayerTitle_FormatLines_0[] = "%s's Farm";
+char s_Txt_PlayerTitle_FormatLines_1[] = "La ferme %s de";
+char s_Txt_PlayerTitle_FormatLines_2[] = "Bauernhof %s von";
+char s_Txt_PlayerTitle_FormatLines_3[] = "Fattoria %s di";
+char s_Txt_PlayerTitle_FormatLines_4[] = "La granja de %s";
+char s_Txt_PlayerTitle_FormatLines_5[] = "Learner Lv";
+char s_Txt_PlayerTitle_FormatLines_6[] = "D\xc2" "butant n.";
+char s_Txt_PlayerTitle_FormatLines_7[] = "Anf\xbfnger Lv";
+char s_Txt_PlayerTitle_FormatLines_8[] = "Principiante Liv";
+char s_Txt_PlayerTitle_FormatLines_9[] = "Alumno Nv";
+char s_Txt_PlayerTitle_FormatLines_10[] = "Apprentice Lv";
+char s_Txt_PlayerTitle_FormatLines_11[] = "Apprenti n.";
+char s_Txt_PlayerTitle_FormatLines_12[] = "Lehrling Lv";
+char s_Txt_PlayerTitle_FormatLines_13[] = "Apprendista Liv";
+char s_Txt_PlayerTitle_FormatLines_14[] = "Aprendiz Nv";
+char s_Txt_PlayerTitle_FormatLines_15[] = "Bauernhof%s von";
+char s_Txt_PlayerTitle_FormatLines_16[] = "Fattoria%s di";
+char s_Fmt_PlayerTitle_FormatLines_0[] = "%s";
+char s_Txt_PlayerTitle_FormatLines_17[] = "Learner";
+char s_Txt_PlayerTitle_FormatLines_18[] = "D\xc2" "butant";
+char s_Txt_PlayerTitle_FormatLines_19[] = "Anf\xbfnger";
+char s_Txt_PlayerTitle_FormatLines_20[] = "Principiante";
+char s_Txt_PlayerTitle_FormatLines_21[] = "Alumno";
+char s_Txt_PlayerTitle_FormatLines_22[] = "Lv %s";
+char s_Txt_PlayerTitle_FormatLines_23[] = "n. %s";
+char s_Txt_PlayerTitle_FormatLines_24[] = "Liv %s";
+char s_Txt_PlayerTitle_FormatLines_25[] = "Nv %s";
+char s_Txt_PlayerTitle_FormatLines_26[] = "Apprentice";
+char s_Txt_PlayerTitle_FormatLines_27[] = "Apprenti";
+char s_Txt_PlayerTitle_FormatLines_28[] = "Lehrling";
+char s_Txt_PlayerTitle_FormatLines_29[] = "Apprendista";
+char s_Txt_PlayerTitle_FormatLines_30[] = "Aprendiz";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

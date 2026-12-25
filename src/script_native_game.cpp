@@ -385,7 +385,7 @@ struct H2ByteBuf : H2VtBase {
     }
 };
 /* 0x105: Item table; the declared size (6 items) steers the copy's scheduling. */
-namespace h2v6 { extern "C" const Item data_02157c60[6]; }
+namespace h2v6 { extern "C" const Item s_NsAddItem_0[6]; }
 /* 0x9a, 0x9e: element of the IArray at self+0x36AC (const At, vtable +0x20). */
 struct H2Pair {
     s32 a;
@@ -395,8 +395,8 @@ struct H2Pair {
 struct H2Rec6 {
     u16 h[3];
 };
-extern "C" const s8 data_02157c78[4];
-extern "C" const s8 data_02157c54[];
+extern "C" const s8 s_NsTextS5_9[4];
+extern "C" const s8 s_NsTextS5_6[];
 /* Message object constructed out of line (StateMsg_InitText & co.), destroyed by StateMsg_Dtor. */
 struct MsgBuf {
     u32 w[10];
@@ -542,11 +542,11 @@ struct NsSRef {
     }
 };
 extern "C" BOOL InRange_IntE(const int &v, const int &lo, const int &hi);  /* v in [lo, hi] */
-extern "C" const int data_0218c3f0, data_0218c3e8, data_0218c3ec, data_0218c400, data_0218c3fc, data_0218c3e0;
+extern "C" const int s_IsVillager_1, s_IsVillager_0, s_IsStatusEntity_0, s_IsStatusEntity_1, s_IsFarmAnimal_1, s_IsFarmAnimal_0;
 /* Entity id classes (as in src/scriptvm_021280a0.cpp). */
-static inline BOOL IsVillager(int id) { return InRange_IntE(id, data_0218c3f0, data_0218c3e8); }
-static inline BOOL IsStatusEntity(int id) { return InRange_IntE(id, data_0218c3ec, data_0218c400); }
-static inline BOOL IsFarmAnimal(int id) { return InRange_IntE(id, data_0218c3fc, data_0218c3e0); }
+static inline BOOL IsVillager(int id) { return InRange_IntE(id, s_IsVillager_1, s_IsVillager_0); }
+static inline BOOL IsStatusEntity(int id) { return InRange_IntE(id, s_IsStatusEntity_0, s_IsStatusEntity_1); }
+static inline BOOL IsFarmAnimal(int id) { return InRange_IntE(id, s_IsFarmAnimal_1, s_IsFarmAnimal_0); }
 
 /* Player state argument (0x10 bytes; zeroed word-wise, then filled; copied by PlayerArg10_Copy). */
 struct PlayerArg {
@@ -642,8 +642,8 @@ struct NWindowMode4Data { u32 unk0; u32 unk4; NU32x4 unk8; u32 unk18; };
 #define WindowMode4Data NWindowMode4Data
 #define U32x6 NU32x6
 #define U32x4 NU32x4
-extern "C" const WindowMode3Data data_02157c34, data_02157c14, data_02157bf4, data_02157bd4;
-extern "C" const WindowMode4Data data_02157b7c, data_02157b60;
+extern "C" const WindowMode3Data s_NsTextS5_5, s_NsTextS5_4, s_NsTextS5_3, s_NsTextS5_2;
+extern "C" const WindowMode4Data s_NsTextS5_1, s_NsTextS5_0;
 
 /* Message 9 (menu window, WindowMode3) with n rows and the flag in unk1C. */
 struct MenuRowsMsg {
@@ -767,18 +767,18 @@ void StateMsg_InitWindowMode3(MsgBuf *msg, const char *s1, const char *s2, const
 }
 
 extern "C" {
-extern char data_02157c6c[];
-extern char data_02157c6d[];
+extern char s_NsTextS5_7[];
+extern char s_NsTextS5_8[];
 extern char s_EmptyString[];
-extern char data_0218c3d8[];
-extern char data_0218c654[];
-extern const char *const data_0218c40c[];  /* sold-animal text formats (one per language; one animal) */
-extern const char *const data_0218c420[];  /* the same, several animals */
-extern const char *const data_0218c434[];  /* animal kind names, 3 per language */
-extern char data_0218c624[];               /* Italian format */
+extern char s_NsTextS5_10[];
+extern char s_NsTextS5_12[];
+extern const char *const s_NsTextS5_IT[];  /* sold-animal text formats (one per language; one animal) */
+extern const char *const s_NsTextS5_1_IT[];  /* the same, several animals */
+extern const char *const s_NsTextS5_11[];  /* animal kind names, 3 per language */
+extern char s_Txt_NsTextS5_IT[];               /* Italian format */
 /* name of animal kind k (3 / 5 / other) for language lang: one load per arm in the ROM */
-#define NS_ANAME(k, lang) ((k) != 5 ? ((k) != 3 ? data_0218c434[(lang) * 3 - 3] : data_0218c434[(lang) * 3 - 2]) : data_0218c434[(lang) * 3 - 1])
-extern char data_022b6cc8[];
+#define NS_ANAME(k, lang) ((k) != 5 ? ((k) != 3 ? s_NsTextS5_11[(lang) * 3 - 3] : s_NsTextS5_11[(lang) * 3 - 2]) : s_NsTextS5_11[(lang) * 3 - 1])
+extern char g_MapIcons[];
 extern char g_SpriteGfxCache[];
 extern char g_ObjCharSlotsMain[];
 int Animal_Count(int, int, int);
@@ -919,7 +919,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         }
         SpriteGfxCache_FreeAll((u32)g_SpriteGfxCache);
         ObjCharSlots_Init((u32)g_ObjCharSlotsMain, 0x138, 0x3ff);
-        MapIcons_Init((u32)data_022b6cc8, P(0xc90));
+        MapIcons_Init((u32)g_MapIcons, P(0xc90));
         Player_ReleaseCarriedPet(P(0x5c4));
         Player_LoadItemPalette(P(0x5c4), LD(s16, F(s32, 0x7a0), 0x10), LD(s8, F(s32, 0x7a0), 0x12));
         Player_LoadToolPalette(P(0x5c4));
@@ -944,7 +944,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     case 0x15: {
         SpriteGfxCache_FreeAll((u32)g_SpriteGfxCache);
         ObjCharSlots_Init((u32)g_ObjCharSlotsMain, 0x138, 0x3ff);
-        MapIcons_Init((u32)data_022b6cc8, P(0xc90));
+        MapIcons_Init((u32)g_MapIcons, P(0xc90));
         UiPos_SetShown(P(0x5d4), 1);
         LD(u8, F(void *, 0x7a0), 0x1c) &= ~1;
         LD(u8, F(void *, 0x7a0), 0x1c) &= ~2;
@@ -1260,7 +1260,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         int flag = POP();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, data_02157c34, 2, t1, t2, NULL, NULL, NULL, flag);
+        PostMenuRows(self, s_NsTextS5_5, 2, t1, t2, NULL, NULL, NULL, flag);
         return 1;
     }
     case 0x32: {
@@ -1268,7 +1268,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, data_02157c14, 3, t1, t2, t3, NULL, NULL, flag);
+        PostMenuRows(self, s_NsTextS5_4, 3, t1, t2, t3, NULL, NULL, flag);
         return 1;
     }
     case 0x33: {
@@ -1277,7 +1277,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, data_02157bf4, 4, t1, t2, t3, t4, NULL, flag);
+        PostMenuRows(self, s_NsTextS5_3, 4, t1, t2, t3, t4, NULL, flag);
         return 1;
     }
     case 0x34: {
@@ -1287,7 +1287,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenuRows(self, data_02157bd4, 5, t1, t2, t3, t4, t5, flag);
+        PostMenuRows(self, s_NsTextS5_2, 5, t1, t2, t3, t4, t5, flag);
         return 1;
     }
     case 0x35: {
@@ -1306,7 +1306,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenu4Rows(self, data_02157b7c, 3, t1, t2, t3, NULL, flag);
+        PostMenu4Rows(self, s_NsTextS5_1, 3, t1, t2, t3, NULL, flag);
         return 1;
     }
     case 0x37: {
@@ -1315,7 +1315,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         const char *t3 = POPSTR();
         const char *t2 = POPSTR();
         const char *t1 = POPSTR();
-        PostMenu4Rows(self, data_02157b60, 4, t1, t2, t3, t4, flag);
+        PostMenu4Rows(self, s_NsTextS5_0, 4, t1, t2, t3, t4, flag);
         return 1;
     }
     case 0x38: {
@@ -1409,7 +1409,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         Prowler_LoadGfx(P(0x35f4), self, 1);
         WildAnimalList_Spawn(P(0x35ec), self, 1);
         MineCreatureList_Spawn(P(0x3674));
-        MapIcons_ReloadGfx((u32)data_022b6cc8);
+        MapIcons_ReloadGfx((u32)g_MapIcons);
         Npc_ClearAllDailyFlags();
         HSprite_ExtraClearFlag16All();
         Player_ApplyItemChanges(P(0x5c4));
@@ -1977,14 +1977,14 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         u32 i = 0;
         if ((u32)(recipe - 0x31) <= 0xc) {
             for (; i < 4; i++) {
-                if (data_02157c78[i] < diff) {
+                if (s_NsTextS5_9[i] < diff) {
                     res = i;
                     break;
                 }
             }
         } else {
             for (; i < 4; i++) {
-                if (data_02157c54[k * 4 + i] < diff) {
+                if (s_NsTextS5_6[k * 4 + i] < diff) {
                     res = i;
                     break;
                 }
@@ -1999,8 +1999,8 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     }
     case 0xb0: {
         int a1 = POP();
-        Map_ApplyPatchSet(P(0xc90), LD(s8, PTR(data_02157c6c, (a1 << 1)), 0));
-        RecordFlag_SetByIndex(LD(s8, PTR(data_02157c6d, ((u32)a1 << 1)), 0));
+        Map_ApplyPatchSet(P(0xc90), LD(s8, PTR(s_NsTextS5_7, (a1 << 1)), 0));
+        RecordFlag_SetByIndex(LD(s8, PTR(s_NsTextS5_8, ((u32)a1 << 1)), 0));
         return 1;
     }
     case 0xb1: {
@@ -2164,7 +2164,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         return 0;
     }
     case 0xce: {
-        StateMachine_ChangeState((StateMachine *)P(0x3680), 0x67, (StateArg *)&NsStateArg3(LD(s32, data_0218c3d8, 0x30)), 0);
+        StateMachine_ChangeState((StateMachine *)P(0x3680), 0x67, (StateArg *)&NsStateArg3(LD(s32, s_NsTextS5_10, 0x30)), 0);
         return 1;
     }
     case 0xcf: {
@@ -2365,7 +2365,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         H2ByteBuf bufEF(0x100);
         int pos = 0;
         int n = bufEF.Arr()->Size();
-        memset(bufEF.Arr()->Begin(), LD(u8, data_0218c3d8, 0x98), n);
+        memset(bufEF.Arr()->Begin(), LD(u8, s_NsTextS5_10, 0x98), n);
         int id;
         u8 count = 0;
         id = Animal_FindNext(a2, -1, a1, 0x37);
@@ -2381,15 +2381,15 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         if (count > 1) {
             int lang = LD(u8, GD, 0x8e60);
             if (lang == 4)
-                sprintf((char *)bufEF.data + pos, (const char *)data_0218c624, NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, (const char *)s_Txt_NsTextS5_IT, NS_ANAME(a1, lang));
             else
-                sprintf((char *)bufEF.data + pos, data_0218c420[lang - 1], NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, s_NsTextS5_1_IT[lang - 1], NS_ANAME(a1, lang));
         } else {
             int lang = LD(u8, GD, 0x8e60);
             if (lang == 4)
-                sprintf((char *)bufEF.data + pos, (const char *)data_0218c624, NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, (const char *)s_Txt_NsTextS5_IT, NS_ANAME(a1, lang));
             else
-                sprintf((char *)bufEF.data + pos, data_0218c40c[lang - 1], NS_ANAME(a1, lang));
+                sprintf((char *)bufEF.data + pos, s_NsTextS5_IT[lang - 1], NS_ANAME(a1, lang));
         }
         NsText((StateMachine *)P(0x3680), (const char *)&bufEF.Arr()->At(0), 2, 1, 1);
         bufEF.Destroy();
@@ -2399,7 +2399,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         H2ByteBuf bufF0(0x100);
         int pos = 0;
         int n = bufF0.Arr()->Size();
-        memset(bufF0.Arr()->Begin(), LD(u8, data_0218c3d8, 0x99), n);
+        memset(bufF0.Arr()->Begin(), LD(u8, s_NsTextS5_10, 0x99), n);
         int id = Animal_FindNext(5, -1, 2, 0x37);
         while (id != -1) {
             bufF0.data[pos] = 0xff;
@@ -2408,7 +2408,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
             bufF0.data[pos++] = 10;
             id = Animal_FindNext(5, -1, 2, id + 1);
         }
-        sprintf((char *)bufF0.data + pos, (const char *)data_0218c654);
+        sprintf((char *)bufF0.data + pos, (const char *)s_NsTextS5_12);
         NsText((StateMachine *)P(0x3680), (const char *)&bufF0.Arr()->At(0), 2, 1, 1);
         bufF0.Destroy();
         return 1;
@@ -2554,7 +2554,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     case 0x105: {
         int a1 = POP();
         int a2 = POP();
-        PUSH(NsCountItem(NsItemV(h2v6::data_02157c60[5], a2, a1)));
+        PUSH(NsCountItem(NsItemV(h2v6::s_NsAddItem_0[5], a2, a1)));
         return 1;
     }
     case 0x106: {
@@ -2745,7 +2745,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         int a3 = POP();
         int t1 = _fflt((a2 << 8));
         int t2 = _fflt((a1 << 8));
-        MapIcons_Spawn((u32)data_022b6cc8, F(s32, 0xc94), a3, t1, t2);
+        MapIcons_Spawn((u32)g_MapIcons, F(s32, 0xc94), a3, t1, t2);
         return 0;
     }
     case 0x124: {

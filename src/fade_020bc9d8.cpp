@@ -13,7 +13,7 @@ struct FadeState {
     s16 wait[2];     /* 0x02 (g_FadeWait): frames between two steps */
     s16 step[2];     /* 0x06 (g_FadeStep): brightness / color step */
     s16 timer[2];    /* 0x0A (g_FadeTimer): frame counter */
-    s16 mode[2];     /* 0x0E (data_021c0e7a) */
+    s16 mode[2];     /* 0x0E (g_Fade_Start_0) */
     s16 active[2];   /* 0x12 (g_FadeActive): 0 = idle; palette fades count their steps here */
 };
 
@@ -28,13 +28,13 @@ extern "C" FadeState g_FadeState;
 
 extern "C" {
 
-extern const u16 data_02154678[];  /* fade colors by mode (8: red, 9: green, 10: blue) */
+extern const u16 s_fade_020bc9d8_0[];  /* fade colors by mode (8: red, 9: green, 10: blue) */
 extern GameData *g_GameData;
 /* .bss definitions: this order gives the original layout (mwcc reorders them). */
 s16 g_FadeState;     /* screen being updated by Fade_Update */
 s16 g_FadeTimer[2];  /* frame counter */
 s16 g_FadeStep[2];  /* brightness / color step */
-s16 data_021c0e7a[2];  /* mode */
+s16 g_Fade_Start_0[2];  /* mode */
 s16 g_FadeActive[2];  /* 0 = idle; palette fades count their steps here */
 s16 g_FadeWait[2];  /* frames between two steps */
 s8 g_BrightnessFadeRunning[2];   /* set while a brightness fade runs */
@@ -102,13 +102,13 @@ void OS_InitTick(void);
         }                                                    \
     } while (0)
 
-/* Fades the n colors at curExpr towards the mode's color (data_02154678). */
+/* Fades the n colors at curExpr towards the mode's color (s_fade_020bc9d8_0). */
 #define FADE_PALETTE_TO_COLOR(curExpr, n, i)                 \
     do {                                                     \
         cur = (u16 *)(curExpr);                              \
         for (i = 0; i < (n); i++) {                          \
             c = *cur;                                        \
-            t = data_02154678[data_021c0e7a[g_FadeState]]; \
+            t = s_fade_020bc9d8_0[g_Fade_Start_0[g_FadeState]]; \
             FADE_COLOR();                                    \
         }                                                    \
     } while (0)
@@ -144,10 +144,10 @@ void Fade_Start(int mode, int speed, int screen) {
     if (g_FadeActive[screen] != 0) {
         return;
     }
-    data_021c0e7a[screen] = mode;
+    g_Fade_Start_0[screen] = mode;
     g_FadeActive[screen] = 1;
     g_FadeTimer[screen] = 0;
-    switch (data_021c0e7a[screen]) {
+    switch (g_Fade_Start_0[screen]) {
     case 1:
         g_MasterBrightness[screen] = -16;
         g_BrightnessFadeRunning[screen] = 1;
@@ -190,7 +190,7 @@ void Fade_Start(int mode, int speed, int screen) {
 /* Fades back in after a fade out of mode 6 / 7. */
 // 0x020bcbe4
 void Fade_StartReverse(int speed, int screen) {
-    switch (data_021c0e7a[screen]) {
+    switch (g_Fade_Start_0[screen]) {
     case 6:
         Fade_Start(1, speed, screen);
         break;
@@ -218,7 +218,7 @@ void Fade_Update(void) {
     do {
         int s = g_FadeState;
         if (g_FadeActive[s] != 0) {
-            s16 mode = data_021c0e7a[s];
+            s16 mode = g_Fade_Start_0[s];
             if (mode == 1) {
                 Fade_UpdateBrightness(0);
             } else if (mode == 6) {
@@ -347,4 +347,4 @@ BOOL Fade_IsActive(int screen) {
 }  // extern "C"
 
 /* Fade colors by mode (8: red, 9: green, 10: blue); defined after its users. */
-extern "C" const u16 data_02154678[] = {0, 0, 0, 0, 0, 0, 0, 0x7fff, 0x1f, 0x3e0, 0x7c00};
+extern "C" const u16 s_fade_020bc9d8_0[] = {0, 0, 0, 0, 0, 0, 0, 0x7fff, 0x1f, 0x3e0, 0x7c00};

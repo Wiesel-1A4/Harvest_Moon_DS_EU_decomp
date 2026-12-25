@@ -11,9 +11,9 @@
 extern "C" {
 
 extern char vtbl_HeapArrayU8[];  /* vtable of the save buffer (an IArray<u8> with heap storage) */
-extern char data_0218a244[];
-extern char data_0218a258[];
-extern char data_0218a26c[];
+extern char vtbl_SaveReader[];
+extern char vtbl_SaveWriter[];
+extern char vtbl_SaveStream[];
 extern GameData *g_GameData;
 
 u16 SVC_GetCRC16(u32 start, const void *data, u32 size);
@@ -109,13 +109,13 @@ struct SaveBufferObj {
 
 /* SaveStream implementations: {vptr, position, buffer}. */
 struct SaveStreamObj {
-    void *vtable;        /* 0x0: data_0218a258 (writer), data_0218a244 (reader), data_0218a26c (base) */
+    void *vtable;        /* 0x0: vtbl_SaveWriter (writer), vtbl_SaveReader (reader), vtbl_SaveStream (base) */
     u32 pos;             /* 0x4 */
     SaveBufferObj buf;   /* 0x8 */
 };
 
 /*
- * A save stream on the stack: base part (vtable data_0218a26c, pos 0, 0x8C00-byte zeroed heap buffer),
+ * A save stream on the stack: base part (vtable vtbl_SaveStream, pos 0, 0x8C00-byte zeroed heap buffer),
  * then the implementation's vtable; the destructor is the body of SaveReader_Dtor. The empty
  * destructor of the vptr base keeps `this` in a register in the inline constructors.
  */
@@ -142,7 +142,7 @@ struct SaveStreamBase : SaveVtBase {
     u32 pos;             /* 0x4 */
     SaveHeapBuf buf;     /* 0x8 */
 
-    SaveStreamBase() : SaveVtBase(data_0218a26c), pos(0), buf(0x8C00) {
+    SaveStreamBase() : SaveVtBase(vtbl_SaveStream), pos(0), buf(0x8C00) {
         MI_DmaFill16(3, &buf.Array()->At(0), 0, 0x8C00);
     }
 };
@@ -218,7 +218,7 @@ BOOL Save_WriteSlot(int slot) {
                     return FALSE;
                 }
             }
-            SaveStreamLocal stream(data_0218a258);
+            SaveStreamLocal stream(vtbl_SaveWriter);
             g_GameData->Serialize(stream.Stream());
             if (slot == 0) {
                 header.used[0] = 1;
@@ -268,7 +268,7 @@ SaveStreamObj *SaveWriter_Dtor(SaveStreamObj *self) {
 
 // 0x020b6380
 BOOL Save_LoadSlot(int slot) {
-    SaveStreamLocal stream(data_0218a244);
+    SaveStreamLocal stream(vtbl_SaveReader);
     BackupLock lock;
     BOOL error = TRUE;
     if (lock.id != OS_LOCK_ID_ERROR && ((u8)CARD_GetCurrentBackupType() == 2 ? TRUE : FALSE) == TRUE) {
@@ -337,7 +337,7 @@ BOOL Save_ReadSlotInfos(void *out) {
                 BOOL ok0 = TRUE;
                 BOOL ok1 = TRUE;
                 if (header.used[0] != 0) {
-                    SaveStreamLocal stream(data_0218a244);
+                    SaveStreamLocal stream(vtbl_SaveReader);
                     u8 found = FALSE;
                     for (int i = 0; i < 3; i++) {
                         CARD_ReadFlash(0x200, &stream.buf.Array()->At(0), 0x8C00);
@@ -355,7 +355,7 @@ BOOL Save_ReadSlotInfos(void *out) {
                     used0 = FALSE;
                 }
                 if (header.used[1] != 0) {
-                    SaveStreamLocal stream(data_0218a244);
+                    SaveStreamLocal stream(vtbl_SaveReader);
                     u8 found = FALSE;
                     for (int i = 0; i < 3; i++) {
                         CARD_ReadFlash(0x8E00, &stream.buf.Array()->At(0), 0x8C00);

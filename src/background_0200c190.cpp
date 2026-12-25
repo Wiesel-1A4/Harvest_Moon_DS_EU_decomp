@@ -50,10 +50,10 @@ extern char _ZTVN2vt10HeapU16BufE[];
 extern char vtbl_FieldStateBase[];
 extern char s_SpeakerMarkerCells[];
 extern char s_TalkObjPalette[];
-extern char data_02190400[];
+extern char s_TalkState_Construct_0[];
 extern char s_HeartCells[];
 extern char s_NamePlateBg1Screen[];
-extern char data_02191dfc[];
+extern char s_TalkState_Construct_1[];
 extern char g_SpriteMgr[];
 void State_Dtor(void *self);
 void UiPos_SetShown(void *self, bool b);
@@ -116,7 +116,7 @@ static inline void TalkState_Destroy(TalkState *self) {
     State_Dtor(self);
 }
 
-/* vfunc18 of state 0x67 (vtable data_02175480) and of the field-state base: forwards to the
+/* vfunc18 of state 0x67 (vtable vtbl_BuildPlacement) and of the field-state base: forwards to the
    object at +0xC. */
 // 0x0200c190
 void BuildPlacement_PostVBlank(TalkState *self) {
@@ -262,7 +262,7 @@ TalkState *TalkState_Construct(TalkState *self, StateMachine *owner, int id, int
         TS_REG_DB_BG1CNT = (TS_REG_DB_BG1CNT & ~3) | 1;
         TS_REG_DB_BG2CNT = (TS_REG_DB_BG2CNT & ~3);
     }
-    Pal_LoadObj(s_TalkObjPalette, 0xe0, data_02190400 - s_TalkObjPalette, self->mainScreen);
+    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkState_Construct_0 - s_TalkObjPalette, self->mainScreen);
     {
         SbHeapU16Buf buf(0x20, 0x18);
         int n = buf.Arr()->Size();
@@ -272,10 +272,10 @@ TalkState *TalkState_Construct(TalkState *self, StateMachine *owner, int id, int
         }
         if (self->mainScreen) {
             ScreenBuf_Load(&buf, (TsLoadFn)GX_LoadBG1Scr, 0);
-            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, data_02191dfc - s_NamePlateBg1Screen);
+            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
         } else {
             ScreenBuf_Load(&buf, (TsLoadFn)GXS_LoadBG1Scr, 0);
-            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, data_02191dfc - s_NamePlateBg1Screen);
+            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
         }
     }
     {
@@ -378,7 +378,7 @@ TalkState *TalkState_ConstructBase(TalkState *self, StateMachine *owner, int id,
         TS_REG_DB_BG1CNT = (TS_REG_DB_BG1CNT & ~3) | 1;
         TS_REG_DB_BG2CNT = (TS_REG_DB_BG2CNT & ~3);
     }
-    Pal_LoadObj(s_TalkObjPalette, 0xe0, data_02190400 - s_TalkObjPalette, self->mainScreen);
+    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkState_Construct_0 - s_TalkObjPalette, self->mainScreen);
     {
         SbHeapU16Buf buf(0x20, 0x18);
         int n = buf.Arr()->Size();
@@ -388,10 +388,10 @@ TalkState *TalkState_ConstructBase(TalkState *self, StateMachine *owner, int id,
         }
         if (self->mainScreen) {
             ScreenBuf_Load(&buf, (TsLoadFn)GX_LoadBG1Scr, 0);
-            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, data_02191dfc - s_NamePlateBg1Screen);
+            GX_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
         } else {
             ScreenBuf_Load(&buf, (TsLoadFn)GXS_LoadBG1Scr, 0);
-            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, data_02191dfc - s_NamePlateBg1Screen);
+            GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
         }
     }
     {
@@ -642,27 +642,27 @@ extern char g_TextStyle[];
 void DC_FlushRange(const void *p, u32 size);
 
 
-extern const u16 data_0214877c[];
+extern const u16 s_DvdList_CollectEntries_0[];
 extern char data_021487a2[];
-extern char data_021487e8[];
+extern char s_DvdList_Update_0[];
 extern char s_WindowFrameTemplates[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
 extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
-extern char data_02174c48[];
+extern char vtbl_BufRectDst[];
 extern char vtbl_RectObj[];
-extern char data_02175028[];
-extern char data_02175d14[];
-extern char data_02175d3c[];
-extern char data_02175dec[];
-extern char data_02175e4c[];
-extern char data_02175e80[];
-extern char data_021760e8[];
-extern char data_02176104[];
-extern char data_02176120[];
-extern char data_0217613c[];
-extern char data_02176158[];
+extern char vtbl_HeapArrayU16[];
+extern char vtbl_BufRectSrc[];
+extern char vtbl_ArrayU16x32[];
+extern char s_BufRect_Blit_0[];
+extern char vtbl_DvdList[];
+extern char vtbl_ArrayU8xF00[];
+extern char s_Txt_DvdList_ShowCategories_FR[];
+extern char s_Txt_DvdList_ShowCategories_DE[];
+extern char s_Txt_DvdList_ShowCategories_IT[];
+extern char s_Txt_DvdList_ShowCategories_ES[];
+extern char s_Txt_DvdList_ShowCategories_EN[];
 extern char _ZTV13UiTouchButton[];
 extern u32 g_VramFreeOffset;
 extern TextStyle g_TextStyle2;
@@ -835,7 +835,7 @@ void TalkState_SetNames(TalkState *self, int nameL, int nameR) {
     }
 }
 
-/* D1 of the class with vtable data_0217ada8 (empty) */
+/* D1 of the class with vtable vtbl_TextPrinter (empty) */
 // 0x0200dbb4
 void *TextPrinter_Dtor(void *self) {
     return self;
@@ -1190,7 +1190,7 @@ void *_ZN2vt8U16Buf32D0Ev(void *self) {
 /* U16Buffer<HeapArray<u16>> D0 */
 // 0x0200e64c
 HeapU16Buf *_ZN2vt10HeapU16BufD0Ev(HeapU16Buf *self) {
-    *(void **)&self->arr = data_02175028;
+    *(void **)&self->arr = vtbl_HeapArrayU16;
     if (!self->arr.Offset()) {
         _ZdaPv(self->arr.data);
         self->arr.count = 0;
@@ -1207,10 +1207,10 @@ void ScreenBuf_Blit(SizeBase *self, SizeBase *src, int x, int y) {
     u32 w = Min<u32>(src->width, self->width - x);
     u32 h = Min<u32>(src->height, self->height - y);
     BufRect_Copy(&to, (const RectObj *)&RectTmp(x, y, w, h));
-    to.vtable = data_02174c48;
+    to.vtable = vtbl_BufRectDst;
     to.buf = self;
     BufRect_Copy(&from, (const RectObj *)&RectTmp(view1f4::s_TalkStatics.x, view1f4::s_TalkStatics.y, w, h));
-    from.vtable = data_02175d14;
+    from.vtable = vtbl_BufRectSrc;
     from.buf = src;
     BufRect_Blit(&to, &from);
     BufRect_DtorBody(&from);
@@ -1227,7 +1227,7 @@ template <> const u32 &Min<u32>(const u32 &a, const u32 &b) {
 
 extern "C" {
 
-/* D1 of the class with vtable data_02175d14 */
+/* D1 of the class with vtable vtbl_BufRectSrc */
 // 0x0200e7ac
 void *BufRectSrc_Dtor(void *self) {
     BufRect_DtorBody(self);
@@ -1282,17 +1282,17 @@ u16 *_ZN5ArrayItLi32EE5BeginEv(Array<u16, 32> *self) {
     return self->m;
 }
 
-/* Array<u16, 32> constructor (vtable data_02175d3c) */
+/* Array<u16, 32> constructor (vtable vtbl_ArrayU16x32) */
 // 0x0200e808
 Array<u16, 32> *ArrayU16x32_Construct(Array<u16, 32> *self) {
-    *(void **)self = data_02175d3c;
+    *(void **)self = vtbl_ArrayU16x32;
     return self;
 }
 
 /* HeapArray<u16> constructor (empty) */
 // 0x0200e818
 HeapArray<u16> *HeapArrayU16_Construct(HeapArray<u16> *self) {
-    *(void **)self = data_02175028;
+    *(void **)self = vtbl_HeapArrayU16;
     self->count = 0;
     self->data = NULL;
     return self;
@@ -1361,7 +1361,7 @@ int _ZNK2vt10HeapU16Buf8ByteSizeEv(const HeapU16Buf *self) {
     return self->arr.Size() * 2;
 }
 
-/* D0 of the class with vtable data_02175d14 */
+/* D0 of the class with vtable vtbl_BufRectSrc */
 // 0x0200e914
 void *BufRectSrc_DeletingDtor(void *self) {
     _ZdlPv(self);
@@ -1497,9 +1497,9 @@ void BufRect_Blit(BufRect *dst, BufRect *src) {
     while (!BbAtEnd(src) && !BbAtEnd(dst)) {
         *&BbCell(dst) = BbCellC(src);
         BbPos t1;
-        BufRect_InitCursor(&t1, src, (const int *)data_02175dec);
+        BufRect_InitCursor(&t1, src, (const int *)s_BufRect_Blit_0);
         BbPos t2;
-        BufRect_InitCursor(&t2, dst, (const int *)data_02175dec);
+        BufRect_InitCursor(&t2, dst, (const int *)s_BufRect_Blit_0);
     }
 }
 
@@ -1604,12 +1604,12 @@ void RectObj_Dtor(void);
 void RectObj_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
-extern char data_02175e0c[];
+extern char s_Path_BufRect_Blit_0[];
 #pragma explicit_zero_data on
 void *s_TalkStatics[] = {
     (void *)0xffff0000, (void *)0x1, (void *)0x4,
     NULL, (void *)0x2, (void *)0x33,
-    (void *)data_02175e0c, NULL,
+    (void *)s_Path_BufRect_Blit_0, NULL,
 };
 /* (_ZTVN2vt8U16Buf32E: compiler-emitted, last object of the shared .data) */
 #pragma section bg_data2 begin
@@ -1649,13 +1649,13 @@ void *data_02175cd0[] = {
     (void *)_ZN11ClosingFileD0Ev, NULL, NULL,
     NULL, NULL,
 };
-void *data_02175d14[] = {
+void *vtbl_BufRectSrc[] = {
     (void *)BufRectSrc_Dtor, (void *)BufRectSrc_DeletingDtor, (void *)BufRect_Index,
     NULL, NULL, (void *)BufRectDst_Dtor,
     (void *)BufRectDst_DeletingDtor, (void *)BufRect_Index, NULL,
     NULL,
 };
-void *data_02175d3c[] = {
+void *vtbl_ArrayU16x32[] = {
     (void *)ArrayU16x32_Dtor, (void *)ArrayU16x32_DeletingDtor, (void *)_ZN5ArrayItLi32EE5BeginEv,
     (void *)_ZNK5ArrayItLi32EE5BeginEv, (void *)_ZN5ArrayItLi32EE3EndEv, (void *)_ZNK5ArrayItLi32EE3EndEv,
     (void *)_ZNK5ArrayItLi32EE4SizeEv, (void *)_ZN5ArrayItLi32EE2AtEi, (void *)_ZNK5ArrayItLi32EE2AtEi,
@@ -1672,13 +1672,13 @@ void *data_02175d3c[] = {
     NULL, NULL, NULL,
     (void *)RectObj_Dtor, (void *)RectObj_DeletingDtor,
 };
-void *data_02175dec[] = {
+void *s_BufRect_Blit_0[] = {
     (void *)0x1, NULL, NULL,
     NULL, NULL, (void *)BufRect_Dtor,
     (void *)BufRect_DeletingDtor, (void *)BufRect_Index,
 };
 #pragma section bg_data3 end
-char data_02175e0c[] = "/console/background.bin";
+char s_Path_BufRect_Blit_0[] = "/console/background.bin";
 char s_NameFmtL[] = "  %s";
 char s_NameFmtR[] = "    %s";
 #pragma explicit_zero_data reset

@@ -10,8 +10,8 @@
  * Its vtable _ZTVN2vt10U16Buf2048E (0x0217A064, Array part at +0x2C) and the this-adjusting
  * thunks 0x0202ACA8 / 0x0202ACB8 are emitted by the shadow below (key function Ptr(int)). The
  * compiler vtable is the last object of the shared .data section (after data_0217a020 and the
- * State vtable data_0217a038), so the vtable copies after it (0x0217A0B8.., incl. the Array<u16,
- * 2048> vtable data_0217a170) are in a second section cr_data2 (cpp_classes.md [T2]).
+ * State vtable vtbl_Credits), so the vtable copies after it (0x0217A0B8.., incl. the Array<u16,
+ * 2048> vtable vtbl_ArrayU16x2048) are in a second section cr_data2 (cpp_classes.md [T2]).
  */
 #pragma define_section cr_data2 ".data" ".bss" abs32 RW
 typedef Array<u16, 2048> ShadowU16Buf2048Base;
@@ -43,7 +43,7 @@ static inline void TextPrinter_Init(TextPrinter *self, void *screen, u32 chr, u8
 }
 
 /*
- * State 0x66 (ctor _ZN12CreditsStateC1EP12StateMachine, vtable data_0217a038 = {D1 Credits_Dtor, D0 Credits_DeletingDtor,
+ * State 0x66 (ctor _ZN12CreditsStateC1EP12StateMachine, vtable vtbl_Credits = {D1 Credits_Dtor, D0 Credits_DeletingDtor,
  * Update Credits_Update, Credits_DrawSub, Credits_DrawMain, Credits_Load, Credits_PostVBlank, State
  * defaults, MenuState_OnMessage}), derived from the menu state base (MenuState_Construct).
  */
@@ -77,14 +77,14 @@ S_ASSERT_OFFSET(scrollSub, 0x440C);
 
 extern "C" {
 
-extern char data_0214a090[];
+extern char s_Txt_CreditsState_CreditsState_0[];
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_LocalU16Buffer[];
-extern char data_02174f6c[];
-extern char data_0217a038[];
+extern char vtbl_ConsMsg[];
+extern char vtbl_Credits[];
 extern char _ZTVN2vt10U16Buf2048E[];
-extern char data_0217a170[];
-extern const char data_0217a210[];  /* "%s" */
+extern char vtbl_ArrayU16x2048[];
+extern const char s_Fmt_CreditsState_CreditsState_0[];  /* "%s" */
 extern char g_SubOamBuffer[];
 void StateMachine_RestoreFieldDisplay(StateMachine *self);
 void IArrayU16_DtorBody(void *self);
@@ -203,7 +203,7 @@ struct CreditsHead {
     CreditsHead(StateMachine *owner) {
         CreditsData *self = (CreditsData *)this;
         MenuState_Construct(self, owner, 0x66, 0);
-        self->vtable = data_0217a038;
+        self->vtable = vtbl_Credits;
         self->done = 0;
         self->timer = 0;
         self->chrMain = 0;
@@ -240,9 +240,9 @@ CreditsState::CreditsState(StateMachine *owner) : CreditsHead(owner), glyphMain(
     REG_DB_BG1CNT = (u16)((REG_DB_BG1CNT & ~3) | 2);
     REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & ~3) | 0);
     REG_DB_BG3OFS = 0;
-    crret::ScreenBuf_CopyFrom(&self->screenMain, data_0214a090);
+    crret::ScreenBuf_CopyFrom(&self->screenMain, s_Txt_CreditsState_CreditsState_0);
     crret::BgChar_LoadSolid(GX_LoadBG3Char, 0, 1, 0);
-    crret::ScreenBuf_CopyFrom(&self->screenSub, data_0214a090);
+    crret::ScreenBuf_CopyFrom(&self->screenSub, s_Txt_CreditsState_CreditsState_0);
     crret::BgChar_LoadSolid(GXS_LoadBG3Char, 0, 1, 0);
     ConsMsg_LoadBlock(&self->text, 0, 0xb);
     self->lineMain = 0;
@@ -251,7 +251,7 @@ CreditsState::CreditsState(StateMachine *owner) : CreditsHead(owner), glyphMain(
         TextPrinter printer;
         TextPrinter_Init(&printer, &self->screenMain, self->chrMain, &self->glyphMain.At(0), PrintStyle(1));
         int line = self->lineMain;
-        TextPrinter_Printf(&printer, 0, (line * 16 % 256) >> 3, data_0217a210, ConsMsg_Get(&self->text, line + 0x27e));
+        TextPrinter_Printf(&printer, 0, (line * 16 % 256) >> 3, s_Fmt_CreditsState_CreditsState_0, ConsMsg_Get(&self->text, line + 0x27e));
         u16 chr = printer.chr;
         int n = chr - self->chrMain;
         FlushChars(&self->glyphMain.At(0), n);
@@ -263,7 +263,7 @@ CreditsState::CreditsState(StateMachine *owner) : CreditsHead(owner), glyphMain(
         TextPrinter printer;
         TextPrinter_Init(&printer, &self->screenSub, self->chrSub, &self->glyphSub.At(0), PrintStyle(8));
         int line = self->lineSub;
-        TextPrinter_Printf(&printer, 0, (line * 16 % 256) >> 3, data_0217a210, ConsMsg_Get(&self->text, line + 0x27e));
+        TextPrinter_Printf(&printer, 0, (line * 16 % 256) >> 3, s_Fmt_CreditsState_CreditsState_0, ConsMsg_Get(&self->text, line + 0x27e));
         u16 chr = printer.chr;
         int n = chr - self->chrSub;
         FlushChars(&self->glyphSub.At(0), n);
@@ -302,7 +302,7 @@ U16Buf<2048> *_ZN2vt10U16Buf2048D1Ev(U16Buf<2048> *self) {
 
 /* Inline destructor body. */
 static inline void CreditsData_Destroy(CreditsData *self) {
-    self->vtable = data_0217a038;
+    self->vtable = vtbl_Credits;
     REG_POWCNT1 = REG_POWCNT1 | 0x8000;
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
@@ -379,7 +379,7 @@ BOOL Credits_Update(CreditsData *self, int arg) {
         } else {
             y = 0;
         }
-        TextPrinter_Printf(&printer, 0, y, data_0217a210, ConsMsg_Get(&self->text, line + 0x27e), y);
+        TextPrinter_Printf(&printer, 0, y, s_Fmt_CreditsState_CreditsState_0, ConsMsg_Get(&self->text, line + 0x27e), y);
         u16 chr = printer.chr;
         int n = chr - self->chrMain;
         FlushChars(&self->glyphMain.At(0), n);
@@ -391,7 +391,7 @@ BOOL Credits_Update(CreditsData *self, int arg) {
         TextPrinter printer;
         TextPrinter_Init(&printer, &self->screenSub, self->chrSub, &self->glyphSub.At(0), PrintStyle(8));
         int line = self->lineSub;
-        TextPrinter_Printf(&printer, 0, (line * 16 % 256) >> 3, data_0217a210, ConsMsg_Get(&self->text, line + 0x27e));
+        TextPrinter_Printf(&printer, 0, (line * 16 % 256) >> 3, s_Fmt_CreditsState_CreditsState_0, ConsMsg_Get(&self->text, line + 0x27e));
         u16 chr = printer.chr;
         int n = chr - self->chrSub;
         FlushChars(&self->glyphSub.At(0), n);
@@ -463,7 +463,7 @@ extern "C" {
 /* Array<u16, 2048> constructor */
 // 0x0202ac10
 void *ArrayU16x2048_Construct(void *self) {
-    *(void **)self = data_0217a170;
+    *(void **)self = vtbl_ArrayU16x2048;
     return self;
 }
 
@@ -579,13 +579,13 @@ void RectObj_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 data_0214a090[] = {
+extern const u32 s_Txt_CreditsState_CreditsState_0[] = {
     0x00000000,
 };
 u32 data_0217a020[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_0217a038[] = {
+void *vtbl_Credits[] = {
     (void *)Credits_Dtor, (void *)Credits_DeletingDtor, (void *)Credits_Update,
     (void *)Credits_DrawSub, (void *)Credits_DrawMain, (void *)Credits_Load,
     (void *)Credits_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -611,7 +611,7 @@ void *data_0217a0b8[] = {
     (void *)BufRectDst_DeletingDtor, (void *)BufRect_Index, NULL,
     NULL,
 };
-void *data_0217a170[] = {
+void *vtbl_ArrayU16x2048[] = {
     (void *)ArrayU16x2048_Dtor, (void *)ArrayU16x2048_DeletingDtor, (void *)_ZN5ArrayItLi2048EE5BeginEv,
     (void *)_ZNK5ArrayItLi2048EE5BeginEv, (void *)_ZN5ArrayItLi2048EE3EndEv, (void *)_ZNK5ArrayItLi2048EE3EndEv,
     (void *)_ZNK5ArrayItLi2048EE4SizeEv, (void *)_ZN5ArrayItLi2048EE2AtEi, (void *)_ZNK5ArrayItLi2048EE2AtEi,
@@ -627,7 +627,7 @@ void *data_0217a170[] = {
     NULL, (void *)BufRect_Dtor, (void *)BufRect_DeletingDtor,
     (void *)BufRect_Index,
 };
-u32 data_0217a210[] = {
+u32 s_Fmt_CreditsState_CreditsState_0[] = {
     0x00007325,
 };
 #pragma section cr_data2 end

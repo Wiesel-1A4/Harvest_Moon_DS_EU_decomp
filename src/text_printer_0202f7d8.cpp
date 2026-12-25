@@ -14,15 +14,15 @@
 #include "game/Containers.h"
 #include "game/TextPrinter.h"
 
-extern "C" char data_0217ab74[];  /* Array<char, 20> vtable */
-extern "C" char data_0217ac70[];  /* Array<char, 36> vtable */
+extern "C" char vtbl_CharArray20[];  /* Array<char, 20> vtable */
+extern "C" char vtbl_CharArray36[];  /* Array<char, 36> vtable */
 
 /* Local Array<char, 20> / Array<char, 36> (inline constructor only sets the vptr). */
 struct CharArray20 {
     void *vtable;  /* 0x0 */
     char m[20];    /* 0x4 */
 
-    CharArray20() { vtable = data_0217ab74; }
+    CharArray20() { vtable = vtbl_CharArray20; }
     Array<char, 20> *Arr() { return (Array<char, 20> *)this; }
 };
 
@@ -30,7 +30,7 @@ struct CharArray36 {
     void *vtable;  /* 0x0 */
     char m[36];    /* 0x4 */
 
-    CharArray36() { vtable = data_0217ac70; }
+    CharArray36() { vtable = vtbl_CharArray36; }
     Array<char, 36> *Arr() { return (Array<char, 36> *)this; }
 };
 
@@ -188,15 +188,15 @@ template <int N> struct TileBuf : TileBufBase {
 
 extern "C" {
 
-extern const u32 data_0214a660;  /* glyph width in tiles (2) */
-extern const u32 data_0214a664;  /* glyph height in tiles (2) */
+extern const u32 s_TextPrinter_DrawChar16_0;  /* glyph width in tiles (2) */
+extern const u32 s_TextPrinter_DrawChar16_1;  /* glyph height in tiles (2) */
 extern char vtbl_LocalU16Buffer[];
 extern char vtbl_RectObj[];
 extern char vtbl_ArrU16Buf4[];
 extern char vtbl_ArrU16Buf4_Array[];
-extern char data_0217ab74[];
-extern const u32 data_0217ac2c[1];  /* screen origin x (0); y = [1] is read past the declared size (scheduling.md [HX]) */
-extern char data_0217ac70[];
+extern char vtbl_CharArray20[];
+extern const u32 s_TextPrinter_DrawChar8_2[1];  /* screen origin x (0); y = [1] is read past the declared size (scheduling.md [HX]) */
+extern char vtbl_CharArray36[];
 void ScreenBuf_Blit(void *dst, void *src, int x, int y);
 void IArrayChar_DtorBody(void *self);
 void *ArrayU16x4_Construct(void *self);
@@ -237,8 +237,8 @@ void TextPrinter_DrawChar16(int x, int y, int code, ScreenBuf *screen, u32 chr, 
         *p = seq.Entry();
         seq.Next();
     }
-    const PrintRect &o = PrintRect(x, y, data_0214a660, data_0214a664);
-    const PrintRect &area = PrintRect(data_0217ac2c[0], data_0217ac2c[1], (const u32 &)screen->width,
+    const PrintRect &o = PrintRect(x, y, s_TextPrinter_DrawChar16_0, s_TextPrinter_DrawChar16_1);
+    const PrintRect &area = PrintRect(s_TextPrinter_DrawChar8_2[0], s_TextPrinter_DrawChar8_2[1], (const u32 &)screen->width,
                                       (const u32 &)screen->height);
     if (area.ContainsRect(o)) {
         ScreenBuf_Blit(screen, &buf, x, y);

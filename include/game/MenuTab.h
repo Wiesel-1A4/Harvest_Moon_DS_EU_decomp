@@ -14,7 +14,7 @@ static inline BottomWindow *MenuWindow(MenuState *self) {
 
 /*
  * Pause-menu screen base with the five tab buttons on the left (0x2584 bytes, ctor
- * MenuTabState_Construct(self, owner, id, bg), vtable data_02179880 = {D1 MenuTabState_Dtor, D0
+ * MenuTabState_Construct(self, owner, id, bg), vtable vtbl_MenuTabState = {D1 MenuTabState_Dtor, D0
  * MenuTabState_DeletingDtor, Update MenuTabState_Update, Draw MenuTabState_Draw, State_DefaultDrawMain, MenuTabState_Load,
  * MenuTabState_PostVBlank, State defaults, MenuState_OnMessage}; base-object dtor MenuTabState_DtorBody).
  * Tabs switch to the states 1 (diary), 2 (rucksack), 3 (whole map), 5 (farm assets) and 0x32 (Harvest Sprite Station) - see MenuTabState_Update.
@@ -44,8 +44,8 @@ MENUTAB_ASSERT_OFFSET(hasToggle, 0x2580);
 typedef char __check_MenuTabState_size[(sizeof(MenuTabState) == 0x2584) ? 1 : -1];
 
 extern "C" {
-extern char data_02179880[];  /* MenuTabState vtable */
-extern u8 data_021c0e95;      /* toggle state (saved to StateMachine::unkC by states 2 / 0x32) */
+extern char vtbl_MenuTabState[];  /* MenuTabState vtable */
+extern u8 g_MenuTabState_Construct_0;      /* toggle state (saved to StateMachine::unkC by states 2 / 0x32) */
 MenuState *MenuState_Construct(MenuState *self, StateMachine *owner, int id, int screen);
 MenuState *MenuState_DtorBody(MenuState *self);
 ButtonSpriteView *UiButtonSprite_ConstructAt(ButtonSpriteView *self, int a1, int a2, int a3, int x, int y);
@@ -55,11 +55,11 @@ MenuTabState *MenuTabState_DtorBody(MenuTabState *self);
 
 /* Inline destructor body of MenuTabState (D1 MenuTabState_Dtor, D0 MenuTabState_DeletingDtor, D2 MenuTabState_DtorBody). */
 static inline void MenuTabState_Destroy(MenuTabState *self) {
-    self->vtable = data_02179880;
+    self->vtable = vtbl_MenuTabState;
     if (self->hasToggle) {
-        self->owner->unkC = data_021c0e95;
+        self->owner->unkC = g_MenuTabState_Construct_0;
     }
-    data_021c0e95 = 0;
+    g_MenuTabState_Construct_0 = 0;
     self->toggleCells.Destroy();
     self->tabCells.Destroy();
     MenuState_DtorBody(self);

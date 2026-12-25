@@ -40,7 +40,7 @@ static inline void ClearBuilding(int id) {
 extern "C" {
 
 extern const BuildingSize s_BuildingSize[];
-extern const u8 data_02152cf4[];  // damage chance per weather (+ variant * 5)
+extern const u8 s_StormDamageChance[];  // damage chance per weather (+ variant * 5)
 extern GameData *g_GameData;
 void _ZN6BitRefC1EP8BitArrayj(BitRef *ref, IBitArray *array, u32 index);
 void Building_Destroy(int id);
@@ -277,7 +277,7 @@ void Building_DailyDamage(void) {
     int weather = Weather_GetToday();
     ClockVar clock;
     GameData *gd = g_GameData;
-    chance = data_02152cf4 + weather;
+    chance = s_StormDamageChance + weather;
     for (id = 3; id < 16; id++) {
         rec = &gd->unk61EC[id - 3];
         if (!rec->flag || id == 15) {
@@ -492,11 +492,11 @@ extern "C" {
 extern const DpBytes1 s_BuildingSize = {{
     0x00,
 }};
-extern const DpBytes31 data_02152cd5 = {{
+extern const DpBytes31 s_Field_CheckBuildArea_0 = {{
     0x00, 0x06, 0x06, 0x05, 0x06, 0x04, 0x05, 0x04, 0x05, 0x04, 0x05, 0x04, 0x05, 0x04, 0x05, 0x04,
     0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x04,
 }};
-extern const u32 data_02152cf4[] = {
+extern const u32 s_StormDamageChance[] = {
     0x64191401, 0x01000080, 0x00001914, 0x00010100, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,

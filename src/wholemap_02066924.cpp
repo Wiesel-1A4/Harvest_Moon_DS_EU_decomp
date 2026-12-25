@@ -6,42 +6,42 @@
 
 extern "C" {
 
-extern WindowMode4Data data_0214df74;
+extern WindowMode4Data s_wholemap_02066924_ES;
 extern char vtbl_StateMsg[];
-extern char data_0218603c[];
-extern char data_02186040[];
-extern char data_02186044[];
-extern char data_02186060[];
-extern char data_02186068[];
-extern char data_0218606c[];
-extern char data_02186088[];
-extern char data_0218608c[];
-extern char data_02186090[];
-extern char data_021860a8[];
-extern char data_021860ac[];
-extern char data_021860c4[];
-extern char data_021860c8[];
-extern char data_021860dc[];
-extern char data_021860f0[];
-extern char data_02186138[];
-extern char data_0218614c[];
-extern char data_02186164[];
-extern char data_02186174[];
-extern char data_0218618c[];
-extern char data_021861a8[];
-extern char data_021861c0[];
-extern char data_021861dc[];
-extern char data_02186210[];
-extern char data_0218622c[];
-extern char data_02186248[];
-extern char data_02186268[];
-extern char data_0218628c[];
-extern char data_021862b0[];
-extern char data_021862c8[];
-extern char data_021862dc[];
-extern char data_021862f4[];
-extern char data_0218630c[];
-extern char data_02186324[];
+extern char s_Txt_wholemap_02066924_FR[];
+extern char s_Txt_wholemap_02066924_1_FR[];
+extern char s_Txt_wholemap_02066924_2_FR[];
+extern char s_Txt_wholemap_02066924_DE[];
+extern char s_Txt_wholemap_02066924_1_DE[];
+extern char s_Txt_wholemap_02066924_2_DE[];
+extern char s_Txt_wholemap_02066924_IT[];
+extern char s_Txt_wholemap_02066924_1_IT[];
+extern char s_Txt_wholemap_02066924_2_IT[];
+extern char s_Txt_wholemap_02066924_ES[];
+extern char s_Txt_wholemap_02066924_1_ES[];
+extern char s_Txt_wholemap_02066924_EN[];
+extern char s_Txt_wholemap_02066924_1_EN[];
+extern char s_Txt_SpriteMapScreen_Update_0[];
+extern char s_Txt_SpriteMapScreen_Update_1[];
+extern char s_Txt_SpriteMapScreen_Update_2[];
+extern char s_Txt_SpriteMapScreen_Update_3[];
+extern char s_Txt_SpriteMapScreen_Update_4[];
+extern char s_Txt_SpriteMapScreen_Update_5[];
+extern char s_Txt_SpriteMapScreen_Update_6[];
+extern char s_Txt_SpriteMapScreen_Update_7[];
+extern char s_Txt_SpriteMapScreen_Update_8[];
+extern char s_Txt_SpriteMapScreen_Update_9[];
+extern char s_Txt_SpriteMapScreen_Update_10[];
+extern char s_Txt_SpriteMapScreen_Update_EN[];
+extern char s_Txt_SpriteMapScreen_Update_1_EN[];
+extern char s_Txt_SpriteMapScreen_Update_2_EN[];
+extern char s_Txt_SpriteMapScreen_Update_3_EN[];
+extern char s_Txt_SpriteMapScreen_Update_4_EN[];
+extern char s_Txt_SpriteMapScreen_Update_11[];
+extern char s_Txt_SpriteMapScreen_Update_12[];
+extern char s_Txt_SpriteMapScreen_Update_13[];
+extern char s_Txt_SpriteMapScreen_Update_14[];
+extern char s_Txt_SpriteMapScreen_Update_5_EN[];
 extern u8 g_ChosenMapCount;    /* number of chosen maps */
 extern u8 g_ChosenMaps[];  /* chosen maps (1..10, 0xFF = none) */
 extern u8 g_TouchFlags;
@@ -108,19 +108,19 @@ void TalkScreenSub_PostVBlank(TalkScreenState *self, int arg);
         }                                            \
     } while (0)
 
-/* Confirmation menu (message 10, template data_0214df74) in the current language. */
+/* Confirmation menu (message 10, template s_wholemap_02066924_ES) in the current language. */
 #define MAP_CONFIRM()                                                                                 \
     do {                                                                                              \
         if (g_GameData->language == 2) {                                                           \
-            MapMenu_Post(self->owner, data_0214df74, data_02186044, data_02186040, data_0218603c); \
+            MapMenu_Post(self->owner, s_wholemap_02066924_ES, s_Txt_wholemap_02066924_2_FR, s_Txt_wholemap_02066924_1_FR, s_Txt_wholemap_02066924_FR); \
         } else if (g_GameData->language == 3) {                                                    \
-            MapMenu_Post(self->owner, data_0214df74, data_0218606c, data_02186068, data_02186060); \
+            MapMenu_Post(self->owner, s_wholemap_02066924_ES, s_Txt_wholemap_02066924_2_DE, s_Txt_wholemap_02066924_1_DE, s_Txt_wholemap_02066924_DE); \
         } else if (g_GameData->language == 4) {                                                    \
-            MapMenu_Post(self->owner, data_0214df74, data_02186090, data_0218608c, data_02186088); \
+            MapMenu_Post(self->owner, s_wholemap_02066924_ES, s_Txt_wholemap_02066924_2_IT, s_Txt_wholemap_02066924_1_IT, s_Txt_wholemap_02066924_IT); \
         } else if (g_GameData->language == 5) {                                                    \
-            MapMenu_Post(self->owner, data_0214df74, data_021860ac, data_021860a8, data_02186088); \
+            MapMenu_Post(self->owner, s_wholemap_02066924_ES, s_Txt_wholemap_02066924_1_ES, s_Txt_wholemap_02066924_ES, s_Txt_wholemap_02066924_IT); \
         } else if (g_GameData->language == 1) {                                                    \
-            MapMenu_Post(self->owner, data_0214df74, data_021860c8, data_021860c4, data_02186088); \
+            MapMenu_Post(self->owner, s_wholemap_02066924_ES, s_Txt_wholemap_02066924_1_EN, s_Txt_wholemap_02066924_EN, s_Txt_wholemap_02066924_IT); \
         }                                                                                             \
     } while (0)
 
@@ -254,7 +254,7 @@ int SpriteMapScreen_Update(SpriteMapScreen *self, int arg) {
                     MAP_CONFIRM();
                     self->unk3142 = 1;
                 } else {
-                    MAP_TEXT_23451(data_021860dc, data_021860f0, data_02186138, data_0218614c, data_02186164);
+                    MAP_TEXT_23451(s_Txt_SpriteMapScreen_Update_0, s_Txt_SpriteMapScreen_Update_1, s_Txt_SpriteMapScreen_Update_2, s_Txt_SpriteMapScreen_Update_3, s_Txt_SpriteMapScreen_Update_4);
                     self->unk3142 = 1;
                 }
                 CellSprite_LoadCells(&self->spr3410, &self->res31F4, 4);
@@ -485,7 +485,7 @@ int SpriteMapScreen_Update(SpriteMapScreen *self, int arg) {
                     MAP_CONFIRM();
                     self->unk3142 = 1;
                 } else {
-                    MAP_TEXT_23451(data_021860dc, data_021860f0, data_02186174, data_0218614c, data_02186164);
+                    MAP_TEXT_23451(s_Txt_SpriteMapScreen_Update_0, s_Txt_SpriteMapScreen_Update_1, s_Txt_SpriteMapScreen_Update_5, s_Txt_SpriteMapScreen_Update_3, s_Txt_SpriteMapScreen_Update_4);
                     self->unk3142 = 1;
                 }
             } else {
@@ -577,36 +577,36 @@ int SpriteMapScreen_Update(SpriteMapScreen *self, int arg) {
     if (self->unk3142 == 0) {
         u16 sel = self->unk3440;
         if (sel == 9) {
-            MAP_TEXT_12345(data_0218618c, data_021861a8, data_021861c0, data_021861dc, data_02186210);
+            MAP_TEXT_12345(s_Txt_SpriteMapScreen_Update_6, s_Txt_SpriteMapScreen_Update_7, s_Txt_SpriteMapScreen_Update_8, s_Txt_SpriteMapScreen_Update_9, s_Txt_SpriteMapScreen_Update_10);
         } else {
             switch (self->value) {
             case 1:
                 if (sel == 1 || sel == 6 || sel == 10) {
-                    MAP_TEXT_12345(data_0218622c, data_02186248, data_021861c0, data_02186268, data_0218628c);
+                    MAP_TEXT_12345(s_Txt_SpriteMapScreen_Update_EN, s_Txt_SpriteMapScreen_Update_1_EN, s_Txt_SpriteMapScreen_Update_8, s_Txt_SpriteMapScreen_Update_2_EN, s_Txt_SpriteMapScreen_Update_3_EN);
                 } else {
                     SpriteMapScreen_PostCountText(self);
                 }
                 break;
             case 3:
                 if (sel == 1 || sel == 6 || sel == 10) {
-                    MAP_TEXT_12345(data_0218622c, data_02186248, data_021862b0, data_02186268, data_0218628c);
+                    MAP_TEXT_12345(s_Txt_SpriteMapScreen_Update_EN, s_Txt_SpriteMapScreen_Update_1_EN, s_Txt_SpriteMapScreen_Update_4_EN, s_Txt_SpriteMapScreen_Update_2_EN, s_Txt_SpriteMapScreen_Update_3_EN);
                 } else {
                     SpriteMapScreen_PostCountText(self);
                 }
                 break;
             case 4:
                 if ((u16)(sel + 0xffff) <= 1) {
-                    MAP_TEXT_12345(data_0218622c, data_02186248, data_021862b0, data_02186268, data_0218628c);
+                    MAP_TEXT_12345(s_Txt_SpriteMapScreen_Update_EN, s_Txt_SpriteMapScreen_Update_1_EN, s_Txt_SpriteMapScreen_Update_4_EN, s_Txt_SpriteMapScreen_Update_2_EN, s_Txt_SpriteMapScreen_Update_3_EN);
                 } else {
-                    MAP_TEXT_12345(data_021862c8, data_021862dc, data_021860f0, data_021862f4, data_0218630c);
+                    MAP_TEXT_12345(s_Txt_SpriteMapScreen_Update_11, s_Txt_SpriteMapScreen_Update_12, s_Txt_SpriteMapScreen_Update_1, s_Txt_SpriteMapScreen_Update_13, s_Txt_SpriteMapScreen_Update_14);
                 }
                 break;
             case 5:
-                MAP_TEXT_12345(data_021862c8, data_021862dc, data_021860f0, data_021862f4, data_0218630c);
+                MAP_TEXT_12345(s_Txt_SpriteMapScreen_Update_11, s_Txt_SpriteMapScreen_Update_12, s_Txt_SpriteMapScreen_Update_1, s_Txt_SpriteMapScreen_Update_13, s_Txt_SpriteMapScreen_Update_14);
                 break;
             case 6:
                 if (sel == 1 || sel == 6 || sel == 10) {
-                    MAP_TEXT_12345(data_0218622c, data_02186248, data_021862b0, data_02186324, data_0218628c);
+                    MAP_TEXT_12345(s_Txt_SpriteMapScreen_Update_EN, s_Txt_SpriteMapScreen_Update_1_EN, s_Txt_SpriteMapScreen_Update_4_EN, s_Txt_SpriteMapScreen_Update_5_EN, s_Txt_SpriteMapScreen_Update_3_EN);
                 } else {
                     SpriteMapScreen_PostCountText(self);
                 }

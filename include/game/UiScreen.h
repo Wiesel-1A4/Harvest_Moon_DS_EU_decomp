@@ -154,7 +154,7 @@ typedef char __check_IconButton_size[(sizeof(IconButton) == 0x2C) ? 1 : -1];
 struct BottomWindow;
 
 struct StationProgram {
-    void *vtable;           /* 0x0000: data_02182614 (base vtables vtbl_State, vtbl_FieldStateBase) */
+    void *vtable;           /* 0x0000: vtbl_StationProgram (base vtables vtbl_State, vtbl_FieldStateBase) */
     int id;                 /* 0x0004: State::id */
     StateMachine *owner;    /* 0x0008: State::owner */
     u8 window[0x1D98];      /* 0x000C: BottomWindow (FieldStateBase::window, game/BottomWindow.h) */
@@ -205,7 +205,7 @@ extern "C" void StationProgram_PostVBlank(StationProgram *self, int arg);
 
 #define NUM_EVENT_ITEMS 0x54
 
-/* Screen 0x0204C7B4 (vtable data_021814b0). */
+/* Screen 0x0204C7B4 (vtable vtbl_SpriteInfoChannel). */
 struct SpriteInfoChannel : StationProgram {
     ConsObj res1E38;          /* 0x1E38 */
     ButtonSpriteView obj1E44;          /* 0x1E44 */
@@ -226,7 +226,7 @@ struct SpriteInfoChannel : StationProgram {
 
 UI_GD_ASSERT_OFFSET(SpriteInfoChannel, text1F5C, 0x1F5C);
 
-/* Screen 0x0204D460 (vtable data_021815c0). */
+/* Screen 0x0204D460 (vtable vtbl_FarmKingChannel). */
 struct FarmKingChannel : StationProgram {
     ConsObj res1E38;  /* 0x1E38 */
     ButtonSpriteView obj1E44;  /* 0x1E44 */
@@ -244,7 +244,7 @@ struct MusicPlayerEntry {
 };
 
 /*
- * Screen 0x0204E20C (vtable data_021818b0); base class with ctor 0x020185C0, dtor body
+ * Screen 0x0204E20C (vtable vtbl_MusicPlayer); base class with ctor 0x020185C0, dtor body
  * 0x02018808, update 0x0201889C, draw 0x020188AC.
  */
 struct MusicPlayer {
@@ -281,7 +281,7 @@ UI_GD_ASSERT_OFFSET(MusicPlayer, obj27AC, 0x27AC);
 UI_GD_ASSERT_OFFSET(MusicPlayer, obj2D84, 0x2D84);
 UI_GD_ASSERT_OFFSET(MusicPlayer, text2DB8, 0x2DB8);
 
-/* Screen 0x0204F090 (vtable data_02181a30): three text lines. */
+/* Screen 0x0204F090 (vtable vtbl_ValleyNews): three text lines. */
 struct ValleyNewsChannel : StationProgram {
     ConsObj res1E38;  /* 0x1E38 */
     ButtonSpriteView obj1E44;  /* 0x1E44 */

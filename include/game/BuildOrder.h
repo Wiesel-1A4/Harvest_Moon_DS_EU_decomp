@@ -64,7 +64,7 @@ struct BuildSize {
 };
 
 /*
- * Fixed area of the farm in tiles (data_02154914, GameData::sub7808.unk0 + 5 entries are used:
+ * Fixed area of the farm in tiles (s_FarmFixedLots, GameData::sub7808.unk0 + 5 entries are used:
  * the house grows with its extensions): x0 <= x < x1, y0 <= y < y1.
  */
 struct BuildLot {
@@ -80,7 +80,7 @@ struct BuildCursor {
     s16 y;         /* 0x02 */
     s16 w;         /* 0x04: pixels */
     s16 h;         /* 0x06 */
-    int building;  /* 0x08: building id (data_02154930[order]), 0xFF = none */
+    int building;  /* 0x08: building id (s_OrderBuilding[order]), 0xFF = none */
     int variant;   /* 0x0C */
     int target;    /* 0x10: farm building map (order 18), -1 = none */
     int unk14;     /* 0x14 */
@@ -99,7 +99,7 @@ struct MapIcon {
 };
 
 /*
- * Map icons (data_022b6cc8, 0x608 bytes, the .bss of src/unk/unk_020c1570.cpp; its static
+ * Map icons (g_MapIcons, 0x608 bytes, the .bss of src/unk/unk_020c1570.cpp; its static
  * constructor __sinit_02147ba8 runs MapSprite() for the 32 icons).
  */
 struct MapIcons {

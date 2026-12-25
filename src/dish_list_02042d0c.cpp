@@ -18,22 +18,22 @@ struct DishListShared {
 
 extern "C" {
 
-extern const char *const data_0217ee30[];
-extern const char *const data_0217ee44[];
-extern const char *const data_0217ee58[];
-extern const char *const data_0217ee6c[];
-extern const char *const data_0217ee80[];
-extern char data_0217ee9c[];
-extern char data_0217efc8[];
-extern char data_0217efd0[];
-extern char data_0217efec[];
-extern char data_0217eff8[];
-extern char data_0217f010[];
-extern char data_0217f024[];
-extern char data_0217f044[];
-extern char data_0217f054[];
-extern char data_0217f070[];
-extern char data_0217f080[];
+extern const char *const s_DishListMenu_DrawTitle_FR[];
+extern const char *const s_DishListMenu_DrawTitle_DE[];
+extern const char *const s_DishListMenu_DrawTitle_IT[];
+extern const char *const s_DishListMenu_DrawTitle_ES[];
+extern const char *const s_DishListMenu_DrawTitle_EN[];
+extern char vtbl_DishListMenu[];
+extern char s_Txt_DishListMenu_DrawTitle_FR[];
+extern char s_Txt_DishListMenu_DrawTitle_1_FR[];
+extern char s_Txt_DishListMenu_DrawTitle_DE[];
+extern char s_Txt_DishListMenu_DrawTitle_1_DE[];
+extern char s_Txt_DishListMenu_DrawTitle_IT[];
+extern char s_Txt_DishListMenu_DrawTitle_1_IT[];
+extern char s_Txt_DishListMenu_DrawTitle_ES[];
+extern char s_Txt_DishListMenu_DrawTitle_1_ES[];
+extern char s_Txt_DishListMenu_DrawTitle_EN[];
+extern char s_Txt_DishListMenu_DrawTitle_1_EN[];
 extern DishListShared g_CookSession;
 extern GameData *g_GameData;
 extern volatile u8 g_TouchFlags;
@@ -50,7 +50,7 @@ void ScriptMgr_RunScript(void *runner, int index, int a0, int a1, int a2, int a3
 // 0x02042d0c
 RecipeListMenu *DishListMenu_Construct(RecipeListMenu *self, StateMachine *owner, int id, int category) {
     RecipeListMenu_Construct(self, owner, id, category);
-    self->vtable = data_0217ee9c;
+    self->vtable = vtbl_DishListMenu;
     self->count = Recipe_CountForUtensil(category);
     g_CookSession.unk0 = 0;
     g_CookSession.unk1 = 0;
@@ -135,34 +135,34 @@ void DishListMenu_InitCommands(RecipeListMenu *self) {
 void DishListMenu_DrawTitle(RecipeListMenu *self) {
     if (g_GameData->language == 2) {
         if (self->category < 5) {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217efc8, data_0217ee30[self->category]);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_FR, s_DishListMenu_DrawTitle_FR[self->category]);
         } else {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217efd0);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_1_FR);
         }
     } else if (g_GameData->language == 3) {
         if (self->category < 5) {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217efec, data_0217ee44[self->category]);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_DE, s_DishListMenu_DrawTitle_DE[self->category]);
         } else {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217eff8);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_1_DE);
         }
     } else if (g_GameData->language == 4) {
         if (self->category < 5) {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217f010, data_0217ee58[self->category]);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_IT, s_DishListMenu_DrawTitle_IT[self->category]);
         } else {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217f024);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_1_IT);
         }
     } else if (g_GameData->language == 5) {
         if (self->category < 5) {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217f044, data_0217ee6c[self->category]);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_ES, s_DishListMenu_DrawTitle_ES[self->category]);
         } else {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217f054);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_1_ES);
         }
     }
     if (g_GameData->language == 1) {
         if (self->category < 5) {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217f070, data_0217ee80[self->category]);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_EN, s_DishListMenu_DrawTitle_EN[self->category]);
         } else {
-            TextRenderer_Print(&self->text, &self->screen, 4, 1, data_0217f080);
+            TextRenderer_Print(&self->text, &self->screen, 4, 1, s_Txt_DishListMenu_DrawTitle_1_EN);
         }
     }
 }
@@ -191,56 +191,56 @@ void DishListMenu_InitCommands(void);
 void DishListMenu_DrawTitle(void);
 void RecipeListMenu_Refresh(void);
 void ListMenuBase_Vfunc3C(void);
-extern char data_0217eedc[];
-extern char data_0217eeec[];
-extern char data_0217eef4[];
-extern char data_0217eefc[];
-extern char data_0217ef04[];
-extern char data_0217ef14[];
-extern char data_0217ef20[];
-extern char data_0217ef28[];
-extern char data_0217ef30[];
-extern char data_0217ef40[];
-extern char data_0217ef48[];
-extern char data_0217ef50[];
-extern char data_0217ef58[];
-extern char data_0217ef60[];
-extern char data_0217ef68[];
-extern char data_0217ef78[];
-extern char data_0217ef80[];
-extern char data_0217ef88[];
-extern char data_0217ef90[];
-extern char data_0217ef9c[];
-extern char data_0217efa8[];
-extern char data_0217efb4[];
-extern char data_0217efb8[];
-extern char data_0217efc0[];
+extern char s_Txt_DishListMenu_DrawTitle_0[];
+extern char s_Txt_DishListMenu_DrawTitle_1[];
+extern char s_Txt_DishListMenu_DrawTitle_2[];
+extern char s_Txt_DishListMenu_DrawTitle_3[];
+extern char s_Txt_DishListMenu_DrawTitle_4[];
+extern char s_Txt_DishListMenu_DrawTitle_5[];
+extern char s_Txt_DishListMenu_DrawTitle_6[];
+extern char s_Txt_DishListMenu_DrawTitle_7[];
+extern char s_Txt_DishListMenu_DrawTitle_8[];
+extern char s_Txt_DishListMenu_DrawTitle_9[];
+extern char s_Txt_DishListMenu_DrawTitle_10[];
+extern char s_Txt_DishListMenu_DrawTitle_11[];
+extern char s_Txt_DishListMenu_DrawTitle_12[];
+extern char s_Txt_DishListMenu_DrawTitle_13[];
+extern char s_Txt_DishListMenu_DrawTitle_14[];
+extern char s_Txt_DishListMenu_DrawTitle_15[];
+extern char s_Txt_DishListMenu_DrawTitle_16[];
+extern char s_Txt_DishListMenu_DrawTitle_17[];
+extern char s_Txt_DishListMenu_DrawTitle_18[];
+extern char s_Txt_DishListMenu_DrawTitle_19[];
+extern char s_Txt_DishListMenu_DrawTitle_20[];
+extern char s_Txt_DishListMenu_DrawTitle_21[];
+extern char s_Txt_DishListMenu_DrawTitle_22[];
+extern char s_Txt_DishListMenu_DrawTitle_23[];
 #pragma explicit_zero_data on
 u32 data_0217ee20[] = {
     0xffff0000, 0x00000004, 0x00000000, 0x00000002,
 };
-void *data_0217ee30[] = {
-    (void *)data_0217eedc, (void *)data_0217eeec, (void *)data_0217eef4,
-    (void *)data_0217eefc, (void *)data_0217ef04,
+void *s_DishListMenu_DrawTitle_FR[] = {
+    (void *)s_Txt_DishListMenu_DrawTitle_0, (void *)s_Txt_DishListMenu_DrawTitle_1, (void *)s_Txt_DishListMenu_DrawTitle_2,
+    (void *)s_Txt_DishListMenu_DrawTitle_3, (void *)s_Txt_DishListMenu_DrawTitle_4,
 };
-void *data_0217ee44[] = {
-    (void *)data_0217ef14, (void *)data_0217ef20, (void *)data_0217ef28,
-    (void *)data_0217ef30, (void *)data_0217ef40,
+void *s_DishListMenu_DrawTitle_DE[] = {
+    (void *)s_Txt_DishListMenu_DrawTitle_5, (void *)s_Txt_DishListMenu_DrawTitle_6, (void *)s_Txt_DishListMenu_DrawTitle_7,
+    (void *)s_Txt_DishListMenu_DrawTitle_8, (void *)s_Txt_DishListMenu_DrawTitle_9,
 };
-void *data_0217ee58[] = {
-    (void *)data_0217ef48, (void *)data_0217ef50, (void *)data_0217ef58,
-    (void *)data_0217ef60, (void *)data_0217ef68,
+void *s_DishListMenu_DrawTitle_IT[] = {
+    (void *)s_Txt_DishListMenu_DrawTitle_10, (void *)s_Txt_DishListMenu_DrawTitle_11, (void *)s_Txt_DishListMenu_DrawTitle_12,
+    (void *)s_Txt_DishListMenu_DrawTitle_13, (void *)s_Txt_DishListMenu_DrawTitle_14,
 };
-void *data_0217ee6c[] = {
-    (void *)data_0217ef78, (void *)data_0217ef80, (void *)data_0217ef88,
-    (void *)data_0217ef90, (void *)data_0217ef9c,
+void *s_DishListMenu_DrawTitle_ES[] = {
+    (void *)s_Txt_DishListMenu_DrawTitle_15, (void *)s_Txt_DishListMenu_DrawTitle_16, (void *)s_Txt_DishListMenu_DrawTitle_17,
+    (void *)s_Txt_DishListMenu_DrawTitle_18, (void *)s_Txt_DishListMenu_DrawTitle_19,
 };
-void *data_0217ee80[] = {
-    (void *)data_0217efa8, (void *)data_0217efb4, (void *)data_0217efb8,
-    (void *)data_0217ef60, (void *)data_0217efc0, NULL,
+void *s_DishListMenu_DrawTitle_EN[] = {
+    (void *)s_Txt_DishListMenu_DrawTitle_20, (void *)s_Txt_DishListMenu_DrawTitle_21, (void *)s_Txt_DishListMenu_DrawTitle_22,
+    (void *)s_Txt_DishListMenu_DrawTitle_13, (void *)s_Txt_DishListMenu_DrawTitle_23, NULL,
     NULL,
 };
-void *data_0217ee9c[] = {
+void *vtbl_DishListMenu[] = {
     (void *)DishListMenu_Dtor, (void *)DishListMenu_DeletingDtor, (void *)DishListMenu_Update,
     (void *)ListMenuBase_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)DishListMenu_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -248,44 +248,44 @@ void *data_0217ee9c[] = {
     (void *)DishListMenu_InitCommands, (void *)DishListMenu_DrawTitle, (void *)RecipeListMenu_Refresh,
     (void *)ListMenuBase_Vfunc3C,
 };
-char data_0217eedc[] = "Po\xc3le \xbc frire";
-char data_0217eeec[] = "Marmite";
-char data_0217eef4[] = "Four";
-char data_0217eefc[] = "Mixeur";
-char data_0217ef04[] = "Cocotte-minute";
-char data_0217ef14[] = "Bratpfanne";
-char data_0217ef20[] = "Topf";
-char data_0217ef28[] = "Ofen";
-char data_0217ef30[] = "K\xd0" "chenmaschine";
-char data_0217ef40[] = "D\xbfmpfer";
-char data_0217ef48[] = "Padella";
-char data_0217ef50[] = "Pentola";
-char data_0217ef58[] = "Forno";
-char data_0217ef60[] = "Mixer";
-char data_0217ef68[] = "Pent. a vap.";
-char data_0217ef78[] = "Sart\xc2n";
-char data_0217ef80[] = "Olla";
-char data_0217ef88[] = "Horno";
-char data_0217ef90[] = "Batidora";
-char data_0217ef9c[] = "Vaporera";
-char data_0217efa8[] = "Frying Pan";
-char data_0217efb4[] = "Pot";
-char data_0217efb8[] = "Oven";
-char data_0217efc0[] = "Steamer";
-char data_0217efc8[] = "Menu %s";
-char data_0217efd0[] = "Liste plats sans ustensiles";
-char data_0217efec[] = "%s-Rezepte";
-char data_0217eff8[] = "Rezepte ohne Utensilien";
-char data_0217f010[] = "Elenco piatti %s";
-char data_0217f024[] = "Elenco piatti senza utensili";
-char data_0217f044[] = "Men\xce para %s";
-char data_0217f054[] = "Lista platos sin utensilios";
-char data_0217f070[] = "%s Dish List";
-char data_0217f080[] = "No Tool Dish List";
+char s_Txt_DishListMenu_DrawTitle_0[] = "Po\xc3le \xbc frire";
+char s_Txt_DishListMenu_DrawTitle_1[] = "Marmite";
+char s_Txt_DishListMenu_DrawTitle_2[] = "Four";
+char s_Txt_DishListMenu_DrawTitle_3[] = "Mixeur";
+char s_Txt_DishListMenu_DrawTitle_4[] = "Cocotte-minute";
+char s_Txt_DishListMenu_DrawTitle_5[] = "Bratpfanne";
+char s_Txt_DishListMenu_DrawTitle_6[] = "Topf";
+char s_Txt_DishListMenu_DrawTitle_7[] = "Ofen";
+char s_Txt_DishListMenu_DrawTitle_8[] = "K\xd0" "chenmaschine";
+char s_Txt_DishListMenu_DrawTitle_9[] = "D\xbfmpfer";
+char s_Txt_DishListMenu_DrawTitle_10[] = "Padella";
+char s_Txt_DishListMenu_DrawTitle_11[] = "Pentola";
+char s_Txt_DishListMenu_DrawTitle_12[] = "Forno";
+char s_Txt_DishListMenu_DrawTitle_13[] = "Mixer";
+char s_Txt_DishListMenu_DrawTitle_14[] = "Pent. a vap.";
+char s_Txt_DishListMenu_DrawTitle_15[] = "Sart\xc2n";
+char s_Txt_DishListMenu_DrawTitle_16[] = "Olla";
+char s_Txt_DishListMenu_DrawTitle_17[] = "Horno";
+char s_Txt_DishListMenu_DrawTitle_18[] = "Batidora";
+char s_Txt_DishListMenu_DrawTitle_19[] = "Vaporera";
+char s_Txt_DishListMenu_DrawTitle_20[] = "Frying Pan";
+char s_Txt_DishListMenu_DrawTitle_21[] = "Pot";
+char s_Txt_DishListMenu_DrawTitle_22[] = "Oven";
+char s_Txt_DishListMenu_DrawTitle_23[] = "Steamer";
+char s_Txt_DishListMenu_DrawTitle_FR[] = "Menu %s";
+char s_Txt_DishListMenu_DrawTitle_1_FR[] = "Liste plats sans ustensiles";
+char s_Txt_DishListMenu_DrawTitle_DE[] = "%s-Rezepte";
+char s_Txt_DishListMenu_DrawTitle_1_DE[] = "Rezepte ohne Utensilien";
+char s_Txt_DishListMenu_DrawTitle_IT[] = "Elenco piatti %s";
+char s_Txt_DishListMenu_DrawTitle_1_IT[] = "Elenco piatti senza utensili";
+char s_Txt_DishListMenu_DrawTitle_ES[] = "Men\xce para %s";
+char s_Txt_DishListMenu_DrawTitle_1_ES[] = "Lista platos sin utensilios";
+char s_Txt_DishListMenu_DrawTitle_EN[] = "%s Dish List";
+char s_Txt_DishListMenu_DrawTitle_1_EN[] = "No Tool Dish List";
 u32 g_CookSession[2];  /* one object with the three below (DishListShared / CookSession + items) [DA] */
 u32 g_RecipeShown[1];
 u32 g_CookUtensil[1];
-u32 data_021bf938[8];
+u32 g_Cooking_SetIngredientList_0[8];
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

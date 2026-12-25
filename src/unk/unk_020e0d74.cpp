@@ -10,11 +10,11 @@
 
 extern "C" {
 
-extern const u16 data_0215559c;
-extern char data_021556b0[];
-extern char data_0218b344[];
-extern char data_0218b380[];
-extern char data_0218b3bc[];
+extern const u16 s_SpriteWork_WorkerRescue_0;
+extern char s_MineCreatureList_Spawn_0[];
+extern char vtbl_MineCreatureNone[];
+extern char vtbl_MineCreature[];
+extern char vtbl_MineCreatureBase[];
 extern GameData *g_GameData;
 void RecordFlag_SetCreatureSeen(int id);
 void Stats_IncCounter(int index);
@@ -133,7 +133,7 @@ void MineCreatureList_Update(MineCreatureList *self, void *scene) {
     }
 }
 
-/* data_021556b0[0x1D]: creatures per mine floor class: {count, extra} for each of the 10 types. */
+/* s_MineCreatureList_Spawn_0[0x1D]: creatures per mine floor class: {count, extra} for each of the 10 types. */
 struct MineSpawn {
     s8 count;
     s8 extra;
@@ -297,8 +297,8 @@ void MineCreatureList_Spawn(MineCreatureList *self) {
         }
         break;
     }
-    MI_CpuCopy8(data_021556b0 + idx * 0x14, cur, sizeof(cur));
-    MI_CpuCopy8(data_021556b0 + idx * 0x14, base, sizeof(base));
+    MI_CpuCopy8(s_MineCreatureList_Spawn_0 + idx * 0x14, cur, sizeof(cur));
+    MI_CpuCopy8(s_MineCreatureList_Spawn_0 + idx * 0x14, base, sizeof(base));
 
     for (;;) {
         if (i == 16) {
@@ -501,18 +501,18 @@ void MineCreatureList_Create(MineCreatureList *self, int kind, u16 id) {
     if (kind == 0) {
         if (p != NULL) {
             MovingEntity_Init(p, id);
-            *(void **)p = data_0218b3bc;
+            *(void **)p = vtbl_MineCreatureBase;
             p->unk70 = 1;
-            *(void **)p = data_0218b344;
+            *(void **)p = vtbl_MineCreatureNone;
             p->entityId = id;
             p->rec = &((Unk61A8Rec *)g_GameData->mineCreatureRecs)[id - 0xb3];
         }
     } else {
         if (p != NULL) {
             MovingEntity_Init(p, id);
-            *(void **)p = data_0218b3bc;
+            *(void **)p = vtbl_MineCreatureBase;
             p->unk70 = 0;
-            *(void **)p = data_0218b380;
+            *(void **)p = vtbl_MineCreature;
             p->entityId = id;
             p->rec = &((Unk61A8Rec *)g_GameData->mineCreatureRecs)[id - 0xb3];
         }
@@ -869,7 +869,7 @@ void MineCreature_ResetAtPos(Entity0218b3bc *self) {
     Entity_SetObjPriority(self, 3);
     Entity_SetSpriteFlags(self, 1);
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
     Entity_SetAnimSetDir(self, 0, 0);
     x = self->x;
     y = self->y;
@@ -957,7 +957,7 @@ void MineCreature_ResetRandomPos(Entity0218b3bc *self) {
     Entity_SetObjPriority(self, 3);
     Entity_SetSpriteFlags(self, 1);
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
     Entity_SetAnimSetDir(self, 0, 0);
     switch (self->rec->creatureType) {
     case 0:

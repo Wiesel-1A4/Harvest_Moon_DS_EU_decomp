@@ -26,47 +26,47 @@ extern "C" {
 void _ZdlPv(void *p);
 DayStampVar AnimalRecordMenu_GetBirthday(AnimalRefView *animal);
 
-extern const char *data_0217c6ac[];
-extern const char *data_0217c6b4[];
-extern const char *data_0217c6bc[];
-extern const char *data_0217c6c4[];
-extern const char *data_0217c6cc[];
-extern const char *data_0217c6d4[];
-extern const char *data_0217c6e8[];
-extern const char *data_0217c6fc[];
-extern const char *data_0217c710[];
-extern const char *data_0217c724[];
-extern const char *data_0217c738[];
-extern const char *data_0217c748[];
-extern const char *data_0217c758[];
-extern const char *data_0217c768[];
-extern const char *data_0217c778[];
-extern const char data_0217ca54[];
-extern const char data_0217ca58[];
-extern const char data_0217ca5c[];
-extern const char data_0217ca6c[];
-extern const char data_0217ca7c[];
-extern const char data_0217ca8c[];
-extern const char data_0217ca9c[];
-extern const char data_0217caac[];
-extern const char data_0217cac0[];
-extern const char data_0217cad4[];
-extern const char data_0217cae4[];
-extern const char data_0217caf4[];
-extern const char data_0217cb08[];
-extern const char data_0217cb18[];
-extern const char data_0217cb2c[];
-extern const char data_0217cb40[];
-extern const char data_0217cb50[];
-extern const char data_0217cb54[];
-extern const char data_0217cb6c[];
-extern const char data_0217cb80[];
-extern const char data_0217cb94[];
-extern const char data_0217cba8[];
-extern const char data_0217cbc0[];
-extern const char data_0217cbd4[];
-extern const char data_0217cbf0[];
-extern const char data_0217cc04[];
+extern const char *s_AnimalRecordMenu_BuildPage_0[];
+extern const char *s_AnimalRecordMenu_BuildPage_1[];
+extern const char *s_AnimalRecordMenu_BuildPage_2[];
+extern const char *s_AnimalRecordMenu_BuildPage_3[];
+extern const char *s_AnimalRecordMenu_BuildPage_4[];
+extern const char *s_AnimalRecordMenu_BuildPage_FR[];
+extern const char *s_AnimalRecordMenu_BuildPage_DE[];
+extern const char *s_AnimalRecordMenu_BuildPage_IT[];
+extern const char *s_AnimalRecordMenu_BuildPage_ES[];
+extern const char *s_AnimalRecordMenu_BuildPage_EN[];
+extern const char *s_AnimalRecordMenu_BuildPage_1_FR[];
+extern const char *s_AnimalRecordMenu_BuildPage_1_DE[];
+extern const char *s_AnimalRecordMenu_BuildPage_1_IT[];
+extern const char *s_AnimalRecordMenu_BuildPage_1_ES[];
+extern const char *s_AnimalRecordMenu_BuildPage_1_EN[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_0[];
+extern const char s_Fmt_AnimalRecordMenu_BuildPage_0[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_FR[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_DE[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_1_DE[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_IT[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_1_IT[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_ES[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_1_ES[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_EN[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_1_FR[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_2_DE[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_2_IT[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_2_ES[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_1_EN[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_2_FR[];
+extern const char s_Fmt_AnimalRecordMenu_BuildPage_FR[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_3_DE[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_3_IT[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_3_ES[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_2_EN[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_3_FR[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_4_DE[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_4_IT[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_4_ES[];
+extern const char s_Txt_AnimalRecordMenu_BuildPage_3_EN[];
 extern GameData *g_GameData;
 void TextRenderer_PrintTiles(TextRenderer *text, TextWindow *win, int x, int y, const char *fmt, ...);
 int Animal_GetKindTextId(AnimalRefView *animal);
@@ -151,111 +151,111 @@ void AnimalRecordMenu_BuildPage(AnimalRecordMenu *self) {
     AnimalRef_Init(&a, self->animal);
     if (AR(a)->vfunc4C(0)) {
         TextListMenu_AddListIcon(self, 0x28, 8, 0x10, 1, 0, 0);
-        TextRenderer_PrintTiles(&self->text, &self->window, 6, 1, data_0217ca54, AR(a)->vfunc4C(0));
+        TextRenderer_PrintTiles(&self->text, &self->window, 6, 1, s_Txt_AnimalRecordMenu_BuildPage_0, AR(a)->vfunc4C(0));
     }
     if (AR(a)->vfunc4C(1)) {
         TextListMenu_AddListIcon(self, 0x58, 8, 0x11, 1, 0, 0);
-        TextRenderer_PrintTiles(&self->text, &self->window, 0xc, 1, data_0217ca54, AR(a)->vfunc4C(1));
+        TextRenderer_PrintTiles(&self->text, &self->window, 0xc, 1, s_Txt_AnimalRecordMenu_BuildPage_0, AR(a)->vfunc4C(1));
     }
     if (AR(a)->vfunc4C(2)) {
         TextListMenu_AddListIcon(self, 0x88, 8, 0x12, 1, 0, 0);
-        TextRenderer_PrintTiles(&self->text, &self->window, 0x12, 1, data_0217ca54, AR(a)->vfunc4C(2));
+        TextRenderer_PrintTiles(&self->text, &self->window, 0x12, 1, s_Txt_AnimalRecordMenu_BuildPage_0, AR(a)->vfunc4C(2));
     }
     TextListMenu_AddListIcon(self, 0x28, 0x18, Animal_GetKindTextId(&a), 1, 0, 0);
-    TextListMenu_AddLine(self, 2, 2, data_0217ca58, EntityName_Get(self->animal - 0x30));
+    TextListMenu_AddLine(self, 2, 2, s_Fmt_AnimalRecordMenu_BuildPage_0, EntityName_Get(self->animal - 0x30));
     ListMenuBase_DrawBar(self, 6, 4, AR(a)->vfunc24(), 1000);
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextListMenu_AddLine(self, 0, 5, data_0217ca5c, ListMenuBase_GetSeasonName(self, AnimalRecordMenu_GetBirthday(&a).Season()),
+        TextListMenu_AddLine(self, 0, 5, s_Txt_AnimalRecordMenu_BuildPage_FR, ListMenuBase_GetSeasonName(self, AnimalRecordMenu_GetBirthday(&a).Season()),
                              AnimalRecordMenu_GetBirthday(&a).Day() + 1, AnimalRecordMenu_GetBirthday(&a).Year() + 1);
-        TextListMenu_AddLine(self, 1, 7, data_0217ca58, data_0217c6ac[AR(a)->vfuncFC()]);
+        TextListMenu_AddLine(self, 1, 7, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_0[AR(a)->vfuncFC()]);
     } else if (lang == 3) {
-        TextListMenu_AddLine(self, 0, 5, AnimalRecordMenu_GetBirthday(&a).Day() + 1 >= 10 ? data_0217ca6c : data_0217ca7c, AnimalRecordMenu_GetBirthday(&a).Day() + 1,
+        TextListMenu_AddLine(self, 0, 5, AnimalRecordMenu_GetBirthday(&a).Day() + 1 >= 10 ? s_Txt_AnimalRecordMenu_BuildPage_DE : s_Txt_AnimalRecordMenu_BuildPage_1_DE, AnimalRecordMenu_GetBirthday(&a).Day() + 1,
                              ListMenuBase_GetSeasonName(self, AnimalRecordMenu_GetBirthday(&a).Season()), AnimalRecordMenu_GetBirthday(&a).Year() + 1);
-        TextListMenu_AddLine(self, 1, 7, data_0217ca58, data_0217c6b4[AR(a)->vfuncFC()]);
+        TextListMenu_AddLine(self, 1, 7, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_1[AR(a)->vfuncFC()]);
     } else if (lang == 4) {
-        TextListMenu_AddLine(self, 0, 5, AnimalRecordMenu_GetBirthday(&a).Day() + 1 >= 10 ? data_0217ca8c : data_0217ca9c, AnimalRecordMenu_GetBirthday(&a).Day() + 1,
+        TextListMenu_AddLine(self, 0, 5, AnimalRecordMenu_GetBirthday(&a).Day() + 1 >= 10 ? s_Txt_AnimalRecordMenu_BuildPage_IT : s_Txt_AnimalRecordMenu_BuildPage_1_IT, AnimalRecordMenu_GetBirthday(&a).Day() + 1,
                              ListMenuBase_GetSeasonName(self, AnimalRecordMenu_GetBirthday(&a).Season()), AnimalRecordMenu_GetBirthday(&a).Year() + 1);
-        TextListMenu_AddLine(self, 1, 7, data_0217ca58, data_0217c6bc[AR(a)->vfuncFC()]);
+        TextListMenu_AddLine(self, 1, 7, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_2[AR(a)->vfuncFC()]);
     } else if (lang == 5) {
-        TextListMenu_AddLine(self, 0, 5, AnimalRecordMenu_GetBirthday(&a).Day() + 1 >= 10 ? data_0217caac : data_0217cac0, AnimalRecordMenu_GetBirthday(&a).Day() + 1,
+        TextListMenu_AddLine(self, 0, 5, AnimalRecordMenu_GetBirthday(&a).Day() + 1 >= 10 ? s_Txt_AnimalRecordMenu_BuildPage_ES : s_Txt_AnimalRecordMenu_BuildPage_1_ES, AnimalRecordMenu_GetBirthday(&a).Day() + 1,
                              ListMenuBase_GetSeasonName(self, AnimalRecordMenu_GetBirthday(&a).Season()), AnimalRecordMenu_GetBirthday(&a).Year() + 1);
-        TextListMenu_AddLine(self, 1, 7, data_0217ca58, data_0217c6c4[AR(a)->vfuncFC()]);
+        TextListMenu_AddLine(self, 1, 7, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_3[AR(a)->vfuncFC()]);
     } else if (lang == 1) {
-        TextListMenu_AddLine(self, 0, 5, data_0217cad4, ListMenuBase_GetSeasonName(self, AnimalRecordMenu_GetBirthday(&a).Season()),
+        TextListMenu_AddLine(self, 0, 5, s_Txt_AnimalRecordMenu_BuildPage_EN, ListMenuBase_GetSeasonName(self, AnimalRecordMenu_GetBirthday(&a).Season()),
                              AnimalRecordMenu_GetBirthday(&a).Day() + 1, AnimalRecordMenu_GetBirthday(&a).Year() + 1);
-        TextListMenu_AddLine(self, 1, 7, data_0217ca58, data_0217c6cc[AR(a)->vfuncFC()]);
+        TextListMenu_AddLine(self, 1, 7, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_4[AR(a)->vfuncFC()]);
     }
     lang = g_GameData->language;
     if (lang == 2) {
-        TextListMenu_AddLine(self, 0, 9, data_0217cae4);
-        TextListMenu_AddLine(self, 1, 0xb, data_0217ca58, data_0217c6d4[AR(a)->vfunc10()]);
+        TextListMenu_AddLine(self, 0, 9, s_Txt_AnimalRecordMenu_BuildPage_1_FR);
+        TextListMenu_AddLine(self, 1, 0xb, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_FR[AR(a)->vfunc10()]);
     } else if (lang == 3) {
-        TextListMenu_AddLine(self, 0, 9, data_0217caf4);
-        TextListMenu_AddLine(self, 1, 0xb, data_0217ca58, data_0217c6e8[AR(a)->vfunc10()]);
+        TextListMenu_AddLine(self, 0, 9, s_Txt_AnimalRecordMenu_BuildPage_2_DE);
+        TextListMenu_AddLine(self, 1, 0xb, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_DE[AR(a)->vfunc10()]);
     } else if (lang == 4) {
-        TextListMenu_AddLine(self, 0, 9, data_0217cb08);
-        TextListMenu_AddLine(self, 1, 0xb, data_0217ca58, data_0217c6fc[AR(a)->vfunc10()]);
+        TextListMenu_AddLine(self, 0, 9, s_Txt_AnimalRecordMenu_BuildPage_2_IT);
+        TextListMenu_AddLine(self, 1, 0xb, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_IT[AR(a)->vfunc10()]);
     } else if (lang == 5) {
-        TextListMenu_AddLine(self, 0, 9, data_0217cb18);
-        TextListMenu_AddLine(self, 1, 0xb, data_0217ca58, data_0217c710[AR(a)->vfunc10()]);
+        TextListMenu_AddLine(self, 0, 9, s_Txt_AnimalRecordMenu_BuildPage_2_ES);
+        TextListMenu_AddLine(self, 1, 0xb, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_ES[AR(a)->vfunc10()]);
     } else if (lang == 1) {
-        TextListMenu_AddLine(self, 0, 9, data_0217cb2c);
-        TextListMenu_AddLine(self, 1, 0xb, data_0217ca58, data_0217c724[AR(a)->vfunc10()]);
+        TextListMenu_AddLine(self, 0, 9, s_Txt_AnimalRecordMenu_BuildPage_1_EN);
+        TextListMenu_AddLine(self, 1, 0xb, s_Fmt_AnimalRecordMenu_BuildPage_0, s_AnimalRecordMenu_BuildPage_EN[AR(a)->vfunc10()]);
     }
     lang = g_GameData->language;
     if (lang == 2) {
         if (self->kind != 4) {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb40, data_0217c738[(u32)self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_2_FR, s_AnimalRecordMenu_BuildPage_1_FR[(u32)self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         } else {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb40, data_0217c738[self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_2_FR, s_AnimalRecordMenu_BuildPage_1_FR[self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         }
     } else if (lang == 3) {
         if (self->kind != 4) {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb54, data_0217c748[(u32)self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_3_DE, s_AnimalRecordMenu_BuildPage_1_DE[(u32)self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         } else {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb54, data_0217c748[self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_3_DE, s_AnimalRecordMenu_BuildPage_1_DE[self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         }
     } else if (lang == 4) {
         if (self->kind != 4) {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb6c, data_0217c758[(u32)self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_3_IT, s_AnimalRecordMenu_BuildPage_1_IT[(u32)self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         } else {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb6c, data_0217c758[self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_3_IT, s_AnimalRecordMenu_BuildPage_1_IT[self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         }
     } else if (lang == 5) {
         if (self->kind != 4) {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb80, data_0217c768[(u32)self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_3_ES, s_AnimalRecordMenu_BuildPage_1_ES[(u32)self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         } else {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb80, data_0217c768[self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_3_ES, s_AnimalRecordMenu_BuildPage_1_ES[self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         }
     } else if (lang == 1) {
         if (self->kind != 4) {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb94, data_0217c778[(u32)self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_2_EN, s_AnimalRecordMenu_BuildPage_1_EN[(u32)self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         } else {
-            TextListMenu_AddLine(self, 0, 0xd, data_0217cb94, data_0217c778[self->kind - 1]);
-            TextListMenu_AddLine(self, 1, 0xf, data_0217cb50, AR(a)->vfunc4C(0));
+            TextListMenu_AddLine(self, 0, 0xd, s_Txt_AnimalRecordMenu_BuildPage_2_EN, s_AnimalRecordMenu_BuildPage_1_EN[self->kind - 1]);
+            TextListMenu_AddLine(self, 1, 0xf, s_Fmt_AnimalRecordMenu_BuildPage_FR, AR(a)->vfunc4C(0));
         }
     }
     lang = g_GameData->language;
     if (lang == 2) {
-        TextListMenu_AddLine(self, 0, 0x11, data_0217cba8, AR(a)->vfunc58() + 1);
+        TextListMenu_AddLine(self, 0, 0x11, s_Txt_AnimalRecordMenu_BuildPage_3_FR, AR(a)->vfunc58() + 1);
     } else if (lang == 3) {
-        TextListMenu_AddLine(self, 0, 0x11, data_0217cbc0, AR(a)->vfunc58() + 1);
+        TextListMenu_AddLine(self, 0, 0x11, s_Txt_AnimalRecordMenu_BuildPage_4_DE, AR(a)->vfunc58() + 1);
     } else if (lang == 4) {
-        TextListMenu_AddLine(self, 0, 0x11, data_0217cbd4, AR(a)->vfunc58() + 1);
+        TextListMenu_AddLine(self, 0, 0x11, s_Txt_AnimalRecordMenu_BuildPage_4_IT, AR(a)->vfunc58() + 1);
     } else if (lang == 5) {
-        TextListMenu_AddLine(self, 0, 0x11, data_0217cbf0, AR(a)->vfunc58() + 1);
+        TextListMenu_AddLine(self, 0, 0x11, s_Txt_AnimalRecordMenu_BuildPage_4_ES, AR(a)->vfunc58() + 1);
     } else if (lang == 1) {
-        TextListMenu_AddLine(self, 0, 0x11, data_0217cc04, AR(a)->vfunc58() + 1);
+        TextListMenu_AddLine(self, 0, 0x11, s_Txt_AnimalRecordMenu_BuildPage_3_EN, AR(a)->vfunc58() + 1);
     }
     TextListMenu_ShowListIcons(self);
     TextListMenu_DrawLines(self);
@@ -263,7 +263,7 @@ void AnimalRecordMenu_BuildPage(AnimalRecordMenu *self) {
 }
 
 // 0x02039344
-/* Inline virtual function (vtable data_02189830) returning -1. */
+/* Inline virtual function (vtable vtbl_AnimalNone) returning -1. */
 int AnimalNone_GetProductVariant(void) {
     return -1;
 }

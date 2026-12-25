@@ -9,7 +9,7 @@
  * The file owns its data [T2]. Vtable shadow of the 32 x 24 BG screen buffer (U16BUF_SHADOW,
  * game/U16Buf.h): the compiler emits _ZTVN2vt9U16Buf768E (0x02174B44, the original copy that
  * the whole game uses) and its thunks 0x02006F0C / 0x02006F1C; key function Ptr(int) 0x02006B20.
- * The compiler vtable is the last object of the shared .data (data_02174a9c..vtbl_StateMsg
+ * The compiler vtable is the last object of the shared .data (s_ScreenBuf_CopyFrom_0..vtbl_StateMsg
  * before it); the vtable copies after it (0x02174B98..0x02174CFC: HeapArray, UiButtonBase,
  * ScreenBuf, BufRect, Array<u16, 768>, the {1, 0, 0} words, ...) are a second .data section
  * (s59_data2), then the strings.
@@ -21,7 +21,7 @@ U16BUF_SHADOW(U16Buf768, ShadowU16Buf768Base)
 }  // namespace vt
 
 
-/* State 0x6D (constructor BirthdayState_Construct, vtable data_02174b08); only used fields are named. */
+/* State 0x6D (constructor BirthdayState_Construct, vtable vtbl_BirthdayState); only used fields are named. */
 struct BirthdayStateRaw {
     void *vtable;            /* 0x0000 */
     int id;                  /* 0x0004: 0x6D */
@@ -86,7 +86,7 @@ struct RectTmp {
     RectTmp(int x_, int y_, int w_, int h_) : vtable(vtbl_RectObj), x(x_), y(y_), w(w_), h(h_) {}
 };
 
-/* Rectangle of a u16 buffer (copy ctor BufRect_Copy, then vtable data_02174c48 and the buffer). */
+/* Rectangle of a u16 buffer (copy ctor BufRect_Copy, then vtable vtbl_BufRectDst and the buffer). */
 struct BufRectVar {
     void *vtable;  /* 0x00 */
     int x;         /* 0x04 */
@@ -97,7 +97,7 @@ struct BufRectVar {
     void *buf;     /* 0x18 */
 };
 
-/* View of data_02174a9c for the {x, y} at 0x19C (declared size 2 * offset + 4, see the
+/* View of s_ScreenBuf_CopyFrom_0 for the {x, y} at 0x19C (declared size 2 * offset + 4, see the
    "Cleanup W" idiom in docs/idioms/globals_data.md). */
 struct BirthdayStaticsView19C {
     u8 pre[0x19C];
@@ -105,10 +105,10 @@ struct BirthdayStaticsView19C {
     int y;
     u8 post[0x19C - 4];
 };
-namespace view19c { extern "C" BirthdayStaticsView19C data_02174a9c; }
+namespace view19c { extern "C" BirthdayStaticsView19C s_ScreenBuf_CopyFrom_0; }
 
 /* Per-language, per-season value with an 8-byte stride (two interleaved tables, x at
-   data_02148350 and width at data_02148354). */
+   s_BirthdayState_Construct_1 and width at s_BirthdayState_HandleTouch_0). */
 struct SeasonVal {
     int v;
     int pad;
@@ -128,35 +128,35 @@ struct SizeBaseObj {
 
 extern "C" {
 
-extern char data_02148200[];
-extern WindowMode4Data data_0214824c;
-extern const char *data_02148308[];
-extern const SeasonVal data_02148350[][4];
-extern const SeasonVal data_02148354[][4];
-extern const SeasonVal data_02148358[][4];
-extern const SeasonVal data_0214835c[][4];
-extern const SeasonVal data_02148360[][4];
-extern const SeasonVal data_02148364[][4];
-extern const SeasonVal data_02148368[][4];
-extern const SeasonVal data_0214836c[][4];
+extern char s_BirthdayState_Construct_0[];
+extern WindowMode4Data s_BirthdayState_Update_0;
+extern const char *s_BirthdayState_Update_1[];
+extern const SeasonVal s_BirthdayState_Construct_1[][4];
+extern const SeasonVal s_BirthdayState_HandleTouch_0[][4];
+extern const SeasonVal s_BirthdayState_HandleTouch_1[][4];
+extern const SeasonVal s_BirthdayState_HandleTouch_2[][4];
+extern const SeasonVal s_BirthdayState_HandleTouch_3[][4];
+extern const SeasonVal s_BirthdayState_HandleTouch_4[][4];
+extern const SeasonVal s_BirthdayState_HandleTouch_5[][4];
+extern const SeasonVal s_BirthdayState_HandleTouch_6[][4];
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
-extern char data_02174a9c[];
-extern char data_02174aa0[];
-extern const char *data_02174ab0[];
-extern char data_02174b08[];
+extern char s_ScreenBuf_CopyFrom_0[];
+extern char s_BirthdayState_Construct_2[];
+extern const char *s_BirthdayState_SelectSeason_0[];
+extern char vtbl_BirthdayState[];
 extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
-extern char data_02174c48[];
-extern void *data_02174c5c[];
-extern void *data_02174cbc[];
+extern char vtbl_BufRectDst[];
+extern void *vtbl_ArrayU16x768[];
+extern void *vtbl_SizeBase[];
 extern void *vtbl_RectObj[];
-extern char data_02174cdc[];
-extern void *data_02174cf0[];
-extern char data_02174dd4[];
+extern char s_BufRect_CopyFrom_0[];
+extern void *vtbl_BufRect[];
+extern char s_Fmt_BirthdayState_Construct_0[];
 extern char _ZTV13UiTouchButton[];
 extern char g_VramFreeOffset[];
 extern char g_TextStyle[];
@@ -244,8 +244,8 @@ struct U059SeasonXW {
 };
 namespace u059v {
 extern "C" const u32 g_VramFreeOffset;
-extern "C" const U059SeasonXW data_02148350[][4];
-extern "C" const char *const data_02148200[];
+extern "C" const U059SeasonXW s_BirthdayState_Construct_1[][4];
+extern "C" const char *const s_BirthdayState_Construct_0[];
 extern "C" TextStyle g_TextStyle;
 extern "C" TextStyle g_TextStyle2;
 }
@@ -263,7 +263,7 @@ extern "C" ConsObj *ConsObj_Construct(ConsObj *self);
 // 0x020059f4
 BirthdayState *BirthdayState_Construct(BirthdayState *self, StateMachine *owner) {
     u059r::MenuState_Construct(self, owner, 0x6d, 5);
-    self->vtable = data_02174b08;
+    self->vtable = vtbl_BirthdayState;
     u059r::TextRenderer_Construct(&self->text, 0);
     {
         U16Buf<768> *p_ = &self->cal;
@@ -277,38 +277,38 @@ BirthdayState *BirthdayState_Construct(BirthdayState *self, StateMachine *owner)
     UI_BUTTON_CONSTRUCT(b, self->button, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
     ConsBg_Load(0x1d, (void *)((u059v::g_VramFreeOffset & ~0x1f) + 0x6204000), 0, 4, 0);
     U059_REG_DB_BG1CNT = (u16)((U059_REG_DB_BG1CNT & ~3) | 2);
-    ScreenBuf_CopyFrom((SizeBaseObj *)&self->cal, (const u16 *)data_02174aa0);
+    ScreenBuf_CopyFrom((SizeBaseObj *)&self->cal, (const u16 *)s_BirthdayState_Construct_2);
     int tile = *(u32 *)&u059v::g_VramFreeOffset >> 5;
     int chr = tile + 0x40;
     TextRenderer_SetArea0Chr(&self->text, chr);
     TextRenderer_SetArea1Chr(&self->text, chr);
     TextRenderer_UseArea0(&self->text);
-    int end = TextRenderer_Print(&self->text, &self->screen, 5, 1, u059v::data_02148200[g_GameData->language - 1]);
+    int end = TextRenderer_Print(&self->text, &self->screen, 5, 1, u059v::s_BirthdayState_Construct_0[g_GameData->language - 1]);
     self->chr23C4 = end + 0xe;
     self->chr23C6 = end + 0x1e;
     int base = tile + 8;
     for (int s = 0; s < 4; s++) {
         int lang = g_GameData->language;
         int i;
-        for (i = 0; i < u059v::data_02148350[lang][s].w; i++) {
+        for (i = 0; i < u059v::s_BirthdayState_Construct_1[lang][s].w; i++) {
             int w2;  /* second width read: its own named local; lang reassigned (registers r8 / r10) */
             int w = self->screen.width;
             int c = base + i;
-            *(u16 *)((u8 *)self->screen.Buf()->Data() + w * 10 + (i + u059v::data_02148350[lang][s].x) * 2) = c + 0x5000;
+            *(u16 *)((u8 *)self->screen.Buf()->Data() + w * 10 + (i + u059v::s_BirthdayState_Construct_1[lang][s].x) * 2) = c + 0x5000;
             lang = g_GameData->language;
             w2 = self->screen.width;
-            *(u16 *)((u8 *)self->screen.Buf()->Data() + w2 * 12 + (i + u059v::data_02148350[lang][s].x) * 2) =
-                c + u059v::data_02148350[lang][s].w + 0x5000;
+            *(u16 *)((u8 *)self->screen.Buf()->Data() + w2 * 12 + (i + u059v::s_BirthdayState_Construct_1[lang][s].x) * 2) =
+                c + u059v::s_BirthdayState_Construct_1[lang][s].w + 0x5000;
             lang = g_GameData->language;
         }
-        base += u059v::data_02148350[lang][s].w * 2;
+        base += u059v::s_BirthdayState_Construct_1[lang][s].w * 2;
     }
     TextRenderer_UseArea1(&self->text);
     self->text.SetStyle(u059v::g_TextStyle);
     int day = 1;
     for (int y = 9; y < 0x16; y += 3) {
         for (int x = 4; x < 0x1f; x += 4) {
-            TextRenderer_Print(&self->text, &self->cal, x + 1, y, data_02174dd4, day);
+            TextRenderer_Print(&self->text, &self->cal, x + 1, y, s_Fmt_BirthdayState_Construct_0, day);
             day++;
             if (day > 30) {
                 break;
@@ -364,7 +364,7 @@ ScreenBuf768View *_ZN2vt9U16Buf768D1Ev(ScreenBuf768View *self) {
         (U059_SCREEN(self)->Data() + (y) * w_)[x] = (chr) + ((pal) << 12);        \
     } while (0)
 /* Touch column tx (tiles) inside the name of season s. */
-/* (dsd split the table per season: x of season s at data_02148350 + 8 * s, width 4 bytes later.) */
+/* (dsd split the table per season: x of season s at s_BirthdayState_Construct_1 + 8 * s, width 4 bytes later.) */
 #define U059_IN_SEASON0(lang, xs, ws, tx) (xs[lang][0].v <= (tx) && (tx) < xs[lang][0].v + ws[lang][0].v)
 #define U059_IN_SEASON(lang, xs, ws, tx) \
     ((tx) >= xs[lang][0].v && (tx) < xs[lang][0].v + *(const int *)((const u8 *)ws + (lang) * 32))
@@ -419,8 +419,8 @@ int BirthdayState_Update(BirthdayStateRaw *self, int arg) {
         case 0: {
             TextSlot_SetDate(0, self->season, self->day);
             int lang = g_GameData->language;
-            StateMachine_PostMenu4(self->owner, data_0214824c, data_02148308[lang * 3],
-                                   data_02148308[lang * 3 + 1], data_02148308[lang * 3 + 2], 1);
+            StateMachine_PostMenu4(self->owner, s_BirthdayState_Update_0, s_BirthdayState_Update_1[lang * 3],
+                                   s_BirthdayState_Update_1[lang * 3 + 1], s_BirthdayState_Update_1[lang * 3 + 2], 1);
             self->step = 1;
             break;
         }
@@ -487,13 +487,13 @@ BOOL BirthdayState_HandleTouch(BirthdayStateRaw *self) {
             int lang = g_GameData->language;
             int tx = *(u16 *)g_TouchX >> 3;
             u32 season = 4;
-            if (U059_IN_SEASON0(lang, data_02148350, data_02148354, tx)) {
+            if (U059_IN_SEASON0(lang, s_BirthdayState_Construct_1, s_BirthdayState_HandleTouch_0, tx)) {
                 season = 0;
-            } else if (U059_IN_SEASON(lang, data_02148358, data_0214835c, tx)) {
+            } else if (U059_IN_SEASON(lang, s_BirthdayState_HandleTouch_1, s_BirthdayState_HandleTouch_2, tx)) {
                 season = 1;
-            } else if (U059_IN_SEASON(lang, data_02148360, data_02148364, tx)) {
+            } else if (U059_IN_SEASON(lang, s_BirthdayState_HandleTouch_3, s_BirthdayState_HandleTouch_4, tx)) {
                 season = 2;
-            } else if (U059_IN_SEASON(lang, data_02148368, data_0214836c, tx)) {
+            } else if (U059_IN_SEASON(lang, s_BirthdayState_HandleTouch_5, s_BirthdayState_HandleTouch_6, tx)) {
                 season = 3;
             }
             if (season < 4) {
@@ -531,14 +531,14 @@ void BirthdayState_SetIconTiles(BirthdayStateRaw *self, int x) {
 void BirthdayState_SelectSeason(BirthdayStateRaw *self, int season) {
     if (self->season != 0xFF) {
         int lang = g_GameData->language;
-        SubBg_FillRect(self, data_02148350[lang][self->season].v, 5, data_02148354[lang][self->season].v, 2, 0);
+        SubBg_FillRect(self, s_BirthdayState_Construct_1[lang][self->season].v, 5, s_BirthdayState_HandleTouch_0[lang][self->season].v, 2, 0);
     }
     self->season = season;
     int lang = g_GameData->language;
-    SubBg_FillRect(self, data_02148350[lang][self->season].v, 5, data_02148354[lang][self->season].v, 2,
+    SubBg_FillRect(self, s_BirthdayState_Construct_1[lang][self->season].v, 5, s_BirthdayState_HandleTouch_0[lang][self->season].v, 2,
                   (u059c::g_VramFreeOffset >> 5) + 4 + 0x4000);
     TextRenderer_PrintAt(self->text, *(u16 *)self->unk23C4 + 0xC, U059_SCREEN(self), 0x12, 1,
-                  data_02174ab0[season + (g_GameData->language * 4 - 4)]);
+                  s_BirthdayState_SelectSeason_0[season + (g_GameData->language * 4 - 4)]);
 }
 
 // 0x02006808
@@ -548,7 +548,7 @@ void BirthdayState_SelectDay(BirthdayStateRaw *self, int day) {
     d = day - 1;
     self->day = day;
     SubBg_FillRect(self, (d % 7) * 4 + 4, (d / 7) * 3 + 8, 4, 3, (u059c::g_VramFreeOffset >> 5) + 4 + 0x4000);
-    TextRenderer_PrintAt(self->text, *(u16 *)(self->unk23C4 + 2) + 0x10, U059_SCREEN(self), 0x1C, 1, data_02174dd4, day);
+    TextRenderer_PrintAt(self->text, *(u16 *)(self->unk23C4 + 2) + 0x10, U059_SCREEN(self), 0x1C, 1, s_Fmt_BirthdayState_Construct_0, day);
 }
 
 // 0x02006944
@@ -581,8 +581,8 @@ void *ScreenBuf_Dtor(void *self) {
 void ScreenBuf_CopyFrom(SizeBaseObj *self, const u16 *src) {
     BufRectVar r;
     BufRect_Copy((BufRectObj *)&r,
-                  (const BufRectObj *)&RectTmp(view19c::data_02174a9c.x, view19c::data_02174a9c.y, self->unk4, self->unk8));
-    r.vtable = data_02174c48;
+                  (const BufRectObj *)&RectTmp(view19c::s_ScreenBuf_CopyFrom_0.x, view19c::s_ScreenBuf_CopyFrom_0.y, self->unk4, self->unk8));
+    r.vtable = vtbl_BufRectDst;
     r.buf = self;
     BufRect_CopyFrom(&r, src);
     BufRect_DtorBody(&r);
@@ -600,7 +600,7 @@ void RectObj_Dtor(void *self) {
 
 // 0x02006a50
 SizeBaseObj *SizeBase_Construct(SizeBaseObj *self, int a, int b) {
-    self->vtable = data_02174cbc;
+    self->vtable = vtbl_SizeBase;
     self->unk4 = a;
     self->unk8 = b;
     return self;
@@ -636,7 +636,7 @@ extern "C" {
 
 // 0x02006ab4
 void *ArrayU16x768_Construct(void *self) {
-    *(void **)self = data_02174c5c;
+    *(void **)self = vtbl_ArrayU16x768;
     return self;
 }
 
@@ -706,7 +706,7 @@ int BufRect_Index(BufRectObj *self, const int *x, const int *y) {
 // 0x02006ba0
 BufRectObj *BufRect_Copy(BufRectObj *self, const BufRectObj *src) {
     RectObj_Copy(self, src);
-    self->vtable = data_02174cf0;
+    self->vtable = vtbl_BufRect;
     self->unk14 = 0;
     return self;
 }
@@ -742,14 +742,14 @@ struct BbPoint {
     int x;
     int y;
 };
-/* View of data_02174a9c for the buffer origin {x, y} at 0x244, declared 2 * 0x244 + 4 bytes long
+/* View of s_ScreenBuf_CopyFrom_0 for the buffer origin {x, y} at 0x244, declared 2 * 0x244 + 4 bytes long
    (globals_data.md "declared size": x loaded early, y after the rectangle's first stores). */
 struct BirthdayStaticsView244 {
     u8 pre[0x244];
     BbPoint origin;
     u8 tail[0x240];
 };
-namespace view244 { extern "C" BirthdayStaticsView244 data_02174a9c; }
+namespace view244 { extern "C" BirthdayStaticsView244 s_ScreenBuf_CopyFrom_0; }
 
 /* Bounds of a buffer at the origin (RectObj, vtable vtbl_RectObj), built as a temporary. */
 struct BbRect {
@@ -787,7 +787,7 @@ static inline BOOL BbContains(const BbIter *r, const u32 &px, const u32 &py) {
 }
 
 static inline BOOL BbInBufAt(BbIter *it, const u32 &px, const u32 &py) {
-    return BbRect(view244::data_02174a9c.origin, *(BbBuf *)it->buf).Contains(px, py);
+    return BbRect(view244::s_ScreenBuf_CopyFrom_0.origin, *(BbBuf *)it->buf).Contains(px, py);
 }
 
 /* End test of a rectangle iterator: the cell at `index` lies outside the rectangle or outside its
@@ -832,7 +832,7 @@ void BufRect_CopyFrom(void *self, const u16 *src) {
     while (!BbAtEnd(it)) {
         BbCellE(it) = *src;
         BufRectObj t;
-        BufRect_InitCursor(&t, (BufRectObj *)it, (const int *)data_02174cdc);
+        BufRect_InitCursor(&t, (BufRectObj *)it, (const int *)s_BufRect_CopyFrom_0);
     }
 }
 
@@ -852,7 +852,7 @@ void BufRect_Dtor(void *self) {
 // 0x02006df4
 void BufRect_InitCursor(BufRectObj *self, BufRectObj *src, const int *step) {
     RectObj_Copy(self, src);
-    self->vtable = data_02174cf0;
+    self->vtable = vtbl_BufRect;
     self->unk14 = 0;
     int y = src->unk8 + src->unk14 / src->unkC;
     int x = src->unk4 + src->unk14 % src->unkC;
@@ -977,57 +977,57 @@ void RectObj_Dtor(void);
 void RectObj_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
-extern char data_02174cfc[];
-extern char data_02174d00[];
-extern char data_02174d04[];
-extern char data_02174d08[];
-extern char data_02174d0c[];
-extern char data_02174d10[];
-extern char data_02174d14[];
-extern char data_02174d18[];
-extern char data_02174d1c[];
-extern char data_02174d24[];
-extern char data_02174d2c[];
-extern char data_02174d34[];
-extern char data_02174d40[];
-extern char data_02174d4c[];
-extern char data_02174d58[];
-extern char data_02174d64[];
-extern char data_02174d70[];
-extern char data_02174d7c[];
-extern char data_02174d8c[];
-extern char data_02174d9c[];
-extern char data_02174dac[];
-extern char data_02174dc0[];
-extern char data_02174dd8[];
-extern char data_02174de4[];
-extern char data_02174df0[];
-extern char data_02174dfc[];
-extern char data_02174e08[];
-extern char data_02174e14[];
-extern char data_02174e20[];
-extern char data_02174e2c[];
-extern char data_02174e38[];
-extern char data_02174e44[];
-extern char data_02174e50[];
-extern char data_02174e5c[];
-extern char data_02174e68[];
-extern char data_02174e74[];
-extern char data_02174e80[];
-extern char data_02174e8c[];
-extern char data_02174e98[];
-extern char data_02174ea4[];
+extern char s_Txt_BufRect_DeletingDtor_0[];
+extern char s_Txt_BufRect_DeletingDtor_1[];
+extern char s_Txt_BufRect_DeletingDtor_2[];
+extern char s_Txt_BufRect_DeletingDtor_3[];
+extern char s_Txt_BufRect_DeletingDtor_4[];
+extern char s_Txt_BufRect_DeletingDtor_5[];
+extern char s_Txt_BufRect_DeletingDtor_6[];
+extern char s_Txt_BufRect_DeletingDtor_7[];
+extern char s_Txt_BufRect_DeletingDtor_8[];
+extern char s_Txt_BufRect_DeletingDtor_9[];
+extern char s_Txt_BufRect_DeletingDtor_10[];
+extern char s_Txt_BufRect_DeletingDtor_11[];
+extern char s_Txt_BufRect_DeletingDtor_12[];
+extern char s_Txt_BufRect_DeletingDtor_13[];
+extern char s_Txt_BufRect_DeletingDtor_14[];
+extern char s_Txt_BufRect_DeletingDtor_15[];
+extern char s_Txt_BufRect_DeletingDtor_16[];
+extern char s_Txt_BufRect_DeletingDtor_17[];
+extern char s_Txt_BufRect_DeletingDtor_18[];
+extern char s_Txt_BufRect_DeletingDtor_19[];
+extern char s_Txt_BufRect_DeletingDtor_20[];
+extern char s_Txt_BufRect_DeletingDtor_21[];
+extern char s_Txt_BufRect_DeletingDtor_22[];
+extern char s_Txt_BufRect_DeletingDtor_23[];
+extern char s_Txt_BufRect_DeletingDtor_24[];
+extern char s_Txt_BufRect_DeletingDtor_25[];
+extern char s_Txt_BufRect_DeletingDtor_26[];
+extern char s_Txt_BufRect_DeletingDtor_27[];
+extern char s_Txt_BufRect_DeletingDtor_28[];
+extern char s_Txt_BufRect_DeletingDtor_29[];
+extern char s_Txt_BufRect_DeletingDtor_30[];
+extern char s_Txt_BufRect_DeletingDtor_31[];
+extern char s_Txt_BufRect_DeletingDtor_32[];
+extern char s_Txt_BufRect_DeletingDtor_33[];
+extern char s_Txt_BufRect_DeletingDtor_34[];
+extern char s_Txt_BufRect_DeletingDtor_35[];
+extern char s_Txt_BufRect_DeletingDtor_36[];
+extern char s_Txt_BufRect_DeletingDtor_37[];
+extern char s_Txt_BufRect_DeletingDtor_38[];
+extern char s_Txt_BufRect_DeletingDtor_39[];
 #pragma explicit_zero_data on
-extern void *const data_02148200[] = {
-    (void *)data_02174d34, (void *)data_02174d7c, (void *)data_02174d40,
-    (void *)data_02174d4c, (void *)data_02174d58, NULL,
+extern void *const s_BirthdayState_Construct_0[] = {
+    (void *)s_Txt_BufRect_DeletingDtor_11, (void *)s_Txt_BufRect_DeletingDtor_17, (void *)s_Txt_BufRect_DeletingDtor_12,
+    (void *)s_Txt_BufRect_DeletingDtor_13, (void *)s_Txt_BufRect_DeletingDtor_14, NULL,
     (void *)0x4, NULL, NULL,
     NULL, NULL, NULL,
     NULL, (void *)0x3, NULL,
     NULL, NULL, NULL,
     NULL,
 };
-extern const u32 data_0214824c[] = {
+extern const u32 s_BirthdayState_Update_0[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
@@ -1035,36 +1035,36 @@ extern const u32 data_0214824c[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern void *const data_02148308[] = {
-    (void *)data_02174dc0, (void *)data_02174d1c, (void *)data_02174d2c,
-    (void *)data_02174d70, (void *)data_02174d18, (void *)data_02174d04,
-    (void *)data_02174d9c, (void *)data_02174d08, (void *)data_02174d0c,
-    (void *)data_02174d8c, (void *)data_02174cfc, (void *)data_02174d24,
-    (void *)data_02174d64, (void *)data_02174d00, (void *)data_02174d04,
-    (void *)data_02174dac, (void *)data_02174d10, (void *)data_02174d14,
+extern void *const s_BirthdayState_Update_1[] = {
+    (void *)s_Txt_BufRect_DeletingDtor_21, (void *)s_Txt_BufRect_DeletingDtor_8, (void *)s_Txt_BufRect_DeletingDtor_10,
+    (void *)s_Txt_BufRect_DeletingDtor_16, (void *)s_Txt_BufRect_DeletingDtor_7, (void *)s_Txt_BufRect_DeletingDtor_2,
+    (void *)s_Txt_BufRect_DeletingDtor_19, (void *)s_Txt_BufRect_DeletingDtor_3, (void *)s_Txt_BufRect_DeletingDtor_4,
+    (void *)s_Txt_BufRect_DeletingDtor_18, (void *)s_Txt_BufRect_DeletingDtor_0, (void *)s_Txt_BufRect_DeletingDtor_9,
+    (void *)s_Txt_BufRect_DeletingDtor_15, (void *)s_Txt_BufRect_DeletingDtor_1, (void *)s_Txt_BufRect_DeletingDtor_2,
+    (void *)s_Txt_BufRect_DeletingDtor_20, (void *)s_Txt_BufRect_DeletingDtor_5, (void *)s_Txt_BufRect_DeletingDtor_6,
 };
-extern const u32 data_02148350[] = {
+extern const u32 s_BirthdayState_Construct_1[] = {
     0x00000008,
 };
-extern const u32 data_02148354[] = {
+extern const u32 s_BirthdayState_HandleTouch_0[] = {
     0x00000002,
 };
-extern const u32 data_02148358[] = {
+extern const u32 s_BirthdayState_HandleTouch_1[] = {
     0x0000000e,
 };
-extern const u32 data_0214835c[] = {
+extern const u32 s_BirthdayState_HandleTouch_2[] = {
     0x00000002,
 };
-extern const u32 data_02148360[] = {
+extern const u32 s_BirthdayState_HandleTouch_3[] = {
     0x00000014,
 };
-extern const u32 data_02148364[] = {
+extern const u32 s_BirthdayState_HandleTouch_4[] = {
     0x00000002,
 };
-extern const u32 data_02148368[] = {
+extern const u32 s_BirthdayState_HandleTouch_5[] = {
     0x00000018,
 };
-extern const u32 data_0214836c[] = {
+extern const u32 s_BirthdayState_HandleTouch_6[] = {
     0x00000002, 0x00000008, 0x00000004, 0x0000000d, 0x00000006, 0x00000014, 0x00000003, 0x00000018,
     0x00000005, 0x00000007, 0x00000007, 0x0000000f, 0x00000003, 0x00000013, 0x00000006, 0x0000001a,
     0x00000004, 0x00000005, 0x00000006, 0x0000000c, 0x00000006, 0x00000013, 0x00000005, 0x00000019,
@@ -1079,23 +1079,23 @@ extern const u32 data_0214836c[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-u32 data_02174a9c[] = {
+u32 s_ScreenBuf_CopyFrom_0[] = {
     0xffff0000,
 };
-u32 data_02174aa0[] = {
+u32 s_BirthdayState_Construct_2[] = {
     0x00000000, 0x00000004, 0x00000000, 0x00000002,
 };
-void *data_02174ab0[] = {
-    (void *)data_02174dd8, (void *)data_02174de4, (void *)data_02174df0,
-    (void *)data_02174dfc, (void *)data_02174e08, (void *)data_02174e14,
-    (void *)data_02174e20, (void *)data_02174e2c, (void *)data_02174e38,
-    (void *)data_02174e44, (void *)data_02174e50, (void *)data_02174dfc,
-    (void *)data_02174e5c, (void *)data_02174e68, (void *)data_02174e74,
-    (void *)data_02174e80, (void *)data_02174e5c, (void *)data_02174e8c,
-    (void *)data_02174e98, (void *)data_02174ea4, NULL,
+void *s_BirthdayState_SelectSeason_0[] = {
+    (void *)s_Txt_BufRect_DeletingDtor_22, (void *)s_Txt_BufRect_DeletingDtor_23, (void *)s_Txt_BufRect_DeletingDtor_24,
+    (void *)s_Txt_BufRect_DeletingDtor_25, (void *)s_Txt_BufRect_DeletingDtor_26, (void *)s_Txt_BufRect_DeletingDtor_27,
+    (void *)s_Txt_BufRect_DeletingDtor_28, (void *)s_Txt_BufRect_DeletingDtor_29, (void *)s_Txt_BufRect_DeletingDtor_30,
+    (void *)s_Txt_BufRect_DeletingDtor_31, (void *)s_Txt_BufRect_DeletingDtor_32, (void *)s_Txt_BufRect_DeletingDtor_25,
+    (void *)s_Txt_BufRect_DeletingDtor_33, (void *)s_Txt_BufRect_DeletingDtor_34, (void *)s_Txt_BufRect_DeletingDtor_35,
+    (void *)s_Txt_BufRect_DeletingDtor_36, (void *)s_Txt_BufRect_DeletingDtor_33, (void *)s_Txt_BufRect_DeletingDtor_37,
+    (void *)s_Txt_BufRect_DeletingDtor_38, (void *)s_Txt_BufRect_DeletingDtor_39, NULL,
     NULL,
 };
-void *data_02174b08[] = {
+void *vtbl_BirthdayState[] = {
     (void *)BirthdayState_Dtor, (void *)BirthdayState_DeletingDtor, (void *)BirthdayState_Update,
     (void *)BirthdayState_Draw, (void *)State_DefaultDrawMain, (void *)BirthdayState_Load,
     (void *)MenuState_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -1126,11 +1126,11 @@ void *vtbl_LocalU16Buffer[] = {
     NULL, NULL, NULL,
     NULL, NULL,
 };
-void *data_02174c48[] = {
+void *vtbl_BufRectDst[] = {
     (void *)BufRectDst_Dtor, (void *)BufRectDst_DeletingDtor, (void *)BufRect_Index,
     NULL, NULL,
 };
-void *data_02174c5c[] = {
+void *vtbl_ArrayU16x768[] = {
     (void *)ArrayU16x768_Dtor, (void *)ArrayU16x768_DeletingDtor, (void *)_ZN5ArrayItLi768EE5BeginEv,
     (void *)_ZNK5ArrayItLi768EE5BeginEv, (void *)_ZN5ArrayItLi768EE3EndEv, (void *)_ZNK5ArrayItLi768EE3EndEv,
     (void *)_ZNK5ArrayItLi768EE4SizeEv, (void *)_ZN5ArrayItLi768EE2AtEi, (void *)_ZNK5ArrayItLi768EE2AtEi,
@@ -1140,61 +1140,61 @@ void *data_02174c5c[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-void *data_02174cbc[] = {
+void *vtbl_SizeBase[] = {
     (void *)SizeBase_VDtor, (void *)SizeBase_DeletingDtor, NULL,
     NULL, NULL, NULL,
 };
 void *vtbl_RectObj[] = {
     (void *)RectObj_Dtor, (void *)RectObj_DeletingDtor,
 };
-u32 data_02174cdc[] = {
+u32 s_BufRect_CopyFrom_0[] = {
     0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-void *data_02174cf0[] = {
+void *vtbl_BufRect[] = {
     (void *)BufRect_Dtor, (void *)BufRect_DeletingDtor, (void *)BufRect_Index,
 };
 #pragma section s59_data2 end
-char data_02174cfc[] = "Ja";
-char data_02174d00[] = "S\xc4";
-char data_02174d04[] = "No";
-char data_02174d08[] = "Oui";
-char data_02174d0c[] = "Non";
-char data_02174d10[] = "S\xc5.";
-char data_02174d14[] = "No.";
-char data_02174d18[] = "Yes";
-char data_02174d1c[] = "\x82\xcd\x82\xa2";
-char data_02174d24[] = "Nein";
-char data_02174d2c[] = "\x82\xa2\x82\xa2\x82\xa6";
-char data_02174d34[] = "Birthday";
-char data_02174d40[] = "Geburtstag";
-char data_02174d4c[] = "Compleanno";
-char data_02174d58[] = "Cumplea\xc8os";
-char data_02174d64[] = "\xff  va bene?";
-char data_02174d70[] = "Is \xff  okay?";
-char data_02174d7c[] = "Anniversaire";
-char data_02174d8c[] = "Ist \xff  O.K.?";
-char data_02174d9c[] = "\xff , \xc0" "a te va ?";
-char data_02174dac[] = "\xd3" "Est\xbd bien el \xff ?";
-char data_02174dc0[] = "\xff \x93\xfa\x82\xc5\x82\xa2\x82\xa2\x82\xc5\x82\xb7\x82\xa9\x81H";
-char data_02174dd4[] = "%2d";
-char data_02174dd8[] = "Spring   ";
-char data_02174de4[] = "Summer   ";
-char data_02174df0[] = "Fall     ";
-char data_02174dfc[] = "Winter   ";
-char data_02174e08[] = "Printemps";
-char data_02174e14[] = "Et\xc2      ";
-char data_02174e20[] = "Automne  ";
-char data_02174e2c[] = "Hiver    ";
-char data_02174e38[] = "Fr\xd0hling ";
-char data_02174e44[] = "Sommer   ";
-char data_02174e50[] = "Herbst   ";
-char data_02174e5c[] = "Primavera";
-char data_02174e68[] = "Estate   ";
-char data_02174e74[] = "Autunno  ";
-char data_02174e80[] = "Inverno  ";
-char data_02174e8c[] = "Verano   ";
-char data_02174e98[] = "Oto\xc8o    ";
-char data_02174ea4[] = "Invierno ";
+char s_Txt_BufRect_DeletingDtor_0[] = "Ja";
+char s_Txt_BufRect_DeletingDtor_1[] = "S\xc4";
+char s_Txt_BufRect_DeletingDtor_2[] = "No";
+char s_Txt_BufRect_DeletingDtor_3[] = "Oui";
+char s_Txt_BufRect_DeletingDtor_4[] = "Non";
+char s_Txt_BufRect_DeletingDtor_5[] = "S\xc5.";
+char s_Txt_BufRect_DeletingDtor_6[] = "No.";
+char s_Txt_BufRect_DeletingDtor_7[] = "Yes";
+char s_Txt_BufRect_DeletingDtor_8[] = "\x82\xcd\x82\xa2";
+char s_Txt_BufRect_DeletingDtor_9[] = "Nein";
+char s_Txt_BufRect_DeletingDtor_10[] = "\x82\xa2\x82\xa2\x82\xa6";
+char s_Txt_BufRect_DeletingDtor_11[] = "Birthday";
+char s_Txt_BufRect_DeletingDtor_12[] = "Geburtstag";
+char s_Txt_BufRect_DeletingDtor_13[] = "Compleanno";
+char s_Txt_BufRect_DeletingDtor_14[] = "Cumplea\xc8os";
+char s_Txt_BufRect_DeletingDtor_15[] = "\xff  va bene?";
+char s_Txt_BufRect_DeletingDtor_16[] = "Is \xff  okay?";
+char s_Txt_BufRect_DeletingDtor_17[] = "Anniversaire";
+char s_Txt_BufRect_DeletingDtor_18[] = "Ist \xff  O.K.?";
+char s_Txt_BufRect_DeletingDtor_19[] = "\xff , \xc0" "a te va ?";
+char s_Txt_BufRect_DeletingDtor_20[] = "\xd3" "Est\xbd bien el \xff ?";
+char s_Txt_BufRect_DeletingDtor_21[] = "\xff \x93\xfa\x82\xc5\x82\xa2\x82\xa2\x82\xc5\x82\xb7\x82\xa9\x81H";
+char s_Fmt_BirthdayState_Construct_0[] = "%2d";
+char s_Txt_BufRect_DeletingDtor_22[] = "Spring   ";
+char s_Txt_BufRect_DeletingDtor_23[] = "Summer   ";
+char s_Txt_BufRect_DeletingDtor_24[] = "Fall     ";
+char s_Txt_BufRect_DeletingDtor_25[] = "Winter   ";
+char s_Txt_BufRect_DeletingDtor_26[] = "Printemps";
+char s_Txt_BufRect_DeletingDtor_27[] = "Et\xc2      ";
+char s_Txt_BufRect_DeletingDtor_28[] = "Automne  ";
+char s_Txt_BufRect_DeletingDtor_29[] = "Hiver    ";
+char s_Txt_BufRect_DeletingDtor_30[] = "Fr\xd0hling ";
+char s_Txt_BufRect_DeletingDtor_31[] = "Sommer   ";
+char s_Txt_BufRect_DeletingDtor_32[] = "Herbst   ";
+char s_Txt_BufRect_DeletingDtor_33[] = "Primavera";
+char s_Txt_BufRect_DeletingDtor_34[] = "Estate   ";
+char s_Txt_BufRect_DeletingDtor_35[] = "Autunno  ";
+char s_Txt_BufRect_DeletingDtor_36[] = "Inverno  ";
+char s_Txt_BufRect_DeletingDtor_37[] = "Verano   ";
+char s_Txt_BufRect_DeletingDtor_38[] = "Oto\xc8o    ";
+char s_Txt_BufRect_DeletingDtor_39[] = "Invierno ";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

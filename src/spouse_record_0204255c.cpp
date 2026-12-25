@@ -8,29 +8,29 @@
 
 extern "C" {
 
-extern const int data_0214ca10[];
-extern char data_0217ec84[];
-extern char data_0217ec88[];
-extern char data_0217ec98[];
-extern char data_0217ecac[];
-extern char data_0217ecc0[];
-extern char data_0217ecd4[];
-extern char data_0217ece8[];
-extern char data_0217ecfc[];
-extern char data_0217ed14[];
-extern char data_0217ed28[];
-extern char data_0217ed3c[];
-extern char data_0217ed54[];
-extern char data_0217ed64[];
-extern char data_0217ed78[];
-extern char data_0217ed8c[];
-extern char data_0217ed9c[];
-extern char data_0217edb0[];
-extern char data_0217edc4[];
-extern char data_0217edd4[];
-extern char data_0217ede8[];
-extern char data_0217edf8[];
-extern char data_0217ee0c[];
+extern const int s_SpouseRecordMenu_DrawRecord_0[];
+extern char s_Fmt_SpouseRecordMenu_DrawTitle_0[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_EN[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_FR[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_DE[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_1_DE[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_IT[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_1_IT[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_ES[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_1_ES[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_1_EN[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_1_FR[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_2_DE[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_2_IT[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_2_ES[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_2_EN[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_2_FR[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_3_DE[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_4_DE[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_3_IT[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_4_IT[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_3_ES[];
+extern char s_Txt_SpouseRecordMenu_DrawRecord_4_ES[];
 extern GameData *g_GameData;
 void SpouseRecordMenu_DrawRecord(TextListMenu *self);
 int Marriage_GetCandidateIndex(int entity);
@@ -63,7 +63,7 @@ void SpouseRecordMenu_InitCommands(TextListMenu *self) {
 /* Title: the spouse's name. */
 // 0x020425f0
 void SpouseRecordMenu_DrawTitle(TextListMenu *self) {
-    TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217ec84, Entity_GetName(Marriage_GetSpouse()));
+    TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Fmt_SpouseRecordMenu_DrawTitle_0, Entity_GetName(Marriage_GetSpouse()));
 }
 
 // 0x02042638
@@ -87,59 +87,59 @@ void SpouseRecordMenu_DrawRecord(TextListMenu *self) {
     TextListMenu_ClearIcons(self);
     self->lineCount = 0;
     NpcRef ref(Marriage_GetSpouse());
-    TextListMenu_AddListIcon(self, 0x30, 0x10, data_0214ca10[Marriage_GetCandidateIndex(Marriage_GetSpouse())], 1, 0, 0);
-    TextListMenu_AddLine(self, 4, 1, data_0217ec84, Entity_GetName(Marriage_GetSpouse()));
+    TextListMenu_AddListIcon(self, 0x30, 0x10, s_SpouseRecordMenu_DrawRecord_0[Marriage_GetCandidateIndex(Marriage_GetSpouse())], 1, 0, 0);
+    TextListMenu_AddLine(self, 4, 1, s_Fmt_SpouseRecordMenu_DrawTitle_0, Entity_GetName(Marriage_GetSpouse()));
     ListMenuBase_DrawBar(self, 7, 3, ref.GetAffection(), 0xffff);
     u32 birthday = ref.GetBirthday();
     if (g_GameData->language == 1) {
-        TextListMenu_AddLine(self, 1, 5, data_0217ec88, ListMenuBase_GetSeasonName(self, birthday / 30), birthday % 30 + 1);
+        TextListMenu_AddLine(self, 1, 5, s_Txt_SpouseRecordMenu_DrawRecord_EN, ListMenuBase_GetSeasonName(self, birthday / 30), birthday % 30 + 1);
     } else if (g_GameData->language == 2) {
-        TextListMenu_AddLine(self, 1, 5, data_0217ec98, ListMenuBase_GetSeasonName(self, birthday / 30), birthday % 30 + 1);
+        TextListMenu_AddLine(self, 1, 5, s_Txt_SpouseRecordMenu_DrawRecord_FR, ListMenuBase_GetSeasonName(self, birthday / 30), birthday % 30 + 1);
     } else if (g_GameData->language == 3) {
         u32 season = birthday / 30;
         u32 day = birthday % 30;
-        TextListMenu_AddLine(self, 1, 5, day + 1 >= 10 ? data_0217ecac : data_0217ecc0, day + 1, ListMenuBase_GetSeasonName(self, season));
+        TextListMenu_AddLine(self, 1, 5, day + 1 >= 10 ? s_Txt_SpouseRecordMenu_DrawRecord_DE : s_Txt_SpouseRecordMenu_DrawRecord_1_DE, day + 1, ListMenuBase_GetSeasonName(self, season));
     } else if (g_GameData->language == 4) {
         u32 season = birthday / 30;
         u32 day = birthday % 30;
-        TextListMenu_AddLine(self, 1, 5, day + 1 >= 10 ? data_0217ecd4 : data_0217ece8, day + 1, ListMenuBase_GetSeasonName(self, season));
+        TextListMenu_AddLine(self, 1, 5, day + 1 >= 10 ? s_Txt_SpouseRecordMenu_DrawRecord_IT : s_Txt_SpouseRecordMenu_DrawRecord_1_IT, day + 1, ListMenuBase_GetSeasonName(self, season));
     } else if (g_GameData->language == 5) {
         u32 season = birthday / 30;
         u32 day = birthday % 30;
-        TextListMenu_AddLine(self, 1, 5, day + 1 >= 10 ? data_0217ecfc : data_0217ed14, day + 1, ListMenuBase_GetSeasonName(self, season));
+        TextListMenu_AddLine(self, 1, 5, day + 1 >= 10 ? s_Txt_SpouseRecordMenu_DrawRecord_ES : s_Txt_SpouseRecordMenu_DrawRecord_1_ES, day + 1, ListMenuBase_GetSeasonName(self, season));
     }
     if (g_GameData->language == 1) {
-        TextListMenu_AddLine(self, 1, 9, data_0217ed28);
+        TextListMenu_AddLine(self, 1, 9, s_Txt_SpouseRecordMenu_DrawRecord_1_EN);
     } else if (g_GameData->language == 2) {
-        TextListMenu_AddLine(self, 1, 9, data_0217ed3c);
+        TextListMenu_AddLine(self, 1, 9, s_Txt_SpouseRecordMenu_DrawRecord_1_FR);
     } else if (g_GameData->language == 3) {
-        TextListMenu_AddLine(self, 1, 9, data_0217ed54);
+        TextListMenu_AddLine(self, 1, 9, s_Txt_SpouseRecordMenu_DrawRecord_2_DE);
     } else if (g_GameData->language == 4) {
-        TextListMenu_AddLine(self, 1, 9, data_0217ed64);
+        TextListMenu_AddLine(self, 1, 9, s_Txt_SpouseRecordMenu_DrawRecord_2_IT);
     } else if (g_GameData->language == 5) {
-        TextListMenu_AddLine(self, 1, 9, data_0217ed78);
+        TextListMenu_AddLine(self, 1, 9, s_Txt_SpouseRecordMenu_DrawRecord_2_ES);
     }
     DayStampLocal date(Spouse_GetDate());
     if (g_GameData->language == 1) {
-        TextListMenu_AddLine(self, 1, 0xb, data_0217ed8c, ListMenuBase_GetSeasonName(self, (u32)date.days % 120 / 30), (u32)date.days % 30 + 1, (u32)date.days / 120 + 1);
+        TextListMenu_AddLine(self, 1, 0xb, s_Txt_SpouseRecordMenu_DrawRecord_2_EN, ListMenuBase_GetSeasonName(self, (u32)date.days % 120 / 30), (u32)date.days % 30 + 1, (u32)date.days / 120 + 1);
     } else if (g_GameData->language == 2) {
-        TextListMenu_AddLine(self, 1, 0xb, data_0217ed9c, ListMenuBase_GetSeasonName(self, (u32)date.days % 120 / 30), (u32)date.days % 30 + 1, (u32)date.days / 120 + 1);
+        TextListMenu_AddLine(self, 1, 0xb, s_Txt_SpouseRecordMenu_DrawRecord_2_FR, ListMenuBase_GetSeasonName(self, (u32)date.days % 120 / 30), (u32)date.days % 30 + 1, (u32)date.days / 120 + 1);
     } else if (g_GameData->language == 3) {
         u32 year = (u32)date.days / 120;
         u32 season = (u32)date.days % 120 / 30;
         u32 day = (u32)date.days % 30;
-        const char *fmt = day + 1 >= 10 ? data_0217edb0 : data_0217edc4;
+        const char *fmt = day + 1 >= 10 ? s_Txt_SpouseRecordMenu_DrawRecord_3_DE : s_Txt_SpouseRecordMenu_DrawRecord_4_DE;
         TextListMenu_AddLine(self, 1, 0xb, fmt, day + 1, ListMenuBase_GetSeasonName(self, season), year + 1);
     } else if (g_GameData->language == 4) {
         u32 year = (u32)date.days / 120;
         u32 season = (u32)date.days % 120 / 30;
         u32 day = (u32)date.days % 30;
-        TextListMenu_AddLine(self, 1, 0xb, day + 1 >= 10 ? data_0217edd4 : data_0217ede8, day + 1, ListMenuBase_GetSeasonName(self, season), year + 1);
+        TextListMenu_AddLine(self, 1, 0xb, day + 1 >= 10 ? s_Txt_SpouseRecordMenu_DrawRecord_3_IT : s_Txt_SpouseRecordMenu_DrawRecord_4_IT, day + 1, ListMenuBase_GetSeasonName(self, season), year + 1);
     } else if (g_GameData->language == 5) {
         u32 year = (u32)date.days / 120;
         u32 season = (u32)date.days % 120 / 30;
         u32 day = (u32)date.days % 30;
-        TextListMenu_AddLine(self, 1, 0xb, day + 1 >= 10 ? data_0217edf8 : data_0217ee0c, day + 1, ListMenuBase_GetSeasonName(self, season), year + 1);
+        TextListMenu_AddLine(self, 1, 0xb, day + 1 >= 10 ? s_Txt_SpouseRecordMenu_DrawRecord_3_ES : s_Txt_SpouseRecordMenu_DrawRecord_4_ES, day + 1, ListMenuBase_GetSeasonName(self, season), year + 1);
     }
     TextListMenu_ShowListIcons(self);
     TextListMenu_DrawLines(self);
@@ -167,7 +167,7 @@ TextListMenu *SpouseRecordMenu_DeletingDtor(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214ca10[] = {
+extern const u32 s_SpouseRecordMenu_DrawRecord_0[] = {
     0x00000038, 0x00000036, 0x00000037, 0x00000035, 0x00000031, 0x00000032, 0x00000034, 0x00000033,
     0x00000039, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -178,28 +178,28 @@ extern const u32 data_0214ca10[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-char data_0217ec84[] = "%s";
-char data_0217ec88[] = "Birthday %s %2d";
-char data_0217ec98[] = "Anniversaire %s %2d";
-char data_0217ecac[] = "Geburtstag %2d. %s";
-char data_0217ecc0[] = "Geburtstag %d. %s";
-char data_0217ecd4[] = "Compleanno %2d %s";
-char data_0217ece8[] = "Compleanno %d %s";
-char data_0217ecfc[] = "Cumplea\xc8os %2d de %s";
-char data_0217ed14[] = "Cumplea\xc8os %d de %s";
-char data_0217ed28[] = "Wedding Anniversary";
-char data_0217ed3c[] = "Anniversaire de mariage";
-char data_0217ed54[] = "Hochzeitstag";
-char data_0217ed64[] = "Giorno delle nozze";
-char data_0217ed78[] = "Aniversario de boda";
-char data_0217ed8c[] = "%s %2d Year %3d";
-char data_0217ed9c[] = "%s %2d, ann\xc2" "e %3d";
-char data_0217edb0[] = "%2d. %s, Jahr %3d";
-char data_0217edc4[] = "%d %s, Jahr %3d";
-char data_0217edd4[] = "%2d %s, anno %3d";
-char data_0217ede8[] = "%d %s, anno %3d";
-char data_0217edf8[] = "%2d de %s a\xc8o %3d";
-char data_0217ee0c[] = "%d de %s a\xc8o %3d";
+char s_Fmt_SpouseRecordMenu_DrawTitle_0[] = "%s";
+char s_Txt_SpouseRecordMenu_DrawRecord_EN[] = "Birthday %s %2d";
+char s_Txt_SpouseRecordMenu_DrawRecord_FR[] = "Anniversaire %s %2d";
+char s_Txt_SpouseRecordMenu_DrawRecord_DE[] = "Geburtstag %2d. %s";
+char s_Txt_SpouseRecordMenu_DrawRecord_1_DE[] = "Geburtstag %d. %s";
+char s_Txt_SpouseRecordMenu_DrawRecord_IT[] = "Compleanno %2d %s";
+char s_Txt_SpouseRecordMenu_DrawRecord_1_IT[] = "Compleanno %d %s";
+char s_Txt_SpouseRecordMenu_DrawRecord_ES[] = "Cumplea\xc8os %2d de %s";
+char s_Txt_SpouseRecordMenu_DrawRecord_1_ES[] = "Cumplea\xc8os %d de %s";
+char s_Txt_SpouseRecordMenu_DrawRecord_1_EN[] = "Wedding Anniversary";
+char s_Txt_SpouseRecordMenu_DrawRecord_1_FR[] = "Anniversaire de mariage";
+char s_Txt_SpouseRecordMenu_DrawRecord_2_DE[] = "Hochzeitstag";
+char s_Txt_SpouseRecordMenu_DrawRecord_2_IT[] = "Giorno delle nozze";
+char s_Txt_SpouseRecordMenu_DrawRecord_2_ES[] = "Aniversario de boda";
+char s_Txt_SpouseRecordMenu_DrawRecord_2_EN[] = "%s %2d Year %3d";
+char s_Txt_SpouseRecordMenu_DrawRecord_2_FR[] = "%s %2d, ann\xc2" "e %3d";
+char s_Txt_SpouseRecordMenu_DrawRecord_3_DE[] = "%2d. %s, Jahr %3d";
+char s_Txt_SpouseRecordMenu_DrawRecord_4_DE[] = "%d %s, Jahr %3d";
+char s_Txt_SpouseRecordMenu_DrawRecord_3_IT[] = "%2d %s, anno %3d";
+char s_Txt_SpouseRecordMenu_DrawRecord_4_IT[] = "%d %s, anno %3d";
+char s_Txt_SpouseRecordMenu_DrawRecord_3_ES[] = "%2d de %s a\xc8o %3d";
+char s_Txt_SpouseRecordMenu_DrawRecord_4_ES[] = "%d de %s a\xc8o %3d";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

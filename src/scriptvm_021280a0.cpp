@@ -52,7 +52,7 @@ struct ScriptSpriteRef {
     ScriptSpriteData *Data() { return (ScriptSpriteData *)&dataVtable; }
 };
 
-/* .rodata of this TU (data_0216f670..0x0216F77C); +0xF4: templates of the natives' Item initializers. */
+/* .rodata of this TU (s_ScriptRunner_CallNative_0..0x0216F77C); +0xF4: templates of the natives' Item initializers. */
 struct ScriptRodata {
     u8 unk0[0xf4];
     Item tmpl7D;  /* 0x0F4: {-, -, 1} */
@@ -63,7 +63,7 @@ struct ScriptRodata {
     Item tmpl82;  /* 0x108: {-, -, 1} */
 };
 
-/* Fill bytes of the number text buffers (data_0218ca10 + 0x48 / 0x49). */
+/* Fill bytes of the number text buffers (s_ScriptRunner_CallNative_1 + 0x48 / 0x49). */
 struct ScriptData0218ca10 {
     u8 unk0[0x48];
     u8 fillNum;   /* 0x48 */
@@ -166,15 +166,15 @@ struct ScriptDayStamp {
 
 extern "C" {
 
-extern const ScriptRodata data_0216f670;
+extern const ScriptRodata s_ScriptRunner_CallNative_0;
 extern const Item s_EmptyItem;  /* empty item */
-extern const ScriptData0218ca10 data_0218ca10;
-extern const int data_0218ca18;  /* 0x52: last farm animal */
-extern const int data_0218ca20;  /* 0x33: last villager */
-extern const int data_0218ca24;  /* 0x53: first status entity */
-extern const int data_0218ca28;  /* 1: first villager */
-extern const int data_0218ca34;  /* 0x37: first farm animal */
-extern const int data_0218ca38;  /* 0xAE: last status entity */
+extern const ScriptData0218ca10 s_ScriptRunner_CallNative_1;
+extern const int s_IsFarmAnimal_2;  /* 0x52: last farm animal */
+extern const int s_IsVillager_2;  /* 0x33: last villager */
+extern const int s_IsStatusEntity_2;  /* 0x53: first status entity */
+extern const int s_IsVillager_3;  /* 1: first villager */
+extern const int s_IsFarmAnimal_3;  /* 0x37: first farm animal */
+extern const int s_IsStatusEntity_3;  /* 0xAE: last status entity */
 extern GameData *g_GameData;
 BOOL ItemView54_HasRoom(const RucksackViewObj &view, const Item *item, int count);
 int ItemView54_Add(const RucksackViewObj &view, const Item *item, int amount);
@@ -265,13 +265,13 @@ void ScriptVM_Push(ScriptVM *self, s32 value) {
 
 /* Entity id classes (InRange_IntE = v in [lo, hi]). */
 static inline BOOL IsVillager(int id) {
-    return InRange_IntE(id, data_0218ca28, data_0218ca20);
+    return InRange_IntE(id, s_IsVillager_3, s_IsVillager_2);
 }
 static inline BOOL IsStatusEntity(int id) {
-    return InRange_IntE(id, data_0218ca24, data_0218ca38);
+    return InRange_IntE(id, s_IsStatusEntity_2, s_IsStatusEntity_3);
 }
 static inline BOOL IsFarmAnimal(int id) {
-    return InRange_IntE(id, data_0218ca34, data_0218ca18);
+    return InRange_IntE(id, s_IsFarmAnimal_3, s_IsFarmAnimal_2);
 }
 
 /* Day of the year (season * 30 + day, 0-based). */
@@ -1083,7 +1083,7 @@ int ScriptRunner::CallNative(int id) {
         int slot = ScriptVM_PopInt(this);
         ScriptNumBuf buf(Num_DecimalBufSize(n) * 2 - 1);
         int size = buf.Arr()->Size();
-        memset(buf.Arr()->Begin(), data_0218ca10.fillNum, size);
+        memset(buf.Arr()->Begin(), s_ScriptRunner_CallNative_1.fillNum, size);
         if (g_GameData->language == 0) {
             Num_ToDecWide(buf.Arr(), n);
         } else {
@@ -1098,7 +1098,7 @@ int ScriptRunner::CallNative(int id) {
         int slot = ScriptVM_PopInt(this);
         ScriptNumBuf buf(Num_DecimalBufSize(n) * 2 - 1);
         int size = buf.Arr()->Size();
-        memset(buf.Arr()->Begin(), data_0218ca10.fillNum2, size);
+        memset(buf.Arr()->Begin(), s_ScriptRunner_CallNative_1.fillNum2, size);
         Num_ToDec(buf.Arr(), n);
         TextSlot_Set(slot, &buf.Arr()->At(0));
         buf.Destroy();
@@ -1432,32 +1432,32 @@ int ScriptRunner::CallNative(int id) {
     case 0x7d: {
         int variant = ScriptVM_PopInt(this);
         int itemId = ScriptVM_PopInt(this);
-        ScriptVM_Push(this, Script_ReturnTrue(&(const Item &)CopyItem(data_0216f670.tmpl7D, itemId, variant)));
+        ScriptVM_Push(this, Script_ReturnTrue(&(const Item &)CopyItem(s_ScriptRunner_CallNative_0.tmpl7D, itemId, variant)));
         return 0;
     }
     case 0x7e: {
         int variant = ScriptVM_PopInt(this);
         int itemId = ScriptVM_PopInt(this);
-        ScriptVM_Push(this, Item_IsFood(&(const Item &)CopyItem(data_0216f670.tmpl7E, itemId, variant)));
+        ScriptVM_Push(this, Item_IsFood(&(const Item &)CopyItem(s_ScriptRunner_CallNative_0.tmpl7E, itemId, variant)));
         return 0;
     }
     case 0x7f: {
         int variant = ScriptVM_PopInt(this);
         int itemId = ScriptVM_PopInt(this);
-        ScriptVM_Push(this, Item_IsDish(&(const Item &)CopyItem(data_0216f670.tmpl7F, itemId, variant)));
+        ScriptVM_Push(this, Item_IsDish(&(const Item &)CopyItem(s_ScriptRunner_CallNative_0.tmpl7F, itemId, variant)));
         return 0;
     }
     case 0x80: {
         int variant = ScriptVM_PopInt(this);
         int itemId = ScriptVM_PopInt(this);
         int entity = ScriptVM_PopInt(this);
-        ScriptVM_Push(this, Item_GetGiftReaction(&(const Item &)CopyItem(data_0216f670.tmpl80, itemId, variant), entity));
+        ScriptVM_Push(this, Item_GetGiftReaction(&(const Item &)CopyItem(s_ScriptRunner_CallNative_0.tmpl80, itemId, variant), entity));
         return 0;
     }
     case 0x81: {
         int variant = ScriptVM_PopInt(this);
         int itemId = ScriptVM_PopInt(this);
-        Item item = CopyItem(data_0216f670.tmpl81, itemId, variant);
+        Item item = CopyItem(s_ScriptRunner_CallNative_0.tmpl81, itemId, variant);
         Rucksack_RemoveAll(&item);
         Fridge_RemoveAll(&item);
         ToolBox_RemoveAll(&item);
@@ -1478,7 +1478,7 @@ int ScriptRunner::CallNative(int id) {
         int variant = ScriptVM_PopInt(this);
         int itemId = ScriptVM_PopInt(this);
         int where = ScriptVM_PopInt(this);
-        Item item = CopyItem(data_0216f670.tmpl82, itemId, variant);
+        Item item = CopyItem(s_ScriptRunner_CallNative_0.tmpl82, itemId, variant);
         switch (where) {
         case 0:
             ScriptVM_Push(this, Rucksack_FindItem(&item));

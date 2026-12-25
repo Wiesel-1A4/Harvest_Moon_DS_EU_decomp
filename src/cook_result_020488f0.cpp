@@ -122,7 +122,7 @@ void _Z20Recipe_SetDishValuesijj(void);
 int BottomWindow_Update(BottomWindow *self);
 void BottomWindow_ModeVfunc14(BottomWindow *self);
 
-extern const WindowMode3Data data_0214d040;
+extern const WindowMode3Data s_CookResult_Draw_FR;
 extern char vtbl_State[];
 extern char vtbl_StateMsg[];
 extern char vtbl_LocalU16Buffer[];
@@ -130,49 +130,49 @@ extern char _ZTVN2vt10HeapU16BufE[];
 extern char _ZTVN2vt10HeapU16BufE[];
 extern char s_EmptyString[];
 extern char vtbl_FieldStateBase[];
-extern char data_02180118[];
-extern char data_021802a8[];
-extern char data_021802c8[];
-extern char data_021802e0[];
-extern char data_021802f8[];
-extern char data_0218030c[];
-extern char data_02180328[];
-extern char data_0218034c[];
-extern char data_0218036c[];
-extern char data_02180398[];
-extern char data_021803c0[];
-extern char data_021803e4[];
-extern char data_021803f8[];
-extern char data_02180404[];
-extern char data_0218041c[];
-extern char data_02180430[];
-extern char data_0218043c[];
-extern char data_02180460[];
-extern char data_02180488[];
-extern char data_021804ac[];
-extern char data_021804cc[];
-extern char data_021804f0[];
-extern char data_02180510[];
-extern char data_02180524[];
-extern char data_0218053c[];
-extern char data_02180554[];
-extern char data_02180570[];
-extern char data_02180588[];
-extern char data_021805a4[];
-extern char data_021805c0[];
-extern char data_021805d8[];
-extern char data_021805f0[];
-extern char data_0218060c[];
-extern char data_02180628[];
-extern char data_02180640[];
-extern char data_02180658[];
-extern char data_0218066c[];
-extern char data_02180680[];
-extern char data_02180694[];
+extern char vtbl_CookResult[];
+extern char s_Txt_CookResult_Draw_FR[];
+extern char s_Txt_CookResult_Draw_DE[];
+extern char s_Txt_CookResult_Draw_IT[];
+extern char s_Txt_CookResult_Draw_ES[];
+extern char s_Txt_CookResult_Draw_EN[];
+extern char s_Txt_CookResult_Draw_1_FR[];
+extern char s_Txt_CookResult_Draw_1_DE[];
+extern char s_Txt_CookResult_Draw_1_IT[];
+extern char s_Txt_CookResult_Draw_1_ES[];
+extern char s_Txt_CookResult_Draw_1_EN[];
+extern char s_Txt_CookResult_Draw_2_FR[];
+extern char s_Txt_CookResult_Draw_2_DE[];
+extern char s_Txt_CookResult_Draw_2_IT[];
+extern char s_Txt_CookResult_Draw_2_ES[];
+extern char s_Txt_CookResult_Draw_2_EN[];
+extern char s_Txt_CookResult_Draw_3_FR[];
+extern char s_Txt_CookResult_Draw_3_DE[];
+extern char s_Txt_CookResult_Draw_3_IT[];
+extern char s_Txt_CookResult_Draw_3_ES[];
+extern char s_Txt_CookResult_Draw_3_EN[];
+extern char s_Txt_CookResult_Draw_4_FR[];
+extern char s_Txt_CookResult_Draw_5_FR[];
+extern char s_Txt_CookResult_Draw_4_DE[];
+extern char s_Txt_CookResult_Draw_5_DE[];
+extern char s_Txt_CookResult_Draw_4_IT[];
+extern char s_Txt_CookResult_Draw_5_IT[];
+extern char s_Txt_CookResult_Draw_4_ES[];
+extern char s_Txt_CookResult_Draw_5_ES[];
+extern char s_Txt_CookResult_Draw_4_EN[];
+extern char s_Txt_CookResult_Draw_5_EN[];
+extern char s_Txt_CookResult_Draw_6_EN[];
+extern char s_Txt_CookResult_Draw_7_EN[];
+extern char s_Txt_CookResult_Draw_6_FR[];
+extern char s_Txt_CookResult_Draw_6_DE[];
+extern char s_Txt_CookResult_Draw_6_IT[];
+extern char s_Txt_CookResult_Draw_6_ES[];
+extern char s_Txt_CookResult_Draw_8_EN[];
+extern char s_Txt_CookResult_Draw_9_EN[];
 extern char s_TalkObjPalette[];
-extern char data_02190400[];
+extern char s_TalkState_Construct_0[];
 extern char s_NamePlateBg1Screen[];
-extern char data_02191dfc[];
+extern char s_TalkState_Construct_1[];
 extern int g_CookUtensil;
 extern GameData *g_GameData;
 extern u16 g_KeysPressed;
@@ -203,7 +203,7 @@ CookResultState *CookResult_Construct(CookResultState *self, StateMachine *owner
     self->owner = owner;
     self->vtable = vtbl_FieldStateBase;
     BottomWindow_Construct(&self->window);
-    self->vtable = data_02180118;
+    self->vtable = vtbl_CookResult;
     self->phase = 0;
     self->step = 0;
     self->busy = 1;
@@ -213,7 +213,7 @@ CookResultState *CookResult_Construct(CookResultState *self, StateMachine *owner
     REG_DB_BG0CNT = (REG_DB_BG0CNT & 0x43) | 8;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & 0x43) | 0x204;
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 1;
-    Pal_LoadObj(s_TalkObjPalette, 0xe0, data_02190400 - s_TalkObjPalette, 0);
+    Pal_LoadObj(s_TalkObjPalette, 0xe0, s_TalkState_Construct_0 - s_TalkObjPalette, 0);
     {
         LocalHeapU16Buffer buf(0x20, 0x18);
         int n = buf.Arr()->Size();
@@ -222,7 +222,7 @@ CookResultState *CookResult_Construct(CookResultState *self, StateMachine *owner
             *p++ = 0;
         }
         ScreenBuf_Load(&buf, GXS_LoadBG1Scr, 0);
-        GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, data_02191dfc - s_NamePlateBg1Screen);
+        GXS_LoadBG1Scr(s_NamePlateBg1Screen, 0x580, s_TalkState_Construct_1 - s_NamePlateBg1Screen);
     }
     TalkWindow_LoadBackground(0x30, 4, 0);
     StateMachine_Post(self->owner, 8, (u32)s_EmptyString, 0, 0, 0);
@@ -327,15 +327,15 @@ void CookResult_Draw(CookResultState *self) {
         if (self->step == 0) {
             int lang = g_GameData->language;
             if (lang == 2) {
-                PostText1(self->owner, data_021802a8, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_FR, 2, 1, 0);
             } else if (lang == 3) {
-                PostText1(self->owner, data_021802c8, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_DE, 2, 1, 0);
             } else if (lang == 4) {
-                PostText1(self->owner, data_021802e0, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_IT, 2, 1, 0);
             } else if (lang == 5) {
-                PostText1(self->owner, data_021802f8, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_ES, 2, 1, 0);
             } else if (lang == 1) {
-                PostText1(self->owner, data_0218030c, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_EN, 2, 1, 0);
             }
             self->step = 1;
         }
@@ -352,15 +352,15 @@ void CookResult_Draw(CookResultState *self) {
             char text[71];
             int lang = g_GameData->language;
             if (lang == 2) {
-                sprintf(text, data_02180328, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_1_FR, self->name);
             } else if (lang == 3) {
-                sprintf(text, data_0218034c, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_1_DE, self->name);
             } else if (lang == 4) {
-                sprintf(text, data_0218036c, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_1_IT, self->name);
             } else if (lang == 5) {
-                sprintf(text, data_02180398, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_1_ES, self->name);
             } else if (lang == 1) {
-                sprintf(text, data_021803c0, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_1_EN, self->name);
             }
             StateMachine_Post(self->owner, 8, (u32)text, 2, 1, 0);
             self->step = 1;
@@ -382,15 +382,15 @@ void CookResult_Draw(CookResultState *self) {
             char text[71];
             int lang = g_GameData->language;
             if (lang == 2) {
-                sprintf(text, data_021803e4, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_2_FR, self->name);
             } else if (lang == 3) {
-                sprintf(text, data_021803f8, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_2_DE, self->name);
             } else if (lang == 4) {
-                sprintf(text, data_02180404, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_2_IT, self->name);
             } else if (lang == 5) {
-                sprintf(text, data_0218041c, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_2_ES, self->name);
             } else if (lang == 1) {
-                sprintf(text, data_02180430, self->name);
+                sprintf(text, s_Txt_CookResult_Draw_2_EN, self->name);
             }
             StateMachine_Post(self->owner, 8, (u32)text, 2, 1, 0);
             self->step = 1;
@@ -411,15 +411,15 @@ void CookResult_Draw(CookResultState *self) {
             CookResult_GetCompareTexts(self, &a, &b);
             int lang = g_GameData->language;
             if (lang == 2) {
-                sprintf(text, data_0218043c, a, b);
+                sprintf(text, s_Txt_CookResult_Draw_3_FR, a, b);
             } else if (lang == 3) {
-                sprintf(text, data_02180460, a, b);
+                sprintf(text, s_Txt_CookResult_Draw_3_DE, a, b);
             } else if (lang == 4) {
-                sprintf(text, data_02180488, a, b);
+                sprintf(text, s_Txt_CookResult_Draw_3_IT, a, b);
             } else if (lang == 5) {
-                sprintf(text, data_021804ac, a, b);
+                sprintf(text, s_Txt_CookResult_Draw_3_ES, a, b);
             } else if (lang == 1) {
-                sprintf(text, data_021804cc, a, b);
+                sprintf(text, s_Txt_CookResult_Draw_3_EN, a, b);
             }
             StateMachine_Post(self->owner, 8, (u32)text, 2, 1, 0);
             self->step = 1;
@@ -436,17 +436,17 @@ void CookResult_Draw(CookResultState *self) {
         if (self->step == 0) {
             int lang = g_GameData->language;
             if (lang == 2) {
-                StateMachine_PostMenu2(self->owner, data_0214d040, data_02180510, data_021804f0);
+                StateMachine_PostMenu2(self->owner, s_CookResult_Draw_FR, s_Txt_CookResult_Draw_5_FR, s_Txt_CookResult_Draw_4_FR);
             } else if (lang == 3) {
-                StateMachine_PostMenu2(self->owner, data_0214d040, data_0218053c, data_02180524);
+                StateMachine_PostMenu2(self->owner, s_CookResult_Draw_FR, s_Txt_CookResult_Draw_5_DE, s_Txt_CookResult_Draw_4_DE);
             } else if (lang == 4) {
-                StateMachine_PostMenu2(self->owner, data_0214d040, data_02180570, data_02180554);
+                StateMachine_PostMenu2(self->owner, s_CookResult_Draw_FR, s_Txt_CookResult_Draw_5_IT, s_Txt_CookResult_Draw_4_IT);
             } else if (lang == 5) {
-                StateMachine_PostMenu2(self->owner, data_0214d040, data_021805a4, data_02180588);
+                StateMachine_PostMenu2(self->owner, s_CookResult_Draw_FR, s_Txt_CookResult_Draw_5_ES, s_Txt_CookResult_Draw_4_ES);
             } else if (lang == 1) {
-                StateMachine_PostMenu2(self->owner, data_0214d040, data_021805d8, data_021805c0);
+                StateMachine_PostMenu2(self->owner, s_CookResult_Draw_FR, s_Txt_CookResult_Draw_5_EN, s_Txt_CookResult_Draw_4_EN);
             } else {
-                StateMachine_PostMenu2(self->owner, data_0214d040, data_0218060c, data_021805f0);
+                StateMachine_PostMenu2(self->owner, s_CookResult_Draw_FR, s_Txt_CookResult_Draw_7_EN, s_Txt_CookResult_Draw_6_EN);
             }
             self->step = 1;
         }
@@ -467,17 +467,17 @@ void CookResult_Draw(CookResultState *self) {
         if (self->step == 0) {
             int lang = g_GameData->language;
             if (lang == 2) {
-                PostText1(self->owner, data_02180628, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_6_FR, 2, 1, 0);
             } else if (lang == 3) {
-                PostText1(self->owner, data_02180640, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_6_DE, 2, 1, 0);
             } else if (lang == 4) {
-                PostText1(self->owner, data_02180658, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_6_IT, 2, 1, 0);
             } else if (lang == 5) {
-                PostText1(self->owner, data_0218066c, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_6_ES, 2, 1, 0);
             } else if (lang == 1) {
-                PostText1(self->owner, data_02180680, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_8_EN, 2, 1, 0);
             } else {
-                PostText1(self->owner, data_02180694, 2, 1, 0);
+                PostText1(self->owner, s_Txt_CookResult_Draw_9_EN, 2, 1, 0);
             }
             self->step = 1;
         }

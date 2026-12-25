@@ -47,7 +47,7 @@ struct PalState {
 
 /*
  * View of g_PalState declared 0x14 bytes (2 * offset of tint + 4, MATCHING.md "declared size of
- * a global"): with it Pal_Init loads data_021c0f20 after the tint store like the ROM.
+ * a global"): with it Pal_Init loads g_Pal_Init_2 after the tint store like the ROM.
  */
 struct PalStateView14 {
     u8 objMainDirty;     /* 0x00 */
@@ -68,7 +68,7 @@ extern "C" PalStateView14 g_PalState;
 /*
  * View of g_PalState declared 0x1E bytes, ending with curTint (no 4-aligned members, or the size
  * rounds up to 0x20): with it Tint_SetSubEnabled materialises the 0 of its else branch before loading
- * data_021c0f1c like the ROM (globals_data.md "declared size of a global").
+ * g_Pal_Init_1 like the ROM (globals_data.md "declared size of a global").
  */
 struct PalStateView1E {
     u8 dirty[8];         /* 0x00 */
@@ -97,36 +97,36 @@ extern "C" void Pal_Blend(u16 amount, u32 size, const u16 *from, const u16 *to, 
 
 extern "C" {
 
-extern u8 data_02154690[];   /* fade per hour: spring / autumn */
-extern u8 data_021546f4[];   /* summer */
-extern u8 data_02154758[];   /* winter */
-extern u8 data_021547bc[];   /* bad weather */
+extern u8 s_LightFade_SpringAutumn[];   /* fade per hour: spring / autumn */
+extern u8 s_LightFade_Summer[];   /* summer */
+extern u8 s_LightFade_Winter[];   /* winter */
+extern u8 s_LightFade_BadWeather[];   /* bad weather */
 extern char vtbl_ClockVar[];
-extern u16 data_0218aba8[];  /* tint per hour: spring / autumn */
-extern u16 data_0218abda[];  /* summer */
-extern u16 data_0218ac0c[];  /* winter */
-extern u16 data_0218ac3e[];  /* bad weather */
+extern u16 s_LightTint_SpringAutumn[];  /* tint per hour: spring / autumn */
+extern u16 s_LightTint_Summer[];  /* summer */
+extern u16 s_LightTint_Winter[];  /* winter */
+extern u16 s_LightTint_BadWeather[];  /* bad weather */
 extern PalState g_PalState;
-extern u8 data_021c0f18[2];  /* fade target green per screen */
-extern u8 data_021c0f1c[2];  /* fade amount (percent) per screen */
-extern u8 data_021c0f20[2];  /* fade target red */
-extern u8 data_021c0f24[2];  /* fade target blue */
-extern u16 data_021c0f28[0x100];  /* BG ext palette source, sub */
-extern u16 data_021c1128[0x100];  /* OBJ palette shown, main */
-extern u16 data_021c1328[0x100];  /* BG ext palette shown, main */
-extern u16 data_021c1528[0x100];  /* BG palette source, main */
-extern u16 data_021c1728[0x100];  /* OBJ palette source, main */
-extern u16 data_021c1928[0x100];  /* BG ext palette source, main */
-extern u16 data_021c1b28[0x100];  /* BG palette shown, sub */
-extern u16 data_021c1d28[0x100];  /* OBJ palette shown, sub */
-extern u16 data_021c1f28[0x100];  /* BG ext palette shown, sub */
-extern u16 data_021c2128[0x100];  /* BG palette source, sub */
-extern u16 data_021c2328[0x100];  /* OBJ palette source, sub */
-extern u16 data_021c2528[0x100];  /* BG palette shown, main */
-extern u16 data_021c2728[0x800];  /* OBJ ext palette source, sub */
-extern u16 data_021c3728[0x800];  /* OBJ ext palette shown, main */
-extern u16 data_021c4728[0x800];  /* OBJ ext palette source, main */
-extern u16 data_021c5728[0x800];  /* OBJ ext palette shown, sub */
+extern u8 g_Pal_Init_0[2];  /* fade target green per screen */
+extern u8 g_Pal_Init_1[2];  /* fade amount (percent) per screen */
+extern u8 g_Pal_Init_2[2];  /* fade target red */
+extern u8 g_Pal_Init_3[2];  /* fade target blue */
+extern u16 g_Pal_Init_4[0x100];  /* BG ext palette source, sub */
+extern u16 g_Pal_Init_5[0x100];  /* OBJ palette shown, main */
+extern u16 g_Pal_Init_6[0x100];  /* BG ext palette shown, main */
+extern u16 g_Pal_Init_7[0x100];  /* BG palette source, main */
+extern u16 g_Pal_Init_8[0x100];  /* OBJ palette source, main */
+extern u16 g_Pal_Init_9[0x100];  /* BG ext palette source, main */
+extern u16 g_Pal_Init_10[0x100];  /* BG palette shown, sub */
+extern u16 g_Pal_Init_11[0x100];  /* OBJ palette shown, sub */
+extern u16 g_Pal_Init_12[0x100];  /* BG ext palette shown, sub */
+extern u16 g_Pal_Init_13[0x100];  /* BG palette source, sub */
+extern u16 g_Pal_Init_14[0x100];  /* OBJ palette source, sub */
+extern u16 g_Pal_Init_15[0x100];  /* BG palette shown, main */
+extern u16 g_Pal_Init_16[0x800];  /* OBJ ext palette source, sub */
+extern u16 g_Pal_Init_17[0x800];  /* OBJ ext palette shown, main */
+extern u16 g_Pal_Init_18[0x800];  /* OBJ ext palette source, main */
+extern u16 g_Pal_Init_19[0x800];  /* OBJ ext palette shown, sub */
 int Weather_GetToday(void);
 void Pal_SetTint(u16 tint, BOOL mainScreen);
 void Pal_SetObjBlend(u8 amount, u16 color, BOOL mainScreen);
@@ -161,22 +161,22 @@ void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
 
 // 0x020bf2a0
 void Pal_Init(void) {
-    MI_CpuClearFast(data_021c2528, 0x200);
-    MI_CpuClearFast(data_021c1128, 0x200);
-    MI_CpuClearFast(data_021c1528, 0x200);
-    MI_CpuClearFast(data_021c1728, 0x200);
-    MI_CpuClearFast(data_021c1b28, 0x200);
-    MI_CpuClearFast(data_021c1d28, 0x200);
-    MI_CpuClearFast(data_021c2128, 0x200);
-    MI_CpuClearFast(data_021c2328, 0x200);
-    MI_CpuClearFast(data_021c1328, 0x200);
-    MI_CpuClearFast(data_021c3728, 0x200);
-    MI_CpuClearFast(data_021c1928, 0x200);
-    MI_CpuClearFast(data_021c4728, 0x200);
-    MI_CpuClearFast(data_021c1f28, 0x200);
-    MI_CpuClearFast(data_021c5728, 0x200);
-    MI_CpuClearFast(data_021c0f28, 0x200);
-    MI_CpuClearFast(data_021c2728, 0x200);
+    MI_CpuClearFast(g_Pal_Init_15, 0x200);
+    MI_CpuClearFast(g_Pal_Init_5, 0x200);
+    MI_CpuClearFast(g_Pal_Init_7, 0x200);
+    MI_CpuClearFast(g_Pal_Init_8, 0x200);
+    MI_CpuClearFast(g_Pal_Init_10, 0x200);
+    MI_CpuClearFast(g_Pal_Init_11, 0x200);
+    MI_CpuClearFast(g_Pal_Init_13, 0x200);
+    MI_CpuClearFast(g_Pal_Init_14, 0x200);
+    MI_CpuClearFast(g_Pal_Init_6, 0x200);
+    MI_CpuClearFast(g_Pal_Init_17, 0x200);
+    MI_CpuClearFast(g_Pal_Init_9, 0x200);
+    MI_CpuClearFast(g_Pal_Init_18, 0x200);
+    MI_CpuClearFast(g_Pal_Init_12, 0x200);
+    MI_CpuClearFast(g_Pal_Init_19, 0x200);
+    MI_CpuClearFast(g_Pal_Init_4, 0x200);
+    MI_CpuClearFast(g_Pal_Init_16, 0x200);
     palview14::g_PalState.bgMainDirty = 0;
     palview14::g_PalState.bgExtMainDirty = 0;
     palview14::g_PalState.objMainDirty = 0;
@@ -187,25 +187,25 @@ void Pal_Init(void) {
     palview14::g_PalState.objExtSubDirty = 0;
     palview14::g_PalState.tint[0] = 0;
     palview14::g_PalState.tint[1] = 0;
-    data_021c0f20[0] = 0;
-    data_021c0f20[1] = 0;
-    data_021c0f18[0] = 0;
-    data_021c0f18[1] = 0;
-    data_021c0f24[0] = 0;
-    data_021c0f24[1] = 0;
-    data_021c0f1c[0] = 0;
-    data_021c0f1c[1] = 0;
+    g_Pal_Init_2[0] = 0;
+    g_Pal_Init_2[1] = 0;
+    g_Pal_Init_0[0] = 0;
+    g_Pal_Init_0[1] = 0;
+    g_Pal_Init_3[0] = 0;
+    g_Pal_Init_3[1] = 0;
+    g_Pal_Init_1[0] = 0;
+    g_Pal_Init_1[1] = 0;
 }
 
 // 0x020bf45c
 void Pal_LoadBg(const void *src, u32 offset, u32 size, BOOL mainScreen) {
     if (mainScreen) {
-        MIi_CpuCopy16(src, (u8 *)data_021c1528 + offset, size);
-        MIi_CpuCopy16(src, (u8 *)data_021c2528 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_7 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_15 + offset, size);
         g_PalState.bgMainDirty = 1;
     } else {
-        MIi_CpuCopy16(src, (u8 *)data_021c2128 + offset, size);
-        MIi_CpuCopy16(src, (u8 *)data_021c1b28 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_13 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_10 + offset, size);
         g_PalState.bgSubDirty = 1;
     }
 }
@@ -213,12 +213,12 @@ void Pal_LoadBg(const void *src, u32 offset, u32 size, BOOL mainScreen) {
 // 0x020bf4e8
 void Pal_LoadObj(const void *src, u32 offset, u32 size, BOOL mainScreen) {
     if (mainScreen) {
-        MIi_CpuCopy16(src, (u8 *)data_021c1728 + offset, size);
-        MIi_CpuCopy16(src, (u8 *)data_021c1128 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_8 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_5 + offset, size);
         g_PalState.objMainDirty = 1;
     } else {
-        MIi_CpuCopy16(src, (u8 *)data_021c2328 + offset, size);
-        MIi_CpuCopy16(src, (u8 *)data_021c1d28 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_14 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_11 + offset, size);
         g_PalState.objSubDirty = 1;
     }
 }
@@ -230,12 +230,12 @@ void Pal_LoadObjBlended(const void *src, u32 offset, u32 size, BOOL mainScreen) 
         return;
     }
     if (mainScreen) {
-        MIi_CpuCopy16(src, (u8 *)data_021c1728 + offset, size);
-        Pal_BlendToColor((const u16 *)src, (u16 *)((u8 *)data_021c1128 + offset), size, 1);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_8 + offset, size);
+        Pal_BlendToColor((const u16 *)src, (u16 *)((u8 *)g_Pal_Init_5 + offset), size, 1);
         g_PalState.objMainDirty = 1;
     } else {
-        MIi_CpuCopy16(src, (u8 *)data_021c2328 + offset, size);
-        Pal_BlendToColor((const u16 *)src, (u16 *)((u8 *)data_021c1d28 + offset), size, 0);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_14 + offset, size);
+        Pal_BlendToColor((const u16 *)src, (u16 *)((u8 *)g_Pal_Init_11 + offset), size, 0);
         g_PalState.objSubDirty = 1;
     }
 }
@@ -243,12 +243,12 @@ void Pal_LoadObjBlended(const void *src, u32 offset, u32 size, BOOL mainScreen) 
 // 0x020bf618
 void Pal_LoadBgExt(const void *src, u32 offset, u32 size, BOOL mainScreen) {
     if (mainScreen) {
-        MIi_CpuCopy16(src, (u8 *)data_021c1928 + offset, size);
-        MIi_CpuCopy16(src, (u8 *)data_021c1328 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_9 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_6 + offset, size);
         g_PalState.bgExtMainDirty = 1;
     } else {
-        MIi_CpuCopy16(src, (u8 *)data_021c0f28 + offset, size);
-        MIi_CpuCopy16(src, (u8 *)data_021c1f28 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_4 + offset, size);
+        MIi_CpuCopy16(src, (u8 *)g_Pal_Init_12 + offset, size);
         g_PalState.bgExtSubDirty = 1;
     }
 }
@@ -256,13 +256,13 @@ void Pal_LoadBgExt(const void *src, u32 offset, u32 size, BOOL mainScreen) {
 // 0x020bf6a4
 void Pal_FlushBg(void) {
     if (g_PalState.bgMainDirty) {
-        DC_FlushRange(data_021c2528, 0x200);
-        MI_DmaCopy32(3, data_021c2528, (void *)0x05000000, 0x200);
+        DC_FlushRange(g_Pal_Init_15, 0x200);
+        MI_DmaCopy32(3, g_Pal_Init_15, (void *)0x05000000, 0x200);
         g_PalState.bgMainDirty = 0;
     }
     if (g_PalState.bgSubDirty) {
-        DC_FlushRange(data_021c1b28, 0x200);
-        MI_DmaCopy32(3, data_021c1b28, (void *)0x05000400, 0x200);
+        DC_FlushRange(g_Pal_Init_10, 0x200);
+        MI_DmaCopy32(3, g_Pal_Init_10, (void *)0x05000400, 0x200);
         g_PalState.bgSubDirty = 0;
     }
 }
@@ -270,13 +270,13 @@ void Pal_FlushBg(void) {
 // 0x020bf734
 void Pal_FlushObj(void) {
     if (g_PalState.objMainDirty) {
-        DC_FlushRange(data_021c1128, 0x200);
-        MI_DmaCopy32(3, data_021c1128, (void *)0x05000200, 0x200);
+        DC_FlushRange(g_Pal_Init_5, 0x200);
+        MI_DmaCopy32(3, g_Pal_Init_5, (void *)0x05000200, 0x200);
         g_PalState.objMainDirty = 0;
     }
     if (g_PalState.objSubDirty) {
-        DC_FlushRange(data_021c1d28, 0x200);
-        MI_DmaCopy32(3, data_021c1d28, (void *)0x05000600, 0x200);
+        DC_FlushRange(g_Pal_Init_11, 0x200);
+        MI_DmaCopy32(3, g_Pal_Init_11, (void *)0x05000600, 0x200);
         g_PalState.objSubDirty = 0;
     }
 }
@@ -286,18 +286,18 @@ void Pal_FlushBgExt(void) {
     u8 i;
     if (g_PalState.bgExtMainDirty) {
         int bank = GX_ResetBankForBGExtPltt();
-        DC_FlushRange(data_021c1328, 0x200);
+        DC_FlushRange(g_Pal_Init_6, 0x200);
         for (i = 0; i < 16; i++) {
-            MI_DmaCopy32(3, data_021c1328 + i * 16, (void *)(0x06894000 + (i << 9)), 0x20);
+            MI_DmaCopy32(3, g_Pal_Init_6 + i * 16, (void *)(0x06894000 + (i << 9)), 0x20);
         }
         g_PalState.bgExtMainDirty = 0;
         GX_SetBankForBGExtPltt(bank);
     }
     if (g_PalState.bgExtSubDirty) {
         int bank = GX_ResetBankForSubBGExtPltt();
-        DC_FlushRange(data_021c1f28, 0x200);
+        DC_FlushRange(g_Pal_Init_12, 0x200);
         for (i = 0; i < 16; i++) {
-            MI_DmaCopy32(3, data_021c1f28 + i * 16, (void *)(0x0689c000 + (i << 9)), 0x20);
+            MI_DmaCopy32(3, g_Pal_Init_12 + i * 16, (void *)(0x0689c000 + (i << 9)), 0x20);
         }
         g_PalState.bgExtSubDirty = 0;
         GX_SetBankForSubBGExtPltt(bank);
@@ -308,15 +308,15 @@ void Pal_FlushBgExt(void) {
 void Pal_FlushObjExt(void) {
     if (g_PalState.objExtMainDirty) {
         int bank = GX_ResetBankForOBJExtPltt();
-        DC_FlushRange(data_021c3728, 0x1000);
-        MI_DmaCopy32(3, data_021c3728, (void *)0x06890000, 0x1000);
+        DC_FlushRange(g_Pal_Init_17, 0x1000);
+        MI_DmaCopy32(3, g_Pal_Init_17, (void *)0x06890000, 0x1000);
         g_PalState.objExtMainDirty = 0;
         GX_SetBankForOBJExtPltt(bank);
     }
     if (g_PalState.objExtSubDirty) {
         int bank = GX_ResetBankForSubOBJExtPltt();
-        DC_FlushRange(data_021c5728, 0x1000);
-        MI_DmaCopy32(3, data_021c5728, (void *)0x068a0000, 0x1000);
+        DC_FlushRange(g_Pal_Init_19, 0x1000);
+        MI_DmaCopy32(3, g_Pal_Init_19, (void *)0x068a0000, 0x1000);
         g_PalState.objExtSubDirty = 0;
         GX_SetBankForSubOBJExtPltt(bank);
     }
@@ -324,22 +324,22 @@ void Pal_FlushObjExt(void) {
 
 // 0x020bf978
 u16 *Pal_GetBg(BOOL mainScreen) {
-    return mainScreen ? data_021c2528 : data_021c1b28;
+    return mainScreen ? g_Pal_Init_15 : g_Pal_Init_10;
 }
 
 // 0x020bf990
 u16 *Pal_GetObj(BOOL mainScreen) {
-    return mainScreen ? data_021c1128 : data_021c1d28;
+    return mainScreen ? g_Pal_Init_5 : g_Pal_Init_11;
 }
 
 // 0x020bf9a8
 u16 *Pal_GetBgExt(BOOL mainScreen) {
-    return mainScreen ? data_021c1328 : data_021c1f28;
+    return mainScreen ? g_Pal_Init_6 : g_Pal_Init_12;
 }
 
 // 0x020bf9c0
 u16 *Pal_GetObjExt(BOOL mainScreen) {
-    return mainScreen ? data_021c3728 : data_021c5728;
+    return mainScreen ? g_Pal_Init_17 : g_Pal_Init_19;
 }
 
 // 0x020bf9d8
@@ -380,22 +380,22 @@ void Pal_MarkObjExtDirty(BOOL mainScreen) {
 
 // 0x020bfa58
 u16 *Pal_GetBgBase(BOOL mainScreen) {
-    return mainScreen ? data_021c1528 : data_021c2128;
+    return mainScreen ? g_Pal_Init_7 : g_Pal_Init_13;
 }
 
 // 0x020bfa70
 u16 *Pal_GetObjBase(BOOL mainScreen) {
-    return mainScreen ? data_021c1728 : data_021c2328;
+    return mainScreen ? g_Pal_Init_8 : g_Pal_Init_14;
 }
 
 // 0x020bfa88
 u16 *Pal_GetBgExtBase(BOOL mainScreen) {
-    return mainScreen ? data_021c1928 : data_021c0f28;
+    return mainScreen ? g_Pal_Init_9 : g_Pal_Init_4;
 }
 
 // 0x020bfaa0
 u16 *Pal_GetObjExtBase(BOOL mainScreen) {
-    return mainScreen ? data_021c4728 : data_021c2728;
+    return mainScreen ? g_Pal_Init_18 : g_Pal_Init_16;
 }
 
 // 0x020bfab8
@@ -409,10 +409,10 @@ void Pal_SetTint(u16 tint, BOOL mainScreen) {
 
 // 0x020bfaf4
 void Pal_SetObjBlend(u8 amount, u16 color, BOOL mainScreen) {
-    data_021c0f1c[mainScreen] = amount;
-    data_021c0f20[mainScreen] = color & 0x1f;
-    data_021c0f18[mainScreen] = (color & 0x3e0) >> 5;
-    data_021c0f24[mainScreen] = (color & 0x7c00) >> 10;
+    g_Pal_Init_1[mainScreen] = amount;
+    g_Pal_Init_2[mainScreen] = color & 0x1f;
+    g_Pal_Init_0[mainScreen] = (color & 0x3e0) >> 5;
+    g_Pal_Init_3[mainScreen] = (color & 0x7c00) >> 10;
     Pal_ApplyObjBlend(mainScreen);
     Pal_ApplyObjExtBlend(mainScreen);
     Pal_MarkObjDirty(mainScreen);
@@ -421,10 +421,10 @@ void Pal_SetObjBlend(u8 amount, u16 color, BOOL mainScreen) {
 
 // 0x020bfb64
 void Pal_BlendToColor(const u16 *src, u16 *dst, u32 size, BOOL mainScreen) {
-    u16 f = (data_021c0f1c[mainScreen] << 8) / 100;
-    u8 tr = data_021c0f20[mainScreen];
-    u8 tg = data_021c0f18[mainScreen];
-    u8 tb = data_021c0f24[mainScreen];
+    u16 f = (g_Pal_Init_1[mainScreen] << 8) / 100;
+    u8 tr = g_Pal_Init_2[mainScreen];
+    u8 tg = g_Pal_Init_0[mainScreen];
+    u8 tb = g_Pal_Init_3[mainScreen];
     while (size != 0) {
         u16 c = *src++;
         size -= 2;
@@ -493,11 +493,11 @@ void Pal_ApplyBgExtTint(BOOL mainScreen) {
 // 0x020bfe48
 void Pal_RestoreBgFromBase(BOOL mainScreen) {
     if (mainScreen) {
-        MIi_CpuCopyFast(data_021c2528 + 0x20, data_021c1528 + 0x20, 0x1c0);
-        MIi_CpuCopyFast(data_021c1328, data_021c1928, 0x200);
+        MIi_CpuCopyFast(g_Pal_Init_15 + 0x20, g_Pal_Init_7 + 0x20, 0x1c0);
+        MIi_CpuCopyFast(g_Pal_Init_6, g_Pal_Init_9, 0x200);
     } else {
-        MIi_CpuCopyFast(data_021c1b28 + 0x20, data_021c2128 + 0x20, 0x1c0);
-        MIi_CpuCopyFast(data_021c1f28, data_021c0f28, 0x200);
+        MIi_CpuCopyFast(g_Pal_Init_10 + 0x20, g_Pal_Init_13 + 0x20, 0x1c0);
+        MIi_CpuCopyFast(g_Pal_Init_12, g_Pal_Init_4, 0x200);
     }
 }
 
@@ -541,7 +541,7 @@ void Tint_SetSubEnabled(BOOL enable) {
         Pal_SetObjBlend(palview1e::g_PalState.curFade, palview1e::g_PalState.curColor, FALSE);
     } else {
         palview1e::g_PalState.tint[0] = 0;
-        data_021c0f1c[0] = 0;
+        g_Pal_Init_1[0] = 0;
     }
 }
 
@@ -568,21 +568,21 @@ void Tint_SelectTable(int weather) {
         switch (season) {
         case 0:
         case 2:
-            g_PalState.tintTable = data_0218aba8;
-            g_PalState.fadeTable = data_02154690;
+            g_PalState.tintTable = s_LightTint_SpringAutumn;
+            g_PalState.fadeTable = s_LightFade_SpringAutumn;
             break;
         case 1:
-            g_PalState.tintTable = data_0218abda;
-            g_PalState.fadeTable = data_021546f4;
+            g_PalState.tintTable = s_LightTint_Summer;
+            g_PalState.fadeTable = s_LightFade_Summer;
             break;
         case 3:
-            g_PalState.tintTable = data_0218ac0c;
-            g_PalState.fadeTable = data_02154758;
+            g_PalState.tintTable = s_LightTint_Winter;
+            g_PalState.fadeTable = s_LightFade_Winter;
             break;
         }
     } else {
-        g_PalState.tintTable = data_0218ac3e;
-        g_PalState.fadeTable = data_021547bc;
+        g_PalState.tintTable = s_LightTint_BadWeather;
+        g_PalState.fadeTable = s_LightFade_BadWeather;
     }
 }
 

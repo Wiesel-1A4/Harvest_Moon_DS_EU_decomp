@@ -76,7 +76,7 @@ static inline IArray<u8> *Arr5D68(IngredientMenu *self) {
 extern "C" {
 extern const u32 g_MenuTextFirstChr;
 extern char g_TextStyle[];
-extern const char *const data_0217f49c[];
+extern const char *const s_IngredientMenu_RefreshPage_0[];
 extern GameData *g_GameData;
 extern char g_SpriteMgr[];
 void DC_FlushRange(const void *p, u32 size);
@@ -113,7 +113,7 @@ void ItemIcon_SetOam(int id, u16 tile, u16 palette, UiPos *pos);
 void ItemIcon_Load(int id, int variant, u16 tile, u16 palette, BOOL sub);
 void __cxa_vec_cleanup(void *arr, u32 n, u32 size, void (*dtor)(void *));
 
-extern char data_0214cca8[];
+extern char s_PickIsValidPos_0[];
 extern const Item s_EmptyItem;
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
@@ -137,19 +137,19 @@ extern char vtbl_ArrayU8_92[];
 extern char vtbl_MenuButton[];
 extern char vtbl_MenuButton_Touch[];
 extern char g_TextStyle[];
-extern char data_0217f530[];
-extern char data_0217f594[];
-extern char data_0217f5a4[];
-extern char data_0217f81c[];
-extern char data_0217f820[];
-extern char data_0217f824[];
-extern char data_0217f840[];
-extern char data_0217f854[];
-extern char data_0217f870[];
-extern char data_0217f890[];
+extern char vtbl_IngredientMenu[];
+extern char vtbl_Vt0217f594[];
+extern char vtbl_Vt0217f5a4[];
+extern char s_Txt_PickIsValidPos_FR[];
+extern char s_Txt_PickIsValidPos_DE[];
+extern char s_Txt_IngredientMenu_Update_FR[];
+extern char s_Txt_IngredientMenu_Update_DE[];
+extern char s_Txt_IngredientMenu_Update_IT[];
+extern char s_Txt_IngredientMenu_Update_ES[];
+extern char s_Txt_IngredientMenu_Update_EN[];
 extern char s_RucksackBg1Chars[];
-extern char data_021923a8[];
-extern char data_021923c8[];
+extern char s_PickIsValidPos_1[];
+extern char s_CardListMenu_Construct_0[];
 extern char g_CookSession[];
 extern u8 g_TouchFlags;
 extern u16 g_TouchY;
@@ -178,17 +178,17 @@ void ScriptMgr_RunScript(void *runner, int index, int a0, int a1, int a2, int a3
  * (new, StateMachine_CreateState) and C2 at 0x02044B8C (base of state 0x7C, RecipeIngredientMenu_Construct).
  * The members are stand-ins with inline constructors (this file does not own its data yet).
  */
-extern "C" char data_0217f530[];
-extern "C" char data_0217f594[];
-extern "C" char data_0217f5a4[];
-extern "C" char data_0214cca8[];
+extern "C" char vtbl_IngredientMenu[];
+extern "C" char vtbl_Vt0217f594[];
+extern "C" char vtbl_Vt0217f5a4[];
+extern "C" char s_PickIsValidPos_0[];
 extern "C" char s_RucksackBg1Chars[];
-extern "C" char data_021923a8[];
-extern "C" char data_021923c8[];
+extern "C" char s_PickIsValidPos_1[];
+extern "C" char s_CardListMenu_Construct_0[];
 extern "C" char g_CookSession[];
-extern "C" const u32 data_021795a8;
-extern "C" char data_0217f81c[];
-extern "C" char data_0217f820[];
+extern "C" const u32 s_CookConfirm_Redraw_0;
+extern "C" char s_Txt_PickIsValidPos_FR[];
+extern "C" char s_Txt_PickIsValidPos_DE[];
 extern "C" void *_Znam(u32 size);
 extern "C" void _ZdaPv(void *p);
 extern "C" MenuState *MenuState_Construct(MenuState *self, StateMachine *owner, int id, int screen);
@@ -234,7 +234,7 @@ struct PickScreenBase {
 
     PickScreenBase(StateMachine *owner) {
         MenuState_Construct((MenuState *)this, owner, 0x7b, 2);
-        vtable = data_0217f530;
+        vtable = vtbl_IngredientMenu;
     }
 };
 
@@ -398,7 +398,7 @@ public:
     PickScreenBase(owner), unk23B8(Rucksack_GetLevel() + 9), page(0), redraw(1),                    \
         btn23C4(0x18, 0x50, -8, -16, _ZTV15UiTouchButtonUp + 0x8, _ZTV15UiTouchButtonUp + 0x24),         \
         btn2408(0x19, 0xb0, -8, 0, _ZTV17UiTouchButtonDown + 0x8, _ZTV17UiTouchButtonDown + 0x24),       \
-        frameTiles(data_0217f5a4, 1, 1), digitTiles(data_0217f594, 0x13, 0), btn5EB0(0x9c),       \
+        frameTiles(vtbl_Vt0217f5a4, 1, 1), digitTiles(vtbl_Vt0217f594, 0x13, 0), btn5EB0(0x9c),       \
         btn5EF0(0xb4), nextState(0x7b)
 
 #define PICK_SCREEN_BODY()                                                                        \
@@ -406,31 +406,31 @@ public:
         IngredientMenu *self = (IngredientMenu *)this;                                            \
         G2S_SetBG1Control(0, 0, 2, 2, 0);                                                         \
         G2S_SetBG1Priority(2);                                                                    \
-        ScreenBuf_CopyFrom(&counts, data_0214cca8);                                               \
+        ScreenBuf_CopyFrom(&counts, s_PickIsValidPos_0);                                               \
         BgChar_LoadSolid(GXS_LoadBG1Char, 0, 1, 0);                                               \
-        GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (data_021923c8 - 0x20) - s_RucksackBg1Chars);             \
-        Pal_LoadBg(data_021923a8, 0x20, data_021923c8 - data_021923a8, 0);                        \
-        CellSprite_SetAnimation(&btn23C4, data_021923a8 + 0x20, 0, 0);                            \
-        CellSprite_SetAnimation(&btn2408, data_021923a8 + 0x20, 1, 0);                            \
+        GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, (s_CardListMenu_Construct_0 - 0x20) - s_RucksackBg1Chars);             \
+        Pal_LoadBg(s_PickIsValidPos_1, 0x20, s_CardListMenu_Construct_0 - s_PickIsValidPos_1, 0);                        \
+        CellSprite_SetAnimation(&btn23C4, s_PickIsValidPos_1 + 0x20, 0, 0);                            \
+        CellSprite_SetAnimation(&btn2408, s_PickIsValidPos_1 + 0x20, 1, 0);                            \
         {                                                                                         \
             PickGlyphBuf glyphs(0x300);                                                           \
             TextPrinter printer;                                                                  \
-            TextPrinter_Construct(&printer, &counts, data_021795a8, glyphs.data, g_TextStyle);  \
+            TextPrinter_Construct(&printer, &counts, s_CookConfirm_Redraw_0, glyphs.data, g_TextStyle);  \
             if (g_GameData->language == 2) {                                                      \
-                TextPrinter_Printf(&printer, 5, 9, data_0217f81c);                                \
+                TextPrinter_Printf(&printer, 5, 9, s_Txt_PickIsValidPos_FR);                                \
             } else if (g_GameData->language == 3) {                                               \
-                TextPrinter_Printf(&printer, 5, 9, data_0217f820);                                \
+                TextPrinter_Printf(&printer, 5, 9, s_Txt_PickIsValidPos_DE);                                \
             } else if (g_GameData->language == 4) {                                               \
-                TextPrinter_Printf(&printer, 5, 9, data_0217f81c);                                \
+                TextPrinter_Printf(&printer, 5, 9, s_Txt_PickIsValidPos_FR);                                \
             } else if (g_GameData->language == 5) {                                               \
-                TextPrinter_Printf(&printer, 5, 9, data_0217f81c);                                \
+                TextPrinter_Printf(&printer, 5, 9, s_Txt_PickIsValidPos_FR);                                \
             } else if (g_GameData->language == 1) {                                               \
-                TextPrinter_Printf(&printer, 5, 9, data_0217f81c);                                \
+                TextPrinter_Printf(&printer, 5, 9, s_Txt_PickIsValidPos_FR);                                \
             }                                                                                     \
             u32 size = glyphs.Arr()->Size();                                                      \
             DC_FlushRange(&glyphs.Arr()->At(0), size);                                            \
             size = glyphs.Arr()->Size();                                                          \
-            GXS_LoadBG1Char(&glyphs.Arr()->At(0), data_021795a8 << 5, size);                      \
+            GXS_LoadBG1Char(&glyphs.Arr()->At(0), s_CookConfirm_Redraw_0 << 5, size);                      \
             glyphs.Destroy();                                                                     \
         }                                                                                         \
         IngredientMenu_UpdateSlots(self);                                                         \
@@ -544,15 +544,15 @@ BOOL IngredientMenu_Update(IngredientMenu *self, ItemPickScene *scene) {
                 }
             }
         } else if (g_GameData->language == 2) {
-            StateMachine_PostText(self->owner, data_0217f824, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_IngredientMenu_Update_FR, 0, 0, 0);
         } else if (g_GameData->language == 3) {
-            StateMachine_PostText(self->owner, data_0217f840, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_IngredientMenu_Update_DE, 0, 0, 0);
         } else if (g_GameData->language == 4) {
-            StateMachine_PostText(self->owner, data_0217f854, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_IngredientMenu_Update_IT, 0, 0, 0);
         } else if (g_GameData->language == 5) {
-            StateMachine_PostText(self->owner, data_0217f870, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_IngredientMenu_Update_ES, 0, 0, 0);
         } else if (g_GameData->language == 1) {
-            StateMachine_PostText(self->owner, data_0217f890, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_IngredientMenu_Update_EN, 0, 0, 0);
         }
     } else if (self->btn5EF0.touch.state == 1 && self->nextState == self->id && ScriptStarted(self) == 0) {
         Sound_PlaySeq(0x6d, 2);
@@ -667,12 +667,12 @@ void IngredientMenu_RefreshPage(IngredientMenu *self) {
         if (self->page <= Rucksack_GetLevel()) {
             TextPrinter printer;
             TextPrinter_Construct(&printer, &self->counts, g_MenuTextFirstChr, self->glyphs, &g_TextStyle);
-            TextPrinter_Printf(&printer, 0xc, 9, data_0217f49c[g_GameData->language * 2 - 2], self->page + 1,
+            TextPrinter_Printf(&printer, 0xc, 9, s_IngredientMenu_RefreshPage_0[g_GameData->language * 2 - 2], self->page + 1,
                           self->capacity + 1);
         } else {
             TextPrinter printer;
             TextPrinter_Construct(&printer, &self->counts, g_MenuTextFirstChr, self->glyphs, &g_TextStyle);
-            TextPrinter_Printf(&printer, 0xc, 9, data_0217f49c[g_GameData->language * 2 - 1], self->page + 1,
+            TextPrinter_Printf(&printer, 0xc, 9, s_IngredientMenu_RefreshPage_0[g_GameData->language * 2 - 1], self->page + 1,
                           self->capacity + 1);
         }
     }

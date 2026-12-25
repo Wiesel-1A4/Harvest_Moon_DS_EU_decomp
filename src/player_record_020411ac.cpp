@@ -6,16 +6,16 @@
 
 extern "C" {
 
-extern const int data_0214c088[];  /* = data_0214c08c - 1 */
-extern const int data_0214c08c[];  /* tool experience thresholds {0, 6000, 18000, 36000, ...} */
+extern const int s_ToolLevelLimits[];  /* = s_PlayerRecordMenu_DrawToolLevel_0 - 1 */
+extern const int s_PlayerRecordMenu_DrawToolLevel_0[];  /* tool experience thresholds {0, 6000, 18000, 36000, ...} */
 extern u32 g_VramFreeOffset;
-extern char data_0217ea0c[];
-extern char data_0217ea18[];
-extern char data_0217ea24[];
-extern char data_0217ea30[];
-extern char data_0217ea3c[];
-extern char data_0217ea48[];
-extern char data_0217ea50[];
+extern char s_Txt_PlayerRecordMenu_DrawToolLevel_FR[];
+extern char s_Txt_PlayerRecordMenu_DrawToolLevel_DE[];
+extern char s_Txt_PlayerRecordMenu_DrawToolLevel_IT[];
+extern char s_Txt_PlayerRecordMenu_DrawToolLevel_ES[];
+extern char s_Txt_PlayerRecordMenu_DrawToolLevel_EN[];
+extern char s_Txt_PlayerRecordMenu_DrawToolLevel_1_EN[];
+extern char s_Txt_PlayerRecordMenu_DrawToolLevel_0[];
 extern GameData *g_GameData;
 void TextRenderer_PrintTiles(TextRenderer *text, TextWindow *win, int x, int y, const char *fmt, ...);
 void TextRenderer_SetGaugeTiles(TextRenderer *self, u32 chr, int a);
@@ -36,39 +36,39 @@ void PlayerRecordMenu_DrawToolLevel(PlayerRecordMenu *self, int x, int y, int to
     if (GameVar_Get(0x80) && tool == GameVar_Get(0x9f)) {
         u16 chr = self->firstChr + row * 0x34;
         if (g_GameData->language == 2) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, data_0217ea0c);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, s_Txt_PlayerRecordMenu_DrawToolLevel_FR);
         } else if (g_GameData->language == 3) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, data_0217ea18);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, s_Txt_PlayerRecordMenu_DrawToolLevel_DE);
         } else if (g_GameData->language == 4) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, data_0217ea24);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, s_Txt_PlayerRecordMenu_DrawToolLevel_IT);
         } else if (g_GameData->language == 5) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, data_0217ea30);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, s_Txt_PlayerRecordMenu_DrawToolLevel_ES);
         } else if (g_GameData->language == 1) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, data_0217ea3c);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, s_Txt_PlayerRecordMenu_DrawToolLevel_EN);
         } else {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, data_0217ea48);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, y, s_Txt_PlayerRecordMenu_DrawToolLevel_1_EN);
         }
         return;
     }
     int exp = ToolExp_Get(PlayerRecordMenu_GetToolExpIndex(self, tool));
     int stage = 0;
     for (u32 i = 1; i < 5; i++) {
-        if (exp <= data_0214c08c[i]) {
+        if (exp <= s_PlayerRecordMenu_DrawToolLevel_0[i]) {
             stage = i;
             break;
         }
     }
     int den;
     int num;
-    num = exp - data_0214c088[stage];
-    den = data_0214c08c[stage] - data_0214c088[stage];
+    num = exp - s_ToolLevelLimits[stage];
+    den = s_PlayerRecordMenu_DrawToolLevel_0[stage] - s_ToolLevelLimits[stage];
     float ratio = (float)num / (float)den;
     u32 tiles = g_VramFreeOffset;
     TextRenderer_SetGaugeTiles(&self->text, tiles >> 5, stage + 4);
     TextRenderer_DrawGauge(&self->text, &self->window, x + 6, y, 9, (u32)(72.0f * ratio), 0);
     int stars = 0;
     for (u32 i = 0; i < 5; i++) {
-        if (data_0214c08c[i] <= exp) {
+        if (s_PlayerRecordMenu_DrawToolLevel_0[i] <= exp) {
             stars = i;
         }
     }
@@ -80,7 +80,7 @@ void PlayerRecordMenu_DrawToolLevel(PlayerRecordMenu *self, int x, int y, int to
     }
     float pct = (float)num / (float)den * 100.0f;
     float b = (float)((stage - 1) * 100);
-    TextRenderer_PrintTiles(&self->text, &self->window, x + 0xb, y + 1, data_0217ea50, (int)(b + pct));
+    TextRenderer_PrintTiles(&self->text, &self->window, x + 0xb, y + 1, s_Txt_PlayerRecordMenu_DrawToolLevel_0, (int)(b + pct));
 }
 
 }  // extern "C"
@@ -92,21 +92,21 @@ void PlayerRecordMenu_DrawToolLevel(PlayerRecordMenu *self, int x, int y, int to
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214c088[] = {
+extern const u32 s_ToolLevelLimits[] = {
     0x00000000,
 };
-extern const u32 data_0214c08c[] = {
+extern const u32 s_PlayerRecordMenu_DrawToolLevel_0[] = {
     0x00000000, 0x00001770, 0x00004650, 0x00008ca0, 0x0000ffff,
 };
-char data_0217ea0c[] = "Chantier";
-char data_0217ea18[] = "In Arbeit";
-char data_0217ea24[] = "Lavori...";
-char data_0217ea30[] = "Trabajando";
-char data_0217ea3c[] = "Upgrading";
-u32 data_0217ea48[] = {
+char s_Txt_PlayerRecordMenu_DrawToolLevel_FR[] = "Chantier";
+char s_Txt_PlayerRecordMenu_DrawToolLevel_DE[] = "In Arbeit";
+char s_Txt_PlayerRecordMenu_DrawToolLevel_IT[] = "Lavori...";
+char s_Txt_PlayerRecordMenu_DrawToolLevel_ES[] = "Trabajando";
+char s_Txt_PlayerRecordMenu_DrawToolLevel_EN[] = "Upgrading";
+u32 s_Txt_PlayerRecordMenu_DrawToolLevel_1_EN[] = {
     0xa291fc89, 0x00008692,
 };
-char data_0217ea50[] = "&4d%";
+char s_Txt_PlayerRecordMenu_DrawToolLevel_0[] = "&4d%";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

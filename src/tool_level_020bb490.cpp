@@ -5,8 +5,8 @@
 
 extern "C" {
 
-extern const u16 data_02154620;  /* 0 (defined at the end of the file) */
-extern const u16 data_02154622;  /* 99 (also read by player_020fe49c.cpp) */
+extern const u16 s_Tool7Level_Set_0;  /* 0 (defined at the end of the file) */
+extern const u16 s_Player_OnToolUse_0;  /* 99 (also read by player_020fe49c.cpp) */
 extern GameData *g_GameData;
 
 }  // extern "C"
@@ -33,7 +33,7 @@ int Tool7Level_Add(int amount) {
 void Tool7Level_Set(int value) {
     u16 v = value;
     GameData *gd = g_GameData;
-    gd->sub7420.bits0.tool7Level = Clamp<u16>(v, data_02154620, data_02154622);
+    gd->sub7420.bits0.tool7Level = Clamp<u16>(v, s_Tool7Level_Set_0, s_Player_OnToolUse_0);
 }
 
 }  // extern "C"
@@ -49,5 +49,5 @@ template <> u16 Clamp<u16>(const u16 &v, const u16 &lo, const u16 &hi) {
     return v;
 }
 
-extern "C" const u16 data_02154620 = 0;
-extern "C" const u16 data_02154622 = 99;
+extern "C" const u16 s_Tool7Level_Set_0 = 0;
+extern "C" const u16 s_Player_OnToolUse_0 = 99;

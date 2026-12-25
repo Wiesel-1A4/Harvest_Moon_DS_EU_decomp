@@ -11,7 +11,7 @@
 #define REG_DB_BG1CNT (*(vu16 *)0x0400100a)
 
 /* U16Buf<N>: game/U16Buf.h. Instance here: 1536 entries (32 x 48), vtable _ZTVN2vt10U16Buf1536E
-   (0x021876B0; primary part at +0x8, Array part at +0x2C), Array<u16, 1536> vtable data_021877a0. */
+   (0x021876B0; primary part at +0x8, Array part at +0x2C), Array<u16, 1536> vtable vtbl_ArrayU16x1536. */
 
 /*
  * The file owns its data [T2]: .rodata and .data are written out after the functions (autoall,
@@ -29,7 +29,7 @@ U16BUF_SHADOW(U16Buf1536, ArrayU16_1536)
 }  // namespace vt
 
 /*
- * State 0x4C (ctor MedalShop_Construct, vtable data_02187684 = {D1 MedalShop_Dtor, D0 MedalShop_DeletingDtor,
+ * State 0x4C (ctor MedalShop_Construct, vtable vtbl_MedalShop = {D1 MedalShop_Dtor, D0 MedalShop_DeletingDtor,
  * Update MedalShop_Update, MedalShop_Draw, State default State_DefaultDrawMain, MedalShop_Load,
  * MedalShop_Leave, State defaults, MenuState_OnMessage}), derived from the menu state base
  * (MenuState_Construct).
@@ -62,42 +62,42 @@ u32 AddMedals(int amount);
 
 extern "C" {
 
-extern const int data_021506f4[];          /* x of the third label per language */
-extern WindowMode4Data data_02150740;
+extern const int s_MedalShop_Construct_0[];          /* x of the third label per language */
+extern WindowMode4Data s_MedalShop_Update_FR;
 extern char vtbl_StateMsg[];
 extern u32 g_VramFreeOffset;  /* first free BG character * 32 (TextRenderer) */
-extern const char *const data_02187640[];  /* 3 labels per language */
-extern char data_02187684[];
+extern const char *const s_MedalShop_Construct_1[];  /* 3 labels per language */
+extern char vtbl_MedalShop[];
 extern char _ZTVN2vt10U16Buf1536E[];
-extern char data_021877a0[];
-extern const char data_021878e4[];  /* "%10d G" */
-extern const char data_021878ec[];  /* "x" */
-extern const char data_021878f0[];  /* "1" */
-extern const char data_021878f4[];
-extern const char data_02187904[];
-extern const char data_02187914[];
-extern const char data_02187920[];
-extern const char data_02187930[];
-extern char data_02187940[];
-extern char data_02187954[];
-extern char data_02187964[];
-extern char data_02187974[];
-extern char data_02187988[];
-extern char data_021879a0[];
-extern char data_021879a4[];
-extern char data_021879a8[];
-extern char data_021879ac[];
-extern char data_021879b0[];
-extern char data_021879b8[];
-extern char data_021879c0[];
-extern char data_021879c4[];
-extern char data_021879d8[];
-extern char data_021879dc[];
-extern char data_021879e0[];
-extern char data_021879ec[];
-extern char data_021879f0[];
-extern char data_021879fc[];
-extern char data_02187a00[];
+extern char vtbl_ArrayU16x1536[];
+extern const char s_Txt_MedalShop_Construct_0[];  /* "%10d G" */
+extern const char s_Txt_MedalShop_Construct_1[];  /* "x" */
+extern const char s_Txt_MedalShop_Construct_2[];  /* "1" */
+extern const char s_Txt_MedalShop_Construct_FR[];
+extern const char s_Txt_MedalShop_Construct_DE[];
+extern const char s_Txt_MedalShop_Construct_IT[];
+extern const char s_Txt_MedalShop_Construct_ES[];
+extern const char s_Txt_MedalShop_Construct_EN[];
+extern char s_Txt_MedalShop_Update_FR[];
+extern char s_Txt_MedalShop_Update_DE[];
+extern char s_Txt_MedalShop_Update_IT[];
+extern char s_Txt_MedalShop_Update_ES[];
+extern char s_Txt_MedalShop_Update_EN[];
+extern char s_Txt_MedalShop_Update_0[];
+extern char s_Txt_MedalShop_Update_1[];
+extern char s_Txt_MedalShop_Update_1_FR[];
+extern char s_Txt_MedalShop_Update_2_FR[];
+extern char s_Txt_MedalShop_Update_3_FR[];
+extern char s_Txt_MedalShop_Update_1_DE[];
+extern char s_Txt_MedalShop_Update_2_DE[];
+extern char s_Txt_MedalShop_Update_3_DE[];
+extern char s_Txt_MedalShop_Update_1_IT[];
+extern char s_Txt_MedalShop_Update_2_IT[];
+extern char s_Txt_MedalShop_Update_3_IT[];
+extern char s_Txt_MedalShop_Update_1_ES[];
+extern char s_Txt_MedalShop_Update_2_ES[];
+extern char s_Txt_MedalShop_Update_1_EN[];
+extern char s_Txt_MedalShop_Update_2_EN[];
 extern GameData *g_GameData;
 extern u16 g_KeysPressed;
 extern u16 g_KeysRepeated;
@@ -137,7 +137,7 @@ State4C *MedalShop_Construct(State4C *self, StateMachine *owner) {
     int w;  /* screen width, read before each Data() call (declared before chr: chr r5, w r4) */
     u32 chr;
     MenuState_Construct(self, owner, 0x4c, 1);
-    self->vtable = data_02187684;
+    self->vtable = vtbl_MedalShop;
     self->done = 0;
     {
         U16Buf<1536> *p = &self->screen2;
@@ -172,11 +172,11 @@ State4C *MedalShop_Construct(State4C *self, StateMachine *owner) {
     chr = g_VramFreeOffset >> 5;
     TextRenderer_SetArea0Chr(&self->text, chr + 0x20);
     TextRenderer_UseArea0(&self->text);
-    TextRenderer_Print(&self->text, &self->screen, 1, 3, data_02187640[(1 - g_GameData->language) * -3]);
-    TextRenderer_Print(&self->text, &self->screen, 0x12, 3, data_021878e4, g_GameData->money);
-    TextRenderer_Print(&self->text, &self->screen, 1, 5, data_02187640[g_GameData->language * 3 - 2]);
-    TextRenderer_Print(&self->text, &self->screen, data_021506f4[g_GameData->language - 1], 5,
-                  data_02187640[g_GameData->language * 3 - 1]);
+    TextRenderer_Print(&self->text, &self->screen, 1, 3, s_MedalShop_Construct_1[(1 - g_GameData->language) * -3]);
+    TextRenderer_Print(&self->text, &self->screen, 0x12, 3, s_Txt_MedalShop_Construct_0, g_GameData->money);
+    TextRenderer_Print(&self->text, &self->screen, 1, 5, s_MedalShop_Construct_1[g_GameData->language * 3 - 2]);
+    TextRenderer_Print(&self->text, &self->screen, s_MedalShop_Construct_0[g_GameData->language - 1], 5,
+                  s_MedalShop_Construct_1[g_GameData->language * 3 - 1]);
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 2;
     ConsBg_Load(0xc, G2S_GetBG1CharPtr(), 0, 4, 0);
     ConsBg_Load(0xb, G2S_GetBG1CharPtr(), G2S_GetBG1ScrPtr(), 0, 0);
@@ -186,20 +186,20 @@ State4C *MedalShop_Construct(State4C *self, StateMachine *owner) {
     *(u16 *)((u8 *)self->screen.Buf()->Data() + w * 10 + 0x16) = chr + 0x1000;
     w = self->screen.width;
     *(u16 *)((u8 *)self->screen.Buf()->Data() + w * 12 + 0x16) = chr + 1 + 0x1000;
-    TextRenderer_PrintTiles(&self->text, &self->screen, 0xc, 6, data_021878ec);
-    TextRenderer_PrintTiles(&self->text, &self->screen, 0xd, 6, data_021878f0);
+    TextRenderer_PrintTiles(&self->text, &self->screen, 0xc, 6, s_Txt_MedalShop_Construct_1);
+    TextRenderer_PrintTiles(&self->text, &self->screen, 0xd, 6, s_Txt_MedalShop_Construct_2);
     int z = 0;
     self->leaving = z;
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_021878f4, z, z, z);
+        StateMachine_PostText(self->owner, s_Txt_MedalShop_Construct_FR, z, z, z);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_02187904, z, z, z);
+        StateMachine_PostText(self->owner, s_Txt_MedalShop_Construct_DE, z, z, z);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_02187914, z, z, z);
+        StateMachine_PostText(self->owner, s_Txt_MedalShop_Construct_IT, z, z, z);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_02187920, z, z, z);
+        StateMachine_PostText(self->owner, s_Txt_MedalShop_Construct_ES, z, z, z);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_02187930, z, z, z);
+        StateMachine_PostText(self->owner, s_Txt_MedalShop_Construct_EN, z, z, z);
     }
     Fade_Start(1, 1, 0);
     return self;
@@ -241,7 +241,7 @@ State4C *MedalShop_DeletingDtor(State4C *self) {
 }
 
 /*
- * Message 10 (WindowMode4 confirmation window, template data_02150740, texts t1 -> unk0, t2/t3 ->
+ * Message 10 (WindowMode4 confirmation window, template s_MedalShop_Update_FR, texts t1 -> unk0, t2/t3 ->
  * unk8.w[0..1], flag 1). [SH2]: the texts are u32 locals defined at the call site (t3 first) and each
  * used twice inside the constructor (doubled stores with another cast, dropped by the front end), so
  * their values are created before the owner load: the owner's interference degree drops below 14 and
@@ -296,19 +296,19 @@ int MedalShop_Update(State4C *self, int arg) {
     if (self->confirming) {
         if (StateMachine_Post(self->owner, 2) == 0) {
             if (g_GameData->language == 2) {
-                u32 text = (u32)data_02187940;
+                u32 text = (u32)s_Txt_MedalShop_Update_FR;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 3) {
-                u32 text = (u32)data_02187954;
+                u32 text = (u32)s_Txt_MedalShop_Update_DE;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 4) {
-                u32 text = (u32)data_02187964;
+                u32 text = (u32)s_Txt_MedalShop_Update_IT;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 5) {
-                u32 text = (u32)data_02187974;
+                u32 text = (u32)s_Txt_MedalShop_Update_ES;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 1) {
-                u32 text = (u32)data_02187988;
+                u32 text = (u32)s_Txt_MedalShop_Update_EN;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             }
             AddMoney(-(int)(self->count * 10));
@@ -317,19 +317,19 @@ int MedalShop_Update(State4C *self, int arg) {
             self->confirming = 0;
         } else {
             if (g_GameData->language == 2) {
-                u32 text = (u32)data_021878f4;
+                u32 text = (u32)s_Txt_MedalShop_Construct_FR;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 3) {
-                u32 text = (u32)data_02187904;
+                u32 text = (u32)s_Txt_MedalShop_Construct_DE;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 4) {
-                u32 text = (u32)data_02187914;
+                u32 text = (u32)s_Txt_MedalShop_Construct_IT;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 5) {
-                u32 text = (u32)data_02187920;
+                u32 text = (u32)s_Txt_MedalShop_Construct_ES;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             } else if (g_GameData->language == 1) {
-                u32 text = (u32)data_02187930;
+                u32 text = (u32)s_Txt_MedalShop_Construct_EN;
                 StateMachine_Post(self->owner, 8, text, 0, 0, 0);
             }
             SUB_BG0CNT &= ~3;
@@ -407,17 +407,17 @@ int MedalShop_Update(State4C *self, int arg) {
         self->digits[9] = n;
         x = 0;
         for (i = 0; i < 5; i++) {
-            TextRenderer_PrintTiles(&self->text, &self->screen, i + 13, 6, data_021879a0);
+            TextRenderer_PrintTiles(&self->text, &self->screen, i + 13, 6, s_Txt_MedalShop_Update_0);
         }
         for (j = 0; j < 10; j++) {
             if (!started) {
                 if (self->digits[j] != 0) {
                     started = TRUE;
-                    TextRenderer_PrintTiles(&self->text, &self->screen, x + 13, 6, data_021879a4, self->digits[j]);
+                    TextRenderer_PrintTiles(&self->text, &self->screen, x + 13, 6, s_Txt_MedalShop_Update_1, self->digits[j]);
                     x++;
                 }
             } else {
-                TextRenderer_PrintTiles(&self->text, &self->screen, x + 13, 6, data_021879a4, self->digits[j]);
+                TextRenderer_PrintTiles(&self->text, &self->screen, x + 13, 6, s_Txt_MedalShop_Update_1, self->digits[j]);
                 x++;
             }
         }
@@ -431,30 +431,30 @@ int MedalShop_Update(State4C *self, int arg) {
         self->confirming = 1;
         SUB_BG0CNT = (SUB_BG0CNT & ~3) | 3;
         if (g_GameData->language == 2) {
-            u32 c = (u32)data_021879a8;
-            u32 b = (u32)data_021879ac;
-            u32 a = (u32)data_021879b0;
-            PostM10(self->owner, data_02150740, a, b, c);
+            u32 c = (u32)s_Txt_MedalShop_Update_1_FR;
+            u32 b = (u32)s_Txt_MedalShop_Update_2_FR;
+            u32 a = (u32)s_Txt_MedalShop_Update_3_FR;
+            PostM10(self->owner, s_MedalShop_Update_FR, a, b, c);
         } else if (g_GameData->language == 3) {
-            u32 c = (u32)data_021879b8;
-            u32 b = (u32)data_021879c0;
-            u32 a = (u32)data_021879c4;
-            PostM10(self->owner, data_02150740, a, b, c);
+            u32 c = (u32)s_Txt_MedalShop_Update_1_DE;
+            u32 b = (u32)s_Txt_MedalShop_Update_2_DE;
+            u32 a = (u32)s_Txt_MedalShop_Update_3_DE;
+            PostM10(self->owner, s_MedalShop_Update_FR, a, b, c);
         } else if (g_GameData->language == 4) {
-            u32 c = (u32)data_021879d8;
-            u32 b = (u32)data_021879dc;
-            u32 a = (u32)data_021879e0;
-            PostM10(self->owner, data_02150740, a, b, c);
+            u32 c = (u32)s_Txt_MedalShop_Update_1_IT;
+            u32 b = (u32)s_Txt_MedalShop_Update_2_IT;
+            u32 a = (u32)s_Txt_MedalShop_Update_3_IT;
+            PostM10(self->owner, s_MedalShop_Update_FR, a, b, c);
         } else if (g_GameData->language == 5) {
-            u32 c = (u32)data_021879d8;
-            u32 b = (u32)data_021879ec;
-            u32 a = (u32)data_021879f0;
-            PostM10(self->owner, data_02150740, a, b, c);
+            u32 c = (u32)s_Txt_MedalShop_Update_1_IT;
+            u32 b = (u32)s_Txt_MedalShop_Update_1_ES;
+            u32 a = (u32)s_Txt_MedalShop_Update_2_ES;
+            PostM10(self->owner, s_MedalShop_Update_FR, a, b, c);
         } else if (g_GameData->language == 1) {
-            u32 c = (u32)data_021879d8;
-            u32 b = (u32)data_021879fc;
-            u32 a = (u32)data_02187a00;
-            PostM10(self->owner, data_02150740, a, b, c);
+            u32 c = (u32)s_Txt_MedalShop_Update_1_IT;
+            u32 b = (u32)s_Txt_MedalShop_Update_1_EN;
+            u32 a = (u32)s_Txt_MedalShop_Update_2_EN;
+            PostM10(self->owner, s_MedalShop_Update_FR, a, b, c);
         }
         return 1;
     }
@@ -526,7 +526,7 @@ extern "C" {
 /* Array<u16, 1536> constructor */
 // 0x0207c650
 void *ArrayU16x1536_Construct(void *self) {
-    *(void **)self = data_021877a0;
+    *(void **)self = vtbl_ArrayU16x1536;
     return self;
 }
 
@@ -636,28 +636,28 @@ void Vt02174c8c_Dtor(void);
 void Vt02174c8c_DeletingDtor(void);
 void SizeBase_VDtor(void);
 void SizeBase_DeletingDtor(void);
-extern char data_02187840[];
-extern char data_02187848[];
-extern char data_02187850[];
-extern char data_02187858[];
-extern char data_02187860[];
-extern char data_02187868[];
-extern char data_02187870[];
-extern char data_0218787c[];
-extern char data_02187888[];
-extern char data_02187894[];
-extern char data_021878a0[];
-extern char data_021878ac[];
-extern char data_021878b8[];
-extern char data_021878c4[];
-extern char data_021878d4[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_0[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_1[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_2[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_3[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_4[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_5[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_6[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_7[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_8[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_9[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_10[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_11[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_12[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_13[];
+extern char s_Txt_ArrayU16x1536_DeletingDtor_14[];
 #pragma explicit_zero_data on
-extern const u32 data_021506f4[] = {
+extern const u32 s_MedalShop_Construct_0[] = {
     0x00000016, 0x00000015, 0x00000011, 0x00000016, 0x00000012, 0x00000000, 0x00000004, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-extern const u32 data_02150740[] = {
+extern const u32 s_MedalShop_Update_FR[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
@@ -668,15 +668,15 @@ extern const u32 data_02150740[] = {
 u32 data_02187630[] = {
     0xffff0000, 0x00000004, 0x00000002, 0x00000000,
 };
-void *data_02187640[] = {
-    (void *)data_02187848, (void *)data_02187860, (void *)data_02187870,
-    (void *)data_02187850, (void *)data_02187894, (void *)data_021878a0,
-    (void *)data_02187840, (void *)data_021878ac, (void *)data_021878d4,
-    (void *)data_02187868, (void *)data_0218787c, (void *)data_021878b8,
-    (void *)data_02187858, (void *)data_02187888, (void *)data_021878c4,
+void *s_MedalShop_Construct_1[] = {
+    (void *)s_Txt_ArrayU16x1536_DeletingDtor_1, (void *)s_Txt_ArrayU16x1536_DeletingDtor_4, (void *)s_Txt_ArrayU16x1536_DeletingDtor_6,
+    (void *)s_Txt_ArrayU16x1536_DeletingDtor_2, (void *)s_Txt_ArrayU16x1536_DeletingDtor_9, (void *)s_Txt_ArrayU16x1536_DeletingDtor_10,
+    (void *)s_Txt_ArrayU16x1536_DeletingDtor_0, (void *)s_Txt_ArrayU16x1536_DeletingDtor_11, (void *)s_Txt_ArrayU16x1536_DeletingDtor_14,
+    (void *)s_Txt_ArrayU16x1536_DeletingDtor_5, (void *)s_Txt_ArrayU16x1536_DeletingDtor_7, (void *)s_Txt_ArrayU16x1536_DeletingDtor_12,
+    (void *)s_Txt_ArrayU16x1536_DeletingDtor_3, (void *)s_Txt_ArrayU16x1536_DeletingDtor_8, (void *)s_Txt_ArrayU16x1536_DeletingDtor_13,
     NULL, NULL,
 };
-void *data_02187684[] = {
+void *vtbl_MedalShop[] = {
     (void *)MedalShop_Dtor, (void *)MedalShop_DeletingDtor, (void *)MedalShop_Update,
     (void *)MedalShop_Draw, (void *)State_DefaultDrawMain, (void *)MedalShop_Load,
     (void *)MedalShop_Leave, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -699,7 +699,7 @@ void *data_02187704[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-void *data_021877a0[] = {
+void *vtbl_ArrayU16x1536[] = {
     (void *)ArrayU16x1536_Dtor, (void *)ArrayU16x1536_DeletingDtor, (void *)_ZN5ArrayItLi1536EE5BeginEv,
     (void *)_ZNK5ArrayItLi1536EE5BeginEv, (void *)_ZN5ArrayItLi1536EE3EndEv, (void *)_ZNK5ArrayItLi1536EE3EndEv,
     (void *)_ZNK5ArrayItLi1536EE4SizeEv, (void *)_ZN5ArrayItLi1536EE2AtEi, (void *)_ZNK5ArrayItLi1536EE2AtEi,
@@ -716,49 +716,49 @@ void *data_021877a0[] = {
     NULL,
 };
 #pragma section ms_data2 end
-char data_02187840[] = "Geld";
-char data_02187848[] = "Money";
-char data_02187850[] = "Argent";
-char data_02187858[] = "Dinero";
-char data_02187860[] = "Medals";
-char data_02187868[] = "Denaro";
-char data_02187870[] = "10G Each";
-char data_0218787c[] = "Medaglie";
-char data_02187888[] = "Medallas";
-char data_02187894[] = "M\xc2" "dailles";
-char data_021878a0[] = "10G pi\xc1" "ce";
-char data_021878ac[] = "Medaillen";
-char data_021878b8[] = "10G l'una";
-char data_021878c4[] = "10G cada una";
-char data_021878d4[] = "10G pro St\xd0" "ck";
-char data_021878e4[] = "%10d G";
-char data_021878ec[] = "x";
-char data_021878f0[] = "1";
-char data_021878f4[] = "Combien ? \x81\x99";
-char data_02187904[] = "Wie viele? \x81\x99";
-char data_02187914[] = "Quante? \x81\x99";
-char data_02187920[] = "\xd3" "Cu\xbdntas? \x81\x99";
-char data_02187930[] = "How many? \x81\x99";
-char data_02187940[] = "Merci beaucoup. \x81\x99";
-char data_02187954[] = "Vielen Dank! \x81\x99";
-char data_02187964[] = "Grazie mille.";
-char data_02187974[] = "Muchas gracias. \x81\x99";
-char data_02187988[] = "Thank you very much\x81\x99";
-char data_021879a0[] = " ";
-char data_021879a4[] = "&d";
-char data_021879a8[] = "Non";
-char data_021879ac[] = "Oui";
-char data_021879b0[] = "Ok ?";
-char data_021879b8[] = "Nein";
-char data_021879c0[] = "Ja";
-char data_021879c4[] = "Ist das in Ordnung?";
-char data_021879d8[] = "No";
-char data_021879dc[] = "S\xc4";
-char data_021879e0[] = "Va bene?";
-char data_021879ec[] = "S\xc5";
-char data_021879f0[] = "\xd3" "Est\xbd bien?";
-char data_021879fc[] = "Yes";
-char data_02187a00[] = "Is this okay?";
+char s_Txt_ArrayU16x1536_DeletingDtor_0[] = "Geld";
+char s_Txt_ArrayU16x1536_DeletingDtor_1[] = "Money";
+char s_Txt_ArrayU16x1536_DeletingDtor_2[] = "Argent";
+char s_Txt_ArrayU16x1536_DeletingDtor_3[] = "Dinero";
+char s_Txt_ArrayU16x1536_DeletingDtor_4[] = "Medals";
+char s_Txt_ArrayU16x1536_DeletingDtor_5[] = "Denaro";
+char s_Txt_ArrayU16x1536_DeletingDtor_6[] = "10G Each";
+char s_Txt_ArrayU16x1536_DeletingDtor_7[] = "Medaglie";
+char s_Txt_ArrayU16x1536_DeletingDtor_8[] = "Medallas";
+char s_Txt_ArrayU16x1536_DeletingDtor_9[] = "M\xc2" "dailles";
+char s_Txt_ArrayU16x1536_DeletingDtor_10[] = "10G pi\xc1" "ce";
+char s_Txt_ArrayU16x1536_DeletingDtor_11[] = "Medaillen";
+char s_Txt_ArrayU16x1536_DeletingDtor_12[] = "10G l'una";
+char s_Txt_ArrayU16x1536_DeletingDtor_13[] = "10G cada una";
+char s_Txt_ArrayU16x1536_DeletingDtor_14[] = "10G pro St\xd0" "ck";
+char s_Txt_MedalShop_Construct_0[] = "%10d G";
+char s_Txt_MedalShop_Construct_1[] = "x";
+char s_Txt_MedalShop_Construct_2[] = "1";
+char s_Txt_MedalShop_Construct_FR[] = "Combien ? \x81\x99";
+char s_Txt_MedalShop_Construct_DE[] = "Wie viele? \x81\x99";
+char s_Txt_MedalShop_Construct_IT[] = "Quante? \x81\x99";
+char s_Txt_MedalShop_Construct_ES[] = "\xd3" "Cu\xbdntas? \x81\x99";
+char s_Txt_MedalShop_Construct_EN[] = "How many? \x81\x99";
+char s_Txt_MedalShop_Update_FR[] = "Merci beaucoup. \x81\x99";
+char s_Txt_MedalShop_Update_DE[] = "Vielen Dank! \x81\x99";
+char s_Txt_MedalShop_Update_IT[] = "Grazie mille.";
+char s_Txt_MedalShop_Update_ES[] = "Muchas gracias. \x81\x99";
+char s_Txt_MedalShop_Update_EN[] = "Thank you very much\x81\x99";
+char s_Txt_MedalShop_Update_0[] = " ";
+char s_Txt_MedalShop_Update_1[] = "&d";
+char s_Txt_MedalShop_Update_1_FR[] = "Non";
+char s_Txt_MedalShop_Update_2_FR[] = "Oui";
+char s_Txt_MedalShop_Update_3_FR[] = "Ok ?";
+char s_Txt_MedalShop_Update_1_DE[] = "Nein";
+char s_Txt_MedalShop_Update_2_DE[] = "Ja";
+char s_Txt_MedalShop_Update_3_DE[] = "Ist das in Ordnung?";
+char s_Txt_MedalShop_Update_1_IT[] = "No";
+char s_Txt_MedalShop_Update_2_IT[] = "S\xc4";
+char s_Txt_MedalShop_Update_3_IT[] = "Va bene?";
+char s_Txt_MedalShop_Update_1_ES[] = "S\xc5";
+char s_Txt_MedalShop_Update_2_ES[] = "\xd3" "Est\xbd bien?";
+char s_Txt_MedalShop_Update_1_EN[] = "Yes";
+char s_Txt_MedalShop_Update_2_EN[] = "Is this okay?";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

@@ -2,7 +2,7 @@
 
 extern "C" {
 
-extern void *data_02174704[];
+extern void *vtbl_SceneManager[];
 extern char _ZTV13SingletonBase[];  /* vtable of the singleton base (src/unk/unk_02001588.cpp) */
 extern SceneManager *g_SceneManager;  /* the scene manager instance */
 int SceneManager_ChangeScene(SceneManager *self, int scene);
@@ -17,7 +17,7 @@ void TitleScene_Construct(void *buf);
 /* SceneManager D1 */
 // 0x020013a0
 SceneManager *SceneManager_Dtor(SceneManager *self) {
-    *(void **)self = data_02174704;
+    *(void **)self = vtbl_SceneManager;
     SceneManager_DestroyScene(self);
     _ZdaPv(self->scene);
     SceneManagerBase_Dtor(self);
@@ -27,7 +27,7 @@ SceneManager *SceneManager_Dtor(SceneManager *self) {
 /* SceneManager D0 */
 // 0x020013d0
 SceneManager *SceneManager_DeletingDtor(SceneManager *self) {
-    *(void **)self = data_02174704;
+    *(void **)self = vtbl_SceneManager;
     SceneManager_DestroyScene(self);
     _ZdaPv(self->scene);
     SceneManagerBase_Dtor(self);
@@ -176,13 +176,13 @@ void *data_021746e8[] = {
     (void *)EmptyScene_VBlank, (void *)_ZN2vt5Scene7vfunc10Ev, NULL,
     NULL,
 };
-void *data_02174704[] = {
+void *vtbl_SceneManager[] = {
     (void *)SceneManager_Dtor, (void *)SceneManager_DeletingDtor,
 };
 u32 _ZTV5Scene[] = {
     0x00000000, 0x00000000,
 };
-void *data_02174714[] = {
+void *vtbl_Scene[] = {
     (void *)_ZN2vt5SceneD1Ev, (void *)_ZN2vt5SceneD0Ev, NULL,
     NULL, (void *)_ZN2vt5Scene7vfunc10Ev,
 };

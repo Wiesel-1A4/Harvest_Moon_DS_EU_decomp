@@ -9,10 +9,10 @@
 #include "game/TouchAnimalFx.h"
 
 extern "C" {
-extern char data_02188af4[];
-extern char data_02188b04[];
-extern char data_02188b18[];
-extern char data_02188b2c[];
+extern char vtbl_CartWatch[];
+extern char vtbl_CartWaitRemove[];
+extern char vtbl_CartInserted[];
+extern char vtbl_CartWaitInsert[];
 }
 
 /* OAM attributes 0..2 of a sprite slot. */
@@ -30,21 +30,21 @@ struct CartStateObj {
 };
 
 struct CartStateWaitInsert : CartStateObj {
-    CartStateWaitInsert() { vtable = data_02188b2c; }
+    CartStateWaitInsert() { vtable = vtbl_CartWaitInsert; }
 };
 
 struct CartStateInserted : CartStateObj {
-    CartStateInserted() { vtable = data_02188b18; }
+    CartStateInserted() { vtable = vtbl_CartInserted; }
 };
 
 struct CartStateWaitRemove : CartStateObj {
-    CartStateWaitRemove() { vtable = data_02188b04; }
+    CartStateWaitRemove() { vtable = vtbl_CartWaitRemove; }
 };
 
 extern "C" {
 
 extern const s16 s_WaveTable[];  /* wave table (256 entries, bit 15 = negative) */
-extern const s16 data_0216f954[];  /* FX_SinCosTable_ */
+extern const s16 s_TouchFx_ParticlesSpawn_0[];  /* FX_SinCosTable_ */
 extern const char *s_TouchAnimalPathByLang[];  /* "/console/touchanimal.bin" ... by language */
 extern u8 g_FileLanguage;            /* language index */
 extern char g_SpriteMgr[];
@@ -162,8 +162,8 @@ void TouchFx_ParticlesSpawn(TouchFx0209881c *self, int x, int y, int type) {
             self->motion[i].x = FxSM_Make32(x, 0);
             self->motion[i].y = FxSM_Make32(y, 0);
             self->motion[i].vy = FxSM_Make32(0, 15);
-            self->motion[i].cos = data_0216f954[((u16)Rand_UpTo(0x10000) >> 4) * 2 + 1];
-            self->motion[i].sin = data_0216f954[((u16)Rand_UpTo(0x10000) >> 4) * 2];
+            self->motion[i].cos = s_TouchFx_ParticlesSpawn_0[((u16)Rand_UpTo(0x10000) >> 4) * 2 + 1];
+            self->motion[i].sin = s_TouchFx_ParticlesSpawn_0[((u16)Rand_UpTo(0x10000) >> 4) * 2];
             self->motion[i].accel = FxSM_Make16(0, 30);
             SetX8(&self->sprites[(u32)i], FxSM_Make32(x, 0));
             SetY8(&self->sprites[(u32)i], FxSM_Make32(y, 0));
@@ -268,21 +268,21 @@ void TouchFx_RisingSpawn(TouchFx02098bcc *self, s32 x, s32 y, int type) {
 /* The Game Pak watcher (game/CartWatch.h). */
 // 0x02098e90
 CartWatch *CartWatch_Init(CartWatch *self) {
-    self->vtable = data_02188af4;
+    self->vtable = vtbl_CartWatch;
     new (&self->stateVtable) CartStateWaitInsert;
     return self;
 }
 
 // 0x02098eb0
 CartWatch *CartWatch_Dtor(CartWatch *self) {
-    self->vtable = data_02188af4;
+    self->vtable = vtbl_CartWatch;
     self->State()->~CartState();
     return self;
 }
 
 // 0x02098edc
 CartWatch *CartWatch_DeletingDtor(CartWatch *self) {
-    self->vtable = data_02188af4;
+    self->vtable = vtbl_CartWatch;
     self->State()->~CartState();
     _ZdlPv(self);
     return self;

@@ -33,7 +33,7 @@ struct CalendarCell {
 };
 
 /*
- * State 0x6C: the calendar (constructor CalendarState_Construct, vtable data_021752a8 = {D1 CalendarState_Dtor,
+ * State 0x6C: the calendar (constructor CalendarState_Construct, vtable vtbl_CalendarState = {D1 CalendarState_Dtor,
  * D0 CalendarState_DeletingDtor, CalendarState_Update, CalendarState_Draw, State default, CalendarState_Load, CalendarState_PostVBlank,
  * CalendarState_OnNewDay, State defaults, MenuState_OnMessage}); derived from the menu-like state base of
  * MenuState_Construct (D1 body MenuState_DtorBody). A 7-column grid of day cells; festivals

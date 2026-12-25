@@ -56,7 +56,7 @@ struct NumBuf : NumBufBase {
 extern "C" {
 
 extern char vtbl_HeapArrayChar[];
-extern u8 data_0217ac2c[];  /* bytes 8..11: fill byte of the four formatters (0 in the ROM image) */
+extern u8 s_TextPrinter_DrawChar8_2[];  /* bytes 8..11: fill byte of the four formatters (0 in the ROM image) */
 void IArrayChar_DtorBody(void *self);
 void TextPrinter_PutChar8(TextPrinter *self, int c);
 void Num_ToDecPadded(IArray<char> *buf, int value, BOOL pad);
@@ -113,7 +113,7 @@ void Num_ToDec(IArray<char> *buf, int value) {
 // 0x0202fefc
 void Num_ToDecPadded(IArray<char> *buf, int value, BOOL pad) {
     int n = buf->Size();
-    memset(buf->Begin(), data_0217ac2c[8], n);
+    memset(buf->Begin(), s_TextPrinter_DrawChar8_2[8], n);
     u32 i;
     if (value != 0) {
         NumBuf tmp(buf->Size());
@@ -164,7 +164,7 @@ void Num_ToHex(IArray<char> *buf, u32 value) {
 // 0x020301a0
 void Num_ToHexPadded(IArray<char> *buf, u32 value, BOOL pad) {
     int n = buf->Size();
-    memset(buf->Begin(), data_0217ac2c[9], n);
+    memset(buf->Begin(), s_TextPrinter_DrawChar8_2[9], n);
     if (value != 0) {
         NumBuf tmp(buf->Size());
         u32 max = (u32)(tmp.count - 1) / 1 * 1;
@@ -209,7 +209,7 @@ void Num_ToDecWide(IArray<char> *buf, int value) {
 // 0x020303f0
 void Num_ToDecWidePadded(IArray<char> *buf, int value, BOOL pad) {
     int n = buf->Size();
-    memset(buf->Begin(), data_0217ac2c[10], n);
+    memset(buf->Begin(), s_TextPrinter_DrawChar8_2[10], n);
     if (value != 0) {
         NumBuf tmp(buf->Size());
         u32 i = 0;
@@ -269,7 +269,7 @@ void Num_ToHexWide(IArray<char> *buf, u32 value) {
 // 0x02030778
 void Num_ToHexWidePadded(IArray<char> *buf, u32 value, BOOL pad) {
     int n = buf->Size();
-    memset(buf->Begin(), data_0217ac2c[11], n);
+    memset(buf->Begin(), s_TextPrinter_DrawChar8_2[11], n);
     if (value != 0) {
         NumBuf tmp(buf->Size());
         u32 max = (u32)(tmp.count - 1) / 2 * 2;
@@ -450,7 +450,7 @@ void SizeBase_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
 #pragma explicit_zero_data on
-void *data_0217ac2c[] = {
+void *s_TextPrinter_DrawChar8_2[] = {
     NULL, NULL, NULL,
     NULL, NULL, (void *)HeapArrayChar_Dtor,
     (void *)HeapArrayChar_DeletingDtor, (void *)HeapArrayChar_Begin, (void *)HeapArrayChar_BeginConst,
@@ -458,7 +458,7 @@ void *data_0217ac2c[] = {
     (void *)HeapArrayChar_At, (void *)HeapArrayChar_AtConst, (void *)HeapArrayChar_Offset,
     NULL, NULL,
 };
-void *data_0217ac70[] = {
+void *vtbl_CharArray36[] = {
     (void *)CharArray36_Dtor, (void *)CharArray36_DeletingDtor, (void *)_ZN5ArrayIcLi36EE5BeginEv,
     (void *)_ZNK5ArrayIcLi36EE5BeginEv, (void *)_ZN5ArrayIcLi36EE3EndEv, (void *)_ZNK5ArrayIcLi36EE3EndEv,
     (void *)_ZNK5ArrayIcLi36EE4SizeEv, (void *)_ZN5ArrayIcLi36EE2AtEi, (void *)_ZNK5ArrayIcLi36EE2AtEi,
@@ -486,7 +486,7 @@ void *data_0217ac70[] = {
     (void *)_ZNK5ArrayItLi2EE4SizeEv, (void *)_ZN5ArrayItLi2EE2AtEi, (void *)_ZNK5ArrayItLi2EE2AtEi,
     (void *)_ZNK5ArrayItLi2EE6OffsetEv, NULL, NULL,
 };
-void *data_0217ada8[] = {
+void *vtbl_TextPrinter[] = {
     (void *)TextPrinter_Dtor, (void *)TextPrinter_DeletingDtor, NULL,
     NULL, (void *)ScreenBuf_Dtor, (void *)ScreenBuf_DeletingDtor,
     NULL, NULL, NULL,

@@ -1,37 +1,37 @@
-/* List menu: fishing list (FishListMenu, vtable data_0217cc34) - methods. */
+/* List menu: fishing list (FishListMenu, vtable s_FishListMenu_Construct_0) - methods. */
 
 #include "game/ListMenu.h"
 #include "game/GameData.h"
 
 extern "C" {
 
-extern const int data_0214b3c8[];   /* icon text id per fish 0x34..0x39 */
-extern const char data_0217cc74[];  /* "Liste de pêche" */
-extern const char data_0217cc84[];  /* "Angelliste" */
-extern const char data_0217cc90[];  /* "Elenco pesca" */
-extern const char data_0217cca0[];  /* "Lista de pesca" */
-extern const char data_0217ccb0[];  /* "Fishing List" */
-extern const char data_0217ccc0[];  /* "%s" */
-extern const char data_0217ccc4[];  /* "%2d cm maximum" */
-extern const char data_0217ccd4[];  /* "Maximal %2d cm" */
-extern const char data_0217cce4[];  /* "Lunghezza massima: %2dcm" */
-extern const char data_0217cd00[];  /* "Máximo %2dcm" */
-extern const char data_0217cd10[];  /* "Maximum  %2dcm" */
-extern const char data_0217cd20[];  /* "%2d m %2d cm maximum" */
-extern const char data_0217cd38[];  /* "Maximal %2d m %2d cm" */
-extern const char data_0217cd50[];  /* "Lunghezza massima: %2dm%2dcm" */
-extern const char data_0217cd70[];  /* "Longitud máx: %2dm %2dcm" */
-extern const char data_0217cd8c[];  /* "Maximum %2dm %2dcm" */
-extern const char data_0217cda0[];  /* "%2d m%2d cm maximum" */
-extern const char data_0217cdb4[];  /* "Maximal %2d m%2d cm" */
-extern const char data_0217cdc8[];  /* "Longitud máx: %2dm%2dcm" */
-extern const char data_0217cde0[];  /* "Maximum  %2dm%2dcm" */
-extern const char data_0217cdf4[];  /* "???" */
-extern const char data_0217cdf8[];  /* "%5d résultat(s) de pêche" */
-extern const char data_0217ce14[];  /* "Angelerfolg %13d" */
-extern const char data_0217ce28[];  /* "Esemplari pescati: %6d" */
-extern const char data_0217ce40[];  /* "N.º capturas: %5d" */
-extern const char data_0217ce54[];  /* "Fishing Result %10d" */
+extern const int s_FishListMenu_BuildLines_0[];   /* icon text id per fish 0x34..0x39 */
+extern const char s_Txt_FishListMenu_DrawTitle_FR[];  /* "Liste de pêche" */
+extern const char s_Txt_FishListMenu_DrawTitle_DE[];  /* "Angelliste" */
+extern const char s_Txt_FishListMenu_DrawTitle_IT[];  /* "Elenco pesca" */
+extern const char s_Txt_FishListMenu_DrawTitle_ES[];  /* "Lista de pesca" */
+extern const char s_Txt_FishListMenu_DrawTitle_EN[];  /* "Fishing List" */
+extern const char s_Fmt_FishListMenu_BuildLines_0[];  /* "%s" */
+extern const char s_Txt_FishListMenu_BuildLines_FR[];  /* "%2d cm maximum" */
+extern const char s_Txt_FishListMenu_BuildLines_DE[];  /* "Maximal %2d cm" */
+extern const char s_Txt_FishListMenu_BuildLines_IT[];  /* "Lunghezza massima: %2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_ES[];  /* "Máximo %2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_EN[];  /* "Maximum  %2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_1_FR[];  /* "%2d m %2d cm maximum" */
+extern const char s_Txt_FishListMenu_BuildLines_1_DE[];  /* "Maximal %2d m %2d cm" */
+extern const char s_Txt_FishListMenu_BuildLines_1_IT[];  /* "Lunghezza massima: %2dm%2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_1_ES[];  /* "Longitud máx: %2dm %2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_1_EN[];  /* "Maximum %2dm %2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_2_FR[];  /* "%2d m%2d cm maximum" */
+extern const char s_Txt_FishListMenu_BuildLines_2_DE[];  /* "Maximal %2d m%2d cm" */
+extern const char s_Txt_FishListMenu_BuildLines_2_ES[];  /* "Longitud máx: %2dm%2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_2_EN[];  /* "Maximum  %2dm%2dcm" */
+extern const char s_Txt_FishListMenu_BuildLines_0[];  /* "???" */
+extern const char s_Txt_FishListMenu_BuildLines_3_FR[];  /* "%5d résultat(s) de pêche" */
+extern const char s_Txt_FishListMenu_BuildLines_3_DE[];  /* "Angelerfolg %13d" */
+extern const char s_Txt_FishListMenu_BuildLines_2_IT[];  /* "Esemplari pescati: %6d" */
+extern const char s_Txt_FishListMenu_BuildLines_3_ES[];  /* "N.º capturas: %5d" */
+extern const char s_Txt_FishListMenu_BuildLines_3_EN[];  /* "Fishing Result %10d" */
 extern GameData *g_GameData;
 void FishListMenu_BuildLines(FishListMenu *self);
 int FishRecord_GetBestSize(int id);
@@ -58,15 +58,15 @@ void FishListMenu_InitWindow(FishListMenu *self) {
 void FishListMenu_DrawTitle(FishListMenu *self) {
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217cc74);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_FishListMenu_DrawTitle_FR);
     } else if (lang == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217cc84);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_FishListMenu_DrawTitle_DE);
     } else if (lang == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217cc90);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_FishListMenu_DrawTitle_IT);
     } else if (lang == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217cca0);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_FishListMenu_DrawTitle_ES);
     } else if (lang == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 5, 1, data_0217ccb0);
+        TextRenderer_Print(&self->text, &self->screen, 5, 1, s_Txt_FishListMenu_DrawTitle_EN);
     }
 }
 
@@ -95,10 +95,10 @@ void FishListMenu_BuildLines(FishListMenu *self) {
             BOOL hasIcon = fish >= 0x34 && fish < 0x3a;
             x = 1;
             if (hasIcon) {
-                TextListMenu_AddListIcon(self, 0x30, y * 8 + 8, data_0214b3c8[fish - 0x34], 0, 0, 0);
+                TextListMenu_AddListIcon(self, 0x30, y * 8 + 8, s_FishListMenu_BuildLines_0[fish - 0x34], 0, 0, 0);
                 x += 2;
             }
-            TextListMenu_AddLine(self, x, y, data_0217ccc0, FishRecord_GetName(fish));
+            TextListMenu_AddLine(self, x, y, s_Fmt_FishListMenu_BuildLines_0, FishRecord_GetName(fish));
             if (hasSize) {
                 y += 2;
                 int size = FishRecord_GetBestSize(fish);
@@ -106,67 +106,67 @@ void FishListMenu_BuildLines(FishListMenu *self) {
                     if (size < 100) {
                         u8 lang = g_GameData->language;
                         if (lang == 2) {
-                            TextListMenu_AddLine(self, 1, y, data_0217ccc4, size);
+                            TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_FR, size);
                         } else if (lang == 3) {
-                            TextListMenu_AddLine(self, 1, y, data_0217ccd4, size);
+                            TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_DE, size);
                         } else if (lang == 4) {
-                            TextListMenu_AddLine(self, 1, y, data_0217cce4, size);
+                            TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_IT, size);
                         } else if (lang == 5) {
-                            TextListMenu_AddLine(self, 0, y, data_0217cd00, size);
+                            TextListMenu_AddLine(self, 0, y, s_Txt_FishListMenu_BuildLines_ES, size);
                         } else if (lang == 1) {
-                            TextListMenu_AddLine(self, 1, y, data_0217cd10, size);
+                            TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_EN, size);
                         }
                     } else {
                         int cm = size % 100;
                         if (cm > 9) {
                             u8 lang = g_GameData->language;
                             if (lang == 2) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cd20, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_1_FR, size / 100, cm);
                             } else if (lang == 3) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cd38, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_1_DE, size / 100, cm);
                             } else if (lang == 4) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cd50, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_1_IT, size / 100, cm);
                             } else if (lang == 5) {
-                                TextListMenu_AddLine(self, 0, y, data_0217cd70, size / 100, cm);
+                                TextListMenu_AddLine(self, 0, y, s_Txt_FishListMenu_BuildLines_1_ES, size / 100, cm);
                             } else if (lang == 1) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cd8c, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_1_EN, size / 100, cm);
                             }
                         } else {
                             u8 lang = g_GameData->language;
                             if (lang == 2) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cda0, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_2_FR, size / 100, cm);
                             } else if (lang == 3) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cdb4, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_2_DE, size / 100, cm);
                             } else if (lang == 4) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cd50, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_1_IT, size / 100, cm);
                             } else if (lang == 5) {
-                                TextListMenu_AddLine(self, 0, y, data_0217cdc8, size / 100, cm);
+                                TextListMenu_AddLine(self, 0, y, s_Txt_FishListMenu_BuildLines_2_ES, size / 100, cm);
                             } else if (lang == 1) {
-                                TextListMenu_AddLine(self, 1, y, data_0217cde0, size / 100, cm);
+                                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_2_EN, size / 100, cm);
                             }
                         }
                     }
                 } else {
-                    TextListMenu_AddLine(self, 1, y, data_0217cdf4);
+                    TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_0);
                 }
             }
             u8 lang = g_GameData->language;
             if (lang == 2) {
-                TextListMenu_AddLine(self, 1, y + 2, data_0217cdf8, caught);
+                TextListMenu_AddLine(self, 1, y + 2, s_Txt_FishListMenu_BuildLines_3_FR, caught);
             } else if (lang == 3) {
-                TextListMenu_AddLine(self, 1, y + 2, data_0217ce14, caught);
+                TextListMenu_AddLine(self, 1, y + 2, s_Txt_FishListMenu_BuildLines_3_DE, caught);
             } else if (lang == 4) {
-                TextListMenu_AddLine(self, 1, y + 2, data_0217ce28, caught);
+                TextListMenu_AddLine(self, 1, y + 2, s_Txt_FishListMenu_BuildLines_2_IT, caught);
             } else if (lang == 5) {
-                TextListMenu_AddLine(self, 1, y + 2, data_0217ce40, caught);
+                TextListMenu_AddLine(self, 1, y + 2, s_Txt_FishListMenu_BuildLines_3_ES, caught);
             } else if (lang == 1) {
-                TextListMenu_AddLine(self, 1, y + 2, data_0217ce54, caught);
+                TextListMenu_AddLine(self, 1, y + 2, s_Txt_FishListMenu_BuildLines_3_EN, caught);
             }
             y += 5;
         } else {
             int n = fish >= 0x2d && fish <= 0x33 ? 2 : 3;
             for (int i = 0; i < n; i++) {
-                TextListMenu_AddLine(self, 1, y, data_0217cdf4);
+                TextListMenu_AddLine(self, 1, y, s_Txt_FishListMenu_BuildLines_0);
                 y += 2;
             }
             y += 1;
@@ -198,7 +198,7 @@ FishListMenu *FishListMenu_DeletingDtor(FishListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214b3c8[] = {
+extern const u32 s_FishListMenu_BuildLines_0[] = {
     0x00000145, 0x00000142, 0x00000147, 0x00000146, 0x00000143, 0x00000144, 0x00000000, 0x00000004,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000,
@@ -209,32 +209,32 @@ extern const u32 data_0214b3c8[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-char data_0217cc74[] = "Liste de p\xc3" "che";
-char data_0217cc84[] = "Angelliste";
-char data_0217cc90[] = "Elenco pesca";
-char data_0217cca0[] = "Lista de pesca";
-char data_0217ccb0[] = "Fishing List";
-char data_0217ccc0[] = "%s";
-char data_0217ccc4[] = "%2d cm maximum";
-char data_0217ccd4[] = "Maximal %2d cm";
-char data_0217cce4[] = "Lunghezza massima: %2dcm";
-char data_0217cd00[] = "M\xbdximo %2dcm";
-char data_0217cd10[] = "Maximum  %2dcm";
-char data_0217cd20[] = "%2d m %2d cm maximum";
-char data_0217cd38[] = "Maximal %2d m %2d cm";
-char data_0217cd50[] = "Lunghezza massima: %2dm%2dcm";
-char data_0217cd70[] = "Longitud m\xbdx: %2dm %2dcm";
-char data_0217cd8c[] = "Maximum %2dm %2dcm";
-char data_0217cda0[] = "%2d m%2d cm maximum";
-char data_0217cdb4[] = "Maximal %2d m%2d cm";
-char data_0217cdc8[] = "Longitud m\xbdx: %2dm%2dcm";
-char data_0217cde0[] = "Maximum  %2dm%2dcm";
-char data_0217cdf4[] = "???";
-char data_0217cdf8[] = "%5d r\xc2sultat(s) de p\xc3" "che";
-char data_0217ce14[] = "Angelerfolg %13d";
-char data_0217ce28[] = "Esemplari pescati: %6d";
-char data_0217ce40[] = "N.\xd6 capturas: %5d";
-char data_0217ce54[] = "Fishing Result %10d";
+char s_Txt_FishListMenu_DrawTitle_FR[] = "Liste de p\xc3" "che";
+char s_Txt_FishListMenu_DrawTitle_DE[] = "Angelliste";
+char s_Txt_FishListMenu_DrawTitle_IT[] = "Elenco pesca";
+char s_Txt_FishListMenu_DrawTitle_ES[] = "Lista de pesca";
+char s_Txt_FishListMenu_DrawTitle_EN[] = "Fishing List";
+char s_Fmt_FishListMenu_BuildLines_0[] = "%s";
+char s_Txt_FishListMenu_BuildLines_FR[] = "%2d cm maximum";
+char s_Txt_FishListMenu_BuildLines_DE[] = "Maximal %2d cm";
+char s_Txt_FishListMenu_BuildLines_IT[] = "Lunghezza massima: %2dcm";
+char s_Txt_FishListMenu_BuildLines_ES[] = "M\xbdximo %2dcm";
+char s_Txt_FishListMenu_BuildLines_EN[] = "Maximum  %2dcm";
+char s_Txt_FishListMenu_BuildLines_1_FR[] = "%2d m %2d cm maximum";
+char s_Txt_FishListMenu_BuildLines_1_DE[] = "Maximal %2d m %2d cm";
+char s_Txt_FishListMenu_BuildLines_1_IT[] = "Lunghezza massima: %2dm%2dcm";
+char s_Txt_FishListMenu_BuildLines_1_ES[] = "Longitud m\xbdx: %2dm %2dcm";
+char s_Txt_FishListMenu_BuildLines_1_EN[] = "Maximum %2dm %2dcm";
+char s_Txt_FishListMenu_BuildLines_2_FR[] = "%2d m%2d cm maximum";
+char s_Txt_FishListMenu_BuildLines_2_DE[] = "Maximal %2d m%2d cm";
+char s_Txt_FishListMenu_BuildLines_2_ES[] = "Longitud m\xbdx: %2dm%2dcm";
+char s_Txt_FishListMenu_BuildLines_2_EN[] = "Maximum  %2dm%2dcm";
+char s_Txt_FishListMenu_BuildLines_0[] = "???";
+char s_Txt_FishListMenu_BuildLines_3_FR[] = "%5d r\xc2sultat(s) de p\xc3" "che";
+char s_Txt_FishListMenu_BuildLines_3_DE[] = "Angelerfolg %13d";
+char s_Txt_FishListMenu_BuildLines_2_IT[] = "Esemplari pescati: %6d";
+char s_Txt_FishListMenu_BuildLines_3_ES[] = "N.\xd6 capturas: %5d";
+char s_Txt_FishListMenu_BuildLines_3_EN[] = "Fishing Result %10d";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

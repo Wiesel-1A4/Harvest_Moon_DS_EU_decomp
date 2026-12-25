@@ -48,55 +48,55 @@ struct FaDayStamp {
 
 extern "C" {
 
-extern char data_02154a38[];
-extern char data_02154a68[];
-extern char data_02154a98[];
-extern char data_02154ab8[];
-extern char data_02154ad8[];
-extern char data_02154b08[];
-extern char data_02154b38[];
-extern char data_02154b58[];
-extern char data_02154b78[];
-extern char data_02154ba0[];
-extern char data_02154bc8[];
-extern char data_02154be0[];
-extern char data_02154bf8[];
-extern char data_02154c28[];
-extern char data_02154c58[];
-extern char data_02154c78[];
-extern char data_02154ca8[];
-extern char data_02154cc0[];
-extern char data_02154cd0[];
-extern char data_02154cd8[];
-extern char data_02154ce0[];
-extern char data_02154cf8[];
-extern char data_02154d08[];
-extern char data_02154d10[];
-extern char data_02154d18[];
-extern char data_02154d2c[];
-extern char data_02154d38[];
-extern char data_02154d40[];
-extern char data_02154d48[];
-extern char data_02154d60[];
-extern char data_02154d70[];
-extern char data_02154d78[];
-extern void *const data_021580e4[];
+extern char s_Cow_GrownMoveMin[];
+extern char s_Cow_GrownMoveMore[];
+extern char s_Cow_CalfMoveMin[];
+extern char s_Cow_CalfMoveMore[];
+extern char s_Sheep_GrownMoveMin[];
+extern char s_Sheep_GrownMoveMore[];
+extern char s_Sheep_LambMoveMin[];
+extern char s_Sheep_LambMoveMore[];
+extern char s_Chicken_GrownMoveMin[];
+extern char s_Chicken_GrownMoveMore[];
+extern char s_Chicken_ChickMoveMin[];
+extern char s_Chicken_ChickMoveMore[];
+extern char s_Duck_GrownMoveMin[];
+extern char s_Duck_GrownMoveMore[];
+extern char s_Duck_DucklingMoveMin[];
+extern char s_Duck_DucklingMoveMore[];
+extern char s_Cow_GrownMoveOdds[];
+extern char s_Cow_CalfMoveOdds[];
+extern char s_Cow_FallsIllChance[];
+extern char s_Cow_DiesIllChance[];
+extern char s_Sheep_GrownMoveOdds[];
+extern char s_Sheep_LambMoveOdds[];
+extern char s_Sheep_FallsIllChance[];
+extern char s_Sheep_DiesIllChance[];
+extern char s_Chicken_GrownMoveOdds[];
+extern char s_Chicken_ChickMoveOdds[];
+extern char s_Chicken_FallsIllChance[];
+extern char s_Chicken_DiesIllChance[];
+extern char s_Duck_GrownMoveOdds[];
+extern char s_Duck_DucklingMoveOdds[];
+extern char s_Duck_FallsIllChance[];
+extern char s_Duck_DiesIllChance[];
+extern void *const s_HeadSignCells[];
 extern char vtbl_StateMsg[];
 extern char vtbl_DayStamp[];
 extern char vtbl_ClockVar[];
-extern char data_0218ae24[];
-extern char data_0218ae6c[];
+extern char s_FarmAnimal_0[];
+extern char vtbl_FarmAnimalNone[];
 extern char data_0218af0c[];
 extern char data_0218afac[];
 extern char data_0218b04c[];
 extern char data_0218b0ec[];
-extern char data_0218b18c[];
+extern char s_FarmAnimal_ListInit_0[];
 extern char vtbl_FarmAnimal[];
 extern GameData *g_GameData;
 extern char g_KeysHeld[];
 extern char g_KeysPressed[];
-extern char data_022b72ec[];
-extern int data_022b7314;
+extern char g_FarmAnimal_1[];
+extern int g_SpriteWork_WorkerJobWater_0;
 extern char g_SpriteGfxCache[];
 extern char g_SpriteMgr[];
 extern char g_ObjCharSlotsMain[];
@@ -209,7 +209,7 @@ long labs(long x);
  * guards +0x10..+0x1C) are function-local statics emitted at those functions.
  */
 namespace dp_head { extern "C" {
-u32 data_0218ae24[] = {
+u32 s_FarmAnimal_0[] = {
     0xffff0000, 0x00000002, 0x00000052, 0x00000037, 0x00000000, 0x00000004,
 };
 } }
@@ -1907,7 +1907,7 @@ void Map_ChooseStepDirNoBlock3x(MapObj *map, s32 x, s32 y, s32 tx, s32 ty, u8 *d
 
 // 0x020c704c
 FarmAnimalList *FarmAnimal_ListInit(FarmAnimalList *self) {
-    self->vtable = data_0218b18c;
+    self->vtable = s_FarmAnimal_ListInit_0;
     self->animals = (FarmAnimalAny *)_Znam(0x1650);
     self->paused = 0;
     self->unkC = 0;
@@ -1922,7 +1922,7 @@ FarmAnimalList *FarmAnimal_ListInit(FarmAnimalList *self) {
 
 // 0x020c70a0
 FarmAnimalList *FarmAnimal_ListDestroy(FarmAnimalList *self) {
-    self->vtable = data_0218b18c;
+    self->vtable = s_FarmAnimal_ListInit_0;
     FarmAnimal_ListDestroyAll(self);
     _ZdaPv(self->animals);
     return self;
@@ -1931,7 +1931,7 @@ FarmAnimalList *FarmAnimal_ListDestroy(FarmAnimalList *self) {
 
 // 0x020c70c8
 FarmAnimalList *FarmAnimal_ListDelete(FarmAnimalList *self) {
-    self->vtable = data_0218b18c;
+    self->vtable = s_FarmAnimal_ListInit_0;
     FarmAnimal_ListDestroyAll(self);
     _ZdaPv(self->animals);
     _ZdlPv(self);
@@ -3330,7 +3330,7 @@ void FarmAnimal_ListConstruct(FarmAnimalList *self, int kind, int id) {
             MovingEntity_Init(p, id);
             *(void **)p = vtbl_FarmAnimal;
             p->kind = 0;
-            *(void **)p = data_0218ae6c;
+            *(void **)p = vtbl_FarmAnimalNone;
         }
         break;
     }
@@ -3567,24 +3567,24 @@ void FarmAnimal_CowUpdate(FarmAnimalK1 *self, void *scene) {
                 b = 12;
             }
             i = b + off;
-            if (r < ((u8 *)data_02154ca8)[i]) {
+            if (r < ((u8 *)s_Cow_GrownMoveOdds)[i]) {
                 k = 0;
-            } else if (r < ((u8 *)data_02154ca8)[i + 1]) {
+            } else if (r < ((u8 *)s_Cow_GrownMoveOdds)[i + 1]) {
                 k = 1;
-            } else if (r < ((u8 *)data_02154ca8)[i + 2]) {
+            } else if (r < ((u8 *)s_Cow_GrownMoveOdds)[i + 2]) {
                 k = 1;
-            } else if (r < ((u8 *)data_02154ca8)[i + 3]) {
+            } else if (r < ((u8 *)s_Cow_GrownMoveOdds)[i + 3]) {
                 k = 2;
-            } else if (r < ((u8 *)data_02154ca8)[i + 4]) {
+            } else if (r < ((u8 *)s_Cow_GrownMoveOdds)[i + 4]) {
                 k = 3;
-            } else if (r < ((u8 *)data_02154ca8)[i + 5]) {
+            } else if (r < ((u8 *)s_Cow_GrownMoveOdds)[i + 5]) {
                 k = 4;
                 if (hour < 6 || hour > 20) {
                     self->vfunc14(8, 100);
                 }
             }
             Entity_SetAnimSet(self, k);
-            self->timer = ((u16 *)data_02154a38)[i + k] + Rand_UpTo(((u16 *)data_02154a68)[i + k]);
+            self->timer = ((u16 *)s_Cow_GrownMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Cow_GrownMoveMore)[i + k]);
             self->state = 0;
         }
         if (self->state < 0x20) {
@@ -3788,17 +3788,17 @@ void FarmAnimal_CowUpdate(FarmAnimalK1 *self, void *scene) {
                 b = 8;
             }
             u8 i = b + (rec->unk0_8 == 2 ? 4 : 0);
-            if (r < ((u8 *)data_02154cc0)[i]) {
+            if (r < ((u8 *)s_Cow_CalfMoveOdds)[i]) {
                 k = 0;
-            } else if (r < ((u8 *)data_02154cc0)[i + 1]) {
+            } else if (r < ((u8 *)s_Cow_CalfMoveOdds)[i + 1]) {
                 k = 1;
-            } else if (r < ((u8 *)data_02154cc0)[i + 2]) {
+            } else if (r < ((u8 *)s_Cow_CalfMoveOdds)[i + 2]) {
                 k = 2;
-            } else if (r < ((u8 *)data_02154cc0)[i + 3]) {
+            } else if (r < ((u8 *)s_Cow_CalfMoveOdds)[i + 3]) {
                 k = 3;
             }
             Entity_SetAnimSet(self, k);
-            self->timer = ((u16 *)data_02154a98)[i + k] + Rand_UpTo(((u16 *)data_02154ab8)[i + k]);
+            self->timer = ((u16 *)s_Cow_CalfMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Cow_CalfMoveMore)[i + k]);
             self->state = 0;
         } else {
             self->timer--;
@@ -4002,7 +4002,7 @@ void FarmAnimal_CowNewDay(FarmAnimalK1 *self, void *scene) {
         obj.Data()->vfuncB8(0);
         obj.Data()->vfuncC0(0);
     } else if (obj.Data()->vfunc10() == 1) {
-        if (Rand_Chance(((u8 *)data_02154cd0)[obj.Data()->vfuncB4()])) {
+        if (Rand_Chance(((u8 *)s_Cow_FallsIllChance)[obj.Data()->vfuncB4()])) {
             obj.Data()->vfunc70(2);
             obj.Data()->vfuncB8(0);
         }
@@ -4012,7 +4012,7 @@ void FarmAnimal_CowNewDay(FarmAnimalK1 *self, void *scene) {
         obj.Data()->vfunc28(obj.Data()->vfunc24() - 4);
         obj.Data()->vfunc24();
         StateMachine_Post((StateMachine *)((u8 *)scene + 0x3680), 0x11);
-        if (Rand_Chance(((u8 *)data_02154cd8)[obj.Data()->vfuncBC()])) {
+        if (Rand_Chance(((u8 *)s_Cow_DiesIllChance)[obj.Data()->vfuncBC()])) {
             obj.Data()->vfunc70(3);
             obj.Data()->vfuncC0(0);
         }
@@ -4897,24 +4897,24 @@ void FarmAnimal_SheepUpdate(FarmAnimalK2 *self, void *scene) {
                 b = 12;
             }
             i = b + (rec->unk0_8 == 2 ? 6 : 0);
-            if (r < ((u8 *)data_02154ce0)[i]) {
+            if (r < ((u8 *)s_Sheep_GrownMoveOdds)[i]) {
                 k = 0;
-            } else if (r < ((u8 *)data_02154ce0)[i + 1]) {
+            } else if (r < ((u8 *)s_Sheep_GrownMoveOdds)[i + 1]) {
                 k = 1;
-            } else if (r < ((u8 *)data_02154ce0)[i + 2]) {
+            } else if (r < ((u8 *)s_Sheep_GrownMoveOdds)[i + 2]) {
                 k = 1;
-            } else if (r < ((u8 *)data_02154ce0)[i + 3]) {
+            } else if (r < ((u8 *)s_Sheep_GrownMoveOdds)[i + 3]) {
                 k = 2;
-            } else if (r < ((u8 *)data_02154ce0)[i + 4]) {
+            } else if (r < ((u8 *)s_Sheep_GrownMoveOdds)[i + 4]) {
                 k = 3;
-            } else if (r < ((u8 *)data_02154ce0)[i + 5]) {
+            } else if (r < ((u8 *)s_Sheep_GrownMoveOdds)[i + 5]) {
                 k = 4;
                 if (hour < 6 || hour > 20) {
                     self->vfunc14(8, 100);
                 }
             }
             Entity_SetAnimSet(self, k);
-            self->timer = ((u16 *)data_02154ad8)[i + k] + Rand_UpTo(((u16 *)data_02154b08)[i + k]);
+            self->timer = ((u16 *)s_Sheep_GrownMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Sheep_GrownMoveMore)[i + k]);
             self->state = 0;
         }
         if (self->state < 0x20) {
@@ -5118,17 +5118,17 @@ void FarmAnimal_SheepUpdate(FarmAnimalK2 *self, void *scene) {
                 b = 8;
             }
             u8 i = b + (rec->unk0_8 == 2 ? 4 : 0);
-            if (r < ((u8 *)data_02154cf8)[i]) {
+            if (r < ((u8 *)s_Sheep_LambMoveOdds)[i]) {
                 k = 0;
-            } else if (r < ((u8 *)data_02154cf8)[i + 1]) {
+            } else if (r < ((u8 *)s_Sheep_LambMoveOdds)[i + 1]) {
                 k = 1;
-            } else if (r < ((u8 *)data_02154cf8)[i + 2]) {
+            } else if (r < ((u8 *)s_Sheep_LambMoveOdds)[i + 2]) {
                 k = 2;
-            } else if (r < ((u8 *)data_02154cf8)[i + 3]) {
+            } else if (r < ((u8 *)s_Sheep_LambMoveOdds)[i + 3]) {
                 k = 3;
             }
             Entity_SetAnimSet(self, k);
-            self->timer = ((u16 *)data_02154b38)[i + k] + Rand_UpTo(((u16 *)data_02154b58)[i + k]);
+            self->timer = ((u16 *)s_Sheep_LambMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Sheep_LambMoveMore)[i + k]);
             self->state = 0;
         }
         if (self->state < 0x20) {
@@ -5328,7 +5328,7 @@ void FarmAnimal_SheepNewDay(FarmAnimalK2 *self, void *scene) {
         obj.Data()->vfuncB8(0);
         obj.Data()->vfuncC0(0);
     } else if (obj.Data()->vfunc10() == 1) {
-        if (Rand_Chance(((u8 *)data_02154d08)[obj.Data()->vfuncB4()])) {
+        if (Rand_Chance(((u8 *)s_Sheep_FallsIllChance)[obj.Data()->vfuncB4()])) {
             obj.Data()->vfunc70(2);
             obj.Data()->vfuncB8(0);
         }
@@ -5338,7 +5338,7 @@ void FarmAnimal_SheepNewDay(FarmAnimalK2 *self, void *scene) {
         obj.Data()->vfunc28(obj.Data()->vfunc24() - 4);
         obj.Data()->vfunc24();
         StateMachine_Post((StateMachine *)((u8 *)scene + 0x3680), 0x11);
-        if (Rand_Chance(((u8 *)data_02154d10)[obj.Data()->vfuncBC()])) {
+        if (Rand_Chance(((u8 *)s_Sheep_DiesIllChance)[obj.Data()->vfuncBC()])) {
             obj.Data()->vfunc70(3);
             obj.Data()->vfuncC0(0);
         }
@@ -6268,29 +6268,29 @@ void FarmAnimal_ChickenUpdate(FarmAnimalK3 *self, void *scene) {
             if (rec->growthDays > 6) {
                 int b = (hour >= 6 && hour <= 20) ? 0 : 10;
                 u8 i = b + (rec->unk0_8 == 2 ? 5 : 0);
-                if (r < ((u8 *)data_02154d18)[i]) {
+                if (r < ((u8 *)s_Chicken_GrownMoveOdds)[i]) {
                     k = 0;
-                } else if (r < ((u8 *)data_02154d18)[i + 1]) {
+                } else if (r < ((u8 *)s_Chicken_GrownMoveOdds)[i + 1]) {
                     k = 1;
-                } else if (r < ((u8 *)data_02154d18)[i + 2]) {
+                } else if (r < ((u8 *)s_Chicken_GrownMoveOdds)[i + 2]) {
                     k = 1;
-                } else if (r < ((u8 *)data_02154d18)[i + 3]) {
+                } else if (r < ((u8 *)s_Chicken_GrownMoveOdds)[i + 3]) {
                     k = 2;
-                } else if (r < ((u8 *)data_02154d18)[i + 4]) {
+                } else if (r < ((u8 *)s_Chicken_GrownMoveOdds)[i + 4]) {
                     k = 4;
                 }
-                self->waitFrames = ((u16 *)data_02154b78)[i + k] + Rand_UpTo(((u16 *)data_02154ba0)[i + k]);
+                self->waitFrames = ((u16 *)s_Chicken_GrownMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Chicken_GrownMoveMore)[i + k]);
             } else {
                 int b = (hour >= 6 && hour <= 20) ? 0 : 6;
                 u8 i = b + (rec->unk0_8 == 2 ? 3 : 0);
-                if (r < ((u8 *)data_02154d2c)[i]) {
+                if (r < ((u8 *)s_Chicken_ChickMoveOdds)[i]) {
                     k = 0;
-                } else if (r < ((u8 *)data_02154d2c)[i + 1]) {
+                } else if (r < ((u8 *)s_Chicken_ChickMoveOdds)[i + 1]) {
                     k = 1;
-                } else if (r < ((u8 *)data_02154d2c)[i + 2]) {
+                } else if (r < ((u8 *)s_Chicken_ChickMoveOdds)[i + 2]) {
                     k = 2;
                 }
-                self->waitFrames = ((u16 *)data_02154bc8)[i + k] + Rand_UpTo(((u16 *)data_02154be0)[i + k]);
+                self->waitFrames = ((u16 *)s_Chicken_ChickMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Chicken_ChickMoveMore)[i + k]);
             }
             Entity_SetDir(self, Rand_UpTo(3));
             Entity_SetAnimSet(self, k);
@@ -6555,7 +6555,7 @@ void FarmAnimal_ChickenNewDay(FarmAnimalK3 *self, void *scene) {
             obj.Data()->vfuncEC(self->GetMap(), ok ? self->GetTileX() : 0xdf, ty);
         }
     } else if (obj.Data()->vfunc10() == 1) {
-        if (Rand_Chance(((u8 *)data_02154d38)[obj.Data()->vfuncB4()])) {
+        if (Rand_Chance(((u8 *)s_Chicken_FallsIllChance)[obj.Data()->vfuncB4()])) {
             obj.Data()->vfunc70(2);
             obj.Data()->vfuncB8(0);
         }
@@ -6565,7 +6565,7 @@ void FarmAnimal_ChickenNewDay(FarmAnimalK3 *self, void *scene) {
         obj.Data()->vfunc28(obj.Data()->vfunc24() - 4);
         obj.Data()->vfunc24();
         StateMachine_Post((StateMachine *)((u8 *)scene + 0x3680), 0x11);
-        if (Rand_Chance(((u8 *)data_02154d40)[obj.Data()->vfuncBC()])) {
+        if (Rand_Chance(((u8 *)s_Chicken_DiesIllChance)[obj.Data()->vfuncBC()])) {
             obj.Data()->vfunc70(3);
             obj.Data()->vfuncC0(0);
         }
@@ -7245,33 +7245,33 @@ void FarmAnimal_DuckUpdate(FarmAnimalK4 *self, void *scene) {
             if (rec->growthDays > 6) {
                 int b = (hour >= 6 && hour <= 20) ? 0 : 12;
                 u8 i = b + (rec->unk0_8 == 2 ? 6 : 0);
-                if (r < ((u8 *)data_02154d48)[i]) {
+                if (r < ((u8 *)s_Duck_GrownMoveOdds)[i]) {
                     k = 0;
-                } else if (r < ((u8 *)data_02154d48)[i + 1]) {
+                } else if (r < ((u8 *)s_Duck_GrownMoveOdds)[i + 1]) {
                     k = 1;
-                } else if (r < ((u8 *)data_02154d48)[i + 2]) {
+                } else if (r < ((u8 *)s_Duck_GrownMoveOdds)[i + 2]) {
                     k = 1;
-                } else if (r < ((u8 *)data_02154d48)[i + 3]) {
+                } else if (r < ((u8 *)s_Duck_GrownMoveOdds)[i + 3]) {
                     k = 4;
-                } else if (r < ((u8 *)data_02154d48)[i + 4]) {
+                } else if (r < ((u8 *)s_Duck_GrownMoveOdds)[i + 4]) {
                     k = 2;
-                } else if (r < ((u8 *)data_02154d48)[i + 5]) {
+                } else if (r < ((u8 *)s_Duck_GrownMoveOdds)[i + 5]) {
                     k = 4;
                 }
-                self->waitFrames = ((u16 *)data_02154bf8)[i + k] + Rand_UpTo(((u16 *)data_02154c28)[i + k]);
+                self->waitFrames = ((u16 *)s_Duck_GrownMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Duck_GrownMoveMore)[i + k]);
             } else {
                 int b = (hour >= 6 && hour <= 20) ? 0 : 8;
                 u8 i = b + (rec->unk0_8 == 2 ? 4 : 0);
-                if (r < ((u8 *)data_02154d60)[i]) {
+                if (r < ((u8 *)s_Duck_DucklingMoveOdds)[i]) {
                     k = 0;
-                } else if (r < ((u8 *)data_02154d60)[i + 1]) {
+                } else if (r < ((u8 *)s_Duck_DucklingMoveOdds)[i + 1]) {
                     k = 1;
-                } else if (r < ((u8 *)data_02154d60)[i + 2]) {
+                } else if (r < ((u8 *)s_Duck_DucklingMoveOdds)[i + 2]) {
                     k = 1;
-                } else if (r < ((u8 *)data_02154d60)[i + 3]) {
+                } else if (r < ((u8 *)s_Duck_DucklingMoveOdds)[i + 3]) {
                     k = 2;
                 }
-                self->waitFrames = ((u16 *)data_02154c58)[i + k] + Rand_UpTo(((u16 *)data_02154c78)[i + k]);
+                self->waitFrames = ((u16 *)s_Duck_DucklingMoveMin)[i + k] + Rand_UpTo(((u16 *)s_Duck_DucklingMoveMore)[i + k]);
             }
             Entity_SetDir(self, Rand_UpTo(3));
             Entity_SetAnimSet(self, k);
@@ -7633,7 +7633,7 @@ void FarmAnimal_DuckNewDay(FarmAnimalK4 *self, void *scene) {
             }
         }
     } else if (obj.Data()->vfunc10() == 1) {
-        if (Rand_Chance(((u8 *)data_02154d70)[obj.Data()->vfuncB4()])) {
+        if (Rand_Chance(((u8 *)s_Duck_FallsIllChance)[obj.Data()->vfuncB4()])) {
             obj.Data()->vfunc70(2);
             obj.Data()->vfuncB8(0);
         }
@@ -7643,7 +7643,7 @@ void FarmAnimal_DuckNewDay(FarmAnimalK4 *self, void *scene) {
         obj.Data()->vfunc28(obj.Data()->vfunc24() - 4);
         obj.Data()->vfunc24();
         StateMachine_Post((StateMachine *)((u8 *)scene + 0x3680), 0x11);
-        if (Rand_Chance(((u8 *)data_02154d78)[obj.Data()->vfuncBC()])) {
+        if (Rand_Chance(((u8 *)s_Duck_DiesIllChance)[obj.Data()->vfuncBC()])) {
             obj.Data()->vfunc70(3);
             obj.Data()->vfuncC0(0);
         }
@@ -7718,7 +7718,7 @@ void FarmAnimal_DuckLoadGfx(FarmAnimalK4 *self, MapObj *unused, int mainScreen, 
             Entity_SetDir(self, Entity_GetPosConst(self)->dir);
             Entity_SetAnimSet(self, 0);
             self->unk1D = prio;
-            SpriteAnim_InitFromData(data_021580e4[4], &self->sprite.anim);
+            SpriteAnim_InitFromData(s_HeadSignCells[4], &self->sprite.anim);
             self->sprite.x = self->sprite.y = self->sprite.height = 0;
             SpriteAnim_Play(&self->sprite.anim, 0, 0);
             self->sprite.objPriority = 3;
@@ -8417,7 +8417,7 @@ void SpriteWork_Reset(SpriteWorkMgr *self) {
         SpriteWork_WorkerReset(self->workers[i]);
     }
     self->unk15C = 0;
-    data_022b7314 = 0;
+    g_SpriteWork_WorkerJobWater_0 = 0;
 }
 
 }  // extern "C"
@@ -8609,115 +8609,115 @@ void DayStamp_DeletingDtor(void);
 void _ZN2vt15PureVirtualBaseD1Ev(void);
 void _ZN2vt15PureVirtualBaseD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 data_02154a38[] = {
+extern const u32 s_Cow_GrownMoveMin[] = {
     0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00b400b4, 0x00000000, 0x00000000,
     0x003c0078, 0x00000000, 0x00000000, 0x003c0078,
 };
-extern const u32 data_02154a68[] = {
+extern const u32 s_Cow_GrownMoveMore[] = {
     0x00780078, 0x00780078, 0x003c0078, 0x003c0078, 0x00780078, 0x00780078, 0x00000000, 0x00000000,
     0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
 };
-extern const u32 data_02154a98[] = {
+extern const u32 s_Cow_CalfMoveMin[] = {
     0x003c00b4, 0x003c00b4, 0x003c003c, 0x012c00b4, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
 };
-extern const u32 data_02154ab8[] = {
+extern const u32 s_Cow_CalfMoveMore[] = {
     0x003c0078, 0x003c0078, 0x003c003c, 0x00b40078, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
 };
-extern const u32 data_02154ad8[] = {
+extern const u32 s_Sheep_GrownMoveMin[] = {
     0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00b400b4, 0x00000000, 0x00000000,
     0x003c0078, 0x00000000, 0x00000000, 0x003c0078,
 };
-extern const u32 data_02154b08[] = {
+extern const u32 s_Sheep_GrownMoveMore[] = {
     0x00780078, 0x00780078, 0x003c0078, 0x003c0078, 0x00780078, 0x00780078, 0x00000000, 0x00000000,
     0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
 };
-extern const u32 data_02154b38[] = {
+extern const u32 s_Sheep_LambMoveMin[] = {
     0x003c00b4, 0x003c00b4, 0x003c003c, 0x012c00b4, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
 };
-extern const u32 data_02154b58[] = {
+extern const u32 s_Sheep_LambMoveMore[] = {
     0x003c0078, 0x003c0078, 0x003c003c, 0x00b40078, 0x00000000, 0x003c0000, 0x00000000, 0x003c0000,
 };
-extern const u32 data_02154b78[] = {
+extern const u32 s_Chicken_GrownMoveMin[] = {
     0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00000000, 0x00000000, 0x0000003c,
     0x00000000, 0x003c0000,
 };
-extern const u32 data_02154ba0[] = {
+extern const u32 s_Chicken_GrownMoveMore[] = {
     0x00780078, 0x00780078, 0x00780078, 0x00780078, 0x00f00078, 0x00000000, 0x00000000, 0x0000003c,
     0x00000000, 0x003c0000,
 };
-extern const u32 data_02154bc8[] = {
+extern const u32 s_Chicken_ChickMoveMin[] = {
     0x003c003c, 0x003c003c, 0x003c003c, 0x003c012c, 0x012c003c, 0x003c003c,
 };
-extern const u32 data_02154be0[] = {
+extern const u32 s_Chicken_ChickMoveMore[] = {
     0x00780078, 0x00780078, 0x00780078, 0x007800b4, 0x00b4003c, 0x003c0078,
 };
-extern const u32 data_02154bf8[] = {
+extern const u32 s_Duck_GrownMoveMin[] = {
     0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x00000000, 0x00000000,
     0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
 };
-extern const u32 data_02154c28[] = {
+extern const u32 s_Duck_GrownMoveMore[] = {
     0x00780078, 0x00780078, 0x00780078, 0x00780078, 0x00780078, 0x00f00078, 0x00000000, 0x00000000,
     0x003c003c, 0x00000000, 0x00000000, 0x003c003c,
 };
-extern const u32 data_02154c58[] = {
+extern const u32 s_Duck_DucklingMoveMin[] = {
     0x003c003c, 0x003c003c, 0x003c003c, 0x003c003c, 0x003c012c, 0x003c003c, 0x003c012c, 0x003c003c,
 };
-extern const u32 data_02154c78[] = {
+extern const u32 s_Duck_DucklingMoveMore[] = {
     0x00780078, 0x003c0078, 0x00780078, 0x003c0078, 0x007800b4, 0x003c003c, 0x007800b4, 0x003c003c,
     0x00000008, 0x00000007, 0x00000008, 0x00000008,
 };
-extern const u32 data_02154ca8[] = {
+extern const u32 s_Cow_GrownMoveOdds[] = {
     0x55371e0a, 0x0f0a645f, 0x643c1e0f, 0x00000000, 0x00006400, 0x64000000,
 };
-extern const u32 data_02154cc0[] = {
+extern const u32 s_Cow_CalfMoveOdds[] = {
     0x64504628, 0x6432140a, 0x64000000, 0x64000000,
 };
-extern const u32 data_02154cd0[] = {
+extern const u32 s_Cow_FallsIllChance[] = {
     0x140f0500, 0x00643219,
 };
-extern const u32 data_02154cd8[] = {
+extern const u32 s_Cow_DiesIllChance[] = {
     0x0a050000, 0x0000002d,
 };
-extern const u32 data_02154ce0[] = {
+extern const u32 s_Sheep_GrownMoveOdds[] = {
     0x55371e0a, 0x0f0a645f, 0x643c1e0f, 0x00000000, 0x00006400, 0x64000000,
 };
-extern const u32 data_02154cf8[] = {
+extern const u32 s_Sheep_LambMoveOdds[] = {
     0x645a3c1e, 0x6432140a, 0x64000000, 0x64000000,
 };
-extern const u32 data_02154d08[] = {
+extern const u32 s_Sheep_FallsIllChance[] = {
     0x140f0500, 0x00643228,
 };
-extern const u32 data_02154d10[] = {
+extern const u32 s_Sheep_DiesIllChance[] = {
     0x1e050000, 0x00000046,
 };
-extern const u32 data_02154d18[] = {
+extern const u32 s_Chicken_GrownMoveOdds[] = {
     0x5a3c1e0a, 0x14140a64, 0x00006432, 0x00640000, 0x64000000,
 };
-extern const u32 data_02154d2c[] = {
+extern const u32 s_Chicken_ChickMoveOdds[] = {
     0x46644128, 0x64466464, 0x64645064,
 };
-extern const u32 data_02154d38[] = {
+extern const u32 s_Chicken_FallsIllChance[] = {
     0x32140a00, 0x0064643c,
 };
-extern const u32 data_02154d40[] = {
+extern const u32 s_Chicken_DiesIllChance[] = {
     0x1e0a0500, 0x00000046,
 };
-extern const u32 data_02154d48[] = {
+extern const u32 s_Duck_GrownMoveOdds[] = {
     0x412d1905, 0x140a645a, 0x64321414, 0x00000000, 0x00006400, 0x64000000,
 };
-extern const u32 data_02154d60[] = {
+extern const u32 s_Duck_DucklingMoveOdds[] = {
     0x64503c28, 0x64646446, 0x64646446, 0x64646450,
 };
-extern const u32 data_02154d70[] = {
+extern const u32 s_Duck_FallsIllChance[] = {
     0x32140a00, 0x0064643c,
 };
-extern const u32 data_02154d78[] = {
+extern const u32 s_Duck_DiesIllChance[] = {
     0x1e0a0500, 0x00000046,
 };
 u32 data_0218ae64[] = {
     0x00000000, 0x00000000,
 };
-void *data_0218ae6c[] = {
+void *vtbl_FarmAnimalNone[] = {
     (void *)FarmAnimalNone_Dtor, (void *)FarmAnimalNone_DeletingDtor, (void *)FarmAnimal_BaseUpdate,
     (void *)FarmAnimal_BaseAnimate, (void *)FarmAnimal_BaseDraw, (void *)MovingEntity_ShowIcon,
     (void *)MovingEntity_HideIcon, (void *)FarmAnimal_BaseResetRecord, (void *)FarmAnimal_BaseLoadGfx,
@@ -8797,7 +8797,7 @@ void *data_0218b0ec[] = {
     (void *)FarmAnimal_BaseShearPatch, (void *)FarmAnimal_BaseHarvest, NULL,
     NULL,
 };
-void *data_0218b18c[] = {
+void *s_FarmAnimal_ListInit_0[] = {
     (void *)FarmAnimal_ListDestroy, (void *)FarmAnimal_ListDelete, NULL,
     NULL,
 };
@@ -8821,7 +8821,7 @@ void *vtbl_FarmAnimal[] = {
     (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
     NULL,
 };
-u32 data_022b7314[2];
+u32 g_SpriteWork_WorkerJobWater_0[2];
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

@@ -30,10 +30,10 @@ typedef char __check_Unk0211f640_player[((unsigned long)&((LiftItemOwner *)0)->p
 typedef char __check_Unk0211f640_unk65C[((unsigned long)&((LiftItemOwner *)0)->unk65C == 0x65C) ? 1 : -1];
 extern "C" {
 
-extern const u16 data_0215559c;
+extern const u16 s_SpriteWork_WorkerRescue_0;
 extern char vtbl_StateMsg[];
 extern char vtbl_ClockVar[];
-extern char data_0218c670[];
+extern char vtbl_Prowler[];
 extern GameData *g_GameData;
 void UiPos_SetShown(void *pos, int show);
 BOOL _Z12GetEventFlagj(u32 flag);
@@ -158,7 +158,7 @@ int HSprite_CountAllFound(u8 *self) {
 // 0x0211f818
 Prowler *Prowler_Init(Prowler *self) {
     MovingEntity_Init(self, 0xaf);
-    *(void **)self = data_0218c670;
+    *(void **)self = vtbl_Prowler;
     self->save = (Unk61E8 *)g_GameData->unk61E8;
     Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
     Entity_SetMap(self, 1);
@@ -166,7 +166,7 @@ Prowler *Prowler_Init(Prowler *self) {
     Entity_SetObjPriority(self, 3);
     Entity_SetAnimSetDir(self, 0, 2);
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
     Entity_ClearSpriteFlags(self, 1);
     return self;
 }
@@ -654,7 +654,7 @@ BOOL Prowler_TryAppear(Prowler *self, void *scene) {
     self->save->active = 1;
     Entity_SetSpriteFlags(self, 1);
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
     Entity_SetAnimSetDir(self, 2, 0);
     if (_Z12GetEventFlagj(0xb0)) {
         ScriptMgr_RunScript((u8 *)scene + 8, 0xc8, 0, 0, 0, 0, 0, 0, 0);

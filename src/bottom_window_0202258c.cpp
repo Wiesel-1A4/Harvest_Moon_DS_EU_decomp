@@ -15,7 +15,7 @@
  * 0x020252DC..0x0202533C (class definition order: U16Buf256, U16Buf120, U16Buf2); key functions
  * Ptr(int). A compiler vtable is the last object of the .data section current where its class is
  * defined, so the data after the functions (autoall, namespace dp_def) is split into sections:
- *   .data      data_02178e84 + _ZTVN2vt7U16Buf2E, _ZTVN2vt9U16Buf120E (reverse definition order)
+ *   .data      s_WindowMode_DefaultVfunc14_1 + _ZTVN2vt7U16Buf2E, _ZTVN2vt9U16Buf120E (reverse definition order)
  *   u2_data2   0x02178FC8..0x021791DC (vtable copies) + _ZTVN2vt9U16Buf256E
  *   u2_data3   0x02179230..0x02179534 (vtable copies, the {1, 0, 0} and 0x00100010 words)
  * The field-state base after the thunks is its own TU (field_state_base_0202533c.cpp).
@@ -42,7 +42,7 @@ struct TileRect {
     int h;
 };
 
-/* Static data of this file (data_02178e84). */
+/* Static data of this file (s_WindowMode_DefaultVfunc14_1). */
 struct BottomWindowStatics {
     u32 unk0[4];
     TileRect clearAll;    /* 0x10: {0, 0, 32, 8} */
@@ -50,7 +50,7 @@ struct BottomWindowStatics {
 };
 
 extern "C" {
-extern char data_02174c48[];
+extern char vtbl_BufRectDst[];
 extern char vtbl_RectObj[];
 }
 
@@ -67,7 +67,7 @@ struct WinRect {
 };
 
 /*
- * Views of data_02178e84 for the rectangle copies of BottomWindow_ClearAll / BottomWindow_ClearInner: mwcc
+ * Views of s_WindowMode_DefaultVfunc14_1 for the rectangle copies of BottomWindow_ClearAll / BottomWindow_ClearInner: mwcc
  * schedules a field-wise copy out of a global depending on the global's *declared size*; the ROM's
  * strict load/store pairs (address loaded before the vptr) come out when the object is declared
  * 2 * offset + 4 bytes long (offset = position of the copied rectangle). See "Cleanup W idioms"
@@ -78,10 +78,10 @@ template <int OFF> struct RectView {
     TileRect rect;
     u8 post[OFF - 0xC];
 };
-namespace view10 { extern "C" RectView<0x10> data_02178e84; }
-namespace view20 { extern "C" RectView<0x20> data_02178e84; }
-namespace view34 { extern "C" RectView<0x34> data_02178e84; }
-namespace view470 { extern "C" RectView<0x470> data_02178e84; }
+namespace view10 { extern "C" RectView<0x10> s_WindowMode_DefaultVfunc14_1; }
+namespace view20 { extern "C" RectView<0x20> s_WindowMode_DefaultVfunc14_1; }
+namespace view34 { extern "C" RectView<0x34> s_WindowMode_DefaultVfunc14_1; }
+namespace view470 { extern "C" RectView<0x470> s_WindowMode_DefaultVfunc14_1; }
 
 /* A polymorphic member destroyed through its vtable (slot 0 = D1). */
 class WinVObj {
@@ -89,7 +89,7 @@ public:
     virtual ~WinVObj();
 };
 
-/* Mode 5 (closing the window; vtable data_02179184, intermediate data_021791c4). */
+/* Mode 5 (closing the window; vtable vtbl_WindowMode5, intermediate vtbl_WindowModeAnim). */
 class WindowMode5 : public WindowMode {
 public:
     int unkC;           /* 0x0C */
@@ -244,9 +244,9 @@ struct WinBufRect {
 
 extern "C" {
 
-extern char data_02179374[];
-extern char data_021793a4[];
-extern char data_02179464[];
+extern char vtbl_ArrayU16x2[];
+extern char vtbl_ArrayU16x120[];
+extern char vtbl_ArrayU16x256[];
 extern char g_SpriteMgr[];
 void IArrayU16_DtorBody(void *self);
 void SizeBase_Dtor(void *self);
@@ -311,10 +311,10 @@ void WindowMode4_CloseWhenConfirmed(WindowMode4 *self);
 void WindowMode2_CloseWhenDone(WindowMode2 *self);
 void WindowMode3_Draw(WindowMode3 *self);
 void WindowMode4_Draw(WindowMode4 *self);
-extern BottomWindowStatics data_02178e84;
-extern const u16 data_02149e06[];
-extern const u16 data_02149e08[];
-extern char data_02179238[];
+extern BottomWindowStatics s_WindowMode_DefaultVfunc14_1;
+extern const u16 s_BottomWindow_ClearInner_0[];
+extern const u16 s_WindowMode_DefaultVfunc14_0[];
+extern char vtbl_WindowMode0[];
 extern char vtbl_WindowMode[];
 void BottomWindow_ClearAll(BottomWindow *self);
 void BottomWindow_ClearInner(BottomWindow *self);
@@ -332,30 +332,30 @@ extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
-extern char data_02175d14[];
+extern char vtbl_BufRectSrc[];
 extern char vtbl_HeapArrayChar[];
 extern char vtbl_ArrU16Buf4[];
 extern char vtbl_ArrU16Buf4_Array[];
 extern char _ZTVN2vt7U16Buf2E[];
 extern char _ZTVN2vt9U16Buf120E[];
-extern char data_02179094[];
-extern char data_021790b4[];
-extern char data_021790d4[];
-extern char data_02179124[];
-extern char data_02179184[];
+extern char vtbl_WindowMode4[];
+extern char vtbl_WindowMode3[];
+extern char vtbl_WindowMode2[];
+extern char vtbl_ArrayU8x128[];
+extern char vtbl_WindowMode5[];
 extern char vtbl_WindowMode1[];
-extern char data_021791c4[];
+extern char vtbl_WindowModeAnim[];
 extern char _ZTVN2vt9U16Buf256E[];
-extern char data_02179284[];
-extern char data_02179404[];
-extern char data_02179424[];
-extern char data_02179444[];
-extern char data_021794e8[];
-extern char data_02179508[];
+extern char s_WindowMode3_Update_0[];
+extern char vtbl_WindowMode4Menu[];
+extern char vtbl_WindowMode3Menu[];
+extern char vtbl_WindowMode2Base[];
+extern char vtbl_WindowMode4Base[];
+extern char vtbl_WindowMode3Base[];
 extern char vtbl_FieldStateBase[];
-extern char data_02190400[];
-extern char data_02191dfc[];
-extern char data_02191ffc[];
+extern char s_TalkState_Construct_0[];
+extern char s_TalkState_Construct_1[];
+extern char s_WindowMode1_Construct_0[];
 extern char g_TouchFlags[];
 extern char g_KeysHeld[];
 extern char g_KeysPressed[];
@@ -555,16 +555,16 @@ void BottomWindow_ModeVfunc14(BottomWindow *self) {
 void WindowMode_DefaultVfunc14(WindowMode *self) {
 }
 
-/* Clears the whole window area (data_02178e84.clearAll). */
+/* Clears the whole window area (s_WindowMode_DefaultVfunc14_1.clearAll). */
 // 0x02022a7c
 void BottomWindow_ClearAll(BottomWindow *self) {
-    ScreenBuf_CopyRectFrom(self->screen, data_02149e08, WinRect(view10::data_02178e84.rect));
+    ScreenBuf_CopyRectFrom(self->screen, s_WindowMode_DefaultVfunc14_0, WinRect(view10::s_WindowMode_DefaultVfunc14_1.rect));
 }
 
-/* Clears the inside of the window frame (data_02178e84.clearInner). */
+/* Clears the inside of the window frame (s_WindowMode_DefaultVfunc14_1.clearInner). */
 // 0x02022ad4
 void BottomWindow_ClearInner(BottomWindow *self) {
-    ScreenBuf_CopyRectFrom(self->screen, data_02149e06, WinRect(view20::data_02178e84.rect));
+    ScreenBuf_CopyRectFrom(self->screen, s_BottomWindow_ClearInner_0, WinRect(view20::s_WindowMode_DefaultVfunc14_1.rect));
 }
 
 /* TRUE while a text message (mode 2) is shown and not finished. */
@@ -582,7 +582,7 @@ WindowMode *WindowMode0_Construct(WindowMode *self, BottomWindow *owner) {
     *(void **)self = vtbl_WindowMode;
     self->id = 0;
     self->owner = owner;
-    *(void **)self = data_02179238;
+    *(void **)self = vtbl_WindowMode0;
     BottomWindow_ClearAll(self->owner);
     return self;
 }
@@ -592,7 +592,7 @@ WindowMode1 *WindowMode1_Construct(WindowMode1 *self, BottomWindow *owner, const
     *(void **)self = vtbl_WindowMode;
     self->id = 1;
     self->owner = owner;
-    *(void **)self = data_021791c4;
+    *(void **)self = vtbl_WindowModeAnim;
     *(int *)self->unkC = 0;
     U16BUF_CONSTRUCT_(*(U16Buf<256> *)(self->unkC + 4), 256, 0x20, 8, ArrayU16x256_Construct, (_ZTVN2vt9U16Buf256E + 0x8), (_ZTVN2vt9U16Buf256E + 0x2c));
     *(void **)self = vtbl_WindowMode1;
@@ -600,7 +600,7 @@ WindowMode1 *WindowMode1_Construct(WindowMode1 *self, BottomWindow *owner, const
     self->msg.mode = msg.mode;
     self->msg.kind = msg.kind;
     *(WinU32x8 *)self->msg.data = *(const WinU32x8 *)msg.data;
-    MIi_CpuCopyFast(data_02191dfc, &self->owner->ScreenArr()->At(0), data_02191ffc - data_02191dfc);
+    MIi_CpuCopyFast(s_TalkState_Construct_1, &self->owner->ScreenArr()->At(0), s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
     return self;
 }
 
@@ -756,7 +756,7 @@ int WindowText_Expand(IArray<u8> *buf, int pos, const char *s) {
 // 0x0202339c
 void WindowText_ExpandToBuffer(int a0, IArray<u8> *buf) {
     int n = buf->Size();
-    memset(buf->Begin(), ((u8 *)&data_02178e84)[0x30], n);
+    memset(buf->Begin(), ((u8 *)&s_WindowMode_DefaultVfunc14_1)[0x30], n);
     WindowText_Expand(buf, 0, (const char *)a0);
 }
 
@@ -764,7 +764,7 @@ void WindowText_ExpandToBuffer(int a0, IArray<u8> *buf) {
 struct W2ArrBuf {
     void *vtable;
     u8 arr[0x80];
-    W2ArrBuf() { vtable = data_02179124; }
+    W2ArrBuf() { vtable = vtbl_ArrayU8x128; }
 };
 struct W2HeapBuf {
     void *vtable;
@@ -792,7 +792,7 @@ void WindowMode2_BuildText(WindowMode2 *self, int a1) {
         new (WIN_TEXT(self)) W2HeapBuf(size);
     }
     int sz = ((IArray<u8> *)&((u8 *)self)[0x16F4])->Size();
-    memset(((IArray<u8> *)&((u8 *)self)[0x16F4])->Begin(), ((u8 *)&data_02178e84)[0x31], sz);
+    memset(((IArray<u8> *)&((u8 *)self)[0x16F4])->Begin(), ((u8 *)&s_WindowMode_DefaultVfunc14_1)[0x31], sz);
     WindowText_Expand((IArray<u8> *)((u32)self + 0x16F4), 0, (const char *)a1);
 }
 
@@ -810,7 +810,7 @@ u32 RoundUpPow2(const u32 *v, u32 n) {
 // 0x020234e0
 WindowMode2 *WindowMode2_Construct(WindowMode2 *self, BottomWindow *owner, const WinU32x2 &text) {
     WindowMode2_ConstructBase(self, 2, owner, text);
-    *(void **)self = data_021790d4;
+    *(void **)self = vtbl_WindowMode2;
     {
         UiButton *p = (UiButton *)self->button1694;
         UiButtonSprite_ConstructAt(p, 0, 0, 0, 0xF4, 0x38);
@@ -832,7 +832,7 @@ WindowMode2 *WindowMode2_Construct(WindowMode2 *self, BottomWindow *owner, const
     ((int *)&self->state)[6] = WindowMode2_MapModeA(((s8 *)self->unkC)[4]);
     ((int *)&self->state)[7] = WindowMode2_MapModeB(((s8 *)self->unkC)[4]);
     BottomWindow_ClearInner(self->owner);
-    CellSprite_SetAnimation(self->button1694, data_02191ffc, 0, 0);
+    CellSprite_SetAnimation(self->button1694, s_WindowMode1_Construct_0, 0, 0);
     UiPos_SetShown((UiPos *)(self->button1694 + 4), 0);
     WindowMode2_BuildText(self, *(int *)self->unkC);
     return self;
@@ -946,7 +946,7 @@ void WindowMode2_Draw(WindowMode2 *self) {
         WinU16Buf120 buf;
         ScreenBuf_BlitClipped((ScreenBuf *)self->owner->screen, (ScreenBuf *)&buf, 1, 3);
         ScreenBuf_Blit(self->owner->screen, &buf, 1, 1);
-        ScreenBuf_CopyRectFrom(self->owner->screen, data_02149e06, WinRect(view34::data_02178e84.rect));
+        ScreenBuf_CopyRectFrom(self->owner->screen, s_BottomWindow_ClearInner_0, WinRect(view34::s_WindowMode_DefaultVfunc14_1.rect));
         IArrayU16_DtorBody(buf.arr);
         SizeBase_Dtor(&buf);
         self->state = 0;
@@ -1046,7 +1046,7 @@ void WindowMode2_CloseWhenDone(WindowMode2 *self) {
 static inline void WinMode3_DrawEntry(WindowMode3 *self, TextPrinter *printer, u32 i) {
     WinHeapBuf buf(0x28);
     int size = buf.Arr()->Size();
-    memset(buf.Arr()->Begin(), ((u8 *)&data_02178e84)[0x44], size);
+    memset(buf.Arr()->Begin(), ((u8 *)&s_WindowMode_DefaultVfunc14_1)[0x44], size);
     WindowText_Expand(buf.Arr(), 0, (const char *)((WindowMode3Data *)self->unkC)->unk4.w[i]);
     TextPrinter_Printf(printer, (i / 3) * 16 + 3, (i % 3) * 2 + 1, (const char *)&buf.Arr()->At(0));
 }
@@ -1054,7 +1054,7 @@ static inline void WinMode3_DrawEntry(WindowMode3 *self, TextPrinter *printer, u
 // 0x02023e3c
 WindowMode3 *WindowMode3_Construct(WindowMode3 *self, BottomWindow *owner, const WinU32x8 &data) {
     WindowMode3_ConstructMenu(self, 3, owner, (const WindowMode3Data &)data);
-    *(void **)self = data_021790b4;
+    *(void **)self = vtbl_WindowMode3;
     BottomWindow_ClearInner(self->owner);
     TextPrinter printer;
     TextPrinter_Construct(&printer, self->owner->screen, 0x14C, self->tiles, &WinStyle(0, 1, 2, 3, 4));
@@ -1068,7 +1068,7 @@ WindowMode3 *WindowMode3_Construct(WindowMode3 *self, BottomWindow *owner, const
 static inline void WinMode4_DrawEntry(WindowMode4 *self, TextPrinter *printer, u32 i) {
     WinHeapBuf buf(0x28);
     int size = buf.Arr()->Size();
-    memset(buf.Arr()->Begin(), ((u8 *)&data_02178e84)[0x46], size);
+    memset(buf.Arr()->Begin(), ((u8 *)&s_WindowMode_DefaultVfunc14_1)[0x46], size);
     WindowText_Expand(buf.Arr(), 0, (const char *)((WindowMode4Data *)self->unkC)->unk8.w[i]);
     TextPrinter_Printf(printer, (i / 2) * 16 + 3, (i % 2) * 2 + 3, (const char *)&buf.Arr()->At(0));
 }
@@ -1076,14 +1076,14 @@ static inline void WinMode4_DrawEntry(WindowMode4 *self, TextPrinter *printer, u
 // 0x02023fd8
 WindowMode4 *WindowMode4_Construct(WindowMode4 *self, BottomWindow *owner, const WinU32x7 &data) {
     WindowMode4_ConstructMenu(self, 4, owner, (const WindowMode4Data &)data);
-    *(void **)self = data_02179094;
+    *(void **)self = vtbl_WindowMode4;
     BottomWindow_ClearInner(self->owner);
     TextPrinter printer;
     TextPrinter_Construct(&printer, self->owner->screen, 0x14C, self->tiles, &WinStyle(0, 1, 2, 3, 4));
     {
         WinHeapBuf buf(0x28);
         int size = buf.Arr()->Size();
-        memset(buf.Arr()->Begin(), ((u8 *)&data_02178e84)[0x45], size);
+        memset(buf.Arr()->Begin(), ((u8 *)&s_WindowMode_DefaultVfunc14_1)[0x45], size);
         WindowText_Expand(buf.Arr(), 0, (const char *)((WindowMode4Data *)self->unkC)->unk0);
         TextPrinter_Printf(&printer, 1, 1, (const char *)&buf.Arr()->At(0));
     }
@@ -1098,20 +1098,20 @@ WindowMode5 *WindowMode5_Construct(WindowMode5 *self, BottomWindow *owner) {
     *(void **)self = vtbl_WindowMode;
     self->id = 5;
     self->owner = owner;
-    *(void **)self = data_021791c4;
+    *(void **)self = vtbl_WindowModeAnim;
     self->unkC = 0;
     U16BUF_CONSTRUCT_(self->buf, 256, 0x20, 8, ArrayU16x256_Construct, (_ZTVN2vt9U16Buf256E + 0x8), (_ZTVN2vt9U16Buf256E + 0x2c));
-    *(void **)self = data_02179184;
+    *(void **)self = vtbl_WindowMode5;
     BottomWindow_ClearAll(self->owner);
     return self;
 }
 
-/* slot 3 (vtable data_02179184) */
+/* slot 3 (vtable vtbl_WindowMode5) */
 // 0x020242a0
 void WindowMode5_Draw(WindowMode *self) {
 }
 
-/* Mode slot 5 (vtable data_02179184): closes the window (mode 0). */
+/* Mode slot 5 (vtable vtbl_WindowMode5): closes the window (mode 0). */
 // 0x020242a4
 void WindowMode5_Close(WindowMode *self) {
     BottomWindow_ChangeMode(self->owner, 0, WindowNoneMsg());
@@ -1131,33 +1131,33 @@ void *_ZN2vt9U16Buf120D0Ev(void *self) {
     return self;
 }
 
-/* D0 (vtable data_02179094) */
+/* D0 (vtable vtbl_WindowMode4) */
 // 0x02024308
 void *WindowMode4_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D1 (vtable data_02179094) */
+/* D1 (vtable vtbl_WindowMode4) */
 // 0x0202431c
 void *WindowMode4_Dtor(void *self) {
     return self;
 }
 
-/* D0 (vtable data_021790b4) */
+/* D0 (vtable vtbl_WindowMode3) */
 // 0x02024320
 void *WindowMode3_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D1 (vtable data_021790b4) */
+/* D1 (vtable vtbl_WindowMode3) */
 // 0x02024334
 void *WindowMode3_Dtor(void *self) {
     return self;
 }
 
-/* Array<u8, 128> D1 (vtable data_02179124) */
+/* Array<u8, 128> D1 (vtable vtbl_ArrayU8x128) */
 // 0x02024338
 void *ArrayU8x128_Dtor(void *self) {
     return self;
@@ -1170,14 +1170,14 @@ void *ArrayU8x128_DeletingDtor(void *self) {
     return self;
 }
 
-/* D0 (vtable data_02179184) */
+/* D0 (vtable vtbl_WindowMode5) */
 // 0x02024350
 void *WindowMode5_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D1 (vtable data_02179184) */
+/* D1 (vtable vtbl_WindowMode5) */
 // 0x02024364
 void *WindowMode5_Dtor(void *self) {
     return self;
@@ -1196,14 +1196,14 @@ void *WindowMode1_Dtor(void *self) {
     return self;
 }
 
-/* D0 (vtable data_021791c4) */
+/* D0 (vtable vtbl_WindowModeAnim) */
 // 0x02024380
 void *WindowModeAnim_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D1 (vtable data_021791c4) */
+/* D1 (vtable vtbl_WindowModeAnim) */
 // 0x02024394
 void *WindowModeAnim_Dtor(void *self) {
     return self;
@@ -1216,14 +1216,14 @@ void *_ZN2vt9U16Buf256D0Ev(void *self) {
     return self;
 }
 
-/* D0 (vtable data_02179238) */
+/* D0 (vtable vtbl_WindowMode0) */
 // 0x020243ac
 void *WindowMode0_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D1 (vtable data_02179238) */
+/* D1 (vtable vtbl_WindowMode0) */
 // 0x020243c0
 void *WindowMode0_Dtor(void *self) {
     return self;
@@ -1257,10 +1257,10 @@ template <> u16 *Array<u16, 256>::Begin() { return m; }
 
 extern "C" {
 
-/* Array<u16, 256> constructor (vtable data_02179464) */
+/* Array<u16, 256> constructor (vtable vtbl_ArrayU16x256) */
 // 0x0202440c
 void *ArrayU16x256_Construct(void *self) {
-    *(void **)self = data_02179464;
+    *(void **)self = vtbl_ArrayU16x256;
     return self;
 }
 
@@ -1316,10 +1316,10 @@ template <> u16 *Array<u16, 120>::Begin() { return m; }
 
 extern "C" {
 
-/* Array<u16, 120> constructor (vtable data_021793a4) */
+/* Array<u16, 120> constructor (vtable vtbl_ArrayU16x120) */
 // 0x020244ac
 void *ArrayU16x120_Construct(void *self) {
-    *(void **)self = data_021793a4;
+    *(void **)self = vtbl_ArrayU16x120;
     return self;
 }
 
@@ -1348,10 +1348,10 @@ template <> u16 *Array<u16, 2>::Begin() { return m; }
 
 extern "C" {
 
-/* Array<u16, 2> constructor (vtable data_02179374) */
+/* Array<u16, 2> constructor (vtable vtbl_ArrayU16x2) */
 // 0x020244f8
 void *ArrayU16x2_Construct(void *self) {
-    *(void **)self = data_02179374;
+    *(void **)self = vtbl_ArrayU16x2;
     return self;
 }
 
@@ -1360,7 +1360,7 @@ void *ArrayU16x2_Construct(void *self) {
 void ScreenBuf_CopyRectFrom(void *dst, const u16 *src, const WinRect &rect) {
     WinBufRect r;
     BufRect_Copy(&r, &rect);
-    r.vtable = data_02174c48;
+    r.vtable = vtbl_BufRectDst;
     r.buf = dst;
     BufRect_CopyFrom(&r, src);
     BufRect_DtorBody(&r);
@@ -1372,11 +1372,11 @@ void ScreenBuf_BlitClipped(ScreenBuf *self, ScreenBuf *src, int x, int y) {
     WinBufRect to;
     u32 w = Min<u32>(src->width, self->width - x);
     u32 h = Min<u32>(src->height, self->height - y);
-    BufRect_Copy(&from, &WinRect(view470::data_02178e84.rect.x, view470::data_02178e84.rect.y, w, h));
-    from.vtable = data_02174c48;
+    BufRect_Copy(&from, &WinRect(view470::s_WindowMode_DefaultVfunc14_1.rect.x, view470::s_WindowMode_DefaultVfunc14_1.rect.y, w, h));
+    from.vtable = vtbl_BufRectDst;
     from.buf = src;
     BufRect_Copy(&to, &WinRect(x, y, w, h));
-    to.vtable = data_02175d14;
+    to.vtable = vtbl_BufRectSrc;
     to.buf = self;
     BufRect_Blit(&from, &to);
     BufRect_DtorBody(&to);
@@ -1507,7 +1507,7 @@ WindowMode2 *WindowMode2_ConstructBase(WindowMode2 *self, int id, BottomWindow *
     *(void **)self = vtbl_WindowMode;
     self->id = id;
     self->owner = owner;
-    *(void **)self = data_02179444;
+    *(void **)self = vtbl_WindowMode2Base;
     *(WinU32x2 *)self->unkC = text;
     MIi_CpuClearFast(0, self->tiles, 0x1680);
     self->owner->unk4 = -1;
@@ -1579,7 +1579,7 @@ BOOL WindowMode3_Update(WindowMode3 *self) {
         u32 i;
         const u16 w = (((WindowMode3Data *)self->unkC)->unk0 > 3 ? 1 : 2) * 0x70;
         for (i = 0; i < ((WindowMode3Data *)self->unkC)->unk0; i++) {
-            if (TouchRectH(((i / 3) * 16 + 1) * 8, ((i % 3) * 2 + 1) * 8, w, *(u16 *)(data_02179284 + 0x6E))
+            if (TouchRectH(((i / 3) * 16 + 1) * 8, ((i % 3) * 2 + 1) * 8, w, *(u16 *)(s_WindowMode3_Update_0 + 0x6E))
                     .Contains(*(u16 *)g_TouchX, *(u16 *)g_TouchY)) {
                 self->selected = i;
                 self->owner->unk8 = i;
@@ -1621,7 +1621,7 @@ BOOL WindowMode3_Update(WindowMode3 *self) {
 // 0x02024c2c
 WindowMode3 *WindowMode3_ConstructMenu(WindowMode3 *self, int id, BottomWindow *owner, const WindowMode3Data &data) {
     WindowMode3_ConstructBase(self, id, owner, data);
-    *(void **)self = data_02179424;
+    *(void **)self = vtbl_WindowMode3Menu;
     self->selected = ((WindowMode3Data *)self->unkC)->unk1C;
     self->confirmed = 0;
     {
@@ -1636,7 +1636,7 @@ WindowMode3 *WindowMode3_ConstructMenu(WindowMode3 *self, int id, BottomWindow *
         *(void **)self->cursor = (_ZTV12UiButtonBase + 0x8);
         p->touch.vtable = (_ZTV12UiButtonBase + 0x24);
     }
-    CellSprite_SetAnimation(self->cursor, data_02190400, 0, 0);
+    CellSprite_SetAnimation(self->cursor, s_TalkState_Construct_0, 0, 0);
     self->owner->unk8 = self->selected;
     return self;
 }
@@ -1665,7 +1665,7 @@ BOOL WindowMode4_Update(WindowMode4 *self) {
         u32 i;
         const u16 w = (((WindowMode4Data *)self->unkC)->unk4 > 2 ? 1 : 2) * 0x70;
         for (i = 0; i < ((WindowMode4Data *)self->unkC)->unk4; i++) {
-            if (TouchRectH(((i / 2) * 16 + 1) * 8, ((i % 2) * 2 + 3) * 8, w, *(u16 *)(data_02179284 + 0x6C))
+            if (TouchRectH(((i / 2) * 16 + 1) * 8, ((i % 2) * 2 + 3) * 8, w, *(u16 *)(s_WindowMode3_Update_0 + 0x6C))
                     .Contains(*(u16 *)g_TouchX, *(u16 *)g_TouchY)) {
                 self->selected = i;
                 self->owner->unk8 = i;
@@ -1707,7 +1707,7 @@ BOOL WindowMode4_Update(WindowMode4 *self) {
 // 0x02025010
 WindowMode4 *WindowMode4_ConstructMenu(WindowMode4 *self, int id, BottomWindow *owner, const WindowMode4Data &data) {
     WindowMode4_ConstructBase(self, id, owner, data);
-    *(void **)self = data_02179404;
+    *(void **)self = vtbl_WindowMode4Menu;
     self->selected = ((WindowMode4Data *)self->unkC)->unk18;
     self->confirmed = 0;
     {
@@ -1722,7 +1722,7 @@ WindowMode4 *WindowMode4_ConstructMenu(WindowMode4 *self, int id, BottomWindow *
         *(void **)self->cursor = (_ZTV12UiButtonBase + 0x8);
         p->touch.vtable = (_ZTV12UiButtonBase + 0x24);
     }
-    CellSprite_SetAnimation(self->cursor, data_02190400, 0, 0);
+    CellSprite_SetAnimation(self->cursor, s_TalkState_Construct_0, 0, 0);
     self->owner->unk8 = self->selected;
     return self;
 }
@@ -1734,7 +1734,7 @@ void *WindowMode_DeletingDtor(void *self) {
     return self;
 }
 
-/* slot 2 (vtables data_02179184 / 021791a4 / 021791c4) */
+/* slot 2 (vtables vtbl_WindowMode5 / 021791a4 / 021791c4) */
 // 0x020250f4
 int WindowModeAnim_Update(WindowMode *self) {
     return 1;
@@ -1742,20 +1742,20 @@ int WindowModeAnim_Update(WindowMode *self) {
 
 // 0x020250fc
 void *WindowMode2_Dtor(WindowMode2 *self) {
-    *(void **)self = data_021790d4;
+    *(void **)self = vtbl_WindowMode2;
     ((WinVObj *)((u8 *)self + 0x16F4))->~WinVObj();
     return self;
 }
 
 // 0x0202512c
 void *WindowMode2_DeletingDtor(WindowMode2 *self) {
-    *(void **)self = data_021790d4;
+    *(void **)self = vtbl_WindowMode2;
     ((WinVObj *)((u8 *)self + 0x16F4))->~WinVObj();
     _ZdlPv(self);
     return self;
 }
 
-/* Array<u16, 2> D1 (vtable data_02179374) */
+/* Array<u16, 2> D1 (vtable vtbl_ArrayU16x2) */
 // 0x02025164
 void *ArrayU16x2_Dtor(void *self) {
     return self;
@@ -1768,7 +1768,7 @@ void *ArrayU16x2_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 120> D1 (vtable data_021793a4) */
+/* Array<u16, 120> D1 (vtable vtbl_ArrayU16x120) */
 // 0x0202517c
 void *ArrayU16x120_Dtor(void *self) {
     return self;
@@ -1781,20 +1781,20 @@ void *ArrayU16x120_DeletingDtor(void *self) {
     return self;
 }
 
-/* D1 (vtable data_02179444) */
+/* D1 (vtable vtbl_WindowMode2Base) */
 // 0x02025194
 void *WindowMode2Base_Dtor(void *self) {
     return self;
 }
 
-/* D0 (vtable data_02179444) */
+/* D0 (vtable vtbl_WindowMode2Base) */
 // 0x02025198
 void *WindowMode2Base_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* Array<u16, 256> D1 (vtable data_02179464) */
+/* Array<u16, 256> D1 (vtable vtbl_ArrayU16x256) */
 // 0x020251ac
 void *ArrayU16x256_Dtor(void *self) {
     return self;
@@ -1812,7 +1812,7 @@ WindowMode3 *WindowMode3_ConstructBase(WindowMode3 *self, int id, BottomWindow *
     *(void **)self = vtbl_WindowMode;
     self->id = id;
     self->owner = owner;
-    *(void **)self = data_02179508;
+    *(void **)self = vtbl_WindowMode3Base;
     *(WinU32x8 *)self->unkC = (const WinU32x8 &)data;
     MIi_CpuClearFast(0, self->tiles, 0x1680);
     self->owner->unk4 = -1;
@@ -1824,59 +1824,59 @@ WindowMode4 *WindowMode4_ConstructBase(WindowMode4 *self, int id, BottomWindow *
     *(void **)self = vtbl_WindowMode;
     self->id = id;
     self->owner = owner;
-    *(void **)self = data_021794e8;
+    *(void **)self = vtbl_WindowMode4Base;
     *(WinU32x7 *)self->unkC = (const WinU32x7 &)data;
     MIi_CpuClearFast(0, self->tiles, 0x1680);
     self->owner->unk4 = -1;
     return self;
 }
 
-/* D1 (vtable data_02179424) */
+/* D1 (vtable vtbl_WindowMode3Menu) */
 // 0x0202527c
 void *WindowMode3Menu_Dtor(void *self) {
     return self;
 }
 
-/* D1 (vtable data_02179404) */
+/* D1 (vtable vtbl_WindowMode4Menu) */
 // 0x02025280
 void *WindowMode4Menu_Dtor(void *self) {
     return self;
 }
 
-/* D0 (vtable data_02179424) */
+/* D0 (vtable vtbl_WindowMode3Menu) */
 // 0x02025284
 void *WindowMode3Menu_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D0 (vtable data_02179404) */
+/* D0 (vtable vtbl_WindowMode4Menu) */
 // 0x02025298
 void *WindowMode4Menu_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D1 (vtable data_021794e8) */
+/* D1 (vtable vtbl_WindowMode4Base) */
 // 0x020252ac
 void *WindowMode4Base_Dtor(void *self) {
     return self;
 }
 
-/* D0 (vtable data_021794e8) */
+/* D0 (vtable vtbl_WindowMode4Base) */
 // 0x020252b0
 void *WindowMode4Base_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D1 (vtable data_02179508) */
+/* D1 (vtable vtbl_WindowMode3Base) */
 // 0x020252c4
 void *WindowMode3Base_Dtor(void *self) {
     return self;
 }
 
-/* D0 (vtable data_02179508) */
+/* D0 (vtable vtbl_WindowMode3Base) */
 // 0x020252c8
 void *WindowMode3Base_DeletingDtor(void *self) {
     _ZdlPv(self);
@@ -2097,29 +2097,29 @@ void WindowMode3Base_Dtor(void);
 void WindowMode3Base_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
-extern char data_0218ebe0[];
-extern char data_0218f7e0[];
-extern char data_0218cde0[];
-extern char data_0218e5e0[];
-extern char data_0218fde0[];
-extern char data_0218d3e0[];
-extern char data_0218d9e0[];
-extern char data_0218dfe0[];
-extern char data_0218f1e0[];
+extern char s_WindowMode3Base_DeletingDtor_5[];
+extern char s_WindowMode3Base_DeletingDtor_7[];
+extern char s_WindowMode3Base_DeletingDtor_0[];
+extern char s_WindowMode3Base_DeletingDtor_4[];
+extern char s_WindowMode3Base_DeletingDtor_8[];
+extern char s_WindowMode3Base_DeletingDtor_1[];
+extern char s_WindowMode3Base_DeletingDtor_2[];
+extern char s_WindowMode3Base_DeletingDtor_3[];
+extern char s_WindowMode3Base_DeletingDtor_6[];
 #pragma explicit_zero_data on
 extern const u16 data_02149e04[] = {
     0x0ff3,
 };
-extern const u16 data_02149e06[] = {
+extern const u16 s_BottomWindow_ClearInner_0[] = {
     0x0001,
 };
-extern const u32 data_02149e08[] = {
+extern const u32 s_WindowMode_DefaultVfunc14_0[] = {
     0x00000000,
 };
 extern void *const s_WindowFrameTemplates[] = {
-    (void *)data_0218ebe0, (void *)data_0218f7e0, (void *)data_0218cde0,
-    (void *)data_0218e5e0, (void *)data_0218fde0, (void *)data_0218d3e0,
-    (void *)data_0218d9e0, (void *)data_0218dfe0, (void *)data_0218f1e0,
+    (void *)s_WindowMode3Base_DeletingDtor_5, (void *)s_WindowMode3Base_DeletingDtor_7, (void *)s_WindowMode3Base_DeletingDtor_0,
+    (void *)s_WindowMode3Base_DeletingDtor_4, (void *)s_WindowMode3Base_DeletingDtor_8, (void *)s_WindowMode3Base_DeletingDtor_1,
+    (void *)s_WindowMode3Base_DeletingDtor_2, (void *)s_WindowMode3Base_DeletingDtor_3, (void *)s_WindowMode3Base_DeletingDtor_6,
     NULL, (void *)0x4, NULL,
     NULL, NULL, NULL,
     NULL, NULL, (void *)0x3,
@@ -2142,7 +2142,7 @@ extern void *const s_WindowFrameTemplates[] = {
     NULL, NULL, NULL,
     NULL,
 };
-void *data_02178e84[] = {
+void *s_WindowMode_DefaultVfunc14_1[] = {
     (void *)0xffff0000, (void *)0x2, NULL,
     (void *)0x4, NULL, NULL,
     (void *)0x20, (void *)0x8, (void *)0x1,
@@ -2178,17 +2178,17 @@ void *data_02178fc8[] = {
     (void *)_ZNK5ArrayItLi768EE4SizeEv, (void *)_ZN5ArrayItLi768EE2AtEi, (void *)_ZNK5ArrayItLi768EE2AtEi,
     (void *)_ZNK5ArrayItLi768EE6OffsetEv, NULL, NULL,
 };
-void *data_02179094[] = {
+void *vtbl_WindowMode4[] = {
     (void *)WindowMode4_Dtor, (void *)WindowMode4_DeletingDtor, (void *)WindowMode4_Update,
     (void *)WindowMode4_Draw, (void *)WindowMode4_LoadChars, (void *)WindowMode4_CloseWhenConfirmed,
     NULL, NULL,
 };
-void *data_021790b4[] = {
+void *vtbl_WindowMode3[] = {
     (void *)WindowMode3_Dtor, (void *)WindowMode3_DeletingDtor, (void *)WindowMode3_Update,
     (void *)WindowMode3_Draw, (void *)WindowMode3_LoadChars, (void *)WindowMode3_CloseWhenConfirmed,
     NULL, NULL,
 };
-void *data_021790d4[] = {
+void *vtbl_WindowMode2[] = {
     (void *)WindowMode2_Dtor, (void *)WindowMode2_DeletingDtor, (void *)WindowMode2_Update,
     (void *)WindowMode2_Draw, (void *)WindowMode2_LoadChars, (void *)WindowMode2_CloseWhenDone,
     NULL, NULL, (void *)HeapArrayU8_Dtor,
@@ -2197,7 +2197,7 @@ void *data_021790d4[] = {
     (void *)HeapArrayU8_At, (void *)HeapArrayU8_AtConst, (void *)HeapArrayU8_Offset,
     NULL, NULL,
 };
-void *data_02179124[] = {
+void *vtbl_ArrayU8x128[] = {
     (void *)ArrayU8x128_Dtor, (void *)ArrayU8x128_DeletingDtor, (void *)_ZN5ArrayIhLi128EE5BeginEv,
     (void *)_ZNK5ArrayIhLi128EE5BeginEv, (void *)_ZN5ArrayIhLi128EE3EndEv, (void *)_ZNK5ArrayIhLi128EE3EndEv,
     (void *)_ZNK5ArrayIhLi128EE4SizeEv, (void *)_ZN5ArrayIhLi128EE2AtEi, (void *)_ZNK5ArrayIhLi128EE2AtEi,
@@ -2207,7 +2207,7 @@ void *data_02179124[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-void *data_02179184[] = {
+void *vtbl_WindowMode5[] = {
     (void *)WindowMode5_Dtor, (void *)WindowMode5_DeletingDtor, (void *)WindowModeAnim_Update,
     (void *)WindowMode5_Draw, (void *)WindowMode_DefaultVfunc10, (void *)WindowMode5_Close,
     NULL, NULL,
@@ -2217,7 +2217,7 @@ void *vtbl_WindowMode1[] = {
     (void *)WindowMode1_Draw, (void *)WindowMode_DefaultVfunc10, (void *)WindowMode1_SwitchToNext,
     NULL, NULL,
 };
-void *data_021791c4[] = {
+void *vtbl_WindowModeAnim[] = {
     (void *)WindowModeAnim_Dtor, (void *)WindowModeAnim_DeletingDtor, (void *)WindowModeAnim_Update,
     (void *)WindowMode_DefaultVfunc0C, (void *)WindowMode_DefaultVfunc10, (void *)WindowMode_DefaultVfunc14,
 };
@@ -2227,7 +2227,7 @@ void *data_021791c4[] = {
 u32 data_02179230[] = {
     0x00000000, 0x00000000,
 };
-void *data_02179238[] = {
+void *vtbl_WindowMode0[] = {
     (void *)WindowMode0_Dtor, (void *)WindowMode0_DeletingDtor, (void *)WindowMode_DefaultVfunc08,
     (void *)WindowMode_DefaultVfunc0C, (void *)WindowMode_DefaultVfunc10, (void *)WindowMode_DefaultVfunc14,
     NULL, NULL,
@@ -2238,7 +2238,7 @@ void *vtbl_WindowMode[] = {
     NULL, NULL, (void *)WindowModeMsg_Dtor,
     (void *)WindowModeMsg_DeletingDtor, NULL,
 };
-void *data_02179284[] = {
+void *s_WindowMode3_Update_0[] = {
     NULL, (void *)_ZN12UiButtonBaseD1Ev, (void *)_ZN12UiButtonBaseD0Ev,
     (void *)_ZN12UiButtonBase4DrawEv, (void *)_ZN12UiButtonBase6UpdateEv, (void *)_ZN12UiButtonBase7VFunc10Ev,
     NULL, NULL, (void *)_ZThn48_N12UiButtonBaseD1Ev,
@@ -2260,13 +2260,13 @@ void *data_02179284[] = {
     (void *)_ZNK5ArrayItLi4EE4SizeEv, (void *)_ZN5ArrayItLi4EE2AtEi, (void *)_ZNK5ArrayItLi4EE2AtEi,
     (void *)_ZNK5ArrayItLi4EE6OffsetEv, NULL, NULL,
 };
-void *data_02179374[] = {
+void *vtbl_ArrayU16x2[] = {
     (void *)ArrayU16x2_Dtor, (void *)ArrayU16x2_DeletingDtor, (void *)_ZN5ArrayItLi2EE5BeginEv,
     (void *)_ZNK5ArrayItLi2EE5BeginEv, (void *)_ZN5ArrayItLi2EE3EndEv, (void *)_ZNK5ArrayItLi2EE3EndEv,
     (void *)_ZNK5ArrayItLi2EE4SizeEv, (void *)_ZN5ArrayItLi2EE2AtEi, (void *)_ZNK5ArrayItLi2EE2AtEi,
     (void *)_ZNK5ArrayItLi2EE6OffsetEv, NULL, NULL,
 };
-void *data_021793a4[] = {
+void *vtbl_ArrayU16x120[] = {
     (void *)ArrayU16x120_Dtor, (void *)ArrayU16x120_DeletingDtor, (void *)_ZN5ArrayItLi120EE5BeginEv,
     (void *)_ZNK5ArrayItLi120EE5BeginEv, (void *)_ZN5ArrayItLi120EE3EndEv, (void *)_ZNK5ArrayItLi120EE3EndEv,
     (void *)_ZNK5ArrayItLi120EE4SizeEv, (void *)_ZN5ArrayItLi120EE2AtEi, (void *)_ZNK5ArrayItLi120EE2AtEi,
@@ -2276,22 +2276,22 @@ void *data_021793a4[] = {
     (void *)_ZNK5ArrayItLi768EE4SizeEv, (void *)_ZN5ArrayItLi768EE2AtEi, (void *)_ZNK5ArrayItLi768EE2AtEi,
     (void *)_ZNK5ArrayItLi768EE6OffsetEv, NULL, NULL,
 };
-void *data_02179404[] = {
+void *vtbl_WindowMode4Menu[] = {
     (void *)WindowMode4Menu_Dtor, (void *)WindowMode4Menu_DeletingDtor, (void *)WindowMode4_Update,
     (void *)WindowMode4_Draw, (void *)WindowMode4_LoadChars, (void *)WindowMode4_CloseWhenConfirmed,
     NULL, NULL,
 };
-void *data_02179424[] = {
+void *vtbl_WindowMode3Menu[] = {
     (void *)WindowMode3Menu_Dtor, (void *)WindowMode3Menu_DeletingDtor, (void *)WindowMode3_Update,
     (void *)WindowMode3_Draw, (void *)WindowMode3_LoadChars, (void *)WindowMode3_CloseWhenConfirmed,
     NULL, NULL,
 };
-void *data_02179444[] = {
+void *vtbl_WindowMode2Base[] = {
     (void *)WindowMode2Base_Dtor, (void *)WindowMode2Base_DeletingDtor, (void *)WindowMode_DefaultVfunc08,
     (void *)WindowMode_DefaultVfunc0C, (void *)WindowMode2_LoadChars, (void *)WindowMode_DefaultVfunc14,
     NULL, NULL,
 };
-void *data_02179464[] = {
+void *vtbl_ArrayU16x256[] = {
     (void *)ArrayU16x256_Dtor, (void *)ArrayU16x256_DeletingDtor, (void *)_ZN5ArrayItLi256EE5BeginEv,
     (void *)_ZNK5ArrayItLi256EE5BeginEv, (void *)_ZN5ArrayItLi256EE3EndEv, (void *)_ZNK5ArrayItLi256EE3EndEv,
     (void *)_ZNK5ArrayItLi256EE4SizeEv, (void *)_ZN5ArrayItLi256EE2AtEi, (void *)_ZNK5ArrayItLi256EE2AtEi,
@@ -2304,12 +2304,12 @@ void *data_02179464[] = {
     NULL, (void *)0x1, NULL,
     NULL, NULL, NULL,
 };
-void *data_021794e8[] = {
+void *vtbl_WindowMode4Base[] = {
     (void *)WindowMode4Base_Dtor, (void *)WindowMode4Base_DeletingDtor, (void *)WindowMode_DefaultVfunc08,
     (void *)WindowMode_DefaultVfunc0C, (void *)WindowMode4_LoadChars, (void *)WindowMode_DefaultVfunc14,
     NULL, NULL,
 };
-void *data_02179508[] = {
+void *vtbl_WindowMode3Base[] = {
     (void *)WindowMode3Base_Dtor, (void *)WindowMode3Base_DeletingDtor, (void *)WindowMode_DefaultVfunc08,
     (void *)WindowMode_DefaultVfunc0C, (void *)WindowMode3_LoadChars, (void *)WindowMode_DefaultVfunc14,
     NULL, NULL, (void *)BufRect_Dtor,

@@ -15,7 +15,7 @@ void MI_UncompressLZ8(const void *src, void *dst);
 /* Constructor. */
 // 0x02026644
 void ConsMsg_Init(ConsMsgObj *self) {
-    self->vtable = data_02174f6c;
+    self->vtable = vtbl_ConsMsg;
     self->data = NULL;
 }
 

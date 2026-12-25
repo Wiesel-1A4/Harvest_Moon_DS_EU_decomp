@@ -12,11 +12,11 @@ struct MineItemName {
 
 extern "C" {
 
-extern const MineItemName data_0214bb8c[];
-extern const MineItemName data_0214bc24[];
-extern const MineItemName data_0214bcbc[];
-extern const MineItemName data_0214bd54[];
-extern const MineItemName data_0214bdec[];
+extern const MineItemName s_MineItemNames_A[];
+extern const MineItemName s_MineItemNames_B[];
+extern const MineItemName s_MineItemNames_C[];
+extern const MineItemName s_MineItemNames_D[];
+extern const MineItemName s_MineItemNames_E[];
 extern GameData *g_GameData;
 int MineItemsMenu_GetEntrySprite(TextListMenu *self, int id, int *extra);
 const char *Item_GetNameStr(const Item *item);
@@ -26,32 +26,32 @@ const char *Item_GetNameStr(const Item *item);
 const char *MineItemsMenu_GetEntryName(TextListMenu *self, int id) {
     if (g_GameData->language == 2) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == data_0214bb8c[i].id) {
-                return data_0214bb8c[i].name;
+            if (id == s_MineItemNames_A[i].id) {
+                return s_MineItemNames_A[i].name;
             }
         }
     } else if (g_GameData->language == 3) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == data_0214bc24[i].id) {
-                return data_0214bc24[i].name;
+            if (id == s_MineItemNames_B[i].id) {
+                return s_MineItemNames_B[i].name;
             }
         }
     } else if (g_GameData->language == 4) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == data_0214bcbc[i].id) {
-                return data_0214bcbc[i].name;
+            if (id == s_MineItemNames_C[i].id) {
+                return s_MineItemNames_C[i].name;
             }
         }
     } else if (g_GameData->language == 5) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == data_0214bd54[i].id) {
-                return data_0214bd54[i].name;
+            if (id == s_MineItemNames_D[i].id) {
+                return s_MineItemNames_D[i].name;
             }
         }
     } else if (g_GameData->language == 1) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == data_0214bdec[i].id) {
-                return data_0214bdec[i].name;
+            if (id == s_MineItemNames_E[i].id) {
+                return s_MineItemNames_E[i].name;
             }
         }
     }
@@ -68,191 +68,191 @@ const char *MineItemsMenu_GetEntryName(TextListMenu *self, int id) {
  */
 namespace dp_def {
 extern "C" {
-extern char data_0217db88[];
-extern char data_0217db90[];
-extern char data_0217db9c[];
-extern char data_0217dbac[];
-extern char data_0217dbb8[];
-extern char data_0217dbc8[];
-extern char data_0217dbd8[];
-extern char data_0217dbe8[];
-extern char data_0217dbf8[];
-extern char data_0217dc10[];
-extern char data_0217dc28[];
-extern char data_0217dc40[];
-extern char data_0217dc58[];
-extern char data_0217dc6c[];
-extern char data_0217dc80[];
-extern char data_0217dc94[];
-extern char data_0217dcac[];
-extern char data_0217dcbc[];
-extern char data_0217dcd0[];
-extern char data_0217dce0[];
-extern char data_0217dce8[];
-extern char data_0217dcf8[];
-extern char data_0217dd04[];
-extern char data_0217dd18[];
-extern char data_0217dd2c[];
-extern char data_0217dd3c[];
-extern char data_0217dd50[];
-extern char data_0217dd68[];
-extern char data_0217dd80[];
-extern char data_0217dd98[];
-extern char data_0217dda8[];
-extern char data_0217ddc0[];
-extern char data_0217ddd8[];
-extern char data_0217dde8[];
-extern char data_0217ddf4[];
-extern char data_0217de0c[];
-extern char data_0217de1c[];
-extern char data_0217de30[];
-extern char data_0217de3c[];
-extern char data_0217de44[];
-extern char data_0217de50[];
-extern char data_0217de5c[];
-extern char data_0217de6c[];
-extern char data_0217de7c[];
-extern char data_0217de8c[];
-extern char data_0217dea0[];
-extern char data_0217deb8[];
-extern char data_0217ded0[];
-extern char data_0217dee4[];
-extern char data_0217def8[];
-extern char data_0217df10[];
-extern char data_0217df24[];
-extern char data_0217df34[];
-extern char data_0217df48[];
-extern char data_0217df5c[];
-extern char data_0217df70[];
-extern char data_0217df84[];
-extern char data_0217df98[];
-extern char data_0217dfa0[];
-extern char data_0217dfb0[];
-extern char data_0217dfbc[];
-extern char data_0217dfcc[];
-extern char data_0217dfd8[];
-extern char data_0217dfe8[];
-extern char data_0217dffc[];
-extern char data_0217e010[];
-extern char data_0217e024[];
-extern char data_0217e038[];
-extern char data_0217e04c[];
-extern char data_0217e060[];
-extern char data_0217e074[];
-extern char data_0217e084[];
-extern char data_0217e098[];
-extern char data_0217e0a8[];
-extern char data_0217e0bc[];
-extern char data_0217e0cc[];
-extern char data_0217e0e0[];
-extern char data_0217e0e8[];
-extern char data_0217e0f4[];
-extern char data_0217e100[];
-extern char data_0217e10c[];
-extern char data_0217e11c[];
-extern char data_0217e128[];
-extern char data_0217e138[];
-extern char data_0217e14c[];
-extern char data_0217e15c[];
-extern char data_0217e170[];
-extern char data_0217e180[];
-extern char data_0217e194[];
-extern char data_0217e1a8[];
-extern char data_0217e1b4[];
-extern char data_0217e1c0[];
-extern char data_0217e1d4[];
-extern char data_0217e1e4[];
-extern char data_0217e1f8[];
+extern char s_Txt_MineItemNames_A_0_1[];
+extern char s_Txt_MineItemNames_A_1_1[];
+extern char s_Txt_MineItemNames_A_2_1[];
+extern char s_Txt_MineItemNames_A_3_1[];
+extern char s_Txt_MineItemNames_A_4_1[];
+extern char s_Txt_MineItemNames_A_5_1[];
+extern char s_Txt_MineItemNames_A_6_1[];
+extern char s_Txt_MineItemNames_A_7_1[];
+extern char s_Txt_MineItemNames_A_8_1[];
+extern char s_Txt_MineItemNames_A_9_1[];
+extern char s_Txt_MineItemNames_A_10_1[];
+extern char s_Txt_MineItemNames_A_11_1[];
+extern char s_Txt_MineItemNames_A_12_1[];
+extern char s_Txt_MineItemNames_A_13_1[];
+extern char s_Txt_MineItemNames_A_14_1[];
+extern char s_Txt_MineItemNames_A_15_1[];
+extern char s_Txt_MineItemNames_A_16_1[];
+extern char s_Txt_MineItemNames_A_17_1[];
+extern char s_Txt_MineItemNames_A_18_1[];
+extern char s_Txt_MineItemNames_B_0_1[];
+extern char s_Txt_MineItemNames_B_1_1[];
+extern char s_Txt_MineItemNames_B_2_1[];
+extern char s_Txt_MineItemNames_B_3_1[];
+extern char s_Txt_MineItemNames_B_4_1[];
+extern char s_Txt_MineItemNames_B_5_1[];
+extern char s_Txt_MineItemNames_B_6_1[];
+extern char s_Txt_MineItemNames_B_7_1[];
+extern char s_Txt_MineItemNames_B_8_1[];
+extern char s_Txt_MineItemNames_B_9_1[];
+extern char s_Txt_MineItemNames_B_10_1[];
+extern char s_Txt_MineItemNames_B_11_1[];
+extern char s_Txt_MineItemNames_B_12_1[];
+extern char s_Txt_MineItemNames_B_13_1[];
+extern char s_Txt_MineItemNames_B_14_1[];
+extern char s_Txt_MineItemNames_B_15_1[];
+extern char s_Txt_MineItemNames_B_16_1[];
+extern char s_Txt_MineItemNames_B_17_1[];
+extern char s_Txt_MineItemNames_B_18_1[];
+extern char s_Txt_MineItemNames_C_0_1[];
+extern char s_Txt_MineItemNames_C_1_1[];
+extern char s_Txt_MineItemNames_C_2_1[];
+extern char s_Txt_MineItemNames_C_3_1[];
+extern char s_Txt_MineItemNames_C_4_1[];
+extern char s_Txt_MineItemNames_C_5_1[];
+extern char s_Txt_MineItemNames_C_6_1[];
+extern char s_Txt_MineItemNames_C_7_1[];
+extern char s_Txt_MineItemNames_C_8_1[];
+extern char s_Txt_MineItemNames_C_9_1[];
+extern char s_Txt_MineItemNames_C_10_1[];
+extern char s_Txt_MineItemNames_C_11_1[];
+extern char s_Txt_MineItemNames_C_12_1[];
+extern char s_Txt_MineItemNames_C_13_1[];
+extern char s_Txt_MineItemNames_C_14_1[];
+extern char s_Txt_MineItemNames_C_15_1[];
+extern char s_Txt_MineItemNames_C_16_1[];
+extern char s_Txt_MineItemNames_C_17_1[];
+extern char s_Txt_MineItemNames_C_18_1[];
+extern char s_Txt_MineItemNames_D_0_1[];
+extern char s_Txt_MineItemNames_D_1_1[];
+extern char s_Txt_MineItemNames_D_2_1[];
+extern char s_Txt_MineItemNames_D_3_1[];
+extern char s_Txt_MineItemNames_D_4_1[];
+extern char s_Txt_MineItemNames_D_5_1[];
+extern char s_Txt_MineItemNames_D_6_1[];
+extern char s_Txt_MineItemNames_D_7_1[];
+extern char s_Txt_MineItemNames_D_8_1[];
+extern char s_Txt_MineItemNames_D_9_1[];
+extern char s_Txt_MineItemNames_D_10_1[];
+extern char s_Txt_MineItemNames_D_11_1[];
+extern char s_Txt_MineItemNames_D_12_1[];
+extern char s_Txt_MineItemNames_D_13_1[];
+extern char s_Txt_MineItemNames_D_14_1[];
+extern char s_Txt_MineItemNames_D_15_1[];
+extern char s_Txt_MineItemNames_D_16_1[];
+extern char s_Txt_MineItemNames_D_17_1[];
+extern char s_Txt_MineItemNames_D_18_1[];
+extern char s_Txt_MineItemNames_E_0_1[];
+extern char s_Txt_MineItemNames_E_1_1[];
+extern char s_Txt_MineItemNames_E_2_1[];
+extern char s_Txt_MineItemNames_E_3_1[];
+extern char s_Txt_MineItemNames_E_4_1[];
+extern char s_Txt_MineItemNames_E_5_1[];
+extern char s_Txt_MineItemNames_E_6_1[];
+extern char s_Txt_MineItemNames_E_7_1[];
+extern char s_Txt_MineItemNames_E_8_1[];
+extern char s_Txt_MineItemNames_E_9_1[];
+extern char s_Txt_MineItemNames_E_10_1[];
+extern char s_Txt_MineItemNames_E_11_1[];
+extern char s_Txt_MineItemNames_E_12_1[];
+extern char s_Txt_MineItemNames_E_13_1[];
+extern char s_Txt_MineItemNames_E_14_1[];
+extern char s_Txt_MineItemNames_E_15_1[];
+extern char s_Txt_MineItemNames_E_16_1[];
+extern char s_Txt_MineItemNames_E_17_1[];
+extern char s_Txt_MineItemNames_E_18_1[];
 #pragma explicit_zero_data on
-extern const u32 data_0214bb8c[] = {
+extern const u32 s_MineItemNames_A[] = {
     0x00000002,
 };
 extern void *const data_0214bb90[] = {
-    (void *)data_0217db88, (void *)0x3, (void *)data_0217db90,
-    (void *)0x9, (void *)data_0217db9c, (void *)0x16,
-    (void *)data_0217dbac, (void *)0x17, (void *)data_0217dbb8,
-    (void *)0x18, (void *)data_0217dbc8, (void *)0x19,
-    (void *)data_0217dbd8, (void *)0x1a, (void *)data_0217dbe8,
-    (void *)0x1b, (void *)data_0217dbf8, (void *)0x1c,
-    (void *)data_0217dc10, (void *)0x1d, (void *)data_0217dc28,
-    (void *)0x1e, (void *)data_0217dc40, (void *)0x1f,
-    (void *)data_0217dc58, (void *)0x20, (void *)data_0217dc6c,
-    (void *)0x21, (void *)data_0217dc80, (void *)0x22,
-    (void *)data_0217dc94, (void *)0x23, (void *)data_0217dcac,
-    (void *)0x24, (void *)data_0217dcbc, (void *)0x25,
-    (void *)data_0217dcd0,
+    (void *)s_Txt_MineItemNames_A_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_A_1_1,
+    (void *)0x9, (void *)s_Txt_MineItemNames_A_2_1, (void *)0x16,
+    (void *)s_Txt_MineItemNames_A_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_A_4_1,
+    (void *)0x18, (void *)s_Txt_MineItemNames_A_5_1, (void *)0x19,
+    (void *)s_Txt_MineItemNames_A_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_A_7_1,
+    (void *)0x1b, (void *)s_Txt_MineItemNames_A_8_1, (void *)0x1c,
+    (void *)s_Txt_MineItemNames_A_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_A_10_1,
+    (void *)0x1e, (void *)s_Txt_MineItemNames_A_11_1, (void *)0x1f,
+    (void *)s_Txt_MineItemNames_A_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_A_13_1,
+    (void *)0x21, (void *)s_Txt_MineItemNames_A_14_1, (void *)0x22,
+    (void *)s_Txt_MineItemNames_A_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_A_16_1,
+    (void *)0x24, (void *)s_Txt_MineItemNames_A_17_1, (void *)0x25,
+    (void *)s_Txt_MineItemNames_A_18_1,
 };
-extern const u32 data_0214bc24[] = {
+extern const u32 s_MineItemNames_B[] = {
     0x00000002,
 };
 extern void *const data_0214bc28[] = {
-    (void *)data_0217dce0, (void *)0x3, (void *)data_0217dce8,
-    (void *)0x9, (void *)data_0217dcf8, (void *)0x16,
-    (void *)data_0217dd04, (void *)0x17, (void *)data_0217dd18,
-    (void *)0x18, (void *)data_0217dd2c, (void *)0x19,
-    (void *)data_0217dd3c, (void *)0x1a, (void *)data_0217dd50,
-    (void *)0x1b, (void *)data_0217dd68, (void *)0x1c,
-    (void *)data_0217dd80, (void *)0x1d, (void *)data_0217dd98,
-    (void *)0x1e, (void *)data_0217dda8, (void *)0x1f,
-    (void *)data_0217ddc0, (void *)0x20, (void *)data_0217ddd8,
-    (void *)0x21, (void *)data_0217dde8, (void *)0x22,
-    (void *)data_0217ddf4, (void *)0x23, (void *)data_0217de0c,
-    (void *)0x24, (void *)data_0217de1c, (void *)0x25,
-    (void *)data_0217de30,
+    (void *)s_Txt_MineItemNames_B_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_B_1_1,
+    (void *)0x9, (void *)s_Txt_MineItemNames_B_2_1, (void *)0x16,
+    (void *)s_Txt_MineItemNames_B_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_B_4_1,
+    (void *)0x18, (void *)s_Txt_MineItemNames_B_5_1, (void *)0x19,
+    (void *)s_Txt_MineItemNames_B_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_B_7_1,
+    (void *)0x1b, (void *)s_Txt_MineItemNames_B_8_1, (void *)0x1c,
+    (void *)s_Txt_MineItemNames_B_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_B_10_1,
+    (void *)0x1e, (void *)s_Txt_MineItemNames_B_11_1, (void *)0x1f,
+    (void *)s_Txt_MineItemNames_B_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_B_13_1,
+    (void *)0x21, (void *)s_Txt_MineItemNames_B_14_1, (void *)0x22,
+    (void *)s_Txt_MineItemNames_B_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_B_16_1,
+    (void *)0x24, (void *)s_Txt_MineItemNames_B_17_1, (void *)0x25,
+    (void *)s_Txt_MineItemNames_B_18_1,
 };
-extern const u32 data_0214bcbc[] = {
+extern const u32 s_MineItemNames_C[] = {
     0x00000002,
 };
 extern void *const data_0214bcc0[] = {
-    (void *)data_0217de3c, (void *)0x3, (void *)data_0217de44,
-    (void *)0x9, (void *)data_0217de50, (void *)0x16,
-    (void *)data_0217de5c, (void *)0x17, (void *)data_0217de6c,
-    (void *)0x18, (void *)data_0217de7c, (void *)0x19,
-    (void *)data_0217de8c, (void *)0x1a, (void *)data_0217dea0,
-    (void *)0x1b, (void *)data_0217deb8, (void *)0x1c,
-    (void *)data_0217ded0, (void *)0x1d, (void *)data_0217dee4,
-    (void *)0x1e, (void *)data_0217def8, (void *)0x1f,
-    (void *)data_0217df10, (void *)0x20, (void *)data_0217df24,
-    (void *)0x21, (void *)data_0217df34, (void *)0x22,
-    (void *)data_0217df48, (void *)0x23, (void *)data_0217df5c,
-    (void *)0x24, (void *)data_0217df70, (void *)0x25,
-    (void *)data_0217df84,
+    (void *)s_Txt_MineItemNames_C_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_C_1_1,
+    (void *)0x9, (void *)s_Txt_MineItemNames_C_2_1, (void *)0x16,
+    (void *)s_Txt_MineItemNames_C_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_C_4_1,
+    (void *)0x18, (void *)s_Txt_MineItemNames_C_5_1, (void *)0x19,
+    (void *)s_Txt_MineItemNames_C_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_C_7_1,
+    (void *)0x1b, (void *)s_Txt_MineItemNames_C_8_1, (void *)0x1c,
+    (void *)s_Txt_MineItemNames_C_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_C_10_1,
+    (void *)0x1e, (void *)s_Txt_MineItemNames_C_11_1, (void *)0x1f,
+    (void *)s_Txt_MineItemNames_C_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_C_13_1,
+    (void *)0x21, (void *)s_Txt_MineItemNames_C_14_1, (void *)0x22,
+    (void *)s_Txt_MineItemNames_C_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_C_16_1,
+    (void *)0x24, (void *)s_Txt_MineItemNames_C_17_1, (void *)0x25,
+    (void *)s_Txt_MineItemNames_C_18_1,
 };
-extern const u32 data_0214bd54[] = {
+extern const u32 s_MineItemNames_D[] = {
     0x00000002,
 };
 extern void *const data_0214bd58[] = {
-    (void *)data_0217df98, (void *)0x3, (void *)data_0217dfa0,
-    (void *)0x9, (void *)data_0217dfb0, (void *)0x16,
-    (void *)data_0217dfbc, (void *)0x17, (void *)data_0217dfcc,
-    (void *)0x18, (void *)data_0217dfd8, (void *)0x19,
-    (void *)data_0217dfe8, (void *)0x1a, (void *)data_0217dffc,
-    (void *)0x1b, (void *)data_0217e010, (void *)0x1c,
-    (void *)data_0217e024, (void *)0x1d, (void *)data_0217e038,
-    (void *)0x1e, (void *)data_0217e04c, (void *)0x1f,
-    (void *)data_0217e060, (void *)0x20, (void *)data_0217e074,
-    (void *)0x21, (void *)data_0217e084, (void *)0x22,
-    (void *)data_0217e098, (void *)0x23, (void *)data_0217e0a8,
-    (void *)0x24, (void *)data_0217e0bc, (void *)0x25,
-    (void *)data_0217e0cc,
+    (void *)s_Txt_MineItemNames_D_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_D_1_1,
+    (void *)0x9, (void *)s_Txt_MineItemNames_D_2_1, (void *)0x16,
+    (void *)s_Txt_MineItemNames_D_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_D_4_1,
+    (void *)0x18, (void *)s_Txt_MineItemNames_D_5_1, (void *)0x19,
+    (void *)s_Txt_MineItemNames_D_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_D_7_1,
+    (void *)0x1b, (void *)s_Txt_MineItemNames_D_8_1, (void *)0x1c,
+    (void *)s_Txt_MineItemNames_D_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_D_10_1,
+    (void *)0x1e, (void *)s_Txt_MineItemNames_D_11_1, (void *)0x1f,
+    (void *)s_Txt_MineItemNames_D_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_D_13_1,
+    (void *)0x21, (void *)s_Txt_MineItemNames_D_14_1, (void *)0x22,
+    (void *)s_Txt_MineItemNames_D_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_D_16_1,
+    (void *)0x24, (void *)s_Txt_MineItemNames_D_17_1, (void *)0x25,
+    (void *)s_Txt_MineItemNames_D_18_1,
 };
-extern const u32 data_0214bdec[] = {
+extern const u32 s_MineItemNames_E[] = {
     0x00000002,
 };
 extern void *const data_0214bdf0[] = {
-    (void *)data_0217e0e0, (void *)0x3, (void *)data_0217e0e8,
-    (void *)0x9, (void *)data_0217e0f4, (void *)0x16,
-    (void *)data_0217e100, (void *)0x17, (void *)data_0217e10c,
-    (void *)0x18, (void *)data_0217e11c, (void *)0x19,
-    (void *)data_0217e128, (void *)0x1a, (void *)data_0217e138,
-    (void *)0x1b, (void *)data_0217e14c, (void *)0x1c,
-    (void *)data_0217e15c, (void *)0x1d, (void *)data_0217e170,
-    (void *)0x1e, (void *)data_0217e180, (void *)0x1f,
-    (void *)data_0217e194, (void *)0x20, (void *)data_0217e1a8,
-    (void *)0x21, (void *)data_0217e1b4, (void *)0x22,
-    (void *)data_0217e1c0, (void *)0x23, (void *)data_0217e1d4,
-    (void *)0x24, (void *)data_0217e1e4, (void *)0x25,
-    (void *)data_0217e1f8, NULL, (void *)0x4,
+    (void *)s_Txt_MineItemNames_E_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_E_1_1,
+    (void *)0x9, (void *)s_Txt_MineItemNames_E_2_1, (void *)0x16,
+    (void *)s_Txt_MineItemNames_E_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_E_4_1,
+    (void *)0x18, (void *)s_Txt_MineItemNames_E_5_1, (void *)0x19,
+    (void *)s_Txt_MineItemNames_E_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_E_7_1,
+    (void *)0x1b, (void *)s_Txt_MineItemNames_E_8_1, (void *)0x1c,
+    (void *)s_Txt_MineItemNames_E_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_E_10_1,
+    (void *)0x1e, (void *)s_Txt_MineItemNames_E_11_1, (void *)0x1f,
+    (void *)s_Txt_MineItemNames_E_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_E_13_1,
+    (void *)0x21, (void *)s_Txt_MineItemNames_E_14_1, (void *)0x22,
+    (void *)s_Txt_MineItemNames_E_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_E_16_1,
+    (void *)0x24, (void *)s_Txt_MineItemNames_E_17_1, (void *)0x25,
+    (void *)s_Txt_MineItemNames_E_18_1, NULL, (void *)0x4,
     NULL, NULL, NULL,
     NULL, NULL, NULL,
     (void *)0x3, NULL, NULL,
@@ -275,101 +275,101 @@ extern void *const data_0214bdf0[] = {
     NULL, NULL, (void *)0x4c,
     (void *)0x4d, (void *)0x4e, (void *)0x4f,
 };
-char data_0217db88[] = "Pi\xc1" "ce";
-char data_0217db90[] = "Herbe noire";
-char data_0217db9c[] = "Lithographie";
-char data_0217dbac[] = "Houe damn\xc2" "e";
-char data_0217dbb8[] = "Faucille damn\xc2" "e";
-char data_0217dbc8[] = "Hache damn\xc2" "e";
-char data_0217dbd8[] = "Masse damn\xc2" "e";
-char data_0217dbe8[] = "Arrosoir damn\xc2";
-char data_0217dbf8[] = "Canne \xbc p\xc3" "che damn\xc2" "e";
-char data_0217dc10[] = "Bcles d'oreille D\xc2" "esse";
-char data_0217dc28[] = "Boucles d'oreille Kappa";
-char data_0217dc40[] = "Bcles d'or. Princesse";
-char data_0217dc58[] = "Pendentif d'amiti\xc2";
-char data_0217dc6c[] = "Chaussures lentes";
-char data_0217dc80[] = "Bague temporelle";
-char data_0217dc94[] = "Pendentif D\xc2" "esse r\xc2" "c.";
-char data_0217dcac[] = "Pendentif Kappa";
-char data_0217dcbc[] = "Chapeau D\xc2" "esse r\xc2" "c.";
-char data_0217dcd0[] = "Chapeau Kappa";
-char data_0217dce0[] = "M\xd0nze";
-char data_0217dce8[] = "Schwarzes Gras";
-char data_0217dcf8[] = "Steindruck";
-char data_0217dd04[] = "Verfluchte Hacke";
-char data_0217dd18[] = "Verfluchte Sichel";
-char data_0217dd2c[] = "Verfluchte Axt";
-char data_0217dd3c[] = "Verfluchter Hammer";
-char data_0217dd50[] = "Verfluchte Gie\xbbkanne";
-char data_0217dd68[] = "Verfluchte Angelrute";
-char data_0217dd80[] = "Ohrringe d. Ernteg\xcctt.";
-char data_0217dd98[] = "Kappa-Ohrringe";
-char data_0217dda8[] = "Ohrringe d. Hexenprin.";
-char data_0217ddc0[] = "Freundschaftsanh\xbfnger";
-char data_0217ddd8[] = "Langsame Schuhe";
-char data_0217dde8[] = "Zeitring";
-char data_0217ddf4[] = "Anh\xbfnger d. Ernteg\xcctt.";
-char data_0217de0c[] = "Kappa-Anh\xbfnger";
-char data_0217de1c[] = "Hut der Ernteg\xccttin";
-char data_0217de30[] = "Kappa-Hut";
-char data_0217de3c[] = "Moneta";
-char data_0217de44[] = "Erba nera";
-char data_0217de50[] = "Litografia";
-char data_0217de5c[] = "Zappa maledetta";
-char data_0217de6c[] = "Falce maledetta";
-char data_0217de7c[] = "Ascia maledetta";
-char data_0217de8c[] = "Martello maledetto";
-char data_0217dea0[] = "Annaffiatoio maledet.";
-char data_0217deb8[] = "Canna da pesca maled.";
-char data_0217ded0[] = "Orecchini Dea racc.";
-char data_0217dee4[] = "Orecchini di Kappa";
-char data_0217def8[] = "Orecchini Streghetta";
-char data_0217df10[] = "Ciondolo amicizia";
-char data_0217df24[] = "Scarpe lente";
-char data_0217df34[] = "Anello del tempo";
-char data_0217df48[] = "Ciondolo Dea racc.";
-char data_0217df5c[] = "Ciondolo di Kappa";
-char data_0217df70[] = "Cappello Dea racc.";
-char data_0217df84[] = "Cappello di Kappa";
-char data_0217df98[] = "Moneda";
-char data_0217dfa0[] = "Hierba negra";
-char data_0217dfb0[] = "Litograf\xc5" "a";
-char data_0217dfbc[] = "Azad\xcan maldito";
-char data_0217dfcc[] = "Hoz maldita";
-char data_0217dfd8[] = "Hacha maldita";
-char data_0217dfe8[] = "Martillo maldito";
-char data_0217dffc[] = "Regadera maldita";
-char data_0217e010[] = "Ca\xc8" "a pescar maldita";
-char data_0217e024[] = "Pendientes D. Cs.";
-char data_0217e038[] = "Pendientes Kappa";
-char data_0217e04c[] = "Pendientes P. Bruja";
-char data_0217e060[] = "Colgante amistad";
-char data_0217e074[] = "Zapatos lentos";
-char data_0217e084[] = "Anillo del tiempo";
-char data_0217e098[] = "Colgante D. Cs.";
-char data_0217e0a8[] = "Colgante de Kappa";
-char data_0217e0bc[] = "Sombrero D. Cs.";
-char data_0217e0cc[] = "Sombrero de Kappa";
-char data_0217e0e0[] = "Coin";
-char data_0217e0e8[] = "Black Grass";
-char data_0217e0f4[] = "Lithograph";
-char data_0217e100[] = "Cursed Hoe";
-char data_0217e10c[] = "Cursed Sickle";
-char data_0217e11c[] = "Cursed Axe";
-char data_0217e128[] = "Cursed Hammer";
-char data_0217e138[] = "Cursed Watering Can";
-char data_0217e14c[] = "Cursed Fishing";
-char data_0217e15c[] = "H. Goddess Earrings";
-char data_0217e170[] = "Kappa Earrings";
-char data_0217e180[] = "Witch P Earrings";
-char data_0217e194[] = "Friendship Pendant";
-char data_0217e1a8[] = "Slow Shoes";
-char data_0217e1b4[] = "Time Ring";
-char data_0217e1c0[] = "H. Goddess Pendant";
-char data_0217e1d4[] = "Kappa Pendant";
-char data_0217e1e4[] = "Harvest Goddess Hat";
-char data_0217e1f8[] = "Kappa Hat";
+char s_Txt_MineItemNames_A_0_1[] = "Pi\xc1" "ce";
+char s_Txt_MineItemNames_A_1_1[] = "Herbe noire";
+char s_Txt_MineItemNames_A_2_1[] = "Lithographie";
+char s_Txt_MineItemNames_A_3_1[] = "Houe damn\xc2" "e";
+char s_Txt_MineItemNames_A_4_1[] = "Faucille damn\xc2" "e";
+char s_Txt_MineItemNames_A_5_1[] = "Hache damn\xc2" "e";
+char s_Txt_MineItemNames_A_6_1[] = "Masse damn\xc2" "e";
+char s_Txt_MineItemNames_A_7_1[] = "Arrosoir damn\xc2";
+char s_Txt_MineItemNames_A_8_1[] = "Canne \xbc p\xc3" "che damn\xc2" "e";
+char s_Txt_MineItemNames_A_9_1[] = "Bcles d'oreille D\xc2" "esse";
+char s_Txt_MineItemNames_A_10_1[] = "Boucles d'oreille Kappa";
+char s_Txt_MineItemNames_A_11_1[] = "Bcles d'or. Princesse";
+char s_Txt_MineItemNames_A_12_1[] = "Pendentif d'amiti\xc2";
+char s_Txt_MineItemNames_A_13_1[] = "Chaussures lentes";
+char s_Txt_MineItemNames_A_14_1[] = "Bague temporelle";
+char s_Txt_MineItemNames_A_15_1[] = "Pendentif D\xc2" "esse r\xc2" "c.";
+char s_Txt_MineItemNames_A_16_1[] = "Pendentif Kappa";
+char s_Txt_MineItemNames_A_17_1[] = "Chapeau D\xc2" "esse r\xc2" "c.";
+char s_Txt_MineItemNames_A_18_1[] = "Chapeau Kappa";
+char s_Txt_MineItemNames_B_0_1[] = "M\xd0nze";
+char s_Txt_MineItemNames_B_1_1[] = "Schwarzes Gras";
+char s_Txt_MineItemNames_B_2_1[] = "Steindruck";
+char s_Txt_MineItemNames_B_3_1[] = "Verfluchte Hacke";
+char s_Txt_MineItemNames_B_4_1[] = "Verfluchte Sichel";
+char s_Txt_MineItemNames_B_5_1[] = "Verfluchte Axt";
+char s_Txt_MineItemNames_B_6_1[] = "Verfluchter Hammer";
+char s_Txt_MineItemNames_B_7_1[] = "Verfluchte Gie\xbbkanne";
+char s_Txt_MineItemNames_B_8_1[] = "Verfluchte Angelrute";
+char s_Txt_MineItemNames_B_9_1[] = "Ohrringe d. Ernteg\xcctt.";
+char s_Txt_MineItemNames_B_10_1[] = "Kappa-Ohrringe";
+char s_Txt_MineItemNames_B_11_1[] = "Ohrringe d. Hexenprin.";
+char s_Txt_MineItemNames_B_12_1[] = "Freundschaftsanh\xbfnger";
+char s_Txt_MineItemNames_B_13_1[] = "Langsame Schuhe";
+char s_Txt_MineItemNames_B_14_1[] = "Zeitring";
+char s_Txt_MineItemNames_B_15_1[] = "Anh\xbfnger d. Ernteg\xcctt.";
+char s_Txt_MineItemNames_B_16_1[] = "Kappa-Anh\xbfnger";
+char s_Txt_MineItemNames_B_17_1[] = "Hut der Ernteg\xccttin";
+char s_Txt_MineItemNames_B_18_1[] = "Kappa-Hut";
+char s_Txt_MineItemNames_C_0_1[] = "Moneta";
+char s_Txt_MineItemNames_C_1_1[] = "Erba nera";
+char s_Txt_MineItemNames_C_2_1[] = "Litografia";
+char s_Txt_MineItemNames_C_3_1[] = "Zappa maledetta";
+char s_Txt_MineItemNames_C_4_1[] = "Falce maledetta";
+char s_Txt_MineItemNames_C_5_1[] = "Ascia maledetta";
+char s_Txt_MineItemNames_C_6_1[] = "Martello maledetto";
+char s_Txt_MineItemNames_C_7_1[] = "Annaffiatoio maledet.";
+char s_Txt_MineItemNames_C_8_1[] = "Canna da pesca maled.";
+char s_Txt_MineItemNames_C_9_1[] = "Orecchini Dea racc.";
+char s_Txt_MineItemNames_C_10_1[] = "Orecchini di Kappa";
+char s_Txt_MineItemNames_C_11_1[] = "Orecchini Streghetta";
+char s_Txt_MineItemNames_C_12_1[] = "Ciondolo amicizia";
+char s_Txt_MineItemNames_C_13_1[] = "Scarpe lente";
+char s_Txt_MineItemNames_C_14_1[] = "Anello del tempo";
+char s_Txt_MineItemNames_C_15_1[] = "Ciondolo Dea racc.";
+char s_Txt_MineItemNames_C_16_1[] = "Ciondolo di Kappa";
+char s_Txt_MineItemNames_C_17_1[] = "Cappello Dea racc.";
+char s_Txt_MineItemNames_C_18_1[] = "Cappello di Kappa";
+char s_Txt_MineItemNames_D_0_1[] = "Moneda";
+char s_Txt_MineItemNames_D_1_1[] = "Hierba negra";
+char s_Txt_MineItemNames_D_2_1[] = "Litograf\xc5" "a";
+char s_Txt_MineItemNames_D_3_1[] = "Azad\xcan maldito";
+char s_Txt_MineItemNames_D_4_1[] = "Hoz maldita";
+char s_Txt_MineItemNames_D_5_1[] = "Hacha maldita";
+char s_Txt_MineItemNames_D_6_1[] = "Martillo maldito";
+char s_Txt_MineItemNames_D_7_1[] = "Regadera maldita";
+char s_Txt_MineItemNames_D_8_1[] = "Ca\xc8" "a pescar maldita";
+char s_Txt_MineItemNames_D_9_1[] = "Pendientes D. Cs.";
+char s_Txt_MineItemNames_D_10_1[] = "Pendientes Kappa";
+char s_Txt_MineItemNames_D_11_1[] = "Pendientes P. Bruja";
+char s_Txt_MineItemNames_D_12_1[] = "Colgante amistad";
+char s_Txt_MineItemNames_D_13_1[] = "Zapatos lentos";
+char s_Txt_MineItemNames_D_14_1[] = "Anillo del tiempo";
+char s_Txt_MineItemNames_D_15_1[] = "Colgante D. Cs.";
+char s_Txt_MineItemNames_D_16_1[] = "Colgante de Kappa";
+char s_Txt_MineItemNames_D_17_1[] = "Sombrero D. Cs.";
+char s_Txt_MineItemNames_D_18_1[] = "Sombrero de Kappa";
+char s_Txt_MineItemNames_E_0_1[] = "Coin";
+char s_Txt_MineItemNames_E_1_1[] = "Black Grass";
+char s_Txt_MineItemNames_E_2_1[] = "Lithograph";
+char s_Txt_MineItemNames_E_3_1[] = "Cursed Hoe";
+char s_Txt_MineItemNames_E_4_1[] = "Cursed Sickle";
+char s_Txt_MineItemNames_E_5_1[] = "Cursed Axe";
+char s_Txt_MineItemNames_E_6_1[] = "Cursed Hammer";
+char s_Txt_MineItemNames_E_7_1[] = "Cursed Watering Can";
+char s_Txt_MineItemNames_E_8_1[] = "Cursed Fishing";
+char s_Txt_MineItemNames_E_9_1[] = "H. Goddess Earrings";
+char s_Txt_MineItemNames_E_10_1[] = "Kappa Earrings";
+char s_Txt_MineItemNames_E_11_1[] = "Witch P Earrings";
+char s_Txt_MineItemNames_E_12_1[] = "Friendship Pendant";
+char s_Txt_MineItemNames_E_13_1[] = "Slow Shoes";
+char s_Txt_MineItemNames_E_14_1[] = "Time Ring";
+char s_Txt_MineItemNames_E_15_1[] = "H. Goddess Pendant";
+char s_Txt_MineItemNames_E_16_1[] = "Kappa Pendant";
+char s_Txt_MineItemNames_E_17_1[] = "Harvest Goddess Hat";
+char s_Txt_MineItemNames_E_18_1[] = "Kappa Hat";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

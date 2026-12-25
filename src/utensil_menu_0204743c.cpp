@@ -8,32 +8,32 @@
 #include "game/GameData.h"
 
 extern "C" {
-extern char data_0217fafc[];
-extern char data_0217fb4c[];
-extern char data_0217fb64[];
-extern char data_0217fb80[];
-extern char data_0217fba4[];
-extern char data_0217fbc0[];
+extern char vtbl_UtensilMenu[];
+extern char s_Txt_UtensilMenu_Construct_FR[];
+extern char s_Txt_UtensilMenu_Construct_DE[];
+extern char s_Txt_UtensilMenu_Construct_IT[];
+extern char s_Txt_UtensilMenu_Construct_ES[];
+extern char s_Txt_UtensilMenu_Construct_EN[];
 extern GameData *g_GameData;
 
 // 0x0204743c
 UtensilMenu *UtensilMenu_Construct(UtensilMenu *self, StateMachine *owner, int id) {
     ListMenuBase_Construct(self, owner, id, 1, 1, 0);
-    self->vtable = data_0217fafc;
+    self->vtable = vtbl_UtensilMenu;
     self->phase = 0;
     self->step = 0;
     self->busy = 0;
     self->numRows = 0;
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_0217fb4c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_UtensilMenu_Construct_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_0217fb64, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_UtensilMenu_Construct_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_0217fb80, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_UtensilMenu_Construct_IT, 0, 0, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_0217fba4, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_UtensilMenu_Construct_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_0217fbc0, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_UtensilMenu_Construct_EN, 0, 0, 0);
     }
     return self;
 }
@@ -76,7 +76,7 @@ void StateMsg_DeletingDtor(void);
 u32 data_0217fae4[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_0217fafc[] = {
+void *vtbl_UtensilMenu[] = {
     (void *)UtensilMenu_Dtor, (void *)UtensilMenu_DeletingDtor, (void *)UtensilMenu_Update,
     (void *)UtensilMenu_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -85,11 +85,11 @@ void *data_0217fafc[] = {
     (void *)ListMenuBase_Vfunc3C, NULL, NULL,
     (void *)StateMsg_Dtor, (void *)StateMsg_DeletingDtor,
 };
-char data_0217fb4c[] = "Choisis les ustensiles.";
-char data_0217fb64[] = "Kochutensilie ausw\xbfhlen!";
-char data_0217fb80[] = "Seleziona gli utensili\nda cucina.";
-char data_0217fba4[] = "Selecciona los utensilios.";
-char data_0217fbc0[] = "Select cooking tools.";
+char s_Txt_UtensilMenu_Construct_FR[] = "Choisis les ustensiles.";
+char s_Txt_UtensilMenu_Construct_DE[] = "Kochutensilie ausw\xbfhlen!";
+char s_Txt_UtensilMenu_Construct_IT[] = "Seleziona gli utensili\nda cucina.";
+char s_Txt_UtensilMenu_Construct_ES[] = "Selecciona los utensilios.";
+char s_Txt_UtensilMenu_Construct_EN[] = "Select cooking tools.";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

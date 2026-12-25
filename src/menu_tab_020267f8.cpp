@@ -29,7 +29,7 @@ void *Vt0217963c_Dtor(void *self) {
 // 0x02026824
 MenuTabState *MenuTabState_Construct(MenuTabState *self, StateMachine *owner, int id, int bg) {
     MenuState_Construct(self, owner, id, bg);
-    self->vtable = data_02179880;
+    self->vtable = vtbl_MenuTabState;
     ConsObj_Construct(&self->tabCells);
     MENU_BUTTON_CONSTRUCT(b0, self->tabs[0], 0x10, 0x54, -0x10, -0xc, 0x20, 0x18, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
     MENU_BUTTON_CONSTRUCT(b1, self->tabs[1], 0x10, 0x6c, -0x10, -0xc, 0x20, 0x18, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
@@ -50,13 +50,13 @@ MenuTabState *MenuTabState_Construct(MenuTabState *self, StateMachine *owner, in
     self->tabsEnabled = 1;
     if (self->id == 2 || self->id == 0x32) {
         self->hasToggle = 1;
-        data_021c0e95 = self->owner->unkC;
+        g_MenuTabState_Construct_0 = self->owner->unkC;
     }
     ConsObj_Load(&self->toggleCells, 0x31, 0x384, 3, 0);
-    CellSprite_LoadCells(&self->toggle, &self->toggleCells, data_021c0e95 ? 2 : 1);
+    CellSprite_LoadCells(&self->toggle, &self->toggleCells, g_MenuTabState_Construct_0 ? 2 : 1);
     CellSprite_LoadCells(&self->toggleIcon, &self->toggleCells, 0);
     self->toggleIcon.SetPos(0x8000, 0);
-    UiPos_SetShown(&self->toggleIcon.pos, data_021c0e95);
+    UiPos_SetShown(&self->toggleIcon.pos, g_MenuTabState_Construct_0);
     return self;
 }
 
@@ -109,7 +109,7 @@ void _ZN11UiTouchBaseD0Ev(void);
 u32 data_02179868[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_02179880[] = {
+void *vtbl_MenuTabState[] = {
     (void *)MenuTabState_Dtor, (void *)MenuTabState_DeletingDtor, (void *)MenuTabState_Update,
     (void *)MenuTabState_Draw, (void *)State_DefaultDrawMain, (void *)MenuTabState_Load,
     (void *)MenuTabState_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,

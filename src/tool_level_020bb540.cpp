@@ -5,8 +5,8 @@
 
 extern "C" {
 
-extern const u16 data_02154624;  /* 0 (constants defined at the end of the file) */
-extern const u16 data_02154626;  /* 99 (also read by player_020fe49c.cpp) */
+extern const u16 s_Tool6Level_Set_0;  /* 0 (constants defined at the end of the file) */
+extern const u16 s_Player_OnToolUse_1;  /* 99 (also read by player_020fe49c.cpp) */
 extern GameData *g_GameData;
 
 int Tool6Level_Get();
@@ -27,11 +27,11 @@ int Tool6Level_Add(int amount) {
 void Tool6Level_Set(int value) {
     u16 v = value;
     GameData *gd = g_GameData;
-    gd->sub7420.bits0.tool6Level = Clamp<u16>(v, data_02154624, data_02154626);
+    gd->sub7420.bits0.tool6Level = Clamp<u16>(v, s_Tool6Level_Set_0, s_Player_OnToolUse_1);
 }
 
 }  // extern "C"
 
-extern "C" const u16 data_02154624 = 0;
-extern "C" const u16 data_02154626 = 99;
+extern "C" const u16 s_Tool6Level_Set_0 = 0;
+extern "C" const u16 s_Player_OnToolUse_1 = 99;
 extern "C" const u16 data_02154628 = 0xff;  /* not referenced by any code */

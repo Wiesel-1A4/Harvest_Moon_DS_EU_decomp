@@ -3,14 +3,14 @@
 
 /*
  * Random field objects from /map/dropdata.bin: per field area (6) and map, 26 {min, max} pairs
- * give how many objects of each kind (data_02154360) to scatter over the area's tiles.
+ * give how many objects of each kind (s_ScatterKinds) to scatter over the area's tiles.
  */
 
 extern "C" {
 
 extern const DropDef g_DropDefs[];
-extern const u8 data_02154360[];     /* 26 object kinds */
-extern const char data_0218a220[];   /* "/map/dropdata.bin" */
+extern const u8 s_ScatterKinds[];     /* 26 object kinds */
+extern const char s_Path_Drop_ScatterObjects_0[];   /* "/map/dropdata.bin" */
 extern const u16 g_FieldRectOffsets[];    /* per area: byte offset of its MapRect list (7 offsets) */
 void Field_FellTree(MapTile *t, int map, int x, int y, int z);
 void Field_UnshadeAround(int map, int x, int y);
@@ -201,7 +201,7 @@ void Drop_ScatterObjects(int map) {
     int area;
     u8 *buf;
     int offset;
-    FileStreamObj fs(data_0218a220);
+    FileStreamObj fs(s_Path_Drop_ScatterObjects_0);
     buf = (u8 *)_Znwm(0x34);
     offset = map * 0x34;
     for (area = 0; area < 6; area++) {
@@ -217,7 +217,7 @@ void Drop_ScatterObjects(int map) {
         Map_SeekRecord(&fs, area);
         FileObj_Seek(&fs, offset, 1);
         FileObj_Read(&fs, 0x34, buf);
-        kinds = data_02154360;
+        kinds = s_ScatterKinds;
         p = buf;
         for (i = 0; i < 0x1A; i++, kinds++, p += 2) {
             int count = Rand_Range(p[0], p[1]);

@@ -8,7 +8,7 @@
 #include "game/StorageMenu.h"
 #include "game/GameData.h"
 
-/* State per cooking tool (data_0214cb28, 6 ints). */
+/* State per cooking tool (s_CookRecipe_Update_0, 6 ints). */
 struct StateTable6 {
     int v[6];
 };
@@ -61,15 +61,15 @@ void Pal_MarkObjExtDirty(int a0);
 void Pal_ApplyObjExtBlend(BOOL mainScreen);
 void SpriteMgr_Add(void *a0, int a1, int a2, UiPos *pos, int a4);
 
-extern const StateTable6 data_0214cb28;
+extern const StateTable6 s_CookRecipe_Update_0;
 extern char vtbl_ConsObj[];
 extern char vtbl_StateMsg[];
 extern char s_EmptyString[];
-extern char data_0217f408[];
-extern char data_0217f424[];
-extern char data_0217f43c[];
-extern char data_0217f458[];
-extern char data_0217f474[];
+extern char s_Txt_CookRecipe_Update_FR[];
+extern char s_Txt_CookRecipe_Update_DE[];
+extern char s_Txt_CookRecipe_Update_IT[];
+extern char s_Txt_CookRecipe_Update_ES[];
+extern char s_Txt_CookRecipe_Update_EN[];
 extern GameData *g_GameData;
 extern u8 g_TouchFlags;
 extern u16 g_KeysPressed;
@@ -115,15 +115,15 @@ int CookRecipe_Update(CookRecipeScreen *self) {
             int shown = 1;  /* not folded: the copy of b5 is an `and #0xff` of the register */
             self->unk5C69 = shown;
             if (g_GameData->language == 2) {
-                StateMachine_PostText(self->owner, data_0217f408, 3, shown, 0);
+                StateMachine_PostText(self->owner, s_Txt_CookRecipe_Update_FR, 3, shown, 0);
             } else if (g_GameData->language == 3) {
-                StateMachine_PostText(self->owner, data_0217f424, 3, shown, 0);
+                StateMachine_PostText(self->owner, s_Txt_CookRecipe_Update_DE, 3, shown, 0);
             } else if (g_GameData->language == 4) {
-                StateMachine_PostText(self->owner, data_0217f43c, 3, shown, 0);
+                StateMachine_PostText(self->owner, s_Txt_CookRecipe_Update_IT, 3, shown, 0);
             } else if (g_GameData->language == 5) {
-                StateMachine_PostText(self->owner, data_0217f458, 3, shown, 0);
+                StateMachine_PostText(self->owner, s_Txt_CookRecipe_Update_ES, 3, shown, 0);
             } else if (g_GameData->language == 1) {
-                StateMachine_PostText(self->owner, data_0217f474, 3, shown, 0);
+                StateMachine_PostText(self->owner, s_Txt_CookRecipe_Update_EN, 3, shown, 0);
             }
         }
     } else if (self->btn5CB8.touch.state == 1) {
@@ -134,7 +134,7 @@ int CookRecipe_Update(CookRecipeScreen *self) {
         }
     } else if (self->btn5CF8.touch.state == 1 && self->nextState == self->id) {
         Cooking_SetIngredientList(NULL, 0);
-        StateTable6 states = data_0214cb28;
+        StateTable6 states = s_CookRecipe_Update_0;
         self->nextState = states.v[self->tool];
         Sound_PlaySeq(0x6d, 2);
         Fade_Start(6, 1, 0);
@@ -210,7 +210,7 @@ CookRecipeScreen *CookRecipe_DeletingDtor(CookRecipeScreen *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214cb28[] = {
+extern const u32 s_CookRecipe_Update_0[] = {
     0x00000074, 0x00000075, 0x00000076, 0x00000077, 0x00000078, 0x00000079, 0x00000000, 0x00000003,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
@@ -221,13 +221,13 @@ extern const u32 data_0214cb28[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-u32 data_0217f408[] = {
+u32 s_Txt_CookRecipe_Update_FR[] = {
     0x20736150, 0x65737361, 0x2764207a, 0x72676e69, 0x656964c2, 0x2e73746e, 0x00000000,
 };
-char data_0217f424[] = "Nicht genug Zutaten!";
-char data_0217f43c[] = "Ingredienti insufficienti.";
-char data_0217f458[] = "Ingredientes insuficientes.";
-char data_0217f474[] = "Not enough ingredients.";
+char s_Txt_CookRecipe_Update_DE[] = "Nicht genug Zutaten!";
+char s_Txt_CookRecipe_Update_IT[] = "Ingredienti insufficienti.";
+char s_Txt_CookRecipe_Update_ES[] = "Ingredientes insuficientes.";
+char s_Txt_CookRecipe_Update_EN[] = "Not enough ingredients.";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

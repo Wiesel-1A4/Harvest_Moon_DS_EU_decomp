@@ -12,7 +12,7 @@ extern const void *s_WindowFrameTemplates[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
-extern char data_021773c0[];
+extern char vtbl_TalkScreenSub[];
 void IArrayU16_DtorBody(void *self);
 void SizeBase_Dtor(void *self);
 SizeBase *SizeBase_Construct(void *self, int width, int height);
@@ -26,7 +26,7 @@ void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 // 0x02017f48
 TalkScreenState *TalkScreenSub_Construct(TalkScreenState *self, StateMachine *owner, int id, int a3, int screen) {
     TalkState_ConstructBase(self, owner, id, 1, a3);
-    self->vtable = data_021773c0;
+    self->vtable = vtbl_TalkScreenSub;
     SCREEN_CONSTRUCT(self->screen);
     self->owner->unk28 = 1;
     SubScreen_InitDisplay();
@@ -104,7 +104,7 @@ void SizeBase_DeletingDtor(void);
 u32 data_021773b8[] = {
     0x00000000, 0x00000000,
 };
-void *data_021773c0[] = {
+void *vtbl_TalkScreenSub[] = {
     (void *)TalkScreenSub_Dtor, (void *)TalkScreenSub_DeletingDtor, (void *)TalkScreenSub_Update,
     (void *)TalkScreenSub_Draw, (void *)TalkScreenSub_DrawMain, (void *)TalkScreenSub_VBlank,
     (void *)TalkScreenSub_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,

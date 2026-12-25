@@ -5,7 +5,7 @@
 extern "C" {
 
 /* Stamina change per tool 0..5 and charge level 0..6 ([tool * 7 + level]), variant flag 0/1. */
-extern const s8 data_02157c98[][2];
+extern const s8 s_Stamina_UseTool_0[][2];
 extern GameData *g_GameData;
 BOOL GameFlag_Test(int flag);
 s16 Stamina_AccessoryDelta(s16 delta);
@@ -20,7 +20,7 @@ void Stamina_UseTool(int tool, int variant, int level) {
     s16 delta = 0;
     s16 stamina = gd->stamina;
     if (tool <= 5) {
-        delta = Stamina_AccessoryDelta(data_02157c98[tool * 7 + level][variant]);
+        delta = Stamina_AccessoryDelta(s_Stamina_UseTool_0[tool * 7 + level][variant]);
     } else if (tool >= 0xc7) {
         delta = Stamina_AccessoryDelta(delta - 2);
     } else {
@@ -64,7 +64,7 @@ void Stamina_UseTool(int tool, int variant, int level) {
 }  // extern "C"
 
 /* .rodata of the TU, defined after the functions (an initialiser seen before a use is folded). */
-extern "C" const s8 data_02157c98[][2] = {
+extern "C" const s8 s_Stamina_UseTool_0[][2] = {
     {-2, -10}, {-4, -20}, {-5, -25}, {-8, -40},
     {-10, -50}, {-20, -100}, {-10, 0}, {-2, -2},
     {-2, -2}, {-2, -2}, {-2, -2}, {-2, -2},

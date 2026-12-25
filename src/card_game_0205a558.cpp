@@ -14,7 +14,7 @@ extern "C" {
 extern const void *s_WindowFrameTemplates[];
 extern char vtbl_State[];
 extern u32 g_VramFreeOffset;
-extern char data_021832b0[];
+extern char vtbl_CardScreenBase[];
 extern u8 g_TouchFlags;
 extern u16 g_KeysPressed;
 extern u16 g_TouchY;
@@ -517,7 +517,7 @@ MenuState *CardScreenBase_Construct(MenuState *self, StateMachine *owner, int id
     self->owner = owner;
     self->vtable = vtbl_FieldStateBase;
     BottomWindow_Construct(self->unkC);
-    self->vtable = data_021832b0;
+    self->vtable = vtbl_CardScreenBase;
     SCREEN_CONSTRUCT(self->screen);
     self->owner->unk28 = 1;
     SubScreen_InitDisplay();
@@ -635,7 +635,7 @@ void SizeBase_DeletingDtor(void);
 u32 data_02183298[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_021832b0[] = {
+void *vtbl_CardScreenBase[] = {
     (void *)CardScreenBase_Dtor, (void *)CardScreenBase_DeletingDtor, (void *)CardScreenBase_Update,
     (void *)CardScreenBase_DrawSub, (void *)CardScreenBase_DrawMain, (void *)CardScreenBase_VBlank,
     (void *)CardScreenBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,

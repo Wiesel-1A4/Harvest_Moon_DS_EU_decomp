@@ -20,10 +20,10 @@ extern char _ZTV11UiTouchBase[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
 extern char vtbl_FieldStateBase[];
-extern char data_02182614[];
+extern char vtbl_StationProgram[];
 extern char vtbl_ClockVar[];
-extern char data_02191dfc[];
-extern char data_02191ffc[];
+extern char s_TalkState_Construct_1[];
+extern char s_WindowMode1_Construct_0[];
 extern GameData *g_GameData;
 extern char g_SubOamBuffer[];
 void State_Dtor(void *self);
@@ -53,7 +53,7 @@ StationProgram *StationProgram_Construct(StationProgram *self, StateMachine *own
     self->owner = owner;
     self->vtable = vtbl_FieldStateBase;
     BottomWindow_Construct(self->Window());
-    self->vtable = data_02182614;
+    self->vtable = vtbl_StationProgram;
     ConsObj_Construct(&self->res1DAC);
     UI_BUTTON_CONSTRUCT(p, self->button1DB8, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
     ConsObj_Construct(&self->res1DF8);
@@ -73,7 +73,7 @@ StationProgram *StationProgram_Construct(StationProgram *self, StateMachine *own
         MIi_CpuClear32(0, p, 0x38);
         p += 32;
     }
-    MIi_CpuCopyFast(data_02191dfc, (void *)0x06200000, data_02191ffc - data_02191dfc);
+    MIi_CpuCopyFast(s_TalkState_Construct_1, (void *)0x06200000, s_WindowMode1_Construct_0 - s_TalkState_Construct_1);
     ConsBg_Load(bg, (void *)0x06210000, (void *)0x06202200, 4, 0);
     ConsObj_Load(&self->res1DAC, 0, 1, 1, 0);
     CellSprite_LoadCells(&self->button1DB8, &self->res1DAC, 4);
@@ -242,7 +242,7 @@ void *data_021825e4[] = {
     (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
     NULL, NULL, NULL,
 };
-void *data_02182614[] = {
+void *vtbl_StationProgram[] = {
     (void *)StationProgram_Dtor, (void *)StationProgram_DeletingDtor, (void *)StationProgram_Update,
     (void *)StationProgram_Draw, (void *)State_DefaultDrawMain, (void *)StationProgram_Load,
     (void *)StationProgram_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,

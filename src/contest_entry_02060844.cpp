@@ -5,9 +5,9 @@
 
 extern "C" {
 
-extern const char data_02184e08[];  /* "%d"-like product count format */
-extern const char data_02184e0c[];
-extern const char data_02184e10[];
+extern const char s_Txt_ContestEntry_BuildList_0[];  /* "%d"-like product count format */
+extern const char s_Fmt_ContestEntry_BuildList_0[];
+extern const char s_Txt_ContestEntry_BuildList_1[];
 void TextRenderer_PrintTiles(TextRenderer *text, TextWindow *win, int x, int y, const char *fmt, ...);
 void TextWindow_SetRows(TextWindow *self, int rows);
 const char *_Z14Entity_GetNamei(int entity);
@@ -83,11 +83,11 @@ struct CeAgeTexts {
 };
 
 extern "C" {
-extern CeAgeTexts data_0214d840;  /* French */
-extern CeAgeTexts data_0214d854;  /* German */
-extern CeAgeTexts data_0214d868;  /* Italian */
-extern CeAgeTexts data_0214d87c;  /* Spanish */
-extern CeAgeTexts data_0214d890;  /* English */
+extern CeAgeTexts s_ContestEntry_BuildList_0;  /* French */
+extern CeAgeTexts s_ContestEntry_BuildList_1;  /* German */
+extern CeAgeTexts s_ContestEntry_BuildList_2;  /* Italian */
+extern CeAgeTexts s_ContestEntry_BuildList_3;  /* Spanish */
+extern CeAgeTexts s_ContestEntry_BuildList_4;  /* English */
 
 /* Lists the player's animals of `kind`: icons, the three product counts, name, age class, fed mark, value bar. */
 // 0x02060abc
@@ -102,33 +102,33 @@ void ContestEntry_BuildList(ContestEntryState *self) {
             continue;
         }
         ContestEntry_SetRowIcons(self, i, row, &a);
-        TextRenderer_PrintTiles(&self->text, &self->window, 7, row + 1, data_02184e08, a.Data()->vfunc4C(0));
-        TextRenderer_PrintTiles(&self->text, &self->window, 0xd, row + 1, data_02184e08, a.Data()->vfunc4C(1));
-        TextRenderer_PrintTiles(&self->text, &self->window, 0x13, row + 1, data_02184e08, a.Data()->vfunc4C(2));
-        TextRenderer_Print(&self->text, &self->window, 7, row + 2, data_02184e0c, _Z14Entity_GetNamei(id));
-        CeAgeTexts fr = data_0214d840;
-        CeAgeTexts de = data_0214d854;
-        CeAgeTexts it = data_0214d868;
-        CeAgeTexts es = data_0214d87c;
-        CeAgeTexts en = data_0214d890;
+        TextRenderer_PrintTiles(&self->text, &self->window, 7, row + 1, s_Txt_ContestEntry_BuildList_0, a.Data()->vfunc4C(0));
+        TextRenderer_PrintTiles(&self->text, &self->window, 0xd, row + 1, s_Txt_ContestEntry_BuildList_0, a.Data()->vfunc4C(1));
+        TextRenderer_PrintTiles(&self->text, &self->window, 0x13, row + 1, s_Txt_ContestEntry_BuildList_0, a.Data()->vfunc4C(2));
+        TextRenderer_Print(&self->text, &self->window, 7, row + 2, s_Fmt_ContestEntry_BuildList_0, _Z14Entity_GetNamei(id));
+        CeAgeTexts fr = s_ContestEntry_BuildList_0;
+        CeAgeTexts de = s_ContestEntry_BuildList_1;
+        CeAgeTexts it = s_ContestEntry_BuildList_2;
+        CeAgeTexts es = s_ContestEntry_BuildList_3;
+        CeAgeTexts en = s_ContestEntry_BuildList_4;
         u8 lang = g_GameData->language;
         if (lang == 2) {
-            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, data_02184e0c, fr.v[a.Data()->vfunc10()]);
+            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, s_Fmt_ContestEntry_BuildList_0, fr.v[a.Data()->vfunc10()]);
         } else if (lang == 3) {
-            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, data_02184e0c, de.v[a.Data()->vfunc10()]);
+            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, s_Fmt_ContestEntry_BuildList_0, de.v[a.Data()->vfunc10()]);
         } else if (lang == 4) {
-            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, data_02184e0c, it.v[a.Data()->vfunc10()]);
+            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, s_Fmt_ContestEntry_BuildList_0, it.v[a.Data()->vfunc10()]);
         } else if (lang == 5) {
-            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, data_02184e0c, es.v[a.Data()->vfunc10()]);
+            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, s_Fmt_ContestEntry_BuildList_0, es.v[a.Data()->vfunc10()]);
         } else if (lang == 1) {
-            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, data_02184e0c, en.v[a.Data()->vfunc10()]);
+            TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, s_Fmt_ContestEntry_BuildList_0, en.v[a.Data()->vfunc10()]);
         }
         if (a.Data()->vfunc44()) {
             UiPos_SetVisible((UiPos *)((u8 *)&self->icons[4][i] + 4), 1);
         } else {
             UiPos_SetVisible((UiPos *)((u8 *)&self->icons[4][i] + 4), 0);
         }
-        TextRenderer_PrintTiles(&self->text, &self->window, 7, row + 4, data_02184e10, a.Data()->vfunc24() * 10 / 1000);
+        TextRenderer_PrintTiles(&self->text, &self->window, 7, row + 4, s_Txt_ContestEntry_BuildList_1, a.Data()->vfunc24() * 10 / 1000);
         row += 6;
         i++;
         self->ids[*(u8 *)&self->entryCount] = id;

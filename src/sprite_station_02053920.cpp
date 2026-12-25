@@ -13,7 +13,7 @@
 #include "game/UiScreenMsg.h"
 
 /*
- * State 0x32 (ctor SpriteStation_Construct(self, owner), vtable data_0218272c = {D1 SpriteStation_Dtor, D0
+ * State 0x32 (ctor SpriteStation_Construct(self, owner), vtable vtbl_SpriteStation = {D1 SpriteStation_Dtor, D0
  * SpriteStation_DeletingDtor, Update SpriteStation_Update, Draw SpriteStation_Draw, State_DefaultDrawMain, SpriteStation_Load,
  * SpriteStation_PostVBlank, State defaults, MenuState_OnMessage}).
  */
@@ -26,7 +26,7 @@ struct SpriteStation : MenuTabState {
     u8 closing;               /* 0x27DE */
     u8 pad27DF;
     int screen;               /* 0x27E0: button + 1 */
-    int next;                 /* 0x27E4: state of the button (data_0214d52c) */
+    int next;                 /* 0x27E4: state of the button (s_Txt_SpriteStation_Update_0) */
     HeapArray<u8> textBuf;    /* 0x27E8: TextRenderer (ctor TextRenderer_Construct) */
     u8 unk27F4[0x24];
 };
@@ -66,8 +66,8 @@ void MenuTabState_PostVBlank(MenuTabState *self, void *scene);
 void SpriteMgr_Add(void *a0, int a1, int a2, UiPos *pos, int a4);
 void __cxa_vec_cleanup(void *arr, u32 n, u32 size, void (*dtor)(void *));
 
-extern const u8 data_0214d52c[];  /* state of each button */
-extern const u8 data_0214d538[][2];  /* button positions (x, y in pixels) */
+extern const u8 s_Txt_SpriteStation_Update_0[];  /* state of each button */
+extern const u8 s_SpriteStation_Construct_0[][2];  /* button positions (x, y in pixels) */
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
@@ -77,16 +77,16 @@ extern char vtbl_StateMsg[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
 extern u32 g_VramFreeOffset;
-extern char data_021826f8[];
-extern char data_0218272c[];
-extern char data_021827fc[];
-extern char data_02182814[];
-extern char data_02182828[];
-extern char data_02182848[];
-extern char data_02182864[];
-extern char data_0218287c[];
-extern char data_02182898[];
-extern char data_0218289c[];
+extern char vtbl_StationOffAir[];
+extern char vtbl_SpriteStation[];
+extern char s_Txt_SpriteStation_Construct_FR[];
+extern char s_Txt_SpriteStation_Construct_DE[];
+extern char s_Txt_SpriteStation_Construct_IT[];
+extern char s_Txt_SpriteStation_Construct_ES[];
+extern char s_Txt_SpriteStation_Construct_EN[];
+extern char s_Txt_SpriteStation_Construct_1_EN[];
+extern char s_Txt_SpriteStation_Update_1[];
+extern char s_Txt_StationOffAir_Construct_0[];
 extern char vtbl_ClockVar[];
 extern GameData *g_GameData;
 extern char g_SpriteMgr[];
@@ -105,24 +105,24 @@ void *__cxa_vec_ctor(void *arr, u32 n, u32 size, UiButton *(*ctor)(UiButton *), 
 // 0x02053920
 SpriteStation *SpriteStation_Construct(SpriteStation *self, StateMachine *owner) {
     MenuTabState_Construct(self, owner, 0x32, 1);
-    self->vtable = data_0218272c;
+    self->vtable = vtbl_SpriteStation;
     ConsObj_Construct(&self->res2588);
     __cxa_vec_ctor(self->buttons, 9, sizeof(UiButton), SpriteStation_ConstructButton, _ZN13UiTouchButtonD1Ev);
     TextRenderer_Construct((TextRenderer *)&self->textBuf, 0);
     self->sm = owner;
-    if (!data_021c0e95) {
+    if (!g_MenuTabState_Construct_0) {
         if (g_GameData->language == 2) {
-            StateMachine_PostText(owner, data_021827fc, 0, 0, 0);
+            StateMachine_PostText(owner, s_Txt_SpriteStation_Construct_FR, 0, 0, 0);
         } else if (g_GameData->language == 3) {
-            StateMachine_PostText(owner, data_02182814, 0, 0, 0);
+            StateMachine_PostText(owner, s_Txt_SpriteStation_Construct_DE, 0, 0, 0);
         } else if (g_GameData->language == 4) {
-            StateMachine_PostText(owner, data_02182828, 0, 0, 0);
+            StateMachine_PostText(owner, s_Txt_SpriteStation_Construct_IT, 0, 0, 0);
         } else if (g_GameData->language == 5) {
-            StateMachine_PostText(owner, data_02182848, 0, 0, 0);
+            StateMachine_PostText(owner, s_Txt_SpriteStation_Construct_ES, 0, 0, 0);
         } else if (g_GameData->language == 1) {
-            StateMachine_PostText(owner, data_02182864, 0, 0, 0);
+            StateMachine_PostText(owner, s_Txt_SpriteStation_Construct_EN, 0, 0, 0);
         } else {
-            StateMachine_PostText(owner, data_0218287c, 0, 0, 0);
+            StateMachine_PostText(owner, s_Txt_SpriteStation_Construct_1_EN, 0, 0, 0);
         }
     }
     TextRenderer_SetArea1Chr((TextRenderer *)&self->textBuf, g_VramFreeOffset >> 5);
@@ -132,8 +132,8 @@ SpriteStation *SpriteStation_Construct(SpriteStation *self, StateMachine *owner)
         /* cell 2 * i (+1 when enabled); the button address as a byte offset (the ROM keeps the
            array base and an i * 0x40 induction variable apart) */
         CellSprite_LoadCells((UiDrawable *)((u8 *)self->buttons + i * 0x40), &self->res2588, i * 2 + self->enabled[i]);
-        self->buttons[i].pos.x = data_0214d538[i][0] << 8;
-        self->buttons[i].pos.y = data_0214d538[i][1] << 8;
+        self->buttons[i].pos.x = s_SpriteStation_Construct_0[i][0] << 8;
+        self->buttons[i].pos.y = s_SpriteStation_Construct_0[i][1] << 8;
         self->buttons[i].touch.x = -0x10;
         self->buttons[i].touch.y = -0xc;
         self->buttons[i].touch.w = 0x20;
@@ -188,17 +188,17 @@ int SpriteStation_Update(SpriteStation *self, GameScene *scene) {
         self->titlePending = 1;
     } else if (self->titlePending) {
         if (g_GameData->language == 2) {
-            StateMachine_PostText(self->sm, data_021827fc, 0, 0, 0);
+            StateMachine_PostText(self->sm, s_Txt_SpriteStation_Construct_FR, 0, 0, 0);
         } else if (g_GameData->language == 3) {
-            StateMachine_PostText(self->sm, data_02182814, 0, 0, 0);
+            StateMachine_PostText(self->sm, s_Txt_SpriteStation_Construct_DE, 0, 0, 0);
         } else if (g_GameData->language == 4) {
-            StateMachine_PostText(self->sm, data_02182828, 0, 0, 0);
+            StateMachine_PostText(self->sm, s_Txt_SpriteStation_Construct_IT, 0, 0, 0);
         } else if (g_GameData->language == 5) {
-            StateMachine_PostText(self->sm, data_02182848, 0, 0, 0);
+            StateMachine_PostText(self->sm, s_Txt_SpriteStation_Construct_ES, 0, 0, 0);
         } else if (g_GameData->language == 1) {
-            StateMachine_PostText(self->sm, data_02182864, 0, 0, 0);
+            StateMachine_PostText(self->sm, s_Txt_SpriteStation_Construct_EN, 0, 0, 0);
         } else {
-            StateMachine_PostText(self->sm, data_0218287c, 0, 0, 0);
+            StateMachine_PostText(self->sm, s_Txt_SpriteStation_Construct_1_EN, 0, 0, 0);
         }
         self->titlePending = 0;
     }
@@ -214,14 +214,14 @@ int SpriteStation_Update(SpriteStation *self, GameScene *scene) {
         if (self->enabled[i] && self->buttons[i].touch.state == 1) {
             Sound_PlaySeq(0x6d, 2);
             self->closing = 1;
-            self->next = data_0214d52c[i];
+            self->next = s_Txt_SpriteStation_Update_0[i];
             self->screen = i + 1;
             GameClockObj clock;
             int hour = clock->GetTime() / 1500 % 24;
             if ((hour < 6 && (i == 0 || i == 1 || i == 6)) || i == 2 || i == 3 || i == 5 || i == 8) {
                 self->next = 0x33;
             }
-            StateMachine_PostText(self->sm, data_02182898, 0, 0, 0);
+            StateMachine_PostText(self->sm, s_Txt_SpriteStation_Update_1, 0, 0, 0);
             Fade_Start(7, 1, 0);
             return 1;
         }
@@ -263,8 +263,8 @@ void SpriteStation_PostVBlank(SpriteStation *self, void *scene) {
 // 0x020544d8
 StationProgram *StationOffAir_Construct(StationProgram *self, StateMachine *owner, int screen) {
     StationProgram_Construct(self, owner, 0x33, screen, 0);
-    self->vtable = data_021826f8;
-    StateMachine_PostText(owner, data_0218289c, 2, 1, 1);
+    self->vtable = vtbl_StationOffAir;
+    StateMachine_PostText(owner, s_Txt_StationOffAir_Construct_0, 2, 1, 1);
     return self;
 }
 
@@ -321,8 +321,8 @@ void HeapArrayU8_Offset(void);
 void _ZN2vt15PureVirtualBaseD1Ev(void);
 void _ZN2vt15PureVirtualBaseD0Ev(void);
 #pragma explicit_zero_data on
-extern const char data_0214d52c[] = "456789:;<";
-extern const u32 data_0214d538[] = {
+extern const char s_Txt_SpriteStation_Update_0[] = "456789:;<";
+extern const u32 s_SpriteStation_Construct_0[] = {
     0x58905850, 0x805058d0, 0x80d08090, 0xa890a850, 0x0000a8d0, 0x00000000, 0x00000004, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
@@ -336,14 +336,14 @@ extern const u32 data_0214d538[] = {
 u32 data_021826e0[] = {
     0xffff0000, 0x00000002, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
 };
-void *data_021826f8[] = {
+void *vtbl_StationOffAir[] = {
     (void *)StationOffAir_Dtor, (void *)StationOffAir_DeletingDtor, (void *)StationProgram_Update,
     (void *)StationProgram_Draw, (void *)State_DefaultDrawMain, (void *)StationProgram_Load,
     (void *)StationProgram_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
     (void *)State_DefaultVfunc24, (void *)StationProgram_OnMessage, NULL,
     NULL,
 };
-void *data_0218272c[] = {
+void *vtbl_SpriteStation[] = {
     (void *)SpriteStation_Dtor, (void *)SpriteStation_DeletingDtor, (void *)SpriteStation_Update,
     (void *)SpriteStation_Draw, (void *)State_DefaultDrawMain, (void *)SpriteStation_Load,
     (void *)SpriteStation_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -363,14 +363,14 @@ void *data_0218272c[] = {
     (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
     NULL,
 };
-char data_021827fc[] = "TV Lutins de r\xc2" "colte";
-char data_02182814[] = "Erntewichtel-Sender";
-char data_02182828[] = "Stazione Folletto del raccolto";
-char data_02182848[] = "Cadena Duende de la Cosecha";
-char data_02182864[] = "Harvest Sprite Station";
-char data_0218287c[] = "\x83R\x83\x8d\x83{\x83" "b\x83N\x83\x8b\x83X\x83" "e\x81[\x83V\x83\x87\x83\x93";
-char data_02182898[] = "";
-char data_0218289c[] = "Pi------------------\n--------------------\n--------------------\x05";
+char s_Txt_SpriteStation_Construct_FR[] = "TV Lutins de r\xc2" "colte";
+char s_Txt_SpriteStation_Construct_DE[] = "Erntewichtel-Sender";
+char s_Txt_SpriteStation_Construct_IT[] = "Stazione Folletto del raccolto";
+char s_Txt_SpriteStation_Construct_ES[] = "Cadena Duende de la Cosecha";
+char s_Txt_SpriteStation_Construct_EN[] = "Harvest Sprite Station";
+char s_Txt_SpriteStation_Construct_1_EN[] = "\x83R\x83\x8d\x83{\x83" "b\x83N\x83\x8b\x83X\x83" "e\x81[\x83V\x83\x87\x83\x93";
+char s_Txt_SpriteStation_Update_1[] = "";
+char s_Txt_StationOffAir_Construct_0[] = "Pi------------------\n--------------------\n--------------------\x05";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

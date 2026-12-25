@@ -12,14 +12,14 @@ struct IntQuad {
 
 extern "C" {
 
-extern IntQuad data_0214b604;  /* money log entries {36, 32, 33, 34} */
-extern char data_0217d6a0[];
-extern char data_0217d6ac[];
-extern char data_0217d6b8[];
-extern char data_0217d6c4[];
-extern char data_0217d6d0[];
-extern char data_0217d6d8[];
-extern char data_0217d6e4[];
+extern IntQuad s_BalanceTotalsMenu_BuildLines_ES;  /* money log entries {36, 32, 33, 34} */
+extern char s_Txt_BalanceTotalsMenu_BuildLines_EN[];
+extern char s_Txt_BalanceTotalsMenu_BuildLines_FR[];
+extern char s_Txt_BalanceTotalsMenu_BuildLines_DE[];
+extern char s_Txt_BalanceTotalsMenu_BuildLines_IT[];
+extern char s_Txt_BalanceTotalsMenu_BuildLines_ES[];
+extern char s_Txt_BalanceTotalsMenu_BuildLines_1_EN[];
+extern char s_Txt_BalanceTotalsMenu_BuildLines_2_EN[];
 extern GameData *g_GameData;
 void BalanceTotalsMenu_BuildLines(TextListMenu *self);
 
@@ -44,53 +44,53 @@ void BalanceTotalsMenu_BuildLines(TextListMenu *self) {
         int season = s % 4;
         if (i == 0) {
             if (g_GameData->language == 1) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6a0, GameClockObj()->GetYear() + 1);
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_EN, GameClockObj()->GetYear() + 1);
             } else if (g_GameData->language == 2) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6ac, GameClockObj()->GetYear() + 1);
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_FR, GameClockObj()->GetYear() + 1);
             } else if (g_GameData->language == 3) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6b8, GameClockObj()->GetYear() + 1);
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_DE, GameClockObj()->GetYear() + 1);
             } else if (g_GameData->language == 4) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6c4, GameClockObj()->GetYear() + 1);
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_IT, GameClockObj()->GetYear() + 1);
             } else if (g_GameData->language == 5) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6d0, GameClockObj()->GetYear() + 1);
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_ES, GameClockObj()->GetYear() + 1);
             }
             y += 2;
         } else if (season == 3) {
             if (g_GameData->language == 1) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6a0, GameClockObj()->GetYear());
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_EN, GameClockObj()->GetYear());
             } else if (g_GameData->language == 2) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6ac, GameClockObj()->GetYear());
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_FR, GameClockObj()->GetYear());
             } else if (g_GameData->language == 3) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6b8, GameClockObj()->GetYear());
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_DE, GameClockObj()->GetYear());
             } else if (g_GameData->language == 4) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6c4, GameClockObj()->GetYear());
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_IT, GameClockObj()->GetYear());
             } else if (g_GameData->language == 5) {
-                TextListMenu_AddLine(self, 0, y, data_0217d6d0, GameClockObj()->GetYear());
+                TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_ES, GameClockObj()->GetYear());
             }
             y += 2;
         }
-        IntQuad entries = data_0214b604;
+        IntQuad entries = s_BalanceTotalsMenu_BuildLines_ES;
         if (g_GameData->language == 1) {
-            TextListMenu_AddLine(self, 0, y, data_0217d6d8, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
+            TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_1_EN, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
         } else if (g_GameData->language == 2) {
-            TextListMenu_AddLine(self, 0, y, data_0217d6d8, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
+            TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_1_EN, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
         } else if (g_GameData->language == 3) {
-            TextListMenu_AddLine(self, 0, y, data_0217d6d8, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
+            TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_1_EN, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
         } else if (g_GameData->language == 4) {
-            TextListMenu_AddLine(self, 0, y, data_0217d6d8, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
+            TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_1_EN, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
         } else if (g_GameData->language == 5) {
-            TextListMenu_AddLine(self, 0, y, data_0217d6d8, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
+            TextListMenu_AddLine(self, 0, y, s_Txt_BalanceTotalsMenu_BuildLines_1_EN, ListMenuBase_GetSeasonName(self, season), MoneyLog_GetIncome(entries.v[i]));
         }
         if (g_GameData->language == 1) {
-            TextListMenu_AddLine(self, 9, y + 2, data_0217d6e4, MoneyLog_GetExpense(entries.v[i]));
+            TextListMenu_AddLine(self, 9, y + 2, s_Txt_BalanceTotalsMenu_BuildLines_2_EN, MoneyLog_GetExpense(entries.v[i]));
         } else if (g_GameData->language == 2) {
-            TextListMenu_AddLine(self, 9, y + 2, data_0217d6e4, MoneyLog_GetExpense(entries.v[i]));
+            TextListMenu_AddLine(self, 9, y + 2, s_Txt_BalanceTotalsMenu_BuildLines_2_EN, MoneyLog_GetExpense(entries.v[i]));
         } else if (g_GameData->language == 3) {
-            TextListMenu_AddLine(self, 9, y + 2, data_0217d6e4, MoneyLog_GetExpense(entries.v[i]));
+            TextListMenu_AddLine(self, 9, y + 2, s_Txt_BalanceTotalsMenu_BuildLines_2_EN, MoneyLog_GetExpense(entries.v[i]));
         } else if (g_GameData->language == 4) {
-            TextListMenu_AddLine(self, 9, y + 2, data_0217d6e4, MoneyLog_GetExpense(entries.v[i]));
+            TextListMenu_AddLine(self, 9, y + 2, s_Txt_BalanceTotalsMenu_BuildLines_2_EN, MoneyLog_GetExpense(entries.v[i]));
         } else if (g_GameData->language == 5) {
-            TextListMenu_AddLine(self, 9, y + 2, data_0217d6e4, MoneyLog_GetExpense(entries.v[i]));
+            TextListMenu_AddLine(self, 9, y + 2, s_Txt_BalanceTotalsMenu_BuildLines_2_EN, MoneyLog_GetExpense(entries.v[i]));
         }
     }
     TextListMenu_DrawLines(self);
@@ -118,7 +118,7 @@ TextListMenu *BalanceTotalsMenu_DeletingDtor(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214b604[] = {
+extern const u32 s_BalanceTotalsMenu_BuildLines_ES[] = {
     0x00000024, 0x00000020, 0x00000021, 0x00000022, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -129,13 +129,13 @@ extern const u32 data_0214b604[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000,
 };
-char data_0217d6a0[] = " Year %3d";
-char data_0217d6ac[] = "Ann\xc2" "e %3d";
-char data_0217d6b8[] = "Jahr %3d";
-char data_0217d6c4[] = "Anno %3d";
-char data_0217d6d0[] = "A\xc8o %3d";
-char data_0217d6d8[] = " %s +%12d G";
-char data_0217d6e4[] = "  -%12d G";
+char s_Txt_BalanceTotalsMenu_BuildLines_EN[] = " Year %3d";
+char s_Txt_BalanceTotalsMenu_BuildLines_FR[] = "Ann\xc2" "e %3d";
+char s_Txt_BalanceTotalsMenu_BuildLines_DE[] = "Jahr %3d";
+char s_Txt_BalanceTotalsMenu_BuildLines_IT[] = "Anno %3d";
+char s_Txt_BalanceTotalsMenu_BuildLines_ES[] = "A\xc8o %3d";
+char s_Txt_BalanceTotalsMenu_BuildLines_1_EN[] = " %s +%12d G";
+char s_Txt_BalanceTotalsMenu_BuildLines_2_EN[] = "  -%12d G";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

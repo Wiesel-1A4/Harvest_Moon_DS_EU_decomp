@@ -37,7 +37,7 @@ void ConsoleSprites_Start(ConsoleSprites *self, const ConsoleSpriteDef *defs, s1
 void ConsoleSprites_Update(ConsoleSprites *self);
 }
 
-/* Game A, ScreenGame kind 0: vtable data_02188a24, ctor ConsoleScreenGameA_Construct, 0x93E0 bytes. */
+/* Game A, ScreenGame kind 0: vtable vtbl_ConsoleScreenGameA, ctor ConsoleScreenGameA_Construct, 0x93E0 bytes. */
 struct ConsoleScreenGameA {
     void *vtable;                   /* 0x0000 */
     ConsoleSprite sprites[127];     /* 0x0004 */
@@ -91,7 +91,7 @@ struct ConsoleScreenGameA {
     u8 unk93CC[0x93D8 - 0x93CC];    /* 0x93CC */
     u16 exitStep;                   /* 0x93D8: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0x93DA: returned by Update */
-    s8 waypoint;                    /* 0x93DB: index into data_021527fc (x, y pairs) */
+    s8 waypoint;                    /* 0x93DB: index into s_ConsoleScreenGameA_Draw_0 (x, y pairs) */
     u8 unk93DC[0x93E0 - 0x93DC];    /* 0x93DC */
 };
 
@@ -99,7 +99,7 @@ CG_ASSERT_OFFSET(ConsoleScreenGameA, obj15D8, 0x15D8);
 CG_ASSERT_OFFSET(ConsoleScreenGameA, spriteSet, 0x93C4);
 CG_ASSERT_OFFSET(ConsoleScreenGameA, done, 0x93DA);
 
-/* Game B, ScreenGame kind 2: vtable data_02188a00, ctor ConsoleScreenGameB_Construct, 0xD5AC bytes. */
+/* Game B, ScreenGame kind 2: vtable vtbl_ConsoleScreenGameB, ctor ConsoleScreenGameB_Construct, 0xD5AC bytes. */
 struct ConsoleScreenGameB {
     void *vtable;                   /* 0x0000 */
     ConsoleSprite spr04;            /* 0x0004 */
@@ -158,7 +158,7 @@ struct ConsoleScreenGameB {
     u8 unkD598[0xD5A4 - 0xD598];    /* 0xD598 */
     u16 exitStep;                   /* 0xD5A4: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0xD5A6: returned by Update */
-    s8 waypoint;                    /* 0xD5A7: index into data_02152808 (x, y pairs) */
+    s8 waypoint;                    /* 0xD5A7: index into s_ConsoleScreenGameB_Draw_0 (x, y pairs) */
     u8 unkD5A8;                     /* 0xD5A8 */
     u8 unkD5A9[0xD5AC - 0xD5A9];    /* 0xD5A9 */
 };
@@ -168,7 +168,7 @@ CG_ASSERT_OFFSET(ConsoleScreenGameB, chr1530, 0x1530);
 CG_ASSERT_OFFSET(ConsoleScreenGameB, sprites, 0xD530);
 CG_ASSERT_OFFSET(ConsoleScreenGameB, done, 0xD5A6);
 
-/* Game C, ScreenGame kind 1: vtable data_021889dc, ctor ConsoleScreenGameC_Construct, 0x951C bytes. */
+/* Game C, ScreenGame kind 1: vtable vtbl_ConsoleScreenGameC, ctor ConsoleScreenGameC_Construct, 0x951C bytes. */
 struct ConsoleScreenGameC {
     void *vtable;                   /* 0x0000 */
     ConsoleSprite spr04;            /* 0x0004 */
@@ -206,7 +206,7 @@ struct ConsoleScreenGameC {
     u8 unk9508[0x9514 - 0x9508];    /* 0x9508 */
     u16 exitStep;                   /* 0x9514: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0x9516: returned by Update */
-    s8 waypoint;                    /* 0x9517: index into data_02152814 (x, y pairs) */
+    s8 waypoint;                    /* 0x9517: index into s_ConsoleScreenGameC_Draw_0 (x, y pairs) */
     u8 unk9518[0x951C - 0x9518];    /* 0x9518 */
 };
 
@@ -215,7 +215,7 @@ CG_ASSERT_OFFSET(ConsoleScreenGameC, screen28FA, 0x28FA);
 CG_ASSERT_OFFSET(ConsoleScreenGameC, sprites, 0x94FC);
 CG_ASSERT_OFFSET(ConsoleScreenGameC, done, 0x9516);
 
-/* Game D, ScreenGame kind 3: vtable data_021889b8, ctor ConsoleScreenGameD_Construct, 0x71A0 bytes. */
+/* Game D, ScreenGame kind 3: vtable vtbl_ConsoleScreenGameD, ctor ConsoleScreenGameD_Construct, 0x71A0 bytes. */
 struct ConsoleScreenGameD {
     void *vtable;                   /* 0x0000 */
     ConsoleObj obj04;               /* 0x0004 */
@@ -254,12 +254,12 @@ struct ConsoleScreenGameD {
     u8 unk7104[0x7110 - 0x7104];    /* 0x7104 */
     u16 exitStep;                   /* 0x7110: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0x7112: returned by Update */
-    s8 waypoint;                    /* 0x7113: index into data_02152828 (x, y pairs) */
+    s8 waypoint;                    /* 0x7113: index into s_ConsoleScreenGameD_Draw_0 (x, y pairs) */
     u16 lifeIcons;                  /* 0x7114: 0..6, icons objs78 (ConsoleScreenGameD_UpdateLifeIcons) */
     s8 obj60HideTimer;                     /* 0x7116: frames until obj60 is hidden */
     u8 pad7117;
     u8 unk7118[0x80];               /* 0x7118 */
-    s16 unk7198;                    /* 0x7198: bonus shown with data_02188a9c */
+    s16 unk7198;                    /* 0x7198: bonus shown with s_Fmt_ConsoleScreenGameB_Draw_0 */
     s16 unk719A;                    /* 0x719A: frames to show unk7198 */
     u8 unk719C[0x71A0 - 0x719C];    /* 0x719C */
 };

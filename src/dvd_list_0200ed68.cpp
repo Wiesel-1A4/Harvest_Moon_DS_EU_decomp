@@ -12,17 +12,17 @@
 
 typedef Array<u8, 0xF00> ByteArrayF00;
 
-/* {first, end} index range (table data_021487a0: 18 categories). */
+/* {first, end} index range (table s_DvdList_CollectCategories_0: 18 categories). */
 struct U16Range {
     u16 start;
     u16 end;
 };
 
 /*
- * State 0x71 (constructor DvdList_Construct, vtable data_02175e4c = {D1 DvdList_Dtor, D0 DvdList_DeletingDtor,
+ * State 0x71 (constructor DvdList_Construct, vtable vtbl_DvdList = {D1 DvdList_Dtor, D0 DvdList_DeletingDtor,
  * DvdList_Update, DvdList_Draw, State default, DvdList_Load, DvdList_PostVBlank, State defaults,
  * FieldStateBase_OnMessage}): a list of 18 categories whose entries are unlocked by the flags
- * 0x47 + data_021487a0[category] (GameFlag_Test). Derived from the field-state base.
+ * 0x47 + s_DvdList_CollectCategories_0[category] (GameFlag_Test). Derived from the field-state base.
  * Only used fields are named.
  */
 struct DvdList {
@@ -50,7 +50,7 @@ struct DvdList {
     u16 pad2BFE;
     ConsMsgObj msg2C00;        /* 0x2C00 */
     ConsMsgObj msg2C08;        /* 0x2C08 */
-    u16 title;               /* 0x2C10: data_0214877c[category] */
+    u16 title;               /* 0x2C10: s_DvdList_CollectEntries_0[category] */
     u16 textIndex;           /* 0x2C12: string index in msg2C08 */
     u8 skipTitle;            /* 0x2C14: the message file starts with a title string */
     u8 pad2C15[3];
@@ -103,9 +103,9 @@ struct DbButton {
 
 extern "C" {
 
-extern const u16 data_0214877c[];
-extern const U16Range data_021487a0[];
-extern char data_021487e8[];
+extern const u16 s_DvdList_CollectEntries_0[];
+extern const U16Range s_DvdList_CollectCategories_0[];
+extern char s_DvdList_Update_0[];
 extern char s_WindowFrameTemplates[];
 extern char vtbl_State[];
 extern char vtbl_HeapArrayU8[];
@@ -117,13 +117,13 @@ extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
 extern char vtbl_RectObj[];
-extern char data_02175e4c[];
-extern char data_02175e80[];
-extern char data_021760e8[];
-extern char data_02176104[];
-extern char data_02176120[];
-extern char data_0217613c[];
-extern char data_02176158[];
+extern char vtbl_DvdList[];
+extern char vtbl_ArrayU8xF00[];
+extern char s_Txt_DvdList_ShowCategories_FR[];
+extern char s_Txt_DvdList_ShowCategories_DE[];
+extern char s_Txt_DvdList_ShowCategories_IT[];
+extern char s_Txt_DvdList_ShowCategories_ES[];
+extern char s_Txt_DvdList_ShowCategories_EN[];
 extern char _ZTV13UiTouchButton[];
 extern char vtbl_FieldStateBase[];
 extern u32 g_VramFreeOffset;
@@ -204,9 +204,9 @@ void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 
 /* Inlined destructor chain of state 0x71 (members, field-state base, State). */
 static inline void DvdList_DestroyInline(DvdList *self) {
-    self->msg2C08.vtable = data_02174f6c;
+    self->msg2C08.vtable = vtbl_ConsMsg;
     ConsMsg_Free(&self->msg2C08);
-    self->msg2C00.vtable = data_02174f6c;
+    self->msg2C00.vtable = vtbl_ConsMsg;
     ConsMsg_Free(&self->msg2C00);
     *(void **)&self->text2BCC.buf = vtbl_HeapArrayU8;
     if (!self->text2BCC.buf.Offset()) {
@@ -246,7 +246,7 @@ DvdList *DvdList_Construct(DvdList *self, StateMachine *owner) {
     self->owner = owner;
     self->vtable = vtbl_FieldStateBase;
     BottomWindow_Construct(self->unkC);
-    self->vtable = data_02175e4c;
+    self->vtable = vtbl_DvdList;
     ConsObj_Construct(&self->cells);
     {
         DbButton *p = (DbButton *)self->button;
@@ -274,7 +274,7 @@ DvdList *DvdList_Construct(DvdList *self, StateMachine *owner) {
     dcret::TextRenderer_Construct(&self->text2BCC, 0);
     dcret::ConsMsg_Init(&self->msg2C00);
     ConsMsg_Init(&self->msg2C08);
-    *(void **)&self->text = data_02175e80;
+    *(void **)&self->text = vtbl_ArrayU8xF00;
     SubScreen_InitDisplay();
     u32 size = ((IArray<u16> *)self->screenArr)->Size() * 2;
     MIi_CpuCopyFast(*(void **)(s_WindowFrameTemplates + 4), &((IArray<u16> *)self->screenArr)->At(0), size);
@@ -374,7 +374,7 @@ BOOL DvdList_Update(DvdList *self, FieldScene *scene) {
         break;
     case 4:
         DvdList_OpenEntry(self);
-        MapTv_Load(&FieldScene_GetMap(scene, 1)->unk1C, ((const u8 *)data_021487e8)[self->category]);
+        MapTv_Load(&FieldScene_GetMap(scene, 1)->unk1C, ((const u8 *)s_DvdList_Update_0)[self->category]);
         Fade_Start(1, 0, 0);
         self->unk3D00 = FALSE;
         self->mode++;
@@ -522,15 +522,15 @@ void DvdList_ShowCategories(DvdList *self) {
     self->text2BCC.SetStyle(g_TextStyle2);
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, data_021760e8);
+        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, s_Txt_DvdList_ShowCategories_FR);
     } else if (lang == 3) {
-        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, data_02176104);
+        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, s_Txt_DvdList_ShowCategories_DE);
     } else if (lang == 4) {
-        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, data_02176120);
+        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, s_Txt_DvdList_ShowCategories_IT);
     } else if (lang == 5) {
-        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, data_0217613c);
+        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, s_Txt_DvdList_ShowCategories_ES);
     } else if (lang == 1) {
-        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, data_02176158);
+        TextRenderer_Print(&self->text2BCC, self->screen, 5, 1, s_Txt_DvdList_ShowCategories_EN);
     }
     TextRenderer_UseArea1(&self->text2BCC);
     self->text2BCC.SetStyle(g_TextStyle);
@@ -793,8 +793,8 @@ void DvdList_AddEntry(DvdList *self, int id) {
 void DvdList_CollectCategories(DvdList *self) {
     self->count = 0;
     for (int i = 0; i < 0x12; i++) {
-        int end = data_021487a0[i].end;
-        for (int j = data_021487a0[i].start; j < end; j++) {
+        int end = s_DvdList_CollectCategories_0[i].end;
+        for (int j = s_DvdList_CollectCategories_0[i].start; j < end; j++) {
             if (GameFlag_Test(j + 0x47)) {
                 DvdList_AddEntry(self, i);
                 break;
@@ -806,10 +806,10 @@ void DvdList_CollectCategories(DvdList *self) {
 /* Lists the unlocked entries of the current category. */
 // 0x02010638
 void DvdList_CollectEntries(DvdList *self) {
-    self->title = data_0214877c[self->category];
+    self->title = s_DvdList_CollectEntries_0[self->category];
     self->count = 0;
-    int start = data_021487a0[self->category].start;
-    int n = data_021487a0[self->category].end - start;
+    int start = s_DvdList_CollectCategories_0[self->category].start;
+    int n = s_DvdList_CollectCategories_0[self->category].end - start;
     for (int i = 0; i < n; i++) {
         if (GameFlag_Test(start + i + 0x47)) {
             DvdList_AddEntry(self, i);
@@ -974,11 +974,11 @@ void Vt02174c8c_DeletingDtor(void);
 void SizeBase_VDtor(void);
 void SizeBase_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 data_0214877c[] = {
+extern const u32 s_DvdList_CollectEntries_0[] = {
     0x00340012, 0x00500044, 0x00900077, 0x00c900bf, 0x00fb00d6, 0x01480120, 0x01680154, 0x019e018d,
     0x019e019e,
 };
-extern const u16 data_021487a0[] = {
+extern const u16 s_DvdList_CollectCategories_0[] = {
     0x0000,
 };
 extern const u16 data_021487a2[] = {
@@ -986,20 +986,20 @@ extern const u16 data_021487a2[] = {
     0x00b7, 0x00b7, 0x00c4, 0x00c4, 0x00e9, 0x00e9, 0x010e, 0x010e, 0x0136, 0x0136, 0x0142, 0x0142,
     0x0156, 0x0156, 0x017b, 0x017b, 0x018c, 0x018c, 0x0204, 0x0204, 0x027c, 0x027c, 0x02f4,
 };
-extern const u32 data_021487e8[] = {
+extern const u32 s_DvdList_Update_0[] = {
     0x08030c07, 0x120f0409, 0x0e0d0202, 0x10020405, 0x00001101,
 };
 u32 data_02175e34[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_02175e4c[] = {
+void *vtbl_DvdList[] = {
     (void *)DvdList_Dtor, (void *)DvdList_DeletingDtor, (void *)DvdList_Update,
     (void *)DvdList_Draw, (void *)State_DefaultDrawMain, (void *)DvdList_Load,
     (void *)DvdList_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
     (void *)State_DefaultVfunc24, (void *)FieldStateBase_OnMessage, NULL,
     NULL,
 };
-void *data_02175e80[] = {
+void *vtbl_ArrayU8xF00[] = {
     (void *)ArrayU8xF00_Dtor, (void *)ArrayU8xF00_DeletingDtor, (void *)ArrayU8xF00_Begin,
     (void *)ArrayU8xF00_BeginConst, (void *)ArrayU8xF00_End, (void *)ArrayU8xF00_EndConst,
     (void *)ArrayU8xF00_Size, (void *)ArrayU8xF00_At, (void *)ArrayU8xF00_AtConst,
@@ -1053,11 +1053,11 @@ void *data_02175e80[] = {
     (void *)SizeBase_VDtor, (void *)SizeBase_DeletingDtor, NULL,
     NULL,
 };
-char data_021760e8[] = "Liste de DVD             ";
-char data_02176104[] = "DVD-Liste     \x81@\x81@\x81@\x81@\x81@ ";
-char data_02176120[] = "Elenco DVD \x81@\x81@\x81@\x81@\x81@\x81@\x81@";
-char data_0217613c[] = "Lista de DVD \x81@\x81@\x81@\x81@\x81@\x81@";
-char data_02176158[] = "DVD List\x81@\x81@\x81@\x81@\x81@\x81@\x81@";
+char s_Txt_DvdList_ShowCategories_FR[] = "Liste de DVD             ";
+char s_Txt_DvdList_ShowCategories_DE[] = "DVD-Liste     \x81@\x81@\x81@\x81@\x81@ ";
+char s_Txt_DvdList_ShowCategories_IT[] = "Elenco DVD \x81@\x81@\x81@\x81@\x81@\x81@\x81@";
+char s_Txt_DvdList_ShowCategories_ES[] = "Lista de DVD \x81@\x81@\x81@\x81@\x81@\x81@";
+char s_Txt_DvdList_ShowCategories_EN[] = "DVD List\x81@\x81@\x81@\x81@\x81@\x81@\x81@";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

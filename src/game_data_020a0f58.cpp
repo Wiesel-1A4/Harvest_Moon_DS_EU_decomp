@@ -40,42 +40,42 @@ struct Unk5E44 {
 
 extern "C" {
 
-extern const u8 data_02152c60;
-extern const u32 data_02152c64;
-extern const u8 data_02152c68[];
+extern const u8 s_Txt_FishRecord_Add_0;
+extern const u32 s_FishCountMax;
+extern const u8 s_FishGiantSizes[];
 extern const NewGameData s_NewGameData;
 extern const char s_BuildingSize[];
 extern const Item s_EmptyItem;
 extern char vtbl_Date[];
 extern char vtbl_BitRef[];
-extern const int data_02189b80;
-extern const int data_02189b84;
-extern const int data_02189b88;
-extern const int data_02189b8c;
-extern const int data_02189b90;
-extern const int data_02189b94;
-extern const int data_02189b98;
-extern const int data_02189b9c;
-extern GameVarDefaults data_02189be0;
-extern char data_02189bf8[];
-extern char data_02189c08[];
-extern char data_02189c38[];
-extern char data_02189c68[];
-extern char data_02189c98[];
-extern char data_02189cbc[];
-extern char data_02189ce0[];
-extern char data_02189d40[];
-extern char data_02189d70[];
-extern char data_02189da0[];
-extern char data_02189dc4[];
-extern char data_02189de8[];
-extern char data_02189e0c[];
-extern char data_02189e30[];
-extern char data_02189e60[];
-extern char data_02189e84[];
-extern char data_02189f08[];
-extern char data_02189f68[];
-extern char data_02189f98[];
+extern const int s_GameVarU32Of_C0_Max;
+extern const int s_GameVarU32Of_C0_Min;
+extern const int s_GameVarU8_Max;
+extern const int s_GameVarU8_Min;
+extern const int s_GameVarS16_Max;
+extern const int s_GameVarS16_Min;
+extern const int s_GameVarU32_Max;
+extern const int s_GameVarU32_Min;
+extern GameVarDefaults s_GameVarDefaults;
+extern char vtbl_GameData[];
+extern char vtbl_ItemArray256[];
+extern char vtbl_ItemArray30[];
+extern char vtbl_ItemArray162[];
+extern char vtbl_BitArray45[];
+extern char vtbl_BitArray7[];
+extern char vtbl_ArrayS16x44[];
+extern char vtbl_ArrayU32x4[];
+extern char vtbl_ArrayU8x48[];
+extern char vtbl_BitArray104[];
+extern char vtbl_BitArray1296[];
+extern char vtbl_BitArray3040[];
+extern char vtbl_BitArray19782[];
+extern char vtbl_ItemArray54[];
+extern char vtbl_BitArray140[];
+extern char vtbl_BitArray80[];
+extern char vtbl_BitArray23[];
+extern char vtbl_ArrayItemx256[];
+extern char vtbl_ArrayItem30[];
 extern char data_02189fc8[];
 extern char data_02189ff8[];
 extern char data_0218a008[];
@@ -214,25 +214,25 @@ template <class T> static inline void Fill(IArray<T> *a, const T &value) {
 static inline void Construct(ItemArray<54> *a) {
     ItemArray<54> *p = a;
     ArrayItemx54_Construct(p);
-    *(void **)p = data_02189e30;
+    *(void **)p = vtbl_ItemArray54;
     FillItems(p);
 }
 static inline void Construct(ItemArray<162> *a) {
     ItemArray<162> *p = a;
     ArrayItemx162_Construct(p);
-    *(void **)p = data_02189c68;
+    *(void **)p = vtbl_ItemArray162;
     FillItems(p);
 }
 static inline void Construct(ItemArray<30> *a) {
     ItemArray<30> *p = a;
     ArrayItem30_Construct(p);
-    *(void **)p = data_02189c38;
+    *(void **)p = vtbl_ItemArray30;
     FillItems(p);
 }
 static inline void Construct(ItemArray<256> *a) {
     ItemArray<256> *p = a;
     ArrayItemx256_Construct(p);
-    *(void **)p = data_02189c08;
+    *(void **)p = vtbl_ItemArray256;
     FillItems(p);
 }
 
@@ -286,17 +286,17 @@ int GameVar_Add(int id, int delta) {
 // 0x020a10c4
 int GameVar_Clamp(int id, int value) {
     if (id == 0xC0) {
-        value = Max(data_02189b84, Min(value, data_02189b80));
+        value = Max(s_GameVarU32Of_C0_Min, Min(value, s_GameVarU32Of_C0_Max));
     } else {
         switch (_Z15GameVar_GetTypei(id)) {
         case 1:
-            value = Max(data_02189b8c, Min(value, data_02189b88));
+            value = Max(s_GameVarU8_Min, Min(value, s_GameVarU8_Max));
             break;
         case 2:
-            value = Max(data_02189b94, Min(value, data_02189b90));
+            value = Max(s_GameVarS16_Min, Min(value, s_GameVarS16_Max));
             break;
         case 3:
-            value = Max(data_02189b9c, Min(value, data_02189b98));
+            value = Max(s_GameVarU32_Min, Min(value, s_GameVarU32_Max));
             break;
         }
     }
@@ -904,10 +904,10 @@ void FishRecord_Add(int id, int value, int slot) {
     flag = FishRecord_FlagIndex(id);
     if (best != -1) {
         u8 v = value;
-        rec->best[best] = Max(Min(v, data_02152c60), rec->best[best]);
+        rec->best[best] = Max(Min(v, s_Txt_FishRecord_Add_0), rec->best[best]);
     }
     if (count != -1) {
-        rec->count[count] = Min(rec->count[count] + 1, data_02152c64);
+        rec->count[count] = Min(rec->count[count] + 1, s_FishCountMax);
     }
     if (flag != -1) {
         BitRef ref;
@@ -941,7 +941,7 @@ int FishRecord_GetBestSize(int id) {
     }
     int flag = FishRecord_FlagIndex(id);
     if (flag != -1 && rec->flags.Get(flag)) {
-        return data_02152c68[flag];
+        return s_FishGiantSizes[flag];
     }
     return 0;
 }
@@ -1004,7 +1004,7 @@ int FishRecord_GetTotalCaught(void) {
 /* GameData constructor */
 GameData *GameData_Init(GameData *self) {
     GameDataBase_Init(self);
-    self->vtable = data_02189bf8;
+    self->vtable = vtbl_GameData;
 
     Construct(&self->rucksack);
     MI_CpuFill8(self->unk108, 0, 4);
@@ -1017,9 +1017,9 @@ GameData *GameData_Init(GameData *self) {
     Construct(&self->items0BB8);
 
     Unk6220 *s6220 = &self->sub6220;
-    *(void **)&s6220->bits = data_02189e0c;
+    *(void **)&s6220->bits = vtbl_BitArray19782;
     s6220->bits.Clear();
-    *(void **)&s6220->bits2 = data_02189de8;
+    *(void **)&s6220->bits2 = vtbl_BitArray3040;
     s6220->bits2.Clear();
     s6220->bestDayIncomeDate = 1;
     s6220->bestSeasonIncomeDate = 1;
@@ -1031,21 +1031,21 @@ GameData *GameData_Init(GameData *self) {
     DC_FlushRange(s6220->counters, sizeof(s6220->counters));
 
     GameVars *vars = &self->vars;
-    *(void **)&vars->flags = data_02189dc4;
+    *(void **)&vars->flags = vtbl_BitArray1296;
     vars->flags.Clear();
-    *(void **)&vars->bits = data_02189da0;
+    *(void **)&vars->bits = vtbl_BitArray104;
     vars->bits.Clear();
-    *(void **)&vars->u8s = data_02189d70;
-    *(void **)&vars->u32s = data_02189d40;
-    *(void **)&vars->s16s = data_02189ce0;
+    *(void **)&vars->u8s = vtbl_ArrayU8x48;
+    *(void **)&vars->u32s = vtbl_ArrayU32x4;
+    *(void **)&vars->s16s = vtbl_ArrayS16x44;
     vars->flags.Clear();
     vars->bits.Clear();
     {
         int n = vars->u8s.Size();
-        memset(vars->u8s.Begin(), data_02189be0.u8Default, n);
+        memset(vars->u8s.Begin(), s_GameVarDefaults.u8Default, n);
     }
-    Fill(&vars->s16s, data_02189be0.s16Default);
-    Fill(&vars->u32s, data_02189be0.u32Default);
+    Fill(&vars->s16s, s_GameVarDefaults.s16Default);
+    Fill(&vars->u32s, s_GameVarDefaults.u32Default);
 
     self->sub7420.unk0 = 0;
     self->sub7420.unk2 = 0;
@@ -1057,7 +1057,7 @@ GameData *GameData_Init(GameData *self) {
     DC_FlushRange(self->sub7420.toolExp, sizeof(self->sub7420.toolExp));
 
     GameStats *stats = &self->stats;
-    *(void **)&stats->flags = data_02189e84;
+    *(void **)&stats->flags = vtbl_BitArray80;
     stats->flags.Clear();
     stats->flags.Clear();
     MIi_CpuClear32(0, stats->counters, sizeof(stats->counters));
@@ -1066,7 +1066,7 @@ GameData *GameData_Init(GameData *self) {
     DC_FlushRange(stats->maxima, sizeof(stats->maxima));
 
     GameRecords *rec = &self->records;
-    *(void **)&rec->flags = data_02189cbc;
+    *(void **)&rec->flags = vtbl_BitArray7;
     rec->flags.Clear();
     __cxa_vec_ctor(rec->slotFlags, 3, sizeof(BitArray<45>), BitArray45_Construct, BitArray45_Dtor);
     rec->flags.Clear();
@@ -1076,14 +1076,14 @@ GameData *GameData_Init(GameData *self) {
     DC_FlushRange(rec->count, sizeof(rec->count));
 
     Unk7808 *s7808 = &self->sub7808;
-    *(void **)&s7808->bits = data_02189f08;
+    *(void **)&s7808->bits = vtbl_BitArray23;
     s7808->bits.Clear();
     s7808->unk0 = 0;
     s7808->unk4 = 0;
     s7808->bits.Clear();
 
     BitArray<140> *b7848 = &self->recipes.known;
-    *(void **)b7848 = data_02189e60;
+    *(void **)b7848 = vtbl_BitArray140;
     b7848->Clear();
 
     self->unk8E58 = -1;
@@ -1181,7 +1181,7 @@ void BitArray45_Dtor(void *self) {}
 /* BitArray<45>: constructor (out of line for __cxa_vec_ctor) */
 void *BitArray45_Construct(void *p) {
     BitArray<45> *self = (BitArray<45> *)p;
-    *(void **)self = data_02189c98;
+    *(void **)self = vtbl_BitArray45;
     self->Clear();
     return self;
 }
@@ -1405,10 +1405,10 @@ void GameData_InitNewGame(GameData *self) {
     self->vars.bits.Clear();
     {
             int n = self->vars.u8s.Size();
-            memset(self->vars.u8s.Begin(), data_02189be0.u8Default, n);
+            memset(self->vars.u8s.Begin(), s_GameVarDefaults.u8Default, n);
     }
-    Fill(&self->vars.s16s, data_02189be0.s16Default);
-    Fill(&self->vars.u32s, data_02189be0.u32Default);
+    Fill(&self->vars.s16s, s_GameVarDefaults.s16Default);
+    Fill(&self->vars.u32s, s_GameVarDefaults.u32Default);
 
     self->sub7420.unk0 = 0;
     self->sub7420.unk2 = 0;
@@ -1895,7 +1895,7 @@ template <> Item *Array<Item, 30>::Begin() { return m; }
 // 0x020a4eac
 /* Array<Item, 30>: constructor */
 void ArrayItem30_Construct(void *self) {
-    *(void **)self = data_02189f98;
+    *(void **)self = vtbl_ArrayItem30;
 }
 
 // 0x020a4ebc
@@ -1925,7 +1925,7 @@ template <> Item *Array<Item, 256>::Begin() { return m; }
 // 0x020a4f0c
 /* Array<Item, 256>: constructor */
 void ArrayItemx256_Construct(void *self) {
-    *(void **)self = data_02189f68;
+    *(void **)self = vtbl_ArrayItemx256;
 }
 
 // 0x020a4f1c
@@ -2272,13 +2272,13 @@ void ArrayItemx256_DeletingDtor(void);
 void ArrayItem30_Dtor(void);
 void ArrayItem30_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 data_02152c60[] = {
+extern const u32 s_Txt_FishRecord_Add_0[] = {
     0x000000ff,
 };
-extern const u32 data_02152c64[] = {
+extern const u32 s_FishCountMax[] = {
     0x3b9aca00,
 };
-extern const u32 data_02152c68[] = {
+extern const u32 s_FishGiantSizes[] = {
     0x78649600, 0x00329b50,
 };
 extern const u32 s_NewGameData[] = {
@@ -2287,28 +2287,28 @@ extern const u32 s_NewGameData[] = {
     0x00c00100, 0x02140194, 0x01080318, 0x00bc04d2, 0x008a0124, 0x00f603d0, 0x00be021a, 0x010e021a,
     0x00d8010a,
 };
-u32 data_02189b80[] = {
+u32 s_GameVarU32Of_C0_Max[] = {
     0x3b9aca00,
 };
-u32 data_02189b84[] = {
+u32 s_GameVarU32Of_C0_Min[] = {
     0x00000000,
 };
-u32 data_02189b88[] = {
+u32 s_GameVarU8_Max[] = {
     0x000000ff,
 };
-u32 data_02189b8c[] = {
+u32 s_GameVarU8_Min[] = {
     0x00000000,
 };
-u32 data_02189b90[] = {
+u32 s_GameVarS16_Max[] = {
     0x00007fff,
 };
-u32 data_02189b94[] = {
+u32 s_GameVarS16_Min[] = {
     0xffff8000,
 };
-u32 data_02189b98[] = {
+u32 s_GameVarU32_Max[] = {
     0x7fffffff,
 };
-void *data_02189b9c[] = {
+void *s_GameVarU32_Min[] = {
     NULL, NULL, NULL,
     (void *)Date_EmptyDtor, (void *)_ZN4DateD0Ev, (void *)_ZNK4Date7GetTimeEv,
     (void *)_ZN4Date7SetTimeEj, NULL, NULL,
@@ -2316,42 +2316,42 @@ void *data_02189b9c[] = {
     NULL, NULL, NULL,
     (void *)_ZN6BitRefD1Ev, (void *)_ZN6BitRefD0Ev,
 };
-u32 data_02189be0[] = {
+u32 s_GameVarDefaults[] = {
     0xffff0000, 0x00000033, 0x00000001, 0x00000000, 0x00000000, 0x00000000,
 };
-void *data_02189bf8[] = {
+void *vtbl_GameData[] = {
     (void *)GameData_Destroy, (void *)GameData_Delete, NULL,
     NULL,
 };
-void *data_02189c08[] = {
+void *vtbl_ItemArray256[] = {
     (void *)ItemArray256_Dtor, (void *)ItemArray256_DeletingDtor, (void *)_ZN5ArrayI4ItemLi256EE5BeginEv,
     (void *)_ZNK5ArrayI4ItemLi256EE5BeginEv, (void *)_ZN5ArrayI4ItemLi256EE3EndEv, (void *)_ZNK5ArrayI4ItemLi256EE3EndEv,
     (void *)_ZNK5ArrayI4ItemLi256EE4SizeEv, (void *)_ZN5ArrayI4ItemLi256EE2AtEi, (void *)_ZNK5ArrayI4ItemLi256EE2AtEi,
     (void *)_ZNK5ArrayI4ItemLi256EE6OffsetEv, NULL, NULL,
 };
-void *data_02189c38[] = {
+void *vtbl_ItemArray30[] = {
     (void *)ItemArray30_Dtor, (void *)ItemArray30_DeletingDtor, (void *)_ZN5ArrayI4ItemLi30EE5BeginEv,
     (void *)_ZNK5ArrayI4ItemLi30EE5BeginEv, (void *)_ZN5ArrayI4ItemLi30EE3EndEv, (void *)_ZNK5ArrayI4ItemLi30EE3EndEv,
     (void *)_ZNK5ArrayI4ItemLi30EE4SizeEv, (void *)_ZN5ArrayI4ItemLi30EE2AtEi, (void *)_ZNK5ArrayI4ItemLi30EE2AtEi,
     (void *)_ZNK5ArrayI4ItemLi30EE6OffsetEv, NULL, NULL,
 };
-void *data_02189c68[] = {
+void *vtbl_ItemArray162[] = {
     (void *)ItemArray162_Dtor, (void *)ItemArray162_DeletingDtor, (void *)_ZN5ArrayI4ItemLi162EE5BeginEv,
     (void *)_ZNK5ArrayI4ItemLi162EE5BeginEv, (void *)_ZN5ArrayI4ItemLi162EE3EndEv, (void *)_ZNK5ArrayI4ItemLi162EE3EndEv,
     (void *)_ZNK5ArrayI4ItemLi162EE4SizeEv, (void *)ItemArray162_At, (void *)_ZNK5ArrayI4ItemLi162EE2AtEi,
     (void *)_ZNK5ArrayI4ItemLi162EE6OffsetEv, NULL, NULL,
 };
-void *data_02189c98[] = {
+void *vtbl_BitArray45[] = {
     (void *)BitArray45_Dtor, (void *)BitArray45_DeletingDtor, (void *)_ZNK8BitArrayILi45EE6OffsetEv,
     (void *)_ZNK8BitArrayILi45EE5CountEv, (void *)_ZNK8BitArrayILi45EE4DataEv, (void *)_ZN8BitArrayILi45EE4DataEv,
     (void *)_ZNK8BitArrayILi45EE9WordCountEv, NULL, NULL,
 };
-void *data_02189cbc[] = {
+void *vtbl_BitArray7[] = {
     (void *)BitArray7_Dtor, (void *)BitArray7_DeletingDtor, (void *)_ZNK8BitArrayILi7EE6OffsetEv,
     (void *)_ZNK8BitArrayILi7EE5CountEv, (void *)_ZNK8BitArrayILi7EE4DataEv, (void *)_ZN8BitArrayILi7EE4DataEv,
     (void *)_ZNK8BitArrayILi7EE9WordCountEv, NULL, NULL,
 };
-void *data_02189ce0[] = {
+void *vtbl_ArrayS16x44[] = {
     (void *)ArrayS16x44_Dtor, (void *)ArrayS16x44_DeletingDtor, (void *)_ZN5ArrayIsLi44EE5BeginEv,
     (void *)_ZNK5ArrayIsLi44EE5BeginEv, (void *)_ZN5ArrayIsLi44EE3EndEv, (void *)_ZNK5ArrayIsLi44EE3EndEv,
     (void *)_ZNK5ArrayIsLi44EE4SizeEv, (void *)_ZN5ArrayIsLi44EE2AtEi, (void *)_ZNK5ArrayIsLi44EE2AtEi,
@@ -2361,50 +2361,50 @@ void *data_02189ce0[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-void *data_02189d40[] = {
+void *vtbl_ArrayU32x4[] = {
     (void *)ArrayU32x4_Dtor, (void *)ArrayU32x4_DeletingDtor, (void *)_ZN5ArrayIjLi4EE5BeginEv,
     (void *)_ZNK5ArrayIjLi4EE5BeginEv, (void *)_ZN5ArrayIjLi4EE3EndEv, (void *)_ZNK5ArrayIjLi4EE3EndEv,
     (void *)_ZNK5ArrayIjLi4EE4SizeEv, (void *)_ZN5ArrayIjLi4EE2AtEi, (void *)_ZNK5ArrayIjLi4EE2AtEi,
     (void *)_ZNK5ArrayIjLi4EE6OffsetEv, NULL, NULL,
 };
-void *data_02189d70[] = {
+void *vtbl_ArrayU8x48[] = {
     (void *)ArrayU8x48_Dtor, (void *)ArrayU8x48_DeletingDtor, (void *)_ZN5ArrayIhLi48EE5BeginEv,
     (void *)_ZNK5ArrayIhLi48EE5BeginEv, (void *)_ZN5ArrayIhLi48EE3EndEv, (void *)_ZNK5ArrayIhLi48EE3EndEv,
     (void *)_ZNK5ArrayIhLi48EE4SizeEv, (void *)_ZN5ArrayIhLi48EE2AtEi, (void *)_ZNK5ArrayIhLi48EE2AtEi,
     (void *)_ZNK5ArrayIhLi48EE6OffsetEv, NULL, NULL,
 };
-void *data_02189da0[] = {
+void *vtbl_BitArray104[] = {
     (void *)BitArray104_Dtor, (void *)BitArray104_DeletingDtor, (void *)_ZNK8BitArrayILi104EE6OffsetEv,
     (void *)_ZNK8BitArrayILi104EE5CountEv, (void *)_ZNK8BitArrayILi104EE4DataEv, (void *)_ZN8BitArrayILi104EE4DataEv,
     (void *)_ZNK8BitArrayILi104EE9WordCountEv, NULL, NULL,
 };
-void *data_02189dc4[] = {
+void *vtbl_BitArray1296[] = {
     (void *)BitArray1296_Dtor, (void *)BitArray1296_DeletingDtor, (void *)_ZNK8BitArrayILi1296EE6OffsetEv,
     (void *)_ZNK8BitArrayILi1296EE5CountEv, (void *)_ZNK8BitArrayILi1296EE4DataEv, (void *)_ZN8BitArrayILi1296EE4DataEv,
     (void *)_ZNK8BitArrayILi1296EE9WordCountEv, NULL, NULL,
 };
-void *data_02189de8[] = {
+void *vtbl_BitArray3040[] = {
     (void *)BitArray3040_Dtor, (void *)BitArray3040_DeletingDtor, (void *)_ZNK8BitArrayILi3040EE6OffsetEv,
     (void *)_ZNK8BitArrayILi3040EE5CountEv, (void *)_ZNK8BitArrayILi3040EE4DataEv, (void *)_ZN8BitArrayILi3040EE4DataEv,
     (void *)_ZNK8BitArrayILi3040EE9WordCountEv, NULL, NULL,
 };
-void *data_02189e0c[] = {
+void *vtbl_BitArray19782[] = {
     (void *)BitArray19782_Dtor, (void *)BitArray19782_DeletingDtor, (void *)_ZNK8BitArrayILi19782EE6OffsetEv,
     (void *)_ZNK8BitArrayILi19782EE5CountEv, (void *)_ZNK8BitArrayILi19782EE4DataEv, (void *)_ZN8BitArrayILi19782EE4DataEv,
     (void *)_ZNK8BitArrayILi19782EE9WordCountEv, NULL, NULL,
 };
-void *data_02189e30[] = {
+void *vtbl_ItemArray54[] = {
     (void *)ItemArray54_Dtor, (void *)ItemArray54_DeletingDtor, (void *)_ZN5ArrayI4ItemLi54EE5BeginEv,
     (void *)_ZNK5ArrayI4ItemLi54EE5BeginEv, (void *)_ZN5ArrayI4ItemLi54EE3EndEv, (void *)_ZNK5ArrayI4ItemLi54EE3EndEv,
     (void *)_ZNK5ArrayI4ItemLi54EE4SizeEv, (void *)ItemArray54_At, (void *)_ZNK5ArrayI4ItemLi54EE2AtEi,
     (void *)_ZNK5ArrayI4ItemLi54EE6OffsetEv, NULL, NULL,
 };
-void *data_02189e60[] = {
+void *vtbl_BitArray140[] = {
     (void *)BitArray140_Dtor, (void *)BitArray140_DeletingDtor, (void *)_ZNK8BitArrayILi140EE6OffsetEv,
     (void *)_ZNK8BitArrayILi140EE5CountEv, (void *)_ZNK8BitArrayILi140EE4DataEv, (void *)_ZN8BitArrayILi140EE4DataEv,
     (void *)_ZNK8BitArrayILi140EE9WordCountEv, NULL, NULL,
 };
-void *data_02189e84[] = {
+void *vtbl_BitArray80[] = {
     (void *)BitArray80_Dtor, (void *)BitArray80_DeletingDtor, (void *)_ZNK8BitArrayILi80EE6OffsetEv,
     (void *)_ZNK8BitArrayILi80EE5CountEv, (void *)_ZNK8BitArrayILi80EE4DataEv, (void *)_ZN8BitArrayILi80EE4DataEv,
     (void *)_ZNK8BitArrayILi80EE9WordCountEv, NULL, NULL,
@@ -2417,7 +2417,7 @@ void *data_02189e84[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-void *data_02189f08[] = {
+void *vtbl_BitArray23[] = {
     (void *)BitArray23_Dtor, (void *)BitArray23_DeletingDtor, (void *)_ZNK8BitArrayILi23EE6OffsetEv,
     (void *)_ZNK8BitArrayILi23EE5CountEv, (void *)_ZNK8BitArrayILi23EE4DataEv, (void *)_ZN8BitArrayILi23EE4DataEv,
     (void *)_ZNK8BitArrayILi23EE9WordCountEv, NULL, NULL,
@@ -2427,13 +2427,13 @@ void *data_02189f08[] = {
     (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
     NULL, NULL, NULL,
 };
-void *data_02189f68[] = {
+void *vtbl_ArrayItemx256[] = {
     (void *)ArrayItemx256_Dtor, (void *)ArrayItemx256_DeletingDtor, (void *)_ZN5ArrayI4ItemLi256EE5BeginEv,
     (void *)_ZNK5ArrayI4ItemLi256EE5BeginEv, (void *)_ZN5ArrayI4ItemLi256EE3EndEv, (void *)_ZNK5ArrayI4ItemLi256EE3EndEv,
     (void *)_ZNK5ArrayI4ItemLi256EE4SizeEv, (void *)_ZN5ArrayI4ItemLi256EE2AtEi, (void *)_ZNK5ArrayI4ItemLi256EE2AtEi,
     (void *)_ZNK5ArrayI4ItemLi256EE6OffsetEv, NULL, NULL,
 };
-void *data_02189f98[] = {
+void *vtbl_ArrayItem30[] = {
     (void *)ArrayItem30_Dtor, (void *)ArrayItem30_DeletingDtor, (void *)_ZN5ArrayI4ItemLi30EE5BeginEv,
     (void *)_ZNK5ArrayI4ItemLi30EE5BeginEv, (void *)_ZN5ArrayI4ItemLi30EE3EndEv, (void *)_ZNK5ArrayI4ItemLi30EE3EndEv,
     (void *)_ZNK5ArrayI4ItemLi30EE4SizeEv, (void *)_ZN5ArrayI4ItemLi30EE2AtEi, (void *)_ZNK5ArrayI4ItemLi30EE2AtEi,

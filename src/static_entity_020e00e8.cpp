@@ -9,19 +9,19 @@
 
 extern "C" {
 
-extern const u16 data_0215559c;
-extern const s8 data_021555b8[];
-extern char data_0218b310[];
+extern const u16 s_SpriteWork_WorkerRescue_0;
+extern const s8 s_StaticEntity_Update_0[];
+extern char vtbl_StaticEntity[];
 extern GameData *g_GameData;
-extern u32 data_022b9e6c;
-extern char data_022b9e70[];
-extern char data_022b9e7c[];
-extern char data_022b9e88[];
-extern char data_022b9e94[];
-extern char data_022b9ea0[];
-extern char data_022b9eac[];
-extern char data_022b9eb8[];
-extern char data_022b9ec4[];
+extern u32 g_StaticEntityList_Init_0;
+extern char s_DtorNode_StaticEntities_0[];
+extern char s_DtorNode_StaticEntities_1[];
+extern char s_DtorNode_StaticEntities_2[];
+extern char s_DtorNode_StaticEntities_3[];
+extern char s_DtorNode_StaticEntities_4[];
+extern char s_DtorNode_StaticEntities_5[];
+extern char s_DtorNode_StaticEntities_6[];
+extern char s_DtorNode_StaticEntities_7[];
 extern Entity0218b310 g_StaticEntities[8];
 
 void _ZdlPv(void *p);
@@ -64,25 +64,25 @@ void StaticEntityList_Reset(StaticEntityList *self) {
 
 // 0x020e0120
 void StaticEntityList_Init(StaticEntityList *self) {
-    /* function-local static Entity0218b310 objects[8] = {0xA7, ..., 0xAE} (guard data_022b9e6c) */
-    if (!(data_022b9e6c & 1)) {
+    /* function-local static Entity0218b310 objects[8] = {0xA7, ..., 0xAE} (guard g_StaticEntityList_Init_0) */
+    if (!(g_StaticEntityList_Init_0 & 1)) {
         StaticEntity_Init(&g_StaticEntities[0], 0xa7);
-        __register_global_object(&g_StaticEntities[0], (void *)StaticEntity_Dtor, data_022b9e70);
+        __register_global_object(&g_StaticEntities[0], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_0);
         StaticEntity_Init(&g_StaticEntities[1], 0xa8);
-        __register_global_object(&g_StaticEntities[1], (void *)StaticEntity_Dtor, data_022b9e7c);
+        __register_global_object(&g_StaticEntities[1], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_1);
         StaticEntity_Init(&g_StaticEntities[2], 0xa9);
-        __register_global_object(&g_StaticEntities[2], (void *)StaticEntity_Dtor, data_022b9e88);
+        __register_global_object(&g_StaticEntities[2], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_2);
         StaticEntity_Init(&g_StaticEntities[3], 0xaa);
-        __register_global_object(&g_StaticEntities[3], (void *)StaticEntity_Dtor, data_022b9e94);
+        __register_global_object(&g_StaticEntities[3], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_3);
         StaticEntity_Init(&g_StaticEntities[4], 0xab);
-        __register_global_object(&g_StaticEntities[4], (void *)StaticEntity_Dtor, data_022b9ea0);
+        __register_global_object(&g_StaticEntities[4], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_4);
         StaticEntity_Init(&g_StaticEntities[5], 0xac);
-        __register_global_object(&g_StaticEntities[5], (void *)StaticEntity_Dtor, data_022b9eac);
+        __register_global_object(&g_StaticEntities[5], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_5);
         StaticEntity_Init(&g_StaticEntities[6], 0xad);
-        __register_global_object(&g_StaticEntities[6], (void *)StaticEntity_Dtor, data_022b9eb8);
+        __register_global_object(&g_StaticEntities[6], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_6);
         StaticEntity_Init(&g_StaticEntities[7], 0xae);
-        __register_global_object(&g_StaticEntities[7], (void *)StaticEntity_Dtor, data_022b9ec4);
-        data_022b9e6c |= 1;
+        __register_global_object(&g_StaticEntities[7], (void *)StaticEntity_Dtor, s_DtorNode_StaticEntities_7);
+        g_StaticEntityList_Init_0 |= 1;
     }
     for (u16 i = 0; i < 8; i++) {
         if ((self->sprites[i] = &g_StaticEntities[i]) == NULL) {
@@ -216,7 +216,7 @@ Entity0218b310 *StaticEntity_Init(Entity0218b310 *self, int kind) {
     int dir;
     int map;
     Entity_Init(self, kind);
-    *(void **)self = data_0218b310;
+    *(void **)self = vtbl_StaticEntity;
     self->kind = kind;
     self->rec = (StatusRecB *)&g_GameData->staticEntityRecs[(kind - 0xa7) * 4];
     switch (self->kind) {
@@ -234,7 +234,7 @@ Entity0218b310 *StaticEntity_Init(Entity0218b310 *self, int kind) {
     Entity_SetAnimSetDir(self, 0, dir);
     self->unk1D = self->kind == 0xae ? 0 : 2;
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
     int timer = 0;
     self->unk48 = timer;
     if (self->kind == 0xae) {
@@ -278,7 +278,7 @@ void StaticEntity_ResetPos(Entity0218b310 *self) {
     Entity_SetAnimSetDir(self, 0, dir);
     self->unk1D = self->kind == 0xae ? 0 : 2;
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, data_0215559c & 0xff);
+    Entity_SetPosFlags(self, s_SpriteWork_WorkerRescue_0 & 0xff);
 }
 
 // 0x020e08d4
@@ -404,7 +404,7 @@ void StaticEntity_Update(Entity0218b310 *self, void *scene) {
         } else {
             self->timer = Rand_UpTo(0x78) + 0x3c;
             self->unk48 = 0;
-            Entity_SetAnimSet(self, data_021555b8[Rand_UpTo(3)]);
+            Entity_SetAnimSet(self, s_StaticEntity_Update_0[Rand_UpTo(3)]);
         }
     }
     self->timer--;
@@ -434,7 +434,7 @@ void StaticEntity_Draw(void);
 void Entity_NopShowIcon(void);
 void Entity_HideIcon(void);
 #pragma explicit_zero_data on
-extern const u32 data_021555b8[] = {
+extern const u32 s_StaticEntity_Update_0[] = {
     0x03020100, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
@@ -448,20 +448,20 @@ u32 data_0218b2e8[] = {
     0xffff0000, 0x00000002, 0x00000004, 0x00000053, 0x00000000, 0x000000a6, 0x00000053, 0x000000ae,
     0x00000000, 0x00000000,
 };
-void *data_0218b310[] = {
+void *vtbl_StaticEntity[] = {
     (void *)StaticEntity_Dtor, (void *)StaticEntity_Delete, (void *)StaticEntity_Update,
     (void *)StaticEntity_Animate, (void *)StaticEntity_Draw, (void *)Entity_NopShowIcon,
     (void *)Entity_HideIcon,
 };
-u32 data_022b9e6c[1];
-u32 data_022b9e70[3];
-u32 data_022b9e7c[3];
-u32 data_022b9e88[3];
-u32 data_022b9e94[3];
-u32 data_022b9ea0[3];
-u32 data_022b9eac[3];
-u32 data_022b9eb8[3];
-u32 data_022b9ec4[3];
+u32 g_StaticEntityList_Init_0[1];
+u32 s_DtorNode_StaticEntities_0[3];
+u32 s_DtorNode_StaticEntities_1[3];
+u32 s_DtorNode_StaticEntities_2[3];
+u32 s_DtorNode_StaticEntities_3[3];
+u32 s_DtorNode_StaticEntities_4[3];
+u32 s_DtorNode_StaticEntities_5[3];
+u32 s_DtorNode_StaticEntities_6[3];
+u32 s_DtorNode_StaticEntities_7[3];
 u32 g_StaticEntities[19];
 u32 data_022b9f1c[19];
 u32 data_022b9f68[19];

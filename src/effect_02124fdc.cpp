@@ -37,7 +37,7 @@ extern const SpriteIconPos s_ItemIconPos[];
 extern char data_021585f9[];
 extern const u16 *const s_ObjPalettePresets[];  /* OBJ palettes */
 extern char data_02158972[];
-extern char data_02174a7c[];
+extern char vtbl_ClosingFile[];
 extern const char s_PathEffectBin[];  /* "/effect/effect.bin" */
 extern const char s_PathCharacterBin[];  /* "/chara/character.bin" */
 extern const char s_PathAnimalBin[];  /* "/chara/animal.bin" */
@@ -45,12 +45,12 @@ extern const char s_PathEnemyBin[];  /* "/chara/enemy.bin" */
 extern const char s_PathItemBin[];  /* "/item/item.bin" */
 extern const char s_PathBreakBin[];  /* "/item/break.bin" */
 extern const char s_PathExtraCharBin[];  /* "/chara/extrachar.bin" */
-extern u8 data_022bc94c[];  /* 0x200-byte character buffer */
+extern u8 g_ItemIcon_LoadSmall_0[];  /* 0x200-byte character buffer */
 extern SpriteGfxFiles g_SpriteGfxFiles;
 extern char data_022bcb54[];
 extern char data_022bcb5c[];
-extern char data_022bcb64[];
-extern char data_022bcb6c[];
+extern char g_PictureIcon_LoadAnimal_0[];
+extern char g_PictureIcon_LoadEnemy_0[];
 extern char data_022bcb74[];
 extern SpriteGfxCache g_SpriteGfxCache;
 extern char g_ObjCharSlotsMain[];
@@ -547,9 +547,9 @@ void ItemIcon_LoadSmall(int id, int variant, int tile, int slot, u8 mainScreen) 
     u8 palette[0x20];
     u8 *dst = mainScreen ? (u8 *)0x6400000 : (u8 *)0x6600000;
     dst += tile << 7;
-    ItemIcon_Read(id, variant, data_022bc94c, palette);
+    ItemIcon_Read(id, variant, g_ItemIcon_LoadSmall_0, palette);
     Pal_LoadObjBlended(palette, slot << 5, 0x20, mainScreen);
-    DmaQueue_Add(data_022bc94c, dst, 0x80);
+    DmaQueue_Add(g_ItemIcon_LoadSmall_0, dst, 0x80);
 }
 
 // 0x02125d88
@@ -557,9 +557,9 @@ void ItemIcon_LoadLarge(int id, int variant, int tile, int slot, u8 mainScreen) 
     u8 palette[0x20];
     u8 *dst = mainScreen ? (u8 *)0x6400000 : (u8 *)0x6600000;
     dst += tile << 7;
-    ItemIcon_Read(id, variant, data_022bc94c, palette);
+    ItemIcon_Read(id, variant, g_ItemIcon_LoadSmall_0, palette);
     Pal_LoadObjBlended(palette, slot << 5, 0x20, mainScreen);
-    DmaQueue_Add(data_022bc94c, dst, 0x200);
+    DmaQueue_Add(g_ItemIcon_LoadSmall_0, dst, 0x200);
 }
 
 // 0x02125de4

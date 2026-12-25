@@ -10,7 +10,7 @@ struct MsgWords {
 
 extern "C" {
 
-extern void *data_021825a8[];  /* defined at the end of the file */
+extern void *s_ScriptedProgram_Construct_1[];  /* defined at the end of the file */
 void StateMachine_RestoreFieldDisplay(StateMachine *self);
 void *ConsoleScreenGameA_Construct(void *self);
 void *ConsoleScreenGameB_Construct(void *self);
@@ -22,7 +22,7 @@ int StationProgram_OnMessage(StationProgram *self, StateMsg *msg);
 
 // 0x02052eb0
 ScriptedProgram *ScriptedProgram_Dtor(ScriptedProgram *self) {
-    self->vtable = data_021825a8;
+    self->vtable = s_ScriptedProgram_Construct_1;
     if (self->game != NULL) {
         delete self->game;
     }
@@ -33,7 +33,7 @@ ScriptedProgram *ScriptedProgram_Dtor(ScriptedProgram *self) {
 
 // 0x02052f0c
 ScriptedProgram *ScriptedProgram_DeletingDtor(ScriptedProgram *self) {
-    self->vtable = data_021825a8;
+    self->vtable = s_ScriptedProgram_Construct_1;
     if (self->game != NULL) {
         delete self->game;
     }
@@ -182,7 +182,7 @@ extern "C" void ConsObj_DeletingDtor(void);
 #pragma explicit_zero_data on
 static void *s_unk021825a0[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_021825a8[] = {
+extern "C" void *s_ScriptedProgram_Construct_1[] = {
     (void *)vtfn::ScriptedProgram_Dtor, (void *)vtfn::ScriptedProgram_DeletingDtor, (void *)vtfn::ScriptedProgram_Update,
     (void *)vtfn::ScriptedProgram_Draw, (void *)vtfn::ScriptedProgram_DrawMain, (void *)vtfn::ScriptedProgram_Load,
     (void *)vtfn::ScriptedProgram_PostVBlank, (void *)vtfn::StationProgram_OnNewDay, (void *)vtfn::State_DefaultVfunc20,

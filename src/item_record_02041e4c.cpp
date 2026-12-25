@@ -8,15 +8,15 @@ bool Shipment_IsRecorded(int category, int item, int base);
 
 extern "C" {
 
-extern const int data_0214c710[];
+extern const int s_ItemRecordMenu_IsListed_0[];
 extern TextStyle g_TextStyle;
-extern const char *const data_0217eb70[];
-extern char data_0217ebd4[];
-extern char data_0217ebd8[];
-extern char data_0217ebdc[];
-extern char data_0217ebe4[];
-extern char data_0217ebf4[];
-extern char data_0217ec10[];
+extern const char *const s_ItemRecordMenu_DrawRows_0[];
+extern char s_Txt_ItemRecordMenu_DrawTitle_FR[];
+extern char s_Txt_ItemRecordMenu_DrawTitle_DE[];
+extern char s_Txt_ItemRecordMenu_DrawTitle_IT[];
+extern char s_Txt_ItemRecordMenu_DrawTitle_ES[];
+extern char s_Txt_ItemRecordMenu_DrawRows_0[];
+extern char s_Fmt_ItemRecordMenu_DrawRows_0[];
 extern GameData *g_GameData;
 void TextWindow_InitFrame(TextWindow *win, int a);
 void ItemRecordMenu_DrawRows(ItemRecordMenu *self);
@@ -66,15 +66,15 @@ void ItemRecordMenu_DrawTitle(ItemRecordMenu *self) {
     ListMenuBase_AddGraphicIcon(self, 0x38, 0x12, &self->icons[self->iconCount++], self->item, 0, 0);
     self->icons[self->itemIcon].pos.unkC = 1;
     if (g_GameData->language == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 8, 1, data_0217ebd4);
+        TextRenderer_Print(&self->text, &self->screen, 8, 1, s_Txt_ItemRecordMenu_DrawTitle_FR);
     } else if (g_GameData->language == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 8, 1, data_0217ebd8);
+        TextRenderer_Print(&self->text, &self->screen, 8, 1, s_Txt_ItemRecordMenu_DrawTitle_DE);
     } else if (g_GameData->language == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 8, 1, data_0217ebdc);
+        TextRenderer_Print(&self->text, &self->screen, 8, 1, s_Txt_ItemRecordMenu_DrawTitle_IT);
     } else if (g_GameData->language == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 8, 1, data_0217ebe4);
+        TextRenderer_Print(&self->text, &self->screen, 8, 1, s_Txt_ItemRecordMenu_DrawTitle_ES);
     } else if (g_GameData->language == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 8, 1, data_0217ebd8);
+        TextRenderer_Print(&self->text, &self->screen, 8, 1, s_Txt_ItemRecordMenu_DrawTitle_DE);
     }
     self->text.SetStyle(g_TextStyle);
 }
@@ -84,7 +84,7 @@ void ItemRecordMenu_Refresh(ItemRecordMenu *self) {
     ItemRecordMenu_DrawRows(self);
 }
 
-/* The 100 rows "Lv  n" with the four marks (data_0217eb70[0..2]) of the item. */
+/* The 100 rows "Lv  n" with the four marks (s_ItemRecordMenu_DrawRows_0[0..2]) of the item. */
 // 0x020421a4
 void ItemRecordMenu_DrawRows(ItemRecordMenu *self) {
     int y = 0;
@@ -132,9 +132,9 @@ void ItemRecordMenu_DrawRows(ItemRecordMenu *self) {
         } else {
             marks[3] = total == done ? 1 : 0;
         }
-        sprintf(buf, data_0217ebf4, lv + 1, data_0217eb70[marks[0]], data_0217eb70[marks[1]],
-                data_0217eb70[marks[2]], data_0217eb70[marks[3]]);
-        TextListMenu_AddLine(self, 0, y, data_0217ec10, buf);
+        sprintf(buf, s_Txt_ItemRecordMenu_DrawRows_0, lv + 1, s_ItemRecordMenu_DrawRows_0[marks[0]], s_ItemRecordMenu_DrawRows_0[marks[1]],
+                s_ItemRecordMenu_DrawRows_0[marks[2]], s_ItemRecordMenu_DrawRows_0[marks[3]]);
+        TextListMenu_AddLine(self, 0, y, s_Fmt_ItemRecordMenu_DrawRows_0, buf);
     }
     TextListMenu_DrawLines(self);
 }
@@ -163,7 +163,7 @@ int ItemRecordMenu_GetAltForm(ItemRecordMenu *self, int item) {
 // 0x02042418
 BOOL ItemRecordMenu_IsListed(ItemRecordMenu *self, int item) {
     for (u32 i = 0; i < 0x83; i++) {
-        if (item == data_0214c710[i]) {
+        if (item == s_ItemRecordMenu_IsListed_0[i]) {
             return TRUE;
         }
     }
@@ -205,7 +205,7 @@ ItemRecordMenu *ItemRecordMenu_DeletingDtor(ItemRecordMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214c710[] = {
+extern const u32 s_ItemRecordMenu_IsListed_0[] = {
     0x000000a1, 0x000000ac, 0x000000af, 0x00000072, 0x000000ae, 0x00000073, 0x0000007d, 0x0000009b,
     0x000000b2, 0x000000b0, 0x000000b1, 0x00000070, 0x0000005e, 0x00000060, 0x00000074, 0x0000009c,
     0x00000091, 0x00000092, 0x0000008e, 0x00000067, 0x000000bb, 0x00000097, 0x000000bc, 0x00000149,
@@ -231,23 +231,23 @@ extern const u32 data_0214c710[] = {
     0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-char data_0217ebd4[] = "N.";
-char data_0217ebd8[] = "Lv ";
-char data_0217ebdc[] = "Liv ";
-char data_0217ebe4[] = "Nv ";
-u32 data_0217ebe8[] = {
+char s_Txt_ItemRecordMenu_DrawTitle_FR[] = "N.";
+char s_Txt_ItemRecordMenu_DrawTitle_DE[] = "Lv ";
+char s_Txt_ItemRecordMenu_DrawTitle_IT[] = "Liv ";
+char s_Txt_ItemRecordMenu_DrawTitle_ES[] = "Nv ";
+u32 s_Txt_ItemRecordMenu_Draw_0[] = {
     0x00004081,
 };
-u32 data_0217ebec[] = {
+u32 s_Txt_ItemRecordMenu_Draw_1[] = {
     0x00009b81,
 };
-u32 data_0217ebf0[] = {
+u32 s_Txt_ItemRecordMenu_Draw_2[] = {
     0x00007e81,
 };
-u32 data_0217ebf4[] = {
+u32 s_Txt_ItemRecordMenu_DrawRows_0[] = {
     0x2020764c, 0x23643325, 0x25204081, 0x25408173, 0x25408173, 0x25408173, 0x00000073,
 };
-char data_0217ec10[] = "%s";
+char s_Fmt_ItemRecordMenu_DrawRows_0[] = "%s";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

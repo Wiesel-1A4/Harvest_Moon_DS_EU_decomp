@@ -16,7 +16,7 @@ struct Unk61E8 {
 };
 
 /*
- * Entity 0xAF (0x80 bytes, constructor Prowler_Init, vtable data_0218c670 = {D1 Prowler_Dtor,
+ * Entity 0xAF (0x80 bytes, constructor Prowler_Init, vtable vtbl_Prowler = {D1 Prowler_Dtor,
  * D0 Prowler_DeletingDtor, Update Prowler_Update, Prowler_Animate, Draw Prowler_Draw, MovingEntity_ShowIcon,
  * MovingEntity_HideIcon}): a creature that appears at 20:00 on the map of the player, walks around, can
  * be hit (hp) and flees. Only the fields used by the decompiled functions are named.

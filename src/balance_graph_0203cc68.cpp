@@ -20,12 +20,12 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217d3d0[];  /* defined at the end of the file */
+extern void *s_BalanceGraphMenu_Construct_0[];  /* defined at the end of the file */
 
 // 0x0203cc68
 BalanceGraphMenu *BalanceGraphMenu_Construct(BalanceGraphMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, FALSE);
-    self->vtable = data_0217d3d0;
+    self->vtable = s_BalanceGraphMenu_Construct_0;
     self->scale = !MoneyLog_HasEntryOver100000() ? 10000 : 100000;
     return self;
 }
@@ -56,7 +56,7 @@ extern "C" void _ZN2vt15PureVirtualBaseD0Ev(void);
 #pragma explicit_zero_data on
 static void *s_unk0217d3c8[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217d3d0[] = {
+extern "C" void *s_BalanceGraphMenu_Construct_0[] = {
     (void *)vtfn::BalanceGraphMenu_Dtor, (void *)vtfn::BalanceGraphMenu_DeletingDtor, (void *)vtfn::TextListMenu_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

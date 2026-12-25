@@ -7,9 +7,9 @@ extern "C" {
 
 extern char vtbl_HeapArrayU32[];
 extern char vtbl_HeapArrayU8[];
-extern char data_0218ac94[];
-extern char data_0218acbc[];
-extern char data_0218ad44[];
+extern char vtbl_ScriptArchive[];
+extern char vtbl_IndexedArchive[];
+extern char vtbl_RomArchive[];
 void DC_FlushRange(const void *start, u32 size);
 void *memmove(void *dst, const void *src, u32 n);
 BOOL FileObj_Seek(FileObj *file, int offset, int whence);
@@ -66,7 +66,7 @@ const void *MemArchive_GetData(const MemArchive *self, int index) {
 }  // extern "C"
 
 // 0x020c0f30
-RomArchiveCtor::RomArchiveCtor(const char *path) : VtPtr(data_0218ad44), file(FileObj_PathToId(path)) {
+RomArchiveCtor::RomArchiveCtor(const char *path) : VtPtr(vtbl_RomArchive), file(FileObj_PathToId(path)) {
 }
 
 extern "C" {
@@ -105,7 +105,7 @@ BOOL _ZN2vt11ItemArchive6vfunc7Ev(const IndexedArchive *self, int index) {
 // 0x020c10c8
 IndexedArchive *IndexedArchive_Construct(IndexedArchive *self, const char *path) {
     _ZN14RomArchiveCtorC1EPKc(self, path);
-    *(void **)self = data_0218acbc;
+    *(void **)self = vtbl_IndexedArchive;
     HeapArray<u32> *table = &self->table;
     *(void **)table = vtbl_HeapArrayU32;
     table->count = 0;
@@ -125,7 +125,7 @@ IndexedArchive *IndexedArchive_Construct(IndexedArchive *self, const char *path)
 // 0x020c1204
 ScriptArchiveObj *ScriptArchive_Construct(ScriptArchiveObj *self, const char *path) {
     _ZN14RomArchiveCtorC1EPKc(self, path);
-    *(void **)self = data_0218ac94;
+    *(void **)self = vtbl_ScriptArchive;
     self->count = 0;
     FileObj file;
     FileObj_OpenId(&file, &self->file);
@@ -315,13 +315,13 @@ void _ZN11ClosingFileD0Ev(void);
 u32 data_0218ac8c[] = {
     0x00000000, 0x00000000,
 };
-void *data_0218ac94[] = {
+void *vtbl_ScriptArchive[] = {
     (void *)ScriptArchive_Dtor, (void *)ScriptArchive_DeletingDtor, (void *)ScriptArchive_IsEmpty,
     (void *)ScriptArchive_Count, (void *)ScriptArchive_GetSize, (void *)_ZN2vt7Archive4ReadEijPv,
     (void *)ScriptArchive_GetOffset, (void *)ScriptArchive_IsValid, NULL,
     NULL,
 };
-void *data_0218acbc[] = {
+void *vtbl_IndexedArchive[] = {
     (void *)IndexedArchive_Dtor, (void *)IndexedArchive_DeletingDtor, (void *)_ZN2vt14ItemMsgArchive6vfunc2Ev,
     (void *)_ZN2vt14ItemMsgArchive6vfunc3Ev, (void *)_ZN2vt11ItemArchive6vfunc4Ev, (void *)_ZN2vt7Archive4ReadEijPv,
     (void *)_ZN2vt11ItemArchive6vfunc6Ev, (void *)_ZN2vt11ItemArchive6vfunc7Ev, NULL,
@@ -335,13 +335,13 @@ void *data_0218acbc[] = {
     NULL, NULL, NULL,
     NULL,
 };
-void *data_0218ad44[] = {
+void *vtbl_RomArchive[] = {
     (void *)RomArchive_Dtor, (void *)RomArchive_DeletingDtor, NULL,
     NULL, NULL, (void *)_ZN2vt7Archive4ReadEijPv,
     NULL, NULL, NULL,
     NULL,
 };
-void *data_0218ad6c[] = {
+void *vtbl_MemArchive[] = {
     (void *)MemArchive_Dtor, (void *)MemArchive_DeletingDtor, (void *)MemArchive_IsEmpty,
     (void *)MemArchive_Count, (void *)MemArchive_GetSize, (void *)MemArchive_Read,
     (void *)MemArchive_GetOffset, (void *)MemArchive_IsValid, NULL,

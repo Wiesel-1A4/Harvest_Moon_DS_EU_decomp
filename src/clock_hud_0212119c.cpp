@@ -7,8 +7,8 @@
 
 extern "C" {
 
-extern const u8 data_02157c7c[];  /* BG3 slide offsets */
-extern const u8 data_02157c88[];  /* window heights */
+extern const u8 s_ClockHud_ApplyScroll_0[];  /* BG3 slide offsets */
+extern const u8 s_ClockHud_ApplyScroll_1[];  /* window heights */
 extern GameData *g_GameData;
 BOOL Map_IsIndoors(int map);
 int Weather_GetToday(void);
@@ -105,13 +105,13 @@ static inline void SetWnd0(int x1, int y1, int x2, int y2) {
 void ClockHud_ApplyScroll(void) {
     u8 flags = g_ClockHud.flags;
     if (flags & 2) {
-        s16 v = -data_02157c7c[g_ClockHud.slide];
+        s16 v = -s_ClockHud_ApplyScroll_0[g_ClockHud.slide];
         *(volatile u32 *)0x0400001C = (4 & 0x1ff) | (((v - 4) << 16) & 0x1ff0000);
     }
     if (!(flags & 8)) {
         return;
     }
-    int h = data_02157c88[g_ClockHud.window];
+    int h = s_ClockHud_ApplyScroll_1[g_ClockHud.window];
     int top = ((0x18 - h) >> 1) + 0xa8;
     int bottom = top + h;
     if (bottom >= 0xc0) {
@@ -191,25 +191,25 @@ struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
 struct DpBytes11 { u8 b[11]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_02157c54[] = {
+extern const u32 s_NsTextS5_6[] = {
     0x1e324664, 0x283c5064, 0x141e3246,
 };
-extern const u32 data_02157c60[] = {
+extern const u32 s_NsAddItem_0[] = {
     0x14283c50, 0x141e3246, 0x141e3246,
 };
-extern const DpBytes1 data_02157c6c = {{
+extern const DpBytes1 s_NsTextS5_7 = {{
     0x17,
 }};
-extern const DpBytes11 data_02157c6d = {{
+extern const DpBytes11 s_NsTextS5_8 = {{
     0x02, 0x18, 0x03, 0x19, 0x04, 0x1a, 0x05, 0x00, 0x00, 0x00, 0x01,
 }};
-extern const u32 data_02157c78[] = {
+extern const u32 s_NsTextS5_9[] = {
     0x283c5064,
 };
-extern const u32 data_02157c7c[] = {
+extern const u32 s_ClockHud_ApplyScroll_0[] = {
     0x02010000, 0x10090503, 0x00001818,
 };
-extern const u32 data_02157c88[] = {
+extern const u32 s_ClockHud_ApplyScroll_1[] = {
     0x08040000, 0x18181410,
 };
 #pragma explicit_zero_data reset

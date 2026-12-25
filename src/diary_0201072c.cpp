@@ -4,7 +4,7 @@
 
 /*
  * State 1: the diary (save / load) screen ("Load", "Save", "Diary 1", "Diary 2", "Do you want to
- * overwrite?", ... in five languages, data_02176948..data_0217739c).
+ * overwrite?", ... in five languages, s_Txt_Diary_PostCancel_DE..data_0217739c).
  *
  * The file owns its data [T2]: .rodata and .data are written out after the functions (autoall,
  * namespace dp_def) except the eight U16Buf vtables, which the compiler emits from the shadows
@@ -67,7 +67,7 @@ struct SaveHeader {
 };
 
 /*
- * State 1: the diary (constructor Diary_Construct, vtable data_021762ec = {D1 Diary_Dtor,
+ * State 1: the diary (constructor Diary_Construct, vtable vtbl_Diary = {D1 Diary_Dtor,
  * D0 Diary_DeletingDtor, Diary_Update, Diary_Draw, State default, Diary_Load, Diary_PostVBlank,
  * State defaults, MenuState_OnMessage}); derived from the menu state base of MenuTabState_Construct (dtor body
  * MenuTabState_DtorBody, itself derived from MenuState_Construct). Only used fields are named.
@@ -158,7 +158,7 @@ DS_ASSERT_OFFSET(DiaryState, buf3038, 0x3038);
 DS_ASSERT_OFFSET(DiaryState, buf3140, 0x3140);
 DS_ASSERT_OFFSET(DiaryState, buf31C8, 0x31C8);
 
-/* Constants of this file (data_02176170, 0x100 bytes). */
+/* Constants of this file (s_Diary_SetSaveHeaderText_0, 0x100 bytes). */
 struct DiaryData {
     u8 unk0;            /* 0x0 */
     u8 fillYear;        /* 0x1: fill bytes of the date text buffers */
@@ -278,7 +278,7 @@ struct ByteBuf : VtBase {
 /* TextPrinter: game/TextPrinter.h */
 
 
-extern "C" const u16 data_02179594;  /* screen entry of an empty tile */
+extern "C" const u16 s_IsTrue_0;  /* screen entry of an empty tile */
 
 /* Fills an Array<u16, N> with a value (0 / the empty tile). */
 template <int N> static inline void Fill(Array<u16, N> &a, u16 v) {
@@ -290,24 +290,24 @@ template <int N> static inline void Fill(Array<u16, N> &a, u16 v) {
 }
 
 #define FillZero(a) Fill(a, 0)
-#define FillBlank(a) Fill(a, data_02179594)
+#define FillBlank(a) Fill(a, s_IsTrue_0)
 
 
 extern "C" {
 
-extern const char *const data_021487fc[];
-extern const WindowMode4Data data_0214882c;
-extern const char *const data_02148904[];
-extern const char *const data_0214892c[];
-extern const char *const data_02148954[];
-extern const char *const data_0214897c[];
+extern const char *const s_Diary_PostCancel_0[];
+extern const WindowMode4Data s_Diary_PostCancel_1;
+extern const char *const s_Diary_PostCancel_2[];
+extern const char *const s_Diary_PostCancel_3[];
+extern const char *const s_Diary_PostCancel_4[];
+extern const char *const s_Diary_PostCancel_5[];
 extern const void *const s_WindowFrameTemplates;
 extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
-extern const DiaryData data_02176170;
-extern char data_02176270[];
-extern char data_021762ec[];
+extern const DiaryData s_Diary_SetSaveHeaderText_0;
+extern char s_Diary_DeletingDtor_0[];
+extern char vtbl_Diary[];
 extern char _ZTVN2vt8U16Buf16E[];
 extern char _ZTVN2vt8U16Buf12E[];
 extern char _ZTVN2vt8U16Buf20E[];
@@ -317,96 +317,96 @@ extern char _ZTVN2vt8U16Buf14E[];
 extern char _ZTVN2vt7U16Buf8E[];
 extern char _ZTVN2vt8U16Buf22E[];
 extern char vtbl_Date[];
-extern char data_02176728[];
-extern char data_02176758[];
-extern char data_02176788[];
-extern char data_021767b8[];
-extern char data_021767e8[];
-extern char data_02176818[];
-extern char data_02176848[];
-extern char data_02176878[];
-extern char data_02176948[];
-extern char data_0217694c[];
-extern char data_02176950[];
-extern char data_02176954[];
-extern char data_02176958[];
-extern char data_0217695c[];
-extern char data_02176960[];
-extern char data_02176964[];
-extern char data_02176af8[];
-extern char data_02176ba4[];
-extern char data_02176c04[];
-extern char data_02176e14[];
-extern char data_02176e20[];
-extern char data_02176e24[];
-extern char data_02176e2c[];
-extern char data_02176e34[];
-extern char data_02176e48[];
-extern char data_02176e54[];
-extern char data_02176e5c[];
-extern char data_02176e64[];
-extern char data_02176e6c[];
-extern char data_02176e7c[];
-extern char data_02176e88[];
-extern char data_02176e90[];
-extern char data_02176e98[];
-extern char data_02176ea0[];
-extern char data_02176eb0[];
-extern char data_02176eb8[];
-extern char data_02176ec0[];
-extern char data_02176ecc[];
-extern char data_02176ee0[];
-extern char data_02176ee8[];
-extern char data_02176ef0[];
-extern char data_02176ef8[];
-extern char data_02176f08[];
-extern char data_02176f10[];
-extern char data_02176f1c[];
-extern char data_02176f28[];
-extern char data_02176f34[];
-extern char data_02176f3c[];
-extern char data_02176f48[];
-extern char data_02176f54[];
-extern char data_02176f60[];
-extern char data_02176f68[];
-extern char data_02176f70[];
-extern char data_02176f7c[];
-extern char data_02176f88[];
-extern char data_02176f90[];
-extern char data_02176f98[];
-extern char data_02176fa0[];
-extern char data_02176fa8[];
-extern char data_02176fb0[];
-extern char data_02176fb8[];
-extern char data_02176fd8[];
-extern char data_02177028[];
-extern char data_02177048[];
-extern char data_02177068[];
-extern char data_021770bc[];
-extern char data_021770d0[];
-extern char data_021770e8[];
-extern char data_02177140[];
-extern char data_02177158[];
-extern char data_02177170[];
-extern char data_021771bc[];
-extern char data_021771dc[];
-extern char data_021771f4[];
-extern char data_0217724c[];
-extern char data_0217726c[];
-extern char data_0217727c[];
-extern char data_02177294[];
-extern char data_021772a8[];
-extern char data_021772b8[];
-extern char data_021772c8[];
-extern char data_021772e0[];
-extern char data_0217730c[];
-extern char data_02177320[];
-extern char data_0217736c[];
-extern char data_02177388[];
-extern char data_0217739c[];
+extern char vtbl_ArrayU16x16[];
+extern char vtbl_ArrayU16x12[];
+extern char vtbl_ArrayU16x20[];
+extern char vtbl_ArrayU16x10[];
+extern char vtbl_ArrayU16x18[];
+extern char vtbl_ArrayU16x14[];
+extern char vtbl_ArrayU16x8[];
+extern char vtbl_ArrayU16x22[];
+extern char s_Txt_Diary_PostCancel_DE[];
+extern char s_Txt_Diary_PostCancel_ES[];
+extern char s_Txt_Diary_PostCancel_IT[];
+extern char s_Txt_Diary_PostCancel_1_IT[];
+extern char s_Txt_Diary_PostCancel_FR[];
+extern char s_Txt_Diary_PostCancel_1_FR[];
+extern char s_Txt_Diary_PostCancel_EN[];
+extern char s_Txt_Diary_PostCancel_1_DE[];
+extern char s_Txt_Diary_PostCancel_1_EN[];
+extern char s_Txt_Diary_PostCancel_1_ES[];
+extern char s_Txt_Diary_PostCancel_2_IT[];
+extern char s_Txt_Diary_SetSaveHeaderText_FR[];
+extern char s_Txt_Diary_SetSaveHeaderText_1_FR[];
+extern char s_Txt_Diary_SetSaveHeaderText_2_FR[];
+extern char s_Txt_Diary_SetSaveHeaderText_3_FR[];
+extern char s_Txt_Diary_SetSaveHeaderText_4_FR[];
+extern char s_Txt_Diary_SetSaveHeaderText_DE[];
+extern char s_Txt_Diary_SetSaveHeaderText_1_DE[];
+extern char s_Txt_Diary_SetSaveHeaderText_2_DE[];
+extern char s_Txt_Diary_SetSaveHeaderText_3_DE[];
+extern char s_Txt_Diary_SetSaveHeaderText_4_DE[];
+extern char s_Txt_Diary_SetSaveHeaderText_IT[];
+extern char s_Txt_Diary_SetSaveHeaderText_1_IT[];
+extern char s_Txt_Diary_SetSaveHeaderText_2_IT[];
+extern char s_Txt_Diary_SetSaveHeaderText_3_IT[];
+extern char s_Txt_Diary_SetSaveHeaderText_4_IT[];
+extern char s_Txt_Diary_SetSaveHeaderText_ES[];
+extern char s_Txt_Diary_SetSaveHeaderText_1_ES[];
+extern char s_Txt_Diary_SetSaveHeaderText_2_ES[];
+extern char s_Txt_Diary_SetSaveHeaderText_3_ES[];
+extern char s_Txt_Diary_SetSaveHeaderText_EN[];
+extern char s_Txt_Diary_SetSaveHeaderText_1_EN[];
+extern char s_Txt_Diary_SetSaveHeaderText_2_EN[];
+extern char s_Txt_Diary_SetSaveHeaderText_3_EN[];
+extern char s_Txt_Diary_InitGraphics_FR[];
+extern char s_Txt_Diary_InitGraphics_1_FR[];
+extern char s_Txt_Diary_InitGraphics_0[];
+extern char s_Txt_Diary_InitGraphics_1[];
+extern char s_Txt_Diary_InitGraphics_DE[];
+extern char s_Txt_Diary_InitGraphics_1_DE[];
+extern char s_Txt_Diary_InitGraphics_2[];
+extern char s_Txt_Diary_InitGraphics_3[];
+extern char s_Txt_Diary_InitGraphics_IT[];
+extern char s_Txt_Diary_InitGraphics_1_IT[];
+extern char s_Txt_Diary_InitGraphics_4[];
+extern char s_Txt_Diary_InitGraphics_5[];
+extern char s_Txt_Diary_InitGraphics_ES[];
+extern char s_Txt_Diary_InitGraphics_1_ES[];
+extern char s_Txt_Diary_InitGraphics_EN[];
+extern char s_Txt_Diary_InitGraphics_1_EN[];
+extern char s_Txt_Diary_InitGraphics_6[];
+extern char s_Txt_Diary_InitGraphics_7[];
+extern char s_Txt_Diary_PostCancel_2_FR[];
+extern char s_Txt_Diary_PostCancel_3_FR[];
+extern char s_Txt_Diary_PostCancel_4_FR[];
+extern char s_Txt_Diary_PostCancel_2_DE[];
+extern char s_Txt_Diary_PostCancel_3_DE[];
+extern char s_Txt_Diary_PostCancel_4_DE[];
+extern char s_Txt_Diary_PostCancel_3_IT[];
+extern char s_Txt_Diary_PostCancel_4_IT[];
+extern char s_Txt_Diary_PostCancel_5_IT[];
+extern char s_Txt_Diary_PostCancel_2_ES[];
+extern char s_Txt_Diary_PostCancel_3_ES[];
+extern char s_Txt_Diary_PostCancel_4_ES[];
+extern char s_Txt_Diary_PostCancel_2_EN[];
+extern char s_Txt_Diary_PostCancel_3_EN[];
+extern char s_Txt_Diary_PostCancel_4_EN[];
+extern char s_Txt_Diary_PostCancel_5_FR[];
+extern char s_Txt_Diary_PostCancel_5_DE[];
+extern char s_Txt_Diary_PostCancel_6_IT[];
+extern char s_Txt_Diary_PostCancel_5_ES[];
+extern char s_Txt_Diary_PostCancel_5_EN[];
+extern char s_Txt_Diary_PostCancel_6_FR[];
+extern char s_Txt_Diary_PostCancel_7_FR[];
+extern char s_Txt_Diary_PostCancel_6_DE[];
+extern char s_Txt_Diary_PostCancel_7_DE[];
+extern char s_Txt_Diary_PostCancel_7_IT[];
+extern char s_Txt_Diary_PostCancel_6_ES[];
+extern char s_Txt_Diary_PostCancel_6_EN[];
 extern char s_EmptyString[];
-extern const u32 data_02179598;  /* first BG0 character of the labels */
-extern u32 data_0217959c;
+extern const u32 s_Diary_InitGraphics_0;  /* first BG0 character of the labels */
+extern u32 s_Diary_InitGraphics_1;
 extern char g_TextStyle2[];
 extern GameData *g_GameData;
 extern volatile u8 g_TouchFlags;  /* touch flags (bit 3: new touch) */
@@ -475,9 +475,9 @@ void Diary_SetSaveHeaderText(SaveHeader *info) {
     CharBuf text(0x28);
     int season;
 
-    year.Fill(data_02176170.fillYear);
-    day.Fill(data_02176170.fillDay);
-    text.Fill(data_02176170.fillText);
+    year.Fill(s_Diary_SetSaveHeaderText_0.fillYear);
+    day.Fill(s_Diary_SetSaveHeaderText_0.fillDay);
+    text.Fill(s_Diary_SetSaveHeaderText_0.fillText);
     DateVal date(info->time);
     Num_ToDec(year.Arr(), date->GetYear() + 1);
     Num_ToDec(day.Arr(), date->GetDay() + 1);
@@ -485,29 +485,29 @@ void Diary_SetSaveHeaderText(SaveHeader *info) {
     if (g_GameData->language == 2) {
         /* "Le %s %s, annee %s," */
         char *y = year.data;
-        sprintf(text.data, data_02176e34, day.data,
-                SEASON_NAME(season, data_02176e14, data_02176e20, data_02176e24, data_02176e2c), y);
+        sprintf(text.data, s_Txt_Diary_SetSaveHeaderText_4_FR, day.data,
+                SEASON_NAME(season, s_Txt_Diary_SetSaveHeaderText_FR, s_Txt_Diary_SetSaveHeaderText_1_FR, s_Txt_Diary_SetSaveHeaderText_2_FR, s_Txt_Diary_SetSaveHeaderText_3_FR), y);
     } else if (g_GameData->language == 3) {
         /* "%s. %s, Jahr %s" */
         char *y = year.data;
-        sprintf(text.data, data_02176e6c, day.data,
-                SEASON_NAME(season, data_02176e48, data_02176e54, data_02176e5c, data_02176e64), y);
+        sprintf(text.data, s_Txt_Diary_SetSaveHeaderText_4_DE, day.data,
+                SEASON_NAME(season, s_Txt_Diary_SetSaveHeaderText_DE, s_Txt_Diary_SetSaveHeaderText_1_DE, s_Txt_Diary_SetSaveHeaderText_2_DE, s_Txt_Diary_SetSaveHeaderText_3_DE), y);
     } else if (g_GameData->language == 4) {
         /* "%s %s, anno %s" */
         char *y = year.data;
-        sprintf(text.data, data_02176ea0, day.data,
-                SEASON_NAME(season, data_02176e7c, data_02176e88, data_02176e90, data_02176e98), y);
+        sprintf(text.data, s_Txt_Diary_SetSaveHeaderText_4_IT, day.data,
+                SEASON_NAME(season, s_Txt_Diary_SetSaveHeaderText_IT, s_Txt_Diary_SetSaveHeaderText_1_IT, s_Txt_Diary_SetSaveHeaderText_2_IT, s_Txt_Diary_SetSaveHeaderText_3_IT), y);
     } else if (g_GameData->language == 5) {
         /* "%s de %s, ano %s" ("Primavera" shared with Italian) */
         char *y = year.data;
-        sprintf(text.data, data_02176ecc, day.data,
-                SEASON_NAME(season, data_02176e7c, data_02176eb0, data_02176eb8, data_02176ec0), y);
+        sprintf(text.data, s_Txt_Diary_SetSaveHeaderText_3_ES, day.data,
+                SEASON_NAME(season, s_Txt_Diary_SetSaveHeaderText_IT, s_Txt_Diary_SetSaveHeaderText_ES, s_Txt_Diary_SetSaveHeaderText_1_ES, s_Txt_Diary_SetSaveHeaderText_2_ES), y);
     } else if (g_GameData->language == 1) {
         /* "%s %s Year %s" ("Winter" shared with German) */
         char *y = year.data;
         char *d = day.data;
-        sprintf(text.data, data_02176ef8,
-                SEASON_NAME(season, data_02176ee0, data_02176ee8, data_02176ef0, data_02176e64), d, y);
+        sprintf(text.data, s_Txt_Diary_SetSaveHeaderText_3_EN,
+                SEASON_NAME(season, s_Txt_Diary_SetSaveHeaderText_EN, s_Txt_Diary_SetSaveHeaderText_1_EN, s_Txt_Diary_SetSaveHeaderText_2_EN, s_Txt_Diary_SetSaveHeaderText_3_DE), d, y);
     }
     TextSlot_Set(0, text.data);
     if (g_GameData->language == 5) {
@@ -556,59 +556,59 @@ void Diary_InitGraphics(DiaryState *self) {
     DC_FlushRange(&self->baseScreen.arr.At(0), size);
     ByteBuf glyphs(0xC00);
     TextPrinter printer;
-    TextPrinter_Construct(&printer, &self->baseScreen, data_02179598, glyphs.data, &g_TextStyle2);
+    TextPrinter_Construct(&printer, &self->baseScreen, s_Diary_InitGraphics_0, glyphs.data, &g_TextStyle2);
     if (g_GameData->language == 2) {
         if (GameFlag_Test(0x76A)) {
-            printer.Draw(0xE, 0xC, data_02176f08);
+            printer.Draw(0xE, 0xC, s_Txt_Diary_InitGraphics_FR);
         } else {
-            printer.Draw(8, 0xC, data_02176f10);
-            printer.Draw(0x14, 0xC, data_02176f08);
+            printer.Draw(8, 0xC, s_Txt_Diary_InitGraphics_1_FR);
+            printer.Draw(0x14, 0xC, s_Txt_Diary_InitGraphics_FR);
         }
-        printer.Draw(8, 0x12, data_02176f1c);
-        printer.Draw(0x14, 0x12, data_02176f28);
+        printer.Draw(8, 0x12, s_Txt_Diary_InitGraphics_0);
+        printer.Draw(0x14, 0x12, s_Txt_Diary_InitGraphics_1);
     } else if (g_GameData->language == 3) {
         if (GameFlag_Test(0x76A)) {
-            printer.Draw(0xE, 0xC, data_02176f34);
+            printer.Draw(0xE, 0xC, s_Txt_Diary_InitGraphics_DE);
         } else {
-            printer.Draw(8, 0xC, data_02176f3c);
-            printer.Draw(0x14, 0xC, data_02176f34);
+            printer.Draw(8, 0xC, s_Txt_Diary_InitGraphics_1_DE);
+            printer.Draw(0x14, 0xC, s_Txt_Diary_InitGraphics_DE);
         }
-        printer.Draw(8, 0x12, data_02176f48);
-        printer.Draw(0x14, 0x12, data_02176f54);
+        printer.Draw(8, 0x12, s_Txt_Diary_InitGraphics_2);
+        printer.Draw(0x14, 0x12, s_Txt_Diary_InitGraphics_3);
     } else if (g_GameData->language == 4) {
         if (GameFlag_Test(0x76A)) {
-            printer.Draw(0xE, 0xC, data_02176f60);
+            printer.Draw(0xE, 0xC, s_Txt_Diary_InitGraphics_IT);
         } else {
-            printer.Draw(8, 0xC, data_02176f68);
-            printer.Draw(0x14, 0xC, data_02176f60);
+            printer.Draw(8, 0xC, s_Txt_Diary_InitGraphics_1_IT);
+            printer.Draw(0x14, 0xC, s_Txt_Diary_InitGraphics_IT);
         }
-        printer.Draw(8, 0x12, data_02176f70);
-        printer.Draw(0x14, 0x12, data_02176f7c);
+        printer.Draw(8, 0x12, s_Txt_Diary_InitGraphics_4);
+        printer.Draw(0x14, 0x12, s_Txt_Diary_InitGraphics_5);
     } else if (g_GameData->language == 5) {
         if (GameFlag_Test(0x76A)) {
-            printer.Draw(0xE, 0xC, data_02176f88);
+            printer.Draw(0xE, 0xC, s_Txt_Diary_InitGraphics_ES);
         } else {
-            printer.Draw(8, 0xC, data_02176f90);
-            printer.Draw(0x14, 0xC, data_02176f88);
+            printer.Draw(8, 0xC, s_Txt_Diary_InitGraphics_1_ES);
+            printer.Draw(0x14, 0xC, s_Txt_Diary_InitGraphics_ES);
         }
-        printer.Draw(8, 0x12, data_02176f70);
-        printer.Draw(0x14, 0x12, data_02176f7c);
+        printer.Draw(8, 0x12, s_Txt_Diary_InitGraphics_4);
+        printer.Draw(0x14, 0x12, s_Txt_Diary_InitGraphics_5);
     } else if (g_GameData->language == 1) {
         if (GameFlag_Test(0x76A)) {
-            printer.Draw(0xE, 0xC, data_02176f98);
+            printer.Draw(0xE, 0xC, s_Txt_Diary_InitGraphics_EN);
         } else {
-            printer.Draw(8, 0xC, data_02176fa0);
-            printer.Draw(0x14, 0xC, data_02176f98);
+            printer.Draw(8, 0xC, s_Txt_Diary_InitGraphics_1_EN);
+            printer.Draw(0x14, 0xC, s_Txt_Diary_InitGraphics_EN);
         }
-        printer.Draw(8, 0x12, data_02176fa8);
-        printer.Draw(0x14, 0x12, data_02176fb0);
+        printer.Draw(8, 0x12, s_Txt_Diary_InitGraphics_6);
+        printer.Draw(0x14, 0x12, s_Txt_Diary_InitGraphics_7);
     }
     size = glyphs.Arr()->Size();
     DC_FlushRange(&glyphs.Arr()->At(0), size);
     size = glyphs.Arr()->Size();
-    GXS_LoadBG0Char(&glyphs.Arr()->At(0), data_02179598 << 5, size);
+    GXS_LoadBG0Char(&glyphs.Arr()->At(0), s_Diary_InitGraphics_0 << 5, size);
     glyphs.Destroy();
-    BgChar_LoadSolid(GXS_LoadBG1Char, data_0217959c, 1, 0xB);
+    BgChar_LoadSolid(GXS_LoadBG1Char, s_Diary_InitGraphics_1, 1, 0xB);
     FillZero(self->screen.arr);
     if (g_GameData->language == 1) {
         FillBlank(self->buf2CF0.arr);
@@ -657,7 +657,7 @@ void Diary_InitGraphics(DiaryState *self) {
 // 0x02011a58
 DiaryState *Diary_Construct(DiaryState *self, StateMachine *owner) {
     MenuTabState_Construct(self, owner, 1, 0);
-    self->vtable = data_021762ec;
+    self->vtable = vtbl_Diary;
     self->unk2584 = 0;
     self->unk2588 = 0;
     self->unk258C = 2;
@@ -858,13 +858,13 @@ DiaryState *Diary_DeletingDtor(DiaryState *self) {
 }  // extern "C"
 /*
  * Diary_Update (0x02012BA8) - MATCH (helper GD). Needs typed declarations of MenuTabState_Update / Save_IsSlotEmpty / Sound_PlaySeq /
- * ScriptRunner_IsRunning / OS_GetOwnerInfo / data_021487fc / data_0214882c / data_02148904 /
- * data_0214897c / the touch globals g_TouchFlags / 9c / a0, the GameScene fields runner /
+ * ScriptRunner_IsRunning / OS_GetOwnerInfo / s_Diary_PostCancel_0 / s_Diary_PostCancel_1 / s_Diary_PostCancel_2 /
+ * s_Diary_PostCancel_5 / the touch globals g_TouchFlags / 9c / a0, the GameScene fields runner /
  * runnerContext / player / unkC8C, #include "game/TouchRect.h" + "game/UiScreenMsg.h", drop the
  * `void InRange_U16(void);` and `extern char vtbl_TouchRect[];` baseline lines; the .data objects
  * 0x02176170 .. 0x0217628C are defined below (before this function, so that they are addressed
- * section-relative) instead of dp_def's `u32 data_02176170[]` and `void *data_02176270[]`
- * (data_02176270 is now the 4-byte object at 0x02176270, the TouchRect vtable copy at 0x02176274
+ * section-relative) instead of dp_def's `u32 s_Diary_SetSaveHeaderText_0[]` and `void *s_Diary_DeletingDtor_0[]`
+ * (s_Diary_DeletingDtor_0 is now the 4-byte object at 0x02176270, the TouchRect vtable copy at 0x02176274
  * a separate static); dmatch: .data and .rodata MATCH.
  */
 
@@ -900,7 +900,7 @@ public:
  * (centred, only Load shown while flag 0x76A is set), Load, Diary 1, Diary 2; .data + 0x14 ..
  * 0x104, read as TouchRect(x, y, w, h) temporaries.
  * They are defined here, before Diary_Update, as TU objects: mwcc then addresses all of them from
- * the section start (one pool word `.data` = data_02176170, `.data+0x100` = data_02176270 for the
+ * the section start (one pool word `.data` = s_Diary_SetSaveHeaderText_0, `.data+0x100` = s_Diary_DeletingDtor_0 for the
  * offsets >= 0x100), and each access keeps its own object for the scheduler's alias test. That test
  * (Alias.c FUN_00559450) treats a load at in-object offset o of an object of declared size S as
  * "may alias everything" when about S < 2 * o + 2..5 (the [W] `2 * offset + 4` rule): the ROM loads
@@ -912,9 +912,9 @@ public:
 struct DiaryRectA { u16 v[2]; };  /* 4 bytes: x, y (w, h read past its end) */
 struct DiaryRectB { u16 v[6]; };  /* 12 bytes: w, h of the previous rect, then x, y, w, h */
 /* .data + 0x00: the DiaryData words (first object of the section; the other functions see
-   it as `extern const DiaryData data_02176170`). */
+   it as `extern const DiaryData s_Diary_SetSaveHeaderText_0`). */
 namespace dr_def {
-extern "C" u32 data_02176170[] = {0x0, 0xffff, 0x0, 0x2};
+extern "C" u32 s_Diary_SetSaveHeaderText_0[] = {0x0, 0xffff, 0x0, 0x2};
 }
 static DiaryRectB dr_b0 = {{0x4, 0x0, 0x40, 0x60, 0x20, 0x10}};
 static DiaryRectA dr_a1 = {{0x74, 0x60}};
@@ -951,7 +951,7 @@ namespace dr_def {
 extern "C" {
 void TouchRect_Dtor(void);
 void TouchRect_DeletingDtor(void);
-DiaryRectA data_02176270[] = {{{0x30, 0x10}}};
+DiaryRectA s_Diary_DeletingDtor_0[] = {{{0x30, 0x10}}};
 static void *dr_vt274[] = {NULL, NULL, (void *)TouchRect_Dtor, (void *)TouchRect_DeletingDtor, NULL, NULL};
 }
 }
@@ -985,7 +985,7 @@ static void *dr_vt274[] = {NULL, NULL, (void *)TouchRect_Dtor, (void *)TouchRect
 #define DIARY_RECT_5_1 TouchRect(dr_b13.v[2], dr_b13.v[3], dr_b13.v[4], dr_b13.v[5])
 #define DIARY_RECT_5_2 TouchRect(dr_a14.v[0], dr_a14.v[1], dr_a14.v[2], dr_a14.v[3])
 #define DIARY_RECT_5_3 TouchRect(dr_b14.v[2], dr_b14.v[3], dr_b14.v[4], dr_b14.v[5])
-#define DIARY_RECT_5_4 TouchRect(dr_a15.v[0], dr_a15.v[1], dr_def::data_02176270[0].v[0], dr_def::data_02176270[0].v[1])
+#define DIARY_RECT_5_4 TouchRect(dr_a15.v[0], dr_a15.v[1], dr_def::s_Diary_DeletingDtor_0[0].v[0], dr_def::s_Diary_DeletingDtor_0[0].v[1])
 #define DIARY_HIT(li, k) DIARY_RECT(li, k).Contains(g_TouchX, g_TouchY)
 
 /* Touch test of one language: selects Save / Load (unk2590) or Diary 1 / 2 (unk2588). `sel` is a
@@ -1073,14 +1073,14 @@ static inline void Diary_PostCancel(DiaryState *self) {
 /* Loads the slot (Save_LoadSlot) and shows the result. */
 #define DIARY_DO_LOAD(s)                                                           \
     StateMachine_Post(self->owner, 8,                                              \
-                      (u32)(Save_LoadSlot(s) ? data_0214892c[DIARY_LANG() * 2 - 2]  \
-                                             : data_0214892c[DIARY_LANG() * 2 - 1]), \
+                      (u32)(Save_LoadSlot(s) ? s_Diary_PostCancel_3[DIARY_LANG() * 2 - 2]  \
+                                             : s_Diary_PostCancel_3[DIARY_LANG() * 2 - 1]), \
                       0, 0, 0)
 
 /* The confirmation menu (message 10, texts of the language). */
 #define DIARY_MENU() \
-    StateMachine_PostMenu4(self->owner, data_0214882c, data_0214897c[DIARY_LANG() * 3 - 3], \
-                    data_0214897c[DIARY_LANG() * 3 - 2], data_0214897c[DIARY_LANG() * 3 - 1], 1)
+    StateMachine_PostMenu4(self->owner, s_Diary_PostCancel_1, s_Diary_PostCancel_5[DIARY_LANG() * 3 - 3], \
+                    s_Diary_PostCancel_5[DIARY_LANG() * 3 - 2], s_Diary_PostCancel_5[DIARY_LANG() * 3 - 1], 1)
 
 /* Load (unk2590 == 2) of one language. */
 #define DIARY_LOAD(busy, other, m1, m2, m3)                                        \
@@ -1102,7 +1102,7 @@ static inline void Diary_PostCancel(DiaryState *self) {
             scene->unkC8A = 1;                                                     \
             DIARY_DO_LOAD(s);                                                      \
         } else {                                                                   \
-            Diary_PostMenu4(self->owner, data_0214882c, m1, m2, m3, 1);     \
+            Diary_PostMenu4(self->owner, s_Diary_PostCancel_1, m1, m2, m3, 1);     \
             self->unk2584 = 1;                                                     \
         }                                                                          \
     }
@@ -1126,19 +1126,19 @@ static inline void Diary_PostCancel(DiaryState *self) {
             if (self->unk2590 == 2) {                                              \
                 if (!Save_ReadHeader()) {                                            \
                     scene->unkC8A = 1;                                             \
-                    DIARY_SAVE_DO(s, Save_LoadSlot, data_0214892c);                \
+                    DIARY_SAVE_DO(s, Save_LoadSlot, s_Diary_PostCancel_3);                \
                 } else {                                                           \
-                    StateMachine_Post(self->owner, 8, (u32)data_021487fc[DIARY_LANG() - 1], 0, 1, 0); \
+                    StateMachine_Post(self->owner, 8, (u32)s_Diary_PostCancel_0[DIARY_LANG() - 1], 0, 1, 0); \
                 }                                                                  \
             } else if (self->unk2590 == 1) {                                       \
                 if (!Save_ReadHeader()) {                                            \
                     scene->unkC8A = 1;                                             \
-                    DIARY_SAVE_DO(s, Save_WriteSlot, data_02148954);                \
+                    DIARY_SAVE_DO(s, Save_WriteSlot, s_Diary_PostCancel_4);                \
                 } else {                                                           \
-                    StateMachine_Post(self->owner, 8, (u32)data_021487fc[DIARY_LANG() - 1], 0, 1, 0); \
+                    StateMachine_Post(self->owner, 8, (u32)s_Diary_PostCancel_0[DIARY_LANG() - 1], 0, 1, 0); \
                 }                                                                  \
             } else {                                                               \
-                StateMachine_Post(self->owner, 8, (u32)data_021487fc[DIARY_LANG() - 1], 0, 1, 0); \
+                StateMachine_Post(self->owner, 8, (u32)s_Diary_PostCancel_0[DIARY_LANG() - 1], 0, 1, 0); \
             }                                                                      \
             self->unk2584 = 2;                                                     \
             scene->unk38F5 = 1;                                                    \
@@ -1147,7 +1147,7 @@ static inline void Diary_PostCancel(DiaryState *self) {
             if (self->unk2590 == 2) {                                              \
                 if (!Save_ReadHeader()) {                                            \
                     scene->unkC8A = 1;                                             \
-                    DIARY_SAVE_DO(s, Save_LoadSlot, data_0214892c);                \
+                    DIARY_SAVE_DO(s, Save_LoadSlot, s_Diary_PostCancel_3);                \
                 } else {                                                           \
                     DIARY_MENU();                                                  \
                     self->unk2584 = 1;                                             \
@@ -1155,7 +1155,7 @@ static inline void Diary_PostCancel(DiaryState *self) {
             } else if (self->unk2590 == 1) {                                       \
                 if (!Save_ReadHeader()) {                                            \
                     scene->unkC8A = 1;                                             \
-                    DIARY_SAVE_DO(s, Save_WriteSlot, data_02148954);                \
+                    DIARY_SAVE_DO(s, Save_WriteSlot, s_Diary_PostCancel_4);                \
                 } else {                                                           \
                     DIARY_MENU();                                                  \
                     self->unk2584 = 1;                                             \
@@ -1167,8 +1167,8 @@ static inline void Diary_PostCancel(DiaryState *self) {
         }                                                                          \
     } else {                                                                       \
         StateMachine_Post(self->owner, 8,                                          \
-                          (u32)(scene->runnerContext != 0 ? data_02148904[DIARY_LANG() * 2 - 2] \
-                                                          : data_02148904[DIARY_LANG() * 2 - 1]), \
+                          (u32)(scene->runnerContext != 0 ? s_Diary_PostCancel_2[DIARY_LANG() * 2 - 2] \
+                                                          : s_Diary_PostCancel_2[DIARY_LANG() * 2 - 1]), \
                           0, 0, 0);                                                \
     }
 
@@ -1215,15 +1215,15 @@ extern "C" int Diary_Update(DiaryState *self, GameScene *scene) {
                             DIARY_PLAYER(scene)->vfunc18();
                             if (scene->unkC8C != 1) {
                                 if (g_GameData->language == 2) {
-                                    DIARY_LOAD(data_02176fb8, data_02176fd8, data_02177028, data_02176958, data_0217695c);
+                                    DIARY_LOAD(s_Txt_Diary_PostCancel_2_FR, s_Txt_Diary_PostCancel_3_FR, s_Txt_Diary_PostCancel_4_FR, s_Txt_Diary_PostCancel_FR, s_Txt_Diary_PostCancel_1_FR);
                                 } else if (g_GameData->language == 3) {
-                                    DIARY_LOAD(data_02177048, data_02177068, data_021770bc, data_02176948, data_02176964);
+                                    DIARY_LOAD(s_Txt_Diary_PostCancel_2_DE, s_Txt_Diary_PostCancel_3_DE, s_Txt_Diary_PostCancel_4_DE, s_Txt_Diary_PostCancel_DE, s_Txt_Diary_PostCancel_1_DE);
                                 } else if (g_GameData->language == 4) {
-                                    DIARY_LOAD(data_021770d0, data_021770e8, data_02177140, data_02176954, data_02176950);
+                                    DIARY_LOAD(s_Txt_Diary_PostCancel_3_IT, s_Txt_Diary_PostCancel_4_IT, s_Txt_Diary_PostCancel_5_IT, s_Txt_Diary_PostCancel_1_IT, s_Txt_Diary_PostCancel_IT);
                                 } else if (g_GameData->language == 5) {
-                                    DIARY_LOAD(data_02177158, data_02177170, data_021771bc, data_0217694c, data_02176950);
+                                    DIARY_LOAD(s_Txt_Diary_PostCancel_2_ES, s_Txt_Diary_PostCancel_3_ES, s_Txt_Diary_PostCancel_4_ES, s_Txt_Diary_PostCancel_ES, s_Txt_Diary_PostCancel_IT);
                                 } else if (g_GameData->language == 1) {
-                                    DIARY_LOAD(data_021771dc, data_021771f4, data_0217724c, data_02176960, data_02176950);
+                                    DIARY_LOAD(s_Txt_Diary_PostCancel_2_EN, s_Txt_Diary_PostCancel_3_EN, s_Txt_Diary_PostCancel_4_EN, s_Txt_Diary_PostCancel_EN, s_Txt_Diary_PostCancel_IT);
                                 }
                                 return 1;
                             }
@@ -1238,15 +1238,15 @@ extern "C" int Diary_Update(DiaryState *self, GameScene *scene) {
                             } else {
                                 Diary_SetSaveHeaderText(slot);
                                 if (g_GameData->language == 2) {
-                                    POST_TEXT(data_0217726c);
+                                    POST_TEXT(s_Txt_Diary_PostCancel_5_FR);
                                 } else if (g_GameData->language == 3) {
-                                    POST_TEXT(data_0217727c);
+                                    POST_TEXT(s_Txt_Diary_PostCancel_5_DE);
                                 } else if (g_GameData->language == 4) {
-                                    POST_TEXT(data_02177294);
+                                    POST_TEXT(s_Txt_Diary_PostCancel_6_IT);
                                 } else if (g_GameData->language == 5) {
-                                    POST_TEXT(data_021772a8);
+                                    POST_TEXT(s_Txt_Diary_PostCancel_5_ES);
                                 } else if (g_GameData->language == 1) {
-                                    POST_TEXT(data_021772b8);
+                                    POST_TEXT(s_Txt_Diary_PostCancel_5_EN);
                                 }
                             }
                             break;
@@ -1258,15 +1258,15 @@ extern "C" int Diary_Update(DiaryState *self, GameScene *scene) {
                 if (StateMachine_Post(self->owner, 2) == 0) {
                     self->unk2581 = 0;
                     if (g_GameData->language == 2) {
-                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? data_021772c8 : data_021772e0), 0, 1, 0);
+                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? s_Txt_Diary_PostCancel_6_FR : s_Txt_Diary_PostCancel_7_FR), 0, 1, 0);
                     } else if (g_GameData->language == 3) {
-                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? data_0217730c : data_02177320), 0, 1, 0);
+                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? s_Txt_Diary_PostCancel_6_DE : s_Txt_Diary_PostCancel_7_DE), 0, 1, 0);
                     } else if (g_GameData->language == 4) {
-                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? data_0217736c : data_02176c04), 0, 1, 0);
+                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? s_Txt_Diary_PostCancel_7_IT : s_Txt_Diary_PostCancel_2_IT), 0, 1, 0);
                     } else if (g_GameData->language == 5) {
-                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? data_02177388 : data_02176ba4), 0, 1, 0);
+                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? s_Txt_Diary_PostCancel_6_ES : s_Txt_Diary_PostCancel_1_ES), 0, 1, 0);
                     } else if (g_GameData->language == 1) {
-                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? data_0217739c : data_02176af8), 0, 1, 0);
+                        StateMachine_Post(self->owner, 8, (u32)(self->unk2590 == 2 ? s_Txt_Diary_PostCancel_6_EN : s_Txt_Diary_PostCancel_1_EN), 0, 1, 0);
                     }
                     self->unk2584 = 2;
                     scene->unk38F5 = 1;
@@ -1534,8 +1534,8 @@ void Diary_PostVBlank(DiaryState *self, GameScene *scene) {
                     }
                     StateMachine_Post(self->owner, 8,
                                       (u32)(Save_LoadSlot(slot)
-                                                ? data_0214892c[g_GameData->language * 2 - 2]
-                                                : data_0214892c[g_GameData->language * 2 - 1]),
+                                                ? s_Diary_PostCancel_3[g_GameData->language * 2 - 2]
+                                                : s_Diary_PostCancel_3[g_GameData->language * 2 - 1]),
                                       0, 0, 0);
                     FieldScene_Reload(scene);
                     scene->unkC88 = 0;
@@ -1543,13 +1543,13 @@ void Diary_PostVBlank(DiaryState *self, GameScene *scene) {
                     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 2, 1, 10, 5);
                 }
             } else if (Save_LoadSlot(slot)) {
-                StateMachine_Post(self->owner, 8, (u32)data_0214892c[g_GameData->language * 2 - 2], 0, 0, 0);
+                StateMachine_Post(self->owner, 8, (u32)s_Diary_PostCancel_3[g_GameData->language * 2 - 2], 0, 0, 0);
                 FieldScene_Reload(scene);
                 GameFlag_Clear(0x76A);
                 Diary_InitGraphics(self);
             } else {
                 scene->unkC8A = 1;
-                StateMachine_Post(self->owner, 8, (u32)data_0214892c[g_GameData->language * 2 - 1], 0, 0, 0);
+                StateMachine_Post(self->owner, 8, (u32)s_Diary_PostCancel_3[g_GameData->language * 2 - 1], 0, 0, 0);
             }
             HumanNpcList_RefreshScheduleTables(scene->unk3240);
         } else {
@@ -1557,9 +1557,9 @@ void Diary_PostVBlank(DiaryState *self, GameScene *scene) {
                 scene->unkC8A = 1;
             }
             if (Save_WriteSlot(slot)) {
-                StateMachine_Post(self->owner, 8, (u32)data_02148954[g_GameData->language * 2 - 2], 0, 0, 0);
+                StateMachine_Post(self->owner, 8, (u32)s_Diary_PostCancel_4[g_GameData->language * 2 - 2], 0, 0, 0);
             } else {
-                StateMachine_Post(self->owner, 8, (u32)data_02148954[g_GameData->language * 2 - 1], 0, 0, 0);
+                StateMachine_Post(self->owner, 8, (u32)s_Diary_PostCancel_4[g_GameData->language * 2 - 1], 0, 0, 0);
                 scene->unkC8A = 1;
             }
             Save_ReadSlotInfos(self->slots);
@@ -1576,10 +1576,10 @@ void Diary_PostVBlank(DiaryState *self, GameScene *scene) {
     MenuTabState_PostVBlank(self, scene);
 }
 
-/* D1 of the file class with vtable data_021766a8 (base FileObj) */
+/* D1 of the file class with vtable vtbl_ClosingFileB (base FileObj) */
 // 0x02017578
 FileObj *_ZN2vt12ClosingFileBD1Ev(FileObj *self) {
-    self->vtable = data_02174a7c;
+    self->vtable = vtbl_ClosingFile;
     FileObj_Close(self);
     return self;
 }
@@ -1640,10 +1640,10 @@ U16Buf<22> *_ZN2vt8U16Buf22D0Ev(U16Buf<22> *self) {
     return self;
 }
 
-/* D0 of the file class with vtable data_021766a8 */
+/* D0 of the file class with vtable vtbl_ClosingFileB */
 // 0x02017638
 FileObj *_ZN2vt12ClosingFileBD0Ev(FileObj *self) {
-    self->vtable = data_02174a7c;
+    self->vtable = vtbl_ClosingFile;
     FileObj_Close(self);
     _ZdlPv(self);
     return self;
@@ -1698,7 +1698,7 @@ extern "C" {
 /* Array<u16, 22> constructor */
 // 0x020176c4
 void *ArrayU16x22_Construct(void *self) {
-    *(void **)self = data_02176878;
+    *(void **)self = vtbl_ArrayU16x22;
     return self;
 }
 
@@ -1733,7 +1733,7 @@ extern "C" {
 /* Array<u16, 8> constructor */
 // 0x0201771c
 void *ArrayU16x8_Construct(void *self) {
-    *(void **)self = data_02176848;
+    *(void **)self = vtbl_ArrayU16x8;
     return self;
 }
 
@@ -1768,7 +1768,7 @@ extern "C" {
 /* Array<u16, 14> constructor */
 // 0x02017774
 void *ArrayU16x14_Construct(void *self) {
-    *(void **)self = data_02176818;
+    *(void **)self = vtbl_ArrayU16x14;
     return self;
 }
 
@@ -1803,7 +1803,7 @@ extern "C" {
 /* Array<u16, 18> constructor */
 // 0x020177cc
 void *ArrayU16x18_Construct(void *self) {
-    *(void **)self = data_021767e8;
+    *(void **)self = vtbl_ArrayU16x18;
     return self;
 }
 
@@ -1838,7 +1838,7 @@ extern "C" {
 /* Array<u16, 10> constructor */
 // 0x02017824
 void *ArrayU16x10_Construct(void *self) {
-    *(void **)self = data_021767b8;
+    *(void **)self = vtbl_ArrayU16x10;
     return self;
 }
 
@@ -1873,7 +1873,7 @@ extern "C" {
 /* Array<u16, 20> constructor */
 // 0x0201787c
 void *ArrayU16x20_Construct(void *self) {
-    *(void **)self = data_02176788;
+    *(void **)self = vtbl_ArrayU16x20;
     return self;
 }
 
@@ -1908,7 +1908,7 @@ extern "C" {
 /* Array<u16, 12> constructor */
 // 0x020178d4
 void *ArrayU16x12_Construct(void *self) {
-    *(void **)self = data_02176758;
+    *(void **)self = vtbl_ArrayU16x12;
     return self;
 }
 
@@ -1943,7 +1943,7 @@ extern "C" {
 /* Array<u16, 16> constructor */
 // 0x0201792c
 void *ArrayU16x16_Construct(void *self) {
-    *(void **)self = data_02176728;
+    *(void **)self = vtbl_ArrayU16x16;
     return self;
 }
 
@@ -2274,7 +2274,7 @@ char *HeapArrayChar_At(HeapArray<char> *self, int i) {
     return self->data + i;
 }
 
-/* Array<u16, 16> D1 (vtable data_02176728) */
+/* Array<u16, 16> D1 (vtable vtbl_ArrayU16x16) */
 // 0x02017d88
 void *ArrayU16x16_Dtor(void *self) {
     return self;
@@ -2287,7 +2287,7 @@ void *ArrayU16x16_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 12> D1 (vtable data_02176758) */
+/* Array<u16, 12> D1 (vtable vtbl_ArrayU16x12) */
 // 0x02017da0
 void *ArrayU16x12_Dtor(void *self) {
     return self;
@@ -2300,7 +2300,7 @@ void *ArrayU16x12_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 20> D1 (vtable data_02176788) */
+/* Array<u16, 20> D1 (vtable vtbl_ArrayU16x20) */
 // 0x02017db8
 void *ArrayU16x20_Dtor(void *self) {
     return self;
@@ -2313,7 +2313,7 @@ void *ArrayU16x20_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 10> D1 (vtable data_021767b8) */
+/* Array<u16, 10> D1 (vtable vtbl_ArrayU16x10) */
 // 0x02017dd0
 void *ArrayU16x10_Dtor(void *self) {
     return self;
@@ -2326,7 +2326,7 @@ void *ArrayU16x10_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 18> D1 (vtable data_021767e8) */
+/* Array<u16, 18> D1 (vtable vtbl_ArrayU16x18) */
 // 0x02017de8
 void *ArrayU16x18_Dtor(void *self) {
     return self;
@@ -2339,7 +2339,7 @@ void *ArrayU16x18_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 14> D1 (vtable data_02176818) */
+/* Array<u16, 14> D1 (vtable vtbl_ArrayU16x14) */
 // 0x02017e00
 void *ArrayU16x14_Dtor(void *self) {
     return self;
@@ -2352,7 +2352,7 @@ void *ArrayU16x14_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 8> D1 (vtable data_02176848) */
+/* Array<u16, 8> D1 (vtable vtbl_ArrayU16x8) */
 // 0x02017e18
 void *ArrayU16x8_Dtor(void *self) {
     return self;
@@ -2365,7 +2365,7 @@ void *ArrayU16x8_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 22> D1 (vtable data_02176878) */
+/* Array<u16, 22> D1 (vtable vtbl_ArrayU16x22) */
 // 0x02017e30
 void *ArrayU16x22_Dtor(void *self) {
     return self;
@@ -2623,58 +2623,58 @@ void RectObj_Dtor(void);
 void RectObj_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
-extern char data_02176948[];
-extern char data_0217694c[];
-extern char data_02176950[];
-extern char data_02176954[];
-extern char data_02176958[];
-extern char data_0217695c[];
-extern char data_02176960[];
-extern char data_02176964[];
-extern char data_0217696c[];
-extern char data_0217697c[];
-extern char data_0217698c[];
-extern char data_0217699c[];
-extern char data_021769b0[];
-extern char data_021769c4[];
-extern char data_021769d8[];
-extern char data_021769f0[];
-extern char data_02176a08[];
-extern char data_02176a20[];
-extern char data_02176a38[];
-extern char data_02176a50[];
-extern char data_02176a68[];
-extern char data_02176a80[];
-extern char data_02176a98[];
-extern char data_02176ab0[];
-extern char data_02176ac8[];
-extern char data_02176ae0[];
-extern char data_02176af8[];
-extern char data_02176b14[];
-extern char data_02176b30[];
-extern char data_02176b4c[];
-extern char data_02176b68[];
-extern char data_02176b84[];
-extern char data_02176ba4[];
-extern char data_02176bc4[];
-extern char data_02176be4[];
-extern char data_02176c04[];
-extern char data_02176c28[];
-extern char data_02176c54[];
-extern char data_02176c80[];
-extern char data_02176cc8[];
-extern char data_02176d18[];
-extern char data_02176d68[];
-extern char data_02176dbc[];
+extern char s_Txt_Diary_PostCancel_DE[];
+extern char s_Txt_Diary_PostCancel_ES[];
+extern char s_Txt_Diary_PostCancel_IT[];
+extern char s_Txt_Diary_PostCancel_1_IT[];
+extern char s_Txt_Diary_PostCancel_FR[];
+extern char s_Txt_Diary_PostCancel_1_FR[];
+extern char s_Txt_Diary_PostCancel_EN[];
+extern char s_Txt_Diary_PostCancel_1_DE[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_0[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_1[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_2[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_3[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_4[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_5[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_6[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_7[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_8[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_9[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_10[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_11[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_12[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_13[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_14[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_15[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_16[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_17[];
+extern char s_Txt_Diary_PostCancel_1_EN[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_18[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_19[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_20[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_21[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_22[];
+extern char s_Txt_Diary_PostCancel_1_ES[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_23[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_24[];
+extern char s_Txt_Diary_PostCancel_2_IT[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_25[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_26[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_27[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_28[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_29[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_30[];
+extern char s_Txt_ArrayU16x22_DeletingDtor_31[];
 #pragma define_section dp_tail ".data" ".bss" abs32 RWX
 #pragma explicit_zero_data on
-extern void *const data_021487fc[] = {
-    (void *)data_02176af8, (void *)data_02176c28, (void *)data_02176b14,
-    (void *)data_02176c04, (void *)data_02176ba4, NULL,
+extern void *const s_Diary_PostCancel_0[] = {
+    (void *)s_Txt_Diary_PostCancel_1_EN, (void *)s_Txt_ArrayU16x22_DeletingDtor_25, (void *)s_Txt_ArrayU16x22_DeletingDtor_18,
+    (void *)s_Txt_Diary_PostCancel_2_IT, (void *)s_Txt_Diary_PostCancel_1_ES, NULL,
     (void *)0x3, NULL, NULL,
     NULL, NULL, NULL,
 };
-extern const u32 data_0214882c[] = {
+extern const u32 s_Diary_PostCancel_1[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
@@ -2683,30 +2683,30 @@ extern const u32 data_0214882c[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern void *const data_02148904[] = {
-    (void *)data_021769d8, (void *)data_02176b68, (void *)data_02176b84,
-    (void *)data_02176a98, (void *)data_02176be4, (void *)data_02176c54,
-    (void *)data_02176a38, (void *)data_02176a68, (void *)data_02176b30,
-    (void *)data_02176a80,
+extern void *const s_Diary_PostCancel_2[] = {
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_6, (void *)s_Txt_ArrayU16x22_DeletingDtor_21, (void *)s_Txt_ArrayU16x22_DeletingDtor_22,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_14, (void *)s_Txt_ArrayU16x22_DeletingDtor_24, (void *)s_Txt_ArrayU16x22_DeletingDtor_26,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_10, (void *)s_Txt_ArrayU16x22_DeletingDtor_12, (void *)s_Txt_ArrayU16x22_DeletingDtor_19,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_13,
 };
-extern void *const data_0214892c[] = {
-    (void *)data_0217697c, (void *)data_02176c80, (void *)data_021769c4,
-    (void *)data_02176d18, (void *)data_02176a20, (void *)data_02176d68,
-    (void *)data_02176ac8, (void *)data_02176dbc, (void *)data_021769b0,
-    (void *)data_02176cc8,
+extern void *const s_Diary_PostCancel_3[] = {
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_1, (void *)s_Txt_ArrayU16x22_DeletingDtor_27, (void *)s_Txt_ArrayU16x22_DeletingDtor_5,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_29, (void *)s_Txt_ArrayU16x22_DeletingDtor_9, (void *)s_Txt_ArrayU16x22_DeletingDtor_30,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_16, (void *)s_Txt_ArrayU16x22_DeletingDtor_31, (void *)s_Txt_ArrayU16x22_DeletingDtor_4,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_28,
 };
-extern void *const data_02148954[] = {
-    (void *)data_0217698c, (void *)data_02176c80, (void *)data_02176a08,
-    (void *)data_02176d18, (void *)data_02176bc4, (void *)data_02176d68,
-    (void *)data_02176ab0, (void *)data_02176dbc, (void *)data_0217699c,
-    (void *)data_02176cc8,
+extern void *const s_Diary_PostCancel_4[] = {
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_2, (void *)s_Txt_ArrayU16x22_DeletingDtor_27, (void *)s_Txt_ArrayU16x22_DeletingDtor_8,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_29, (void *)s_Txt_ArrayU16x22_DeletingDtor_23, (void *)s_Txt_ArrayU16x22_DeletingDtor_30,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_15, (void *)s_Txt_ArrayU16x22_DeletingDtor_31, (void *)s_Txt_ArrayU16x22_DeletingDtor_3,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_28,
 };
-extern void *const data_0214897c[] = {
-    (void *)data_02176b4c, (void *)data_02176960, (void *)data_02176950,
-    (void *)data_02176a50, (void *)data_02176958, (void *)data_0217695c,
-    (void *)data_021769f0, (void *)data_02176948, (void *)data_02176964,
-    (void *)data_0217696c, (void *)data_02176954, (void *)data_02176950,
-    (void *)data_02176ae0, (void *)data_0217694c, (void *)data_02176950,
+extern void *const s_Diary_PostCancel_5[] = {
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_20, (void *)s_Txt_Diary_PostCancel_EN, (void *)s_Txt_Diary_PostCancel_IT,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_11, (void *)s_Txt_Diary_PostCancel_FR, (void *)s_Txt_Diary_PostCancel_1_FR,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_7, (void *)s_Txt_Diary_PostCancel_DE, (void *)s_Txt_Diary_PostCancel_1_DE,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_0, (void *)s_Txt_Diary_PostCancel_1_IT, (void *)s_Txt_Diary_PostCancel_IT,
+    (void *)s_Txt_ArrayU16x22_DeletingDtor_17, (void *)s_Txt_Diary_PostCancel_ES, (void *)s_Txt_Diary_PostCancel_IT,
     NULL,
 };
 void *vtbl_HeapArrayChar[] = {
@@ -2719,14 +2719,14 @@ void *vtbl_HeapArrayChar[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-void *data_021762ec[] = {
+void *vtbl_Diary[] = {
     (void *)Diary_Dtor, (void *)Diary_DeletingDtor, (void *)Diary_Update,
     (void *)Diary_Draw, (void *)State_DefaultDrawMain, (void *)Diary_Load,
     (void *)Diary_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
     (void *)State_DefaultVfunc24, (void *)MenuState_OnMessage,
 };
 /* the vtable copies after the compiler-emitted U16Buf vtables: a second .data section [T2] */
-__declspec(dp_tail) void *data_021765b8[] = {
+__declspec(dp_tail) void *s_ArrayU16x22_DeletingDtor_0[] = {
     NULL, NULL, (void *)StateMsg_Dtor,
     (void *)StateMsg_DeletingDtor, NULL, NULL,
     (void *)_ZN2vt9U16Buf768D1Ev, (void *)_ZN2vt9U16Buf768D0Ev, (void *)_ZN2vt9U16Buf7683PtrEi,
@@ -2748,7 +2748,7 @@ __declspec(dp_tail) void *data_021765b8[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-__declspec(dp_tail) void *data_021766a8[] = {
+__declspec(dp_tail) void *vtbl_ClosingFileB[] = {
     (void *)_ZN2vt12ClosingFileBD1Ev, (void *)_ZN2vt12ClosingFileBD0Ev, NULL,
     NULL, (void *)_ZN11ClosingFileD1Ev, (void *)_ZN11ClosingFileD0Ev,
 };
@@ -2765,49 +2765,49 @@ __declspec(dp_tail) void *vtbl_Date[] = {
     NULL, (void *)BufRectDst_Dtor, (void *)BufRectDst_DeletingDtor,
     (void *)BufRect_Index, NULL, NULL,
 };
-__declspec(dp_tail) void *data_02176728[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x16[] = {
     (void *)ArrayU16x16_Dtor, (void *)ArrayU16x16_DeletingDtor, (void *)_ZN5ArrayItLi16EE5BeginEv,
     (void *)_ZNK5ArrayItLi16EE5BeginEv, (void *)_ZN5ArrayItLi16EE3EndEv, (void *)_ZNK5ArrayItLi16EE3EndEv,
     (void *)_ZNK5ArrayItLi16EE4SizeEv, (void *)_ZN5ArrayItLi16EE2AtEi, (void *)_ZNK5ArrayItLi16EE2AtEi,
     (void *)_ZNK5ArrayItLi16EE6OffsetEv, NULL, NULL,
 };
-__declspec(dp_tail) void *data_02176758[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x12[] = {
     (void *)ArrayU16x12_Dtor, (void *)ArrayU16x12_DeletingDtor, (void *)_ZN5ArrayItLi12EE5BeginEv,
     (void *)_ZNK5ArrayItLi12EE5BeginEv, (void *)_ZN5ArrayItLi12EE3EndEv, (void *)_ZNK5ArrayItLi12EE3EndEv,
     (void *)_ZNK5ArrayItLi12EE4SizeEv, (void *)_ZN5ArrayItLi12EE2AtEi, (void *)_ZNK5ArrayItLi12EE2AtEi,
     (void *)_ZNK5ArrayItLi12EE6OffsetEv, NULL, NULL,
 };
-__declspec(dp_tail) void *data_02176788[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x20[] = {
     (void *)ArrayU16x20_Dtor, (void *)ArrayU16x20_DeletingDtor, (void *)_ZN5ArrayItLi20EE5BeginEv,
     (void *)_ZNK5ArrayItLi20EE5BeginEv, (void *)_ZN5ArrayItLi20EE3EndEv, (void *)_ZNK5ArrayItLi20EE3EndEv,
     (void *)_ZNK5ArrayItLi20EE4SizeEv, (void *)_ZN5ArrayItLi20EE2AtEi, (void *)_ZNK5ArrayItLi20EE2AtEi,
     (void *)_ZNK5ArrayItLi20EE6OffsetEv, NULL, NULL,
 };
-__declspec(dp_tail) void *data_021767b8[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x10[] = {
     (void *)ArrayU16x10_Dtor, (void *)ArrayU16x10_DeletingDtor, (void *)_ZN5ArrayItLi10EE5BeginEv,
     (void *)_ZNK5ArrayItLi10EE5BeginEv, (void *)_ZN5ArrayItLi10EE3EndEv, (void *)_ZNK5ArrayItLi10EE3EndEv,
     (void *)_ZNK5ArrayItLi10EE4SizeEv, (void *)_ZN5ArrayItLi10EE2AtEi, (void *)_ZNK5ArrayItLi10EE2AtEi,
     (void *)_ZNK5ArrayItLi10EE6OffsetEv, NULL, NULL,
 };
-__declspec(dp_tail) void *data_021767e8[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x18[] = {
     (void *)ArrayU16x18_Dtor, (void *)ArrayU16x18_DeletingDtor, (void *)_ZN5ArrayItLi18EE5BeginEv,
     (void *)_ZNK5ArrayItLi18EE5BeginEv, (void *)_ZN5ArrayItLi18EE3EndEv, (void *)_ZNK5ArrayItLi18EE3EndEv,
     (void *)_ZNK5ArrayItLi18EE4SizeEv, (void *)_ZN5ArrayItLi18EE2AtEi, (void *)_ZNK5ArrayItLi18EE2AtEi,
     (void *)_ZNK5ArrayItLi18EE6OffsetEv, NULL, NULL,
 };
-__declspec(dp_tail) void *data_02176818[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x14[] = {
     (void *)ArrayU16x14_Dtor, (void *)ArrayU16x14_DeletingDtor, (void *)_ZN5ArrayItLi14EE5BeginEv,
     (void *)_ZNK5ArrayItLi14EE5BeginEv, (void *)_ZN5ArrayItLi14EE3EndEv, (void *)_ZNK5ArrayItLi14EE3EndEv,
     (void *)_ZNK5ArrayItLi14EE4SizeEv, (void *)_ZN5ArrayItLi14EE2AtEi, (void *)_ZNK5ArrayItLi14EE2AtEi,
     (void *)_ZNK5ArrayItLi14EE6OffsetEv, NULL, NULL,
 };
-__declspec(dp_tail) void *data_02176848[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x8[] = {
     (void *)ArrayU16x8_Dtor, (void *)ArrayU16x8_DeletingDtor, (void *)_ZN5ArrayItLi8EE5BeginEv,
     (void *)_ZNK5ArrayItLi8EE5BeginEv, (void *)_ZN5ArrayItLi8EE3EndEv, (void *)_ZNK5ArrayItLi8EE3EndEv,
     (void *)_ZNK5ArrayItLi8EE4SizeEv, (void *)_ZN5ArrayItLi8EE2AtEi, (void *)_ZNK5ArrayItLi8EE2AtEi,
     (void *)_ZNK5ArrayItLi8EE6OffsetEv, NULL, NULL,
 };
-__declspec(dp_tail) void *data_02176878[] = {
+__declspec(dp_tail) void *vtbl_ArrayU16x22[] = {
     (void *)ArrayU16x22_Dtor, (void *)ArrayU16x22_DeletingDtor, (void *)_ZN5ArrayItLi22EE5BeginEv,
     (void *)_ZNK5ArrayItLi22EE5BeginEv, (void *)_ZN5ArrayItLi22EE3EndEv, (void *)_ZNK5ArrayItLi22EE3EndEv,
     (void *)_ZNK5ArrayItLi22EE4SizeEv, (void *)_ZN5ArrayItLi22EE2AtEi, (void *)_ZNK5ArrayItLi22EE2AtEi,
@@ -2827,117 +2827,117 @@ __declspec(dp_tail) void *data_02176878[] = {
     NULL, (void *)BufRect_Dtor, (void *)BufRect_DeletingDtor,
     (void *)BufRect_Index,
 };
-char data_02176948[] = "Ja";
-char data_0217694c[] = "S\xc5";
-char data_02176950[] = "No";
-char data_02176954[] = "S\xc4";
-char data_02176958[] = "Oui";
-char data_0217695c[] = "Non";
-char data_02176960[] = "Yes";
-char data_02176964[] = "Nein";
-char data_0217696c[] = "Sovrascrivere?";
-char data_0217697c[] = "Load complete.";
-char data_0217698c[] = "Save complete.";
-char data_0217699c[] = "Datos guardados.";
-char data_021769b0[] = "Carga completada.";
-char data_021769c4[] = "Chargement termin\xc2.";
-char data_021769d8[] = "You cannot save now.";
-char data_021769f0[] = "Datei \xd0" "berschreiben?";
-char data_02176a08[] = "Sauvegarde termin\xc2" "e.";
-char data_02176a20[] = "Erfolgreich geladen.";
-char data_02176a38[] = "Ora non puoi salvare.";
-char data_02176a50[] = "Veux-tu sauvegarder ?";
-char data_02176a68[] = "Non puoi salvare cos\xc4.";
-char data_02176a80[] = "No puedes guardar as\xc5.";
-char data_02176a98[] = "Sauvegarde impossible.";
-char data_02176ab0[] = "Salvataggio completato.";
-char data_02176ac8[] = "Caricamento completato.";
-char data_02176ae0[] = "\xd3Quieres sobreescribir?";
-char data_02176af8[] = "Now saving.\nPlease wait.";
-char data_02176b14[] = "Speichert.\nBitte warten!";
-char data_02176b30[] = "Ahora no puedes guardar.";
-char data_02176b4c[] = "Do you want to overwrite?";
-char data_02176b68[] = "You cannot save like this.";
-char data_02176b84[] = "Pas de sauvegarde maintenant.";
-char data_02176ba4[] = "Guardando.\nPor favor, espera.";
-char data_02176bc4[] = "Spiel erfolgreich gespeichert.";
-char data_02176be4[] = "Speichern jetzt nicht m\xccglich.";
-char data_02176c04[] = "Salvataggio in corso.\nAttendere.";
-char data_02176c28[] = "Sauvegarde en cours.\nVeuillez patienter.";
-char data_02176c54[] = "Speichern mit vollen H\xbfnden\nnicht m\xccglich.";
-char data_02176c80[] = "Could not access data.\nTurn the power off and \nreinsert the Game Card.";
-char data_02176cc8[] = "No se puede acceder a los\ndatos. Apaga la consola y\nreinserta la tarjeta DS.";
-char data_02176d18[] = "Donn\xc2" "es inaccessibles.\nVeuillez \xc2teindre la console\net r\xc2ins\xc2rer la carte DS.";
-char data_02176d68[] = "Zugriff auf Daten nicht\nm\xccglich. System ausschalten -\nDS-Karte erneut einstecken.";
-char data_02176dbc[] = "Impossibile accedere ai dati.\nSpegnere la console e inserire\nnuovamente la scheda DS.";
-char data_02176e14[] = "Printemps";
-char data_02176e20[] = "Et\xc2";
-char data_02176e24[] = "Automne";
-char data_02176e2c[] = "Hiver";
-char data_02176e34[] = "Le %s %s, ann\xc2" "e %s,";
-char data_02176e48[] = "Fr\xd0hling";
-char data_02176e54[] = "Sommer";
-char data_02176e5c[] = "Herbst";
-char data_02176e64[] = "Winter";
-char data_02176e6c[] = "%s. %s, Jahr %s";
-char data_02176e7c[] = "Primavera";
-char data_02176e88[] = "Estate";
-char data_02176e90[] = "Autunno";
-char data_02176e98[] = "Inverno";
-char data_02176ea0[] = "%s %s, anno %s";
-char data_02176eb0[] = "Verano";
-char data_02176eb8[] = "Oto\xc8o";
-char data_02176ec0[] = "Invierno";
-char data_02176ecc[] = "%s de %s, a\xc8o %s";
-char data_02176ee0[] = "Spring";
-char data_02176ee8[] = "Summer";
-char data_02176ef0[] = "Autumn";
-char data_02176ef8[] = "%s %s Year %s";
-char data_02176f08[] = "Charger";
-char data_02176f10[] = "Sauvegarder";
-char data_02176f1c[] = "Journal 1";
-char data_02176f28[] = "Journal 2";
-char data_02176f34[] = "Laden";
-char data_02176f3c[] = "Speichern";
-char data_02176f48[] = "Tagebuch 1";
-char data_02176f54[] = "Tagebuch 2";
-char data_02176f60[] = "Carica";
-char data_02176f68[] = "Salva";
-char data_02176f70[] = "Diario 1";
-char data_02176f7c[] = "Diario 2";
-char data_02176f88[] = "Cargar";
-char data_02176f90[] = "Guardar";
-char data_02176f98[] = "Load";
-char data_02176fa0[] = "Save";
-char data_02176fa8[] = "Diary 1";
-char data_02176fb0[] = "Diary 2";
-char data_02176fb8[] = "Pas de sauvegarde de donn\xc2" "es.";
-char data_02176fd8[] = "Pour charger cette sauvegarde,\nveuillez changer la langue\nde votre Nintendo DS.";
-char data_02177028[] = "Veux-tu charger ce fichier ?";
-char data_02177048[] = "Es gibt keine Speicherdaten.";
-char data_02177068[] = "Um diesen Spielstand zu laden,\n\xbfndere bitte die Sprach-\neinstellung deines Systems.";
-char data_021770bc[] = "Diese Datei laden?";
-char data_021770d0[] = "Nessun dato salvato.";
-char data_021770e8[] = "Per caricare questa partita\ndevi cambiare la lingua nelle\nimpostazioni del Nintendo DS.";
-char data_02177140[] = "Caricare questo file?";
-char data_02177158[] = "No hay datos guardados.";
-char data_02177170[] = "Para cargar la partida\nguardada, cambia el idioma\ndel sistema Nintendo DS.";
-char data_021771bc[] = "\xd3Quieres cargar este archivo?";
-char data_021771dc[] = "There is no save data.";
-char data_021771f4[] = "To load this save game file,\nplease change the language\nsetting of Nintendo DS system.";
-char data_0217724c[] = "Do you want to load this file?";
-char data_0217726c[] = "\xff \n\xff! Ferme \xff\"";
-char data_0217727c[] = "\xff \n\"\xff!\" Bauernhof, \xff\"";
-char data_02177294[] = "\xff \n\xff! Fattoria \xff\"";
-char data_021772a8[] = "\xff \n\xff! Granja \xff\"";
-char data_021772b8[] = "\xff \n\xff! Farm \xff\"";
-char data_021772c8[] = "Chargement en cours...";
-char data_021772e0[] = "Sauvegarde en cours.\nMerci de patienter.";
-char data_0217730c[] = "Diese Daten laden.";
-char data_02177320[] = "Speichervorgang... Bitte\nKonsole nicht ausschalten\noder Spiel entfernen.";
-char data_0217736c[] = "Caricamento dati in corso.";
-char data_02177388[] = "Cargar estos datos.";
-char data_0217739c[] = "Load this data.";
+char s_Txt_Diary_PostCancel_DE[] = "Ja";
+char s_Txt_Diary_PostCancel_ES[] = "S\xc5";
+char s_Txt_Diary_PostCancel_IT[] = "No";
+char s_Txt_Diary_PostCancel_1_IT[] = "S\xc4";
+char s_Txt_Diary_PostCancel_FR[] = "Oui";
+char s_Txt_Diary_PostCancel_1_FR[] = "Non";
+char s_Txt_Diary_PostCancel_EN[] = "Yes";
+char s_Txt_Diary_PostCancel_1_DE[] = "Nein";
+char s_Txt_ArrayU16x22_DeletingDtor_0[] = "Sovrascrivere?";
+char s_Txt_ArrayU16x22_DeletingDtor_1[] = "Load complete.";
+char s_Txt_ArrayU16x22_DeletingDtor_2[] = "Save complete.";
+char s_Txt_ArrayU16x22_DeletingDtor_3[] = "Datos guardados.";
+char s_Txt_ArrayU16x22_DeletingDtor_4[] = "Carga completada.";
+char s_Txt_ArrayU16x22_DeletingDtor_5[] = "Chargement termin\xc2.";
+char s_Txt_ArrayU16x22_DeletingDtor_6[] = "You cannot save now.";
+char s_Txt_ArrayU16x22_DeletingDtor_7[] = "Datei \xd0" "berschreiben?";
+char s_Txt_ArrayU16x22_DeletingDtor_8[] = "Sauvegarde termin\xc2" "e.";
+char s_Txt_ArrayU16x22_DeletingDtor_9[] = "Erfolgreich geladen.";
+char s_Txt_ArrayU16x22_DeletingDtor_10[] = "Ora non puoi salvare.";
+char s_Txt_ArrayU16x22_DeletingDtor_11[] = "Veux-tu sauvegarder ?";
+char s_Txt_ArrayU16x22_DeletingDtor_12[] = "Non puoi salvare cos\xc4.";
+char s_Txt_ArrayU16x22_DeletingDtor_13[] = "No puedes guardar as\xc5.";
+char s_Txt_ArrayU16x22_DeletingDtor_14[] = "Sauvegarde impossible.";
+char s_Txt_ArrayU16x22_DeletingDtor_15[] = "Salvataggio completato.";
+char s_Txt_ArrayU16x22_DeletingDtor_16[] = "Caricamento completato.";
+char s_Txt_ArrayU16x22_DeletingDtor_17[] = "\xd3Quieres sobreescribir?";
+char s_Txt_Diary_PostCancel_1_EN[] = "Now saving.\nPlease wait.";
+char s_Txt_ArrayU16x22_DeletingDtor_18[] = "Speichert.\nBitte warten!";
+char s_Txt_ArrayU16x22_DeletingDtor_19[] = "Ahora no puedes guardar.";
+char s_Txt_ArrayU16x22_DeletingDtor_20[] = "Do you want to overwrite?";
+char s_Txt_ArrayU16x22_DeletingDtor_21[] = "You cannot save like this.";
+char s_Txt_ArrayU16x22_DeletingDtor_22[] = "Pas de sauvegarde maintenant.";
+char s_Txt_Diary_PostCancel_1_ES[] = "Guardando.\nPor favor, espera.";
+char s_Txt_ArrayU16x22_DeletingDtor_23[] = "Spiel erfolgreich gespeichert.";
+char s_Txt_ArrayU16x22_DeletingDtor_24[] = "Speichern jetzt nicht m\xccglich.";
+char s_Txt_Diary_PostCancel_2_IT[] = "Salvataggio in corso.\nAttendere.";
+char s_Txt_ArrayU16x22_DeletingDtor_25[] = "Sauvegarde en cours.\nVeuillez patienter.";
+char s_Txt_ArrayU16x22_DeletingDtor_26[] = "Speichern mit vollen H\xbfnden\nnicht m\xccglich.";
+char s_Txt_ArrayU16x22_DeletingDtor_27[] = "Could not access data.\nTurn the power off and \nreinsert the Game Card.";
+char s_Txt_ArrayU16x22_DeletingDtor_28[] = "No se puede acceder a los\ndatos. Apaga la consola y\nreinserta la tarjeta DS.";
+char s_Txt_ArrayU16x22_DeletingDtor_29[] = "Donn\xc2" "es inaccessibles.\nVeuillez \xc2teindre la console\net r\xc2ins\xc2rer la carte DS.";
+char s_Txt_ArrayU16x22_DeletingDtor_30[] = "Zugriff auf Daten nicht\nm\xccglich. System ausschalten -\nDS-Karte erneut einstecken.";
+char s_Txt_ArrayU16x22_DeletingDtor_31[] = "Impossibile accedere ai dati.\nSpegnere la console e inserire\nnuovamente la scheda DS.";
+char s_Txt_Diary_SetSaveHeaderText_FR[] = "Printemps";
+char s_Txt_Diary_SetSaveHeaderText_1_FR[] = "Et\xc2";
+char s_Txt_Diary_SetSaveHeaderText_2_FR[] = "Automne";
+char s_Txt_Diary_SetSaveHeaderText_3_FR[] = "Hiver";
+char s_Txt_Diary_SetSaveHeaderText_4_FR[] = "Le %s %s, ann\xc2" "e %s,";
+char s_Txt_Diary_SetSaveHeaderText_DE[] = "Fr\xd0hling";
+char s_Txt_Diary_SetSaveHeaderText_1_DE[] = "Sommer";
+char s_Txt_Diary_SetSaveHeaderText_2_DE[] = "Herbst";
+char s_Txt_Diary_SetSaveHeaderText_3_DE[] = "Winter";
+char s_Txt_Diary_SetSaveHeaderText_4_DE[] = "%s. %s, Jahr %s";
+char s_Txt_Diary_SetSaveHeaderText_IT[] = "Primavera";
+char s_Txt_Diary_SetSaveHeaderText_1_IT[] = "Estate";
+char s_Txt_Diary_SetSaveHeaderText_2_IT[] = "Autunno";
+char s_Txt_Diary_SetSaveHeaderText_3_IT[] = "Inverno";
+char s_Txt_Diary_SetSaveHeaderText_4_IT[] = "%s %s, anno %s";
+char s_Txt_Diary_SetSaveHeaderText_ES[] = "Verano";
+char s_Txt_Diary_SetSaveHeaderText_1_ES[] = "Oto\xc8o";
+char s_Txt_Diary_SetSaveHeaderText_2_ES[] = "Invierno";
+char s_Txt_Diary_SetSaveHeaderText_3_ES[] = "%s de %s, a\xc8o %s";
+char s_Txt_Diary_SetSaveHeaderText_EN[] = "Spring";
+char s_Txt_Diary_SetSaveHeaderText_1_EN[] = "Summer";
+char s_Txt_Diary_SetSaveHeaderText_2_EN[] = "Autumn";
+char s_Txt_Diary_SetSaveHeaderText_3_EN[] = "%s %s Year %s";
+char s_Txt_Diary_InitGraphics_FR[] = "Charger";
+char s_Txt_Diary_InitGraphics_1_FR[] = "Sauvegarder";
+char s_Txt_Diary_InitGraphics_0[] = "Journal 1";
+char s_Txt_Diary_InitGraphics_1[] = "Journal 2";
+char s_Txt_Diary_InitGraphics_DE[] = "Laden";
+char s_Txt_Diary_InitGraphics_1_DE[] = "Speichern";
+char s_Txt_Diary_InitGraphics_2[] = "Tagebuch 1";
+char s_Txt_Diary_InitGraphics_3[] = "Tagebuch 2";
+char s_Txt_Diary_InitGraphics_IT[] = "Carica";
+char s_Txt_Diary_InitGraphics_1_IT[] = "Salva";
+char s_Txt_Diary_InitGraphics_4[] = "Diario 1";
+char s_Txt_Diary_InitGraphics_5[] = "Diario 2";
+char s_Txt_Diary_InitGraphics_ES[] = "Cargar";
+char s_Txt_Diary_InitGraphics_1_ES[] = "Guardar";
+char s_Txt_Diary_InitGraphics_EN[] = "Load";
+char s_Txt_Diary_InitGraphics_1_EN[] = "Save";
+char s_Txt_Diary_InitGraphics_6[] = "Diary 1";
+char s_Txt_Diary_InitGraphics_7[] = "Diary 2";
+char s_Txt_Diary_PostCancel_2_FR[] = "Pas de sauvegarde de donn\xc2" "es.";
+char s_Txt_Diary_PostCancel_3_FR[] = "Pour charger cette sauvegarde,\nveuillez changer la langue\nde votre Nintendo DS.";
+char s_Txt_Diary_PostCancel_4_FR[] = "Veux-tu charger ce fichier ?";
+char s_Txt_Diary_PostCancel_2_DE[] = "Es gibt keine Speicherdaten.";
+char s_Txt_Diary_PostCancel_3_DE[] = "Um diesen Spielstand zu laden,\n\xbfndere bitte die Sprach-\neinstellung deines Systems.";
+char s_Txt_Diary_PostCancel_4_DE[] = "Diese Datei laden?";
+char s_Txt_Diary_PostCancel_3_IT[] = "Nessun dato salvato.";
+char s_Txt_Diary_PostCancel_4_IT[] = "Per caricare questa partita\ndevi cambiare la lingua nelle\nimpostazioni del Nintendo DS.";
+char s_Txt_Diary_PostCancel_5_IT[] = "Caricare questo file?";
+char s_Txt_Diary_PostCancel_2_ES[] = "No hay datos guardados.";
+char s_Txt_Diary_PostCancel_3_ES[] = "Para cargar la partida\nguardada, cambia el idioma\ndel sistema Nintendo DS.";
+char s_Txt_Diary_PostCancel_4_ES[] = "\xd3Quieres cargar este archivo?";
+char s_Txt_Diary_PostCancel_2_EN[] = "There is no save data.";
+char s_Txt_Diary_PostCancel_3_EN[] = "To load this save game file,\nplease change the language\nsetting of Nintendo DS system.";
+char s_Txt_Diary_PostCancel_4_EN[] = "Do you want to load this file?";
+char s_Txt_Diary_PostCancel_5_FR[] = "\xff \n\xff! Ferme \xff\"";
+char s_Txt_Diary_PostCancel_5_DE[] = "\xff \n\"\xff!\" Bauernhof, \xff\"";
+char s_Txt_Diary_PostCancel_6_IT[] = "\xff \n\xff! Fattoria \xff\"";
+char s_Txt_Diary_PostCancel_5_ES[] = "\xff \n\xff! Granja \xff\"";
+char s_Txt_Diary_PostCancel_5_EN[] = "\xff \n\xff! Farm \xff\"";
+char s_Txt_Diary_PostCancel_6_FR[] = "Chargement en cours...";
+char s_Txt_Diary_PostCancel_7_FR[] = "Sauvegarde en cours.\nMerci de patienter.";
+char s_Txt_Diary_PostCancel_6_DE[] = "Diese Daten laden.";
+char s_Txt_Diary_PostCancel_7_DE[] = "Speichervorgang... Bitte\nKonsole nicht ausschalten\noder Spiel entfernen.";
+char s_Txt_Diary_PostCancel_7_IT[] = "Caricamento dati in corso.";
+char s_Txt_Diary_PostCancel_6_ES[] = "Cargar estos datos.";
+char s_Txt_Diary_PostCancel_6_EN[] = "Load this data.";
 /* "" and two unreferenced words after the strings: a char array (own section) */
 char s_EmptyString[12] = {0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0};
 #pragma explicit_zero_data reset

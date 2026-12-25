@@ -1,7 +1,7 @@
 #include "game/GameClock.h"
 #include "game/UiScreen.h"
 
-/* Screen 0x0204B9B4 (vtable data_0218143c). */
+/* Screen 0x0204B9B4 (vtable vtbl_ShoppingChannel). */
 struct ShoppingChannel : StationProgram {
     ConsObj res1E38;  /* 0x1E38 */
     ButtonSpriteView obj1E44;  /* 0x1E44 */
@@ -22,8 +22,8 @@ UI_GD_ASSERT_OFFSET(ShoppingChannel, unk1F1C, 0x1F1C);
 
 extern "C" {
 
-extern const u8 data_0214d0e4[];
-extern char data_0218143c[];
+extern const u8 s_ShoppingChannel_PickProduct_0[];
+extern char vtbl_ShoppingChannel[];
 void ShoppingChannel_PickProduct(ShoppingChannel *self);
 void ShoppingChannel_ShowText(ShoppingChannel *self, int index);
 BOOL Building_GetOwnedBit(int id);
@@ -59,7 +59,7 @@ extern "C" {
 // 0x0204b9b4
 ShoppingChannel *ShoppingChannel_Construct(ShoppingChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x35, 2, 0);
-    self->vtable = data_0218143c;
+    self->vtable = vtbl_ShoppingChannel;
     shview::ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     shview::ConsObj_Construct(&self->res1E74);
@@ -325,7 +325,7 @@ void ShoppingChannel_PickProduct(ShoppingChannel *self) {
     found:
         if (self->choice != 0x18) {
             self->text1 = 0xd;
-            self->text2 = data_0214d0e4[self->choice];
+            self->text2 = s_ShoppingChannel_PickProduct_0[self->choice];
             return;
         }
     } while (--n >= 0);

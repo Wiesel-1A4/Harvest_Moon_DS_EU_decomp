@@ -7,14 +7,14 @@
 
 extern "C" {
 
-extern char data_02183440[];
+extern char vtbl_ContestEntry[];
 void SizeBase_Dtor(void *self);
 void HeapArrayU16_Dtor2(void *self);
 TalkScreenState *TalkScreenMain_DtorBody(TalkScreenState *self);
 void _ZN12UiIconSpriteD1Ev(void *self);
 void __cxa_vec_cleanup(void *array, u32 count, u32 size, void *dtor);
 extern u32 g_VramFreeOffset;
-extern const char data_02183528[];  /* "%9dG" */
+extern const char s_Txt_ContestEntry_Construct_0[];  /* "%9dG" */
 extern GameData *g_GameData;
 TalkScreenState *TalkScreenMain_Construct(TalkScreenState *self, StateMachine *owner, int id, TalkArg *arg, int screen);
 ButtonSpriteView *UiButtonSprite_ConstructAt(ButtonSpriteView *self, int a1, int a2, int a3, int x, int y);
@@ -54,7 +54,7 @@ ContestEntryState *ContestEntry_Construct(ContestEntryState *self, StateMachine 
     arg.sub = TalkArgSub(prevState == 0x42 ? 0x23 : (prevState == 0x43 ? 0x2a : -1), -1,
                          prevState == 0x42 ? 0x23 : (prevState == 0x43 ? 0x2a : -1), -1, 0, 0, 0x19);
     TalkScreenMain_Construct(self, owner, kind + 0x5a, &arg, 3);
-    self->vtable = data_02183440;
+    self->vtable = vtbl_ContestEntry;
     ConsObj_Construct(&self->res2510);
     UI_BUTTON_CONSTRUCT(b, self->button251C, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
     self->unk255D = 0;
@@ -92,7 +92,7 @@ ContestEntryState *ContestEntry_Construct(ContestEntryState *self, StateMachine 
     TextRenderer_SetArea0Chr(&self->text, chr);
     TextRenderer_UseArea0(&self->text);
     if ((u32)(self->prevState - 0x42) <= 1 && g_GameData->language != 0) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_02183528, g_GameData->money);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_ContestEntry_Construct_0, g_GameData->money);
     }
     TextRenderer_SetArea1Chr(&self->text, chr);
     TextRenderer_UseArea1(&self->text);
@@ -179,7 +179,7 @@ void _ZNK9HeapArrayItE6OffsetEv(void);
 u32 data_02183420[] = {
     0xffff0000, 0x00000002, 0x00000052, 0x00000037, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_02183440[] = {
+void *vtbl_ContestEntry[] = {
     (void *)ContestEntry_Dtor, (void *)ContestEntry_DeletingDtor, (void *)ContestEntry_Update,
     (void *)TalkScreenMain_Draw, (void *)ContestEntry_DrawMain, (void *)ContestEntry_VBlank,
     (void *)ContestEntry_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -201,7 +201,7 @@ void *data_02183440[] = {
     (void *)_ZNK9HeapArrayItE4SizeEv, (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi,
     (void *)_ZNK9HeapArrayItE6OffsetEv,
 };
-char data_02183528[] = "%9dG";
+char s_Txt_ContestEntry_Construct_0[] = "%9dG";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

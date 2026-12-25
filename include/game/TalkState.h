@@ -14,7 +14,7 @@
  * Shared small objects of the batch-D states.
  */
 
-/* Rectangle size base (vtable data_02174cbc, ctor SizeBase_Construct(self, width, height)). */
+/* Rectangle size base (vtable vtbl_SizeBase, ctor SizeBase_Construct(self, width, height)). */
 struct SizeBase {
     void *vtable;  /* 0x0 */
     int width;     /* 0x4 */
@@ -47,8 +47,8 @@ struct RectObj {
 
 /*
  * Rectangle of a u16 buffer with an iteration index: built by the copy constructor
- * BufRect_Copy (vtable data_02174cf0, index 0), then given the buffer; destination vtable
- * data_02174c48, source vtable data_02175d14. BufRect_Blit copies src into dst.
+ * BufRect_Copy (vtable vtbl_BufRect, index 0), then given the buffer; destination vtable
+ * vtbl_BufRectDst, source vtable vtbl_BufRectSrc. BufRect_Blit copies src into dst.
  */
 struct BufRect {
     void *vtable;  /* 0x00 */

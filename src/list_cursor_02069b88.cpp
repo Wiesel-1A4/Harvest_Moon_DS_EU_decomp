@@ -5,7 +5,7 @@
 
 extern "C" {
 
-extern char data_02190400[];
+extern char s_TalkState_Construct_0[];
 extern u16 g_KeysPressed;  /* keys pressed this frame */
 extern u16 g_KeysRepeated;  /* keys repeated */
 void CellSprite_SetAnimation(UiDrawable *self, const void *cells, int a2, int a3);
@@ -14,7 +14,7 @@ void TextWindow_ScrollTo(TextWindow *self, int scrollY);
 
 // 0x02069b88
 void ListCursor_Init(ListCursor *self, UiDrawable *sprite, int x, int y, s8 count) {
-    CellSprite_SetAnimation(sprite, data_02190400, 0, 0);
+    CellSprite_SetAnimation(sprite, s_TalkState_Construct_0, 0, 0);
     self->x = x;
     self->y = y;
     self->x0 = x;

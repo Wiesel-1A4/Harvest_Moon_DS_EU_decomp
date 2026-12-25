@@ -16,7 +16,7 @@
 /* Record of a helper sprite: SpriteRec (game/SpriteStatus.h). */
 
 /*
- * Work spot (4 bytes): entries of the tables data_0215543c / data_021554dc (dsd splits them at
+ * Work spot (4 bytes): entries of the tables s_SpriteWork_HomeSpots / s_SpriteWork_HomeSpots2 (dsd splits them at
  * +2/+3: data_0215543e/f, data_021554de/f), indexed by the work slot (SpriteWork_WorkerGoHome).
  */
 struct SpriteSpot {
@@ -93,7 +93,7 @@ public:
     u8 unk4D;         /* 0x4D */
     s8 unk4E;         /* 0x4E */
     s8 unk4F;         /* 0x4F */
-    s8 level;         /* 0x50: level (column of the 10-byte tables; row of data_02154dd4 / data_02154e0c / ...) */
+    s8 level;         /* 0x50: level (column of the 10-byte tables; row of s_SpriteWork_WalkSpeed / s_SpriteWork_FishChance / ...) */
     u8 unk51;         /* 0x51 */
     s16 stepCounter;        /* 0x52: step counter (moves 0x10 steps) */
     s16 actionTimer;        /* 0x54: timer (frames until the next action) */
@@ -103,7 +103,7 @@ public:
     s16 unk60;        /* 0x60: -1 at reset */
     s16 unk62;        /* 0x62: -1 at reset */
     int targetFound;        /* 0x64: target found (Field_FindHarvestable) */
-    int targetIndex;        /* 0x68: target index for Field_FindHarvestable (from the global data_022b7314) */
+    int targetIndex;        /* 0x68: target index for Field_FindHarvestable (from the global g_SpriteWork_WorkerJobWater_0) */
     int targetIndexValid;        /* 0x6C: unk68 valid */
     void *farmAnimals;      /* 0x70: scene + 0x35C8 */
     StateMachine *sm; /* 0x74: scene + 0x3680 */

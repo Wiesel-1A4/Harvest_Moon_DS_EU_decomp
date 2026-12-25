@@ -5,7 +5,7 @@
 
 extern "C" {
 
-char data_021865a8[] = " ";  /* also used by shop_0206a694.cpp (same original TU) */
+char s_Txt_ListCursor_UpdateQuantity_0[] = " ";  /* also used by shop_0206a694.cpp (same original TU) */
 extern u16 g_KeysPressed;     /* keys pressed this frame */
 extern u16 g_KeysRepeated;     /* keys repeated */
 void TextRenderer_PrintTiles(TextRenderer *self, TextWindow *window, int x, int y, const char *fmt, ...);
@@ -75,21 +75,21 @@ int ListCursor_UpdateQuantity(ListCursor *self, TextWindow *window, TextRenderer
     }
     if (keys & 2) {
         self->selected = -1;
-        TextRenderer_PrintTiles(renderer, window, self->qtyX, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-        TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY, data_021865a8);
-        TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-        TextRenderer_PrintTiles(renderer, window, self->qtyX + 1, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-        TextRenderer_PrintTiles(renderer, window, self->qtyX + 2, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
+        TextRenderer_PrintTiles(renderer, window, self->qtyX, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+        TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY, s_Txt_ListCursor_UpdateQuantity_0);
+        TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+        TextRenderer_PrintTiles(renderer, window, self->qtyX + 1, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+        TextRenderer_PrintTiles(renderer, window, self->qtyX + 2, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
         return 0;
     }
     if (g_KeysPressed & 1) {
         self->selected = -1;
         if (redraw) {
-            TextRenderer_PrintTiles(renderer, window, self->qtyX, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-            TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY, data_021865a8);
-            TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-            TextRenderer_PrintTiles(renderer, window, self->qtyX + 1, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-            TextRenderer_PrintTiles(renderer, window, self->qtyX + 2, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
+            TextRenderer_PrintTiles(renderer, window, self->qtyX, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+            TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY, s_Txt_ListCursor_UpdateQuantity_0);
+            TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+            TextRenderer_PrintTiles(renderer, window, self->qtyX + 1, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+            TextRenderer_PrintTiles(renderer, window, self->qtyX + 2, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
         }
         return 1;
     }

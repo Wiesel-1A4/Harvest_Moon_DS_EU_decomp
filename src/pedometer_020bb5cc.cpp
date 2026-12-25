@@ -8,10 +8,10 @@
 
 extern "C" {
 
-extern const u16 data_02154634;
-extern const u16 data_02154632;
-extern const u16 data_02154630;  /* also read by player_020fe49c.cpp */
-extern const u32 data_0215462c;  /* step limit */
+extern const u16 s_ToolLevel_Set_1;
+extern const u16 s_ToolLevel_Set_0;
+extern const u16 s_ToolExp_Set_0;  /* also read by player_020fe49c.cpp */
+extern const u32 s_Pedometer_SetSteps_0;  /* step limit */
 extern GameData *g_GameData;
 extern u8 g_FsHooks;
 void _ZN18ScopedRucksackViewD1Ev(RucksackViewObj *self);  /* destructor */
@@ -66,7 +66,7 @@ u32 Pedometer_AddSteps(int steps) {
 void Pedometer_SetSteps(u32 steps) {
     u32 v = steps;
     Unk7420 *p = &g_GameData->sub7420;
-    p->pedometerSteps = Clamp<u32>(v, 0, data_0215462c);
+    p->pedometerSteps = Clamp<u32>(v, 0, s_Pedometer_SetSteps_0);
 }
 
 // 0x020bb6ec
@@ -100,7 +100,7 @@ void ToolExp_Set(int i, int value) {
     }
     u16 v = value;
     Unk7420 *p = &g_GameData->sub7420;
-    p->toolExp[i] = Clamp<u16>(v, 0, data_02154630);
+    p->toolExp[i] = Clamp<u16>(v, 0, s_ToolExp_Set_0);
 }
 
 // 0x020bb7ac
@@ -127,37 +127,37 @@ void ToolLevel_Set(int which, int value) {
     case 0: {
         u16 v = value;
         Unk7420 *p = &g_GameData->sub7420;
-        p->bits8.f0 = Clamp<u16>(v, data_02154632, data_02154634);
+        p->bits8.f0 = Clamp<u16>(v, s_ToolLevel_Set_0, s_ToolLevel_Set_1);
         break;
     }
     case 1: {
         u16 v = value;
         Unk7420 *p = &g_GameData->sub7420;
-        p->bits8.f1 = Clamp<u16>(v, data_02154632, data_02154634);
+        p->bits8.f1 = Clamp<u16>(v, s_ToolLevel_Set_0, s_ToolLevel_Set_1);
         break;
     }
     case 2: {
         u16 v = value;
         Unk7420 *p = &g_GameData->sub7420;
-        p->bits8.f2 = Clamp<u16>(v, data_02154632, data_02154634);
+        p->bits8.f2 = Clamp<u16>(v, s_ToolLevel_Set_0, s_ToolLevel_Set_1);
         break;
     }
     case 3: {
         u16 v = value;
         Unk7420 *p = &g_GameData->sub7420;
-        p->bits8.f3 = Clamp<u16>(v, data_02154632, data_02154634);
+        p->bits8.f3 = Clamp<u16>(v, s_ToolLevel_Set_0, s_ToolLevel_Set_1);
         break;
     }
     case 4: {
         u16 v = value;
         Unk7420 *p = &g_GameData->sub7420;
-        p->bits8.f4 = Clamp<u16>(v, data_02154632, data_02154634);
+        p->bits8.f4 = Clamp<u16>(v, s_ToolLevel_Set_0, s_ToolLevel_Set_1);
         break;
     }
     case 5: {
         u16 v = value;
         Unk7420 *p = &g_GameData->sub7420;
-        p->bits8.f5 = Clamp<u16>(v, data_02154632, data_02154634);
+        p->bits8.f5 = Clamp<u16>(v, s_ToolLevel_Set_0, s_ToolLevel_Set_1);
         break;
     }
     }
@@ -181,7 +181,7 @@ template <> BOOL ItemView<54>::HasItems(const Item &item, int count) {
 
 /* Clamp bounds; defined after the functions, which keeps them in source order (data defined before the
  * first function is reordered). The lower bounds 0 of two setters are literals (temporaries in .data). */
-extern "C" const u32 data_0215462c = 1000000000;  /* step limit */
-extern "C" const u16 data_02154630 = 0xFFFF;
-extern "C" const u16 data_02154632 = 0;
-extern "C" const u16 data_02154634 = 7;
+extern "C" const u32 s_Pedometer_SetSteps_0 = 1000000000;  /* step limit */
+extern "C" const u16 s_ToolExp_Set_0 = 0xFFFF;
+extern "C" const u16 s_ToolLevel_Set_0 = 0;
+extern "C" const u16 s_ToolLevel_Set_1 = 7;

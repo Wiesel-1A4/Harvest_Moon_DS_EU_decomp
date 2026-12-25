@@ -39,7 +39,7 @@ struct RecordEntry {
 };
 
 /*
- * "Farm Balance Sheet" graph page (ctor BalanceGraphMenu_Construct, vtable data_0217d3d0): daily income and
+ * "Farm Balance Sheet" graph page (ctor BalanceGraphMenu_Construct, vtable s_BalanceGraphMenu_Construct_0): daily income and
  * expense bars of the season.
  */
 struct BalanceGraphMenu : TextListMenu {
@@ -49,7 +49,7 @@ struct BalanceGraphMenu : TextListMenu {
 #define SHIPMENT_ITEMS 0x112
 
 /*
- * "Shipment List" page (ctor ShipmentListMenu_Construct, vtable data_0217ea78): shipped count of each of the
+ * "Shipment List" page (ctor ShipmentListMenu_Construct, vtable vtbl_ShipmentListMenu): shipped count of each of the
  * 0x112 shippable items (Shipment_GetCount); touching a row toggles between count and name, the
  * list buttons open the item's record page (state 0x1D).
  */
@@ -61,11 +61,11 @@ struct ShipmentListMenu : TextListMenu {
 };
 
 /*
- * Item record page opened from the shipment list (ctor ItemRecordMenu_Construct, vtable data_0217eb84):
+ * Item record page opened from the shipment list (ctor ItemRecordMenu_Construct, vtable vtbl_ItemRecordMenu):
  * the item's icon and 100 rows "Lv n" with four marks (Shipment_IsRecorded).
  */
 struct ItemRecordMenu : TextListMenu {
-    int item;                 /* 0xBABC: data_021bf924 (set by the shipment list) */
+    int item;                 /* 0xBABC: g_ItemRecordMenu_Construct_0 (set by the shipment list) */
     int itemIcon;             /* 0xBAC0: index of the item's icon in icons[] */
     ConsObj cells;        /* 0xBAC4: cons_obj entry 0x32 */
     ButtonSpriteView marks[4];     /* 0xBAD0: column header sprites (ctor UiButtonSprite_ConstructAt2) */

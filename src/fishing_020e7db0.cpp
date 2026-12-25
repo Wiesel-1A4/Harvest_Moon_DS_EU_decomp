@@ -6,9 +6,9 @@
 
 extern "C" {
 
-extern const s8 data_0215594c[];
+extern const s8 s_FatigueByKind[];
 extern GameData *const g_GameData;
-extern u8 data_022ba268;
+extern u8 g_Fishing_UpdateCast_0;
 void FishRecord_Add(int fish, int size, int kind);
 int FishRecord_GetBestSize(int id);
 int Item_GetFatigueById(int item);
@@ -28,7 +28,7 @@ void SpriteAnim_Play(MapSpriteAnim *anim, int index, int a2);
 // 0x020e7db0
 void Fatigue_AddByKind(int index) {
     GameData *gd = g_GameData;
-    s8 amount = data_0215594c[index];
+    s8 amount = s_FatigueByKind[index];
     s16 v = gd->unkF;
     v += Fatigue_AccessoryDelta(amount);
     if (gd->unk29 < v) {
@@ -132,7 +132,7 @@ BOOL Fishing_UpdateCast(Fishing *self) {
             self->y = self->line.bobber.y;
         }
         if (self->map->id == 1) {
-            data_022ba268 = 1;
+            g_Fishing_UpdateCast_0 = 1;
         }
         return TRUE;
     }
@@ -243,79 +243,79 @@ int Fishing_Resolve(Fishing *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0215594c[] = {
+extern const u32 s_FatigueByKind[] = {
     0x03020101, 0x020a0504, 0xfefbff0a, 0x01010201, 0x000001ff,
 };
-extern const u16 data_02155960[] = {
+extern const u16 s_FishHookTime_LowerRiver[] = {
     0xb45a,
 };
-extern const u16 data_02155962[] = {
+extern const u16 s_FishHookTime_Pier[] = {
     0x963c,
 };
-extern const u16 data_02155964[] = {
+extern const u16 s_FishHookTime_MountainPool[] = {
     0x963c,
 };
-extern const u16 data_02155966[] = {
+extern const u16 s_FishHookTime_GoddessSpring[] = {
     0xb45a,
 };
-extern const u16 data_02155968[] = {
+extern const u16 s_FishHookTime_UpperRiver[] = {
     0x963c,
 };
-extern const u16 data_0215596a[] = {
+extern const u16 s_FishHookTime_Pond[] = {
     0xb45a,
 };
-extern const u16 data_0215596c[] = {
+extern const u16 s_FishHookTime_Sea[] = {
     0xb478,
 };
-extern const u16 data_0215596e[] = {
+extern const u16 s_FishHookTime_HotSpring[] = {
     0x963c,
 };
-extern const u32 data_02155970[] = {
+extern const u32 s_FishRates_LowerRiver[] = {
     0x0461400a,
 };
-extern const u32 data_02155974[] = {
+extern const u32 s_FishRates_GoddessSpring[] = {
     0x04b05014,
 };
-extern const u32 data_02155978[] = {
+extern const u32 s_FishRates_UpperRiver[] = {
     0x0500a00a,
 };
-extern const u32 data_0215597c[] = {
+extern const u32 s_FishRates_Pond[] = {
     0x1540500a,
 };
-extern const u32 data_02155980[] = {
+extern const u32 s_FishRates_Sea[] = {
     0x33c19a02,
 };
-extern const u32 data_02155984[] = {
+extern const u32 s_FishRates_Pier[] = {
     0x34d0a00a,
 };
-extern const u32 data_02155988[] = {
+extern const u32 s_FishRates_HotSpring[] = {
     0x30000061,
 };
-extern const u32 data_0215598c[] = {
+extern const u32 s_FishRates_MountainPool[] = {
     0x15a00009,
 };
-extern const u32 data_02155990[] = {
+extern const u32 s_FishWait_GoddessSpring[] = {
     0x012c00b4, 0x00f000b4,
 };
-extern const u32 data_02155998[] = {
+extern const u32 s_FishWait_Pond[] = {
     0x012c00b4, 0x00f000b4,
 };
-extern const u32 data_021559a0[] = {
+extern const u32 s_FishWait_Sea[] = {
     0x00f000b4, 0x00f00078,
 };
-extern const u32 data_021559a8[] = {
+extern const u32 s_FishWait_Pier[] = {
     0x00f000b4, 0x00f00078,
 };
-extern const u32 data_021559b0[] = {
+extern const u32 s_FishWait_HotSpring[] = {
     0x02580258, 0x02580258,
 };
-extern const u32 data_021559b8[] = {
+extern const u32 s_FishWait_MountainPool[] = {
     0x00f000b4, 0x00f00078,
 };
-extern const u32 data_021559c0[] = {
+extern const u32 s_FishWait_UpperRiver[] = {
     0x012c00b4, 0x00f000b4,
 };
-extern const u32 data_021559c8[] = {
+extern const u32 s_FishWait_LowerRiver[] = {
     0x016800f0, 0x012c00f0, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
@@ -325,7 +325,7 @@ extern const u32 data_021559c8[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-u32 data_022ba268[1];
+u32 g_Fishing_UpdateCast_0[1];
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

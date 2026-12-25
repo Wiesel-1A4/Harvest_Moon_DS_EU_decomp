@@ -6,12 +6,12 @@
 extern "C" {
 
 extern const Item s_EmptyItem;  /* empty item */
-extern const Item data_021545c8;
-extern char data_0218a318[];
-extern char data_0218a32c[];
-extern char data_0218a340[];
-extern char data_0218a354[];
-extern char data_0218a368[];
+extern const Item s_SetSlot1Full_0;
+extern char s_BeautyBoxView_Construct_0[];
+extern char s_ShelfView_Construct_0[];
+extern char s_ToolBoxView_Construct_0[];
+extern char s_FridgeView_Construct_0[];
+extern char s_RucksackView_Construct_0[];
 extern GameData *g_GameData;
 void _ZN18ScopedRucksackViewD1Ev(void *view);   /* rucksack view destructor */
 BOOL ItemView54_HasRoom(RucksackViewObj *view, const Item *item, int count);
@@ -85,7 +85,7 @@ static inline Item MakeItem(const Item &src, int n) {
 /* Equipment slot 1 = {src.id, src.variant, 99} (the constant half from the .rodata template). */
 static inline void SetSlot1Full(const Item &src) {
     Item t;
-    ((u16 *)&t)[1] = ((const u16 *)&data_021545c8)[3];
+    ((u16 *)&t)[1] = ((const u16 *)&s_SetSlot1Full_0)[3];
     t.id = src.id;
     t.variant = src.variant;
     Player_SetHeldItem(&t);
@@ -132,7 +132,7 @@ extern "C" {
 // 0x020b8c90
 RucksackViewObj *RucksackView_Construct(RucksackViewObj *self) {
     ItemView54_Construct((ItemViewObj *)self, &g_GameData->rucksack);
-    self->vtable = data_0218a368;
+    self->vtable = s_RucksackView_Construct_0;
     self->unk8 = g_GameData->unk108;
     return self;
 }
@@ -157,28 +157,28 @@ Item *ItemView54_End(ItemView<54> *self) {  // End()
 // 0x020b8d38
 ItemViewObj *FridgeView_Construct(ItemViewObj *self) {  // storage0 view constructor
     ItemView162_Construct(self, &g_GameData->storage0);
-    self->vtable = data_0218a354;
+    self->vtable = s_FridgeView_Construct_0;
     return self;
 }
 
 // 0x020b8d68
 ItemViewObj *ToolBoxView_Construct(ItemViewObj *self) {  // storage1 view constructor
     ItemView162_Construct(self, &g_GameData->storage1);
-    self->vtable = data_0218a340;
+    self->vtable = s_ToolBoxView_Construct_0;
     return self;
 }
 
 // 0x020b8d98
 ItemViewObj *ShelfView_Construct(ItemViewObj *self) {  // storage2 view constructor
     ItemView162_Construct(self, &g_GameData->storage2);
-    self->vtable = data_0218a32c;
+    self->vtable = s_ShelfView_Construct_0;
     return self;
 }
 
 // 0x020b8dcc
 ItemViewObj *BeautyBoxView_Construct(ItemViewObj *self) {  // storage3 view constructor
     ItemView162_Construct(self, &g_GameData->storage3);
-    self->vtable = data_0218a318;
+    self->vtable = s_BeautyBoxView_Construct_0;
     return self;
 }
 
@@ -379,7 +379,7 @@ int CounterItem_GetIndex(int x) {
 
 // 0x020b95c8
 Item CounterItem_GetItem(int x) {
-    Item item = data_021545c8;
+    Item item = s_SetSlot1Full_0;
     s16 id;
     if (x == 1) {
         id = 0x18D;

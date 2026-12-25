@@ -4,7 +4,7 @@
 #include "game/TalkState.h"
 
 /*
- * State 0x67 (constructor BuildPlacement_Construct, vtable data_02175480 = {D1 BuildPlacement_Dtor,
+ * State 0x67 (constructor BuildPlacement_Construct, vtable vtbl_BuildPlacement = {D1 BuildPlacement_Dtor,
  * D0 BuildPlacement_DeletingDtor, BuildPlacement_Update, BuildPlacement_Draw, State default, BuildPlacement_Load, BuildPlacement_PostVBlank,
  * State defaults, FieldStateBase_OnMessage}): a scrollable view of a map object (+0x1EB4, update
  * Map_Update, draw Map_CenterOn(map, x, y)) with four scroll arrows. Derived from the

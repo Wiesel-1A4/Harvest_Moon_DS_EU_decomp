@@ -9,14 +9,14 @@
 
 /*
  * The recipe screen (Screen02035fcc in game/ListMenu.h, base ctor RecipeScreen C2 0x020362C4) is also the base of
- * the states 0x7A (ctor CookRecipe_Construct, vtable data_0217f124) and 0x7E (ctor CookConfirm_Construct,
- * vtable data_0217fdb4): ten item slots (0 dish, 1 cooking tool, 2.. ingredients). Their
+ * the states 0x7A (ctor CookRecipe_Construct, vtable vtbl_CookRecipe) and 0x7E (ctor CookConfirm_Construct,
+ * vtable vtbl_CookConfirm): ten item slots (0 dish, 1 cooking tool, 2.. ingredients). Their
  * vtables extend the State interface with slot 11 (0x2C, GetSlotItem: RecipeScreen_GetSlotItem for 0x7A,
  * CookConfirm_GetSlotItem for 0x7E) and slot 12 (0x30, Redraw: CookRecipe_Redraw / CookConfirm_Redraw).
  */
 typedef Screen02035fcc ItemListMenu;
 
-/* State 0x7A (ctor CookRecipe_Construct, vtable data_0217f124). */
+/* State 0x7A (ctor CookRecipe_Construct, vtable vtbl_CookRecipe). */
 struct CookRecipeScreen : ItemListMenu {
     u8 unk5C68;              /* 0x5C68: 1 */
     u8 unk5C69;              /* 0x5C69 */
@@ -28,7 +28,7 @@ struct CookRecipeScreen : ItemListMenu {
     UiButton btn5CF8;   /* 0x5CF8 */
 };
 
-/* State 0x7E (ctor CookConfirm_Construct, vtable data_0217fdb4). */
+/* State 0x7E (ctor CookConfirm_Construct, vtable vtbl_CookConfirm). */
 struct CookConfirmScreen : ItemListMenu {
     int timer;               /* 0x5C68: frames, up to 0x1E */
     ConsObj cells5C6C;   /* 0x5C6C */

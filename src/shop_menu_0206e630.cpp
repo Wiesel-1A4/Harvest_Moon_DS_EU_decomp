@@ -4,7 +4,7 @@
 
 /*
  * Shop menu (state 0x48): a TalkScreenState (talk window with its own screen, ctor
- * TalkScreenMain_Construct) listing the goods of the shop table data_0214edfc.entries in a scrolling
+ * TalkScreenMain_Construct) listing the goods of the shop table s_ShopState48_ShopState48_0.entries in a scrolling
  * text window with a list cursor; buying goes through the shop helpers of
  * src/shop_0206a694.cpp (called on ShopMenu::stock).
  */
@@ -17,10 +17,10 @@
 
 /* Shop table entry: ShopEntry (game/Shop.h). */
 
-/* The shop TU's .rodata (data_0214edfc): the goods table is at +0xF4. */
+/* The shop TU's .rodata (s_ShopState48_ShopState48_0): the goods table is at +0xF4. */
 struct ShopRodata {
     u8 unk0[0xF4];          /* 0x00 */
-    ShopEntry entries[1];   /* 0xF4: data_0214eef0 */
+    ShopEntry entries[1];   /* 0xF4: s_Goods_Van */
 };
 
 /* The in-game scene passed to the update (see src/rucksack_02026db8.cpp). */
@@ -30,7 +30,7 @@ struct ShopScene {
 };
 
 /*
- * State 0x48 (0x2DEC bytes, ctor ShopState48::ShopState48(owner, prevState), vtable data_021865cc =
+ * State 0x48 (0x2DEC bytes, ctor ShopState48::ShopState48(owner, prevState), vtable vtbl_ShopMenu =
  * {D1 ShopMenu_Dtor, D0 ShopMenu_DeletingDtor, Update ShopMenu_Update, base TalkScreenMain_Draw, Draw ShopMenu_Draw,
  * VRAM load ShopMenu_LoadVram, ShopMenu_Leave (leaves to nextState after the fade), State defaults,
  * TalkState::OnMessage TalkState_OnMessage}). Helpers: buy ShopMenu_Buy, rebuild the list ShopMenu_RebuildList.
@@ -70,17 +70,17 @@ SHOP_ASSERT_OFFSET(nextState, 0x2DE8);
 typedef char __check_ShopMenu_size[(sizeof(ShopMenu) == 0x2DEC) ? 1 : -1];
 
 extern "C" {
-extern char data_02174f6c[];
+extern char vtbl_ConsMsg[];
 extern char vtbl_StateMsg[];
 
-extern const ShopRodata data_0214edfc;
-extern const ShopEntry data_0214eef0[];  /* = data_0214edfc.entries */
+extern const ShopRodata s_ShopState48_ShopState48_0;
+extern const ShopEntry s_Goods_Van[];  /* = s_ShopState48_ShopState48_0.entries */
 extern char vtbl_ArrayU8_92[];
 extern const u32 g_VramFreeOffset;
-extern char data_021865cc[];
-extern const char data_02186714[];  /* money format */
-extern char data_0218671c[];
-extern const char data_02186724[];
+extern char vtbl_ShopMenu[];
+extern const char s_Txt_ShopState48_ShopState48_0[];  /* money format */
+extern char s_Txt_ShopState48_ShopState48_1[];
+extern const char s_Txt_ShopMenu_Update_0[];
 extern ShopEntry g_ShopEntriesShown[];
 extern char data_021bf9dc[];
 extern char data_021bf9e0[];
@@ -177,7 +177,7 @@ struct ShopBase48 {
 
     ShopBase48(StateMachine *owner, const TalkArg &arg) {
         TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x48, (StateArg *)&arg, 3);
-        vtable = data_021865cc;
+        vtable = vtbl_ShopMenu;
     }
 };
 
@@ -269,7 +269,7 @@ ShopState48::ShopState48(StateMachine *owner, int prev) : ShopBase48(owner, Talk
     u32 chr1 = chr + 0x20;
     TextRenderer_SetArea0Chr(&S->renderer, chr1);
     TextRenderer_UseArea0(&S->renderer);
-    TextRenderer_Print(&S->renderer, &S->screen, 0x12, 1, data_02186714, g_GameData->money);
+    TextRenderer_Print(&S->renderer, &S->screen, 0x12, 1, s_Txt_ShopState48_ShopState48_0, g_GameData->money);
     TextRenderer_SetArea1Chr(&S->renderer, chr1);
     TextRenderer_UseArea1(&S->renderer);
     ConsMsgObj msg;
@@ -278,9 +278,9 @@ ShopState48::ShopState48(StateMachine *owner, int prev) : ShopBase48(owner, Talk
     u8 icon = 0;
     i = 0;
     n = 0;
-    if (data_0214edfc.entries[0].text != -1) {
+    if (s_ShopState48_ShopState48_0.entries[0].text != -1) {
         do {
-            int item = data_0214eef0[i].item;
+            int item = s_Goods_Van[i].item;
             if ((u32)(item - 0x7a) <= 0x11) {
                 if (Shop_IsSpecialGoodsAvailable(&S->stock, item) == -1) {
                     y = (u8)(y - 2);
@@ -290,8 +290,8 @@ ShopState48::ShopState48(StateMachine *owner, int prev) : ShopBase48(owner, Talk
                 y = (u8)(y - 2);
                 goto next;
             }
-            if (RbIconId(data_0214eef0[i].icon.id) != -1) {
-                Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], data_0214eef0[i].icon.id, data_0214eef0[i].icon.variant, icon * 4 + 0x20, icon, 1);
+            if (RbIconId(s_Goods_Van[i].icon.id) != -1) {
+                Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], s_Goods_Van[i].icon.id, s_Goods_Van[i].icon.variant, icon * 4 + 0x20, icon, 1);
                 S->icons[icon].pos.x = 0x2000;
                 S->icons[icon].pos.y = (y * 8 + 8) << 8;
                 S->icons[icon].pos.unkC = 3;
@@ -299,17 +299,17 @@ ShopState48::ShopState48(StateMachine *owner, int prev) : ShopBase48(owner, Talk
                 TextWindow_AddItem(&S->window, (IconSpriteView *)&icons.icons[icon]);
                 icon++;
             } else {
-                TextRenderer_Print(&S->renderer, &S->window, 3, y, ConsMsg_Get(&msg, data_0214eef0[i].text + 0x1bf));
+                TextRenderer_Print(&S->renderer, &S->window, 3, y, ConsMsg_Get(&msg, s_Goods_Van[i].text + 0x1bf));
             }
             if (item != 0x77) {
-                TextRenderer_Print(&S->renderer, &S->window, 0x16, y, data_0218671c, data_0214eef0[i].price);
+                TextRenderer_Print(&S->renderer, &S->window, 0x16, y, s_Txt_ShopState48_ShopState48_1, s_Goods_Van[i].price);
             }
-            g_ShopEntriesShown[n] = data_0214eef0[i];
+            g_ShopEntriesShown[n] = s_Goods_Van[i];
             n++;
         next:
             y = (u8)(y + 2);
             i++;
-        } while (data_0214eef0[i].text != -1);
+        } while (s_Goods_Van[i].text != -1);
     }
     TextWindow_SetRows(&S->window, n * 2);
     ListCursor_Init(&S->stock.cursor, &S->cursorSprite, 2, 5, n);
@@ -341,7 +341,7 @@ ShopMenu *ShopMenu_DeletingDtor(ShopMenu *self) {
 /*
  * Update: list rebuild after a fade, talk window, then the goods list. Moving the cursor
  * (cursor.unk18 cleared) posts the text of the new entry (special goods 0x7A..0x8B: text slots
- * from self->msg, then data_02186724; items: the buffer arr2584 filled by _Z12Item_GetNamePK4ItemPc;
+ * from self->msg, then s_Txt_ShopMenu_Update_0; items: the buffer arr2584 filled by _Z12Item_GetNamePK4ItemPc;
  * icon -1: the goods name) and recomputes the limits; cancel (-1) leaves to prevState, a
  * selection buys (through the quantity selector when unkC != 0).
  */
@@ -391,7 +391,7 @@ BOOL ShopMenu_Update(ShopMenu *self, ShopScene *scene) {
              * StateMachine_Post messages below (one inline level deeper), swapping the stack
              * slots: same idiom, written out.
              */
-            u32 text = (u32)data_02186724;
+            u32 text = (u32)s_Txt_ShopMenu_Update_0;
             StateMachine_Post(self->owner, 8, text, 0, 0, 0);
         } else {
             if (g_ShopEntriesShown[idx].icon.id != -1) {
@@ -432,7 +432,7 @@ BOOL ShopMenu_Update(ShopMenu *self, ShopScene *scene) {
                 ShopMenu_Buy(self, scene, &g_ShopEntriesShown[sel]);
                 TextRenderer_UseArea0(&self->renderer);
                 TextRenderer_PrintAt(&self->renderer, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1,
-                              data_02186714, g_GameData->money);
+                              s_Txt_ShopState48_ShopState48_0, g_GameData->money);
                 TextRenderer_UseArea1(&self->renderer);
             } else if (self->stock.cursor.selected == -1) {
                 ScriptMgr_RunScript(scene->runner, 0x390, 0, 0, 0, 0, 0, 0, 0);
@@ -441,7 +441,7 @@ BOOL ShopMenu_Update(ShopMenu *self, ShopScene *scene) {
             ShopMenu_Buy(self, scene, &g_ShopEntriesShown[sel]);
             TextRenderer_UseArea0(&self->renderer);
             TextRenderer_PrintAt(&self->renderer, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1,
-                          data_02186714, g_GameData->money);
+                          s_Txt_ShopState48_ShopState48_0, g_GameData->money);
             TextRenderer_UseArea1(&self->renderer);
             self->stock.cursor.selected = -1;
         }
@@ -568,9 +568,9 @@ void ShopMenu_RebuildList(ShopMenu *self) {
     u8 i = 0;
     u8 icon = 0;
     u8 n = 0;
-    if (data_0214edfc.entries[0].text != -1) {
+    if (s_ShopState48_ShopState48_0.entries[0].text != -1) {
         do {
-            int item = data_0214eef0[i].item;
+            int item = s_Goods_Van[i].item;
             if ((u32)(item - 0x7a) <= 0x11) {
                 if (Shop_IsSpecialGoodsAvailable(&self->stock, item) == -1) {
                     y = (u8)(y - 2);
@@ -580,8 +580,8 @@ void ShopMenu_RebuildList(ShopMenu *self) {
                 y = (u8)(y - 2);
                 goto next;
             }
-            if (RbIconId(data_0214eef0[i].icon.id) != -1) {
-                Icon_LoadGraphic(&self->icons[icon], data_0214eef0[i].icon.id, data_0214eef0[i].icon.variant, icon * 4 + 0x20, icon, 1);
+            if (RbIconId(s_Goods_Van[i].icon.id) != -1) {
+                Icon_LoadGraphic(&self->icons[icon], s_Goods_Van[i].icon.id, s_Goods_Van[i].icon.variant, icon * 4 + 0x20, icon, 1);
                 self->icons[icon].pos.x = 0x2000;
                 self->icons[icon].pos.y = (y * 8 + 8) << 8;
                 self->icons[icon].pos.unkC = 3;
@@ -589,17 +589,17 @@ void ShopMenu_RebuildList(ShopMenu *self) {
                 TextWindow_AddItem(&self->window, &self->icons[icon]);
                 icon++;
             } else {
-                TextRenderer_Print(&self->renderer, &self->window, 3, y, ConsMsg_Get(&msg, data_0214eef0[i].text + 0x1bf));
+                TextRenderer_Print(&self->renderer, &self->window, 3, y, ConsMsg_Get(&msg, s_Goods_Van[i].text + 0x1bf));
             }
             if (item != 0x77) {
-                TextRenderer_Print(&self->renderer, &self->window, 0x16, y, data_0218671c, data_0214eef0[i].price);
+                TextRenderer_Print(&self->renderer, &self->window, 0x16, y, s_Txt_ShopState48_ShopState48_1, s_Goods_Van[i].price);
             }
-            g_ShopEntriesShown[n] = data_0214eef0[i];
+            g_ShopEntriesShown[n] = s_Goods_Van[i];
             n++;
         next:
             y = (u8)(y + 2);
             i++;
-        } while (data_0214eef0[i].text != -1);
+        } while (s_Goods_Van[i].text != -1);
     }
     TextWindow_ScrollTo(&self->window, 0);
     TextWindow_SetRows(&self->window, n * 2);

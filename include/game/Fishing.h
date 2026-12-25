@@ -9,12 +9,12 @@
  *
  * Fish ids: 0..0x2C fish (item 0x13F/0x140/0x141 small/medium/large by size <= 25 / <= 50 / else),
  * 0x2D..0x39 other catches (Fishing_GetCatchItem), 0x3B = nothing.
- * Per-season fish tables (data_02155b78 spring, data_02155ea2 summer, data_02156037 autumn,
- * data_02155d0d winter): 45 rows (fish) of 9 s8 columns (area); a fish can be caught when
+ * Per-season fish tables (s_FishBySeason_Spring spring, s_FishBySeason_Summer summer, s_FishBySeason_Autumn autumn,
+ * s_FishBySeason_Winter winter): 45 rows (fish) of 9 s8 columns (area); a fish can be caught when
  * 0 < value <= (rod level + 1) * kind (kind > 0) or kind < 0, (rod level + 1) * kind <= value < 0.
  */
 
-/* data_02155ac4[fish]: size range of a fish (random size Rand_Range(min, max)). */
+/* s_FishSizes[fish]: size range of a fish (random size Rand_Range(min, max)). */
 struct FishSizeRange {
     u16 min;
     u16 max;
@@ -59,7 +59,7 @@ struct Fishing {
  * SpriteWork_WorkerInstantFish); same fish tables as Fishing.
  */
 struct FishSpot {
-    u8 area;            /* 0x0: column of the fish tables (data_0218b4f4[area % 10]: catch rates) */
+    u8 area;            /* 0x0: column of the fish tables (s_FishRatesByWater[area % 10]: catch rates) */
     u8 level;           /* 0x1: rod level 0..6 (FishSpot_UpdateRodLevel) */
     u8 unk2;            /* 0x2 */
     s8 kind;            /* 0x3: +1 / -1 (FishSpot_RollResult) */
@@ -71,7 +71,7 @@ struct FishSpot {
 };
 
 /*
- * data_0218b4f4[area % 10] -> first word: catch chances in percent, summed up in this order
+ * s_FishRatesByWater[area % 10] -> first word: catch chances in percent, summed up in this order
  * against a random 0..99/100 (Fishing_RollResult results 0..4, 6 = above all of them;
  * FishSpot_RollResult merges `other` into `junk`).
  */

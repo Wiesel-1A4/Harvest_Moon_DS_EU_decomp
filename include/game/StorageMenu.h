@@ -26,7 +26,7 @@ template <int N> struct ArrU16Buf {
 };
 
 /*
- * First BG tile and palette of a set of tiles (12 bytes; vtables data_02177f40 / data_02177f30
+ * First BG tile and palette of a set of tiles (12 bytes; vtables vtbl_BgTileRef02177f40 / vtbl_BgTileRef02177f30
  * with only a destructor).
  */
 struct BgTileRef {
@@ -62,10 +62,10 @@ struct U8Point {
  * 0x18..0x29). States 0x61 tool box, 0x62 shelf, 0x63 refrigerator, 0x64 beauty box (see the
  * "It's not a tool box item." messages, StorageMenu_ShowRejectText, and the per-state item checks of
  * StorageMenu_Accepts). Constructor _ZN11StoreMenu61C1EP12StateMachinei over the menu state base (MenuState.h, screen 2;
- * stores Rucksack_GetLevel() at +0x414C), vtable data_02177ecc = {D1 StorageMenu_Dtor, D0
+ * stores Rucksack_GetLevel() at +0x414C), vtable vtbl_StorageMenu = {D1 StorageMenu_Dtor, D0
  * StorageMenu_DeletingDtor, ..., draw StorageMenu_DrawSub / StorageMenu_DrawMain, load StorageMenu_LoadVram, update
  * StorageMenu_PostVBlank, ...}; slot positions s_StorageSlotPos ({u8 x, u8 y} per slot), rucksack hit cells
- * data_02149c98. Item positions (StorageMenu_GetItemAt / StorageMenu_SetItemAt): 0..2 the three equipment slots,
+ * s_StorageMenu_RucksackCellAt_0. Item positions (StorageMenu_GetItemAt / StorageMenu_SetItemAt): 0..2 the three equipment slots,
  * 3..56 the rucksack, 57.. the storage; StorageMenu_PosToSlot / StorageMenu_SlotToPos map positions to the visible
  * slots (3..5 equipment, 6..23 rucksack page, 24..41 storage page, 18 items per page).
  * Only the fields used by the decompiled functions are named.
@@ -88,8 +88,8 @@ struct StorageMenu : MenuState {
     UiButtonY btn41B0;          /* 0x41B0 */
     ButtonSpriteView spr41F4;        /* 0x41F4 */
     ButtonSpriteView spr4224;        /* 0x4224 */
-    BgTileRef frameTiles;       /* 0x4254: 2x2 slot frames (vtable data_02177f40; tile 1, palette 1) */
-    BgTileRef digitTiles;       /* 0x4260: digits 0..9 (vtable data_02177f30; tile 0x13, palette 0) */
+    BgTileRef frameTiles;       /* 0x4254: 2x2 slot frames (vtable vtbl_BgTileRef02177f40; tile 1, palette 1) */
+    BgTileRef digitTiles;       /* 0x4260: digits 0..9 (vtable vtbl_BgTileRef02177f30; tile 0x13, palette 0) */
     UiButton btn426C;           /* 0x426C */
     UiButton btn42AC;           /* 0x42AC */
     UiButton btn42EC;           /* 0x42EC */

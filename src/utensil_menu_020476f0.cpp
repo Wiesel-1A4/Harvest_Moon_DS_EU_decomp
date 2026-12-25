@@ -8,7 +8,7 @@
 #include "game/ListMenu7D.h"
 
 extern "C" {
-extern const UtensilEntry data_0214cda0[];
+extern const UtensilEntry s_Utensils[];
 extern u8 g_CookSession;
 extern int g_CookUtensil;
 extern GameData *g_GameData;
@@ -94,7 +94,7 @@ void UtensilMenu_InitCommands(UtensilMenu *self) {
 void UtensilMenu_Refresh(UtensilMenu *self) {
     int y = 6;
     u32 i;
-    const UtensilEntry *e = data_0214cda0;
+    const UtensilEntry *e = s_Utensils;
     for (i = 0; i < 6; e++, i++) {
         if (e->flag != 0x18) {
             if (Building_GetOwnedBit(e->flag)) {
@@ -139,36 +139,36 @@ UtensilMenu *UtensilMenu_DeletingDtor(UtensilMenu *self) {
  */
 namespace dp_def {
 extern "C" {
-extern char data_0217fbd8[];
-extern char data_0217fbe8[];
-extern char data_0217fbf8[];
-extern char data_0217fc08[];
-extern char data_0217fc14[];
-extern char data_0217fc20[];
-extern char data_0217fc28[];
-extern char data_0217fc34[];
-extern char data_0217fc3c[];
-extern char data_0217fc48[];
-extern char data_0217fc50[];
-extern char data_0217fc58[];
-extern char data_0217fc60[];
-extern char data_0217fc68[];
-extern char data_0217fc70[];
-extern char data_0217fc78[];
-extern char data_0217fc80[];
-extern char data_0217fc8c[];
-extern char data_0217fca0[];
-extern char data_0217fcac[];
-extern char data_0217fcb8[];
-extern char data_0217fccc[];
-extern char data_0217fcd8[];
-extern char data_0217fcec[];
-extern char data_0217fcf8[];
-extern char data_0217fcfc[];
-extern char data_0217fd0c[];
-extern char data_0217fd1c[];
+extern char s_Txt_Utensils_0_2_0[];
+extern char s_Txt_Utensils_0_2_1[];
+extern char s_Txt_Utensils_0_2_2[];
+extern char s_Txt_Utensils_0_2_3[];
+extern char s_Txt_Utensils_0_2_4[];
+extern char s_Txt_Utensils_1_2_0[];
+extern char s_Txt_Utensils_1_2_1[];
+extern char s_Txt_Utensils_1_2_2[];
+extern char s_Txt_Utensils_1_2_3[];
+extern char s_Txt_Utensils_1_2_4[];
+extern char s_Txt_Utensils_2_2_0[];
+extern char s_Txt_Utensils_2_2_1[];
+extern char s_Txt_Utensils_2_2_2[];
+extern char s_Txt_Utensils_2_2_3[];
+extern char s_Txt_Utensils_2_2_4[];
+extern char s_Txt_Utensils_3_2_0[];
+extern char s_Txt_Utensils_3_2_1[];
+extern char s_Txt_Utensils_3_2_2[];
+extern char s_Txt_Utensils_3_2_4[];
+extern char s_Txt_Utensils_4_2_0[];
+extern char s_Txt_Utensils_4_2_1[];
+extern char s_Txt_Utensils_4_2_2[];
+extern char s_Txt_Utensils_4_2_3[];
+extern char s_Txt_Utensils_4_2_4[];
+extern char s_Txt_Utensils_5_2_0[];
+extern char s_Txt_Utensils_5_2_1[];
+extern char s_Txt_Utensils_5_2_2[];
+extern char s_Txt_Utensils_5_2_3[];
 #pragma explicit_zero_data on
-extern const u32 data_0214cca8[] = {
+extern const u32 s_PickIsValidPos_0[] = {
     0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
@@ -178,21 +178,21 @@ extern const u32 data_0214cca8[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern void *const data_0214cda0[] = {
-    (void *)0xc, (void *)0xc3, (void *)data_0217fbd8,
-    (void *)data_0217fbe8, (void *)data_0217fbf8, (void *)data_0217fc08,
-    (void *)data_0217fc14, (void *)0xa, (void *)0xc5,
-    (void *)data_0217fc20, (void *)data_0217fc28, (void *)data_0217fc34,
-    (void *)data_0217fc3c, (void *)data_0217fc48, (void *)0xe,
-    (void *)0xc4, (void *)data_0217fc50, (void *)data_0217fc58,
-    (void *)data_0217fc60, (void *)data_0217fc68, (void *)data_0217fc70,
-    (void *)0xb, (void *)0xc2, (void *)data_0217fc78,
-    (void *)data_0217fc80, (void *)data_0217fc8c, (void *)data_0217fc78,
-    (void *)data_0217fca0, (void *)0xd, (void *)0xc6,
-    (void *)data_0217fcac, (void *)data_0217fcb8, (void *)data_0217fccc,
-    (void *)data_0217fcd8, (void *)data_0217fcec, (void *)0x18,
-    (void *)0xffffffff, (void *)data_0217fcf8, (void *)data_0217fcfc,
-    (void *)data_0217fd0c, (void *)data_0217fd1c, (void *)data_0217fcf8,
+extern void *const s_Utensils[] = {
+    (void *)0xc, (void *)0xc3, (void *)s_Txt_Utensils_0_2_0,
+    (void *)s_Txt_Utensils_0_2_1, (void *)s_Txt_Utensils_0_2_2, (void *)s_Txt_Utensils_0_2_3,
+    (void *)s_Txt_Utensils_0_2_4, (void *)0xa, (void *)0xc5,
+    (void *)s_Txt_Utensils_1_2_0, (void *)s_Txt_Utensils_1_2_1, (void *)s_Txt_Utensils_1_2_2,
+    (void *)s_Txt_Utensils_1_2_3, (void *)s_Txt_Utensils_1_2_4, (void *)0xe,
+    (void *)0xc4, (void *)s_Txt_Utensils_2_2_0, (void *)s_Txt_Utensils_2_2_1,
+    (void *)s_Txt_Utensils_2_2_2, (void *)s_Txt_Utensils_2_2_3, (void *)s_Txt_Utensils_2_2_4,
+    (void *)0xb, (void *)0xc2, (void *)s_Txt_Utensils_3_2_0,
+    (void *)s_Txt_Utensils_3_2_1, (void *)s_Txt_Utensils_3_2_2, (void *)s_Txt_Utensils_3_2_0,
+    (void *)s_Txt_Utensils_3_2_4, (void *)0xd, (void *)0xc6,
+    (void *)s_Txt_Utensils_4_2_0, (void *)s_Txt_Utensils_4_2_1, (void *)s_Txt_Utensils_4_2_2,
+    (void *)s_Txt_Utensils_4_2_3, (void *)s_Txt_Utensils_4_2_4, (void *)0x18,
+    (void *)0xffffffff, (void *)s_Txt_Utensils_5_2_0, (void *)s_Txt_Utensils_5_2_1,
+    (void *)s_Txt_Utensils_5_2_2, (void *)s_Txt_Utensils_5_2_3, (void *)s_Txt_Utensils_5_2_0,
     NULL, (void *)0x4, NULL,
     NULL, NULL, NULL,
     NULL, NULL, (void *)0x3,
@@ -215,34 +215,34 @@ extern void *const data_0214cda0[] = {
     NULL, NULL, NULL,
     NULL,
 };
-char data_0217fbd8[] = "\x81@Frying Pan";
-char data_0217fbe8[] = "\x81@Po\xc3le \xbc frire";
-char data_0217fbf8[] = "\x81@Bratpfanne";
-char data_0217fc08[] = "\x81@Padella";
-char data_0217fc14[] = "\x81@Sart\xc2n";
-char data_0217fc20[] = "\x81@Pot";
-char data_0217fc28[] = "\x81@Marmite";
-char data_0217fc34[] = "\x81@Topf";
-char data_0217fc3c[] = "\x81@Pentola";
-char data_0217fc48[] = "\x81@Olla";
-char data_0217fc50[] = "\x81@Oven";
-char data_0217fc58[] = "\x81@Four";
-char data_0217fc60[] = "\x81@Ofen";
-char data_0217fc68[] = "\x81@Forno";
-char data_0217fc70[] = "\x81@Horno";
-char data_0217fc78[] = "\x81@Mixer";
-char data_0217fc80[] = "\x81@Mixeur";
-char data_0217fc8c[] = "\x81@K\xd0" "chenmaschine";
-char data_0217fca0[] = "\x81@Batidora";
-char data_0217fcac[] = "\x81@Steamer";
-char data_0217fcb8[] = "\x81@Cocotte-minute";
-char data_0217fccc[] = "\x81@D\xbfmpfer";
-char data_0217fcd8[] = "\x81@Pentola a vapore";
-char data_0217fcec[] = "\x81@Vaporera";
-char data_0217fcf8[] = "N/A";
-char data_0217fcfc[] = "Sans ustensile";
-char data_0217fd0c[] = "  Ohne Ger\xbft";
-char data_0217fd1c[] = "Nessuno";
+char s_Txt_Utensils_0_2_0[] = "\x81@Frying Pan";
+char s_Txt_Utensils_0_2_1[] = "\x81@Po\xc3le \xbc frire";
+char s_Txt_Utensils_0_2_2[] = "\x81@Bratpfanne";
+char s_Txt_Utensils_0_2_3[] = "\x81@Padella";
+char s_Txt_Utensils_0_2_4[] = "\x81@Sart\xc2n";
+char s_Txt_Utensils_1_2_0[] = "\x81@Pot";
+char s_Txt_Utensils_1_2_1[] = "\x81@Marmite";
+char s_Txt_Utensils_1_2_2[] = "\x81@Topf";
+char s_Txt_Utensils_1_2_3[] = "\x81@Pentola";
+char s_Txt_Utensils_1_2_4[] = "\x81@Olla";
+char s_Txt_Utensils_2_2_0[] = "\x81@Oven";
+char s_Txt_Utensils_2_2_1[] = "\x81@Four";
+char s_Txt_Utensils_2_2_2[] = "\x81@Ofen";
+char s_Txt_Utensils_2_2_3[] = "\x81@Forno";
+char s_Txt_Utensils_2_2_4[] = "\x81@Horno";
+char s_Txt_Utensils_3_2_0[] = "\x81@Mixer";
+char s_Txt_Utensils_3_2_1[] = "\x81@Mixeur";
+char s_Txt_Utensils_3_2_2[] = "\x81@K\xd0" "chenmaschine";
+char s_Txt_Utensils_3_2_4[] = "\x81@Batidora";
+char s_Txt_Utensils_4_2_0[] = "\x81@Steamer";
+char s_Txt_Utensils_4_2_1[] = "\x81@Cocotte-minute";
+char s_Txt_Utensils_4_2_2[] = "\x81@D\xbfmpfer";
+char s_Txt_Utensils_4_2_3[] = "\x81@Pentola a vapore";
+char s_Txt_Utensils_4_2_4[] = "\x81@Vaporera";
+char s_Txt_Utensils_5_2_0[] = "N/A";
+char s_Txt_Utensils_5_2_1[] = "Sans ustensile";
+char s_Txt_Utensils_5_2_2[] = "  Ohne Ger\xbft";
+char s_Txt_Utensils_5_2_3[] = "Nessuno";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

@@ -5,7 +5,7 @@
 
 extern "C" {
 
-extern const s8 data_02157c90[] = {-2, 0x32, 7, 1, 1, -1, 0, 0};  /* stamina change per event kind */
+extern const s8 s_Stamina_AddByKind_0[] = {-2, 0x32, 7, 1, 1, -1, 0, 0};  /* stamina change per event kind */
 extern GameData *g_GameData;
 int Item_GetStaminaById(int item);
 s16 Stamina_AccessoryDelta(s16 delta);
@@ -14,7 +14,7 @@ s16 Stamina_AccessoryDelta(s16 delta);
 // 0x02122568
 void Stamina_AddByKind(int kind) {
     GameData *gd = g_GameData;
-    s16 v = gd->stamina + Stamina_AccessoryDelta(data_02157c90[kind]);
+    s16 v = gd->stamina + Stamina_AccessoryDelta(s_Stamina_AddByKind_0[kind]);
     if (gd->maxStamina < v) {
         v = gd->maxStamina;
     }

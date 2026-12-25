@@ -1,6 +1,6 @@
 /*
  * State 3: the whole map (pause-menu tab screen, see game/WholeMap.h). Shows the season's
- * map picture (/console/wholemap..., data_0217a564) with event-dependent marks, a marker at
+ * map picture (/console/wholemap..., s_WholeMap_Construct_0) with event-dependent marks, a marker at
  * the player's position, and warps to a touched area.
  */
 
@@ -19,7 +19,7 @@
  * buffers U16Buf<9> (3x3) and U16Buf<6> (2x3), so that the compiler emits their vtables and the
  * this-adjusting thunks 0x0202D508..0x0202D538 (thunks in class definition order: U16Buf9
  * first; vtables in reverse order: U16Buf6 first). Key functions Ptr(int) 0x0202D454 /
- * 0x0202D4C4. Data layout: .data = data_0217a564 + the two compiler vtables; wm_data2 =
+ * 0x0202D4C4. Data layout: .data = s_WholeMap_Construct_0 + the two compiler vtables; wm_data2 =
  * 0x0217A638..0x0217A854 (vtable copies); then the strings (own sections).
  */
 #pragma define_section wm_data2 ".data" ".bss" abs32 RW
@@ -31,7 +31,7 @@ U16BUF_SHADOW(U16Buf9, ArrayU16_9)
 U16BUF_SHADOW(U16Buf6, ArrayU16_6)
 }  // namespace vt
 
-/* Static data of this file (data_0217a564). */
+/* Static data of this file (s_WholeMap_Construct_0). */
 struct WholeMapData {
     u8 unk0[8];
     const char *path;  /* 0x08: map graphics (four seasons of 0x66C0 bytes) */
@@ -72,16 +72,16 @@ static inline void G2S_SetBG2Priority(int priority) {
  * path) - a FileObj-derived class with an Open in its own constructor schedules differently.
  */
 struct PathFile {
-    void *vtable;    /* 0x00: data_02174a7c */
+    void *vtable;    /* 0x00: vtbl_ClosingFile */
     u8 fsFile[0x48]; /* 0x04 */
 
     PathFile(const char *path) {
-        vtable = data_02174a7c;
+        vtable = vtbl_ClosingFile;
         FileObj_Init(File());
         FileObj_Open(File(), path);
     }
     ~PathFile() {
-        vtable = data_02174a7c;
+        vtable = vtbl_ClosingFile;
         FileObj_Close(File());
     }
     FileObj *File() { return (FileObj *)this; }
@@ -119,51 +119,51 @@ struct PathFile {
 extern "C" {
 void _ZNK8TimeBase16GetFestivalTodayEv(void);
 
-extern const WholeMapArea data_0214a2b4[WHOLEMAP_NUM_AREAS];
-extern const WholeMapPoint data_0214a564[WHOLEMAP_NUM_POINTS];
+extern const WholeMapArea s_WholeMapAreas[WHOLEMAP_NUM_AREAS];
+extern const WholeMapPoint s_WholeMapPoints[WHOLEMAP_NUM_POINTS];
 extern char vtbl_TouchRect[];
-extern char data_02174a7c[];
+extern char vtbl_ClosingFile[];
 extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
-extern WholeMapData data_0217a564;
+extern WholeMapData s_WholeMap_Construct_0;
 extern char _ZTVN2vt7U16Buf6E[];
 extern char _ZTVN2vt7U16Buf9E[];
-extern char data_0217a640[];
-extern char data_0217a754[];
-extern char data_0217a784[];
-extern char data_0217a86c[];
-extern char data_0217a888[];
-extern char data_0217a8b8[];
-extern char data_0217a8cc[];
-extern char data_0217a8e0[];
-extern char data_0217a8f8[];
-extern char data_0217a918[];
-extern char data_0217a930[];
-extern char data_0217a944[];
-extern char data_0217a960[];
-extern char data_0217a978[];
-extern char data_0217a994[];
-extern char data_0217a9b8[];
-extern char data_0217aa04[];
-extern char data_0217aa1c[];
-extern char data_0217aa34[];
-extern char data_0217aa48[];
-extern char data_0217aa70[];
-extern char data_0217aaac[];
-extern char data_0217aac8[];
-extern char data_0217aae4[];
-extern char data_0217aaf8[];
-extern char data_0217ab14[];
-extern char data_0217ab30[];
-extern char data_0217ab50[];
+extern char vtbl_WholeMap[];
+extern char vtbl_ArrayU16x6[];
+extern char vtbl_ArrayU16x9[];
+extern char s_Txt_WholeMap_Update_0[];
+extern char s_Txt_WholeMap_Update_1[];
+extern char s_Txt_WholeMap_Update_2[];
+extern char s_Txt_WholeMap_Update_3[];
+extern char s_Txt_WholeMap_Update_4[];
+extern char s_Txt_WholeMap_Update_5[];
+extern char s_Txt_WholeMap_Update_6[];
+extern char s_Txt_WholeMap_Update_7[];
+extern char s_Txt_WholeMap_Update_8[];
+extern char s_Txt_WholeMap_Update_9[];
+extern char s_Txt_WholeMap_Update_10[];
+extern char s_Txt_WholeMap_Update_11[];
+extern char s_Txt_WholeMap_Update_12[];
+extern char s_Txt_WholeMap_Update_13[];
+extern char s_Txt_WholeMap_Update_14[];
+extern char s_Txt_WholeMap_Update_15[];
+extern char s_Txt_WholeMap_Update_16[];
+extern char s_Txt_WholeMap_Update_17[];
+extern char s_Txt_WholeMap_Update_18[];
+extern char s_Txt_WholeMap_Update_19[];
+extern char s_Txt_WholeMap_Update_20[];
+extern char s_Txt_WholeMap_Update_21[];
+extern char s_Txt_WholeMap_Update_22[];
+extern char s_Txt_WholeMap_Update_23[];
+extern char s_Txt_WholeMap_Update_24[];
 extern char vtbl_ClockVar[];
-extern u16 data_02192d6c[0x300];   /* BG1 screen of the map */
-extern u16 data_0219336c[0x300];   /* BG2 screen */
-extern u16 data_0219396c;          /* empty BG2 entry (hides a mark) */
-extern u16 data_02193970[9];       /* 3x3 mark */
-extern u16 data_02193984;          /* BG2 entry */
-extern u16 data_02193988[6];       /* 2x3 mark */
+extern u16 s_BuildPlacement_Construct_FR[0x300];   /* BG1 screen of the map */
+extern u16 s_WholeMap_Construct_1[0x300];   /* BG2 screen */
+extern u16 s_WholeMap_Construct_2;          /* empty BG2 entry (hides a mark) */
+extern u16 s_WholeMap_Construct_3[9];       /* 3x3 mark */
+extern u16 s_WholeMap_Construct_4;          /* BG2 entry */
+extern u16 s_WholeMap_Construct_5[6];       /* 2x3 mark */
 extern GameData *g_GameData;
 extern volatile u8 g_TouchFlags;   /* touch flags (bit 3: new touch) */
 extern u16 g_TouchY;           /* touch y */
@@ -212,7 +212,7 @@ void MI_CpuCopy8(const void *src, void *dst, u32 size);
 // 0x0202bb00
 WholeMapState *WholeMap_Construct(WholeMapState *self, StateMachine *owner) {
     MenuTabState_Construct(self, owner, 3, 0);
-    self->vtable = data_0217a640;
+    self->vtable = vtbl_WholeMap;
     self->selected = -1;
     UiIconSprite_Construct(&self->marker);
     SCREEN_CONSTRUCT(self->bg1);
@@ -221,7 +221,7 @@ WholeMapState *WholeMap_Construct(WholeMapState *self, StateMachine *owner) {
     G2S_SetBG2ControlText(0, 0, 4, 2);
     G2S_SetBG1Priority(2);
     G2S_SetBG2Priority(1);
-    PathFile file(data_0217a564.path);
+    PathFile file(s_WholeMap_Construct_0.path);
     /* the four seasons' graphics (0x6600 bytes characters + 0xC0 bytes palette each) */
     u8 *buf = (u8 *)_Znwm(0x66C0);
     FileObj_Seek(file.File(), GameClockObj()->GetSeason() * 0x66C0, 0);
@@ -232,30 +232,30 @@ WholeMapState *WholeMap_Construct(WholeMapState *self, StateMachine *owner) {
     Pal_LoadBg(buf + 0x6600, 0x80, 0xC0, 0);
     _ZdlPv(buf);
     u32 size = self->bg1.Arr()->Size() * 2;
-    MIi_CpuCopyFast(data_02192d6c, &self->bg1.Arr()->At(0), size);
+    MIi_CpuCopyFast(s_BuildPlacement_Construct_FR, &self->bg1.Arr()->At(0), size);
     size = self->bg2.Arr()->Size() * 2;
-    MIi_CpuCopyFast(data_0219336c, &self->bg2.Arr()->At(0), size);
+    MIi_CpuCopyFast(s_WholeMap_Construct_1, &self->bg2.Arr()->At(0), size);
     if (!_Z12GetEventFlagj(0x283)) {
-        BUF_AT(self->bg2, 0x17, 1) = data_0219396c;
+        BUF_AT(self->bg2, 0x17, 1) = s_WholeMap_Construct_2;
     }
     if (!_Z12GetEventFlagj(0x284)) {
-        BUF_AT(self->bg2, 0x1A, 1) = data_0219396c;
+        BUF_AT(self->bg2, 0x1A, 1) = s_WholeMap_Construct_2;
     }
     if (Child_Exists()) {
         ArrU16Buf<9> mark;
         LOCAL_BUF_CONSTRUCT(mark, 3, 3, ArrayU16x9_Construct, (_ZTVN2vt7U16Buf9E + 0x8), (_ZTVN2vt7U16Buf9E + 0x2c));
         size = mark.Arr()->Size() * 2;
-        MI_CpuCopy8(data_02193970, &mark.Arr()->At(0), size);
+        MI_CpuCopy8(s_WholeMap_Construct_3, &mark.Arr()->At(0), size);
         ScreenBuf_Blit(&self->bg2, &mark, 0x1C, 0xF);
         IArrayU16_DtorBody(mark.arr);
         SizeBase_Dtor(mark.base);
     }
-    BUF_AT(self->bg2, 0x19, 0xF) = data_02193984;
+    BUF_AT(self->bg2, 0x19, 0xF) = s_WholeMap_Construct_4;
     if (_Z12GetEventFlagj(0x282)) {
         ArrU16Buf<6> mark;
         LOCAL_BUF_CONSTRUCT(mark, 2, 3, ArrayU16x6_Construct, (_ZTVN2vt7U16Buf6E + 0x8), (_ZTVN2vt7U16Buf6E + 0x2c));
         size = mark.Arr()->Size() * 2;
-        MI_CpuCopy8(data_02193988, &mark.Arr()->At(0), size);
+        MI_CpuCopy8(s_WholeMap_Construct_5, &mark.Arr()->At(0), size);
         ScreenBuf_Blit(&self->bg2, &mark, 0x14, 1);
         IArrayU16_DtorBody(mark.arr);
         SizeBase_Dtor(mark.base);
@@ -264,7 +264,7 @@ WholeMapState *WholeMap_Construct(WholeMapState *self, StateMachine *owner) {
         ArrU16Buf<6> mark;
         LOCAL_BUF_CONSTRUCT(mark, 2, 3, ArrayU16x6_Construct, (_ZTVN2vt7U16Buf6E + 0x8), (_ZTVN2vt7U16Buf6E + 0x2c));
         size = mark.Arr()->Size() * 2;
-        MI_CpuCopy8(data_02193988, &mark.Arr()->At(0), size);
+        MI_CpuCopy8(s_WholeMap_Construct_5, &mark.Arr()->At(0), size);
         ScreenBuf_Blit(&self->bg2, &mark, 0x1D, 0xC);
         IArrayU16_DtorBody(mark.arr);
         SizeBase_Dtor(mark.base);
@@ -363,7 +363,7 @@ struct WholeMapScene {
     } while (0)
 
 /*
- * Update: touching an area (data_0214a2b4) with accessory 0x125 equipped warps there
+ * Update: touching an area (s_WholeMapAreas) with accessory 0x125 equipped warps there
  * (ScriptMgr_RunScript 0x442) unless one of the checks fails (scene busy, inside, posture,
  * weather, festival day on map 4: SE 0xD9 + message in 5 languages); without it the area is
  * selected (SE 0x6D, state change in WholeMap_ChangeState). The touch rectangle after the loop only
@@ -374,7 +374,7 @@ int WholeMap_Update(WholeMapState *self, WholeMapScene *scene) {
     int ret = MenuTabState_Update(self, scene);
     if (ret == 0 && !Fade_IsActive(0) && !ScriptRunner_IsRunning(&scene->runner) && (g_TouchFlags & 8)) {
         for (u32 i = 0; i < WHOLEMAP_NUM_AREAS; i++) {
-            const WholeMapArea *a = &data_0214a2b4[i];
+            const WholeMapArea *a = &s_WholeMapAreas[i];
             if (TouchRect(a->x + 0x20, a->y, a->w, a->h).Contains(g_TouchX, g_TouchY)) {
                 if (Player_GetAccessory()->id == 0x125) {
                     if (scene->runner.context == 0) {
@@ -386,8 +386,8 @@ int WholeMap_Update(WholeMapState *self, WholeMapScene *scene) {
                                         int f = GameClockObj()->GetFestivalToday();
                                         if (f == 0 || f == 2 || f == 3 || f == 4 || f == 5 || f == 6 || f == 7 ||
                                             f == 8 || f == 9 || f == 0xd) {
-                                            WM_REFUSE(data_0217a86c, data_0217a888, data_0217a8b8, data_0217a8cc,
-                                                      data_0217a8e0);
+                                            WM_REFUSE(s_Txt_WholeMap_Update_0, s_Txt_WholeMap_Update_1, s_Txt_WholeMap_Update_2, s_Txt_WholeMap_Update_3,
+                                                      s_Txt_WholeMap_Update_4);
                                             return 1;
                                         }
                                     }
@@ -399,20 +399,20 @@ int WholeMap_Update(WholeMapState *self, WholeMapScene *scene) {
                                     }
                                     return 1;
                                 } else {
-                                    WM_REFUSE(data_0217a8f8, data_0217a918, data_0217a930, data_0217a944,
-                                              data_0217a960);
+                                    WM_REFUSE(s_Txt_WholeMap_Update_5, s_Txt_WholeMap_Update_6, s_Txt_WholeMap_Update_7, s_Txt_WholeMap_Update_8,
+                                              s_Txt_WholeMap_Update_9);
                                     return 1;
                                 }
                             } else {
-                                WM_REFUSE(data_0217a978, data_0217a994, data_0217a9b8, data_0217aa04, data_0217aa1c);
+                                WM_REFUSE(s_Txt_WholeMap_Update_10, s_Txt_WholeMap_Update_11, s_Txt_WholeMap_Update_12, s_Txt_WholeMap_Update_13, s_Txt_WholeMap_Update_14);
                                 return 1;
                             }
                         } else {
-                            WM_REFUSE(data_0217aa34, data_0217aa48, data_0217aa70, data_0217aaac, data_0217aac8);
+                            WM_REFUSE(s_Txt_WholeMap_Update_15, s_Txt_WholeMap_Update_16, s_Txt_WholeMap_Update_17, s_Txt_WholeMap_Update_18, s_Txt_WholeMap_Update_19);
                             return 1;
                         }
                     } else {
-                        WM_REFUSE(data_0217aae4, data_0217aaf8, data_0217ab14, data_0217ab30, data_0217ab50);
+                        WM_REFUSE(s_Txt_WholeMap_Update_20, s_Txt_WholeMap_Update_21, s_Txt_WholeMap_Update_22, s_Txt_WholeMap_Update_23, s_Txt_WholeMap_Update_24);
                         return 1;
                     }
                 } else if (scene->runner.context == 0) {
@@ -423,7 +423,7 @@ int WholeMap_Update(WholeMapState *self, WholeMapScene *scene) {
                 }
             }
         }
-        if (TouchRect(data_0217a564.rectX, data_0217a564.rectY, data_0217a564.rectW, data_0217a564.rectH)
+        if (TouchRect(s_WholeMap_Construct_0.rectX, s_WholeMap_Construct_0.rectY, s_WholeMap_Construct_0.rectW, s_WholeMap_Construct_0.rectH)
                 .Contains(g_TouchX, g_TouchY)) {
             Sound_PlaySeq(0x66, 2);
             return 1;
@@ -433,8 +433,8 @@ int WholeMap_Update(WholeMapState *self, WholeMapScene *scene) {
 }
 
 /*
- * Places the marker at the player's position: the map's point (data_0214a564), else the
- * centre of the area containing the player (data_0214a2b4); hidden if there is none.
+ * Places the marker at the player's position: the map's point (s_WholeMapPoints), else the
+ * centre of the area containing the player (s_WholeMapAreas); hidden if there is none.
  * The ROM keeps `mapX * 8` in a register for the subtraction only with the bound written first
  * (`a->mapX * 8 <= x`; `x >= a->mapX * 8` folds the shift into both uses). y is a named variable (an
  * if/else with two statements in one arm instead of the GetTileY ternary) and the area counter is
@@ -446,7 +446,7 @@ void WholeMap_PlaceMarker(WholeMapState *self, void *scene) {
     WholeMapPlayer *p = (WholeMapPlayer *)FieldScene_GetEntity(scene, 0);
     int map = p->GetMap();
     for (u32 i = 0; i < WHOLEMAP_NUM_POINTS; i++) {
-        const WholeMapPoint *pt = &data_0214a564[i];
+        const WholeMapPoint *pt = &s_WholeMapPoints[i];
         if (map == pt->map) {
             self->marker.SetPos(pt->x << 8, pt->y << 8);
             self->marker.SetVisible(1);
@@ -463,7 +463,7 @@ void WholeMap_PlaceMarker(WholeMapState *self, void *scene) {
         y = Entity_GetPosConst(p)->y;
     }
     for (i = 0; i < WHOLEMAP_NUM_AREAS; i++) {
-        const WholeMapArea *a = &data_0214a2b4[i];
+        const WholeMapArea *a = &s_WholeMapAreas[i];
         if (a->map == map && a->mapX * 8 <= x && x - a->mapX * 8 < a->mapW * 8 && a->mapY * 8 <= y &&
             y - a->mapY * 8 < a->mapH * 8) {
             self->marker.SetPos((a->x + ((u32)a->w >> 1) + 0x20) << 8, (a->y + ((u32)a->h >> 1)) << 8);
@@ -492,7 +492,7 @@ void WholeMap_ChangeState(WholeMapState *self, void *scene) {
     if (!Fade_IsActive(0)) {
         int sel = self->selected;
         if (sel != -1) {
-            const WholeMapArea *a = &data_0214a2b4[sel];
+            const WholeMapArea *a = &s_WholeMapAreas[sel];
             StateArg arg;
             arg.unk0 = 3;
             arg.sub.unk0 = a->map;
@@ -548,7 +548,7 @@ extern "C" {
 /* Array<u16, 9> constructor */
 // 0x0202d390
 void *ArrayU16x9_Construct(void *self) {
-    *(void **)self = data_0217a784;
+    *(void **)self = vtbl_ArrayU16x9;
     return self;
 }
 
@@ -583,7 +583,7 @@ extern "C" {
 /* Array<u16, 6> constructor */
 // 0x0202d3e8
 void *ArrayU16x6_Construct(void *self) {
-    *(void **)self = data_0217a754;
+    *(void **)self = vtbl_ArrayU16x6;
     return self;
 }
 
@@ -657,7 +657,7 @@ u16 *vt::U16Buf6::Ptr(int i) {
 
 extern "C" {
 
-/* Array<u16, 6> D1 (vtable data_0217a754) */
+/* Array<u16, 6> D1 (vtable vtbl_ArrayU16x6) */
 // 0x0202d4d8
 void *ArrayU16x6_Dtor(void *self) {
     return self;
@@ -670,7 +670,7 @@ void *ArrayU16x6_DeletingDtor(void *self) {
     return self;
 }
 
-/* Array<u16, 9> D1 (vtable data_0217a784) */
+/* Array<u16, 9> D1 (vtable vtbl_ArrayU16x9) */
 // 0x0202d4f0
 void *ArrayU16x9_Dtor(void *self) {
     return self;
@@ -766,13 +766,13 @@ void RectObj_Dtor(void);
 void RectObj_DeletingDtor(void);
 void BufRect_Dtor(void);
 void BufRect_DeletingDtor(void);
-extern char data_02180118[];
-extern char data_02180190[];
-extern char data_02180268[];
-extern char data_02180178[];
-extern char data_0217a854[];
+extern char vtbl_CookResult[];
+extern char s_ArrayU16x9_DeletingDtor_1[];
+extern char s_ArrayU16x9_DeletingDtor_2[];
+extern char s_ArrayU16x9_DeletingDtor_0[];
+extern char s_Path_ArrayU16x9_DeletingDtor_0[];
 #pragma explicit_zero_data on
-extern void *const data_0214a2b4[] = {
+extern void *const s_WholeMapAreas[] = {
     (void *)0x150b0000, (void *)0x1f1b0000, (void *)0x880048,
     NULL, (void *)0x1520000c, (void *)0x1f33001c,
     (void *)0xc80100, NULL, (void *)0x172c1600,
@@ -781,10 +781,10 @@ extern void *const data_0214a2b4[] = {
     (void *)0x1, (void *)0x171c0049, (void *)0x282f0031,
     (void *)0x400210, (void *)0x1, (void *)0x150d172c,
     (void *)0x26152800, (void *)0x24000c0, (void *)0x1,
-    (void *)0x15091739, (void *)0x26102815, (void *)data_02180118,
+    (void *)0x15091739, (void *)0x26102815, (void *)vtbl_CookResult,
     (void *)0x1, (void *)0x15121742, (void *)0x261e2825,
-    (void *)data_02180190, (void *)0x1, (void *)0x15111754,
-    (void *)0x261d2843, (void *)data_02180268, (void *)0x1,
+    (void *)s_ArrayU16x9_DeletingDtor_1, (void *)0x1, (void *)0x15111754,
+    (void *)0x261d2843, (void *)s_ArrayU16x9_DeletingDtor_2, (void *)0x1,
     (void *)0x19202d00, (void *)0x24310000, (void *)0x780100,
     (void *)0x2, (void *)0x193b2d20, (void *)0x24570031,
     (void *)0xe80290, (void *)0x2, (void *)0x19214600,
@@ -829,10 +829,10 @@ extern void *const data_0214a2b4[] = {
     (void *)0x9, (void *)0x14110f7a, (void *)0x231a1b20,
     (void *)0x1780178, (void *)0x9, (void *)0x2319008b,
     (void *)0x3e26003a, (void *)0xb002b0, (void *)0x9,
-    (void *)0x93f2365, (void *)0x10603e00, (void *)data_02180178,
+    (void *)0x93f2365, (void *)0x10603e00, (void *)s_ArrayU16x9_DeletingDtor_0,
     (void *)0x9,
 };
-extern const u32 data_0214a564[] = {
+extern const u32 s_WholeMapPoints[] = {
     0x000a0c2c, 0x000b0c2c, 0x000c0c2c, 0x000d0c2c, 0x000e0c2c, 0x000f0c2c, 0x00100c25, 0x00113048,
     0x00123048, 0x00133058, 0x00143058, 0x00153868, 0x00165050, 0x00175050, 0x00185050, 0x00195070,
     0x001a5070, 0x001b5070, 0x001c5070, 0x001d5070, 0x001e5070, 0x001f5070, 0x00205070, 0x00215070,
@@ -842,8 +842,8 @@ extern const u32 data_0214a564[] = {
     0x003b08f4, 0x003c08f4, 0x003d08f4, 0x003e08f4, 0x003f08f4, 0x004008f4, 0x00411068, 0x00421068,
     0x00431068, 0x00441068, 0x00451068, 0x00461068, 0x00471068,
 };
-void *data_0217a564[] = {
-    (void *)0xffff0000, (void *)0x2, (void *)data_0217a854,
+void *s_WholeMap_Construct_0[] = {
+    (void *)0xffff0000, (void *)0x2, (void *)s_Path_ArrayU16x9_DeletingDtor_0,
     (void *)0x4, NULL, (void *)0x20,
     (void *)0xc000e0, NULL, NULL,
     (void *)TouchRect_Dtor, (void *)TouchRect_DeletingDtor,
@@ -853,7 +853,7 @@ void *data_0217a564[] = {
 u32 data_0217a638[] = {
     0x00000000, 0x00000000,
 };
-void *data_0217a640[] = {
+void *vtbl_WholeMap[] = {
     (void *)WholeMap_Dtor, (void *)WholeMap_Delete, (void *)WholeMap_Update,
     (void *)WholeMap_Draw, (void *)State_DefaultDrawMain, (void *)WholeMap_Load,
     (void *)WholeMap_ChangeState, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -878,13 +878,13 @@ void *data_0217a640[] = {
     NULL, (void *)BufRectDst_Dtor, (void *)BufRectDst_DeletingDtor,
     (void *)BufRect_Index, NULL, NULL,
 };
-void *data_0217a754[] = {
+void *vtbl_ArrayU16x6[] = {
     (void *)ArrayU16x6_Dtor, (void *)ArrayU16x6_DeletingDtor, (void *)_ZN5ArrayItLi6EE5BeginEv,
     (void *)_ZNK5ArrayItLi6EE5BeginEv, (void *)_ZN5ArrayItLi6EE3EndEv, (void *)_ZNK5ArrayItLi6EE3EndEv,
     (void *)_ZNK5ArrayItLi6EE4SizeEv, (void *)_ZN5ArrayItLi6EE2AtEi, (void *)_ZNK5ArrayItLi6EE2AtEi,
     (void *)_ZNK5ArrayItLi6EE6OffsetEv, NULL, NULL,
 };
-void *data_0217a784[] = {
+void *vtbl_ArrayU16x9[] = {
     (void *)ArrayU16x9_Dtor, (void *)ArrayU16x9_DeletingDtor, (void *)_ZN5ArrayItLi9EE5BeginEv,
     (void *)_ZNK5ArrayItLi9EE5BeginEv, (void *)_ZN5ArrayItLi9EE3EndEv, (void *)_ZNK5ArrayItLi9EE3EndEv,
     (void *)_ZNK5ArrayItLi9EE4SizeEv, (void *)_ZN5ArrayItLi9EE2AtEi, (void *)_ZNK5ArrayItLi9EE2AtEi,
@@ -905,32 +905,32 @@ void *data_0217a784[] = {
     (void *)BufRect_Index,
 };
 #pragma section wm_data2 end
-char data_0217a854[] = "/console/wholemap.bin";
-char data_0217a86c[] = "Tu ne peux pas y aller.\x05";
-char data_0217a888[] = "Du kannst dich nicht\ndorthin teleportieren.\x05";
-char data_0217a8b8[] = "Non puoi andarci.\x05";
-char data_0217a8cc[] = "No puedes ir all\xc5.\x05";
-char data_0217a8e0[] = "You can't go there.\x05";
-char data_0217a8f8[] = "Le temps n'est pas appropri\xc2.\x05";
-char data_0217a918[] = "Ung\xd0nstiges Wetter.\x05";
-char data_0217a930[] = "Clima inadatto.\x05";
-char data_0217a944[] = "El tiempo es inadecuado.\x05";
-char data_0217a960[] = "Unsuitable weather.\x05";
-char data_0217a978[] = "Position non appropri\xc2" "e.\x05";
-char data_0217a994[] = "Teleport im Moment\nnicht m\xccglich.\x05";
-char data_0217a9b8[] = "Impossibile teletrasportarsi\nse stai dormendo o se hai\nle mani occupate.\x05";
-char data_0217aa04[] = "Postura inadecuada.\x05";
-char data_0217aa1c[] = "Unsuitable posture.\x05";
-char data_0217aa34[] = "Pas \xbc l'int\xc2rieur.\x05";
-char data_0217aa48[] = "Das kannst du hier drin nicht\nmachen.\x05";
-char data_0217aa70[] = "Non puoi teletrasportarti se\nti trovi in un luogo chiuso.\x05";
-char data_0217aaac[] = "No puedes usarlo dentro.\x05";
-char data_0217aac8[] = "You can't use that inside.\x05";
-char data_0217aae4[] = "Pas maintenant.\x05";
-char data_0217aaf8[] = "Das ist jetzt ungeeignet.\x05";
-char data_0217ab14[] = "Non puoi usarlo adesso.\x05";
-char data_0217ab30[] = "Ahora no puedes utilizar eso.\x05";
-char data_0217ab50[] = "You can't use that now.\x05";
+char s_Path_ArrayU16x9_DeletingDtor_0[] = "/console/wholemap.bin";
+char s_Txt_WholeMap_Update_0[] = "Tu ne peux pas y aller.\x05";
+char s_Txt_WholeMap_Update_1[] = "Du kannst dich nicht\ndorthin teleportieren.\x05";
+char s_Txt_WholeMap_Update_2[] = "Non puoi andarci.\x05";
+char s_Txt_WholeMap_Update_3[] = "No puedes ir all\xc5.\x05";
+char s_Txt_WholeMap_Update_4[] = "You can't go there.\x05";
+char s_Txt_WholeMap_Update_5[] = "Le temps n'est pas appropri\xc2.\x05";
+char s_Txt_WholeMap_Update_6[] = "Ung\xd0nstiges Wetter.\x05";
+char s_Txt_WholeMap_Update_7[] = "Clima inadatto.\x05";
+char s_Txt_WholeMap_Update_8[] = "El tiempo es inadecuado.\x05";
+char s_Txt_WholeMap_Update_9[] = "Unsuitable weather.\x05";
+char s_Txt_WholeMap_Update_10[] = "Position non appropri\xc2" "e.\x05";
+char s_Txt_WholeMap_Update_11[] = "Teleport im Moment\nnicht m\xccglich.\x05";
+char s_Txt_WholeMap_Update_12[] = "Impossibile teletrasportarsi\nse stai dormendo o se hai\nle mani occupate.\x05";
+char s_Txt_WholeMap_Update_13[] = "Postura inadecuada.\x05";
+char s_Txt_WholeMap_Update_14[] = "Unsuitable posture.\x05";
+char s_Txt_WholeMap_Update_15[] = "Pas \xbc l'int\xc2rieur.\x05";
+char s_Txt_WholeMap_Update_16[] = "Das kannst du hier drin nicht\nmachen.\x05";
+char s_Txt_WholeMap_Update_17[] = "Non puoi teletrasportarti se\nti trovi in un luogo chiuso.\x05";
+char s_Txt_WholeMap_Update_18[] = "No puedes usarlo dentro.\x05";
+char s_Txt_WholeMap_Update_19[] = "You can't use that inside.\x05";
+char s_Txt_WholeMap_Update_20[] = "Pas maintenant.\x05";
+char s_Txt_WholeMap_Update_21[] = "Das ist jetzt ungeeignet.\x05";
+char s_Txt_WholeMap_Update_22[] = "Non puoi usarlo adesso.\x05";
+char s_Txt_WholeMap_Update_23[] = "Ahora no puedes utilizar eso.\x05";
+char s_Txt_WholeMap_Update_24[] = "You can't use that now.\x05";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

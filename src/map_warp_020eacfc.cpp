@@ -7,14 +7,14 @@
 
 extern "C" {
 
-extern u16 data_0219d740[];
+extern u16 s_MapWarps[];
 extern GameData *g_GameData;
 MapWarp *Warp_Get(int map, int index);
 void Warp_Copy(int map, int index, int srcMap, int srcIndex);
 void Warp_Link(int map, int index, int map2, int index2);
 
 static inline MapWarp *MapWarp_First(int map) {
-    return (MapWarp *)((u8 *)data_0219d740 + data_0219d740[map]);
+    return (MapWarp *)((u8 *)s_MapWarps + s_MapWarps[map]);
 }
 
 // 0x020eacfc
@@ -38,8 +38,8 @@ MapWarp *Warp_Find(int map, s32 x, s32 y, int *outIndex) {
         return NULL;
     }
     MapWarp *w = MapWarp_First(map);
-    u16 *o = &data_0219d740[map];
-    MapWarp *end = (MapWarp *)((u8 *)data_0219d740 + o[1]);
+    u16 *o = &s_MapWarps[map];
+    MapWarp *end = (MapWarp *)((u8 *)s_MapWarps + o[1]);
     u32 tx = x >> 11;
     u32 ty = y >> 11;
     int i = 0;

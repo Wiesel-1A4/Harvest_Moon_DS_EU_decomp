@@ -34,7 +34,7 @@ static inline void ShowText(void *box, const char *text) {
 extern "C" {
 
 extern const U8Point s_StorageSlotPos[];
-extern char data_02149c45[];
+extern char s_StorageMenu_DrawSub_0[];
 extern GameData *g_GameData;
 BOOL Item_IsNone(const Item *item);  /* empty slot */
 int Item_GetKind(const Item *item);

@@ -108,7 +108,7 @@ static inline void G2_SetBG2Priority(int p) {
 
 extern "C" {
 
-extern char data_02174714[];
+extern char vtbl_Scene[];
 extern const int s_NpcIdLast;  /* 0x33: last human NPC */
 extern const int s_StaticEntityIdLast;  /* 0xAE: last entity of the 0x3474 list */
 extern const int s_WorkerIdFirst;  /* 0x53: first helper sprite */
@@ -122,7 +122,7 @@ extern u8 g_TextLanguage;  /* language index (texts) */
 extern u8 g_FileLanguage;  /* language index (files) */
 extern GameData *g_GameData;
 extern u16 g_KeysPressed;  /* keys pressed this frame */
-extern char data_022b6cc8[];
+extern char g_MapIcons[];
 extern FsHooks g_FsHooks;
 extern u8 g_MainOamBuffer[0x400];  /* main OAM buffer */
 extern u8 g_SubOamBuffer[0x400];  /* sub OAM buffer */
@@ -414,7 +414,7 @@ void FieldScene_NopHook(void *scene) {
 
 // 0x02117184
 FieldScene *FieldScene_Construct(FieldScene *self) {
-    self->vtable = data_02174714;
+    self->vtable = vtbl_Scene;
     self->next = 2;
     ScriptRunner_Construct(&self->runner);
     self->vtable = (_ZTVN2vt10FieldSceneE + 0x8);
@@ -542,7 +542,7 @@ FieldScene *FieldScene_Construct(FieldScene *self) {
     Prowler_LoadGfx(self->ent35F4, self, 1);
     MineCreatureList_Build(self->ents3674);
     MineCreatureList_ResetAll(self->ents3674);
-    MapIcons_Init(data_022b6cc8, &self->map);
+    MapIcons_Init(g_MapIcons, &self->map);
     Tint_InitMain(self->map.id);
     Tint_SetSubEnabled(0);
     Sound_SetPlayableSeqCount(1, 8);
@@ -783,7 +783,7 @@ void _ZN2vt10FieldScene7vfunc08Ev(FieldScene *scene) {
     MineCreatureList_Animate(scene->ents3674, scene);
     Map_Update(&scene->map);
     MapShake_Update(&scene->shake, &scene->map);
-    MapIcons_Update(data_022b6cc8);
+    MapIcons_Update(g_MapIcons);
     ClockHud_Update(scene);
     g_FsHooks.hook4(scene);
     SpriteMgr_Begin(g_SpriteMgr, g_MainOamBuffer, 0x80, 1);
@@ -810,7 +810,7 @@ void FieldScene_DrawEntities(FieldScene *scene, void *map) {
     WildAnimalList_Draw(scene->ents35EC, map);
     ((FsEntity *)scene->ent35F4)->Draw(map);
     MineCreatureList_Draw(scene->ents3674, map);
-    MapIcons_Draw(data_022b6cc8, map);
+    MapIcons_Draw(g_MapIcons, map);
     HumanNpcList_Draw(&scene->npcs, map);
 }
 
@@ -843,7 +843,7 @@ void FieldScene_OnNewDay(FieldScene *scene) {
     SpriteGfxCache_FreeAll(g_SpriteGfxCache);
     ObjCharSlots_Init(g_ObjCharSlotsMain, 0x138, 0x3ff);
     ObjCharSlots_Init(g_ObjCharSlotsSub, 0x138, 0x3ff);
-    MapIcons_Init(data_022b6cc8, &scene->map);
+    MapIcons_Init(g_MapIcons, &scene->map);
     _Z17MoneyLog_OnNewDayv();
     GameVars_OnNewDay();
     GameFlags_OnNewDay();
@@ -953,7 +953,7 @@ void FieldScene_Reload(FieldScene *scene) {
     SpriteWork_RestartJobOnMap(&scene->workers);
     StaticEntityList_Reset(&scene->ents3474);
     StaticEntityList_Refresh(&scene->ents3474);
-    MapIcons_Init(data_022b6cc8, &scene->map);
+    MapIcons_Init(g_MapIcons, &scene->map);
     Tint_InitMain(scene->map.id);
     Tint_SetSubEnabled(0);
     MIi_CpuCopy16(&scene->blend[0], (void *)&REG_BLDCNT, 2);
@@ -1195,9 +1195,9 @@ u32 s_NpcIdFirst[] = {
 };
 /* then the compiler vtables (_ZTVN2vt10FieldSceneE .. _ZTVN2vt5SceneE, 0x0218C33C..0x0218C3D8) */
 u32 g_FsHooks[1];
-u32 data_022bc134[1];
-u32 data_022bc138[1];
-u32 data_022bc13c[1];
+u32 g_SconMap_Init_0[1];
+u32 g_SconMap_Init_1[1];
+u32 g_SconMap_Init_2[1];
 u32 g_ClockHud[3];
 u32 g_MainOamBuffer[256];
 u32 g_SubOamBuffer[256];

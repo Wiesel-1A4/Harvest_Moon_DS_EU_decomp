@@ -1,4 +1,4 @@
-/* List menu: fishing list (FishListMenu, vtable data_0217cc34) - constructor. */
+/* List menu: fishing list (FishListMenu, vtable s_FishListMenu_Construct_0) - constructor. */
 
 #include "game/ListMenu.h"
 
@@ -16,12 +16,12 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217cc34[];  /* defined at the end of the file */
+extern void *s_FishListMenu_Construct_0[];  /* defined at the end of the file */
 
 // 0x02039408
 FishListMenu *FishListMenu_Construct(FishListMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, 0);
-    self->vtable = data_0217cc34;
+    self->vtable = s_FishListMenu_Construct_0;
     return self;
 }
 
@@ -49,7 +49,7 @@ extern "C" void ListMenuBase_Vfunc3C(void);
 #pragma explicit_zero_data on
 static void *s_unk0217cc2c[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217cc34[] = {
+extern "C" void *s_FishListMenu_Construct_0[] = {
     (void *)vtfn::FishListMenu_Dtor, (void *)vtfn::FishListMenu_DeletingDtor, (void *)vtfn::TextListMenu_Update, (void *)vtfn::ListMenuBase_Draw,
     (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load, (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay,
     (void *)vtfn::State_DefaultVfunc20, (void *)vtfn::State_DefaultVfunc24, (void *)vtfn::FishListMenu_OnMessage, (void *)vtfn::FishListMenu_InitWindow,

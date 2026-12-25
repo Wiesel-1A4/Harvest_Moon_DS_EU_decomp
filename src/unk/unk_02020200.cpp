@@ -31,7 +31,7 @@ U16BUF_SHADOW(U16Buf4, ArrayU16_4)
 
 /*
  * Out-of-line template instances and small virtual functions (weak in the original): the
- * Array<u8, 92> (vtable vtbl_ArrayU8_92) and Array<u16, 4> (vtable data_021780f8) methods, the
+ * Array<u8, 92> (vtable vtbl_ArrayU8_92) and Array<u16, 4> (vtable vtbl_ArrayU16x4) methods, the
  * ArrU16Buf<4> interface, destructors, the item views' add/find helpers, and the compiler's
  * this-adjusting thunks (still asm).
  */
@@ -42,7 +42,7 @@ template <int N> static inline bool IsValidIndex(ItemView<N> *view, u32 i) {
 
 extern "C" {
 
-extern char data_021780f8[];
+extern char vtbl_ArrayU16x4[];
 void _ZN2vt7U16Buf4D1Ev(void);
 BOOL Item_IsNone(const Item *item);              /* empty slot */
 BOOL Item_Equals(const Item *a, const Item *b);  /* same id and variant */
@@ -127,7 +127,7 @@ extern "C" {
 /* Array<u16, 4> constructor */
 // 0x020202c4
 void *ArrayU16x4_Construct(void *self) {
-    *(void **)self = data_021780f8;
+    *(void **)self = vtbl_ArrayU16x4;
     return self;
 }
 
@@ -292,21 +292,21 @@ u16 *vt::U16Buf4::Ptr(int i) {
 
 extern "C" {
 
-/* BgTileRef D0 (vtable data_02177f40) */
+/* BgTileRef D0 (vtable vtbl_BgTileRef02177f40) */
 // 0x020207a0
 void *BgTileRef02177f40_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* BgTileRef D0 (vtable data_02177f30) */
+/* BgTileRef D0 (vtable vtbl_BgTileRef02177f30) */
 // 0x020207b4
 void *BgTileRef02177f30_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* Array<u16, 4> D1 (vtable data_021780f8) */
+/* Array<u16, 4> D1 (vtable vtbl_ArrayU16x4) */
 // 0x020207c8
 void *ArrayU16x4_Dtor(void *self) {
     return self;

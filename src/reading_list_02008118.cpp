@@ -8,7 +8,7 @@
 
 extern "C" {
 
-extern char data_021751f4[];
+extern char s_Txt_ReadingList_OpenEntry_0[];
 extern u32 g_VramFreeOffset;
 extern TextStyle g_TextStyle;
 extern TextStyle g_TextStyle2;
@@ -83,7 +83,7 @@ void ReadingList_OpenEntry(ReadingList *self) {
     TextRenderer_SetArea1Chr(RL_TEXT(self), chr);
     rlview::TextRenderer_UseArea0(RL_TEXT(self));
     RL_TEXT(self)->SetStyle(g_TextStyle2);
-    TextRenderer_Print(RL_TEXT(self), self->screen, 5, 1, data_021751f4);
+    TextRenderer_Print(RL_TEXT(self), self->screen, 5, 1, s_Txt_ReadingList_OpenEntry_0);
     TextRenderer_Print(RL_TEXT(self), self->screen, 5, 1, self->title);
     rlview::TextRenderer_UseArea1(RL_TEXT(self));
     RL_TEXT(self)->SetStyle(g_TextStyle);

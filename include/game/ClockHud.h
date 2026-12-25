@@ -12,8 +12,8 @@ struct ClockHud {
     u8 mode;       /* 0x0: 0, 1, 2 (per-frame handlers ClockHud_DrawSteps / ClockHud_DrawStamina / ClockHud_UpdateFriendPanel), 4 */
     u8 prevMode;   /* 0x1 */
     u8 flags;      /* 0x2: bit 0 shown, bit 1 BG3 slide (bit 2 direction), bit 3 window slide (bit 4 direction), bit 5 */
-    u8 slide;      /* 0x3: BG3 slide step (0..10, data_02157c7c) */
-    u8 window;     /* 0x4: window slide step (0..8, data_02157c88) */
+    u8 slide;      /* 0x3: BG3 slide step (0..10, s_ClockHud_ApplyScroll_0) */
+    u8 window;     /* 0x4: window slide step (0..8, s_ClockHud_ApplyScroll_1) */
     u8 pad5[3];
     u32 unk8;      /* 0x8 */
 };

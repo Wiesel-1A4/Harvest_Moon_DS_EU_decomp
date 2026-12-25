@@ -6,17 +6,17 @@
 
 extern "C" {
 
-extern const u8 data_021558fc[];
-extern const u8 data_02155904[];
+extern const u8 s_ToolTiles_Sickle[];
+extern const u8 s_ToolTiles_Axe[];
 extern const u8 s_HammerPowerByLevel[];
-extern const u8 data_02155914[];
-extern const u8 data_0215591c[];
-extern const u8 data_02155924[];
-extern const u8 data_0215592c[];
+extern const u8 s_ToolTiles_Hoe[];
+extern const u8 s_AxeStrength[];
+extern const u8 s_ToolTiles_WateringCan[];
+extern const u8 s_ToolTiles_Hammer[];
 extern GameData *g_GameData;
-extern char data_022b6cc8[];
+extern char g_MapIcons[];
 extern ToolActionState g_ToolAction;
-extern u8 data_022ba260[];
+extern u8 g_ToolUse_Start_0[];
 void Building_AddStock(int a, int b);
 void Field_Sow(int item, int x, int y, int kind, int level);
 int Field_UseSickle(int item, int x, int y);
@@ -54,31 +54,31 @@ void ToolUse_Start(ToolUseState *self, u8 kind) {
         break;
     case 0:
         g_ToolAction.kind = 0;
-        self->timer = data_02155904[self->level];
+        self->timer = s_ToolTiles_Axe[self->level];
         return;
     case 2:
         g_ToolAction.kind = 2;
-        self->timer = data_0215592c[self->level];
+        self->timer = s_ToolTiles_Hammer[self->level];
         return;
     case 3: {
         g_ToolAction.kind = 3;
-        self->timer = data_02155914[self->level];
+        self->timer = s_ToolTiles_Hoe[self->level];
         for (u8 i = 0; i < 5; i++) {
-            data_022ba260[i] = 1;
+            g_ToolUse_Start_0[i] = 1;
         }
         return;
     }
     case 4:
         g_ToolAction.kind = 4;
-        self->timer = data_021558fc[self->level];
+        self->timer = s_ToolTiles_Sickle[self->level];
         return;
     case 5:
         g_ToolAction.kind = 5;
-        self->timer = data_02155924[self->level];
+        self->timer = s_ToolTiles_WateringCan[self->level];
         return;
     case 8:
         g_ToolAction.kind = 4;
-        self->timer = data_021558fc[0];
+        self->timer = s_ToolTiles_Sickle[0];
         return;
     case 0xc7:
     case 0xc8:
@@ -280,7 +280,7 @@ BOOL ToolUse_Update(ToolUseState *self, Map *map) {
 void ToolUse_UpdateAxe(ToolUseState *self) {
     if (self->level > 4) {
         u8 t = *(volatile u8 *)&self->timer;
-        u8 full = data_02155904[self->level];
+        u8 full = s_ToolTiles_Axe[self->level];
         if (t == full) {
             g_ToolAction.w = 3;
             g_ToolAction.h = 3;
@@ -304,12 +304,12 @@ void ToolUse_UpdateAxe(ToolUseState *self) {
                 u8 h = g_ToolAction.h;
                 self->y = g_ToolAction.y - h / 2u;
                 for (j = 0; j < h; j++, h = g_ToolAction.h) {
-                    ToolAction_AxeTile(self, self->item, self->x, self->y, data_0215591c[self->level]);
+                    ToolAction_AxeTile(self, self->item, self->x, self->y, s_AxeStrength[self->level]);
                     self->y++;
                 }
             } else {
-                ToolAction_AxeTile(self, self->item, self->x, g_ToolAction.y - g_ToolAction.h / 2u, data_0215591c[self->level]);
-                ToolAction_AxeTile(self, self->item, self->x, g_ToolAction.y + g_ToolAction.h / 2u, data_0215591c[self->level]);
+                ToolAction_AxeTile(self, self->item, self->x, g_ToolAction.y - g_ToolAction.h / 2u, s_AxeStrength[self->level]);
+                ToolAction_AxeTile(self, self->item, self->x, g_ToolAction.y + g_ToolAction.h / 2u, s_AxeStrength[self->level]);
             }
         }
         g_ToolAction.w += 2;
@@ -330,7 +330,7 @@ void ToolUse_UpdateAxe(ToolUseState *self) {
         self->x--;
         break;
     }
-    ToolAction_AxeTile(self, self->item, self->x, self->y, data_0215591c[self->level]);
+    ToolAction_AxeTile(self, self->item, self->x, self->y, s_AxeStrength[self->level]);
 }
 
 // 0x020e5b38
@@ -374,7 +374,7 @@ void ToolUse_UpdateHammer(ToolUseState *self) {
     }
     if (self->level > 5) {
         u8 t = *(volatile u8 *)&self->timer;
-        u8 full = data_0215592c[self->level];
+        u8 full = s_ToolTiles_Hammer[self->level];
         if (t == full) {
             g_ToolAction.w2 = 3;
             g_ToolAction.h2 = 3;
@@ -415,7 +415,7 @@ void ToolUse_UpdateHammer(ToolUseState *self) {
             ToolAction_HammerTile(self, self->item, self->x, self->y, s_HammerPowerByLevel[self->level]);
             return;
         }
-        if (self->timer == data_0215592c[self->level]) {
+        if (self->timer == s_ToolTiles_Hammer[self->level]) {
             g_ToolAction.dir[0].w = 1;
             g_ToolAction.dir[0].h = 1;
             g_ToolAction.dir[0].x = self->x;
@@ -453,7 +453,7 @@ void ToolUse_UpdateHammer(ToolUseState *self) {
             ToolAction_HammerTile(self, self->item, self->x, self->y, s_HammerPowerByLevel[self->level]);
             return;
         }
-        if (self->timer == data_0215592c[self->level]) {
+        if (self->timer == s_ToolTiles_Hammer[self->level]) {
             g_ToolAction.dir[1].w = 1;
             g_ToolAction.dir[1].h = 1;
             g_ToolAction.dir[1].x = self->x;
@@ -492,7 +492,7 @@ void ToolUse_UpdateHammer(ToolUseState *self) {
             ToolAction_HammerTile(self, self->item, self->x, self->y, s_HammerPowerByLevel[self->level]);
             return;
         }
-        if (self->timer == data_0215592c[self->level]) {
+        if (self->timer == s_ToolTiles_Hammer[self->level]) {
             g_ToolAction.dir[2].w = 1;
             g_ToolAction.dir[2].h = 1;
             g_ToolAction.dir[2].x = self->x;
@@ -530,7 +530,7 @@ void ToolUse_UpdateHammer(ToolUseState *self) {
             ToolAction_HammerTile(self, self->item, self->x, self->y, s_HammerPowerByLevel[self->level]);
             return;
         }
-        if (self->timer == data_0215592c[self->level]) {
+        if (self->timer == s_ToolTiles_Hammer[self->level]) {
             g_ToolAction.dir[3].w = 1;
             g_ToolAction.dir[3].h = 1;
             g_ToolAction.dir[3].x = self->x;
@@ -568,9 +568,9 @@ void ToolUse_UpdateHammer(ToolUseState *self) {
 }
 
 #define FIELD_LANE(k, x, y)                                       \
-    if (data_022ba260[k]) {                                       \
+    if (g_ToolUse_Start_0[k]) {                                       \
         if (!ToolAction_HoeTile(self, self->item, x, y)) {             \
-            data_022ba260[k] = 0;                                 \
+            g_ToolUse_Start_0[k] = 0;                                 \
         } else {                                                  \
             GameFlag_Set(0x76b);                                 \
         }                                                         \
@@ -629,7 +629,7 @@ void ToolUse_UpdateHoe(ToolUseState *self) {
         break;
     default:
         if (!ToolAction_HoeTile(self, self->item, self->x, self->y)) {
-            data_022ba260[0] = 0;
+            g_ToolUse_Start_0[0] = 0;
         } else {
             GameFlag_Set(0x76b);
         }
@@ -641,7 +641,7 @@ void ToolUse_UpdateHoe(ToolUseState *self) {
     {                                                                          \
         f32 fx = (f32)(X);                                                     \
         f32 fy = (f32)(Y);                                                     \
-        MapIcons_Spawn(data_022b6cc8, self->item, r, fx, fy);                   \
+        MapIcons_Spawn(g_MapIcons, self->item, r, fx, fy);                   \
     }                                                                          \
     if (r == 3 && g_GameData->item1C.id == -1) {                            \
         if (!g_GameData->unk61EC[0].flag) {                                 \
@@ -711,7 +711,7 @@ void ToolUse_UpdateSickle(ToolUseState *self) {
         }
         return;
     }
-    if (self->timer == data_021558fc[self->level]) {
+    if (self->timer == s_ToolTiles_Sickle[self->level]) {
         g_ToolAction.lenY = 1;
         g_ToolAction.lenX = 1;
         g_ToolAction.stepY = 0;

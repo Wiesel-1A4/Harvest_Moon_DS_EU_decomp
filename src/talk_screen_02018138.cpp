@@ -14,7 +14,7 @@ extern const void *s_WindowFrameTemplates[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char vtbl_LocalU16Buffer[];
-extern char data_021774ec[];
+extern char vtbl_TalkScreenMain[];
 void IArrayU16_DtorBody(void *self);
 void SizeBase_Dtor(void *self);
 SizeBase *SizeBase_Construct(void *self, int width, int height);
@@ -28,7 +28,7 @@ void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 // 0x02018138
 TalkScreenState *TalkScreenMain_Construct(TalkScreenState *self, StateMachine *owner, int id, int a3, int screen) {
     TalkState_ConstructBase(self, owner, id, 0, a3);
-    self->vtable = data_021774ec;
+    self->vtable = vtbl_TalkScreenMain;
     SCREEN_CONSTRUCT(self->screen);
     self->owner->unk28 = 1;
     MainScreen_InitDisplay();
@@ -39,7 +39,7 @@ TalkScreenState *TalkScreenMain_Construct(TalkScreenState *self, StateMachine *o
 
 // 0x02018218
 TalkScreenState *TalkScreenMain_Dtor(TalkScreenState *self) {
-    self->vtable = data_021774ec;
+    self->vtable = vtbl_TalkScreenMain;
     REG_POWER_CNT |= 0x8000;
     U16BUF_DESTROY(self->screen);
     TalkState_BaseDtor(self);
@@ -48,7 +48,7 @@ TalkScreenState *TalkScreenMain_Dtor(TalkScreenState *self) {
 
 // 0x02018264
 TalkScreenState *TalkScreenMain_DeletingDtor(TalkScreenState *self) {
-    self->vtable = data_021774ec;
+    self->vtable = vtbl_TalkScreenMain;
     REG_POWER_CNT |= 0x8000;
     U16BUF_DESTROY(self->screen);
     TalkState_BaseDtor(self);
@@ -58,7 +58,7 @@ TalkScreenState *TalkScreenMain_DeletingDtor(TalkScreenState *self) {
 
 // 0x020182b8
 TalkScreenState *TalkScreenMain_DtorBody(TalkScreenState *self) {
-    self->vtable = data_021774ec;
+    self->vtable = vtbl_TalkScreenMain;
     REG_POWER_CNT |= 0x8000;
     U16BUF_DESTROY(self->screen);
     TalkState_BaseDtor(self);
@@ -113,7 +113,7 @@ void SizeBase_DeletingDtor(void);
 u32 data_021774e4[] = {
     0x00000000, 0x00000000,
 };
-void *data_021774ec[] = {
+void *vtbl_TalkScreenMain[] = {
     (void *)TalkScreenMain_Dtor, (void *)TalkScreenMain_DeletingDtor, (void *)TalkScreenMain_Update,
     (void *)TalkScreenMain_Draw, (void *)TalkScreenMain_DrawMain, (void *)TalkScreenMain_VBlank,
     (void *)TalkScreenMain_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,

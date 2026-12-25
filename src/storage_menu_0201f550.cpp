@@ -35,12 +35,12 @@ struct LocalU16Buf4 : LocalU16Buffer {
 extern "C" {
 
 extern const U8Point s_StorageSlotPos[];
-extern char data_02149c45[];  /* s_StorageSlotPos[0].y */
+extern char s_StorageMenu_DrawSub_0[];  /* s_StorageSlotPos[0].y */
 extern char vtbl_LocalU16Buffer[];
-extern const int data_02177e50;  /* 3 */
-extern const int data_02177e54;  /* 0x29 */
-extern const int data_02177e58;  /* 3 */
-extern const int data_02177e5c;  /* 0x29 */
+extern const int s_StorageMenu_DrawSlotFrame_0;  /* 3 */
+extern const int s_StorageMenu_DrawSlotFrame_1;  /* 0x29 */
+extern const int s_StorageMenu_DrawSlotCount_0;  /* 3 */
+extern const int s_StorageMenu_DrawSlotCount_1;  /* 0x29 */
 extern char vtbl_ArrU16Buf4[];
 extern char vtbl_ArrU16Buf4_Array[];
 void IArrayU16_DtorBody(void *self);
@@ -56,7 +56,7 @@ BOOL Item_Equals(const Item *a, const Item *b);
 /* Draws the 2x2 frame of a slot (highlighted when the cursor is on it). */
 // 0x0201f550
 void StorageMenu_DrawSlotFrame(StorageMenu *self, int slot) {
-    if (!InRange_IntB(&slot, &data_02177e50, &data_02177e54)) {
+    if (!InRange_IntB(&slot, &s_StorageMenu_DrawSlotFrame_0, &s_StorageMenu_DrawSlotFrame_1)) {
         return;
     }
     int bank = 0;
@@ -106,7 +106,7 @@ extern "C" {
 /* Draws the two count digits of a slot (blank for counts below 2). */
 // 0x0201f714
 void StorageMenu_DrawSlotCount(StorageMenu *self, int slot) {
-    if (!InRange_IntB(&slot, &data_02177e58, &data_02177e5c)) {
+    if (!InRange_IntB(&slot, &s_StorageMenu_DrawSlotCount_0, &s_StorageMenu_DrawSlotCount_1)) {
         return;
     }
     ItemSlotView *view = &self->slots[slot - ITEM_SLOT_FIRST];

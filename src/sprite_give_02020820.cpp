@@ -61,51 +61,51 @@ void HSprite_GiveScreenDrawMain(HSpriteGiveScreen *self);
 void HSprite_GiveScreenLoad(HSpriteGiveScreen *self);
 void HSprite_GiveScreenPostVBlank(HSpriteGiveScreen *self, int arg);
 
-extern char data_0217895c[];
-extern char data_02178a44[];
-extern char data_02178a58[];
-extern char data_02178a70[];
-extern char data_02178a84[];
-extern char data_02178a94[];
-extern char data_02178aa4[];
-extern char data_02178ab4[];
-extern char data_02178ac4[];
-extern char data_02178ad0[];
-extern char data_02178ae4[];
-extern char data_02178af0[];
-extern char data_02178afc[];
-extern char data_02178b08[];
-extern char data_02178b18[];
-extern char data_02178b2c[];
-extern char data_02178b40[];
-extern char data_02178b5c[];
-extern char data_02178b70[];
-extern char data_02178b84[];
-extern char data_02178b94[];
-extern char data_02178ba4[];
-extern char data_02178bb8[];
-extern char data_02178bd0[];
-extern char data_02178be4[];
-extern char data_02178bfc[];
-extern char data_02178c10[];
-extern char data_02178c20[];
-extern char data_02178c34[];
-extern char data_02178c44[];
-extern char data_02178c54[];
-extern char data_02178c60[];
-extern char data_02178c70[];
-extern char data_02178c80[];
-extern char data_02178c90[];
-extern char data_02178ca0[];
-extern char data_02178cb0[];
-extern char data_02178cb4[];
-extern char data_02178cb8[];
-extern char data_02178d08[];
-extern char data_02178d50[];
-extern char data_02178dc0[];
-extern char data_02178e1c[];
-extern char data_02178e74[];
-extern const u32 data_021795a4;
+extern char s_HSprite_GiveScreenInit_0[];
+extern char s_Txt_HSprite_GiveScreenInit_FR[];
+extern char s_Txt_HSprite_GiveScreenInit_1_FR[];
+extern char s_Txt_HSprite_GiveScreenInit_0[];
+extern char s_Txt_HSprite_GiveScreenInit_1[];
+extern char s_Txt_HSprite_GiveScreenInit_2[];
+extern char s_Txt_HSprite_GiveScreenInit_3[];
+extern char s_Txt_HSprite_GiveScreenInit_4[];
+extern char s_Txt_HSprite_GiveScreenInit_DE[];
+extern char s_Txt_HSprite_GiveScreenInit_1_DE[];
+extern char s_Txt_HSprite_GiveScreenInit_5[];
+extern char s_Txt_HSprite_GiveScreenInit_6[];
+extern char s_Txt_HSprite_GiveScreenInit_7[];
+extern char s_Txt_HSprite_GiveScreenInit_8[];
+extern char s_Txt_HSprite_GiveScreenInit_9[];
+extern char s_Txt_HSprite_GiveScreenInit_IT[];
+extern char s_Txt_HSprite_GiveScreenInit_1_IT[];
+extern char s_Txt_HSprite_GiveScreenInit_10[];
+extern char s_Txt_HSprite_GiveScreenInit_11[];
+extern char s_Txt_HSprite_GiveScreenInit_12[];
+extern char s_Txt_HSprite_GiveScreenInit_13[];
+extern char s_Txt_HSprite_GiveScreenInit_14[];
+extern char s_Txt_HSprite_GiveScreenInit_ES[];
+extern char s_Txt_HSprite_GiveScreenInit_1_ES[];
+extern char s_Txt_HSprite_GiveScreenInit_15[];
+extern char s_Txt_HSprite_GiveScreenInit_16[];
+extern char s_Txt_HSprite_GiveScreenInit_17[];
+extern char s_Txt_HSprite_GiveScreenInit_18[];
+extern char s_Txt_HSprite_GiveScreenInit_19[];
+extern char s_Txt_HSprite_GiveScreenInit_EN[];
+extern char s_Txt_HSprite_GiveScreenInit_1_EN[];
+extern char s_Txt_HSprite_GiveScreenInit_20[];
+extern char s_Txt_HSprite_GiveScreenInit_21[];
+extern char s_Txt_HSprite_GiveScreenInit_22[];
+extern char s_Txt_HSprite_GiveScreenInit_23[];
+extern char s_Txt_HSprite_GiveScreenInit_24[];
+extern char s_Txt_HSprite_GiveScreenInit_25[];
+extern char s_Txt_HSprite_GiveScreenInit_26[];
+extern char s_Txt_HSprite_GiveScreenInit_2_FR[];
+extern char s_Txt_HSprite_GiveScreenInit_2_DE[];
+extern char s_Txt_HSprite_GiveScreenInit_2_IT[];
+extern char s_Txt_HSprite_GiveScreenInit_2_ES[];
+extern char s_Txt_HSprite_GiveScreenInit_2_EN[];
+extern char s_Txt_HSprite_GiveScreenUpdate_0[];
+extern const u32 s_HSprite_DaysScreenInit_0;
 extern u32 g_VramFreeOffset;
 extern GameData *g_GameData;
 void SizeBase_Dtor(void *self);
@@ -150,7 +150,7 @@ static inline void ShowIcon(IconSpriteView *icon, int show) {
  * Constructor (base id 0x53; the state id 0x54..0x5A comes in `type`): talk window on the
  * main screen, item icons, list cursor, text window; draws the title for `type` and the count of
  * the tool in hand, then posts the language's help text. The locals are declared up front in this
- * order for the register allocation; data_021795a4 must be const (the load is scheduled after
+ * order for the register allocation; s_HSprite_DaysScreenInit_0 must be const (the load is scheduled after
  * the stack argument).
  */
 // 0x02020820
@@ -164,7 +164,7 @@ HSpriteGiveScreen *HSprite_GiveScreenInit(HSpriteGiveScreen *self, StateMachine 
     arg.unk0 = 1;
     arg.sub = TalkArgSub(0x29);
     TalkScreenMain_Construct(self, owner, 0x53, &arg, 7);
-    self->vtable = data_0217895c;
+    self->vtable = s_HSprite_GiveScreenInit_0;
     self->unk2510 = a2;
     self->redraw = 0;
     self->type = type;
@@ -201,53 +201,53 @@ HSpriteGiveScreen *HSprite_GiveScreenInit(HSpriteGiveScreen *self, StateMachine 
     TextRenderer_UseArea0(&self->renderer);
     if (g_GameData->language == 2) {
         switch (self->type) {
-        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178a44); break;
-        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178a58); break;
-        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178a70); break;
-        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178a84); break;
-        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178a94); break;
-        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178aa4); break;
-        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178ab4); break;
+        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_FR); break;
+        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_1_FR); break;
+        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_0); break;
+        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_1); break;
+        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_2); break;
+        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_3); break;
+        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_4); break;
         }
     } else if (g_GameData->language == 3) {
         switch (self->type) {
-        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178ac4); break;
-        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178ad0); break;
-        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178ae4); break;
-        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178af0); break;
-        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178afc); break;
-        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b08); break;
-        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b18); break;
+        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_DE); break;
+        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_1_DE); break;
+        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_5); break;
+        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_6); break;
+        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_7); break;
+        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_8); break;
+        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_9); break;
         }
     } else if (g_GameData->language == 4) {
         switch (self->type) {
-        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b2c); break;
-        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b40); break;
-        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b5c); break;
-        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b70); break;
-        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b84); break;
-        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178b94); break;
-        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178ba4); break;
+        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_IT); break;
+        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_1_IT); break;
+        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_10); break;
+        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_11); break;
+        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_12); break;
+        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_13); break;
+        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_14); break;
         }
     } else if (g_GameData->language == 5) {
         switch (self->type) {
-        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178bb8); break;
-        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178bd0); break;
-        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178be4); break;
-        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178bfc); break;
-        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c10); break;
-        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c20); break;
-        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c34); break;
+        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_ES); break;
+        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_1_ES); break;
+        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_15); break;
+        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_16); break;
+        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_17); break;
+        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_18); break;
+        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_19); break;
         }
     } else if (g_GameData->language == 1) {
         switch (self->type) {
-        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c44); break;
-        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c54); break;
-        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c60); break;
-        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c70); break;
-        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c80); break;
-        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178c90); break;
-        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, data_02178ca0); break;
+        case 0x54: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_EN); break;
+        case 0x55: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_1_EN); break;
+        case 0x56: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_20); break;
+        case 0x57: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_21); break;
+        case 0x58: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_22); break;
+        case 0x59: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_23); break;
+        case 0x5a: TextRenderer_Print(&self->renderer, self->screen, 8, 1, s_Txt_HSprite_GiveScreenInit_24); break;
         }
     }
     TextRenderer_SetArea1Chr(&self->renderer, chr2);
@@ -255,7 +255,7 @@ HSpriteGiveScreen *HSprite_GiveScreenInit(HSpriteGiveScreen *self, StateMachine 
     chr3 = chr + 0x77;
     self->done = 0;
     ConsBg_Load(0x19, (void *)(chr3 * 0x20 + 0x6018000), 0, 0, 1);
-    pal = data_021795a4 >> 5;
+    pal = s_HSprite_DaysScreenInit_0 >> 5;
     ConsBg_Load(0x17, (void *)((g_VramFreeOffset >> 5) * 0x20 + 0x6018000), 0, pal, 1);
     TextRenderer_SetGaugeTiles(&self->renderer, chr3, pal + 4);
     for (int i = 0; i < 12; i++) {
@@ -273,25 +273,25 @@ HSpriteGiveScreen *HSprite_GiveScreenInit(HSpriteGiveScreen *self, StateMachine 
     self->unk2521 = 0;
     self->unk2522 = 0;
     self->sel = -1;
-    TextRenderer_PrintTiles(&self->renderer, self->screen, 3, 6, data_02178cb0);
+    TextRenderer_PrintTiles(&self->renderer, self->screen, 3, 6, s_Txt_HSprite_GiveScreenInit_25);
     if (tool->unk3 >= 10) {
-        TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, data_02178cb4, tool->unk3 / 10);
-        TextRenderer_PrintTiles(&self->renderer, self->screen, 5, 6, data_02178cb4, tool->unk3 - tool->unk3 / 10 * 10);
+        TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, s_Txt_HSprite_GiveScreenInit_26, tool->unk3 / 10);
+        TextRenderer_PrintTiles(&self->renderer, self->screen, 5, 6, s_Txt_HSprite_GiveScreenInit_26, tool->unk3 - tool->unk3 / 10 * 10);
     } else {
-        TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, data_02178cb4, tool->unk3);
+        TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, s_Txt_HSprite_GiveScreenInit_26, tool->unk3);
     }
     ListCursor_SetQtyLayout(&self->cursor, 0xc, 0, 4, 1);
     ListCursor_SetChr(&self->cursor, chr + 0x57);
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_02178cb8, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_02178d08, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_02178d50, 3, 1, 0);
+        StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_IT, 3, 1, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_02178dc0, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_02178e1c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_EN, 0, 0, 0);
     }
     Fade_Start(1, 1, 1);
     return self;
@@ -343,25 +343,25 @@ BOOL HSprite_GiveScreenUpdate(HSpriteGiveScreen *self, Scene02020820 *scene) {
     }
     if (self->redraw) {
         if (g_GameData->language == 2) {
-            StateMachine_PostText(self->owner, data_02178cb8, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_FR, 0, 0, 0);
         } else if (g_GameData->language == 3) {
-            StateMachine_PostText(self->owner, data_02178d08, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_DE, 0, 0, 0);
         } else if (g_GameData->language == 4) {
-            StateMachine_PostText(self->owner, data_02178d50, 3, 1, 0);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_IT, 3, 1, 0);
         } else if (g_GameData->language == 5) {
-            StateMachine_PostText(self->owner, data_02178dc0, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_ES, 0, 0, 0);
         } else if (g_GameData->language == 1) {
-            StateMachine_PostText(self->owner, data_02178e1c, 0, 0, 0);
+            StateMachine_PostText(self->owner, s_Txt_HSprite_GiveScreenInit_2_EN, 0, 0, 0);
         }
         ListCursor_ClearQuantity(&self->cursor, &self->window, &self->renderer);
         ShowIcon(&self->icons[self->sel], 0);
-        TextRenderer_PrintTiles(&self->renderer, self->screen, 3, 6, data_02178cb0);
+        TextRenderer_PrintTiles(&self->renderer, self->screen, 3, 6, s_Txt_HSprite_GiveScreenInit_25);
         if (tool->unk3 >= 10) {
-            TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, data_02178cb4, tool->unk3 / 10);
-            TextRenderer_PrintTiles(&self->renderer, self->screen, 5, 6, data_02178cb4, tool->unk3 - tool->unk3 / 10 * 10);
+            TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, s_Txt_HSprite_GiveScreenInit_26, tool->unk3 / 10);
+            TextRenderer_PrintTiles(&self->renderer, self->screen, 5, 6, s_Txt_HSprite_GiveScreenInit_26, tool->unk3 - tool->unk3 / 10 * 10);
         } else {
-            TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, data_02178cb4, tool->unk3);
-            TextRenderer_PrintTiles(&self->renderer, self->screen, 5, 6, data_02178e74);
+            TextRenderer_PrintTiles(&self->renderer, self->screen, 4, 6, s_Txt_HSprite_GiveScreenInit_26, tool->unk3);
+            TextRenderer_PrintTiles(&self->renderer, self->screen, 5, 6, s_Txt_HSprite_GiveScreenUpdate_0);
         }
         self->redraw = 0;
     }

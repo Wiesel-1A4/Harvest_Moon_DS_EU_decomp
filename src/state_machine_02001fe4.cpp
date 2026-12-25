@@ -2,7 +2,7 @@
 
 extern "C" {
 
-extern void *data_021747f4[];
+extern void *vtbl_StateMachine[];
 extern void *vtbl_HeapArrayU8[];
 void StateMachine_CreateState(StateMachine *self, int id, StateArg *arg, int arg4);
 int StateMachine_ChangeState(StateMachine *self, int id, StateArg *arg, int arg4);
@@ -107,7 +107,7 @@ void FieldScene_RestoreDisplay(int);
 // 0x02001fe4
 StateMachine *StateMachine_Construct(StateMachine *self, int param) {
     StateArg arg;
-    self->vtable = data_021747f4;
+    self->vtable = vtbl_StateMachine;
     self->nextState = 0;
     self->prevState = 0;
     self->arg.unk0 = 0;
@@ -148,7 +148,7 @@ void Base_EmptyDtor(void *self) {
 /* StateMachine D1 */
 // 0x020020c0
 StateMachine *StateMachine_Dtor(StateMachine *self) {
-    self->vtable = data_021747f4;
+    self->vtable = vtbl_StateMachine;
     StateMachine_DestroyState(self);
     *(void **)&self->buf = vtbl_HeapArrayU8;
     if (!self->buf.Offset()) {
@@ -161,7 +161,7 @@ StateMachine *StateMachine_Dtor(StateMachine *self) {
 /* StateMachine D0 */
 // 0x02002114
 StateMachine *StateMachine_DeletingDtor(StateMachine *self) {
-    self->vtable = data_021747f4;
+    self->vtable = vtbl_StateMachine;
     StateMachine_DestroyState(self);
     *(void **)&self->buf = vtbl_HeapArrayU8;
     if (!self->buf.Offset()) {
@@ -1167,10 +1167,10 @@ void HeapArrayU8_AtConst(void);
 void HeapArrayU8_Offset(void);
 void Vt02174868_Dtor(void);
 void Vt02174868_DeletingDtor(void);
-extern char data_02174890[];
-extern char data_021748ac[];
-extern char data_021748c8[];
-extern char data_021748e4[];
+extern char s_Path_State_DefaultVfunc20_0[];
+extern char s_Path_State_DefaultVfunc20_1[];
+extern char s_Path_State_DefaultVfunc20_2[];
+extern char s_Path_State_DefaultVfunc20_3[];
 #pragma explicit_zero_data on
 u32 data_02174748[] = {
     0xffff0000, 0x00000000, 0x00000006, 0x00000029, 0x00000017, 0x00000039, 0x00000037, 0x00000002,
@@ -1178,12 +1178,12 @@ u32 data_02174748[] = {
     0x00000000, 0x00000052, 0x00000003, 0x00000014,
 };
 void *s_TouchAnimalPathByLang[] = {
-    (void *)data_02174890, (void *)data_021748ac, (void *)data_021748c8,
-    (void *)data_021748e4,
+    (void *)s_Path_State_DefaultVfunc20_0, (void *)s_Path_State_DefaultVfunc20_1, (void *)s_Path_State_DefaultVfunc20_2,
+    (void *)s_Path_State_DefaultVfunc20_3,
 };
 void *s_ConsoleGamePathByLang[] = {
-    (void *)data_02174890, (void *)data_021748ac, (void *)data_021748c8,
-    (void *)data_021748e4,
+    (void *)s_Path_State_DefaultVfunc20_0, (void *)s_Path_State_DefaultVfunc20_1, (void *)s_Path_State_DefaultVfunc20_2,
+    (void *)s_Path_State_DefaultVfunc20_3,
 };
 u32 _ZTV12DefaultState[] = {
     0x00000000, 0x00000000,
@@ -1195,7 +1195,7 @@ void *data_021747c0[] = {
     (void *)State_DefaultVfunc24, (void *)State_DefaultOnMessage, NULL,
     NULL,
 };
-void *data_021747f4[] = {
+void *vtbl_StateMachine[] = {
     (void *)StateMachine_Dtor, (void *)StateMachine_DeletingDtor,
 };
 u32 _ZTV5State[] = {
@@ -1220,10 +1220,10 @@ void *vtbl_HeapArrayU8[] = {
     NULL, NULL, NULL,
     NULL,
 };
-char data_02174890[] = "/console/touchanimal.bin";
-char data_021748ac[] = "/console/touchanimals.bin";
-char data_021748c8[] = "/console/touchanimalg.bin";
-char data_021748e4[] = "/console/touchanimali.bin";
+char s_Path_State_DefaultVfunc20_0[] = "/console/touchanimal.bin";
+char s_Path_State_DefaultVfunc20_1[] = "/console/touchanimals.bin";
+char s_Path_State_DefaultVfunc20_2[] = "/console/touchanimalg.bin";
+char s_Path_State_DefaultVfunc20_3[] = "/console/touchanimali.bin";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

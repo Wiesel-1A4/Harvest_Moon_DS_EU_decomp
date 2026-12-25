@@ -11,7 +11,7 @@
 /*
  * Animal contest entry screen ("Pick a cow to enter."): a talk window with its own screen (the
  * main-engine TalkScreenState, ctor TalkScreenMain_Construct) listing the player's animals of one kind.
- * Constructor ContestEntry_Construct(self, owner, prevState, kind) (state 0x5A + kind), vtable data_02183440 = {D1 ContestEntry_Dtor,
+ * Constructor ContestEntry_Construct(self, owner, prevState, kind) (state 0x5A + kind), vtable vtbl_ContestEntry = {D1 ContestEntry_Dtor,
  * D0 ContestEntry_DeletingDtor, Update ContestEntry_Update, Draw TalkScreenMain_Draw (base), ContestEntry_DrawMain,
  * ContestEntry_VBlank, ContestEntry_PostVBlank, State defaults, OnMessage TalkState_OnMessage (TalkState)}.
  * `prevState` is the state to return to (0x42 / 0x43: the Poultry Farm / Yodel Ranch shops, which buy

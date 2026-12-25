@@ -54,7 +54,7 @@ void SetEventFlag(u32 id, bool value);
 
 extern "C" {
 
-extern void *const data_021580e4[];
+extern void *const s_HeadSignCells[];
 extern char vtbl_ClockVar[];
 extern GameData *g_GameData;
 extern char g_MainOamBuffer[];
@@ -281,7 +281,7 @@ void Player_InitHeldItem(PlayerHeldItem *self) {
     self->icon.x = 0;
     self->icon.y = 0;
     self->bob.Reset();
-    SpriteAnim_InitFromData(data_021580e4[4], &self->sprite.anim);
+    SpriteAnim_InitFromData(s_HeadSignCells[4], &self->sprite.anim);
     self->sprite.objPriority = 3;
     self->sprite.x = 0;
     self->sprite.y = 0;
@@ -437,7 +437,7 @@ void Player_BobCarried(PlayerCarry *self, int kind) {
 /* Initialises the item container (basket) from GameData::items0B3C / unkFBC. */
 // 0x0210f3f8
 void Player_InitBasket(Player108 *self) {
-    SpriteAnim_InitFromData(data_021580e4[9], &self->sprite.anim);
+    SpriteAnim_InitFromData(s_HeadSignCells[9], &self->sprite.anim);
     IArray<Item> *dst = &self->items;
     const IArray<Item> *src = &g_GameData->items0B3C;
     const Item *end;
@@ -669,7 +669,7 @@ void Player_EmptyBasket(Player108 *self) {
 /* Initialises the sprite of the GameData::unk8E40 object. */
 // 0x0210fcf0
 void Player340_InitSprite(Player340 *self) {
-    SpriteAnim_InitFromData(data_021580e4[8], &self->sprite.anim);
+    SpriteAnim_InitFromData(s_HeadSignCells[8], &self->sprite.anim);
     SpriteAnim_Play(&self->sprite.anim, 0x1c, 0);
     self->sprite.x = GameData_8E40()->x;
     self->sprite.y = GameData_8E40()->y;
@@ -794,7 +794,7 @@ BOOL Player340_IsInReach(Player340 *self, s32 x, s32 y, int dir, int map) {
 void Player_InitEffects(MapSprite *self) {
     for (u8 i = 0; i < 16; i++) {
         MapSprite *s = &self[i];
-        SpriteAnim_InitFromData(data_021580e4[1], &s->anim);
+        SpriteAnim_InitFromData(s_HeadSignCells[1], &s->anim);
         SpriteAnim_Play(&s->anim, 0, 0);
         self[i].x = -1;
         s->y = -1;

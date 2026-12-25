@@ -5,7 +5,7 @@
 
 /*
  * Message file accessor (console/cons_msg{E,F,G,I,S}.bin by GameData::language, see
- * src/cons_msg_02026644.cpp): {vptr data_02174f6c = {D1 ConsMsg_Dtor, D0 ConsMsg_DeletingDtor},
+ * src/cons_msg_02026644.cpp): {vptr vtbl_ConsMsg = {D1 ConsMsg_Dtor, D0 ConsMsg_DeletingDtor},
  * decompressed block}. Used on the stack as
  *   ConsMsgObj msg; ConsMsg_LoadBlock(&msg, group, block); ConsMsg_Get(&msg, i);
  * The real class has an inline virtual destructor (vptr reset + free); ConsMsgObj reproduces it
@@ -14,7 +14,7 @@
  */
 extern "C" {
 
-extern char data_02174f6c[];  /* vtable */
+extern char vtbl_ConsMsg[];  /* vtable */
 
 struct ConsMsgObj;
 void ConsMsg_Init(ConsMsgObj *msg);                             /* constructor (0x02026644) */
@@ -25,18 +25,18 @@ const char *ConsMsg_Get(ConsMsgObj *msg, int index);            /* string `index
 }  // extern "C"
 
 struct ConsMsgObj {
-    void *vtable;  /* 0x0: data_02174f6c */
+    void *vtable;  /* 0x0: vtbl_ConsMsg */
     void *data;    /* 0x4: decompressed block: u16 string offsets, then the strings */
 
     ConsMsgObj() { ConsMsg_Init(this); }
     ~ConsMsgObj() {
-        vtable = data_02174f6c;
+        vtable = vtbl_ConsMsg;
         ConsMsg_Free(this);
     }
 
     /* Inline destructor of a member (explicit-vptr objects). */
     void Destroy() {
-        vtable = data_02174f6c;
+        vtable = vtbl_ConsMsg;
         ConsMsg_Free(this);
     }
 };

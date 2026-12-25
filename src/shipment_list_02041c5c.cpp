@@ -6,12 +6,12 @@
 
 extern "C" {
 
-extern const int data_0214c1d4[];
+extern const int s_Shipment_GetItemId_0[];
 
 /* Item id of shippable item `i` (also used by Shipment_ShipItem / Shipment_ShipItemScript). */
 // 0x02041c5c
 int Shipment_GetItemId(int i) {
-    return data_0214c1d4[i];
+    return s_Shipment_GetItemId_0[i];
 }
 
 // 0x02041c6c
@@ -30,7 +30,7 @@ ShipmentListMenu *ShipmentListMenu_DeletingDtor(ShipmentListMenu *self) {
 }  // extern "C"
 
 /* .rodata of the TU, defined after the functions (an initialiser seen before a use is folded). */
-extern "C" const int data_0214c1d4[] = {
+extern "C" const int s_Shipment_GetItemId_0[] = {
     0xe3, 0xe4, 0xe5, 0xe6, 0xe7, 0xe8, 0xe9, 0xea, 0xeb, 0xec, 0xed, 0xee,
     0xef, 0xf0, 0xf1, 0xf2, 0xf4, 0xf5, 0xf6, 0xf3, 0xf7, 0xf8, 0xf9, 0xfa,
     0xfb, 0x172, 0x173, 0x174, 0x176, 0x177, 0x178, 0x16c, 0x16d, 0x16e, 0x16f, 0x170,

@@ -5,7 +5,7 @@
  * Map animations (MapAnimList, Map+0x104) and the Map constructor.
  *
  * MapAnim_Add(list, map, kind) adds the animation `kind` (0..0x34) of the definition table
- * data_0218be78: tile animations (frames copied from the map's anim block to BG VRAM),
+ * s_MapAnim_Add_0: tile animations (frames copied from the map's anim block to BG VRAM),
  * patch animations (map patches drawn with Map_PutPatch) and palette animations.
  * Every node steps through a u16 script: low byte = frame, high byte = frames to show it;
  * commands 0xF1 = end (node removed), 0xF2 = restart, 0xF3 = sound effect (high byte).
@@ -75,7 +75,7 @@ typedef char __check_MapPalAnim_size[(sizeof(MapPalAnim) == 0x18) ? 1 : -1];
 
 extern "C" {
 
-extern void *data_0218be78[];
+extern void *s_MapAnim_Add_0[];
 extern GameData *g_GameData;
 void *_Znwm(u32 size);
 void Pal_LoadBgExt(const void *src, u32 offset, u32 size, int mainScreen);
@@ -124,7 +124,7 @@ MapAnimList *_ZN11MapAnimListD0Ev(MapAnimList *self) {  // deleting destructor
 
 // 0x020ebec0
 void MapAnim_Add(MapAnimList *self, Map *map, int kind) {
-    void *def = data_0218be78[kind];
+    void *def = s_MapAnim_Add_0[kind];
 
     switch (kind) {
     case 0:
@@ -420,82 +420,82 @@ namespace dp_def {
 extern "C" {
 void _ZN11MapAnimListD1Ev(void);
 void _ZN11MapAnimListD0Ev(void);
-extern char data_021562e4[];
-extern char data_021562f0[];
-extern char data_021562fc[];
-extern char data_02156308[];
-extern char data_0215632c[];
-extern char data_02156338[];
-extern char data_02156340[];
-extern char data_02156348[];
-extern char data_02156314[];
-extern char data_0215631c[];
-extern char data_02156324[];
-extern char data_02156350[];
-extern char data_02156358[];
-extern char data_02156360[];
-extern char data_02156368[];
-extern char data_02156370[];
-extern char data_02156378[];
-extern char data_02156380[];
-extern char data_02156388[];
-extern char data_02156390[];
-extern char data_0215639c[];
-extern char data_021563a8[];
-extern char data_021563b4[];
-extern char data_021563bc[];
-extern char data_021563c4[];
-extern char data_021563cc[];
-extern char data_021563d4[];
-extern char data_021563dc[];
-extern char data_021563e4[];
-extern char data_021563ec[];
-extern char data_021563f4[];
-extern char data_021563fc[];
-extern char data_02156408[];
-extern char data_02156410[];
-extern char data_02156418[];
-extern char data_02156420[];
-extern char data_02156428[];
-extern char data_02156430[];
-extern char data_02156438[];
-extern char data_02156440[];
-extern char data_02156448[];
-extern char data_02156450[];
-extern char data_02156458[];
-extern char data_02156460[];
-extern char data_02156468[];
-extern char data_02156470[];
-extern char data_02156478[];
-extern char data_02156480[];
-extern char data_02156488[];
-extern char data_02156494[];
-extern char data_0215649c[];
-extern char data_021564a4[];
-extern char data_021564ac[];
+extern char s_MapAnimTiles_021562e4[];
+extern char s_MapAnimTiles_021562f0[];
+extern char s_MapAnimTiles_021562fc[];
+extern char s_MapAnimTiles_02156308[];
+extern char s_MapAnimTiles_0215632c[];
+extern char s_MapAnimPatches_02156338[];
+extern char s_MapAnimPatches_02156340[];
+extern char s_MapAnimPatches_02156348[];
+extern char s_MapAnimPatches_02156314[];
+extern char s_MapAnimPatches_0215631c[];
+extern char s_MapAnimPatches_02156324[];
+extern char s_MapAnimPatches_02156350[];
+extern char s_MapAnimPatches_02156358[];
+extern char s_MapAnimPatches_02156360[];
+extern char s_MapAnimPatches_02156368[];
+extern char s_MapAnimPatches_02156370[];
+extern char s_MapAnimPatches_02156378[];
+extern char s_MapAnimPatches_02156380[];
+extern char s_MapAnimPatches_02156388[];
+extern char s_MapAnimTiles_02156390[];
+extern char s_MapAnimTiles_0215639c[];
+extern char s_MapAnimTiles_021563a8[];
+extern char s_MapAnimPatches_021563b4[];
+extern char s_MapAnimPatches_021563bc[];
+extern char s_MapAnimPatches_021563c4[];
+extern char s_MapAnimPatches_021563cc[];
+extern char s_MapAnimPatches_021563d4[];
+extern char s_MapAnimPatches_021563dc[];
+extern char s_MapAnimPatches_021563e4[];
+extern char s_MapAnimPatches_021563ec[];
+extern char s_MapAnimPatches_021563f4[];
+extern char s_MapAnimTiles_021563fc[];
+extern char s_MapAnimPatches_02156408[];
+extern char s_MapAnimPatches_02156410[];
+extern char s_MapAnimPatches_02156418[];
+extern char s_MapAnimPatches_02156420[];
+extern char s_MapAnimPatches_02156428[];
+extern char s_MapAnimPatches_02156430[];
+extern char s_MapAnimPatches_02156438[];
+extern char s_MapAnimPatches_02156440[];
+extern char s_MapAnimPatches_02156448[];
+extern char s_MapAnimPatches_02156450[];
+extern char s_MapAnimPatches_02156458[];
+extern char s_MapAnimPatches_02156460[];
+extern char s_MapAnimPatches_02156468[];
+extern char s_MapAnimPatches_02156470[];
+extern char s_MapAnimPatches_02156478[];
+extern char s_MapAnimPatches_02156480[];
+extern char s_MapAnimTiles_02156488[];
+extern char s_MapAnimPatches_02156494[];
+extern char s_MapAnimPatches_0215649c[];
+extern char s_MapAnimPatches_021564a4[];
+extern char s_MapAnimColours_021564ac[];
 #pragma explicit_zero_data on
 u32 data_0218be70[] = {
     0xffff0000, 0x00000000,
 };
-void *data_0218be78[] = {
-    (void *)data_021562e4, (void *)data_021562f0, (void *)data_021562fc,
-    (void *)data_02156308, (void *)data_0215632c, (void *)data_02156338,
-    (void *)data_02156340, (void *)data_02156348, (void *)data_02156314,
-    (void *)data_0215631c, (void *)data_02156324, (void *)data_02156350,
-    (void *)data_02156358, (void *)data_02156360, (void *)data_02156368,
-    (void *)data_02156370, (void *)data_02156378, (void *)data_02156380,
-    (void *)data_02156388, (void *)data_02156390, (void *)data_0215639c,
-    (void *)data_021563a8, (void *)data_021563b4, (void *)data_021563bc,
-    (void *)data_021563c4, (void *)data_021563cc, (void *)data_021563d4,
-    (void *)data_021563dc, (void *)data_021563e4, (void *)data_021563ec,
-    (void *)data_021563f4, (void *)data_021563fc, (void *)data_02156408,
-    (void *)data_02156410, (void *)data_02156418, (void *)data_02156420,
-    (void *)data_02156428, (void *)data_02156430, (void *)data_02156438,
-    (void *)data_02156440, (void *)data_02156448, (void *)data_02156450,
-    (void *)data_02156458, (void *)data_02156460, (void *)data_02156468,
-    (void *)data_02156470, (void *)data_02156478, (void *)data_02156480,
-    (void *)data_02156488, (void *)data_02156494, (void *)data_0215649c,
-    (void *)data_021564a4, (void *)data_021564ac,
+void *s_MapAnim_Add_0[] = {
+    (void *)s_MapAnimTiles_021562e4, (void *)s_MapAnimTiles_021562f0, (void *)s_MapAnimTiles_021562fc,
+    (void *)s_MapAnimTiles_02156308, (void *)s_MapAnimTiles_0215632c, (void *)s_MapAnimPatches_02156338,
+    (void *)s_MapAnimPatches_02156340, (void *)s_MapAnimPatches_02156348, (void *)s_MapAnimPatches_02156314,
+    (void *)s_MapAnimPatches_0215631c, (void *)s_MapAnimPatches_02156324, (void *)s_MapAnimPatches_02156350,
+    (void *)s_MapAnimPatches_02156358, (void *)s_MapAnimPatches_02156360, (void *)s_MapAnimPatches_02156368,
+    (void *)s_MapAnimPatches_02156370, (void *)s_MapAnimPatches_02156378, (void *)s_MapAnimPatches_02156380,
+    (void *)s_MapAnimPatches_02156388, (void *)s_MapAnimTiles_02156390, (void *)s_MapAnimTiles_0215639c,
+    (void *)s_MapAnimTiles_021563a8, (void *)s_MapAnimPatches_021563b4, (void *)s_MapAnimPatches_021563bc,
+    (void *)s_MapAnimPatches_021563c4, (void *)s_MapAnimPatches_021563cc, (void *)s_MapAnimPatches_021563d4,
+    (void *)s_MapAnimPatches_021563dc, (void *)s_MapAnimPatches_021563e4, (void *)s_MapAnimPatches_021563ec,
+    (void *)s_MapAnimPatches_021563f4, (void *)s_MapAnimTiles_021563fc, (void *)s_MapAnimPatches_02156408,
+    (void *)s_MapAnimPatches_02156410, (void *)s_MapAnimPatches_02156418, (void *)s_MapAnimPatches_02156420,
+    (void *)s_MapAnimPatches_02156428, (void *)s_MapAnimPatches_02156430, (void *)s_MapAnimPatches_02156438,
+    (void *)s_MapAnimPatches_02156440, (void *)s_MapAnimPatches_02156448, (void *)s_MapAnimPatches_02156450,
+    (void *)s_MapAnimPatches_02156458, (void *)s_MapAnimPatches_02156460, (void *)s_MapAnimPatches_02156468,
+    (void *)s_MapAnimPatches_02156470, (void *)s_MapAnimPatches_02156478, (void *)s_MapAnimPatches_02156480,
+    (void *)s_MapAnimTiles_02156488, (void *)s_MapAnimPatches_02156494, (void *)s_MapAnimPatches_0215649c,
+    (void *)s_MapAnimPatches_021564a4, (void *)s_MapAnimColours_021564ac,
 };
 u32 _ZTV11MapAnimList[] = {
     0x00000000, 0x00000000,

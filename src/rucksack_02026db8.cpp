@@ -24,7 +24,7 @@ struct PageButton : UiButton {
 };
 
 /*
- * State 2: the rucksack screen (0x5F9C bytes, ctor _ZN7RkMenu2C1EP12StateMachine, vtable data_0217997c = {D1
+ * State 2: the rucksack screen (0x5F9C bytes, ctor _ZN7RkMenu2C1EP12StateMachine, vtable vtbl_RucksackMenu = {D1
  * RucksackMenu_Dtor, D0 RucksackMenu_DeletingDtor, Update RucksackMenu_Update, Draw RucksackMenu_Draw, State default,
  * RucksackMenu_Load, RucksackMenu_PostVBlank, State defaults, OnMessage RucksackMenu_OnMessage}), a MenuTabState.
  * 21 item slots: 0..2 the held tool and two equipped items (Player_GetTool / 026c / 0280),
@@ -40,8 +40,8 @@ struct RucksackMenu : MenuTabState {
     u8 pad2596[2];
     PageButton pageUp;         /* 0x2598 */
     PageButton pageDown;       /* 0x25DC */
-    BgTileRef frameTiles;      /* 0x2620: vtable data_021799f0, tile 1, palette 1 */
-    BgTileRef digitTiles;      /* 0x262C: vtable data_021799e0, tile 0x13, palette 0 */
+    BgTileRef frameTiles;      /* 0x2620: vtable vtbl_BgTileRef021799f0, tile 1, palette 1 */
+    BgTileRef digitTiles;      /* 0x262C: vtable vtbl_BgTileRef021799e0, tile 0x13, palette 0 */
     IconSpriteView icons[21];     /* 0x2638 */
     ItemSlotView slots[21];    /* 0x2884 */
     u8 chars[0x3000];          /* 0x292C: BG1 character data of the screen */
@@ -269,12 +269,12 @@ struct FieldEntityView {
 extern "C" {
 
 extern GameData *g_GameData;
-extern char data_0217997c[];        /* RucksackMenu vtable */
+extern char vtbl_RucksackMenu[];        /* RucksackMenu vtable */
 extern const char s_EmptyString[];  /* "" (clears the message window) */
 extern char g_SpriteMgr[];
 extern const u32 g_MenuTextFirstChr;           /* first BG1 character of the menu text */
 extern char g_TextStyle[];        /* text style */
-extern const char data_02179ca4[];  /* page number format */
+extern const char s_Txt_RucksackMenu_DrawPage_0[];  /* page number format */
 extern volatile u8 g_TouchFlags;
 extern u16 g_TouchY;           /* touch y */
 extern u16 g_TouchX;           /* touch x */
@@ -347,7 +347,7 @@ int RucksackMenu_SlotAt(u16 x, u16 y);
 int RucksackMenu_IndexToSlot(RucksackMenu *self, int index);
 BOOL InRange_IntD(const int *v, const int *min, const int *max);
 int RucksackMenu_SlotToIndex(RucksackMenu *self, int slot);
-extern const U16Point data_02149f24[];  /* slot cells (24x24) */
+extern const U16Point s_RucksackMenu_SlotAt_0[];  /* slot cells (24x24) */
 extern char vtbl_LocalU16Buffer[];
 extern char vtbl_ArrU16Buf4[];
 extern char vtbl_ArrU16Buf4_Array[];
@@ -355,22 +355,22 @@ extern char _ZTV17UiTouchButtonDown[];
 extern char _ZTV17UiTouchButtonDown[];
 extern char _ZTV15UiTouchButtonUp[];
 extern char _ZTV15UiTouchButtonUp[];
-extern char data_021799e0[];
-extern char data_021799f0[];
+extern char vtbl_BgTileRef021799e0[];
+extern char vtbl_BgTileRef021799f0[];
 extern char vtbl_ArrayU8_92[];
-extern char data_02149f98[];
+extern char s_RkMenu2_RkMenu2_0[];
 extern char s_RucksackBg1Chars[];   /* BG1 characters of the rucksack screen */
-extern char data_021923a8[];   /* their end = the BG palette */
-extern char data_021923c8[];   /* palette end = OBJ cells of the page buttons */
-extern const u32 data_021795a8;  /* first BG1 character of the title */
-extern const char data_02179c58[];
-extern const char data_02179c60[];
-extern const char data_02179c6c[];
-extern const char data_02179c78[];
-extern const char data_02179c80[];
-extern const char data_02179c88[];
-extern const char data_02179c90[];
-extern const char data_02179c98[];
+extern char s_PickIsValidPos_1[];   /* their end = the BG palette */
+extern char s_CardListMenu_Construct_0[];   /* palette end = OBJ cells of the page buttons */
+extern const u32 s_CookConfirm_Redraw_0;  /* first BG1 character of the title */
+extern const char s_Txt_RkMenu2_RkMenu2_EN[];
+extern const char s_Txt_RkMenu2_RkMenu2_1_EN[];
+extern const char s_Txt_RkMenu2_RkMenu2_FR[];
+extern const char s_Txt_RkMenu2_RkMenu2_DE[];
+extern const char s_Txt_RkMenu2_RkMenu2_IT[];
+extern const char s_Txt_RkMenu2_RkMenu2_ES[];
+extern const char s_Txt_RkMenu2_RkMenu2_1_ES[];
+extern const char s_Txt_RkMenu2_RkMenu2_2_ES[];
 void __cxa_vec_ctor(void *arr, u32 n, u32 size, void *ctor, void *dtor);
 void ArrayU16x768_Construct(void *self);
 void ScreenBuf_CopyFrom(void *screen, const void *src);
@@ -385,38 +385,38 @@ BOOL Item_IsCursed(const Item *item);
 BOOL Item_FitsRucksack(const Item *item);
 int Item_GetKind(const Item *item);
 u32 ItemView54_Find(RucksackViewObj *view, const Item *item, u32 start);
-extern const char data_02179cac[];
-extern const char data_02179cc8[];
-extern const char data_02179ce0[];
-extern const char data_02179cf4[];
-extern const char data_02179d0c[];
+extern const char s_Txt_RucksackMenu_ShowFullMsg_FR[];
+extern const char s_Txt_RucksackMenu_ShowFullMsg_DE[];
+extern const char s_Txt_RucksackMenu_ShowFullMsg_IT[];
+extern const char s_Txt_RucksackMenu_ShowFullMsg_ES[];
+extern const char s_Txt_RucksackMenu_ShowFullMsg_EN[];
 
 extern char vtbl_TouchRect[];
 extern char vtbl_ConsObj[];
 extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern char _ZTVN2vt9U16Buf768E[];
-extern char data_02179880[];
-extern char data_02179d24[];
-extern char data_02179d50[];
-extern char data_02179d84[];
-extern char data_02179db8[];
-extern char data_02179de4[];
-extern char data_02179e04[];
-extern char data_02179e2c[];
-extern char data_02179e4c[];
-extern char data_02179e6c[];
-extern char data_02179e8c[];
-extern char data_02179ea8[];
-extern char data_02179ec4[];
-extern char data_02179eec[];
-extern char data_02179f04[];
-extern char data_02179f1c[];
-extern char data_02179f38[];
-extern char data_02179f68[];
-extern char data_02179f94[];
-extern char data_02179fc8[];
-extern char data_02179ffc[];
+extern char vtbl_MenuTabState[];
+extern char s_Txt_RucksackMenu_ShowCursedMsg_FR[];
+extern char s_Txt_RucksackMenu_ShowCursedMsg_DE[];
+extern char s_Txt_RucksackMenu_ShowCursedMsg_IT[];
+extern char s_Txt_RucksackMenu_ShowCursedMsg_ES[];
+extern char s_Txt_RucksackMenu_ShowCursedMsg_EN[];
+extern char s_Txt_RucksackMenu_ShowNoRucksackMsg_FR[];
+extern char s_Txt_RucksackMenu_ShowNoRucksackMsg_DE[];
+extern char s_Txt_RucksackMenu_ShowNoRucksackMsg_IT[];
+extern char s_Txt_RucksackMenu_ShowNoRucksackMsg_ES[];
+extern char s_Txt_RucksackMenu_ShowNoRucksackMsg_EN[];
+extern char s_Txt_RucksackMenu_ShowCannotMoveMsg_FR[];
+extern char s_Txt_RucksackMenu_ShowCannotMoveMsg_DE[];
+extern char s_Txt_RucksackMenu_ShowCannotMoveMsg_IT[];
+extern char s_Txt_RucksackMenu_ShowCannotMoveMsg_ES[];
+extern char s_Txt_RucksackMenu_ShowCannotMoveMsg_EN[];
+extern char s_Txt_RucksackMenu_ShowEquippedMsg_FR[];
+extern char s_Txt_RucksackMenu_ShowEquippedMsg_DE[];
+extern char s_Txt_RucksackMenu_ShowEquippedMsg_IT[];
+extern char s_Txt_RucksackMenu_ShowEquippedMsg_ES[];
+extern char s_Txt_RucksackMenu_ShowEquippedMsg_EN[];
 void _ZN12UiIconSpriteD1Ev(void);
 void _Z17Rucksack_GetLevelv(void);
 
@@ -480,9 +480,9 @@ int MenuTabState_Update(MenuTabState *self, GameScene *scene) {
         if (self->hasToggle) {
             self->toggle.VCall3();
             if (self->toggle.touch.state == 1) {
-                data_021c0e95 = data_021c0e95 == 0;
-                UiPos_SetShown(&self->toggleIcon.pos, data_021c0e95);
-                SpriteAnim_Play(self->toggle.unk14, data_021c0e95 ? 2 : 1, 0);
+                g_MenuTabState_Construct_0 = g_MenuTabState_Construct_0 == 0;
+                UiPos_SetShown(&self->toggleIcon.pos, g_MenuTabState_Construct_0);
+                SpriteAnim_Play(self->toggle.unk14, g_MenuTabState_Construct_0 ? 2 : 1, 0);
                 return 1;
             }
         }
@@ -557,7 +557,7 @@ struct RkBase2 {
 
     RkBase2(StateMachine *owner) {
         rkv::MenuTabState_Construct((MenuTabState *)this, owner, 2, 2);
-        vtable = data_0217997c;
+        vtable = vtbl_RucksackMenu;
     }
 };
 
@@ -671,39 +671,39 @@ RK2_ASSERT(name, 0x5F3C);
 // 0x020272c4
 RkMenu2::RkMenu2(StateMachine *owner)
     : RkBase2(owner), level(Rucksack_GetLevel()), touchPhase(0), page(0), selected(-1), holdTimer(0), redraw(1),
-      frameTiles(data_021799f0, 1, 1), digitTiles(data_021799e0, 0x13, 0) {
+      frameTiles(vtbl_BgTileRef021799f0, 1, 1), digitTiles(vtbl_BgTileRef021799e0, 0x13, 0) {
     RK_REG_DB_BG1CNT = (u16)((RK_REG_DB_BG1CNT & 0x43) | (2 << 2) | (2 << 8));
     RK_REG_DB_BG1CNT = (u16)((RK_REG_DB_BG1CNT & ~3) | 2);
-    ScreenBuf_CopyFrom(&bg1Screen, data_02149f98);
+    ScreenBuf_CopyFrom(&bg1Screen, s_RkMenu2_RkMenu2_0);
     BgChar_LoadSolid(GXS_LoadBG1Char, 0, 1, 0);
-    GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, data_021923a8 - s_RucksackBg1Chars);
-    Pal_LoadBg(s_RucksackBg1Chars + 0x300, 0x20, data_021923c8 - (s_RucksackBg1Chars + 0x300), 0);
-    CellSprite_SetAnimation((UiDrawable *)&pageUp, data_021923a8 + 0x20, 0, 0);
-    CellSprite_SetAnimation((UiDrawable *)&pageDown, data_021923a8 + 0x20, 1, 0);
+    GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20, s_PickIsValidPos_1 - s_RucksackBg1Chars);
+    Pal_LoadBg(s_RucksackBg1Chars + 0x300, 0x20, s_CardListMenu_Construct_0 - (s_RucksackBg1Chars + 0x300), 0);
+    CellSprite_SetAnimation((UiDrawable *)&pageUp, s_PickIsValidPos_1 + 0x20, 0, 0);
+    CellSprite_SetAnimation((UiDrawable *)&pageDown, s_PickIsValidPos_1 + 0x20, 1, 0);
     UiPos_SetShown(&RK_RM->pageUp.pos, level != 0 ? 1 : 0);
     UiPos_SetShown(&RK_RM->pageDown.pos, level != 0 ? 1 : 0);
     ByteBuf glyphs(0x600);
-    u32 chr = data_021795a8;
+    u32 chr = s_CookConfirm_Redraw_0;
     TextPrinter printer;
     TextPrinter_Construct(&printer, &bg1Screen, chr, glyphs.data, g_TextStyle);
     if (g_GameData->language == 1) {
-        TextPrinter_Printf(&printer, 5, 9, data_02179c58);
-        TextPrinter_Printf(&printer, 0xc, 9, data_02179c60);
+        TextPrinter_Printf(&printer, 5, 9, s_Txt_RkMenu2_RkMenu2_EN);
+        TextPrinter_Printf(&printer, 0xc, 9, s_Txt_RkMenu2_RkMenu2_1_EN);
     } else if (g_GameData->language == 2) {
-        TextPrinter_Printf(&printer, 5, 9, data_02179c58);
-        TextPrinter_Printf(&printer, 0xc, 9, data_02179c6c);
+        TextPrinter_Printf(&printer, 5, 9, s_Txt_RkMenu2_RkMenu2_EN);
+        TextPrinter_Printf(&printer, 0xc, 9, s_Txt_RkMenu2_RkMenu2_FR);
     } else if (g_GameData->language == 3) {
-        TextPrinter_Printf(&printer, 5, 9, data_02179c78);
-        TextPrinter_Printf(&printer, 0xc, 9, data_02179c60);
+        TextPrinter_Printf(&printer, 5, 9, s_Txt_RkMenu2_RkMenu2_DE);
+        TextPrinter_Printf(&printer, 0xc, 9, s_Txt_RkMenu2_RkMenu2_1_EN);
     } else if (g_GameData->language == 4) {
-        TextPrinter_Printf(&printer, 5, 9, data_02179c58);
-        TextPrinter_Printf(&printer, 0xc, 9, data_02179c80);
+        TextPrinter_Printf(&printer, 5, 9, s_Txt_RkMenu2_RkMenu2_EN);
+        TextPrinter_Printf(&printer, 0xc, 9, s_Txt_RkMenu2_RkMenu2_IT);
     } else if (g_GameData->language == 5) {
-        TextPrinter_Printf(&printer, 5, 9, data_02179c58);
-        TextPrinter_Printf(&printer, 0xc, 9, data_02179c88);
+        TextPrinter_Printf(&printer, 5, 9, s_Txt_RkMenu2_RkMenu2_EN);
+        TextPrinter_Printf(&printer, 0xc, 9, s_Txt_RkMenu2_RkMenu2_ES);
     } else {
-        TextPrinter_Printf(&printer, 5, 9, data_02179c90);
-        TextPrinter_Printf(&printer, 0xc, 9, data_02179c98);
+        TextPrinter_Printf(&printer, 5, 9, s_Txt_RkMenu2_RkMenu2_1_ES);
+        TextPrinter_Printf(&printer, 0xc, 9, s_Txt_RkMenu2_RkMenu2_2_ES);
     }
     u32 size = glyphs.Arr()->Size();
     DC_FlushRange(&glyphs.Arr()->At(0), size);
@@ -720,13 +720,13 @@ RkMenu2::RkMenu2(StateMachine *owner)
 
 extern "C" {
 
-/* D1 of the BgTileRef with vtable data_021799e0 (empty). */
+/* D1 of the BgTileRef with vtable vtbl_BgTileRef021799e0 (empty). */
 // 0x02027928
 void *BgTileRef021799e0_Dtor(void *self) {
     return self;
 }
 
-/* D1 of the BgTileRef with vtable data_021799f0 (empty). */
+/* D1 of the BgTileRef with vtable vtbl_BgTileRef021799f0 (empty). */
 // 0x0202792c
 void *BgTileRef021799f0_Dtor(void *self) {
     return self;
@@ -1029,7 +1029,7 @@ int RucksackMenu_Update(RucksackMenu *self, GameScene *scene) {
                     self->selected = RucksackMenu_SlotToIndex(self, slot);
                     self->holdTimer = view->item.unk3 > 1 ? 0 : 2;
                     RucksackMenu_DrawSlotFrame(self, slot);
-                    if (!data_021c0e95 && _Z12Item_GetNamePK4ItemPc(&view->item, &self->Arr5F3C()->At(0))) {
+                    if (!g_MenuTabState_Construct_0 && _Z12Item_GetNamePK4ItemPc(&view->item, &self->Arr5F3C()->At(0))) {
                         StateMachine_Post(self->owner, 8, (u32)&self->Arr5F3C()->At(0), 0, 0, 0);
                     }
                 }
@@ -1131,7 +1131,7 @@ void RucksackMenu_DrawPage(RucksackMenu *self) {
     if (self->level != 0) {
         TextPrinter printer;
         TextPrinter_Construct(&printer, &self->bg1Screen, g_MenuTextFirstChr, self->chars, g_TextStyle);
-        TextPrinter_Printf(&printer, 0x1b, 9, data_02179ca4, self->page + 1, self->level + 1);
+        TextPrinter_Printf(&printer, 0x1b, 9, s_Txt_RucksackMenu_DrawPage_0, self->page + 1, self->level + 1);
     }
     for (int i = 0; i < RUCKSACK_SLOTS; i++) {
         RucksackMenu_DrawSlotFrame(self, i);
@@ -1252,75 +1252,75 @@ void RucksackMenu_UpdateIcon(RucksackMenu *self, int slot) {
 // 0x0202900c
 void RucksackMenu_ShowFullMsg(RucksackMenu *self) {
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_02179cac, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowFullMsg_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_02179cc8, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowFullMsg_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_02179ce0, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowFullMsg_IT, 0, 0, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_02179cf4, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowFullMsg_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_02179d0c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowFullMsg_EN, 0, 0, 0);
     }
 }
 
 // 0x0202924c
 void RucksackMenu_ShowCursedMsg(RucksackMenu *self) {
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_02179d24, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCursedMsg_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_02179d50, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCursedMsg_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_02179d84, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCursedMsg_IT, 0, 0, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_02179db8, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCursedMsg_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_02179de4, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCursedMsg_EN, 0, 0, 0);
     }
 }
 
 // 0x0202948c
 void RucksackMenu_ShowNoRucksackMsg(RucksackMenu *self) {
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_02179e04, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowNoRucksackMsg_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_02179e2c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowNoRucksackMsg_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_02179e4c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowNoRucksackMsg_IT, 0, 0, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_02179e6c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowNoRucksackMsg_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_02179e8c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowNoRucksackMsg_EN, 0, 0, 0);
     }
 }
 
 // 0x020296cc
 void RucksackMenu_ShowCannotMoveMsg(RucksackMenu *self) {
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_02179ea8, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCannotMoveMsg_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_02179ec4, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCannotMoveMsg_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_02179eec, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCannotMoveMsg_IT, 0, 0, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_02179f04, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCannotMoveMsg_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_02179f1c, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowCannotMoveMsg_EN, 0, 0, 0);
     }
 }
 
 // 0x0202990c
 void RucksackMenu_ShowEquippedMsg(RucksackMenu *self) {
     if (g_GameData->language == 2) {
-        StateMachine_PostText(self->owner, data_02179f38, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowEquippedMsg_FR, 0, 0, 0);
     } else if (g_GameData->language == 3) {
-        StateMachine_PostText(self->owner, data_02179f68, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowEquippedMsg_DE, 0, 0, 0);
     } else if (g_GameData->language == 4) {
-        StateMachine_PostText(self->owner, data_02179f94, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowEquippedMsg_IT, 0, 0, 0);
     } else if (g_GameData->language == 5) {
-        StateMachine_PostText(self->owner, data_02179fc8, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowEquippedMsg_ES, 0, 0, 0);
     } else if (g_GameData->language == 1) {
-        StateMachine_PostText(self->owner, data_02179ffc, 0, 0, 0);
+        StateMachine_PostText(self->owner, s_Txt_RucksackMenu_ShowEquippedMsg_EN, 0, 0, 0);
     }
 }
 
@@ -1398,11 +1398,11 @@ u16 RucksackMenu_GetIconPalette(int slot, BOOL first) {
     return slot + (first ? 0 : 0x15);
 }
 
-/* Slot under the touch position (x, y), -1 if none (24x24 cells at data_02149f24). */
+/* Slot under the touch position (x, y), -1 if none (24x24 cells at s_RucksackMenu_SlotAt_0). */
 // 0x02029d94
 int RucksackMenu_SlotAt(u16 x, u16 y) {
     for (u32 i = 0; i < RUCKSACK_SLOTS; i++) {
-        if (TouchRect(data_02149f24[i].x, data_02149f24[i].y, 0x18, 0x18).Contains(x, y)) {
+        if (TouchRect(s_RucksackMenu_SlotAt_0[i].x, s_RucksackMenu_SlotAt_0[i].y, 0x18, 0x18).Contains(x, y)) {
             return i;
         }
     }
@@ -1454,14 +1454,14 @@ int RucksackMenu_SlotToIndex(RucksackMenu *self, int slot) {
     return slot;
 }
 
-/* D0 of the BgTileRef with vtable data_021799f0. */
+/* D0 of the BgTileRef with vtable vtbl_BgTileRef021799f0. */
 // 0x02029f80
 void *BgTileRef021799f0_DeletingDtor(void *self) {
     _ZdlPv(self);
     return self;
 }
 
-/* D0 of the BgTileRef with vtable data_021799e0. */
+/* D0 of the BgTileRef with vtable vtbl_BgTileRef021799e0. */
 // 0x02029f94
 void *BgTileRef021799e0_DeletingDtor(void *self) {
     _ZdlPv(self);

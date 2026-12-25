@@ -17,9 +17,9 @@ UI_GD_ASSERT_OFFSET(TutorialChannel, closeB, 0x1F05);
 
 
 extern "C" {
-extern char data_02181d88[];
+extern char vtbl_TutorialChannel[];
 extern GameData *g_GameData;
-extern char *data_02181d58[];
+extern char *s_TutorialChannel_Construct_0[];
 
 int Sound_PlaySeq(int bgm, int a1);
 void Fade_Start(int a0, int a1, int a2);
@@ -27,7 +27,7 @@ void Fade_Start(int a0, int a1, int a2);
 // 0x020508e4
 TutorialChannel *TutorialChannel_Construct(TutorialChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x3b, 8, 0);
-    self->vtable = data_02181d88;
+    self->vtable = vtbl_TutorialChannel;
     ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     ConsObj_Construct(&self->res1E74);
@@ -44,7 +44,7 @@ TutorialChannel *TutorialChannel_Construct(TutorialChannel *self, StateMachine *
     b2->touch.vtable = (_ZTV12UiButtonBase + 0x24);
     *(void **)&self->button1EC0 = (_ZTV13UiTouchButton + 0x8);
     b2->touch.vtable = (_ZTV13UiTouchButton + 0x24);
-    StateMachine_Post(owner, 8, (u32)data_02181d58[g_GameData->language - 1], z, z, z);
+    StateMachine_Post(owner, 8, (u32)s_TutorialChannel_Construct_0[g_GameData->language - 1], z, z, z);
     ConsObj_LoadSub(&self->res1E38, 0x17, 0, self->res1DF8.tileSlot + self->res1DF8.tileBlocks, 4);
     CellSprite_LoadCells(&self->obj1E44, &self->res1E38, 0);
     self->obj1E44.pos.x = 0x2800;
@@ -174,26 +174,26 @@ void _ZThn48_N12UiButtonBaseD1Ev(void);
 void _ZThn48_N12UiButtonBaseD0Ev(void);
 void _ZN11UiTouchBaseD1Ev(void);
 void _ZN11UiTouchBaseD0Ev(void);
-extern char data_02181e10[];
-extern char data_02181e1c[];
-extern char data_02181e28[];
-extern char data_02181e34[];
-extern char data_02181e48[];
-extern char data_02181e5c[];
-extern char data_02181e74[];
-extern char data_02181e8c[];
-extern char data_02181e9c[];
+extern char s_Txt_TutorialChannel_PostVBlank_0[];
+extern char s_Txt_TutorialChannel_PostVBlank_1[];
+extern char s_Txt_TutorialChannel_PostVBlank_2[];
+extern char s_Txt_TutorialChannel_PostVBlank_3[];
+extern char s_Txt_TutorialChannel_PostVBlank_4[];
+extern char s_Txt_TutorialChannel_PostVBlank_5[];
+extern char s_Txt_TutorialChannel_PostVBlank_6[];
+extern char s_Txt_TutorialChannel_PostVBlank_7[];
+extern char s_Txt_TutorialChannel_PostVBlank_8[];
 #pragma explicit_zero_data on
 u32 data_02181d48[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004,
 };
-void *data_02181d58[] = {
-    (void *)data_02181e1c, (void *)data_02181e28, (void *)data_02181e10,
-    (void *)data_02181e1c, (void *)data_02181e34, (void *)data_02181e48,
-    (void *)data_02181e5c, (void *)data_02181e74, (void *)data_02181e8c,
-    (void *)data_02181e9c, NULL, NULL,
+void *s_TutorialChannel_Construct_0[] = {
+    (void *)s_Txt_TutorialChannel_PostVBlank_1, (void *)s_Txt_TutorialChannel_PostVBlank_2, (void *)s_Txt_TutorialChannel_PostVBlank_0,
+    (void *)s_Txt_TutorialChannel_PostVBlank_1, (void *)s_Txt_TutorialChannel_PostVBlank_3, (void *)s_Txt_TutorialChannel_PostVBlank_4,
+    (void *)s_Txt_TutorialChannel_PostVBlank_5, (void *)s_Txt_TutorialChannel_PostVBlank_6, (void *)s_Txt_TutorialChannel_PostVBlank_7,
+    (void *)s_Txt_TutorialChannel_PostVBlank_8, NULL, NULL,
 };
-void *data_02181d88[] = {
+void *vtbl_TutorialChannel[] = {
     (void *)TutorialChannel_Dtor, (void *)TutorialChannel_DeletingDtor, (void *)TutorialChannel_Update,
     (void *)TutorialChannel_Draw, (void *)State_DefaultDrawMain, (void *)TutorialChannel_Load,
     (void *)TutorialChannel_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
@@ -207,15 +207,15 @@ void *data_02181d88[] = {
     NULL, NULL, (void *)_ZN11UiTouchBaseD1Ev,
     (void *)_ZN11UiTouchBaseD0Ev,
 };
-char data_02181e10[] = "Lernkurs";
-char data_02181e1c[] = "Tutorial";
-char data_02181e28[] = "Tutoriel";
-char data_02181e34[] = "Lecci\xcan pr\xbd" "ctica";
-char data_02181e48[] = "See you next time!";
-char data_02181e5c[] = "A la prochaine fois !";
-char data_02181e74[] = "Bis zum n\xbf" "chsten Mal!";
-char data_02181e8c[] = "Alla prossima!";
-char data_02181e9c[] = "\xd4Nos vemos!";
+char s_Txt_TutorialChannel_PostVBlank_0[] = "Lernkurs";
+char s_Txt_TutorialChannel_PostVBlank_1[] = "Tutorial";
+char s_Txt_TutorialChannel_PostVBlank_2[] = "Tutoriel";
+char s_Txt_TutorialChannel_PostVBlank_3[] = "Lecci\xcan pr\xbd" "ctica";
+char s_Txt_TutorialChannel_PostVBlank_4[] = "See you next time!";
+char s_Txt_TutorialChannel_PostVBlank_5[] = "A la prochaine fois !";
+char s_Txt_TutorialChannel_PostVBlank_6[] = "Bis zum n\xbf" "chsten Mal!";
+char s_Txt_TutorialChannel_PostVBlank_7[] = "Alla prossima!";
+char s_Txt_TutorialChannel_PostVBlank_8[] = "\xd4Nos vemos!";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

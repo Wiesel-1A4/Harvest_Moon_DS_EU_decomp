@@ -167,11 +167,11 @@ template <int N> struct TileBuf : TileBufBase {
 
 extern "C" {
 
-extern const u32 data_0214a658;  /* glyph width in tiles (1) */
-extern const u32 data_0214a65c;  /* glyph height in tiles (2) */
+extern const u32 s_TextPrinter_DrawChar8_0;  /* glyph width in tiles (1) */
+extern const u32 s_TextPrinter_DrawChar8_1;  /* glyph height in tiles (2) */
 extern char _ZTVN2vt7U16Buf2E[];
 extern char _ZTVN2vt7U16Buf2E[];
-extern const u32 data_0217ac2c[1];  /* screen origin x (0); y = [1] is read past the declared size (scheduling.md [HX]) */
+extern const u32 s_TextPrinter_DrawChar8_2[1];  /* screen origin x (0); y = [1] is read past the declared size (scheduling.md [HX]) */
 void ScreenBuf_Blit(void *dst, void *src, int x, int y);
 void *ArrayU16x2_Construct(void *self);
 void TextPrinter_DrawChar8(int x, int y, int c, ScreenBuf *screen, u32 chr, u8 *glyphs, const TextStyle *style);
@@ -201,8 +201,8 @@ void TextPrinter_DrawChar8(int x, int y, int c, ScreenBuf *screen, u32 chr, u8 *
         *p = seq.Entry();
         seq.Next();
     }
-    const PrintRect &o = PrintRect(x, y, data_0214a658, data_0214a65c);
-    const PrintRect &area = PrintRect(data_0217ac2c[0], data_0217ac2c[1], (const u32 &)screen->width,
+    const PrintRect &o = PrintRect(x, y, s_TextPrinter_DrawChar8_0, s_TextPrinter_DrawChar8_1);
+    const PrintRect &area = PrintRect(s_TextPrinter_DrawChar8_2[0], s_TextPrinter_DrawChar8_2[1], (const u32 &)screen->width,
                                       (const u32 &)screen->height);
     if (area.ContainsRect(o)) {
         ScreenBuf_Blit(screen, &buf, x, y);

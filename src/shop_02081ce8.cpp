@@ -3,7 +3,7 @@
 #include "game/ShopState.h"
 
 /*
- * State 0x43 (vtable data_02188618), reached from the telephone menu (Yodel Ranch): goods with
+ * State 0x43 (vtable vtbl_Shop43), reached from the telephone menu (Yodel Ranch): goods with
  * unkC set are bought with a quantity (ListCursor_UpdateQuantity), the others directly; entries with an
  * icon show it.
  */
@@ -31,10 +31,10 @@ SHOP_ASSERT_OFFSET(Shop43, icons, 0x25E4);
 SHOP_ASSERT_OFFSET(Shop43, window, 0x2698);
 SHOP_ASSERT_OFFSET(Shop43, text, 0x2C70);
 
-/* Static data of this TU (.rodata at data_02150e84): the goods table at +0xF4. */
+/* Static data of this TU (.rodata at s_ShopState43_ShopState43_0): the goods table at +0xF4. */
 struct Shop43Data {
     u8 unk0[0xF4];
-    ShopEntry items[1];  /* 0xF4 (data_02150f78) */
+    ShopEntry items[1];  /* 0xF4 (s_Goods_YodelRanch) */
 };
 
 extern "C" {
@@ -43,13 +43,13 @@ extern char data_021c0d18[];
 extern char data_021c0d20[];
 extern char data_021c0d1c[];
 
-extern const Shop43Data data_02150e84;   /* .rodata of this TU */
-extern ShopEntry data_02150f78[];  /* = data_02150e84.items */
-extern char data_02174f6c[];
+extern const Shop43Data s_ShopState43_ShopState43_0;   /* .rodata of this TU */
+extern ShopEntry s_Goods_YodelRanch[];  /* = s_ShopState43_ShopState43_0.items */
+extern char vtbl_ConsMsg[];
 extern char vtbl_ArrayU8_92[];
-extern char data_02188618[];        /* vtable */
-extern const char data_02188760[];  /* "%10dG" */
-extern const char data_02188768[];  /* "%6dG" */
+extern char vtbl_Shop43[];        /* vtable */
+extern const char s_Txt_ShopState43_ShopState43_0[];  /* "%10dG" */
+extern const char s_Txt_ShopState43_ShopState43_1[];  /* "%6dG" */
 extern ShopEntry g_Shop43EntriesShown[];   /* the entries shown (.bss) */
 void TextWindow_Update(TextWindow *self, int a1);
 void Shop_CalcBuyLimits(ShopStock *self, int icon, int variant, u32 price, BOOL medals);
@@ -78,7 +78,7 @@ struct ShopBase43 {
 
     ShopBase43(StateMachine *owner, const TalkArg &arg) {
         TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x43, (TalkArg *)&arg, 3);
-        vtable = data_02188618;
+        vtable = vtbl_Shop43;
     }
 };
 
@@ -170,7 +170,7 @@ ShopState43::ShopState43(StateMachine *owner, int prev) : ShopBase43(owner, Talk
     TextRenderer_SetArea0Chr(&S->text, chr2);
     TextRenderer_UseArea0(&S->text);
     if (g_GameData->language) {
-        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, data_02188760, g_GameData->money);
+        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, s_Txt_ShopState43_ShopState43_0, g_GameData->money);
     }
     TextRenderer_SetArea1Chr(&S->text, chr2);
     TextRenderer_UseArea1(&S->text);
@@ -180,14 +180,14 @@ ShopState43::ShopState43(StateMachine *owner, int prev) : ShopBase43(owner, Talk
     i = 0;
     icon = 0;
     n = 0;
-    if (data_02150e84.items[0].text != -1) {
+    if (s_ShopState43_ShopState43_0.items[0].text != -1) {
         do {
-            if (!Shop_IsGoodsAvailable(&S->stock, data_02150f78[i].item)) {
+            if (!Shop_IsGoodsAvailable(&S->stock, s_Goods_YodelRanch[i].item)) {
                 y -= 2;
             } else {
-                if (data_02150f78[i].icon.id != -1) {
-                    TextRenderer_Print(&S->text, &S->window, 0x16, y, data_02188768, data_02150f78[i].price);
-                    Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], data_02150f78[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
+                if (s_Goods_YodelRanch[i].icon.id != -1) {
+                    TextRenderer_Print(&S->text, &S->window, 0x16, y, s_Txt_ShopState43_ShopState43_1, s_Goods_YodelRanch[i].price);
+                    Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], s_Goods_YodelRanch[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
                     S->icons[icon].pos.x = 0x2000;
                     S->icons[icon].pos.y = (y * 8 + 8) << 8;
                     S->icons[icon].pos.unkC = 3;
@@ -195,17 +195,17 @@ ShopState43::ShopState43(StateMachine *owner, int prev) : ShopBase43(owner, Talk
                     TextWindow_AddItem(&S->window, (IconSpriteView *)&icons.icons[icon]);
                     icon++;
                 } else {
-                    TextRenderer_Print(&S->text, &S->window, 3, y, ConsMsg_Get(&msg, data_02150f78[i].text + 0x274));
-                    if (data_02150f78[i].price != 0) {
-                        TextRenderer_Print(&S->text, &S->window, 0x16, y, data_02188768, data_02150f78[i].price);
+                    TextRenderer_Print(&S->text, &S->window, 3, y, ConsMsg_Get(&msg, s_Goods_YodelRanch[i].text + 0x274));
+                    if (s_Goods_YodelRanch[i].price != 0) {
+                        TextRenderer_Print(&S->text, &S->window, 0x16, y, s_Txt_ShopState43_ShopState43_1, s_Goods_YodelRanch[i].price);
                     }
                 }
-                g_Shop43EntriesShown[n] = data_02150f78[i];
+                g_Shop43EntriesShown[n] = s_Goods_YodelRanch[i];
                 n++;
             }
             y += 2;
             i++;
-        } while (data_02150f78[i].text != -1);
+        } while (s_Goods_YodelRanch[i].text != -1);
     }
     TextWindow_SetRows(&S->window, n * 2);
     ListCursor_Init(&S->stock.cursor, &S->cursor, 2, 5, n);
@@ -233,7 +233,7 @@ static inline void Shop43_Destroy(Shop43 *self) {
 static inline void Shop43_DrawMoney(Shop43 *self) {
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, data_02188760,
+        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, s_Txt_ShopState43_ShopState43_0,
                       g_GameData->money);
     }
     TextRenderer_UseArea1(&self->text);
@@ -477,14 +477,14 @@ int Shop43_Buy(Shop43 *self, ShopScene *scene, const ShopEntry *e) {
         u8 i = 0;
         u8 icon = 0;
         u8 n = 0;
-        if (data_02150e84.items[0].text != -1) {
+        if (s_ShopState43_ShopState43_0.items[0].text != -1) {
             do {
-                const ShopEntry *p = &data_02150f78[i];
+                const ShopEntry *p = &s_Goods_YodelRanch[i];
                 if (!Shop_IsGoodsAvailable(&self->stock, p->item)) {
                     y -= 2;
                 } else {
                     if (p->icon.id != -1) {
-                        TextRenderer_Print(&self->text, &self->window, 0x16, y, data_02188768, p->price);
+                        TextRenderer_Print(&self->text, &self->window, 0x16, y, s_Txt_ShopState43_ShopState43_1, p->price);
                         Icon_LoadGraphic(&self->icons[icon], p->icon.id, 0, icon * 4 + 0x20, icon, 1);
                         self->icons[icon].pos.x = 0x2000;
                         self->icons[icon].pos.y = (y * 8 + 8) << 8;
@@ -495,7 +495,7 @@ int Shop43_Buy(Shop43 *self, ShopScene *scene, const ShopEntry *e) {
                     } else {
                         TextRenderer_Print(&self->text, &self->window, 3, y, ConsMsg_Get(&msg, p->text + 0x274));
                         if (p->price != 0) {
-                            TextRenderer_Print(&self->text, &self->window, 0x16, y, data_02188768, p->price);
+                            TextRenderer_Print(&self->text, &self->window, 0x16, y, s_Txt_ShopState43_ShopState43_1, p->price);
                         }
                     }
                     g_Shop43EntriesShown[n] = *p;
@@ -503,7 +503,7 @@ int Shop43_Buy(Shop43 *self, ShopScene *scene, const ShopEntry *e) {
                 }
                 y += 2;
                 i++;
-            } while (data_02150f78[i].text != -1);
+            } while (s_Goods_YodelRanch[i].text != -1);
         }
         TextWindow_ScrollTo(&self->window, 0);
         TextWindow_SetRows(&self->window, n * 2);

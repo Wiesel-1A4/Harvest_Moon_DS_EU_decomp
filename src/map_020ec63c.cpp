@@ -11,25 +11,25 @@ BOOL GetEventFlag(u32 id);
 extern "C" {
 void _Z12GetEventFlagj(void);
 
-extern u16 data_02156510[];
-extern u16 data_0215651c[];
-extern const u16 data_02156528[];
-extern const MapPatchPair data_0215652e[];
-extern const GroundGfxRec data_0215653c[];
-extern const DoorRec data_0215659c[];
-extern const MapObstacle data_02156698[];
-extern u8 data_021566d4[];
-extern u8 data_021566f4[];
+extern u16 s_TreePatches_Map0[];
+extern u16 s_TreePatches_Map2[];
+extern const u16 s_Map_SetupObjects_0[];
+extern const MapPatchPair s_ShedPatches[];
+extern const GroundGfxRec s_SeasonGroundGfx[];
+extern const DoorRec s_DoorPatches[];
+extern const MapObstacle s_MapObstacles[];
+extern u8 s_TreeCells_Map0[];
+extern u8 s_TreeCells_Map2[];
 extern const s16 s_WaveTable[];
-extern void *const data_021580e4[];
-extern char data_02174a7c[];
-extern char data_021766a8[];
-extern const char data_0218bfac[];
-extern const char data_0218bfbc[];
-extern const char data_0218bfd0[];
-extern const char data_0218bfe0[];
+extern void *const s_HeadSignCells[];
+extern char vtbl_ClosingFile[];
+extern char vtbl_ClosingFileB[];
+extern const char s_Path_Map_LoadSeason_0[];
+extern const char s_Path_Map_LoadGfx_0[];
+extern const char s_Path_Map_LoadGround_0[];
+extern const char s_Path_MapTv_ReadFile_0[];
 extern GameData *g_GameData;
-extern char data_022b6cc8[];
+extern char g_MapIcons[];
 extern char g_SpriteMgr[];
 extern char g_ObjCharSlotsMain[];
 int GameVar_Get(int id);
@@ -240,7 +240,7 @@ void Map_LoadSeason(Map *self, int id, int mainScreen, int season, u8 noObjects)
     self->bgVram = mainScreen ? (u8 *)0x6000000 : (u8 *)0x6200000;
     self->mainScreen = mainScreen;
     self->season = season;
-    FileStreamObj file(data_0218bfac);
+    FileStreamObj file(s_Path_Map_LoadSeason_0);
     Map_SeekRecord(&file, Map_GetFileIndex(id, season));
     FileObj_Read(&file, sizeof(hdr), &hdr);
     self->id = id;
@@ -253,7 +253,7 @@ void Map_LoadSeason(Map *self, int id, int mainScreen, int season, u8 noObjects)
     if (self->id >= 0x31 && self->id <= 0x33) {
         patchSize += 0x6be;
     } else if (season != 3) {
-        patchSize += data_0215653c[season].patchSize;
+        patchSize += s_SeasonGroundGfx[season].patchSize;
         patchSize += 0x4b8;
     } else if (self->id == 0x2f) {
         patchSize += 0x642;
@@ -314,12 +314,12 @@ void Map_LoadGfx(Map *self) {
     } else {
         G2x_SetBlendAlpha_((u32 *)0x4001050, 0, 0x23, 0, 0);
     }
-    FileStreamObj file(data_0218bfac);
+    FileStreamObj file(s_Path_Map_LoadSeason_0);
     Map_SeekRecord(&file, Map_GetFileIndex(self->id, self->season));
     FileObj_Read(&file, sizeof(hdr), &hdr);
     Map_ReadLZ(&file, hdr.tiles, hdr.pal - hdr.tiles, self->bgVram + 0x8000);
     Map_ReadAt(&file, hdr.pal, hdr.cells - hdr.pal, self->palettes);
-    file.Open(data_0218bfbc);
+    file.Open(s_Path_Map_LoadGfx_0);
     if (self->season != 3) {
         int id = self->id;
         if (id == 0 || id == 1 || id == 2 || id == 3 || id == 6 || id == 7) {
@@ -348,7 +348,7 @@ void Map_LoadGfx(Map *self) {
 // 0x020ed06c
 void Map_LoadGround(Map *self) {
     u16 *patches = self->patches;
-    FileStreamObj file(data_0218bfd0);
+    FileStreamObj file(s_Path_Map_LoadGround_0);
     int season = self->season;
     switch (self->id) {
     case 0x2f:
@@ -368,7 +368,7 @@ void Map_LoadGround(Map *self) {
     }
     }
     if (season != 3) {
-        const GroundGfxRec *rec = &data_0215653c[season];
+        const GroundGfxRec *rec = &s_SeasonGroundGfx[season];
         if (Field_IsFieldMap(self->id)) {
             Map_ReadAt(&file, 0x55d0, 0xc2, (u8 *)self->patches + patches[5]);
             patches[6] = patches[5] + 0xc2;
@@ -463,7 +463,7 @@ void Map_Reload(Map *self) {
     } else {
         G2x_SetBlendAlpha_((u32 *)0x4001050, 0, 0x23, 0, 0);
     }
-    FileStreamObj file(data_0218bfac);
+    FileStreamObj file(s_Path_Map_LoadSeason_0);
     Map_SeekRecord(&file, Map_GetFileIndex(self->id, self->season));
     FileObj_Read(&file, sizeof(hdr), &hdr);
     Map_ReadLZ(&file, hdr.cells, hdr.attr - hdr.cells, self->cells);
@@ -501,7 +501,7 @@ void Map_SetupObjects(Map *self, int season) {
         if (season == 3) {
             return;
         }
-        Map_PutTallPatchList(self, season, data_02156510, data_021566d4, 0x1e);
+        Map_PutTallPatchList(self, season, s_TreePatches_Map0, s_TreeCells_Map0, 0x1e);
     } else if (id == 0xb) {
         if (season != 3) {
             return;
@@ -594,7 +594,7 @@ void Map_SetupObjects(Map *self, int season) {
         if (season == 3) {
             return;
         }
-        Map_PutPatchList(self, season, (u16 *)data_0215651c, data_021566f4, 0x78);
+        Map_PutPatchList(self, season, (u16 *)s_TreePatches_Map2, s_TreeCells_Map2, 0x78);
         Map_SplitBlock();
         MapExtra_Init(&self->unk68, 4, 0x322, 0x6c, self->mainScreen);
     } else if (id == 0x1c) {
@@ -677,7 +677,7 @@ void Map_SetupObjects(Map *self, int season) {
         if (season == 3) {
             return;
         }
-        u16 tile = data_02156528[season];
+        u16 tile = s_Map_SetupObjects_0[season];
         Map_DrawFieldTileRect(self, 0x14, 3, 6, 6, tile);
         Map_DrawFieldTileRect(self, 0xc, 0x17, 0xb, 4, tile);
         Map_DrawFieldTileRect(self, 0x18, 0x17, 0xb, 4, tile);
@@ -906,8 +906,8 @@ void Map_DrawFarmBuilding(Map *self, int x, int y, int kind, int state, int flag
     case 5:
     case 6: {
         int i = kind - 4;
-        Map_PutPatch(self, tx + 1, ty - 2, state + data_0215652e[i].a);
-        Map_PutPatch(self, tx + 1, ty + 3, state + data_0215652e[i].b);
+        Map_PutPatch(self, tx + 1, ty - 2, state + s_ShedPatches[i].a);
+        Map_PutPatch(self, tx + 1, ty + 3, state + s_ShedPatches[i].b);
         Map_PutPatch(self, tx, ty, 0xc);
         Map_SetAttrRect(self, tx, ty, 8, 10, 0, 0xff);
         Map_SetAttrRect(self, tx + 1, ty + 2, 6, 6, 2, 0xff);
@@ -1387,7 +1387,7 @@ void Map_SetDoor(Map *self, int door, int open) {
         return;
     }
     int index = door >> 1;
-    const DoorRec *rec = &data_0215659c[index];
+    const DoorRec *rec = &s_DoorPatches[index];
     int side = door & 1;
     if (side == 0) {
         if (rec->map[0] != self->id) {
@@ -1441,7 +1441,7 @@ void Map_PlaceObstacle(Map *self, int index) {
     if (GameFlag_Test(index)) {
         return;
     }
-    const MapObstacle *rec = &data_02156698[index];
+    const MapObstacle *rec = &s_MapObstacles[index];
     Map_PutPatch(self, rec->x, rec->y, rec->patch);
     u16 hdr = *Map_GetPatch(self, rec->patch);
     Map_SetAttrRect(self, rec->x, rec->y, hdr & 0xff, hdr >> 8, 0x41, 0xf3);
@@ -1450,26 +1450,26 @@ void Map_PlaceObstacle(Map *self, int index) {
 // 0x020f0dd4
 void Map_RemoveObstacle(Map *self, int index) {
     GameFlag_Set(index);
-    const MapObstacle *rec = &data_02156698[index];
+    const MapObstacle *rec = &s_MapObstacles[index];
     Map_ErasePatch(self, rec->x, rec->y, rec->patch);
     u16 hdr = *Map_GetPatch(self, rec->patch);
     Map_SetAttrRect(self, rec->x, rec->y, hdr & 0xff, hdr >> 8, 0, 0xf3);
     switch (index) {
     case 0:
     case 1:
-        MapIcons_Spawn(data_022b6cc8, self->id, 7, (rec->x << 11) + 0x1000, (rec->y << 11) + 0x2000);
+        MapIcons_Spawn(g_MapIcons, self->id, 7, (rec->x << 11) + 0x1000, (rec->y << 11) + 0x2000);
         break;
     case 3:
     case 4:
     case 5:
-        MapIcons_Spawn(data_022b6cc8, self->id, 8, (rec->x << 11) + 0x1000, (rec->y << 11) + 0x2000);
+        MapIcons_Spawn(g_MapIcons, self->id, 8, (rec->x << 11) + 0x1000, (rec->y << 11) + 0x2000);
         break;
     case 2:
     case 6:
     case 7:
     case 8:
     case 9:
-        MapIcons_Spawn(data_022b6cc8, self->id, 9, (rec->x << 11) + 0x1000, (rec->y << 11) + 0x2000);
+        MapIcons_Spawn(g_MapIcons, self->id, 9, (rec->x << 11) + 0x1000, (rec->y << 11) + 0x2000);
         break;
     }
 }
@@ -1660,7 +1660,7 @@ void MapWeather_Init(MapWeather *self, s32 x, s32 y, int kind) {
         self->speed = self->kind == 3 ? 0x400 : 0x120;
         for (int i = 0; i < self->count; i++) {
             MapSprite *s = &self->sprites[i];
-            SpriteAnim_InitFromData(data_021580e4[2], &s->anim);
+            SpriteAnim_InitFromData(s_HeadSignCells[2], &s->anim);
             SpriteAnim_Change(&s->anim, self->kind == 3);
             s->x = x + (u16)(Rand_Next32() << 8);
             s->objPriority = 1;
@@ -1675,7 +1675,7 @@ void MapWeather_Init(MapWeather *self, s32 x, s32 y, int kind) {
         for (int i = 0; i < self->count; i++) {
             MapSprite *s = &self->sprites[i];
             int r = Rand_Next32();
-            SpriteAnim_InitFromData(data_021580e4[3], &s->anim);
+            SpriteAnim_InitFromData(s_HeadSignCells[3], &s->anim);
             s->anim.timer = ((r << 4) & 0xf0) + 0xf;
             s->x = x + ((u32)(r << 24) >> 16);
             s->y = y + ((i * 12) << 8);
@@ -1786,7 +1786,7 @@ void MapTv_Draw(MapObj1C *self) {
 void *MapTv_ReadFile(int index, void *header) {
     FileObj file;
     u32 range[2];
-    file.Open(data_0218bfe0);
+    file.Open(s_Path_MapTv_ReadFile_0);
     FileObj_Seek(&file, index * 4 + 4, 0);
     FileObj_Read(&file, sizeof(range), range);
     FileObj_Seek(&file, range[0], 0);
@@ -1861,11 +1861,11 @@ void MapExtra_Init(MapObj68 *self, int kind, int x, int y, u8 slot) {
         self->sprite.objPriority = 3;
         break;
     case 4:
-        SpriteAnim_InitFromData(data_021580e4[5], &self->sprite.anim);
+        SpriteAnim_InitFromData(s_HeadSignCells[5], &self->sprite.anim);
         self->sprite.objPriority = 1;
         break;
     case 5:
-        SpriteAnim_InitFromData(data_021580e4[6], &self->sprite.anim);
+        SpriteAnim_InitFromData(s_HeadSignCells[6], &self->sprite.anim);
         self->sprite.objPriority = 3;
         break;
     }
@@ -1885,7 +1885,7 @@ void MapExtra_Draw(MapObj68 *self) {
 void MapExtra_Load(MapObj68 *self, int index, int slot) {
     FileObj file;
     u32 range[2];
-    file.Open(data_0218bfbc);
+    file.Open(s_Path_Map_LoadGfx_0);
     FileObj_Seek(&file, index * 4, 0);
     FileObj_Read(&file, sizeof(range), range);
     FileObj_Seek(&file, range[0], 0);

@@ -11,10 +11,10 @@ extern const PackEntry s_EnemyPacks[];
 extern const PackEntry s_ChildCharaPacks[];
 extern const PackEntry s_AnimalPacks[];
 extern const PackEntry s_CharaPacks[];
-extern u16 data_021b9af4[];               /* built-in cell data */
+extern u16 s_CharaGfx_ReadEntry_0[];               /* built-in cell data */
 extern FSFileID g_SpriteGfxFiles;
-extern FSFileID data_022bcb64;
-extern FSFileID data_022bcb6c;
+extern FSFileID g_PictureIcon_LoadAnimal_0;
+extern FSFileID g_PictureIcon_LoadEnemy_0;
 void PictureIcon_LoadCharacter(PictureIcon *self, int index, int variant, int tile);
 void PictureIcon_LoadAnimal(PictureIcon *self, int index, int tile);
 void PictureIcon_LoadEnemy(PictureIcon *self, int index, int tile);
@@ -87,7 +87,7 @@ void PictureIcon_Load(PictureIcon *self, int id, int tile, int arg) {
 void PictureIcon_LoadCharacter(PictureIcon *self, int index, int variant, int tile) {
     if (index == 0) {
         self->unk806 = 2;
-        PictureIcon_SetupCells(self, data_021b9af4, self->unk806, tile, 0xb, -1, FALSE);
+        PictureIcon_SetupCells(self, s_CharaGfx_ReadEntry_0, self->unk806, tile, 0xb, -1, FALSE);
         return;
     }
     const PackEntry *entry = &s_CharaPacks[index];
@@ -206,7 +206,7 @@ void PictureIcon_LoadAnimal(PictureIcon *self, int index, int tile) {
         self->unk80c = -6;
         break;
     }
-    u16 *data = Pack_ReadEntry(data_022bcb64, &s_AnimalPacks[index]);
+    u16 *data = Pack_ReadEntry(g_PictureIcon_LoadAnimal_0, &s_AnimalPacks[index]);
     PictureIcon_SetupCells(self, data, self->unk806, tile, -1, -1, FALSE);
     _ZdaPv(data);
 }
@@ -234,7 +234,7 @@ void PictureIcon_LoadEnemy(PictureIcon *self, int index, int tile) {
         palette = 0xf;
         break;
     }
-    u16 *data = Pack_ReadEntry(data_022bcb6c, &s_EnemyPacks[index]);
+    u16 *data = Pack_ReadEntry(g_PictureIcon_LoadEnemy_0, &s_EnemyPacks[index]);
     PictureIcon_SetupCells(self, data, self->unk806, tile, palette, -1, FALSE);
     _ZdaPv(data);
 }

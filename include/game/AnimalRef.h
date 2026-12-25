@@ -8,12 +8,12 @@ struct DayStampObj;
 
 /*
  * Farm animal accessor (entity ids 0x37..0x52): {vptr, entity id} over GameData::animals.
- * AnimalRef_Init(&obj, id) builds {vptr data_02189094, {class vptr, id}} on the stack and the
+ * AnimalRef_Init(&obj, id) builds {vptr vtbl_AnimalRef, {class vptr, id}} on the stack and the
  * calls go through the inner per-kind vtable. Classes (vtables in the original data, so none is
  * constructed or defined; implementations in src/animal_0209e580.cpp): abstract base
- * data_02189944 (D1 AnimalData_Dtor), "no animal" data_02189830 (kind 0), a common base
- * data_0218971c with the record accessors, data_02189608 (base of kinds 1 and 2: data_021894f4,
- * data_021893e0) and data_021892cc (base of kinds 3 and 4: data_021891b8, data_021890a4). All
+ * vtbl_AnimalData (D1 AnimalData_Dtor), "no animal" vtbl_AnimalNone (kind 0), a common base
+ * data_0218971c with the record accessors, data_02189608 (base of kinds 1 and 2: vtbl_AnimalCow,
+ * vtbl_AnimalSheep) and data_021892cc (base of kinds 3 and 4: vtbl_AnimalChicken, vtbl_AnimalDuck). All
  * have the same 0x10C-byte vtable. Slots are named by their vtable offset (the destructor takes
  * 0x0/0x4), with the signatures of the per-kind implementations; the comments name the
  * AnimalRec field. Only declared, never defined here: no vtable is emitted.
@@ -90,7 +90,7 @@ public:
     int id;  /* 0x4: entity id 0x37..0x52 */
 };
 
-/* Stack object built by AnimalRef_Init: {vptr data_02189094, AnimalData}. */
+/* Stack object built by AnimalRef_Init: {vptr vtbl_AnimalRef, AnimalData}. */
 struct AnimalObj {
     void *vtable;      /* 0x0 */
     void *dataVtable;  /* 0x4 */

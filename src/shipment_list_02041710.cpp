@@ -6,8 +6,8 @@
 
 extern "C" {
 
-extern char data_0217ea78[];
-extern int data_021bf924;
+extern char vtbl_ShipmentListMenu[];
+extern int g_ItemRecordMenu_Construct_0;
 extern volatile u8 g_TouchFlags;
 extern volatile u16 g_TouchY;
 extern volatile u16 g_TouchX;
@@ -16,7 +16,7 @@ void ShipmentListMenu_DrawRows(ShipmentListMenu *self);
 // 0x02041710
 ShipmentListMenu *ShipmentListMenu_Construct(ShipmentListMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, TRUE);
-    self->vtable = data_0217ea78;
+    self->vtable = vtbl_ShipmentListMenu;
     return self;
 }
 
@@ -43,7 +43,7 @@ int ShipmentListMenu_Update(ShipmentListMenu *self, int a) {
     }
     for (int i = 0; i < self->iconCount; i++) {
         if (self->buttons[i].touch.state == 1) {
-            data_021bf924 = self->ButtonItem(i);
+            g_ItemRecordMenu_Construct_0 = self->ButtonItem(i);
             StateArg arg;
             arg.unk0 = 0;
             StateMachine_ChangeState(self->owner, 0x1d, &arg, 0);
@@ -96,7 +96,7 @@ void ListMenuBase_Vfunc3C(void);
 u32 data_0217ea60[] = {
     0xffff0000, 0x00000004, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
 };
-void *data_0217ea78[] = {
+void *vtbl_ShipmentListMenu[] = {
     (void *)ShipmentListMenu_Dtor, (void *)ShipmentListMenu_DeletingDtor, (void *)ShipmentListMenu_Update,
     (void *)ListMenuBase_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -104,7 +104,7 @@ void *data_0217ea78[] = {
     (void *)ListMenuBase_InitCommands, (void *)ShipmentListMenu_DrawTitle, (void *)ShipmentListMenu_Refresh,
     (void *)ListMenuBase_Vfunc3C,
 };
-u32 data_021bf924[1];
+u32 g_ItemRecordMenu_Construct_0[1];
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

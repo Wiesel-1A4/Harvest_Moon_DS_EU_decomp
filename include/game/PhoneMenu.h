@@ -9,14 +9,14 @@
 /*
  * State 0x41: the telephone menu ("Make a phone call?" with seven numbers: Poultry Farm, Yodel
  * Ranch, Supermarket, Saibara, Gotz, Temple, TV Shopping), constructor PhoneMenu_Construct, vtable
- * data_0217a22c = {D1 PhoneMenu_Dtor, D0 PhoneMenu_DeletingDtor, Update PhoneMenu_Update, Draw PhoneMenu_Draw,
+ * vtbl_PhoneMenu = {D1 PhoneMenu_Dtor, D0 PhoneMenu_DeletingDtor, Update PhoneMenu_Update, Draw PhoneMenu_Draw,
  * State default, PhoneMenu_Load, PhoneMenu_PostVBlank, PhoneMenu_OnNewDay (empty), State defaults, OnMessage
  * MenuState_OnMessage}. Derived from the menu-like state base (MenuState, game/MenuTab.h).
- * Choosing an entry runs its script data_0214a094[entry]; leaving goes to state 1 (B, or the
+ * Choosing an entry runs its script s_PhoneMenu_PostVBlank_0[entry]; leaving goes to state 1 (B, or the
  * Temple / TV Shopping scripts) or to state 0x42 + entry. Only used fields are named.
  */
 struct PhoneMenuState : MenuState {
-    UiButton cursor;         /* 0x23B4: cursor sprite (cells data_02190400) */
+    UiButton cursor;         /* 0x23B4: cursor sprite (cells s_TalkState_Construct_0) */
     u8 cursorX;              /* 0x23F4: tile column of the cursor (6) */
     u8 cursorY;              /* 0x23F5: tile row of the cursor (6 + 2 * selected) */
     s8 selected;             /* 0x23F6: entry 0..6 */
@@ -41,7 +41,7 @@ PHONE_ASSERT_OFFSET(window, 0x2400);
 PHONE_ASSERT_OFFSET(text, 0x29D8);
 PHONE_ASSERT_OFFSET(pressed, 0x2A08);
 
-/* Touch rectangle of an entry in tiles (data_0214a104). */
+/* Touch rectangle of an entry in tiles (s_PhoneMenu_Update_0). */
 struct PhoneMenuRect {
     u8 x;  /* 0x0 */
     u8 y;  /* 0x1 */

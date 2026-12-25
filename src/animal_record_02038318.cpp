@@ -5,16 +5,16 @@
 
 extern "C" {
 
-extern const char *const data_0217c65c[4];  /* kind names (French) */
-extern const char *const data_0217c66c[4];  /* German */
-extern const char *const data_0217c67c[4];  /* Italian */
-extern const char *const data_0217c68c[4];  /* Spanish */
-extern const char *const data_0217c69c[4];  /* English */
-extern const char data_0217c868[];  /* "Liste %s" */
-extern const char data_0217c874[];  /* "%s Liste" */
-extern const char data_0217c880[];  /* "Elenco %s" */
-extern const char data_0217c88c[];  /* "Lista de %s" */
-extern const char data_0217c898[];  /* "%s List" */
+extern const char *const s_AnimalRecordMenu_DrawTitle_FR[4];  /* kind names (French) */
+extern const char *const s_AnimalRecordMenu_DrawTitle_DE[4];  /* German */
+extern const char *const s_AnimalRecordMenu_DrawTitle_IT[4];  /* Italian */
+extern const char *const s_AnimalRecordMenu_DrawTitle_ES[4];  /* Spanish */
+extern const char *const s_AnimalRecordMenu_DrawTitle_EN[4];  /* English */
+extern const char s_Txt_AnimalRecordMenu_DrawTitle_FR[];  /* "Liste %s" */
+extern const char s_Txt_AnimalRecordMenu_DrawTitle_DE[];  /* "%s Liste" */
+extern const char s_Txt_AnimalRecordMenu_DrawTitle_IT[];  /* "Elenco %s" */
+extern const char s_Txt_AnimalRecordMenu_DrawTitle_ES[];  /* "Lista de %s" */
+extern const char s_Txt_AnimalRecordMenu_DrawTitle_EN[];  /* "%s List" */
 extern GameData *g_GameData;
 void AnimalRecordMenu_BuildPage(AnimalRecordMenu *self);
 
@@ -22,15 +22,15 @@ void AnimalRecordMenu_BuildPage(AnimalRecordMenu *self);
 void AnimalRecordMenu_DrawTitle(AnimalRecordMenu *self) {
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c868, data_0217c65c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalRecordMenu_DrawTitle_FR, s_AnimalRecordMenu_DrawTitle_FR[self->kind - 1]);
     } else if (lang == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c874, data_0217c66c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalRecordMenu_DrawTitle_DE, s_AnimalRecordMenu_DrawTitle_DE[self->kind - 1]);
     } else if (lang == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c880, data_0217c67c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalRecordMenu_DrawTitle_IT, s_AnimalRecordMenu_DrawTitle_IT[self->kind - 1]);
     } else if (lang == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c88c, data_0217c68c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalRecordMenu_DrawTitle_ES, s_AnimalRecordMenu_DrawTitle_ES[self->kind - 1]);
     } else if (lang == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c898, data_0217c69c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalRecordMenu_DrawTitle_EN, s_AnimalRecordMenu_DrawTitle_EN[self->kind - 1]);
     }
 }
 
@@ -64,141 +64,141 @@ void AnimalRecordMenu_InitCommands(void);
 void AnimalRecordMenu_DrawTitle(void);
 void AnimalRecordMenu_Refresh(void);
 void ListMenuBase_Vfunc3C(void);
-extern char data_0217c7d0[];
-extern char data_0217c7d8[];
-extern char data_0217c7e0[];
-extern char data_0217c7e8[];
-extern char data_0217c7f0[];
-extern char data_0217c7f4[];
-extern char data_0217c7fc[];
-extern char data_0217c804[];
-extern char data_0217c80c[];
-extern char data_0217c814[];
-extern char data_0217c81c[];
-extern char data_0217c824[];
-extern char data_0217c82c[];
-extern char data_0217c834[];
-extern char data_0217c83c[];
-extern char data_0217c844[];
-extern char data_0217c84c[];
-extern char data_0217c850[];
-extern char data_0217c858[];
-extern char data_0217c860[];
-extern char data_0217c8a0[];
-extern char data_0217c8a4[];
-extern char data_0217c8ac[];
-extern char data_0217c8b8[];
-extern char data_0217c8c0[];
-extern char data_0217c8d0[];
-extern char data_0217c8e4[];
-extern char data_0217c8ec[];
-extern char data_0217c8f4[];
-extern char data_0217c8fc[];
-extern char data_0217c908[];
-extern char data_0217c918[];
-extern char data_0217c924[];
-extern char data_0217c92c[];
-extern char data_0217c93c[];
-extern char data_0217c950[];
-extern char data_0217c958[];
-extern char data_0217c960[];
-extern char data_0217c968[];
-extern char data_0217c974[];
-extern char data_0217c980[];
-extern char data_0217c990[];
-extern char data_0217c99c[];
-extern char data_0217c9a8[];
-extern char data_0217c9bc[];
-extern char data_0217c9c8[];
-extern char data_0217c9d4[];
-extern char data_0217c9dc[];
-extern char data_0217c9e8[];
-extern char data_0217ca00[];
-extern char data_0217ca14[];
-extern char data_0217ca1c[];
-extern char data_0217ca24[];
-extern char data_0217ca2c[];
-extern char data_0217ca40[];
+extern char s_Txt_AnimalRecordMenu_Refresh_0[];
+extern char s_Txt_AnimalRecordMenu_Refresh_1[];
+extern char s_Txt_AnimalRecordMenu_Refresh_2[];
+extern char s_Txt_AnimalRecordMenu_Refresh_3[];
+extern char s_Txt_AnimalRecordMenu_Refresh_4[];
+extern char s_Txt_AnimalRecordMenu_Refresh_5[];
+extern char s_Txt_AnimalRecordMenu_Refresh_6[];
+extern char s_Txt_AnimalRecordMenu_Refresh_7[];
+extern char s_Txt_AnimalRecordMenu_Refresh_8[];
+extern char s_Txt_AnimalRecordMenu_Refresh_9[];
+extern char s_Txt_AnimalRecordMenu_Refresh_10[];
+extern char s_Txt_AnimalRecordMenu_Refresh_11[];
+extern char s_Txt_AnimalRecordMenu_Refresh_12[];
+extern char s_Txt_AnimalRecordMenu_Refresh_13[];
+extern char s_Txt_AnimalRecordMenu_Refresh_14[];
+extern char s_Txt_AnimalRecordMenu_Refresh_15[];
+extern char s_Txt_AnimalRecordMenu_Refresh_16[];
+extern char s_Txt_AnimalRecordMenu_Refresh_17[];
+extern char s_Txt_AnimalRecordMenu_Refresh_18[];
+extern char s_Txt_AnimalRecordMenu_Refresh_19[];
+extern char s_Txt_AnimalRecordMenu_Refresh_20[];
+extern char s_Txt_AnimalRecordMenu_Refresh_21[];
+extern char s_Txt_AnimalRecordMenu_Refresh_22[];
+extern char s_Txt_AnimalRecordMenu_Refresh_23[];
+extern char s_Txt_AnimalRecordMenu_Refresh_24[];
+extern char s_Txt_AnimalRecordMenu_Refresh_25[];
+extern char s_Txt_AnimalRecordMenu_Refresh_26[];
+extern char s_Txt_AnimalRecordMenu_Refresh_27[];
+extern char s_Txt_AnimalRecordMenu_Refresh_28[];
+extern char s_Txt_AnimalRecordMenu_Refresh_29[];
+extern char s_Txt_AnimalRecordMenu_Refresh_30[];
+extern char s_Txt_AnimalRecordMenu_Refresh_31[];
+extern char s_Txt_AnimalRecordMenu_Refresh_32[];
+extern char s_Txt_AnimalRecordMenu_Refresh_33[];
+extern char s_Txt_AnimalRecordMenu_Refresh_34[];
+extern char s_Txt_AnimalRecordMenu_Refresh_35[];
+extern char s_Txt_AnimalRecordMenu_Refresh_36[];
+extern char s_Txt_AnimalRecordMenu_Refresh_37[];
+extern char s_Txt_AnimalRecordMenu_Refresh_38[];
+extern char s_Txt_AnimalRecordMenu_Refresh_39[];
+extern char s_Txt_AnimalRecordMenu_Refresh_40[];
+extern char s_Txt_AnimalRecordMenu_Refresh_41[];
+extern char s_Txt_AnimalRecordMenu_Refresh_42[];
+extern char s_Txt_AnimalRecordMenu_Refresh_43[];
+extern char s_Txt_AnimalRecordMenu_Refresh_44[];
+extern char s_Txt_AnimalRecordMenu_Refresh_45[];
+extern char s_Txt_AnimalRecordMenu_Refresh_46[];
+extern char s_Txt_AnimalRecordMenu_Refresh_47[];
+extern char s_Txt_AnimalRecordMenu_Refresh_48[];
+extern char s_Txt_AnimalRecordMenu_Refresh_49[];
+extern char s_Txt_AnimalRecordMenu_Refresh_50[];
+extern char s_Txt_AnimalRecordMenu_Refresh_51[];
+extern char s_Txt_AnimalRecordMenu_Refresh_52[];
+extern char s_Txt_AnimalRecordMenu_Refresh_53[];
+extern char s_Txt_AnimalRecordMenu_Refresh_54[];
 #pragma explicit_zero_data on
 u32 data_0217c644[] = {
     0xffff0000, 0x00000037, 0x00000004, 0x00000000, 0x00000002, 0x00000052,
 };
-void *data_0217c65c[] = {
-    (void *)data_0217c7d0, (void *)data_0217c7d8, (void *)data_0217c7e0,
-    (void *)data_0217c7e8,
+void *s_AnimalRecordMenu_DrawTitle_FR[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_0, (void *)s_Txt_AnimalRecordMenu_Refresh_1, (void *)s_Txt_AnimalRecordMenu_Refresh_2,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_3,
 };
-void *data_0217c66c[] = {
-    (void *)data_0217c7f0, (void *)data_0217c7f4, (void *)data_0217c7fc,
-    (void *)data_0217c804,
+void *s_AnimalRecordMenu_DrawTitle_DE[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_4, (void *)s_Txt_AnimalRecordMenu_Refresh_5, (void *)s_Txt_AnimalRecordMenu_Refresh_6,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_7,
 };
-void *data_0217c67c[] = {
-    (void *)data_0217c80c, (void *)data_0217c814, (void *)data_0217c81c,
-    (void *)data_0217c824,
+void *s_AnimalRecordMenu_DrawTitle_IT[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_8, (void *)s_Txt_AnimalRecordMenu_Refresh_9, (void *)s_Txt_AnimalRecordMenu_Refresh_10,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_11,
 };
-void *data_0217c68c[] = {
-    (void *)data_0217c82c, (void *)data_0217c834, (void *)data_0217c83c,
-    (void *)data_0217c844,
+void *s_AnimalRecordMenu_DrawTitle_ES[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_12, (void *)s_Txt_AnimalRecordMenu_Refresh_13, (void *)s_Txt_AnimalRecordMenu_Refresh_14,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_15,
 };
-void *data_0217c69c[] = {
-    (void *)data_0217c84c, (void *)data_0217c850, (void *)data_0217c858,
-    (void *)data_0217c860,
+void *s_AnimalRecordMenu_DrawTitle_EN[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_16, (void *)s_Txt_AnimalRecordMenu_Refresh_17, (void *)s_Txt_AnimalRecordMenu_Refresh_18,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_19,
 };
-void *data_0217c6ac[] = {
-    (void *)data_0217c8a0, (void *)data_0217c8a4,
+void *s_AnimalRecordMenu_BuildPage_0[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_20, (void *)s_Txt_AnimalRecordMenu_Refresh_21,
 };
-void *data_0217c6b4[] = {
-    (void *)data_0217c8ac, (void *)data_0217c8b8,
+void *s_AnimalRecordMenu_BuildPage_1[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_22, (void *)s_Txt_AnimalRecordMenu_Refresh_23,
 };
-void *data_0217c6bc[] = {
-    (void *)data_0217c8c0, (void *)data_0217c8d0,
+void *s_AnimalRecordMenu_BuildPage_2[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_24, (void *)s_Txt_AnimalRecordMenu_Refresh_25,
 };
-void *data_0217c6c4[] = {
-    (void *)data_0217c8e4, (void *)data_0217c8ec,
+void *s_AnimalRecordMenu_BuildPage_3[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_26, (void *)s_Txt_AnimalRecordMenu_Refresh_27,
 };
-void *data_0217c6cc[] = {
-    (void *)data_0217c8f4, (void *)data_0217c8fc,
+void *s_AnimalRecordMenu_BuildPage_4[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_28, (void *)s_Txt_AnimalRecordMenu_Refresh_29,
 };
-void *data_0217c6d4[] = {
-    (void *)data_0217c908, (void *)data_0217c918, (void *)data_0217c924,
-    (void *)data_0217c92c, (void *)data_0217c93c,
+void *s_AnimalRecordMenu_BuildPage_FR[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_30, (void *)s_Txt_AnimalRecordMenu_Refresh_31, (void *)s_Txt_AnimalRecordMenu_Refresh_32,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_33, (void *)s_Txt_AnimalRecordMenu_Refresh_34,
 };
-void *data_0217c6e8[] = {
-    (void *)data_0217c950, (void *)data_0217c958, (void *)data_0217c960,
-    (void *)data_0217c968, (void *)data_0217c974,
+void *s_AnimalRecordMenu_BuildPage_DE[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_35, (void *)s_Txt_AnimalRecordMenu_Refresh_36, (void *)s_Txt_AnimalRecordMenu_Refresh_37,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_38, (void *)s_Txt_AnimalRecordMenu_Refresh_39,
 };
-void *data_0217c6fc[] = {
-    (void *)data_0217c980, (void *)data_0217c990, (void *)data_0217c99c,
-    (void *)data_0217c9a8, (void *)data_0217c9bc,
+void *s_AnimalRecordMenu_BuildPage_IT[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_40, (void *)s_Txt_AnimalRecordMenu_Refresh_41, (void *)s_Txt_AnimalRecordMenu_Refresh_42,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_43, (void *)s_Txt_AnimalRecordMenu_Refresh_44,
 };
-void *data_0217c710[] = {
-    (void *)data_0217c9c8, (void *)data_0217c9d4, (void *)data_0217c9dc,
-    (void *)data_0217c9e8, (void *)data_0217ca00,
+void *s_AnimalRecordMenu_BuildPage_ES[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_45, (void *)s_Txt_AnimalRecordMenu_Refresh_46, (void *)s_Txt_AnimalRecordMenu_Refresh_47,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_48, (void *)s_Txt_AnimalRecordMenu_Refresh_49,
 };
-void *data_0217c724[] = {
-    (void *)data_0217ca14, (void *)data_0217ca1c, (void *)data_0217ca24,
-    (void *)data_0217ca2c, (void *)data_0217ca40,
+void *s_AnimalRecordMenu_BuildPage_EN[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_50, (void *)s_Txt_AnimalRecordMenu_Refresh_51, (void *)s_Txt_AnimalRecordMenu_Refresh_52,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_53, (void *)s_Txt_AnimalRecordMenu_Refresh_54,
 };
-void *data_0217c738[] = {
-    (void *)data_0217c7d0, (void *)data_0217c7d8, (void *)data_0217c7e0,
-    (void *)data_0217c7e8,
+void *s_AnimalRecordMenu_BuildPage_1_FR[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_0, (void *)s_Txt_AnimalRecordMenu_Refresh_1, (void *)s_Txt_AnimalRecordMenu_Refresh_2,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_3,
 };
-void *data_0217c748[] = {
-    (void *)data_0217c7f0, (void *)data_0217c7f4, (void *)data_0217c7fc,
-    (void *)data_0217c804,
+void *s_AnimalRecordMenu_BuildPage_1_DE[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_4, (void *)s_Txt_AnimalRecordMenu_Refresh_5, (void *)s_Txt_AnimalRecordMenu_Refresh_6,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_7,
 };
-void *data_0217c758[] = {
-    (void *)data_0217c80c, (void *)data_0217c814, (void *)data_0217c81c,
-    (void *)data_0217c824,
+void *s_AnimalRecordMenu_BuildPage_1_IT[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_8, (void *)s_Txt_AnimalRecordMenu_Refresh_9, (void *)s_Txt_AnimalRecordMenu_Refresh_10,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_11,
 };
-void *data_0217c768[] = {
-    (void *)data_0217c82c, (void *)data_0217c834, (void *)data_0217c83c,
-    (void *)data_0217c844,
+void *s_AnimalRecordMenu_BuildPage_1_ES[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_12, (void *)s_Txt_AnimalRecordMenu_Refresh_13, (void *)s_Txt_AnimalRecordMenu_Refresh_14,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_15,
 };
-void *data_0217c778[] = {
-    (void *)data_0217c84c, (void *)data_0217c850, (void *)data_0217c858,
-    (void *)data_0217c860, NULL, NULL,
+void *s_AnimalRecordMenu_BuildPage_1_EN[] = {
+    (void *)s_Txt_AnimalRecordMenu_Refresh_16, (void *)s_Txt_AnimalRecordMenu_Refresh_17, (void *)s_Txt_AnimalRecordMenu_Refresh_18,
+    (void *)s_Txt_AnimalRecordMenu_Refresh_19, NULL, NULL,
 };
-void *data_0217c790[] = {
+void *vtbl_AnimalRecordMenu[] = {
     (void *)AnimalRecordMenu_Dtor, (void *)AnimalRecordMenu_DeletingDtor, (void *)AnimalRecordMenu_Update,
     (void *)ListMenuBase_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -206,66 +206,66 @@ void *data_0217c790[] = {
     (void *)AnimalRecordMenu_InitCommands, (void *)AnimalRecordMenu_DrawTitle, (void *)AnimalRecordMenu_Refresh,
     (void *)ListMenuBase_Vfunc3C,
 };
-char data_0217c7d0[] = "Vache";
-char data_0217c7d8[] = "Brebis";
-char data_0217c7e0[] = "Poule";
-char data_0217c7e8[] = "Cane";
-char data_0217c7f0[] = "Kuh";
-char data_0217c7f4[] = "Schaf";
-char data_0217c7fc[] = "Huhn";
-char data_0217c804[] = "Ente";
-char data_0217c80c[] = "Mucca";
-char data_0217c814[] = "Pecora";
-char data_0217c81c[] = "Pollo";
-char data_0217c824[] = "Anatra";
-char data_0217c82c[] = "Vaca";
-char data_0217c834[] = "Oveja";
-char data_0217c83c[] = "Gallina";
-char data_0217c844[] = "Pato";
-char data_0217c84c[] = "Cow";
-char data_0217c850[] = "Sheep";
-char data_0217c858[] = "Chicken";
-char data_0217c860[] = "Duck";
-char data_0217c868[] = "Liste %s";
-char data_0217c874[] = "%s Liste";
-char data_0217c880[] = "Elenco %s";
-char data_0217c88c[] = "Lista de %s";
-char data_0217c898[] = "%s List";
-char data_0217c8a0[] = "N\xc2" "e";
-char data_0217c8a4[] = "Achet\xc2" "e";
-char data_0217c8ac[] = "Gez\xd0" "chtet";
-char data_0217c8b8[] = "Gekauft";
-char data_0217c8c0[] = "Data di nascita";
-char data_0217c8d0[] = "Data dell'acquisto";
-char data_0217c8e4[] = "Nacido";
-char data_0217c8ec[] = "Compr.";
-char data_0217c8f4[] = "Born";
-char data_0217c8fc[] = "Purchased";
-char data_0217c908[] = "En bonne sant\xc2";
-char data_0217c918[] = "Pitoyable";
-char data_0217c924[] = "Malade";
-char data_0217c92c[] = "Morte (Maladie)";
-char data_0217c93c[] = "Morte (Vieillesse)";
-char data_0217c950[] = "Gesund";
-char data_0217c958[] = "Unzufr.";
-char data_0217c960[] = "Krank";
-char data_0217c968[] = "Tot (Kr.)";
-char data_0217c974[] = "Tot (Alt)";
-char data_0217c980[] = "Buona salute";
-char data_0217c990[] = "Infelice";
-char data_0217c99c[] = "Malato/a";
-char data_0217c9a8[] = "Morte (malattia)";
-char data_0217c9bc[] = "Morte (et\xbc)";
-char data_0217c9c8[] = "Saludable";
-char data_0217c9d4[] = "Triste";
-char data_0217c9dc[] = "Enfermo(a)";
-char data_0217c9e8[] = "Muerto(a) (enfermedad)";
-char data_0217ca00[] = "Muerto(a) (vejez)";
-char data_0217ca14[] = "Healthy";
-char data_0217ca1c[] = "Unhappy";
-char data_0217ca24[] = "Sick";
-char data_0217ca2c[] = "Passed (Illness)";
-char data_0217ca40[] = "Passed (Old Age)";
+char s_Txt_AnimalRecordMenu_Refresh_0[] = "Vache";
+char s_Txt_AnimalRecordMenu_Refresh_1[] = "Brebis";
+char s_Txt_AnimalRecordMenu_Refresh_2[] = "Poule";
+char s_Txt_AnimalRecordMenu_Refresh_3[] = "Cane";
+char s_Txt_AnimalRecordMenu_Refresh_4[] = "Kuh";
+char s_Txt_AnimalRecordMenu_Refresh_5[] = "Schaf";
+char s_Txt_AnimalRecordMenu_Refresh_6[] = "Huhn";
+char s_Txt_AnimalRecordMenu_Refresh_7[] = "Ente";
+char s_Txt_AnimalRecordMenu_Refresh_8[] = "Mucca";
+char s_Txt_AnimalRecordMenu_Refresh_9[] = "Pecora";
+char s_Txt_AnimalRecordMenu_Refresh_10[] = "Pollo";
+char s_Txt_AnimalRecordMenu_Refresh_11[] = "Anatra";
+char s_Txt_AnimalRecordMenu_Refresh_12[] = "Vaca";
+char s_Txt_AnimalRecordMenu_Refresh_13[] = "Oveja";
+char s_Txt_AnimalRecordMenu_Refresh_14[] = "Gallina";
+char s_Txt_AnimalRecordMenu_Refresh_15[] = "Pato";
+char s_Txt_AnimalRecordMenu_Refresh_16[] = "Cow";
+char s_Txt_AnimalRecordMenu_Refresh_17[] = "Sheep";
+char s_Txt_AnimalRecordMenu_Refresh_18[] = "Chicken";
+char s_Txt_AnimalRecordMenu_Refresh_19[] = "Duck";
+char s_Txt_AnimalRecordMenu_DrawTitle_FR[] = "Liste %s";
+char s_Txt_AnimalRecordMenu_DrawTitle_DE[] = "%s Liste";
+char s_Txt_AnimalRecordMenu_DrawTitle_IT[] = "Elenco %s";
+char s_Txt_AnimalRecordMenu_DrawTitle_ES[] = "Lista de %s";
+char s_Txt_AnimalRecordMenu_DrawTitle_EN[] = "%s List";
+char s_Txt_AnimalRecordMenu_Refresh_20[] = "N\xc2" "e";
+char s_Txt_AnimalRecordMenu_Refresh_21[] = "Achet\xc2" "e";
+char s_Txt_AnimalRecordMenu_Refresh_22[] = "Gez\xd0" "chtet";
+char s_Txt_AnimalRecordMenu_Refresh_23[] = "Gekauft";
+char s_Txt_AnimalRecordMenu_Refresh_24[] = "Data di nascita";
+char s_Txt_AnimalRecordMenu_Refresh_25[] = "Data dell'acquisto";
+char s_Txt_AnimalRecordMenu_Refresh_26[] = "Nacido";
+char s_Txt_AnimalRecordMenu_Refresh_27[] = "Compr.";
+char s_Txt_AnimalRecordMenu_Refresh_28[] = "Born";
+char s_Txt_AnimalRecordMenu_Refresh_29[] = "Purchased";
+char s_Txt_AnimalRecordMenu_Refresh_30[] = "En bonne sant\xc2";
+char s_Txt_AnimalRecordMenu_Refresh_31[] = "Pitoyable";
+char s_Txt_AnimalRecordMenu_Refresh_32[] = "Malade";
+char s_Txt_AnimalRecordMenu_Refresh_33[] = "Morte (Maladie)";
+char s_Txt_AnimalRecordMenu_Refresh_34[] = "Morte (Vieillesse)";
+char s_Txt_AnimalRecordMenu_Refresh_35[] = "Gesund";
+char s_Txt_AnimalRecordMenu_Refresh_36[] = "Unzufr.";
+char s_Txt_AnimalRecordMenu_Refresh_37[] = "Krank";
+char s_Txt_AnimalRecordMenu_Refresh_38[] = "Tot (Kr.)";
+char s_Txt_AnimalRecordMenu_Refresh_39[] = "Tot (Alt)";
+char s_Txt_AnimalRecordMenu_Refresh_40[] = "Buona salute";
+char s_Txt_AnimalRecordMenu_Refresh_41[] = "Infelice";
+char s_Txt_AnimalRecordMenu_Refresh_42[] = "Malato/a";
+char s_Txt_AnimalRecordMenu_Refresh_43[] = "Morte (malattia)";
+char s_Txt_AnimalRecordMenu_Refresh_44[] = "Morte (et\xbc)";
+char s_Txt_AnimalRecordMenu_Refresh_45[] = "Saludable";
+char s_Txt_AnimalRecordMenu_Refresh_46[] = "Triste";
+char s_Txt_AnimalRecordMenu_Refresh_47[] = "Enfermo(a)";
+char s_Txt_AnimalRecordMenu_Refresh_48[] = "Muerto(a) (enfermedad)";
+char s_Txt_AnimalRecordMenu_Refresh_49[] = "Muerto(a) (vejez)";
+char s_Txt_AnimalRecordMenu_Refresh_50[] = "Healthy";
+char s_Txt_AnimalRecordMenu_Refresh_51[] = "Unhappy";
+char s_Txt_AnimalRecordMenu_Refresh_52[] = "Sick";
+char s_Txt_AnimalRecordMenu_Refresh_53[] = "Passed (Illness)";
+char s_Txt_AnimalRecordMenu_Refresh_54[] = "Passed (Old Age)";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

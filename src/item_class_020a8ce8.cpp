@@ -4,16 +4,16 @@
 
 extern "C" {
 
-extern const int data_0218a0b0;
-extern const int data_0218a0b4;
-extern const int data_0218a0b8;
-extern const int data_0218a0bc;
-extern const int data_0218a0c0;
-extern const int data_0218a0c4;
-extern const int data_0218a0c8;
-extern const int data_0218a0cc;
-extern const int data_0218a0d0;
-extern const int data_0218a0d4;
+extern const int s_FoodIds_0_Min;
+extern const int s_FoodIds_0_Max;
+extern const int s_FoodIds_1_Min;
+extern const int s_FoodIds_1_Max;
+extern const int s_FoodIds_2_Min;
+extern const int s_FoodIds_2_Max;
+extern const int s_FoodIds_3_Min;
+extern const int s_FoodIds_3_Max;
+extern const int s_FoodIds_4_Min;
+extern const int s_FoodIds_4_Max;
 extern const ItemData s_ItemTable[];
 int Item_GetKind(const Item *item);
 BOOL InRangeInclusive(const int &v, const int &lo, const int &hi);
@@ -21,11 +21,11 @@ BOOL InRangeInclusive(const int &v, const int &lo, const int &hi);
 /* Item id in one of the ranges 81..194, 227..241, 247..273, 319..321, 328..385. */
 // 0x020a8ce8
 BOOL Item_IsFood(const Item *item) {
-    return InRangeInclusive(item->id, data_0218a0b0, data_0218a0b4) ||
-           InRangeInclusive(item->id, data_0218a0b8, data_0218a0bc) ||
-           InRangeInclusive(item->id, data_0218a0c0, data_0218a0c4) ||
-           InRangeInclusive(item->id, data_0218a0c8, data_0218a0cc) ||
-           InRangeInclusive(item->id, data_0218a0d0, data_0218a0d4);
+    return InRangeInclusive(item->id, s_FoodIds_0_Min, s_FoodIds_0_Max) ||
+           InRangeInclusive(item->id, s_FoodIds_1_Min, s_FoodIds_1_Max) ||
+           InRangeInclusive(item->id, s_FoodIds_2_Min, s_FoodIds_2_Max) ||
+           InRangeInclusive(item->id, s_FoodIds_3_Min, s_FoodIds_3_Max) ||
+           InRangeInclusive(item->id, s_FoodIds_4_Min, s_FoodIds_4_Max);
 }
 
 /* lo <= v <= hi */
@@ -266,34 +266,34 @@ void ConsMsg_DeletingDtor(void);
 u32 data_0218a0a0[] = {
     0xffff0000, 0x00000000, 0x00000063, 0x00000000,
 };
-u32 data_0218a0b0[] = {
+u32 s_FoodIds_0_Min[] = {
     0x00000051,
 };
-u32 data_0218a0b4[] = {
+u32 s_FoodIds_0_Max[] = {
     0x000000c2,
 };
-u32 data_0218a0b8[] = {
+u32 s_FoodIds_1_Min[] = {
     0x000000e3,
 };
-u32 data_0218a0bc[] = {
+u32 s_FoodIds_1_Max[] = {
     0x000000f1,
 };
-u32 data_0218a0c0[] = {
+u32 s_FoodIds_2_Min[] = {
     0x000000f7,
 };
-u32 data_0218a0c4[] = {
+u32 s_FoodIds_2_Max[] = {
     0x00000111,
 };
-u32 data_0218a0c8[] = {
+u32 s_FoodIds_3_Min[] = {
     0x0000013f,
 };
-u32 data_0218a0cc[] = {
+u32 s_FoodIds_3_Max[] = {
     0x00000141,
 };
-u32 data_0218a0d0[] = {
+u32 s_FoodIds_4_Min[] = {
     0x00000148,
 };
-void *data_0218a0d4[] = {
+void *s_FoodIds_4_Max[] = {
     (void *)0x181, NULL, NULL,
     (void *)HeapArrayChar_Dtor, (void *)HeapArrayChar_DeletingDtor, (void *)HeapArrayChar_Begin,
     (void *)HeapArrayChar_BeginConst, (void *)HeapArrayChar_End, (void *)HeapArrayChar_EndConst,

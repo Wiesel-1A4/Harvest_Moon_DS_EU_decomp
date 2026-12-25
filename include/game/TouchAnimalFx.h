@@ -31,7 +31,7 @@ struct FxOamSprite {
 
 /*
  * Animated sprites (ctor TouchFx_SpritesInit; Init TouchFx_SpritesReset, Update/Draw TouchFx_SpritesUpdate):
- * 18 cell-animated sprites at the positions of the u16 {x, y} table data_02152928 that
+ * 18 cell-animated sprites at the positions of the u16 {x, y} table s_TouchFx_SpritesReset_0 that
  * appear one by one (every second frame) and replay animation 3 after a random delay.
  */
 struct TouchFx02098588 {

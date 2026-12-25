@@ -6,8 +6,8 @@
 
 extern "C" {
 
-extern char data_0217eb84[];
-extern int data_021bf924;
+extern char vtbl_ItemRecordMenu[];
+extern int g_ItemRecordMenu_Construct_0;
 extern char g_SpriteMgr[];
 void UiButtonSprite_ConstructAt2(ButtonSpriteView *self, int id, int a, int b, int x, int y);
 void SpriteMgr_Add(void *oam, int a, int b, void *sprite, int c);
@@ -15,13 +15,13 @@ void SpriteMgr_Add(void *oam, int a, int b, void *sprite, int c);
 // 0x02041c9c
 ItemRecordMenu *ItemRecordMenu_Construct(ItemRecordMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 8, TRUE);
-    self->vtable = data_0217eb84;
+    self->vtable = vtbl_ItemRecordMenu;
     ConsObj_Construct(&self->cells);
     UiButtonSprite_ConstructAt2(&self->marks[0], 5, 0, 0, 0x80, 0xf);
     UiButtonSprite_ConstructAt2(&self->marks[1], 5, 0, 0, 0xa0, 0xf);
     UiButtonSprite_ConstructAt2(&self->marks[2], 5, 0, 0, 0xc0, 0xf);
     UiButtonSprite_ConstructAt2(&self->marks[3], 5, 0, 0, 0xe0, 0xf);
-    self->item = data_021bf924;
+    self->item = g_ItemRecordMenu_Construct_0;
     return self;
 }
 
@@ -67,18 +67,18 @@ void ItemRecordMenu_Refresh(void);
 void ListMenuBase_Vfunc3C(void);
 void ConsObj_Dtor(void);
 void ConsObj_DeletingDtor(void);
-extern char data_0217ebe8[];
-extern char data_0217ebec[];
-extern char data_0217ebf0[];
+extern char s_Txt_ItemRecordMenu_Draw_0[];
+extern char s_Txt_ItemRecordMenu_Draw_1[];
+extern char s_Txt_ItemRecordMenu_Draw_2[];
 #pragma explicit_zero_data on
 u32 data_0217eb60[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *data_0217eb70[] = {
-    (void *)data_0217ebe8, (void *)data_0217ebec, (void *)data_0217ebf0,
+void *s_ItemRecordMenu_DrawRows_0[] = {
+    (void *)s_Txt_ItemRecordMenu_Draw_0, (void *)s_Txt_ItemRecordMenu_Draw_1, (void *)s_Txt_ItemRecordMenu_Draw_2,
     NULL, NULL,
 };
-void *data_0217eb84[] = {
+void *vtbl_ItemRecordMenu[] = {
     (void *)ItemRecordMenu_Dtor, (void *)ItemRecordMenu_DeletingDtor, (void *)TextListMenu_Update,
     (void *)ItemRecordMenu_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,

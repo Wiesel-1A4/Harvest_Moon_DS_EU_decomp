@@ -11,9 +11,9 @@
 
 extern "C" {
 
-extern const int data_0218c6ac;  /* last human NPC entity */
-extern const int data_0218c6c8;  /* first human NPC entity */
-extern const char *data_0218c6cc[];  /* screen file per language */
+extern const int s_ClockHud_UpdateFriendPanel_0;  /* last human NPC entity */
+extern const int s_ClockHud_UpdateFriendPanel_1;  /* first human NPC entity */
+extern const char *s_ClockHud_Init_0[];  /* screen file per language */
 extern GameData *g_GameData;
 BOOL InRange_IntE(const int &v, const int &lo, const int &hi);
 int Stamina_GetMax(void);
@@ -150,7 +150,7 @@ void ClockHud_UpdateFriendPanel(void) {
     u32 id = g_ClockHud.unk8;  /* u32: InRange_IntE gets a converted temporary */
     int heart = -1;
     int friendship = -1;
-    if (InRange_IntE(id, data_0218c6c8, data_0218c6ac)) {
+    if (InRange_IntE(id, s_ClockHud_UpdateFriendPanel_1, s_ClockHud_UpdateFriendPanel_0)) {
         NpcRef ref(id);
         if (IsBachelorette(id)) {
             heart = ref.GetAffection();
@@ -309,7 +309,7 @@ void ClockHud_Show(void) {
 // 0x021223c4
 void ClockHud_Init(int a) {
     MI_DmaFill32(3, (void *)0x06003000, 0, 0x1000);
-    const char *path = data_0218c6cc[g_GameData->language - 1];
+    const char *path = s_ClockHud_Init_0[g_GameData->language - 1];
     FileObj file;
     file.Open(path);
     u32 offset;

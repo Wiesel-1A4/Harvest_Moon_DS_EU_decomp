@@ -5,7 +5,7 @@
 extern "C" {
 
 extern CookSession g_CookSession;
-extern Item data_021bf938[];
+extern Item g_Cooking_SetIngredientList_0[];
 void *ListMenuBase_DtorBody(void *self);
 void _ZdlPv(void *p);
 
@@ -14,7 +14,7 @@ void _ZdlPv(void *p);
 void Cooking_SetIngredientList(const Item *items, int n) {
     int i;
     for (i = 0; i < n; i++) {
-        data_021bf938[i] = items[i];
+        g_Cooking_SetIngredientList_0[i] = items[i];
     }
     g_CookSession.count = n;
 }
@@ -24,7 +24,7 @@ void Cooking_SetIngredientList(const Item *items, int n) {
 int Cooking_GetIngredientList(Item *out) {
     int i;
     for (i = 0; i < g_CookSession.count; i++) {
-        out[i] = data_021bf938[i];
+        out[i] = g_Cooking_SetIngredientList_0[i];
     }
     return g_CookSession.count;
 }

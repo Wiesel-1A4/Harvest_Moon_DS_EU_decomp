@@ -8,16 +8,16 @@
 
 extern "C" {
 
-extern const FishSizeRange data_02155ac4[];
-extern const s8 data_02155b78[];
-extern const s8 data_02155d0d[];
-extern const s8 data_02155ea2[];
-extern const s8 data_02156037[];
-extern void *const data_021580e4[];
-extern FishRates *data_0218b4f4[];
+extern const FishSizeRange s_FishSizes[];
+extern const s8 s_FishBySeason_Spring[];
+extern const s8 s_FishBySeason_Winter[];
+extern const s8 s_FishBySeason_Summer[];
+extern const s8 s_FishBySeason_Autumn[];
+extern void *const s_HeadSignCells[];
+extern FishRates *s_FishRatesByWater[];
 extern u16 *s_FishBiteTimers[];
 extern GameData *g_GameData;
-extern u8 data_022ba268;
+extern u8 g_Fishing_UpdateCast_0;
 extern char g_SpriteMgr[];
 void _ZN18ScopedRucksackViewD1Ev(RucksackViewObj *self);
 u32 ItemView54_Find(RucksackViewObj *view, const Item *item, u32 start);
@@ -48,16 +48,16 @@ u8 Fishing_PickFish(Fishing *self) {
     u8 i;
     switch (GameClockObj()->GetSeason()) {
     case 0:
-        tbl = data_02155b78;
+        tbl = s_FishBySeason_Spring;
         break;
     case 1:
-        tbl = data_02155ea2;
+        tbl = s_FishBySeason_Summer;
         break;
     case 2:
-        tbl = data_02156037;
+        tbl = s_FishBySeason_Autumn;
         break;
     case 3:
-        tbl = data_02155d0d;
+        tbl = s_FishBySeason_Winter;
         break;
     }
     const s8 *row = tbl + self->area;
@@ -91,7 +91,7 @@ u16 Fishing_RollSize(Fishing *self) {
     if (self->fish == 0x3b) {
         return 0;
     }
-    return Rand_Range(data_02155ac4[self->fish].min, data_02155ac4[self->fish].max);
+    return Rand_Range(s_FishSizes[self->fish].min, s_FishSizes[self->fish].max);
 }
 
 // 0x020e93f0
@@ -163,13 +163,13 @@ int Fishing_GetSize(Fishing *self) {
 // 0x020e9544
 void FishingLine_Init(FishingLine *self) {
     ItemIcon_LoadPalette(1, 0, 5, 1);
-    SpriteAnim_InitFromData(data_021580e4[10], &self->bobber.anim);
+    SpriteAnim_InitFromData(s_HeadSignCells[10], &self->bobber.anim);
     self->bobber.x = 0;
     self->bobber.y = 0;
     self->bobber.height = 0;
     self->bobber.visFlags &= ~1;
     SpriteAnim_Play(&self->bobber.anim, 2, self->bobberAnim);
-    SpriteAnim_InitFromData(data_021580e4[4], &self->splash.anim);
+    SpriteAnim_InitFromData(s_HeadSignCells[4], &self->splash.anim);
     self->splash.x = 0;
     self->splash.y = 0;
     self->splash.height = 0;
@@ -198,7 +198,7 @@ void FishingLine_Draw(FishingLine *self) {
 
 // 0x020e96b0
 void FishingLine_Cast(FishingLine *self, int power, s32 x, s32 y) {
-    SpriteAnim_InitFromData(data_021580e4[10], &self->bobber.anim);
+    SpriteAnim_InitFromData(s_HeadSignCells[10], &self->bobber.anim);
     SpriteAnim_Play(&self->bobber.anim, 2, self->bobberAnim);
     self->power = power;
     switch (g_GameData->entityPos[0].dir) {
@@ -224,7 +224,7 @@ void FishingLine_Cast(FishingLine *self, int power, s32 x, s32 y) {
     self->bobber.y = y;
     self->bobber.height = 0xc00;
     self->bobber.visFlags &= ~1;
-    data_022ba268 = 0;
+    g_Fishing_UpdateCast_0 = 0;
 }
 
 // 0x020e97b0
@@ -392,16 +392,16 @@ BOOL FishSpot_Roll(FishSpot *self, int chance, u16 *item) {
 }
 
 static inline FishRates *FishSpot_Rates(FishSpot *self) {
-    return data_0218b4f4[self->area % 10];
+    return s_FishRatesByWater[self->area % 10];
 }
 
 static inline FishRates *FishSpot_Rates2(int area) {
-    return data_0218b4f4[area % 10];
+    return s_FishRatesByWater[area % 10];
 }
 
 static inline FishRates *FishSpot_Rates3(u8 area) {
     int i = area % 10;
-    return data_0218b4f4[i];
+    return s_FishRatesByWater[i];
 }
 
 // 0x020e9c0c
@@ -409,7 +409,7 @@ int FishSpot_RollResult(FishSpot *self) {
     u8 r = Rand_UpTo(99);
     int idx = self->area;
     idx %= 10;
-    FishRates *rates = data_0218b4f4[idx];
+    FishRates *rates = s_FishRatesByWater[idx];
     if (r <= rates->none) {
         return 0;
     }
@@ -440,16 +440,16 @@ u8 FishSpot_PickFish(FishSpot *self) {
     u8 i;
     switch (GameClockObj()->GetSeason()) {
     case 0:
-        tbl = data_02155b78;
+        tbl = s_FishBySeason_Spring;
         break;
     case 1:
-        tbl = data_02155ea2;
+        tbl = s_FishBySeason_Summer;
         break;
     case 2:
-        tbl = data_02156037;
+        tbl = s_FishBySeason_Autumn;
         break;
     case 3:
-        tbl = data_02155d0d;
+        tbl = s_FishBySeason_Winter;
         break;
     }
     const s8 *row = tbl + self->area;
@@ -483,7 +483,7 @@ u16 FishSpot_RollSize(FishSpot *self) {
     if (self->fish == 0x3b) {
         return 0;
     }
-    return Rand_Range(data_02155ac4[self->fish].min, data_02155ac4[self->fish].max);
+    return Rand_Range(s_FishSizes[self->fish].min, s_FishSizes[self->fish].max);
 }
 
 static inline u32 FishHour() {
@@ -520,7 +520,7 @@ namespace dp_def {
 struct DpBytes405 { u8 b[405]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
-extern const u16 data_02155ac4[] = {
+extern const u16 s_FishSizes[] = {
     0x0014,
 };
 extern const u16 data_02155ac6[] = {
@@ -533,7 +533,7 @@ extern const u16 data_02155ac6[] = {
     0x0032, 0x0014, 0x0028, 0x0096, 0x00fa, 0x0096, 0x00fa, 0x0014, 0x001e, 0x0014, 0x001e, 0x0014,
     0x001e, 0x0028, 0x0050, 0x000a, 0x000f,
 };
-extern const DpBytes405 data_02155b78 = {{
+extern const DpBytes405 s_FishBySeason_Spring = {{
     0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00,
     0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -561,7 +561,7 @@ extern const DpBytes405 data_02155b78 = {{
     0x00, 0x00, 0x00, 0x00, 0x00, 0xfb, 0xfb, 0xfb, 0x00, 0x00, 0x00, 0x00, 0xff, 0x00, 0x00, 0xff,
     0xff, 0x00, 0x00, 0x00, 0x00,
 }};
-extern const DpBytes405 data_02155d0d = {{
+extern const DpBytes405 s_FishBySeason_Winter = {{
     0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0xfd,
     0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -589,7 +589,7 @@ extern const DpBytes405 data_02155d0d = {{
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x01,
     0x01, 0x00, 0x00, 0x00, 0x00,
 }};
-extern const DpBytes405 data_02155ea2 = {{
+extern const DpBytes405 s_FishBySeason_Summer = {{
     0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x03,
     0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -617,7 +617,7 @@ extern const DpBytes405 data_02155ea2 = {{
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00,
 }};
-extern const DpBytes405 data_02156037 = {{
+extern const DpBytes405 s_FishBySeason_Autumn = {{
     0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x03,
     0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

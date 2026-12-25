@@ -2,14 +2,14 @@
 
 extern "C" {
 
-extern char data_02181a30[];
+extern char vtbl_ValleyNews[];
 void ValleyNews_PickNews(ValleyNewsChannel *self);
 void ValleyNews_ShowText(ValleyNewsChannel *self, int index);
 
 // 0x0204f090
 ValleyNewsChannel *ValleyNews_Construct(ValleyNewsChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x39, 6, 0);
-    self->vtable = data_02181a30;
+    self->vtable = vtbl_ValleyNews;
     ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     ConsMsg_Init(&self->text1E78);
@@ -111,42 +111,42 @@ void ConsMsg_Dtor(void);
 void ConsMsg_DeletingDtor(void);
 void ConsObj_Dtor(void);
 void ConsObj_DeletingDtor(void);
-extern char data_02181a8c[];
-extern char data_02181a94[];
-extern char data_02181a9c[];
-extern char data_02181aa4[];
-extern char data_02181aac[];
-extern char data_02181ab8[];
-extern char data_02181abc[];
-extern char data_02181ac4[];
-extern char data_02181acc[];
-extern char data_02181ad8[];
-extern char data_02181ae0[];
-extern char data_02181ae8[];
-extern char data_02181af4[];
-extern char data_02181afc[];
-extern char data_02181b04[];
-extern char data_02181b0c[];
-extern char data_02181b18[];
-extern char data_02181b20[];
-extern char data_02181b28[];
+extern char s_Txt_ValleyNews_PostVBlank_0[];
+extern char s_Txt_ValleyNews_PostVBlank_1[];
+extern char s_Txt_ValleyNews_PostVBlank_2[];
+extern char s_Txt_ValleyNews_PostVBlank_3[];
+extern char s_Txt_ValleyNews_PostVBlank_4[];
+extern char s_Txt_ValleyNews_PostVBlank_5[];
+extern char s_Txt_ValleyNews_PostVBlank_6[];
+extern char s_Txt_ValleyNews_PostVBlank_7[];
+extern char s_Txt_ValleyNews_PostVBlank_8[];
+extern char s_Txt_ValleyNews_PostVBlank_9[];
+extern char s_Txt_ValleyNews_PostVBlank_10[];
+extern char s_Txt_ValleyNews_PostVBlank_11[];
+extern char s_Txt_ValleyNews_PostVBlank_12[];
+extern char s_Txt_ValleyNews_PostVBlank_13[];
+extern char s_Txt_ValleyNews_PostVBlank_14[];
+extern char s_Txt_ValleyNews_PostVBlank_15[];
+extern char s_Txt_ValleyNews_PostVBlank_16[];
+extern char s_Txt_ValleyNews_PostVBlank_17[];
+extern char s_Txt_ValleyNews_PostVBlank_18[];
 #pragma explicit_zero_data on
 u32 data_021819b0[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *data_021819c0[] = {
-    (void *)data_02181a8c, (void *)data_02181a94, (void *)data_02181a9c,
-    (void *)data_02181aa4, (void *)data_02181aac, (void *)data_02181ab8,
-    (void *)data_02181abc, (void *)data_02181ac4, (void *)data_02181acc,
-    (void *)data_02181ad8, (void *)data_02181ae0, (void *)data_02181aa4,
-    (void *)data_02181ae8, (void *)data_02181af4, (void *)data_02181afc,
-    (void *)data_02181b04, (void *)data_02181b0c, (void *)data_02181b18,
-    (void *)data_02181b20, (void *)data_02181b28, NULL,
+void *s_TextSlot_SetDate_2[] = {
+    (void *)s_Txt_ValleyNews_PostVBlank_0, (void *)s_Txt_ValleyNews_PostVBlank_1, (void *)s_Txt_ValleyNews_PostVBlank_2,
+    (void *)s_Txt_ValleyNews_PostVBlank_3, (void *)s_Txt_ValleyNews_PostVBlank_4, (void *)s_Txt_ValleyNews_PostVBlank_5,
+    (void *)s_Txt_ValleyNews_PostVBlank_6, (void *)s_Txt_ValleyNews_PostVBlank_7, (void *)s_Txt_ValleyNews_PostVBlank_8,
+    (void *)s_Txt_ValleyNews_PostVBlank_9, (void *)s_Txt_ValleyNews_PostVBlank_10, (void *)s_Txt_ValleyNews_PostVBlank_3,
+    (void *)s_Txt_ValleyNews_PostVBlank_11, (void *)s_Txt_ValleyNews_PostVBlank_12, (void *)s_Txt_ValleyNews_PostVBlank_13,
+    (void *)s_Txt_ValleyNews_PostVBlank_14, (void *)s_Txt_ValleyNews_PostVBlank_15, (void *)s_Txt_ValleyNews_PostVBlank_16,
+    (void *)s_Txt_ValleyNews_PostVBlank_17, (void *)s_Txt_ValleyNews_PostVBlank_18, NULL,
     NULL, (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev,
     NULL, NULL, NULL,
     NULL,
 };
-void *data_02181a30[] = {
+void *vtbl_ValleyNews[] = {
     (void *)ValleyNews_Dtor, (void *)ValleyNews_DeletingDtor, (void *)ValleyNews_Update,
     (void *)ValleyNews_Draw, (void *)State_DefaultDrawMain, (void *)ValleyNews_Load,
     (void *)ValleyNews_PostVBlank, (void *)StationProgram_OnNewDay, (void *)State_DefaultVfunc20,
@@ -156,25 +156,25 @@ void *data_02181a30[] = {
     (void *)ConsMsg_DeletingDtor, NULL, NULL,
     (void *)ConsObj_Dtor, (void *)ConsObj_DeletingDtor,
 };
-char data_02181a8c[] = "Spring";
-char data_02181a94[] = "Summer";
-char data_02181a9c[] = "Autumn";
-char data_02181aa4[] = "Winter";
-char data_02181aac[] = "Printemps";
-char data_02181ab8[] = "Et\xc2";
-char data_02181abc[] = "Automne";
-char data_02181ac4[] = "Hiver";
-char data_02181acc[] = "Fr\xd0hling";
-char data_02181ad8[] = "Sommer";
-char data_02181ae0[] = "Herbst";
-char data_02181ae8[] = "Primavera";
-char data_02181af4[] = "Estate";
-char data_02181afc[] = "Autunno";
-char data_02181b04[] = "Inverno";
-char data_02181b0c[] = "primavera";
-char data_02181b18[] = "verano";
-char data_02181b20[] = "oto\xc8o";
-char data_02181b28[] = "invierno";
+char s_Txt_ValleyNews_PostVBlank_0[] = "Spring";
+char s_Txt_ValleyNews_PostVBlank_1[] = "Summer";
+char s_Txt_ValleyNews_PostVBlank_2[] = "Autumn";
+char s_Txt_ValleyNews_PostVBlank_3[] = "Winter";
+char s_Txt_ValleyNews_PostVBlank_4[] = "Printemps";
+char s_Txt_ValleyNews_PostVBlank_5[] = "Et\xc2";
+char s_Txt_ValleyNews_PostVBlank_6[] = "Automne";
+char s_Txt_ValleyNews_PostVBlank_7[] = "Hiver";
+char s_Txt_ValleyNews_PostVBlank_8[] = "Fr\xd0hling";
+char s_Txt_ValleyNews_PostVBlank_9[] = "Sommer";
+char s_Txt_ValleyNews_PostVBlank_10[] = "Herbst";
+char s_Txt_ValleyNews_PostVBlank_11[] = "Primavera";
+char s_Txt_ValleyNews_PostVBlank_12[] = "Estate";
+char s_Txt_ValleyNews_PostVBlank_13[] = "Autunno";
+char s_Txt_ValleyNews_PostVBlank_14[] = "Inverno";
+char s_Txt_ValleyNews_PostVBlank_15[] = "primavera";
+char s_Txt_ValleyNews_PostVBlank_16[] = "verano";
+char s_Txt_ValleyNews_PostVBlank_17[] = "oto\xc8o";
+char s_Txt_ValleyNews_PostVBlank_18[] = "invierno";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

@@ -4,7 +4,7 @@
 #include "game/GameData.h"
 #include "game/GameClock.h"
 
-/* Per-season weather draw (data_02154638, 4 x 16 bytes). */
+/* Per-season weather draw (s_Weather_Draw_0, 4 x 16 bytes). */
 struct WeatherRule {
     u8 fairChance;   /* 0x0: r < fairChance + bonus (after the storm test) -> fair */
     u8 stormChance;  /* 0x1: r < stormChance -> storm */
@@ -57,7 +57,7 @@ static inline bool WIsNoDate(DateObj &d) {
 
 extern "C" {
 
-extern WeatherRule data_02154638[4];
+extern WeatherRule s_Weather_Draw_0[4];
 extern char vtbl_DayStamp[];
 extern char vtbl_Date[];
 extern char vtbl_ClockVar[];
@@ -75,7 +75,7 @@ int Rand_UpTo(int n);
 /* Draws a weather for the season; bonus (Weather_GetFairBonus) widens the fair-weather range. */
 // 0x020bc40c
 int Weather_Draw(int season, int bonus) {
-    WeatherRule *rule = &data_02154638[season];
+    WeatherRule *rule = &s_Weather_Draw_0[season];
     int storm = rule->stormChance;
     int fair = rule->fairChance + bonus;
     int r = Rand_UpTo(0xff);
@@ -182,7 +182,7 @@ void Weather_AdvanceDay(void) {
 
 /* Per-season weather draw; defined in a namespace view (the code uses a non-const declaration). */
 namespace weather_def {
-extern "C" const WeatherRule data_02154638[4] = {
+extern "C" const WeatherRule s_Weather_Draw_0[4] = {
     {0xb4, 0x00, 0, 1, 3},
     {0xe6, 0x0d, 0, 1, 3},
     {0xce, 0x00, 0, 1, 3},

@@ -25,9 +25,9 @@ u32 Shipment_GetCount(int i);
 
 extern "C" {
 
-extern const int data_0214b4f8[];           /* button state per recipe category */
-extern const char *data_0217ce88[5];  /* recipe count formats per language - 1 */
-extern const char *data_0217ce9c[5];  /* the same for German */
+extern const int s_FarmAssetsMenu_LayoutRecipes_0[];           /* button state per recipe category */
+extern const char *s_FarmAssetsMenu_LayoutRecipes_DE[5];  /* recipe count formats per language - 1 */
+extern const char *s_FarmAssetsMenu_LayoutRecipes_1_DE[5];  /* the same for German */
 extern GameData *g_GameData;
 int Sprite_GetEndTile(void *self);
 void TextWindow_AddItem(TextWindow *win, void *obj);
@@ -54,14 +54,14 @@ void FarmAssetsMenu_LayoutRecipes(FarmAssetsMenu *self, int x, int y, int msg) {
             break;
         }
     }
-    self->ids[self->btnCount] = n ? data_0214b4f8[i] : 0;
+    self->ids[self->btnCount] = n ? s_FarmAssetsMenu_LayoutRecipes_0[i] : 0;
     FarmAssetsMenu_AddButton(self, x * 8 + 0x28, y * 8 + 8, &self->buttons[self->btnCount++], 0x2b);
     u16 chr = self->baseChr + 0x23c;
     int lang = g_GameData->language;
     if (lang == 3) {
-        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 6, y, data_0217ce9c[lang - 1], n);
+        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 6, y, s_FarmAssetsMenu_LayoutRecipes_1_DE[lang - 1], n);
     } else {
-        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 6, y, data_0217ce88[lang - 1], n);
+        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 6, y, s_FarmAssetsMenu_LayoutRecipes_DE[lang - 1], n);
     }
 }
 
@@ -80,17 +80,17 @@ void FarmAssetsMenu_LayoutStock(FarmAssetsMenu *self, int x, int y, int msg) {
     {
         u16 chr = self->baseChr + 0x268;
         int lang = g_GameData->language;
-        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 3, y, data_0217ce9c[lang - 1], Building_GetStock(0));
+        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 3, y, s_FarmAssetsMenu_LayoutRecipes_1_DE[lang - 1], Building_GetStock(0));
     }
     {
         u16 chr = self->baseChr + 0x294;
         int lang = *(volatile u8 *)&g_GameData->language;
-        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 3, y + 3, data_0217ce9c[lang - 1], Building_GetStock(1));
+        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 3, y + 3, s_FarmAssetsMenu_LayoutRecipes_1_DE[lang - 1], Building_GetStock(1));
     }
     {
         u16 chr = self->baseChr + 0x2c0;
         int lang = g_GameData->language;
-        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 3, y + 6, data_0217ce9c[lang - 1], Building_GetStock(2));
+        TextRenderer_PrintAt(&self->text, chr, &self->window, x + 3, y + 6, s_FarmAssetsMenu_LayoutRecipes_1_DE[lang - 1], Building_GetStock(2));
     }
 }
 
@@ -121,7 +121,7 @@ void FarmAssetsMenu_LayoutBuildings(FarmAssetsMenu *self, int x, int y, int msg)
     self->ids[self->btnCount] = n ? 0x1b : 0;
     FarmAssetsMenu_AddButton(self, x * 8 + 0x28, y * 8 + 8, &self->buttons[self->btnCount++], 1);
     TextRenderer_PrintAt(&self->text, self->baseChr + 0x2ec, &self->window, x + 6, y,
-                  data_0217ce88[g_GameData->language - 1], n);
+                  s_FarmAssetsMenu_LayoutRecipes_DE[g_GameData->language - 1], n);
 }
 
 // 0x0203b678
@@ -147,7 +147,7 @@ void FarmAssetsMenu_LayoutShipments(FarmAssetsMenu *self, int x, int y, int msg)
     self->unk2FB8 = n;
     self->ids[self->unk2FAC] = n ? 0x1c : 0;
     TextRenderer_PrintAt(&self->text, self->baseChr + 0x318, &self->window, x + 6, y,
-                  data_0217ce88[g_GameData->language - 1], n);
+                  s_FarmAssetsMenu_LayoutRecipes_DE[g_GameData->language - 1], n);
 }
 
 // 0x0203b7bc
@@ -173,7 +173,7 @@ void FarmAssetsMenu_LayoutFish(FarmAssetsMenu *self, int x, int y, int msg) {
     self->unk2FBC = n;
     self->ids[self->unk2FB0] = n ? 0x1f : 0;
     TextRenderer_PrintAt(&self->text, self->baseChr + 0x344, &self->window, x + 6, y,
-                  data_0217ce88[g_GameData->language - 1], n);
+                  s_FarmAssetsMenu_LayoutRecipes_DE[g_GameData->language - 1], n);
 }
 
 // 0x0203b8f8
@@ -191,7 +191,7 @@ void FarmAssetsMenu_LayoutGroupTotal(FarmAssetsMenu *self, int x, int y, int msg
     self->ids[self->btnCount] = total ? 0x23 : 0;
     FarmAssetsMenu_AddButton(self, (x - 3) * 8 + 0x28, y * 8 + 8, &self->buttons[self->btnCount++], 2);
     TextRenderer_PrintAt(&self->text, self->baseChr + 0x370, &self->window, x + 3, y,
-                  data_0217ce9c[g_GameData->language - 1], total);
+                  s_FarmAssetsMenu_LayoutRecipes_1_DE[g_GameData->language - 1], total);
 }
 
 // 0x0203ba0c
@@ -221,7 +221,7 @@ void FarmAssetsMenu_LayoutStatFlags(FarmAssetsMenu *self, int x, int y, int msg)
         self->ids[self->unk2FB4] = 0;
     }
     TextRenderer_PrintAt(&self->text, self->baseChr + 0x39c, &self->window, x + 6, y,
-                  data_0217ce88[g_GameData->language - 1], n);
+                  s_FarmAssetsMenu_LayoutRecipes_DE[g_GameData->language - 1], n);
 }
 
 // 0x0203bb98

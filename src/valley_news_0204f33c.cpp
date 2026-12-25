@@ -14,21 +14,21 @@ struct DateText16 {
 
 extern "C" {
 
-extern const DateText13 data_0214d260;
-extern const DateText16 data_0214d26d;
-extern const char *data_021819c0[5][4];  /* season names per language */
+extern const DateText13 s_TextSlot_SetDate_0;
+extern const DateText16 s_TextSlot_SetDate_1;
+extern const char *s_TextSlot_SetDate_2[5][4];  /* season names per language */
 extern GameData *g_GameData;
 void TextSlot_Set(int a0, const char *text);
 
-#define VN_SEASON(season, i) (data_021819c0[g_GameData->language - 1][season][i])
+#define VN_SEASON(season, i) (s_TextSlot_SetDate_2[g_GameData->language - 1][season][i])
 
 /* Text slot `slot` = the date (day `day`, season `season`) in the current language. */
 // 0x0204f33c
 void TextSlot_SetDate(int slot, int season, int day) {
     // VAR
     
-    DateText13 a = data_0214d260;
-    DateText16 b = data_0214d26d;
+    DateText13 a = s_TextSlot_SetDate_0;
+    DateText16 b = s_TextSlot_SetDate_1;
     if (g_GameData->language == 3) {
         int tens = day / 10;
         int ones = day % 10;
@@ -82,7 +82,7 @@ void TextSlot_SetDate(int slot, int season, int day) {
         }
     } else {
         int n = 0;
-        if (data_021819c0[0][season + (g_GameData->language * 4 - 4)][0] != 0) {
+        if (s_TextSlot_SetDate_2[0][season + (g_GameData->language * 4 - 4)][0] != 0) {
             do {
                 a.c[n] = VN_SEASON(season, n);
                 n++;

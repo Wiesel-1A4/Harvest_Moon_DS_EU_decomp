@@ -6,7 +6,7 @@
 
 extern "C" {
 
-extern const char data_0218c8f8[];  /* "/chara/boy.bin" */
+extern const char s_CharaGfx_Init_0[];  /* "/chara/boy.bin" */
 extern CharaGfx g_CharaGfx;
 extern CharaGfxSlot g_CharaGfxLoaded[3];
 extern CharaGfxSlot g_CharaGfxStreamed[5];
@@ -15,7 +15,7 @@ void MIi_CpuClear32(u32 value, void *dest, u32 size);
 
 // 0x021276fc
 void CharaGfx_Init(void) {
-    g_CharaGfx.file = FileObj_PathToId(data_0218c8f8);
+    g_CharaGfx.file = FileObj_PathToId(s_CharaGfx_Init_0);
     MIi_CpuClear32(0, g_CharaGfxLoaded, sizeof(g_CharaGfxLoaded));
     MIi_CpuClear32(0, g_CharaGfxStreamed, sizeof(g_CharaGfxStreamed));
     g_CharaGfx.slot14.id = 0;
@@ -36,76 +36,76 @@ void CharaGfx_Init(void) {
  */
 namespace dp_def {
 extern "C" {
-extern char data_0216dd48[];
-extern char data_0216875c[];
-extern char data_021698e4[];
-extern char data_0216c440[];
-extern char data_0216c910[];
-extern char data_02165728[];
-extern char data_0216e36c[];
-extern char data_02163848[];
-extern char data_021606e8[];
-extern char data_02162fb8[];
-extern char data_02161eb0[];
-extern char data_0215a258[];
-extern char data_0215e710[];
-extern char data_0216f334[];
-extern char data_02166448[];
-extern char data_0216c6a8[];
-extern char data_0216b6ec[];
-extern char data_02158dc0[];
-extern char data_0215f000[];
-extern char data_02169f18[];
-extern char data_0215c0ec[];
-extern char data_0215f348[];
-extern char data_02160d98[];
-extern char data_0215ea08[];
-extern char data_021595d8[];
-extern char data_021632a0[];
-extern char data_0216a398[];
-extern char data_021669dc[];
-extern char data_0216eb68[];
-extern char data_02167160[];
-extern char data_0216a83c[];
-extern char data_0216ab24[];
-extern char data_021629e8[];
-extern char data_0215c8f4[];
-extern char data_02165c40[];
-extern char data_02162714[];
-extern char data_0215bc60[];
-extern char data_0216ae78[];
-extern char data_0215c270[];
-extern char data_0215fb3c[];
-extern char data_0216f11c[];
-extern char data_02160520[];
-extern char data_02163d78[];
-extern char data_021636ac[];
-extern char data_0216f634[];
+extern char s_Schedule_Celia[];
+extern char s_Schedule_Muffy[];
+extern char s_Schedule_Nami[];
+extern char s_Schedule_Romana[];
+extern char s_Schedule_Sebastian[];
+extern char s_Schedule_Lumina[];
+extern char s_Schedule_Wally[];
+extern char s_Schedule_Chris[];
+extern char s_Schedule_Grant[];
+extern char s_Schedule_Kate[];
+extern char s_Schedule_Hugh[];
+extern char s_Schedule_Carter[];
+extern char s_Schedule_Flora[];
+extern char s_Schedule_Vesta[];
+extern char s_Schedule_Marlin[];
+extern char s_Schedule_Ruby[];
+extern char s_Schedule_Rock[];
+extern char s_Schedule_DrHardy[];
+extern char s_Schedule_Galen[];
+extern char s_Schedule_Nina[];
+extern char s_Schedule_Daryl[];
+extern char s_Schedule_Cody[];
+extern char s_Schedule_Gustafa[];
+extern char s_Schedule_Griffin[];
+extern char s_Schedule_Van[];
+extern char s_Schedule_Kassey[];
+extern char s_Schedule_Patrick[];
+extern char s_Schedule_Murrey[];
+extern char s_Schedule_Takakura[];
+extern char s_Schedule_Mukumuku[];
+extern char s_Schedule_Popuri[];
+extern char s_Schedule_Ann[];
+extern char s_Schedule_Karen[];
+extern char s_Schedule_Elli[];
+extern char s_Schedule_Mary[];
+extern char s_Schedule_Kai[];
+extern char s_Schedule_Cliff[];
+extern char s_Schedule_Rick[];
+extern char s_Schedule_DrTrent[];
+extern char s_Schedule_Gray[];
+extern char s_Schedule_Thomas[];
+extern char s_Schedule_Gotz[];
+extern char s_Schedule_Leia[];
+extern char s_Schedule_Keira[];
+extern char s_Schedule_WitchPrincess[];
 #pragma explicit_zero_data on
-char data_0218c8f8[] = "/chara/boy.bin";
+char s_CharaGfx_Init_0[] = "/chara/boy.bin";
 void *s_NpcSchedules[] = {
-    NULL, NULL, (void *)data_0216dd48,
-    (void *)data_0216875c, (void *)data_021698e4, (void *)data_0216c440,
-    (void *)data_0216c910, (void *)data_02165728, (void *)data_0216e36c,
-    (void *)data_02163848, (void *)data_021606e8, (void *)data_02162fb8,
-    (void *)data_02161eb0, (void *)data_0215a258, (void *)data_0215e710,
-    (void *)data_0216f334, (void *)data_02166448, (void *)data_0216c6a8,
-    (void *)data_0216b6ec, (void *)data_02158dc0, (void *)data_0215f000,
-    (void *)data_02169f18, (void *)data_0215c0ec, (void *)data_0215f348,
-    (void *)data_02160d98, (void *)data_0215ea08, (void *)data_021595d8,
-    (void *)data_021632a0, (void *)data_0216a398, (void *)data_021669dc,
-    (void *)data_0216eb68, (void *)data_02167160, NULL,
-    NULL, NULL, (void *)data_0216a83c,
-    (void *)data_0216ab24, (void *)data_021629e8, (void *)data_0215c8f4,
-    (void *)data_02165c40, (void *)data_02162714, (void *)data_0215bc60,
-    (void *)data_0216ae78, (void *)data_0215c270, (void *)data_0215fb3c,
-    NULL, (void *)data_0216f11c, (void *)data_02160520,
-    NULL, (void *)data_02163d78, (void *)data_021636ac,
-    (void *)data_0216f634, (void *)data_0216dd48, (void *)data_0216dd48,
-    (void *)data_0216dd48, (void *)data_0216dd48, (void *)data_0216dd48,
-    (void *)data_0216dd48, (void *)data_0216dd48, (void *)data_0216dd48,
-    (void *)data_0216dd48, (void *)data_0216dd48, (void *)data_0216dd48,
-    (void *)data_0216dd48, (void *)data_0216dd48, (void *)data_0216dd48,
+    NULL, NULL, (void *)s_Schedule_Celia,
+    (void *)s_Schedule_Muffy, (void *)s_Schedule_Nami, (void *)s_Schedule_Romana,
+    (void *)s_Schedule_Sebastian, (void *)s_Schedule_Lumina, (void *)s_Schedule_Wally,
+    (void *)s_Schedule_Chris, (void *)s_Schedule_Grant, (void *)s_Schedule_Kate,
+    (void *)s_Schedule_Hugh, (void *)s_Schedule_Carter, (void *)s_Schedule_Flora,
+    (void *)s_Schedule_Vesta, (void *)s_Schedule_Marlin, (void *)s_Schedule_Ruby,
+    (void *)s_Schedule_Rock, (void *)s_Schedule_DrHardy, (void *)s_Schedule_Galen,
+    (void *)s_Schedule_Nina, (void *)s_Schedule_Daryl, (void *)s_Schedule_Cody,
+    (void *)s_Schedule_Gustafa, (void *)s_Schedule_Griffin, (void *)s_Schedule_Van,
+    (void *)s_Schedule_Kassey, (void *)s_Schedule_Patrick, (void *)s_Schedule_Murrey,
+    (void *)s_Schedule_Takakura, (void *)s_Schedule_Mukumuku, NULL,
+    NULL, NULL, (void *)s_Schedule_Popuri,
+    (void *)s_Schedule_Ann, (void *)s_Schedule_Karen, (void *)s_Schedule_Elli,
+    (void *)s_Schedule_Mary, (void *)s_Schedule_Kai, (void *)s_Schedule_Cliff,
+    (void *)s_Schedule_Rick, (void *)s_Schedule_DrTrent, (void *)s_Schedule_Gray,
+    NULL, (void *)s_Schedule_Thomas, (void *)s_Schedule_Gotz,
+    NULL, (void *)s_Schedule_Leia, (void *)s_Schedule_Keira,
+    (void *)s_Schedule_WitchPrincess, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
+    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
+    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
+    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
+    (void *)s_Schedule_Celia, (void *)s_Schedule_Celia, (void *)s_Schedule_Celia,
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

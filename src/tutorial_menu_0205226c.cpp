@@ -34,7 +34,7 @@ static inline TextWindow *GetList(TutorialMenu *self) {
 
 extern "C" {
 
-extern const u16 data_0214d3f8[] = {0xac, 0xa9, 0xab, 0xa8, 0xa7, 0xaa};
+extern const u16 s_FarmTutorialMenu_Update_0[] = {0xac, 0xa9, 0xab, 0xa8, 0xa7, 0xaa};
 extern volatile u8 g_TouchFlags;
 extern volatile u16 g_TouchY;
 extern volatile u16 g_TouchX;
@@ -88,7 +88,7 @@ int FarmTutorialMenu_Update(TutorialMenu *self, GameScene *scene) {
             }
         }
         if (scene->unkC8C != 1) {
-            ScriptMgr_RunScript(&scene->runner, data_0214d3f8[index], 0, 0, 0, 0, 0, 0, 0);
+            ScriptMgr_RunScript(&scene->runner, s_FarmTutorialMenu_Update_0[index], 0, 0, 0, 0, 0, 0, 0);
             return 0;
         }
     } else {

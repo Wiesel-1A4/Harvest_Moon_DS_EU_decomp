@@ -8,9 +8,9 @@
 extern "C" {
 
 extern const u8 s_HammerPowerByLevel[];
-extern const u8 data_02155934[];
-extern const u8 data_0215593c[];
-extern const u8 data_02155944[];
+extern const u8 s_WateringCanSize[];
+extern const u8 s_WaterWidth[];
+extern const u8 s_WaterDepth[];
 extern GameData *g_GameData;
 void Building_AddStock(int a, int b);
 BOOL Field_UseHoe(int map, int x, int y);
@@ -66,10 +66,10 @@ void ToolAction_Water(ToolUseState *self) {
     }
     switch (self->dir) {
     case 0:
-        self->x -= data_0215593c[self->level] / 2u;
+        self->x -= s_WaterWidth[self->level] / 2u;
         self->y -= 1;
-        for (j = 0; j < data_02155944[self->level]; j++) {
-            for (i = 0; i < data_0215593c[self->level]; i++) {
+        for (j = 0; j < s_WaterDepth[self->level]; j++) {
+            for (i = 0; i < s_WaterWidth[self->level]; i++) {
                 Field_Water(self->item, self->x + i, self->y - j, 0);
                 if (g_GameData->item18.variant <= 4) {
                     Unk7420 *s = &g_GameData->sub7420;
@@ -86,10 +86,10 @@ void ToolAction_Water(ToolUseState *self) {
         }
         break;
     case 1:
-        self->y -= data_0215593c[self->level] / 2u;
+        self->y -= s_WaterWidth[self->level] / 2u;
         self->x += 1;
-        for (j = 0; j < data_02155944[self->level]; j++) {
-            for (i = 0; i < data_0215593c[self->level]; i++) {
+        for (j = 0; j < s_WaterDepth[self->level]; j++) {
+            for (i = 0; i < s_WaterWidth[self->level]; i++) {
                 Field_Water(self->item, self->x + j, self->y + i, 0);
                 if (g_GameData->item18.variant <= 4) {
                     Unk7420 *s = &g_GameData->sub7420;
@@ -106,10 +106,10 @@ void ToolAction_Water(ToolUseState *self) {
         }
         break;
     case 2:
-        self->x += data_0215593c[self->level] / 2u;
+        self->x += s_WaterWidth[self->level] / 2u;
         self->y += 1;
-        for (j = 0; j < data_02155944[self->level]; j++) {
-            for (i = 0; i < data_0215593c[self->level]; i++) {
+        for (j = 0; j < s_WaterDepth[self->level]; j++) {
+            for (i = 0; i < s_WaterWidth[self->level]; i++) {
                 Field_Water(self->item, self->x - i, self->y + j, 0);
                 if (g_GameData->item18.variant <= 4) {
                     Unk7420 *s = &g_GameData->sub7420;
@@ -126,10 +126,10 @@ void ToolAction_Water(ToolUseState *self) {
         }
         break;
     case 3:
-        self->y += data_0215593c[self->level] / 2u;
+        self->y += s_WaterWidth[self->level] / 2u;
         self->x -= 1;
-        for (j = 0; j < data_02155944[self->level]; j++) {
-            for (i = 0; i < data_0215593c[self->level]; i++) {
+        for (j = 0; j < s_WaterDepth[self->level]; j++) {
+            for (i = 0; i < s_WaterWidth[self->level]; i++) {
                 Field_Water(self->item, self->x - j, self->y - i, 0);
                 if (g_GameData->item18.variant <= 4) {
                     Unk7420 *s = &g_GameData->sub7420;
@@ -164,9 +164,9 @@ void ToolAction_Water(ToolUseState *self) {
 // 0x020e7880
 void WateringCan_Fill(ToolUseState *self, int level) {
     if (level <= 4) {
-        g_GameData->sub7420.unk2 = data_02155934[level];
+        g_GameData->sub7420.unk2 = s_WateringCanSize[level];
     } else {
-        g_GameData->sub7420.unk3 = data_02155934[level];
+        g_GameData->sub7420.unk3 = s_WateringCanSize[level];
     }
 }
 
@@ -304,12 +304,12 @@ BOOL ToolAction_AxeTile(ToolUseState *self, int a, int b, int c, u8 d) {
 void WateringCan_ClampWater(void) {
     {
         Unk7420 *s = &g_GameData->sub7420;
-        u8 max = data_02155934[g_GameData->item18.variant];
+        u8 max = s_WateringCanSize[g_GameData->item18.variant];
         if (s->unk2 > max) s->unk2 = max;
     }
     {
         Unk7420 *s = &g_GameData->sub7420;
-        u8 max = data_02155934[g_GameData->item18.variant];
+        u8 max = s_WateringCanSize[g_GameData->item18.variant];
         if (s->unk3 > max) s->unk3 = max;
     }
 }
@@ -324,13 +324,13 @@ void WateringCan_ClampWater(void) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_02155934[] = {
+extern const u32 s_WateringCanSize[] = {
     0x5a3c2d1e, 0xffffff96,
 };
-extern const u32 data_0215593c[] = {
+extern const u32 s_WaterWidth[] = {
     0x03030301, 0x00150d05,
 };
-extern const u32 data_02155944[] = {
+extern const u32 s_WaterDepth[] = {
     0x03020101, 0x000c0603,
 };
 #pragma explicit_zero_data reset

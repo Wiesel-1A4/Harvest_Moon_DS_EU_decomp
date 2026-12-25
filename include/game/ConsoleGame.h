@@ -13,10 +13,10 @@
  *    with a 7-slot vtable.
  *
  *  game | state | 5-slot class (vtable, ctor, size)          | ScreenGame kind (vtable, ctor, size)
- *  A    | 0x2E  | data_0218892c, ConsoleGameA_Construct, 0x93D8       | 0: data_02188a24, ConsoleScreenGameA_Construct, 0x93E0
- *  B    | 0x30  | data_02188910, ConsoleGameB_Construct, 0xD528       | 2: data_02188a00, ConsoleScreenGameB_Construct, 0xD5AC
- *  C    | 0x2F  | data_021888f4, ConsoleGameC_Construct, 0x9514       | 1: data_021889dc, ConsoleScreenGameC_Construct, 0x951C
- *  D    | 0x31  | data_021888d8, ConsoleGameD_Construct, 0x719C       | 3: data_021889b8, ConsoleScreenGameD_Construct, 0x71A0
+ *  A    | 0x2E  | vtbl_ConsoleGameA, ConsoleGameA_Construct, 0x93D8       | 0: vtbl_ConsoleScreenGameA, ConsoleScreenGameA_Construct, 0x93E0
+ *  B    | 0x30  | vtbl_ConsoleGameB, ConsoleGameB_Construct, 0xD528       | 2: vtbl_ConsoleScreenGameB, ConsoleScreenGameB_Construct, 0xD5AC
+ *  C    | 0x2F  | vtbl_ConsoleGameC, ConsoleGameC_Construct, 0x9514       | 1: vtbl_ConsoleScreenGameC, ConsoleScreenGameC_Construct, 0x951C
+ *  D    | 0x31  | vtbl_ConsoleGameD, ConsoleGameD_Construct, 0x719C       | 3: vtbl_ConsoleScreenGameD, ConsoleScreenGameD_Construct, 0x71A0
  *
  * The vtables are original data: constructors/destructors are free functions with explicit
  * vptr stores, virtual calls go through ConsoleGameV (cast).
@@ -112,7 +112,7 @@ public:
     virtual void Draw();                   /* slot 4 (0x10): the state's vfunc14 */
 };
 
-/* Game A (state 0x2E), vtable data_0218892c, ctor ConsoleGameA_Construct, 0x93D8 bytes. */
+/* Game A (state 0x2E), vtable vtbl_ConsoleGameA, ctor ConsoleGameA_Construct, 0x93D8 bytes. */
 struct ConsoleGameA {
     void *vtable;                  /* 0x0000 */
     ConsoleSprite sprites[127];    /* 0x0004 */
@@ -181,7 +181,7 @@ CG_ASSERT_OFFSET(ConsoleGameA, unk93C0, 0x93C0);
 CG_ASSERT_OFFSET(ConsoleGameA, spriteSet, 0x93C4);
 CG_ASSERT_OFFSET(ConsoleGameA, done, 0x93D6);
 
-/* Game B (state 0x30), vtable data_02188910, ctor ConsoleGameB_Construct, 0xD528 bytes. */
+/* Game B (state 0x30), vtable vtbl_ConsoleGameB, ctor ConsoleGameB_Construct, 0xD528 bytes. */
 struct ConsoleGameB {
     void *vtable;                  /* 0x0000 */
     ConsoleSprite spr04;           /* 0x0004 */
@@ -246,7 +246,7 @@ struct ConsoleGameB {
     ConsoleGameV *V() { return (ConsoleGameV *)this; }
 };
 
-/* Game C (state 0x2F), vtable data_021888f4, ctor ConsoleGameC_Construct, 0x9514 bytes. */
+/* Game C (state 0x2F), vtable vtbl_ConsoleGameC, ctor ConsoleGameC_Construct, 0x9514 bytes. */
 struct ConsoleGameC {
     void *vtable;                  /* 0x0000 */
     ConsoleSprite spr04;           /* 0x0004 */
@@ -305,7 +305,7 @@ struct ConsoleRankLimits {
     s16 pad;    /* 0x6 */
 };
 
-/* Game D (state 0x31), vtable data_021888d8, ctor ConsoleGameD_Construct, 0x719C bytes. */
+/* Game D (state 0x31), vtable vtbl_ConsoleGameD, ctor ConsoleGameD_Construct, 0x719C bytes. */
 struct ConsoleGameD {
     void *vtable;                  /* 0x0000 */
     ConsoleObj obj04;              /* 0x0004 */
@@ -329,7 +329,7 @@ struct ConsoleGameD {
     u8 pad04DD;
     u16 lastTouchX;                   /* 0x04DE: 0xF0 */
     u16 lastTouchY;                   /* 0x04E0: 0xAF */
-    s16 score;                   /* 0x04E2: shown with data_0218897c */
+    s16 score;                   /* 0x04E2: shown with s_Fmt_ConsoleGameA_Update_0 */
     u8 unk04E4;                    /* 0x04E4 */
     u8 unk04E5;                    /* 0x04E5 */
     u8 pad04E6[2];
@@ -353,8 +353,8 @@ struct ConsoleGameD {
     u16 lifeIcons;                 /* 0x710E: 0..6, icons objs78 (ConsoleGameD_UpdateLifeIcons) */
     s8 obj60HideTimer;                    /* 0x7110: frames until obj60 is hidden */
     u8 pad7111[3];
-    u8 unk7114[0x80];              /* 0x7114: data_02151b18[kind] */
-    s16 unk7194;                   /* 0x7194: shown with data_0218898c */
+    u8 unk7114[0x80];              /* 0x7114: s_ConsoleGameD_Init_1[kind] */
+    s16 unk7194;                   /* 0x7194: shown with s_Fmt_ConsoleGameB_Update_0 */
     s16 unk7194Timer;                   /* 0x7196: frames to show unk7194 */
     s8 unk7198;                    /* 0x7198: 1 when the score passed 999 */
     u8 done;                       /* 0x7199: the state leaves when 1 */

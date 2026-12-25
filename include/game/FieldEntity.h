@@ -18,7 +18,7 @@ inline MapSpriteAnim *Entity_Anim(Entity *self) { return (MapSpriteAnim *)&self-
 
 /*
  * Entities 0xA7..0xAE (0x4C bytes): eight static objects (g_StaticEntities, built by
- * StaticEntityList_Init with StaticEntity_Init(self, kind)), vtable data_0218b310 = {D1 StaticEntity_Dtor,
+ * StaticEntityList_Init with StaticEntity_Init(self, kind)), vtable vtbl_StaticEntity = {D1 StaticEntity_Dtor,
  * D0 StaticEntity_Delete, vfunc08 StaticEntity_Update (0xAE turns around at random), vfunc0C StaticEntity_Animate,
  * vfunc10 StaticEntity_Draw, Entity_NopShowIcon, Entity_HideIcon}. Only present while StatusRecB::flag0
  * is set; 0xAD is never shown.
@@ -43,17 +43,17 @@ struct StaticEntityList {
 /* GameData+0x61A8: state of the entities 0xB3..0xC2 (4 bytes each). */
 struct Unk61A8Rec {
     s8 creatureType;    /* 0x0: creature type 0..9 (vfunc20 / vfunc30) */
-    s8 kind;    /* 0x1: 0 = none (empty class data_0218b344) */
+    s8 kind;    /* 0x1: 0 = none (empty class vtbl_MineCreatureNone) */
     s8 unk2;    /* 0x2: hit points? (lowered by tool hits in vfunc24; 0 = state 3) */
     u8 unk3;    /* 0x3 */
 };
 
 /*
  * Entities 0xB3..0xC2 (0x88 bytes; 16 objects in the heap block of MineCreatureList, shown on the
- * maps 0x3A..0x3F). MineCreatureList_Create(list, kind, id) builds them on the base vtable data_0218b3bc
+ * maps 0x3A..0x3F). MineCreatureList_Create(list, kind, id) builds them on the base vtable vtbl_MineCreatureBase
  * = {D1 MineCreatureBase_Dtor, D0 MineCreatureBase_Delete, FarmAnimal_BaseUpdate, FarmAnimal_BaseAnimate, vfunc10 MineCreature_DrawBase,
- * MovingEntity_ShowIcon, MovingEntity_HideIcon}; kind 0 gets the empty class data_0218b344 (slots
- * MineCreatureNone_Dtor, MineCreatureNone_DeletingDtor, MineCreatureNone_Update .. MineCreatureNone_GetState), the others data_0218b380 =
+ * MovingEntity_ShowIcon, MovingEntity_HideIcon}; kind 0 gets the empty class vtbl_MineCreatureNone (slots
+ * MineCreatureNone_Dtor, MineCreatureNone_DeletingDtor, MineCreatureNone_Update .. MineCreatureNone_GetState), the others vtbl_MineCreature =
  * {D1 MineCreature_Dtor, D0 MineCreature_Delete, vfunc08 MineCreature_Update, vfunc0C MineCreature_Animate, vfunc10
  * MineCreature_Draw, MovingEntity_ShowIcon, MovingEntity_HideIcon, vfunc1C MineCreature_Reset, vfunc20 MineCreature_ResetRandomPos,
  * vfunc24 MineCreature_HitByTool, vfunc28 MineCreature_GetState, vfunc2C MineCreature_Kill, vfunc30 MineCreature_ResetAtPos}.

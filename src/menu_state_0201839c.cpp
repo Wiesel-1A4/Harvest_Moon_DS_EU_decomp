@@ -10,7 +10,7 @@
 #include "game/MenuState.h"
 #include "game/UiScreen.h"
 
-extern "C" char data_02177610[];  /* TouchAreaRect vtable {D1 TouchAreaRect_Dtor, D0 TouchAreaRect_DeletingDtor} */
+extern "C" char vtbl_TouchAreaRect[];  /* TouchAreaRect vtable {D1 TouchAreaRect_Dtor, D0 TouchAreaRect_DeletingDtor} */
 
 extern "C" BOOL InRange_Int(const int &v, const int &lo, const int &hi);
 
@@ -27,14 +27,14 @@ struct TouchPoint {
     int y;
 };
 
-/* Rectangle of a touch area on the screen (local object, vtable data_02177610). */
+/* Rectangle of a touch area on the screen (local object, vtable vtbl_TouchAreaRect). */
 struct TouchAreaRect : VtBase {
     int x;         /* 0x04 */
     int y;         /* 0x08 */
     int w;         /* 0x0C */
     int h;         /* 0x10 */
 
-    TouchAreaRect(int x, int y, int w, int h) : VtBase(data_02177610), x(x), y(y), w(w), h(h) {}
+    TouchAreaRect(int x, int y, int w, int h) : VtBase(vtbl_TouchAreaRect), x(x), y(y), w(w), h(h) {}
     int Right() const { return x + w - 1; }
     int Bottom() const { return y + h - 1; }
     BOOL Contains(const TouchPoint &p) const {
@@ -50,7 +50,7 @@ extern const void *s_WindowFrameTemplates[];
 extern char vtbl_State[];
 extern char vtbl_BottomWindow[];
 extern char vtbl_WindowModeMsg[];
-extern char data_02177628[];
+extern char vtbl_MenuState[];
 extern char _ZTV12UiIconSprite[];
 extern char vtbl_FieldStateBase[];
 extern volatile u8 g_TouchFlags;
@@ -191,7 +191,7 @@ MenuState *MenuState_Construct(MenuState *self, StateMachine *owner, int id, int
     self->owner = owner;
     self->vtable = vtbl_FieldStateBase;
     BottomWindow_Construct(self->unkC);
-    self->vtable = data_02177628;
+    self->vtable = vtbl_MenuState;
     SCREEN_CONSTRUCT(self->screen);
     SubScreen_InitDisplay();
     U16BUF_COPY(s_WindowFrameTemplates[screen], self->screen);
@@ -335,11 +335,11 @@ void SizeBase_DeletingDtor(void);
 u32 data_02177608[] = {
     0x00000000, 0x00000000,
 };
-void *data_02177610[] = {
+void *vtbl_TouchAreaRect[] = {
     (void *)TouchAreaRect_Dtor, (void *)TouchAreaRect_DeletingDtor, (void *)0x4,
     (void *)0x2, NULL, NULL,
 };
-void *data_02177628[] = {
+void *vtbl_MenuState[] = {
     (void *)MenuState_Dtor, (void *)MenuState_DeletingDtor, (void *)MenuState_Update,
     (void *)MenuState_Draw, (void *)State_DefaultDrawMain, (void *)MenuState_Load,
     (void *)MenuState_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,

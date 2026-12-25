@@ -25,11 +25,11 @@ struct TodayDate : VtBase {
 
 extern "C" {
 
-extern const u8 data_02152cf4[];  /* storm damage chance per weather (+ state * 5) */
-extern const int data_0218a068;  /* 0 */
-extern const int data_0218a06c;  /* 999 */
-extern const int data_0218a070;  /* 0 */
-extern const int data_0218a074;  /* 999 */
+extern const u8 s_StormDamageChance[];  /* storm damage chance per weather (+ state * 5) */
+extern const int s_StockAdd_Min;  /* 0 */
+extern const int s_StockAdd_Max;  /* 999 */
+extern const int s_StockSub_Min;  /* 0 */
+extern const int s_StockSub_Max;  /* 999 */
 extern GameData *g_GameData;
 extern s16 g_NextTroughBuilding;  /* next building for Barn_FindEmptyTrough (- 0x41) */
 BOOL InRange_Int(const int &v, const int &lo, const int &hi);
@@ -71,7 +71,7 @@ BOOL Building_AddStock(int i, int n) {
     u16 *arr = g_GameData->stock;
     int v = *(u16 *)((u8 *)arr + i * 2);
     v += n;
-    if (!InRange_Int(v, data_0218a068, data_0218a06c)) {
+    if (!InRange_Int(v, s_StockAdd_Min, s_StockAdd_Max)) {
         return FALSE;
     }
     *(u16 *)((u8 *)arr + i * 2) = v;
@@ -88,7 +88,7 @@ BOOL Building_SubStock(int i, int n) {
     } else {
         v = *p - n;
     }
-    if (!InRange_Int(v, data_0218a070, data_0218a074)) {
+    if (!InRange_Int(v, s_StockSub_Min, s_StockSub_Max)) {
         return FALSE;
     }
     *p = v;
@@ -218,7 +218,7 @@ void Barn_DailyUpdate(void *arg) {
     GameClockObj clock;
     TodayDate today(clock);
     weather = Weather_GetToday();
-    const u8 *chance = data_02152cf4 + weather;
+    const u8 *chance = s_StormDamageChance + weather;
     for (id = 0x41; id < 0x48; id++) {
         b = &Buildings()[id - 0x41];
         if (b->type == 0xff) {
@@ -1068,16 +1068,16 @@ void _ZN6BitRefD0Ev(void);
 u32 data_0218a060[] = {
     0xffff0000, 0x00000000,
 };
-u32 data_0218a068[] = {
+u32 s_StockAdd_Min[] = {
     0x00000000,
 };
-u32 data_0218a06c[] = {
+u32 s_StockAdd_Max[] = {
     0x000003e7,
 };
-u32 data_0218a070[] = {
+u32 s_StockSub_Min[] = {
     0x00000000,
 };
-void *data_0218a074[] = {
+void *s_StockSub_Max[] = {
     (void *)0x3e7, NULL, NULL,
     (void *)_ZN2vt15PureVirtualBaseD1Ev, (void *)_ZN2vt15PureVirtualBaseD0Ev, NULL,
     NULL, NULL, NULL,

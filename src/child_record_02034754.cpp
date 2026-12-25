@@ -1,4 +1,4 @@
-/* List menu: child status (ChildRecordMenu, vtable data_0217b814) - constructor. */
+/* List menu: child status (ChildRecordMenu, vtable s_ChildRecordMenu_Construct_0) - constructor. */
 
 #include "game/ListMenu.h"
 
@@ -18,12 +18,12 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217b814[];  /* defined at the end of the file */
+extern void *s_ChildRecordMenu_Construct_0[];  /* defined at the end of the file */
 
 // 0x02034754
 ChildRecordMenu *ChildRecordMenu_Construct(ChildRecordMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, 0);
-    self->vtable = data_0217b814;
+    self->vtable = s_ChildRecordMenu_Construct_0;
     return self;
 }
 
@@ -53,7 +53,7 @@ extern "C" void DayStamp_DeletingDtor(void);
 #pragma explicit_zero_data on
 static void *s_unk0217b80c[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217b814[] = {
+extern "C" void *s_ChildRecordMenu_Construct_0[] = {
     (void *)vtfn::ChildRecordMenu_Dtor, (void *)vtfn::ChildRecordMenu_DeletingDtor, (void *)vtfn::TextListMenu_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

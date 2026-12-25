@@ -53,13 +53,13 @@ struct DeadClock5658 {
 };
 extern "C" {
 
-extern const char data_02156798[];
-extern u16 data_021567a4[];
+extern const char s_FourDirections[];
+extern u16 s_MineCell1004Items[];
 extern GridSize s_GridSizeByMap[];
-extern char data_021567bd[];
-extern MineFloorDef data_0215685c;
-extern MineFloorDef data_0215734c[];
-extern const u8 data_021573ac[];
+extern char s_MineGrid_RandomPos_0[];
+extern MineFloorDef s_MineFloorDef_Map39;
+extern MineFloorDef s_MineFloorDefs[];
+extern const u8 s_Txt_Mine_MapCellKindA_0[];
 extern char s_ScheduleBarneyChild[];
 extern char s_ScheduleChildStage2[];
 extern char s_ScheduleChildStage1[];
@@ -71,7 +71,7 @@ extern char s_ScheduleMimiChild[];
 extern MineGridTables s_MineGridTables;
 extern ScheduleVariant *s_NpcSchedules[];
 extern GameData *g_GameData;
-extern char data_022b6cc8[];
+extern char g_MapIcons[];
 extern MineGrid g_MineGrid;
 extern char g_SpriteGfxCache[];
 void UiPos_SetShown(void *p, int flag);
@@ -1242,7 +1242,7 @@ struct DirOffset {
     s8 dx;
     s8 dy;
 };
-extern "C" const DirOffset data_02156798[];
+extern "C" const DirOffset s_FourDirections[];
 }  // namespace view6798
 namespace vs0c {
 struct GS {
@@ -1441,9 +1441,9 @@ void MineGrid_Setup(Entity *map) {
     }
     MineFloorDef *tbl;
     if (m == 0x39) {
-        tbl = &data_0215685c;
+        tbl = &s_MineFloorDef_Map39;
     } else {
-        tbl = &data_0215734c[Mine_GetId()];
+        tbl = &s_MineFloorDefs[Mine_GetId()];
     }
     s_MineGridTables.items = (u16 *)tbl->unk4[2];
     s_MineGridTables.unkC = (u16 *)tbl->unk4[3];
@@ -1456,8 +1456,8 @@ void MineGrid_Setup(Entity *map) {
             dir = GD6798()->entityPos[0].dir;
             Mine_ClearCell(x, y);
             do {
-                tx = x + view6798::data_02156798[dir].dx;
-                ty = y + view6798::data_02156798[dir].dy;
+                tx = x + view6798::s_FourDirections[dir].dx;
+                ty = y + view6798::s_FourDirections[dir].dy;
                 cell = Mine_GetCell(map->id, tx, ty);
                 dir = (dir + 1) & 3;
             } while (cell == NULL);
@@ -1530,13 +1530,13 @@ u8 *Mine_GetCell(int id, int x, int y) {
 // 0x020f6cc4
 /*
  * Tile cell (map id, x, y) of Mine_GetCell: returns the item its kind gives (default template
- * data_02156798 + 8; id -1 when the rucksack has no room) and rewrites the cell kind.
+ * s_FourDirections + 8; id -1 when the rucksack has no room) and rewrites the cell kind.
  * The 0x1004 item's zero is kept in a local (`u16 z = hi = 0`): the plain
  * chained `item.variant = hi = 0` stores variant before id, separate stores schedule the view address
  * into the load slot (idioms/scheduling.md [NM]).
  */
 Item Mine_TakeCellItem(int id, int x, int y) {
-    Item result = *(const Item *)(data_02156798 + 8);
+    Item result = *(const Item *)(s_FourDirections + 8);
     u8 *p = Mine_GetCell(id, x, y);
     if (p == NULL) {
         return result;
@@ -1613,7 +1613,7 @@ Item Mine_TakeCellItem(int id, int x, int y) {
             }
             _ZN18ScopedRucksackViewD1Ev(&view);
         } else if (k == 0x1004) {
-            result.id = data_021567a4[Rand_UpTo(9)];
+            result.id = s_MineCell1004Items[Rand_UpTo(9)];
             Item item;
             u16 z = ((u16 *)&result)[1] = 0;
             item.id = result.id;
@@ -1649,7 +1649,7 @@ Item Mine_TakeCellItem(int id, int x, int y) {
 
 // 0x020f7030
 Item Mine_DigBuriedItem(int id, int x, int y) {
-    Item result = *(const Item *)(data_02156798 + 0x20);
+    Item result = *(const Item *)(s_FourDirections + 0x20);
     u8 *p = Mine_GetCell(id, x, y);
     if (p == NULL) {
         return result;
@@ -1659,7 +1659,7 @@ Item Mine_DigBuriedItem(int id, int x, int y) {
     if (crop == 0) {
         return result;
     }
-    MapIcons_Spawn(data_022b6cc8, id, 0, (x << 12) + 0x800, (y << 12) + 0x1000);
+    MapIcons_Spawn(g_MapIcons, id, 0, (x << 12) + 0x800, (y << 12) + 0x1000);
     GameFlag_Set(0x76b);
     if (crop != 1) {
         result.id = s_MineGridTables.items[crop - 2];
@@ -1741,14 +1741,14 @@ void Mine_GenerateFloor(int id) {
         A = 0;
         b = Mine_GetSeasonIndex();
         B = A;
-        tbl = &data_0215685c;
+        tbl = &s_MineFloorDef_Map39;
     } else {
         int kind = Mine_GetId();
         B = Mine_GetFloor();
         A = Mine_GetFloorType(kind, B);
         b = Mine_MapCellKindA(kind, B);
         B = Mine_MapCellKindB(kind, B);
-        tbl = &data_0215734c[kind];
+        tbl = &s_MineFloorDefs[kind];
     }
     grid = g_GameData->mineCells;
     u32 len = 0x366;
@@ -1825,7 +1825,7 @@ u8 Mine_EnterFloor(u16 value) {
     g_GameData->sub5234.mineFloor = value;
     Mine_ClearFloorFlags();
     int level = Mine_GetFloorType(Mine_GetId(), value);
-    return data_0215734c[Mine_GetId()].levels[level * 3];
+    return s_MineFloorDefs[Mine_GetId()].levels[level * 3];
 }
 
 // 0x020f75e8
@@ -1934,7 +1934,7 @@ int Mine_MapCellKindA(int kind, u32 value) {
             return 1;
         }
         for (u32 i = 0; i < 0x12; i++) {
-            if (value == data_021573ac[i]) {
+            if (value == s_Txt_Mine_MapCellKindA_0[i]) {
                 return 2;
             }
         }
@@ -1945,7 +1945,7 @@ int Mine_MapCellKindA(int kind, u32 value) {
             return 4;
         }
         for (u32 i = 0; i < 0x12; i++) {
-            if (value == data_021573ac[i] + 300 || value == data_021573ac[i] + 700) {
+            if (value == s_Txt_Mine_MapCellKindA_0[i] + 300 || value == s_Txt_Mine_MapCellKindA_0[i] + 700) {
                 return 5;
             }
         }

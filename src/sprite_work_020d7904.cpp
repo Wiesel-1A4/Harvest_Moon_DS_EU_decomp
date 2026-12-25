@@ -10,7 +10,7 @@ u32 AddMedals(int amount);
 extern "C" {
 
 extern GameData *g_GameData;
-extern int data_022b7314;
+extern int g_SpriteWork_WorkerJobWater_0;
 
 /* SpriteWorkMgr */
 void SpriteWork_SkipNextNewDay(SpriteWorkMgr *self);
@@ -165,74 +165,74 @@ void Entity_SetFineX(Entity *self, int x);
 void Entity_SetFineY(Entity *self, int y);
 void Entity_SetMap(Entity *self, int arg);
 
-extern const u8 data_02154d80[];
-extern const s8 data_02154d84[];
-extern char data_02154d8c[];
-extern char data_02154d94[];
-extern const s8 data_02154d9c[];
-extern const s8 data_02154da4[];
-extern const s8 data_02154dac[];
-extern const s8 data_02154db4[];
-extern const u8 data_02154dbc[];
-extern char data_02154dc4[];
-extern char data_02154dcc[];
-extern const u8 data_02154dd4[];
-extern char data_02154ddc[];
-extern char data_02154de4[];
-extern const s8 data_02154dec[];
-extern const s8 data_02154df4[];
-extern char data_02154dfc[];
-extern const u8 data_02154e04[];
-extern const u8 data_02154e0c[];
-extern const u8 data_02154e14[];
-extern const u8 data_02154e1c[];
-extern char data_02154e24[];
-extern char data_02154e2c[];
-extern char data_02154e34[];
-extern const u8 data_02154e3c[];
-extern const u8 data_02154e44[];
-extern const s8 data_02154e50[];
-extern const s8 data_02154e5c[];
-extern const s8 data_02154e68[];
-extern const s8 data_02154e74[];
-extern const s8 data_02154e80[];
-extern const s8 data_02154e8c[];
-extern const s8 data_02154e98[];
-extern const s16 data_02154ea4[10];
-extern const s16 data_02154eb8[10];
-extern const s16 data_02154ecc[10];
-extern const s16 data_02154ee0[10];
-extern const s16 data_02154ef4[10];
-extern const s16 data_02154f08[10];
-extern const s16 data_02154f1c[10];
-extern const s16 data_02155024[];
-extern const s16 data_02155054[];
-extern const s16 data_02155084[];
-extern const s16 data_021550b4[];
-extern const s16 data_021550e4[];
-extern const s16 data_02155114[];
-extern const s16 data_02155144[];
-extern const s16 data_02155174[];
-extern const s16 data_021551a4[];
-extern const s16 data_021551d4[];
-extern const s16 data_02155204[];
-extern const s16 data_02155234[];
-extern const s16 data_02155264[];
-extern const s16 data_02155294[];
-extern const s16 data_021552c4[];
-extern const s16 data_021552f4[];
-extern const u16 data_02155324[7][5];
-extern const u16 data_0215536a[7][5];
-extern const u16 data_021553b0[7][5];
-extern const u16 data_021553f6[7][5];
-extern const SpriteSpot data_0215543c[];
+extern const u8 s_SpriteWork_IdleChances[];
+extern const s8 s_Txt_SpriteWork_WorkerGainExperience_0[];
+extern char s_SpriteWork_AnimalCare1[];
+extern char s_SpriteWork_AnimalCare2[];
+extern const s8 s_SpriteWork_ExperienceChance_Team3[];
+extern const s8 s_SpriteWork_ExperienceChance_Team1[];
+extern const s8 s_SpriteWork_ExperienceChance_Team2[];
+extern const s8 s_SpriteWork_ExperienceChance_Team5[];
+extern const u8 s_SpriteWork_TiredChance[];
+extern char s_SpriteWork_MilkSize[];
+extern char s_SpriteWork_AnimalCare3Best[];
+extern const u8 s_SpriteWork_WalkSpeed[];
+extern char s_SpriteWork_MilkSizeBest[];
+extern char s_SpriteWork_AnimalCare1Best[];
+extern const s8 s_SpriteWork_ExperienceChance_Team4[];
+extern const s8 s_SpriteWork_ExperienceChance_Team6[];
+extern char s_SpriteWork_AnimalCare3[];
+extern const u8 s_SpriteWork_DebrisItemsBest[];
+extern const u8 s_SpriteWork_FishChance[];
+extern const u8 s_SpriteWork_DebrisItems[];
+extern const u8 s_SpriteWork_WalkSteps[];
+extern char s_SpriteWork_AnimalCare2Best[];
+extern char s_SpriteWork_WoolPlacesBest[];
+extern char s_SpriteWork_WoolPlaces[];
+extern const u8 s_SpriteWork_PauseFrames[];
+extern const u8 s_SpriteWork_IdleAnims[];
+extern const s8 s_SpriteFishWater_Forest[];
+extern const s8 s_SpriteFishWater_MountainPath[];
+extern const s8 s_SpriteFishWater_Village[];
+extern const s8 s_SpriteFishWater_BeachRoad[];
+extern const s8 s_SpriteFishWater_Lake[];
+extern const s8 s_SpriteFishWater_VestaFarm[];
+extern const s8 s_SpriteFishWater_Beach[];
+extern const s16 s_SpriteTeamPrice_3[10];
+extern const s16 s_SpriteTeamPrice_0[10];
+extern const s16 s_SpriteTeamPrice_1[10];
+extern const s16 s_SpriteTeamPrice_2[10];
+extern const s16 s_SpriteTeamPrice_4[10];
+extern const s16 s_SpriteTeamPrice_5[10];
+extern const s16 s_SpriteTeamPrice_6[10];
+extern const s16 s_SpriteWorkSpots_Farm[];
+extern const s16 s_SpriteWorkSpots_Village[];
+extern const s16 s_SpriteWorkSpots_BeachRoad[];
+extern const s16 s_SpriteWorkSpots_Lake[];
+extern const s16 s_SpriteWorkSpots_MountainPath[];
+extern const s16 s_SpriteWorkSpots_Forest[];
+extern const s16 s_SpriteWorkSpots_VillaFront[];
+extern const s16 s_SpriteWorkSpots_Beach[];
+extern const s16 s_SpriteWorkSpots_VestaFarm[];
+extern const s16 s_SpriteFishSpots_Forest[];
+extern const s16 s_SpriteFishSpots_MountainPath[];
+extern const s16 s_SpriteFishSpots_Village[];
+extern const s16 s_SpriteFishSpots_BeachRoad[];
+extern const s16 s_SpriteFishSpots_Lake[];
+extern const s16 s_SpriteFishSpots_VestaFarm[];
+extern const s16 s_SpriteFishSpots_Beach[];
+extern const u16 s_SpriteWork_InstantAmount[7][5];
+extern const u16 s_SpriteWork_WorkFrames[7][5];
+extern const u16 s_SpriteWork_RestFrames[7][5];
+extern const u16 s_SpriteWork_OffscreenFrames[7][5];
+extern const SpriteSpot s_SpriteWork_HomeSpots[];
 extern char data_0215543e[];
 extern char data_0215543f[];
 extern const u8 data_021554a4[];
-extern const SpriteSpot data_021554dc[];
+extern const SpriteSpot s_SpriteWork_HomeSpots2[];
 extern char data_021554de[];
 extern char data_021554df[];
-extern const u16 data_0215559c;
+extern const u16 s_SpriteWork_WorkerRescue_0;
 extern char data_0218b28c[];
 void _ZNK8TimeBase16GetFestivalTodayEv(void);
 
@@ -341,7 +341,7 @@ void SpriteWork_NewDay(SpriteWorkMgr *self, int arg) {
     SW_Date date(clock);
     int weather = Weather_GetToday();
     self->job->active = 0;
-    data_022b7314 = 0;
+    g_SpriteWork_WorkerJobWater_0 = 0;
     BOOL ok = TRUE;
     if (weather == 3 || weather == 4) {
         ok = FALSE;
@@ -549,7 +549,7 @@ BOOL SpriteWork_JobNextMap(SpriteWorkMgr *self) {
         job->unk4 = job->unk4 - 1;
         return n;
     }
-    data_022b7314 = 0;
+    g_SpriteWork_WorkerJobWater_0 = 0;
     self->job->slotCounter = 0;
     job = self->job;
     int map;  /* declared before i, assigned after it: gives the unk4 load the lower register */
@@ -638,7 +638,7 @@ void SpriteWork_AdvanceWhenDone(SpriteWorkMgr *self) {
             return;
         }
     }
-    data_022b7314 = 0;
+    g_SpriteWork_WorkerJobWater_0 = 0;
     self->job->unk16 = 4500;
     self->job->slotCounter = 0;
     SpriteJob *job5 = self->job;
@@ -1031,25 +1031,25 @@ static inline s16 SW_TeamPrice(SpriteWorkMgr *self, int team) {
         lv = 9;
     }
     if (team == 0) {
-        price = data_02154eb8[lv];
+        price = s_SpriteTeamPrice_0[lv];
     }
     if (team == 1) {
-        price = data_02154ecc[lv];
+        price = s_SpriteTeamPrice_1[lv];
     }
     if (team == 2) {
-        price = data_02154ee0[lv];
+        price = s_SpriteTeamPrice_2[lv];
     }
     if (team == 3) {
-        price = data_02154ea4[lv];
+        price = s_SpriteTeamPrice_3[lv];
     }
     if (team == 4) {
-        price = data_02154ef4[lv];
+        price = s_SpriteTeamPrice_4[lv];
     }
     if (team == 5) {
-        price = data_02154f08[lv];
+        price = s_SpriteTeamPrice_5[lv];
     }
     if (team == 6) {
-        price = data_02154f1c[lv];
+        price = s_SpriteTeamPrice_6[lv];
     }
     int avg = SpriteWork_AvgTeamFriendship(self, team);
     s16 disc;
@@ -1214,7 +1214,7 @@ void SpriteWork_WorkerRescue(SpriteWorker *self) {
     Entity_SetObjPriority(self, 3);
     Entity_SetAnimSetDir(self, 0, 2);
     Entity_GetPos(self);
-    Entity_SetPosFlags(self, (u8)data_0215559c);
+    Entity_SetPosFlags(self, (u8)s_SpriteWork_WorkerRescue_0);
     SpriteRec *rec = SpriteRecOf(self->id);
     rec->rescued = 1;
     rec->bit1 = 0;
@@ -1227,7 +1227,7 @@ void SpriteWork_WorkerRescue(SpriteWorker *self) {
     rec->unk4 = 0;
     rec->unk6 = 0;
     rec->workState = 0;
-    rec->unk8 = data_021553f6[rec->team][self->level];
+    rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
 }
 
 
@@ -1395,9 +1395,9 @@ void SpriteWork_WorkerNewDay(SpriteWorker *self) {
     }
     SpriteWork_WorkerUpdateLevel(self);
     if (rec->team == 0 || rec->team == 2) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
     }
-    rec->unk6 = data_0215536a[rec->team][self->level];
+    rec->unk6 = s_SpriteWork_WorkFrames[rec->team][self->level];
     rec->bit7 = 0;
 }
 
@@ -1437,13 +1437,13 @@ void SpriteWork_WorkerGoHome(SpriteWorker *self, int which, s8 *slot) {
     u8 x;
     u8 y;
     if (which) {
-        x = data_021554dc[i].x;
-        y = data_021554dc[i].y;
-        dir = data_021554dc[i].dir;
+        x = s_SpriteWork_HomeSpots2[i].x;
+        y = s_SpriteWork_HomeSpots2[i].y;
+        dir = s_SpriteWork_HomeSpots2[i].dir;
     } else {
-        x = data_0215543c[i].x;
-        y = data_0215543c[i].y;
-        dir = data_0215543c[i].dir;
+        x = s_SpriteWork_HomeSpots[i].x;
+        y = s_SpriteWork_HomeSpots[i].y;
+        dir = s_SpriteWork_HomeSpots[i].dir;
     }
     Entity_SetTilePos(self, x, y);
     Entity_SetDir(self, dir);
@@ -1464,78 +1464,78 @@ void SpriteWork_WorkerSetWorkSpot(SpriteWorker *self, s16 map, int slot) {
     if (rec->team == 4) {
         switch (map) {
         case 2:
-            x = data_02155234[slot];
-            y = data_02155234[slot + 1];
-            v = data_02154e68[slot >> 1];
+            x = s_SpriteFishSpots_Village[slot];
+            y = s_SpriteFishSpots_Village[slot + 1];
+            v = s_SpriteFishWater_Village[slot >> 1];
             break;
         case 3:
-            x = data_02155264[slot];
-            y = data_02155264[slot + 1];
-            v = data_02154e74[slot >> 1];
+            x = s_SpriteFishSpots_BeachRoad[slot];
+            y = s_SpriteFishSpots_BeachRoad[slot + 1];
+            v = s_SpriteFishWater_BeachRoad[slot >> 1];
             break;
         case 6:
-            x = data_02155294[slot];
-            y = data_02155294[slot + 1];
-            v = data_02154e80[slot >> 1];
+            x = s_SpriteFishSpots_Lake[slot];
+            y = s_SpriteFishSpots_Lake[slot + 1];
+            v = s_SpriteFishWater_Lake[slot >> 1];
             break;
         case 7:
-            x = data_02155204[slot];
-            y = data_02155204[slot + 1];
-            v = data_02154e5c[slot >> 1];
+            x = s_SpriteFishSpots_MountainPath[slot];
+            y = s_SpriteFishSpots_MountainPath[slot + 1];
+            v = s_SpriteFishWater_MountainPath[slot >> 1];
             break;
         case 9:
-            x = data_021551d4[slot];
-            y = data_021551d4[slot + 1];
-            v = data_02154e50[slot >> 1];
+            x = s_SpriteFishSpots_Forest[slot];
+            y = s_SpriteFishSpots_Forest[slot + 1];
+            v = s_SpriteFishWater_Forest[slot >> 1];
             break;
         case 8:
-            x = data_021552c4[slot];
-            y = data_021552c4[slot + 1];
-            v = data_02154e8c[slot >> 1];
+            x = s_SpriteFishSpots_VestaFarm[slot];
+            y = s_SpriteFishSpots_VestaFarm[slot + 1];
+            v = s_SpriteFishWater_VestaFarm[slot >> 1];
             break;
         case 4:
-            x = data_021552f4[slot];
-            y = data_021552f4[slot + 1];
-            v = data_02154e98[slot >> 1];
+            x = s_SpriteFishSpots_Beach[slot];
+            y = s_SpriteFishSpots_Beach[slot + 1];
+            v = s_SpriteFishWater_Beach[slot >> 1];
             break;
         }
     } else {
         switch (map) {
         case 1:
-            x = data_02155024[slot];
-            y = data_02155024[slot + 1];
+            x = s_SpriteWorkSpots_Farm[slot];
+            y = s_SpriteWorkSpots_Farm[slot + 1];
             break;
         case 2:
-            x = data_02155054[slot];
-            y = data_02155054[slot + 1];
+            x = s_SpriteWorkSpots_Village[slot];
+            y = s_SpriteWorkSpots_Village[slot + 1];
             break;
         case 3:
-            x = data_02155084[slot];
-            y = data_02155084[slot + 1];
+            x = s_SpriteWorkSpots_BeachRoad[slot];
+            y = s_SpriteWorkSpots_BeachRoad[slot + 1];
             break;
         case 6:
-            x = data_021550b4[slot];
-            y = data_021550b4[slot + 1];
+            x = s_SpriteWorkSpots_Lake[slot];
+            y = s_SpriteWorkSpots_Lake[slot + 1];
             break;
         case 7:
-            x = data_021550e4[slot];
-            y = data_021550e4[slot + 1];
+            x = s_SpriteWorkSpots_MountainPath[slot];
+            y = s_SpriteWorkSpots_MountainPath[slot + 1];
             break;
         case 9:
-            x = data_02155114[slot];
-            y = data_02155114[slot + 1];
+            x = s_SpriteWorkSpots_Forest[slot];
+            y = s_SpriteWorkSpots_Forest[slot + 1];
             break;
         case 0:
-            x = data_02155144[slot];
-            y = data_02155144[slot + 1];
+            x = s_SpriteWorkSpots_VillaFront[slot];
+            y = s_SpriteWorkSpots_VillaFront[slot + 1];
             break;
         case 4:
-            x = data_02155174[slot];
-            y = data_02155174[slot + 1];
+            x = s_SpriteWorkSpots_Beach[slot];
+            y = s_SpriteWorkSpots_Beach[slot + 1];
             break;
         case 8:
-            x = data_021551a4[slot];
-            y = data_021551a4[slot + 1];
+            x = s_SpriteWorkSpots_VestaFarm[slot];
+            y = s_SpriteWorkSpots_VestaFarm[slot + 1];
             break;
         }
     }
@@ -1560,8 +1560,8 @@ void SpriteWork_WorkerUpdate(SpriteWorker *self) {
     if (self->actionTimer == 0) {
         self->actionTimer = 1;
         self->stepCounter = 0;
-        Entity_SetTilePos(self, data_0215543c[rec->workState].x, data_0215543c[rec->workState].y);
-        Entity_SetDir(self, data_0215543c[rec->workState].dir);
+        Entity_SetTilePos(self, s_SpriteWork_HomeSpots[rec->workState].x, s_SpriteWork_HomeSpots[rec->workState].y);
+        Entity_SetDir(self, s_SpriteWork_HomeSpots[rec->workState].dir);
         Entity_SetAnimSet(self, 1);
         rec->workState++;
         if (rec->workState == 40) {
@@ -1603,12 +1603,12 @@ void SpriteWork_WorkerWalkAtHome(SpriteWorker *self) {
         self->actionTimer = 1;
         self->stepCounter = 0;
         if (rec->workState < 47) {
-            Entity_SetTilePos(self, data_021554dc[rec->workState].x, data_021554dc[rec->workState].y);
-            Entity_SetDir(self, data_021554dc[rec->workState].dir);
+            Entity_SetTilePos(self, s_SpriteWork_HomeSpots2[rec->workState].x, s_SpriteWork_HomeSpots2[rec->workState].y);
+            Entity_SetDir(self, s_SpriteWork_HomeSpots2[rec->workState].dir);
         } else {
-            /* data_021554dc[47], addressed from the .rodata start data_02154ea4 (+0x638) */
-            Entity_SetTilePos(self, ((const SpriteSpot *)((const char *)data_02154ea4 + 0x638))[47].x,
-                          ((const SpriteSpot *)((const char *)data_02154ea4 + 0x638))[47].y);
+            /* s_SpriteWork_HomeSpots2[47], addressed from the .rodata start s_SpriteTeamPrice_3 (+0x638) */
+            Entity_SetTilePos(self, ((const SpriteSpot *)((const char *)s_SpriteTeamPrice_3 + 0x638))[47].x,
+                          ((const SpriteSpot *)((const char *)s_SpriteTeamPrice_3 + 0x638))[47].y);
             Entity_SetDir(self, 5);
         }
         Entity_SetAnimSet(self, 1);
@@ -1785,7 +1785,7 @@ BOOL SpriteWork_WorkerDoInstantTask(SpriteWorker *self, int arg) {
         return FALSE;
     }
     int job = recs[i].team;
-    u16 n = data_02155324[job][self->level];
+    u16 n = s_SpriteWork_InstantAmount[job][self->level];
     switch (job) {
     case 0:
         return SpriteWork_WorkerInstantProducts(self, n, arg, 1);
@@ -2168,25 +2168,25 @@ void SpriteWork_WorkerGainExperience(SpriteWorker *self) {
     }
     switch (rec->team) {
     case 0:
-        chance = data_02154d84[lv];
+        chance = s_Txt_SpriteWork_WorkerGainExperience_0[lv];
         break;
     case 1:
-        chance = data_02154da4[lv];
+        chance = s_SpriteWork_ExperienceChance_Team1[lv];
         break;
     case 2:
-        chance = data_02154dac[lv];
+        chance = s_SpriteWork_ExperienceChance_Team2[lv];
         break;
     case 3:
-        chance = data_02154d9c[lv];
+        chance = s_SpriteWork_ExperienceChance_Team3[lv];
         break;
     case 4:
-        chance = data_02154dec[lv];
+        chance = s_SpriteWork_ExperienceChance_Team4[lv];
         break;
     case 5:
-        chance = data_02154db4[lv];
+        chance = s_SpriteWork_ExperienceChance_Team5[lv];
         break;
     case 6:
-        chance = data_02154df4[lv];
+        chance = s_SpriteWork_ExperienceChance_Team6[lv];
         break;
     }
     if (Rand_Chance(chance) && rec->value3 != 0xff) {
@@ -2238,15 +2238,15 @@ void SpriteWork_WorkerTickWorkTime(SpriteWorker *self) {
     }
     if (self->unk4C) {
         rec->bit7 = 1;
-        rec->unk4 = data_021553b0[rec->team][self->level];
+        rec->unk4 = s_SpriteWork_RestFrames[rec->team][self->level];
         return;
     }
-    if (Rand_Chance(data_02154dbc[self->level])) {
+    if (Rand_Chance(s_SpriteWork_TiredChance[self->level])) {
         rec->bit7 = 1;
-        rec->unk4 = data_021553b0[rec->team][self->level];
+        rec->unk4 = s_SpriteWork_RestFrames[rec->team][self->level];
     } else {
         rec->bit7 = 0;
-        rec->unk6 = data_0215536a[rec->team][self->level];
+        rec->unk6 = s_SpriteWork_WorkFrames[rec->team][self->level];
     }
 }
 
@@ -2274,8 +2274,8 @@ void SpriteWork_WorkerIdle(SpriteWorker *self) {
         i = 0;
         break;
     }
-    if (Rand_Chance(data_02154d80[i])) {
-        Entity_SetAnimSet(self, data_02154e44[Rand_UpTo(9)]);
+    if (Rand_Chance(s_SpriteWork_IdleChances[i])) {
+        Entity_SetAnimSet(self, s_SpriteWork_IdleAnims[Rand_UpTo(9)]);
     }
 }
 
@@ -2304,7 +2304,7 @@ void SpriteWork_WorkerJobProducts(SpriteWorker *self, MapObj *m, void *scene) {
     int y = self->y;
     SpriteWork_WorkerTickWorkTime(self);
     if (self->actionTimer == 0) {
-        self->actionTimer = data_02154e3c[self->level] + Rand_UpTo(30);
+        self->actionTimer = s_SpriteWork_PauseFrames[self->level] + Rand_UpTo(30);
         self->stepCounter = 0;
         if (rec->bit7 == 1) {
             SpriteWork_WorkerIdle(self);
@@ -2357,7 +2357,7 @@ void SpriteWork_WorkerJobProducts(SpriteWorker *self, MapObj *m, void *scene) {
                     Entity_SetAnimSetDir(self, 1, dir2);
                 } else if (self->GetMap() == 1) {
                     self->actionTimer = Rand_UpTo(0xb4) + 0x3c;
-                    Entity_SetAnimSet(self, data_02154e44[Rand_UpTo(9)]);
+                    Entity_SetAnimSet(self, s_SpriteWork_IdleAnims[Rand_UpTo(9)]);
                     Entity_SetDir(self, Rand_UpTo(3));
                     self->unk4C = 1;
                     rec->unk6 = 0;
@@ -2378,8 +2378,8 @@ void SpriteWork_WorkerJobProducts(SpriteWorker *self, MapObj *m, void *scene) {
         speed = 0x100;
         steps = 0x10;
     } else {
-        speed = data_02154dd4[self->level] << 8;
-        steps = data_02154e1c[self->level];
+        speed = s_SpriteWork_WalkSpeed[self->level] << 8;
+        steps = s_SpriteWork_WalkSteps[self->level];
     }
     if (self->stepCounter < steps) {
         if (self->animSet == 1) {
@@ -2408,9 +2408,9 @@ void SpriteWork_WorkerJobProducts(SpriteWorker *self, MapObj *m, void *scene) {
                         s8 variant;
                         int s0;
                         if (self->id == 0x53) {
-                            s0 = ((const u8 *)data_02154e2c)[self->level];
+                            s0 = ((const u8 *)s_SpriteWork_WoolPlacesBest)[self->level];
                         } else {
-                            s0 = ((const u8 *)data_02154e34)[self->level];
+                            s0 = ((const u8 *)s_SpriteWork_WoolPlaces)[self->level];
                         }
                         size = s0;
                         int size0 = size;
@@ -2423,9 +2423,9 @@ void SpriteWork_WorkerJobProducts(SpriteWorker *self, MapObj *m, void *scene) {
                             case 1: {
                                 int lvl;
                                 if (self->id == 0x53) {
-                                    lvl = ((const u8 *)data_02154ddc)[self->level];
+                                    lvl = ((const u8 *)s_SpriteWork_MilkSizeBest)[self->level];
                                 } else {
-                                    lvl = ((const u8 *)data_02154dc4)[self->level];
+                                    lvl = ((const u8 *)s_SpriteWork_MilkSize)[self->level];
                                 }
                                 if (lvl == 1) {
                                     itemId = 0x16f;
@@ -2582,15 +2582,15 @@ void SpriteWork_WorkerJobDebris(SpriteWorker *self, MapObj *m, void *scene) {
     u8 flag;
     SpriteWork_WorkerTickWorkTime(self);
     if (self->actionTimer == 0) {
-        self->actionTimer = data_02154e3c[self->level] + Rand_UpTo(30);
+        self->actionTimer = s_SpriteWork_PauseFrames[self->level] + Rand_UpTo(30);
         self->stepCounter = 0;
         if (rec->bit7 == 1) {
             SpriteWork_WorkerIdle(self);
         } else {
             if (self->targetIndexValid == 0) {
-                self->targetIndex = data_022b7314;
+                self->targetIndex = g_SpriteWork_WorkerJobWater_0;
                 self->targetFound = Field_FindDebris(self->GetMap(), &tx, &ty, &self->targetIndex);
-                data_022b7314 = self->targetIndex + 1;
+                g_SpriteWork_WorkerJobWater_0 = self->targetIndex + 1;
                 self->targetIndexValid = 1;
             } else {
                 int prev = self->targetIndex;
@@ -2614,7 +2614,7 @@ void SpriteWork_WorkerJobDebris(SpriteWorker *self, MapObj *m, void *scene) {
                 Entity_SetDir(self, dir);
             } else {
                 self->actionTimer = Rand_UpTo(0xb4) + 0x3c;
-                Entity_SetAnimSet(self, data_02154e44[Rand_UpTo(9)]);
+                Entity_SetAnimSet(self, s_SpriteWork_IdleAnims[Rand_UpTo(9)]);
                 Entity_SetDir(self, Rand_UpTo(3));
                 self->unk4C = 1;
                 rec->unk6 = 0;
@@ -2628,8 +2628,8 @@ void SpriteWork_WorkerJobDebris(SpriteWorker *self, MapObj *m, void *scene) {
         speed = 0x100;
         steps = 0x10;
     } else {
-        speed = data_02154dd4[self->level] << 8;
-        steps = data_02154e1c[self->level];
+        speed = s_SpriteWork_WalkSpeed[self->level] << 8;
+        steps = s_SpriteWork_WalkSteps[self->level];
     }
     if (self->stepCounter < steps) {
         if (self->animSet == 1) {
@@ -2676,9 +2676,9 @@ void SpriteWork_WorkerJobDebris(SpriteWorker *self, MapObj *m, void *scene) {
                 }
                 if (n != 0) {
                     if (self->id == 0x5f) {
-                        n *= data_02154e04[self->level];
+                        n *= s_SpriteWork_DebrisItemsBest[self->level];
                     } else {
-                        n *= data_02154e14[self->level];
+                        n *= s_SpriteWork_DebrisItems[self->level];
                     }
                     if (flag) {
                         Building_SetStock(0, Building_GetStock(0) + n);
@@ -2713,7 +2713,7 @@ void SpriteWork_WorkerJobAnimalCare(SpriteWorker *self, MapObj *m, void *scene) 
     int y = self->y;
     SpriteWork_WorkerTickWorkTime(self);
     if (self->actionTimer == 0) {
-        self->actionTimer = data_02154e3c[self->level] + Rand_UpTo(30);
+        self->actionTimer = s_SpriteWork_PauseFrames[self->level] + Rand_UpTo(30);
         self->stepCounter = 0;
         if (rec->bit7 == 1) {
             SpriteWork_WorkerIdle(self);
@@ -2744,7 +2744,7 @@ void SpriteWork_WorkerJobAnimalCare(SpriteWorker *self, MapObj *m, void *scene) 
                 rec->unk6 = 0;
                 rec->unk4 = 0;
                 self->actionTimer = Rand_UpTo(0xb4) + 0x3c;
-                Entity_SetAnimSet(self, data_02154e44[Rand_UpTo(9)]);
+                Entity_SetAnimSet(self, s_SpriteWork_IdleAnims[Rand_UpTo(9)]);
                 Entity_SetDir(self, Rand_UpTo(3));
             } else {
                 self->unk62 = 1;
@@ -2763,8 +2763,8 @@ void SpriteWork_WorkerJobAnimalCare(SpriteWorker *self, MapObj *m, void *scene) 
         speed = 0x100;
         steps = 0x10;
     } else {
-        speed = data_02154dd4[self->level] << 8;
-        steps = data_02154e1c[self->level];
+        speed = s_SpriteWork_WalkSpeed[self->level] << 8;
+        steps = s_SpriteWork_WalkSteps[self->level];
     }
     if (self->stepCounter < steps) {
         if (self->animSet == 1) {
@@ -2796,22 +2796,22 @@ void SpriteWork_WorkerJobAnimalCare(SpriteWorker *self, MapObj *m, void *scene) 
                         int amount = 0;
                         if (self->targetFound == 1) {
                             if (self->id == 0x6b) {
-                                amount = ((const u8 *)data_02154de4)[self->level];
+                                amount = ((const u8 *)s_SpriteWork_AnimalCare1Best)[self->level];
                             } else {
-                                amount = ((const u8 *)data_02154d8c)[self->level];
+                                amount = ((const u8 *)s_SpriteWork_AnimalCare1)[self->level];
                             }
                         } else if (self->targetFound == 2) {
                             if (self->id == 0x6b) {
-                                amount = ((const u8 *)data_02154e24)[self->level];
+                                amount = ((const u8 *)s_SpriteWork_AnimalCare2Best)[self->level];
                             } else {
-                                amount = ((const u8 *)data_02154d94)[self->level];
+                                amount = ((const u8 *)s_SpriteWork_AnimalCare2)[self->level];
                             }
                             GameVar_Add(0xb6, 1);
                         } else if (self->targetFound == 3) {
                             if (self->id == 0x6b) {
-                                amount = ((const u8 *)data_02154dcc)[self->level];
+                                amount = ((const u8 *)s_SpriteWork_AnimalCare3Best)[self->level];
                             } else {
-                                amount = ((const u8 *)data_02154dfc)[self->level];
+                                amount = ((const u8 *)s_SpriteWork_AnimalCare3)[self->level];
                             }
                             GameVar_Add(0xb4, 1);
                         }
@@ -2881,15 +2881,15 @@ void SpriteWork_WorkerJobHarvest(SpriteWorker *self, MapObj *arg, void *scene) {
     int ty;
     SpriteWork_WorkerTickWorkTime(self);
     if (self->actionTimer == 0) {
-        self->actionTimer = data_02154e3c[self->level] + Rand_UpTo(30);
+        self->actionTimer = s_SpriteWork_PauseFrames[self->level] + Rand_UpTo(30);
         self->stepCounter = 0;
         if (rec->bit7 == 1) {
             SpriteWork_WorkerIdle(self);
         } else {
             if (self->targetIndexValid == 0) {
-                self->targetIndex = data_022b7314;
+                self->targetIndex = g_SpriteWork_WorkerJobWater_0;
                 self->targetFound = Field_FindHarvestable(self->GetMap(), &tx, &ty, &self->targetIndex);
-                data_022b7314 = self->targetIndex + 1;
+                g_SpriteWork_WorkerJobWater_0 = self->targetIndex + 1;
                 self->targetIndexValid = 1;
             } else {
                 int old = self->targetIndex;
@@ -2912,7 +2912,7 @@ void SpriteWork_WorkerJobHarvest(SpriteWorker *self, MapObj *arg, void *scene) {
                 Entity_SetDir(self, d);
             } else {
                 self->actionTimer = Rand_UpTo(180) + 60;
-                Entity_SetAnimSet(self, data_02154e44[Rand_UpTo(9)]);
+                Entity_SetAnimSet(self, s_SpriteWork_IdleAnims[Rand_UpTo(9)]);
                 Entity_SetDir(self, Rand_UpTo(3));
                 self->unk4C = 1;
                 rec->unk6 = 0;
@@ -2926,8 +2926,8 @@ void SpriteWork_WorkerJobHarvest(SpriteWorker *self, MapObj *arg, void *scene) {
         speed = 0x100;
         steps = 0x10;
     } else {
-        speed = data_02154dd4[self->level] << 8;
-        steps = data_02154e1c[self->level];
+        speed = s_SpriteWork_WalkSpeed[self->level] << 8;
+        steps = s_SpriteWork_WalkSteps[self->level];
     }
     if (self->stepCounter < steps) {
         if (self->animSet == 1) {
@@ -2998,7 +2998,7 @@ void SpriteWork_WorkerJobFish(SpriteWorker *self, MapObj *arg, void *scene) {
         self->actionTimer = Rand_UpTo(0x78) + 0x78;
     }
     s16 got;
-    if (FishSpot_Update(self->unk40, data_02154e0c[self->level], &got)) {
+    if (FishSpot_Update(self->unk40, s_SpriteWork_FishChance[self->level], &got)) {
         SpriteWork_WorkerGainExperience(self);
         SpriteRecOf(self->id)->bit2 = 1;
         Entity_SetAnimSet(self, 3);

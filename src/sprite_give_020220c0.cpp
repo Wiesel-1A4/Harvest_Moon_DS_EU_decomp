@@ -7,8 +7,8 @@
 
 extern "C" {
 
-extern const char data_02178e78[];
-extern const char data_02178e7c[];
+extern const char s_Fmt_HSprite_GiveScreenBuildList_0[];
+extern const char s_Txt_HSprite_GiveScreenBuildList_0[];
 extern GameData *g_GameData;
 
 int Sprite_GetEndTile(IconSpriteView *self);
@@ -133,8 +133,8 @@ void HSprite_GiveScreenBuildList(HSpriteGiveScreen *self) {
     for (id = start; id < end; id++) {
         if (g_GameData->spriteRecs[(u32)(id - 0x53)].rescued) {
             HSprite_GiveScreenAddRowIcon(self, id, n, y);
-            TextRenderer_Print(&self->renderer, &self->window, 0x13, y, data_02178e78, Entity_GetName(id));
-            TextRenderer_PrintTiles(&self->renderer, &self->window, 0x11, y + 2, data_02178e7c,
+            TextRenderer_Print(&self->renderer, &self->window, 0x13, y, s_Fmt_HSprite_GiveScreenBuildList_0, Entity_GetName(id));
+            TextRenderer_PrintTiles(&self->renderer, &self->window, 0x11, y + 2, s_Txt_HSprite_GiveScreenBuildList_0,
                                     g_GameData->spriteRecs[(u32)(id - 0x53)].value2 * 10 / 255);
             TextRenderer_DrawGauge(&self->renderer, &self->window, 0x10, y + 3, 10,
                                    g_GameData->spriteRecs[(u32)(id - 0x53)].value3 * 80 / 255, self->gaugePalette);

@@ -15,7 +15,7 @@
 struct SconMapStrip {
     u16 flags;        /* 0x00: SCONMAP_* */
     u16 dir;          /* 0x02: 0 = from the right, else from the left */
-    s16 y;            /* 0x04: top line of the strip (data_021558f8) */
+    s16 y;            /* 0x04: top line of the strip (s_Txt_SconMap_Init_0) */
     s16 winLeft;      /* 0x06: WIN0 x1 */
     s16 winRight;     /* 0x08: WIN0 x2 */
     s16 top;          /* 0x0A: first shown line */
@@ -55,7 +55,7 @@ struct SconMap {
     u32 bg2Ofs;        /* 0x18: the field's BG2 offset register value */
     s32 brightTarget;  /* 0x1C */
     SconMapStrip strips[3];     /* 0x20 (dsd: g_SconMapStrips) */
-    SconMapStrip irqStrips[3];  /* 0x80 (dsd: data_022ba1b0): copy made at V-Blank */
+    SconMapStrip irqStrips[3];  /* 0x80 (dsd: g_SconMap_0): copy made at V-Blank */
 };
 
 typedef char __check_SconMapStrip_size[(sizeof(SconMapStrip) == 0x20) ? 1 : -1];

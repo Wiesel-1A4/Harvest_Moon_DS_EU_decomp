@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern const int data_0214abd0[][3];  /* text id per child stage (Child_GetVariant) and affection level */
+extern const int s_Child_GetStageTextId_0[][3];  /* text id per child stage (Child_GetVariant) and affection level */
 u16 Child_GetVariant(void);
 int Child_GetStage(void);
 void _ZdlPv(void *p);
@@ -12,7 +12,7 @@ void _ZdlPv(void *p);
 /* Text id of the child's current stage. */
 // 0x02034ce0
 int Child_GetStageTextId(void) {
-    return data_0214abd0[Child_GetVariant()][Child_GetStage()];
+    return s_Child_GetStageTextId_0[Child_GetVariant()][Child_GetStage()];
 }
 
 // 0x02034d08
@@ -47,7 +47,7 @@ BOOL InRange_IntE(const int &v, const int &lo, const int &hi) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214abd0[] = {
+extern const u32 s_Child_GetStageTextId_0[] = {
     0x0000003a, 0x0000003f, 0x00000044, 0x0000003b, 0x00000040, 0x00000045, 0x0000003c, 0x00000041,
     0x00000046, 0x0000003d, 0x00000042, 0x00000047, 0x0000003e, 0x00000043, 0x00000048, 0x00000000,
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,

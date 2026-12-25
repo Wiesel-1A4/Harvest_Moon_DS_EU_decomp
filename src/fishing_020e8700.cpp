@@ -7,7 +7,7 @@
 
 extern "C" {
 
-extern FishRates *data_0218b4f4[];
+extern FishRates *s_FishRatesByWater[];
 extern GameData *g_GameData;
 void _ZN6BitRefC1EP8BitArrayj(BitRef *ref, IBitArray *array, u32 index);
 int FishRecord_CountAreaKinds(int slot);
@@ -30,7 +30,7 @@ int Fishing_RollResult(Fishing *self) {
     u8 r = Rand_UpTo(100);
     int idx = self->area;
     idx %= 10;
-    FishRates *rates = data_0218b4f4[idx];
+    FishRates *rates = s_FishRatesByWater[idx];
     if (r <= rates->none) {
         return 0;
     }

@@ -216,10 +216,10 @@ void *CharaGfx_ReadEntry(int id) {
  */
 namespace dp_def {
 extern "C" {
-extern char data_021b9af4[];
+extern char s_CharaGfx_ReadEntry_0[];
 #pragma explicit_zero_data on
 extern void *const s_BoyCharaPacks[] = {
-    (void *)data_021b9af4,
+    (void *)s_CharaGfx_ReadEntry_0,
 };
 u32 g_CharaGfx[3];
 u32 data_022bd618[2];

@@ -12,15 +12,15 @@ struct MineItemIcon {
 
 extern "C" {
 
-extern const MineItemIcon data_0214b98c[];
+extern const MineItemIcon s_MineItemIcons[];
 
 /* Sprite of entry `id`; its second value goes to *extra. */
 // 0x0203ebd4
 int MineItemsMenu_GetEntrySprite(TextListMenu *self, int id, int *extra) {
     if (extra != NULL) {
-        *extra = data_0214b98c[id - 2].extra;
+        *extra = s_MineItemIcons[id - 2].extra;
     }
-    return data_0214b98c[id - 2].sprite;
+    return s_MineItemIcons[id - 2].sprite;
 }
 
 }  // extern "C"
@@ -32,7 +32,7 @@ int MineItemsMenu_GetEntrySprite(TextListMenu *self, int id, int *extra) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214b98c[] = {
+extern const u32 s_MineItemIcons[] = {
     0x0000001b,
 };
 extern const u32 data_0214b990[] = {

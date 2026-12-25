@@ -6,17 +6,17 @@
 
 extern "C" {
 
-extern const char *const data_0214ad00[9];  /* planet names (event flags 0xAD..0xB5), French */
-extern const char *const data_0214ad24[9];  /* German */
-extern const char *const data_0214ad48[9];  /* Italian */
-extern const char *const data_0214ad6c[9];  /* Spanish */
-extern const char *const data_0214ad90[9];  /* English */
+extern const char *const s_SpriteListMenu_BuildLines_FR[9];  /* planet names (event flags 0xAD..0xB5), French */
+extern const char *const s_SpriteListMenu_BuildLines_DE[9];  /* German */
+extern const char *const s_SpriteListMenu_BuildLines_IT[9];  /* Italian */
+extern const char *const s_SpriteListMenu_BuildLines_ES[9];  /* Spanish */
+extern const char *const s_SpriteListMenu_BuildLines_EN[9];  /* English */
 extern const char s_FmtString[];  /* "%s" */
-extern const char data_0217bafc[];  /* "%djour(s) de plus" */
-extern const char data_0217bb10[];  /* "noch %d Tag(e)" */
-extern const char data_0217bb20[];  /* "Giorni rim: %d" */
-extern const char data_0217bb30[];  /* "%ddía(s) más" */
-extern const char data_0217bb40[];  /* "%dmore day(s)" */
+extern const char s_Txt_SpriteListMenu_BuildLines_FR[];  /* "%djour(s) de plus" */
+extern const char s_Txt_SpriteListMenu_BuildLines_DE[];  /* "noch %d Tag(e)" */
+extern const char s_Txt_SpriteListMenu_BuildLines_IT[];  /* "Giorni rim: %d" */
+extern const char s_Txt_SpriteListMenu_BuildLines_ES[];  /* "%ddía(s) más" */
+extern const char s_Txt_SpriteListMenu_BuildLines_EN[];  /* "%dmore day(s)" */
 extern GameData *g_GameData;
 void TextRenderer_DrawGauge(void *layer, void *window, int x, int y, int a4, int a5, int a6);
 void SpriteListMenu_BuildLines(SpriteListMenu *self, int x, int y);
@@ -77,19 +77,19 @@ void SpriteListMenu_BuildLines(SpriteListMenu *self, int x, int y) {
                 u8 lang = g_GameData->language;
                 if (lang == 2) {
                     TextListMenu_AddListIcon(self, (x + 9) * 8 + 0x28, py + 8, 0x27, 1, 0, 0);
-                    sprintf(buf + 9, data_0217bafc, rec[3]);
+                    sprintf(buf + 9, s_Txt_SpriteListMenu_BuildLines_FR, rec[3]);
                 } else if (lang == 3) {
                     TextListMenu_AddListIcon(self, (x + 0xc) * 8 + 0x28, py + 8, 0x27, 1, 0, 0);
-                    sprintf(buf + 0xc, data_0217bb10, rec[3]);
+                    sprintf(buf + 0xc, s_Txt_SpriteListMenu_BuildLines_DE, rec[3]);
                 } else if (lang == 4) {
                     TextListMenu_AddListIcon(self, (x + 0xc) * 8 + 0x28, py + 8, 0x27, 1, 0, 0);
-                    sprintf(buf + 0xc, data_0217bb20, rec[3]);
+                    sprintf(buf + 0xc, s_Txt_SpriteListMenu_BuildLines_IT, rec[3]);
                 } else if (lang == 5) {
                     TextListMenu_AddListIcon(self, (x + 0xe) * 8 + 0x28, py + 8, 0x27, 1, 0, 0);
-                    sprintf(buf + 0xe, data_0217bb30, rec[3]);
+                    sprintf(buf + 0xe, s_Txt_SpriteListMenu_BuildLines_ES, rec[3]);
                 } else if (lang == 1) {
                     TextListMenu_AddListIcon(self, (x + 0xd) * 8 + 0x28, py + 8, 0x27, 1, 0, 0);
-                    sprintf(buf + 0xd, data_0217bb40, rec[3]);
+                    sprintf(buf + 0xd, s_Txt_SpriteListMenu_BuildLines_EN, rec[3]);
                 }
             } else {
                 buf[0x10] = 0;
@@ -119,15 +119,15 @@ void SpriteListMenu_BuildLines(SpriteListMenu *self, int x, int y) {
             TextListMenu_AddListIcon(self, x * 8 + 0x28, py2, 0x58, 1, 0, 0);
             u8 lang = g_GameData->language;
             if (lang == 2) {
-                TextListMenu_AddLine(self, x + 2, y, s_FmtString, data_0214ad00[f - 0xad]);
+                TextListMenu_AddLine(self, x + 2, y, s_FmtString, s_SpriteListMenu_BuildLines_FR[f - 0xad]);
             } else if (lang == 3) {
-                TextListMenu_AddLine(self, x + 2, y, s_FmtString, data_0214ad24[f - 0xad]);
+                TextListMenu_AddLine(self, x + 2, y, s_FmtString, s_SpriteListMenu_BuildLines_DE[f - 0xad]);
             } else if (lang == 4) {
-                TextListMenu_AddLine(self, x + 2, y, s_FmtString, data_0214ad48[f - 0xad]);
+                TextListMenu_AddLine(self, x + 2, y, s_FmtString, s_SpriteListMenu_BuildLines_IT[f - 0xad]);
             } else if (lang == 5) {
-                TextListMenu_AddLine(self, x + 2, y, s_FmtString, data_0214ad6c[f - 0xad]);
+                TextListMenu_AddLine(self, x + 2, y, s_FmtString, s_SpriteListMenu_BuildLines_ES[f - 0xad]);
             } else if (lang == 1) {
-                TextListMenu_AddLine(self, x + 2, y, s_FmtString, data_0214ad90[f - 0xad]);
+                TextListMenu_AddLine(self, x + 2, y, s_FmtString, s_SpriteListMenu_BuildLines_EN[f - 0xad]);
             }
             py2 += 0x20;
             y += 4;
@@ -289,61 +289,61 @@ SpriteListMenu *SpriteListMenu_DeletingDtor(SpriteListMenu *self) {
  */
 namespace dp_def {
 extern "C" {
-extern char data_0217ba04[];
-extern char data_0217ba0c[];
-extern char data_0217ba14[];
-extern char data_0217ba1c[];
-extern char data_0217ba24[];
-extern char data_0217ba2c[];
-extern char data_0217ba34[];
-extern char data_0217ba3c[];
-extern char data_0217ba44[];
-extern char data_0217ba4c[];
-extern char data_0217ba54[];
-extern char data_0217ba5c[];
-extern char data_0217ba64[];
-extern char data_0217ba6c[];
-extern char data_0217ba74[];
-extern char data_0217ba7c[];
-extern char data_0217ba88[];
-extern char data_0217ba90[];
-extern char data_0217ba98[];
-extern char data_0217baa0[];
-extern char data_0217baa8[];
-extern char data_0217bab0[];
-extern char data_0217bab8[];
-extern char data_0217bac0[];
-extern char data_0217bac8[];
-extern char data_0217bad0[];
-extern char data_0217bad8[];
-extern char data_0217bae0[];
-extern char data_0217bae8[];
-extern char data_0217baf0[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_0[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_1[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_2[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_3[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_4[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_5[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_6[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_7[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_8[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_9[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_10[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_11[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_12[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_13[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_14[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_15[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_16[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_17[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_18[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_19[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_20[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_21[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_22[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_23[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_24[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_25[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_26[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_27[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_28[];
+extern char s_Txt_SpriteListMenu_DeletingDtor_29[];
 #pragma explicit_zero_data on
-extern void *const data_0214ad00[] = {
-    (void *)data_0217ba04, (void *)data_0217ba0c, (void *)data_0217ba14,
-    (void *)data_0217ba1c, (void *)data_0217ba24, (void *)data_0217ba2c,
-    (void *)data_0217ba34, (void *)data_0217ba3c, (void *)data_0217ba44,
+extern void *const s_SpriteListMenu_BuildLines_FR[] = {
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_0, (void *)s_Txt_SpriteListMenu_DeletingDtor_1, (void *)s_Txt_SpriteListMenu_DeletingDtor_2,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_3, (void *)s_Txt_SpriteListMenu_DeletingDtor_4, (void *)s_Txt_SpriteListMenu_DeletingDtor_5,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_6, (void *)s_Txt_SpriteListMenu_DeletingDtor_7, (void *)s_Txt_SpriteListMenu_DeletingDtor_8,
 };
-extern void *const data_0214ad24[] = {
-    (void *)data_0217ba4c, (void *)data_0217ba54, (void *)data_0217ba5c,
-    (void *)data_0217ba1c, (void *)data_0217ba24, (void *)data_0217ba64,
-    (void *)data_0217ba34, (void *)data_0217ba6c, (void *)data_0217ba74,
+extern void *const s_SpriteListMenu_BuildLines_DE[] = {
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_9, (void *)s_Txt_SpriteListMenu_DeletingDtor_10, (void *)s_Txt_SpriteListMenu_DeletingDtor_11,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_3, (void *)s_Txt_SpriteListMenu_DeletingDtor_4, (void *)s_Txt_SpriteListMenu_DeletingDtor_12,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_6, (void *)s_Txt_SpriteListMenu_DeletingDtor_13, (void *)s_Txt_SpriteListMenu_DeletingDtor_14,
 };
-extern void *const data_0214ad48[] = {
-    (void *)data_0217ba7c, (void *)data_0217ba88, (void *)data_0217ba90,
-    (void *)data_0217ba98, (void *)data_0217baa0, (void *)data_0217baa8,
-    (void *)data_0217bab0, (void *)data_0217bab8, (void *)data_0217bac0,
+extern void *const s_SpriteListMenu_BuildLines_IT[] = {
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_15, (void *)s_Txt_SpriteListMenu_DeletingDtor_16, (void *)s_Txt_SpriteListMenu_DeletingDtor_17,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_18, (void *)s_Txt_SpriteListMenu_DeletingDtor_19, (void *)s_Txt_SpriteListMenu_DeletingDtor_20,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_21, (void *)s_Txt_SpriteListMenu_DeletingDtor_22, (void *)s_Txt_SpriteListMenu_DeletingDtor_23,
 };
-extern void *const data_0214ad6c[] = {
-    (void *)data_0217ba7c, (void *)data_0217ba54, (void *)data_0217bac8,
-    (void *)data_0217ba98, (void *)data_0217bad0, (void *)data_0217baa8,
-    (void *)data_0217bab0, (void *)data_0217bad8, (void *)data_0217bae0,
+extern void *const s_SpriteListMenu_BuildLines_ES[] = {
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_15, (void *)s_Txt_SpriteListMenu_DeletingDtor_10, (void *)s_Txt_SpriteListMenu_DeletingDtor_24,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_18, (void *)s_Txt_SpriteListMenu_DeletingDtor_25, (void *)s_Txt_SpriteListMenu_DeletingDtor_20,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_21, (void *)s_Txt_SpriteListMenu_DeletingDtor_26, (void *)s_Txt_SpriteListMenu_DeletingDtor_27,
 };
-extern void *const data_0214ad90[] = {
-    (void *)data_0217bae8, (void *)data_0217ba54, (void *)data_0217baf0,
-    (void *)data_0217ba1c, (void *)data_0217ba24, (void *)data_0217ba64,
-    (void *)data_0217ba34, (void *)data_0217ba3c, (void *)data_0217ba74,
+extern void *const s_SpriteListMenu_BuildLines_EN[] = {
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_28, (void *)s_Txt_SpriteListMenu_DeletingDtor_10, (void *)s_Txt_SpriteListMenu_DeletingDtor_29,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_3, (void *)s_Txt_SpriteListMenu_DeletingDtor_4, (void *)s_Txt_SpriteListMenu_DeletingDtor_12,
+    (void *)s_Txt_SpriteListMenu_DeletingDtor_6, (void *)s_Txt_SpriteListMenu_DeletingDtor_7, (void *)s_Txt_SpriteListMenu_DeletingDtor_14,
     (void *)0x42a00000, (void *)0xa, NULL,
     (void *)0x4, NULL, NULL,
     NULL, NULL, NULL,
@@ -366,42 +366,42 @@ extern void *const data_0214ad90[] = {
     NULL, NULL, NULL,
     NULL, NULL, NULL,
 };
-char data_0217ba04[] = "Mercure";
-char data_0217ba0c[] = "V\xc2nus";
-char data_0217ba14[] = "Terre";
-char data_0217ba1c[] = "Mars";
-char data_0217ba24[] = "Jupiter";
-char data_0217ba2c[] = "Saturne";
-char data_0217ba34[] = "Uranus";
-char data_0217ba3c[] = "Neptune";
-char data_0217ba44[] = "Pluton";
-char data_0217ba4c[] = "Merkur";
-char data_0217ba54[] = "Venus";
-char data_0217ba5c[] = "Erde";
-char data_0217ba64[] = "Saturn";
-char data_0217ba6c[] = "Neptun";
-char data_0217ba74[] = "Pluto";
-char data_0217ba7c[] = "Mercurio";
-char data_0217ba88[] = "Venere";
-char data_0217ba90[] = "Terra";
-char data_0217ba98[] = "Marte";
-char data_0217baa0[] = "Giove";
-char data_0217baa8[] = "Saturno";
-char data_0217bab0[] = "Urano";
-char data_0217bab8[] = "Nettuno";
-char data_0217bac0[] = "Plutone";
-char data_0217bac8[] = "Tierra";
-char data_0217bad0[] = "J\xcepiter";
-char data_0217bad8[] = "Neptuno";
-char data_0217bae0[] = "Plut\xcan";
-char data_0217bae8[] = "Mercury";
-char data_0217baf0[] = "Earth";
+char s_Txt_SpriteListMenu_DeletingDtor_0[] = "Mercure";
+char s_Txt_SpriteListMenu_DeletingDtor_1[] = "V\xc2nus";
+char s_Txt_SpriteListMenu_DeletingDtor_2[] = "Terre";
+char s_Txt_SpriteListMenu_DeletingDtor_3[] = "Mars";
+char s_Txt_SpriteListMenu_DeletingDtor_4[] = "Jupiter";
+char s_Txt_SpriteListMenu_DeletingDtor_5[] = "Saturne";
+char s_Txt_SpriteListMenu_DeletingDtor_6[] = "Uranus";
+char s_Txt_SpriteListMenu_DeletingDtor_7[] = "Neptune";
+char s_Txt_SpriteListMenu_DeletingDtor_8[] = "Pluton";
+char s_Txt_SpriteListMenu_DeletingDtor_9[] = "Merkur";
+char s_Txt_SpriteListMenu_DeletingDtor_10[] = "Venus";
+char s_Txt_SpriteListMenu_DeletingDtor_11[] = "Erde";
+char s_Txt_SpriteListMenu_DeletingDtor_12[] = "Saturn";
+char s_Txt_SpriteListMenu_DeletingDtor_13[] = "Neptun";
+char s_Txt_SpriteListMenu_DeletingDtor_14[] = "Pluto";
+char s_Txt_SpriteListMenu_DeletingDtor_15[] = "Mercurio";
+char s_Txt_SpriteListMenu_DeletingDtor_16[] = "Venere";
+char s_Txt_SpriteListMenu_DeletingDtor_17[] = "Terra";
+char s_Txt_SpriteListMenu_DeletingDtor_18[] = "Marte";
+char s_Txt_SpriteListMenu_DeletingDtor_19[] = "Giove";
+char s_Txt_SpriteListMenu_DeletingDtor_20[] = "Saturno";
+char s_Txt_SpriteListMenu_DeletingDtor_21[] = "Urano";
+char s_Txt_SpriteListMenu_DeletingDtor_22[] = "Nettuno";
+char s_Txt_SpriteListMenu_DeletingDtor_23[] = "Plutone";
+char s_Txt_SpriteListMenu_DeletingDtor_24[] = "Tierra";
+char s_Txt_SpriteListMenu_DeletingDtor_25[] = "J\xcepiter";
+char s_Txt_SpriteListMenu_DeletingDtor_26[] = "Neptuno";
+char s_Txt_SpriteListMenu_DeletingDtor_27[] = "Plut\xcan";
+char s_Txt_SpriteListMenu_DeletingDtor_28[] = "Mercury";
+char s_Txt_SpriteListMenu_DeletingDtor_29[] = "Earth";
 char s_FmtString[] = "%s";
-char data_0217bafc[] = "%djour(s) de plus";
-char data_0217bb10[] = "noch %d Tag(e)";
-char data_0217bb20[] = "Giorni rim: %d";
-char data_0217bb30[] = "%dd\xc5" "a(s) m\xbds";
-char data_0217bb40[] = "%dmore day(s)";
+char s_Txt_SpriteListMenu_BuildLines_FR[] = "%djour(s) de plus";
+char s_Txt_SpriteListMenu_BuildLines_DE[] = "noch %d Tag(e)";
+char s_Txt_SpriteListMenu_BuildLines_IT[] = "Giorni rim: %d";
+char s_Txt_SpriteListMenu_BuildLines_ES[] = "%dd\xc5" "a(s) m\xbds";
+char s_Txt_SpriteListMenu_BuildLines_EN[] = "%dmore day(s)";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

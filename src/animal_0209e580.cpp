@@ -28,16 +28,16 @@ int Recipe_CountForUtensil(int category);
 
 extern "C" {
 
-extern const Item data_02152b28[];
+extern const Item s_ProductItemTemplates[];
 extern const Item s_EmptyItem;
 extern char vtbl_DayStamp[];
-extern char data_02189094[];
-extern char data_021890a4[];
-extern char data_021891b8[];
-extern char data_021893e0[];
-extern char data_021894f4[];
-extern char data_02189830[];
-extern char data_02189944[];
+extern char vtbl_AnimalRef[];
+extern char vtbl_AnimalDuck[];
+extern char vtbl_AnimalChicken[];
+extern char vtbl_AnimalSheep[];
+extern char vtbl_AnimalCow[];
+extern char vtbl_AnimalNone[];
+extern char vtbl_AnimalData[];
 extern GameData *g_GameData;
 void _ZN18ScopedRucksackViewD1Ev(void *view);
 int Recipe_GetCategoryStart(int category);
@@ -113,7 +113,7 @@ struct AnimalDataObj {
     int id;
 
     AnimalDataObj(int id, void *vt) {
-        vtable = data_02189944;
+        vtable = vtbl_AnimalData;
         this->id = id;
         vtable = vt;
     }
@@ -122,23 +122,23 @@ struct AnimalDataObj {
 // 0x0209e764
 /* Builds the accessor of animal `id` (entity 0x37..0x52); the class depends on the kind. */
 AnimalObj *AnimalRef_Init(AnimalObj *self, int id) {
-    self->vtable = data_02189094;
+    self->vtable = vtbl_AnimalRef;
     switch (g_GameData->animals[id - 0x37].kind) {
     case 1:
-        new (&self->dataVtable) AnimalDataObj(id, data_021894f4);
+        new (&self->dataVtable) AnimalDataObj(id, vtbl_AnimalCow);
         break;
     case 2:
-        new (&self->dataVtable) AnimalDataObj(id, data_021893e0);
+        new (&self->dataVtable) AnimalDataObj(id, vtbl_AnimalSheep);
         break;
     case 3:
-        new (&self->dataVtable) AnimalDataObj(id, data_021891b8);
+        new (&self->dataVtable) AnimalDataObj(id, vtbl_AnimalChicken);
         break;
     case 4:
-        new (&self->dataVtable) AnimalDataObj(id, data_021890a4);
+        new (&self->dataVtable) AnimalDataObj(id, vtbl_AnimalDuck);
         break;
     case 0:
     default:
-        new (&self->dataVtable) AnimalDataObj(id, data_02189830);
+        new (&self->dataVtable) AnimalDataObj(id, vtbl_AnimalNone);
         break;
     }
     return self;
@@ -146,14 +146,14 @@ AnimalObj *AnimalRef_Init(AnimalObj *self, int id) {
 
 // 0x0209e870
 AnimalObj *AnimalRef_Destroy(AnimalObj *self) {
-    self->vtable = data_02189094;
+    self->vtable = vtbl_AnimalRef;
     self->Data()->~AnimalData();
     return self;
 }
 
 // 0x0209e89c
 AnimalObj *AnimalRef_Delete(AnimalObj *self) {
-    self->vtable = data_02189094;
+    self->vtable = vtbl_AnimalRef;
     self->Data()->~AnimalData();
     _ZdlPv(self);
     return self;
@@ -448,25 +448,25 @@ Item Animal_CowGetMilk(AnimalData *self, int v) {
     AnimalRec *rec = RecOf(self);
     if (v == -1) {
         Item item;
-        CopyItem(&item, &data_02152b28[61]);
+        CopyItem(&item, &s_ProductItemTemplates[61]);
         item.variant = rec->productVariant;
         return item;
     }
     if (v >= 12000) {
         Item item;
-        CopyItem(&item, &data_02152b28[62]);
+        CopyItem(&item, &s_ProductItemTemplates[62]);
         item.variant = rec->productVariant;
         return item;
     }
     if (v >= 7000) {
         Item item;
-        CopyItem(&item, &data_02152b28[63]);
+        CopyItem(&item, &s_ProductItemTemplates[63]);
         item.variant = rec->productVariant;
         return item;
     }
     if (v >= 4000) {
         Item item;
-        CopyItem(&item, &data_02152b28[64]);
+        CopyItem(&item, &s_ProductItemTemplates[64]);
         item.variant = rec->productVariant;
         return item;
     }
@@ -478,25 +478,25 @@ Item Animal_SheepGetWool(AnimalData *self, int v) {
     AnimalRec *rec = RecOf(self);
     if (v == -1) {
         Item item;
-        CopyItem(&item, &data_02152b28[65]);
+        CopyItem(&item, &s_ProductItemTemplates[65]);
         item.variant = rec->productVariant;
         return item;
     }
     if (v >= 5) {
         Item item;
-        CopyItem(&item, &data_02152b28[66]);
+        CopyItem(&item, &s_ProductItemTemplates[66]);
         item.variant = rec->productVariant;
         return item;
     }
     if (v >= 3) {
         Item item;
-        CopyItem(&item, &data_02152b28[67]);
+        CopyItem(&item, &s_ProductItemTemplates[67]);
         item.variant = rec->productVariant;
         return item;
     }
     if (v >= 1) {
         Item item;
-        CopyItem(&item, &data_02152b28[68]);
+        CopyItem(&item, &s_ProductItemTemplates[68]);
         item.variant = rec->productVariant;
         return item;
     }
@@ -506,7 +506,7 @@ Item Animal_SheepGetWool(AnimalData *self, int v) {
 // 0x0209f6d4
 Item Animal_ChickenGetEgg(AnimalData *self, int v) {
     AnimalRec *rec = &REC(self);
-    Item item = data_02152b28[69];
+    Item item = s_ProductItemTemplates[69];
     u32 x = rec->unk0_21;
     s16 id;
     if (x >= 800) {
@@ -524,7 +524,7 @@ Item Animal_ChickenGetEgg(AnimalData *self, int v) {
 // 0x0209f774
 Item Animal_DuckGetEgg(AnimalData *self, int v) {
     AnimalRec *rec = &REC(self);
-    Item item = data_02152b28[70];
+    Item item = s_ProductItemTemplates[70];
     u32 x = rec->unk0_21;
     s16 id;
     if (x >= 800) {
@@ -1322,7 +1322,7 @@ void AnimalData_DeletingDtor(void);
 void DayStamp_Dtor(void);
 void DayStamp_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u32 data_02152b28[] = {
+extern const u32 s_ProductItemTemplates[] = {
     0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000,
@@ -1338,11 +1338,11 @@ extern const u32 data_02152c28[] = {
 u32 data_02189074[] = {
     0xffff0000, 0x00000002, 0x00000052, 0x00000037, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
 };
-void *data_02189094[] = {
+void *vtbl_AnimalRef[] = {
     (void *)AnimalRef_Destroy, (void *)AnimalRef_Delete, NULL,
     NULL,
 };
-void *data_021890a4[] = {
+void *vtbl_AnimalDuck[] = {
     (void *)AnimalDuck_Dtor, (void *)AnimalDuck_DeletingDtor, (void *)Animal_IsEmpty,
     (void *)Animal_BirdGetStage, (void *)Animal_GetCondition, (void *)AnimalCommon_IsPregnant,
     (void *)AnimalCommon_SetPregnant, (void *)Animal_GetBirthday, (void *)Animal_SetBirthday,
@@ -1367,7 +1367,7 @@ void *data_021890a4[] = {
     (void *)Animal_GetUnkB0, (void *)Animal_SetUnkB0, (void *)Animal_IsAway,
     (void *)Animal_SetAway, NULL, NULL,
 };
-void *data_021891b8[] = {
+void *vtbl_AnimalChicken[] = {
     (void *)AnimalChicken_Dtor, (void *)AnimalChicken_DeletingDtor, (void *)Animal_IsEmpty,
     (void *)Animal_BirdGetStage, (void *)Animal_GetCondition, (void *)AnimalCommon_IsPregnant,
     (void *)AnimalCommon_SetPregnant, (void *)Animal_GetBirthday, (void *)Animal_SetBirthday,
@@ -1415,7 +1415,7 @@ void *data_021891b8[] = {
     (void *)Animal_GetUnkB0, (void *)Animal_SetUnkB0, (void *)Animal_IsAway,
     (void *)Animal_SetAway, NULL, NULL,
 };
-void *data_021893e0[] = {
+void *vtbl_AnimalSheep[] = {
     (void *)AnimalSheep_Dtor, (void *)AnimalSheep_DeletingDtor, (void *)Animal_IsEmpty,
     (void *)Animal_SheepGetStage, (void *)Animal_GetCondition, (void *)Animal_IsPregnant,
     (void *)Animal_SetPregnant, (void *)Animal_GetBirthday, (void *)Animal_SetBirthday,
@@ -1440,7 +1440,7 @@ void *data_021893e0[] = {
     (void *)Animal_GetUnkB0, (void *)Animal_SetUnkB0, (void *)Animal_IsAway,
     (void *)Animal_SetAway, NULL, NULL,
 };
-void *data_021894f4[] = {
+void *vtbl_AnimalCow[] = {
     (void *)AnimalCow_Dtor, (void *)AnimalCow_DeletingDtor, (void *)Animal_IsEmpty,
     (void *)Animal_CowGetStage, (void *)Animal_GetCondition, (void *)Animal_IsPregnant,
     (void *)Animal_SetPregnant, (void *)Animal_GetBirthday, (void *)Animal_SetBirthday,
@@ -1511,7 +1511,7 @@ void *data_021894f4[] = {
     (void *)Animal_GetUnkB0, (void *)Animal_SetUnkB0, (void *)Animal_IsAway,
     (void *)Animal_SetAway, NULL, NULL,
 };
-void *data_02189830[] = {
+void *vtbl_AnimalNone[] = {
     (void *)AnimalNone_Dtor, (void *)AnimalNone_DeletingDtor, (void *)AnimalNone_IsEmpty,
     (void *)AnimalNone_GetStage, (void *)AnimalNone_GetCondition, (void *)AnimalCommon_IsPregnant,
     (void *)AnimalCommon_SetPregnant, (void *)AnimalNone_GetBirthday, (void *)AnimalNone_SetBirthday,
@@ -1536,7 +1536,7 @@ void *data_02189830[] = {
     (void *)AnimalNone_GetUnkB0, (void *)AnimalNone_SetUnkB0, (void *)AnimalNone_IsAway,
     (void *)AnimalNone_SetAway, NULL, NULL,
 };
-void *data_02189944[] = {
+void *vtbl_AnimalData[] = {
     (void *)AnimalData_Dtor, (void *)AnimalData_DeletingDtor, NULL,
     NULL, NULL, (void *)AnimalCommon_IsPregnant,
     (void *)AnimalCommon_SetPregnant, NULL, (void *)AnimalNone_SetBirthday,

@@ -26,7 +26,7 @@ struct CodeRange {
     u32 offset; /* 0x4: index of `first` in the table */
 };
 
-/* View of a code map section (vtable data_0218aaf8 = {D1 CodeMap_Dtor (empty), D0 CodeMap_DeletingDtor}). */
+/* View of a code map section (vtable vtbl_CodeMap = {D1 CodeMap_Dtor (empty), D0 CodeMap_DeletingDtor}). */
 struct CodeMap {
     void *vtable;                /* 0x0 */
     const CodeMapHeader *header; /* 0x4 */
@@ -41,7 +41,7 @@ public:
 };
 
 /*
- * Font (0x34 bytes, vtable data_0218aae8 = {D1 Font_Dtor, D0 Font_DeletingDtor}), constructed by
+ * Font (0x34 bytes, vtable vtbl_Font = {D1 Font_Dtor, D0 Font_DeletingDtor}), constructed by
  * Font_Init(self, language) (the language is not used).
  */
 struct Font {
@@ -52,9 +52,9 @@ struct Font {
 };
 
 /*
- * Owner of the font (8 bytes, vtable data_0218ab08 = {D1 FontManager_Dtor, D0 FontManager_DeletingDtor}), created
+ * Owner of the font (8 bytes, vtable vtbl_FontManager = {D1 FontManager_Dtor, D0 FontManager_DeletingDtor}), created
  * once by the title screen (`new FontManager(language)`) and deleted by main(). Its base class
- * registers the instance in g_FontManager (vtable data_0218aba0, ctor FontManagerBase_Construct, base
+ * registers the instance in g_FontManager (vtable vtbl_FontManagerBase, ctor FontManagerBase_Construct, base
  * destructor FontManagerBase_BaseDtor, D1/D0 FontManagerBase_Dtor/FontManagerBase_DeletingDtor).
  */
 struct FontManager {

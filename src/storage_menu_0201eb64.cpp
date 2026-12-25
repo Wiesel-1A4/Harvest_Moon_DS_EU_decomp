@@ -14,29 +14,29 @@
 extern "C" {
 
 extern const Item s_EmptyItem;
-extern const int data_02177d94;
-extern const int data_02177d98;
-extern const int data_02177d9c;
-extern const int data_02177da0;
-extern const int data_02177da4;
-extern const int data_02177dac;
-extern const int data_02177e10;
-extern const int data_02177e14;
-extern const int data_02177e18;
-extern const int data_02177e1c;
-extern const int data_02177e20;
-extern const int data_02177e24;
-extern const int data_02177e28;
-extern const int data_02177e2c;
-extern const int data_02177e30;
-extern const int data_02177e34;
-extern const int data_02177e38;
-extern const int data_02177e3c;
-extern const int data_02177e40;
-extern const int data_02177e44;
-extern const int data_02177e48;
-extern const int data_02177e4c;
-extern char data_021bf918[];
+extern const int s_StIsStoragePos_0;
+extern const int s_StIsStoragePos_1;
+extern const int s_StIsRucksackPos_0;
+extern const int s_StIsRucksackPos_1;
+extern const int s_StIsEquipPos_0;
+extern const int s_StIsEquipPos_1;
+extern const int s_StorageMenu_GetItemAt_0;
+extern const int s_StorageMenu_GetItemAt_1;
+extern const int s_StorageMenu_GetItemAt_2;
+extern const int s_StorageMenu_GetItemAt_3;
+extern const int s_StorageMenu_SetItemAt_0;
+extern const int s_StorageMenu_SetItemAt_1;
+extern const int s_StorageMenu_SetItemAt_2;
+extern const int s_StorageMenu_SetItemAt_3;
+extern const int s_StorageMenu_PosToSlot_0;
+extern const int s_StorageMenu_PosToSlot_1;
+extern const int s_StorageMenu_PosToSlot_2;
+extern const int s_StorageMenu_PosToSlot_3;
+extern const int s_StorageMenu_SlotToPos_0;
+extern const int s_StorageMenu_SlotToPos_1;
+extern const int s_StorageMenu_SlotToPos_2;
+extern const int s_StorageMenu_SlotToPos_3;
+extern char g_StorageMenu_MoveItem_12[];
 void StorageMenu_DropSelection(StorageMenu *self);
 BOOL InRange_IntB(const int &v, const int &lo, const int &hi);
 BOOL InRange_IntC(const int &v, const int &lo, const int &hi);
@@ -66,9 +66,9 @@ RucksackViewObj *RucksackView_Construct(RucksackViewObj *self);
 void Fade_Start(int a0, int a1, int a2);
 
 /* Puts the picked-up item into the rucksack (one, or the whole stack when cursorTimer >= 8). */
-static inline BOOL StIsEquipPos(int pos) { return InRange_IntC(pos, data_02177da4, data_02177dac); }
-static inline BOOL StIsRucksackPos(int pos) { return InRange_IntC(pos, data_02177d9c, data_02177da0); }
-static inline BOOL StIsStoragePos(int pos) { return InRange_IntC(pos, data_02177d94, data_02177d98); }
+static inline BOOL StIsEquipPos(int pos) { return InRange_IntC(pos, s_StIsEquipPos_0, s_StIsEquipPos_1); }
+static inline BOOL StIsRucksackPos(int pos) { return InRange_IntC(pos, s_StIsRucksackPos_0, s_StIsRucksackPos_1); }
+static inline BOOL StIsStoragePos(int pos) { return InRange_IntC(pos, s_StIsStoragePos_0, s_StIsStoragePos_1); }
 
 // 0x0201eb64
 void StorageMenu_PutIntoRucksack(StorageMenu *self) {
@@ -131,7 +131,7 @@ void StorageMenu_StoreSelected(StorageMenu *self) {
             }
             if (!StorageMenu_Accepts(self, &item)) {
                 StorageMenu_ShowRejectText(self);
-                data_021bf918[2] = 1;
+                g_StorageMenu_MoveItem_12[2] = 1;
                 return;
             }
             int amount;
@@ -186,14 +186,14 @@ BOOL StorageMenu_GetItemAt(StorageMenu *self, int pos, Item *out) {
         *out = *Player_GetAccessory();
         return TRUE;
     }
-    if (InRange_IntC(pos, data_02177e10, data_02177e14)) {
+    if (InRange_IntC(pos, s_StorageMenu_GetItemAt_0, s_StorageMenu_GetItemAt_1)) {
         RucksackViewObj view;
         RucksackView_Construct(&view);
         *out = view.items->At(pos - 3);
         _ZN18ScopedRucksackViewD1Ev(&view);
         return TRUE;
     }
-    if (!InRange_IntC(pos, data_02177e18, data_02177e1c)) {
+    if (!InRange_IntC(pos, s_StorageMenu_GetItemAt_2, s_StorageMenu_GetItemAt_3)) {
         return FALSE;
     }
     *out = self->storage.items->At(pos - 0x39);
@@ -221,14 +221,14 @@ BOOL StorageMenu_SetItemAt(StorageMenu *self, int pos, const Item *in) {
     case 2:
         return Player_SetAccessory(in);
     }
-    if (InRange_IntC(pos, data_02177e20, data_02177e24)) {
+    if (InRange_IntC(pos, s_StorageMenu_SetItemAt_0, s_StorageMenu_SetItemAt_1)) {
         RucksackViewObj view;
         RucksackView_Construct(&view);
         view.items->At(pos - 3) = *in;
         _ZN18ScopedRucksackViewD1Ev(&view);
         return TRUE;
     }
-    if (!InRange_IntC(pos, data_02177e28, data_02177e2c)) {
+    if (!InRange_IntC(pos, s_StorageMenu_SetItemAt_2, s_StorageMenu_SetItemAt_3)) {
         return FALSE;
     }
     self->storage.items->At(pos - 0x39) = *in;
@@ -246,14 +246,14 @@ int StorageMenu_PosToSlot(StorageMenu *self, int pos) {
     case 2:
         return 5;
     }
-    if (InRange_IntC(pos, data_02177e30, data_02177e34)) {
+    if (InRange_IntC(pos, s_StorageMenu_PosToSlot_0, s_StorageMenu_PosToSlot_1)) {
         int i = pos - 3;
         int hi = (self->pageFirst + 1) * 18;
         int lo = self->pageFirst * 18;
         if (i >= lo && i < hi) {
             return i - lo + 6;
         }
-    } else if (InRange_IntC(pos, data_02177e38, data_02177e3c)) {
+    } else if (InRange_IntC(pos, s_StorageMenu_PosToSlot_2, s_StorageMenu_PosToSlot_3)) {
         int i = pos - 0x39;
         int hi = (self->pageSecond + 1) * 18;
         int lo = self->pageSecond * 18;
@@ -275,11 +275,11 @@ int StorageMenu_SlotToPos(StorageMenu *self, int slot) {
     case 5:
         return 2;
     }
-    if (InRange_IntB(slot, data_02177e40, data_02177e44)) {
+    if (InRange_IntB(slot, s_StorageMenu_SlotToPos_0, s_StorageMenu_SlotToPos_1)) {
         int i = self->pageFirst * 18 + (slot - 6);
         return i + 3;
     }
-    if (!InRange_IntB(slot, data_02177e48, data_02177e4c)) {
+    if (!InRange_IntB(slot, s_StorageMenu_SlotToPos_2, s_StorageMenu_SlotToPos_3)) {
         return -1;
     }
     int j = self->pageSecond * 18 + (slot - 0x18);

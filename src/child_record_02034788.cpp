@@ -1,4 +1,4 @@
-/* List menu: child status (ChildRecordMenu, vtable data_0217b814) - methods. */
+/* List menu: child status (ChildRecordMenu, vtable s_ChildRecordMenu_Construct_0) - methods. */
 
 #include "game/ListMenu.h"
 

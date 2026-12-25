@@ -17,7 +17,7 @@
 
 extern "C" {
 
-extern char data_02177798[];  /* "/console/icon.bin" */
+extern char s_Path_Icon_Load_0[];  /* "/console/icon.bin" */
 int FileObj_Seek(FileObj *file, int offset, int whence);
 u8 *Pal_GetObj(BOOL mainScreen);
 u8 *Pal_GetObjExt(BOOL mainScreen);
@@ -43,7 +43,7 @@ void Icon_Load(IconSpriteView *self, int index, int tile, int palette, u8 mainSc
     int ms;
     ms = *(int *)&mainScreen;
     FileObj file;
-    file.Open(data_02177798);
+    file.Open(s_Path_Icon_Load_0);
     FileObj_Seek(&file, index * 0xA0, 0);
     pltt = Pal_GetObj(ms) + palette * 32;
     copy = Pal_GetObjBase(ms) + palette * 32;
@@ -68,7 +68,7 @@ void Icon_Load256(IconSpriteView *self, int index, int tile, int palette, u8 mai
     ms = *(int *)&mainScreen;
     FileObj file;
     u8 buf[0x80];
-    file.Open(data_02177798);
+    file.Open(s_Path_Icon_Load_0);
     FileObj_Seek(&file, index * 0xA0, 0);
     pltt = Pal_GetObjExt(ms) + palette * 32;
     copy = Pal_GetObjExtBase(ms) + palette * 32;

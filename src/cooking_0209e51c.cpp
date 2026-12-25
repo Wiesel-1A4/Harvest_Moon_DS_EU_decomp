@@ -5,7 +5,7 @@
 
 extern "C" {
 
-extern const Item data_02152a30[];
+extern const Item s_EmptyItems_Cooking[];
 void GameVar_Set(int id, int value);
 void Inventory_AddItem(const Item *item, int count);
 
@@ -25,7 +25,7 @@ void Cooking_AddDish(int recipe) {
         GameVar_Set(0x60, 1);
     }
     Item item;
-    CopyItemHiFirst(&item, &data_02152a30[61]);
+    CopyItemHiFirst(&item, &s_EmptyItems_Cooking[61]);
     item.id = Recipe_GetDish(recipe);
     Inventory_AddItem(&item, 1);
 }
@@ -39,7 +39,7 @@ void Cooking_AddDish(int recipe) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_02152a30[] = {
+extern const u32 s_EmptyItems_Cooking[] = {
     0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000,

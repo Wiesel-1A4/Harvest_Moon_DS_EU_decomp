@@ -51,8 +51,8 @@ public:
 extern "C" {
 
 extern void *vtbl_HeapArrayU32[];
-extern const char data_021746b8[];  /* "sound/sound_data.sdat" */
-extern void *data_02174704[];
+extern const char s_Path_main_0[];  /* "sound/sound_data.sdat" */
+extern void *vtbl_SceneManager[];
 extern GameData *g_GameData;
 extern ItemMsgArchive *g_ItemMsgArchive;
 extern Deletable *g_FontManager;
@@ -150,7 +150,7 @@ void main(void) {
     Pal_Init();
     CharaGfx_Init();
     Sound_Init();
-    Sound_LoadArchive(data_021746b8);
+    Sound_LoadArchive(s_Path_main_0);
     Sound_InitHandles();
     Sound_SetMasterVolume(0x7f);
     Sound_InitStreams();
@@ -478,7 +478,7 @@ HeapArrayU32Member *_ZN2vt12HeapArrayU32D1Ev(HeapArrayU32Member *self) {
 // 0x0200135c
 SceneManager *SceneManager_Construct(SceneManager *self) {
     SceneManagerBase_Construct(self);
-    *(void **)self = data_02174704;
+    *(void **)self = vtbl_SceneManager;
     self->scene = NULL;
     self->result = 0;
     self->scene = (Scene *)_Znam(SCENE_BUFFER_SIZE);
@@ -514,7 +514,7 @@ void *vtbl_HeapArrayU32[] = {
     (void *)_ZNK2vt12HeapArrayU324SizeEv, (void *)_ZN2vt12HeapArrayU322AtEi, (void *)_ZNK2vt12HeapArrayU322AtEi,
     (void *)_ZNK2vt12HeapArrayU326OffsetEv,
 };
-char data_021746b8[] = "sound/sound_data.sdat";
+char s_Path_main_0[] = "sound/sound_data.sdat";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

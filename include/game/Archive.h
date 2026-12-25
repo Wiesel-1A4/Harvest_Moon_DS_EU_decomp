@@ -14,13 +14,13 @@
  *   0x08 IsEmpty, 0x0C Count, 0x10 GetSize(i), 0x14 Read(i, size, buf), 0x18 GetOffset(i),
  *   0x1C IsValid(i) (i < Count() - 1).
  * Implementations:
- *  - RomArchive (vtable data_0218ad44, 0xC bytes): FSFileID; Read seeks to GetOffset(i) and reads
+ *  - RomArchive (vtable vtbl_RomArchive, 0xC bytes): FSFileID; Read seeks to GetOffset(i) and reads
  *    min(size, GetSize(i)) bytes (_ZN2vt7Archive4ReadEijPv); the rest is pure.
- *  - ScriptArchive (vtable data_0218ac94, 0x10, ScriptVM.h): RomArchive + count; offsets and sizes
+ *  - ScriptArchive (vtable vtbl_ScriptArchive, 0x10, ScriptVM.h): RomArchive + count; offsets and sizes
  *    are read from the ROM each time (ctor ScriptArchive_Construct).
- *  - IndexedArchive (vtable data_0218acbc, 0x18, ItemMsgArchive.h): RomArchive + the offset table
+ *  - IndexedArchive (vtable vtbl_IndexedArchive, 0x18, ItemMsgArchive.h): RomArchive + the offset table
  *    in a HeapArray<u32> (ctor IndexedArchive_Construct).
- *  - MemArchive (vtable data_0218ad6c, 0x10): the whole file in a HeapArray<u8> (load
+ *  - MemArchive (vtable vtbl_MemArchive, 0x10): the whole file in a HeapArray<u8> (load
  *    MemArchive_Load); its D1 0x020BE0C4 is the inline copy emitted with the font code.
  * Everything is written with explicit vptr stores (the vtables are still delinked data).
  */
@@ -64,10 +64,10 @@ struct MemArchive : IArchive {
 };
 
 extern "C" {
-extern char data_0218ad44[];  /* RomArchive vtable + 8 */
-extern char data_0218ac94[];  /* ScriptArchive vtable + 8 */
-extern char data_0218acbc[];  /* IndexedArchive vtable + 8 */
-extern char data_0218ad6c[];  /* MemArchive vtable + 8 */
+extern char vtbl_RomArchive[];  /* RomArchive vtable + 8 */
+extern char vtbl_ScriptArchive[];  /* ScriptArchive vtable + 8 */
+extern char vtbl_IndexedArchive[];  /* IndexedArchive vtable + 8 */
+extern char vtbl_MemArchive[];  /* MemArchive vtable + 8 */
 extern char vtbl_HeapArrayU8[];  /* HeapArray<u8> vtable + 8 */
 extern char vtbl_HeapArrayU32[];  /* HeapArray<u32> vtable + 8 */
 

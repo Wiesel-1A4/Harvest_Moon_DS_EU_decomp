@@ -115,7 +115,7 @@ struct FsEnts3474 {
  * at +0x70.
  */
 struct FieldScene {
-    void *vtable;                /* 0x0000: _ZTVN2vt10FieldSceneE+0x8 (Scene base vtable data_02174714 first) */
+    void *vtable;                /* 0x0000: _ZTVN2vt10FieldSceneE+0x8 (Scene base vtable vtbl_Scene first) */
     int next;                    /* 0x0004: Scene::next, 2 */
     ScriptRunner runner;         /* 0x0008: vtable _ZTVN2vt10FieldSceneE+0x30; runner.context != 0 stops the clock */
     u8 ent34[0xAC];              /* 0x038C: entity 0x34 (ctor Pets_Construct(this, scene)) */

@@ -9,7 +9,7 @@
  * Menu-like state base (src/menu_state_0201839c.cpp): a State over the field-state base (vtable
  * vtbl_FieldStateBase, object at +0xC built by BottomWindow_Construct, like TalkState) with a 32 x 24 BG0
  * screen on the sub engine copied from the screen table s_WindowFrameTemplates.
- * Constructor MenuState_Construct(self, owner, id, screen), vtable data_02177628 = {D1 MenuState_Dtor,
+ * Constructor MenuState_Construct(self, owner, id, screen), vtable vtbl_MenuState = {D1 MenuState_Dtor,
  * D0 MenuState_DeletingDtor, Update MenuState_Update, Draw MenuState_Draw, State default State_DefaultDrawMain,
  * MenuState_Load, MenuState_PostVBlank, State defaults, OnMessage MenuState_OnMessage}; destructor body
  * MenuState_DtorBody. Derived: the list screens (ListState.h), the calendar (CalendarState.h), the

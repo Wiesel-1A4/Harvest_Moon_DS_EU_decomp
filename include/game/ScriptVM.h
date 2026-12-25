@@ -6,10 +6,10 @@
 
 /*
  * Event-script VM (bytecode format: docs/systems/scripts-events.md). Classes:
- *   ScriptVM      base (vtable data_0218cb98 = {D1 ScriptVM_Dtor, D0 ScriptVM_DeletingDtor, Run _ZN8ScriptVM3RunEv,
+ *   ScriptVM      base (vtable vtbl_ScriptVM = {D1 ScriptVM_Dtor, D0 ScriptVM_DeletingDtor, Run _ZN8ScriptVM3RunEv,
  *                 CallNative pure}), ctor ScriptVM_Construct, D2 ScriptVM_BaseDtor; code in
  *                 src/script_vm_0212bd20.cpp (RIFF parser, run loop, opcode interpreter).
- *   ScriptRunner  loads scripts from script/Script<lang>.bin (vtable data_0218caec = {D1 ScriptRunner_Dtor,
+ *   ScriptRunner  loads scripts from script/Script<lang>.bin (vtable vtbl_ScriptRunner = {D1 ScriptRunner_Dtor,
  *                 D0 ScriptRunner_DeletingDtor, Run _ZN8ScriptVM3RunEv, CallNative ScriptRunner::CallNative (0x02128100,
  *                 src/scriptvm_021280a0.cpp: the common natives 2..0x12, 0x3B..0x3D, 0x44, 0x54..0x66,
  *                 0x7C..0x99, 0xA0..0xAE, 0xCB, 0xCC, 0x12A, 0x132), OnLoad _ZN12ScriptRunner6OnLoadEv,
@@ -27,7 +27,7 @@
 #define SCRIPT_NUM_VARS 100
 #define SCRIPT_NUM_ARGS 7
 
-/* Operand stack (0x198 bytes at ScriptVM+0x28), vtable data_0218cbb0 = {D1 ScriptStack_Dtor, D0 ScriptStack_DeletingDtor}. */
+/* Operand stack (0x198 bytes at ScriptVM+0x28), vtable vtbl_ScriptStack = {D1 ScriptStack_Dtor, D0 ScriptStack_DeletingDtor}. */
 struct ScriptStack {
     void *vtable;                    /* 0x000 */
     s32 data[SCRIPT_STACK_SIZE];     /* 0x004 */
@@ -91,7 +91,7 @@ public:
 };
 
 /*
- * Counted archive of script files (0x10 bytes, vtable data_0218ac94, ctor ScriptArchive_Construct(self, path)),
+ * Counted archive of script files (0x10 bytes, vtable vtbl_ScriptArchive, ctor ScriptArchive_Construct(self, path)),
  * created with operator new (_Znwm).
  */
 class ScriptArchive {

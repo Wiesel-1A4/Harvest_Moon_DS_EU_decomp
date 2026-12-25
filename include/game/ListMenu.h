@@ -13,7 +13,7 @@
  * 0x260 printf-style text lines.
  *
  * ListMenuBase (src/list_menu_02030aec.cpp): constructor ListMenuBase_Construct(self, owner, id, screen,
- *   fadeIn, scroll), vtable data_0217af44 = {D1 ListMenuBase_Dtor, D0 ListMenuBase_DeletingDtor, Update
+ *   fadeIn, scroll), vtable vtbl_ListMenuBase = {D1 ListMenuBase_Dtor, D0 ListMenuBase_DeletingDtor, Update
  *   ListMenuBase_Update, Draw ListMenuBase_Draw, State default State_DefaultDrawMain, Load ListMenuBase_Load,
  *   ListMenuBase_PostVBlank, State defaults State_DefaultOnNewDay/State_DefaultVfunc20/State_DefaultVfunc24, OnMessage
  *   MenuState_OnMessage, then the list menu slots (ListMenuV): 0x2C InitWindow ListMenuBase_InitWindow,
@@ -24,7 +24,7 @@
  *   player page PlayerRecordMenu (0x0203FAF4) and 0x0204743C.
  * TextListMenu (src/text_list_menu_020319f4.cpp .. unk_0203217c.cpp): constructor TextListMenu_Construct(self,
  *   owner, id, screen, scroll) = the base constructor with fadeIn = true, scroll = false, then
- *   it scrolls itself; vtable data_0217b14c = {D1 TextListMenu_Dtor, D0 TextListMenu_DeletingDtor, Update
+ *   it scrolls itself; vtable s_TextListMenu_Construct_0 = {D1 TextListMenu_Dtor, D0 TextListMenu_DeletingDtor, Update
  *   TextListMenu_Update, the rest as ListMenuBase}.
  *
  * Commands: ListMenuBase_LoadCommandCells(self, cells) loads the button cells (cons_obj entry) and clears the
@@ -164,7 +164,7 @@ LM_ASSERT_OFFSET(TextListMenu, lastIcon, 0xBAB8);
 typedef char __check_TextListMenu_size[(sizeof(TextListMenu) == 0xBABC) ? 1 : -1];
 
 /*
- * Player page (constructor PlayerRecordMenu_Construct(self, owner), vtable data_0217e624; game/RecordPage.h):
+ * Player page (constructor PlayerRecordMenu_Construct(self, owner), vtable s_PlayerRecordMenu_Construct_0; game/RecordPage.h):
  * title, birthday, touch-screen high scores ...
  */
 struct PlayerRecordMenu : ListMenuBase {
@@ -176,7 +176,7 @@ struct PlayerRecordMenu : ListMenuBase {
 LM_ASSERT_OFFSET(PlayerRecordMenu, eventFlag287, 0x382D);
 
 /*
- * Building information (constructor BuildingListMenu_Construct(self, owner, id), vtable data_0217b1d8 =
+ * Building information (constructor BuildingListMenu_Construct(self, owner, id), vtable vtbl_BuildingListMenu =
  * {D1 BuildingListMenu_Dtor, D0 BuildingListMenu_DeletingDtor, ..., OnMessage BuildingListMenu_OnMessage, InitWindow BuildingListMenu_InitWindow,
  * DrawTitle BuildingListMenu_DrawTitle, Refresh BuildingListMenu_Refresh}): house level, barn / coop animals and the
  * farm buildings.
@@ -187,14 +187,14 @@ struct BuildingListMenu : TextListMenu {
 /*
  * Recipe screen (state 0x1A, recipe g_RecipeShown; constructors RecipeScreen C1 /
  * C2 in src/recipe_screen_02035fcc.cpp,
- * vtable data_0217be04 = {D1 RecipeScreen_Dtor, D0 RecipeScreen_DeletingDtor, Update RecipeScreen_Update, Draw
+ * vtable vtbl_RecipeScreen = {D1 RecipeScreen_Dtor, D0 RecipeScreen_DeletingDtor, Update RecipeScreen_Update, Draw
  * RecipeScreen_Draw, State default, RecipeScreen_Load, RecipeScreen_PostVBlank, State defaults, OnMessage
  * MenuState_OnMessage, GetSlotItem RecipeScreen_GetSlotItem, Redraw RecipeScreen_Redraw}; base of the screens with
- * vtables data_0217f124 / data_0217fdb4): ten item slots (0 dish, 1 cooking tool, 2..
+ * vtables vtbl_CookRecipe / vtbl_CookConfirm): ten item slots (0 dish, 1 cooking tool, 2..
  * ingredients) drawn on BG1 of the sub screen.
  */
 struct Screen02035fcc : MenuState {
-    void *unk23B4;             /* 0x23B4: vtable data_0217be40 {D1 RecipeChrBase_Dtor, D0 RecipeChrBase_DeletingDtor} */
+    void *unk23B4;             /* 0x23B4: vtable vtbl_RecipeChrBase {D1 RecipeChrBase_Dtor, D0 RecipeChrBase_DeletingDtor} */
     int unk23B8;               /* 0x23B8: 1 */
     int unk23BC;               /* 0x23BC: 1 */
     u8 chars[0x3000];          /* 0x23C0: BG1 character data */
@@ -212,7 +212,7 @@ struct Screen02035fcc : MenuState {
     Item ingredients[8];       /* 0x5C3C */
     int ingredientCount;       /* 0x5C5C */
     int recipe;                /* 0x5C60 */
-    int tool;                  /* 0x5C64: index into data_0214b038 */
+    int tool;                  /* 0x5C64: index into s_RecipeScreen_GetSlotItem_0 */
 };
 
 LM_ASSERT_OFFSET(Screen02035fcc, res53C0, 0x53C0);
@@ -222,7 +222,7 @@ LM_ASSERT_OFFSET(Screen02035fcc, redraw, 0x5C34);
 LM_ASSERT_OFFSET(Screen02035fcc, nextState, 0x5C38);
 
 /*
- * Player status page (constructor FarmAssetsMenu_Construct(self, owner), vtable data_0217ceb8 = {D1
+ * Player status page (constructor FarmAssetsMenu_Construct(self, owner), vtable vtbl_FarmAssetsMenu = {D1
  * FarmAssetsMenu_Dtor, D0 FarmAssetsMenu_DeletingDtor, Update FarmAssetsMenu_Update, Draw FarmAssetsMenu_Draw, State default,
  * FarmAssetsMenu_Load, FarmAssetsMenu_PostVBlank, State defaults, OnMessage FarmAssetsMenu_OnMessage}) over the diary base
  * (constructor MenuTabState_Construct, destructor body MenuTabState_DtorBody, 0x2584 bytes). The sections
@@ -277,7 +277,7 @@ LM_ASSERT_OFFSET(FlagListMenu, headerCells, 0xBAC8);
 LM_ASSERT_OFFSET(FlagListMenu, showing, 0xBBC4);
 
 /*
- * Child status (constructor ChildRecordMenu_Construct, vtable data_0217b814 = {D1 ChildRecordMenu_Dtor,
+ * Child status (constructor ChildRecordMenu_Construct, vtable s_ChildRecordMenu_Construct_0 = {D1 ChildRecordMenu_Dtor,
  * D0 ChildRecordMenu_DeletingDtor, ..., OnMessage ChildRecordMenu_OnMessage, InitCommands ChildRecordMenu_InitCommands, DrawTitle
  * ChildRecordMenu_DrawTitle, Refresh ChildRecordMenu_Refresh}): stage, affection and birthday of entity 1.
  */
@@ -285,7 +285,7 @@ struct ChildRecordMenu : TextListMenu {
 };
 
 /*
- * Harvest Sprites (constructor SpriteListMenu_Construct, vtable data_0217b964 = {D1 SpriteListMenu_Dtor,
+ * Harvest Sprites (constructor SpriteListMenu_Construct, vtable s_SpriteListMenu_Construct_0 = {D1 SpriteListMenu_Dtor,
  * D0 SpriteListMenu_DeletingDtor, ..., InitWindow SpriteListMenu_InitWindow, DrawTitle SpriteListMenu_DrawTitle, Refresh
  * SpriteListMenu_Refresh}).
  */
@@ -296,7 +296,7 @@ struct SpriteListMenu : TextListMenu {
 
 /*
  * Recipes of one category (constructor RecipeListMenu_Construct(self, owner, id, category), vtable
- * data_0217bb68 = {D1 RecipeListMenu_Dtor, D0 RecipeListMenu_DeletingDtor, Update RecipeListMenu_Update, ...,
+ * s_RecipeListMenu_Construct_0 = {D1 RecipeListMenu_Dtor, D0 RecipeListMenu_DeletingDtor, Update RecipeListMenu_Update, ...,
  * RecipeListMenu_PostVBlank, ..., InitWindow RecipeListMenu_InitWindow, InitCommands RecipeListMenu_InitCommands, DrawTitle
  * RecipeListMenu_DrawTitle, Refresh RecipeListMenu_Refresh}). Touching a known recipe opens it (state 0x1A).
  */
@@ -312,7 +312,7 @@ LM_ASSERT_OFFSET(SpriteListMenu, count, 0xBC2C);
 
 /*
  * Farm animals of one kind (constructor AnimalListMenu_Construct(self, owner, id, kind), vtable
- * data_0217c3d8 = {D1 AnimalListMenu_Dtor, D0 AnimalListMenu_DeletingDtor, Update AnimalListMenu_Update, ...,
+ * vtbl_AnimalListMenu = {D1 AnimalListMenu_Dtor, D0 AnimalListMenu_DeletingDtor, Update AnimalListMenu_Update, ...,
  * OnMessage AnimalListMenu_OnMessage, InitWindow AnimalListMenu_InitWindow, InitCommands AnimalListMenu_InitCommands, DrawTitle
  * AnimalListMenu_DrawTitle, Refresh AnimalListMenu_Refresh}). Touching an animal opens AnimalRecordMenu (state 0x11).
  */
@@ -325,8 +325,8 @@ struct AnimalListMenu : TextListMenu {
 LM_ASSERT_OFFSET(AnimalListMenu, count, 0xBB30);
 
 /*
- * One farm animal (constructor AnimalRecordMenu_Construct(self, owner, id), animal id data_021bf91c, vtable
- * data_0217c790 = {D1 AnimalRecordMenu_Dtor, D0 AnimalRecordMenu_DeletingDtor, Update AnimalRecordMenu_Update, ..., OnMessage
+ * One farm animal (constructor AnimalRecordMenu_Construct(self, owner, id), animal id g_AnimalListMenu_Update_0, vtable
+ * vtbl_AnimalRecordMenu = {D1 AnimalRecordMenu_Dtor, D0 AnimalRecordMenu_DeletingDtor, Update AnimalRecordMenu_Update, ..., OnMessage
  * AnimalRecordMenu_OnMessage, InitWindow ListMenuBase_InitWindow, InitCommands AnimalRecordMenu_InitCommands, DrawTitle
  * AnimalRecordMenu_DrawTitle, Refresh AnimalRecordMenu_Refresh}); commands 0x11 / 0x12 switch to the next / previous
  * animal of the same kind.
@@ -341,7 +341,7 @@ struct AnimalRecordMenu : TextListMenu {
 LM_ASSERT_OFFSET(AnimalRecordMenu, count, 0xBB34);
 
 /*
- * Fishing list (constructor FishListMenu_Construct, vtable data_0217cc34 = {D1 FishListMenu_Dtor,
+ * Fishing list (constructor FishListMenu_Construct, vtable s_FishListMenu_Construct_0 = {D1 FishListMenu_Dtor,
  * D0 FishListMenu_DeletingDtor, ..., OnMessage FishListMenu_OnMessage, InitWindow FishListMenu_InitWindow, InitCommands
  * ListMenuBase_InitCommands, DrawTitle FishListMenu_DrawTitle, Refresh FishListMenu_Refresh}).
  */
@@ -351,8 +351,8 @@ struct FishListMenu : TextListMenu {
 /*
  * Entity status accessor (src/harvest_sprite_020a0344.cpp), built on the stack by SpriteRef_Init(self,
  * id) and destroyed by SpriteRef_Destroy: outer vtable vtbl_SpriteRef with an inner polymorphic
- * object {vptr, id} whose class depends on HSprite_IsWorkerId(id) (vtables data_02189ac8 /
- * data_02189a90, abstract base data_02189b00; the base's inline slots 2, 4 and 8 returning 0
+ * object {vptr, id} whose class depends on HSprite_IsWorkerId(id) (vtables vtbl_HSpriteStatusA /
+ * vtbl_HSpriteStatusB, abstract base vtbl_HSpriteStatus; the base's inline slots 2, 4 and 8 returning 0
  * are HSpriteStatus_DefaultGetFriendship, HSpriteStatus_DefaultGetExperience and HSpriteStatus_DefaultIsRescued). Never constructed by the compiler.
  */
 class SpriteStatusData {

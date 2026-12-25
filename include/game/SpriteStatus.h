@@ -23,15 +23,15 @@ struct SpriteRec {
     u8 bit4 : 1;      /* 0x0 bit 4: HSprite_GetBit4; set by HSprite_SetRescued / HSprite_SetRescuedFlags (argument); cleared every day (SpriteWork_WorkerNewDay) */
     u8 count5 : 2;    /* 0x0 bits 5-6: days without bit3/bit4 (max 2); at 2 value2 drops by 1 (10%/day) */
     u8 bit7 : 1;      /* 0x0 bit 7: cleared every day; team 3 then calls SpriteWork_WorkerIdle, fixed speed/steps */
-    u8 team;          /* 0x1: team 0..6 = kind of work (row of the u16[5] tables data_0215536a/data_021553f6);
+    u8 team;          /* 0x1: team 0..6 = kind of work (row of the u16[5] tables s_SpriteWork_WorkFrames/s_SpriteWork_OffscreenFrames);
                          teams 0..4 work with SpriteWork_WorkerJobProducts/dca04/dcf58/dd83c/ddd24 (SpriteWork_WorkerWork) */
     u8 value2;        /* 0x2: 0..255 */
     u8 value3;        /* 0x3: 0..255 */
-    s16 unk4;         /* 0x4: countdown while bit7 is set (reset from data_021553b0[team][level]) */
-    s16 unk6;         /* 0x6: countdown while bit7 is clear; data_0215536a[team][level] (every day) */
-    s16 unk8;         /* 0x8: data_021553f6[team][level] (at the rescue; every day for teams 0/2); countdown */
+    s16 unk4;         /* 0x4: countdown while bit7 is set (reset from s_SpriteWork_RestFrames[team][level]) */
+    s16 unk6;         /* 0x6: countdown while bit7 is clear; s_SpriteWork_WorkFrames[team][level] (every day) */
+    s16 unk8;         /* 0x8: s_SpriteWork_OffscreenFrames[team][level] (at the rescue; every day for teams 0/2); countdown */
     u8 workState;          /* 0xA: work state (0, 5, 0xA, 0xB, 0xC, 0x10, 0x12; SpriteWork_WorkerWork); on map 0x2D the spot index */
-    s8 unkB;          /* 0xB: per-map value of team 4 (data_02154e50.. [slot / 2], SpriteWork_WorkerSetWorkSpot) */
+    s8 unkB;          /* 0xB: per-map value of team 4 (s_SpriteFishWater_Forest.. [slot / 2], SpriteWork_WorkerSetWorkSpot) */
 };
 
 /* Record of an entity 0xA7..0xAE at GameData+0x5E44 (4 bytes). */

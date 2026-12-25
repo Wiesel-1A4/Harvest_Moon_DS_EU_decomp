@@ -3,7 +3,7 @@
 #include "game/ShopState.h"
 
 /*
- * State 0x4E (vtable data_02188280): meals (Stamina_Add / Fatigue_Add effects); goods 0xB3
+ * State 0x4E (vtable vtbl_Shop4E): meals (Stamina_Add / Fatigue_Add effects); goods 0xB3
  * shows a text per language.
  */
 struct Shop4E : TalkScreenState {
@@ -33,20 +33,20 @@ SHOP_ASSERT_OFFSET(Shop4E, nextState, 0x2CBC);
 
 extern "C" {
 
-extern char data_02150bac[];  /* .rodata of this TU */
-extern char data_02150ca0[];  /* +0xF4: the goods table */
+extern char s_Shop4E_Construct_0[];  /* .rodata of this TU */
+extern char s_Goods_BeachCafe[];  /* +0xF4: the goods table */
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
 extern char vtbl_ArrayU8_92[];
-extern char data_02188280[];        /* vtable */
-extern const char data_021883c8[];  /* "%10dG" */
-extern const char data_021883d0[];  /* "%6dG" */
-extern const char data_021883d8[];
-extern const char data_021883fc[];
-extern const char data_02188424[];
-extern const char data_02188444[];
-extern const char data_02188468[];
-extern ShopEntry data_021c0c50[];   /* the entries shown (.bss) */
+extern char vtbl_Shop4E[];        /* vtable */
+extern const char s_Txt_Shop4E_Construct_0[];  /* "%10dG" */
+extern const char s_Txt_Shop4E_Construct_1[];  /* "%6dG" */
+extern const char s_Txt_Shop4E_Update_FR[];
+extern const char s_Txt_Shop4E_Update_DE[];
+extern const char s_Txt_Shop4E_Update_IT[];
+extern const char s_Txt_Shop4E_Update_ES[];
+extern const char s_Txt_Shop4E_Update_EN[];
+extern ShopEntry g_Shop4EEntriesShown[];   /* the entries shown (.bss) */
 extern char data_021c0c54[];
 extern char data_021c0c58[];
 extern char data_021c0c60[];
@@ -383,7 +383,7 @@ asm void Shop4E_Construct(void) {
     dcd 0xe5c12512  // strb r2, [r1, #0x512]
     dcd 0xe28dd038  // add sp, sp, #0x38
     dcd 0xe8bd8ff8  // pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd data_02188280
+    dcd vtbl_Shop4E
     dcd _ZTV11UiTouchBase+0x8
     dcd _ZTV12UiButtonBase+0x8
     dcd _ZTV12UiButtonBase+0x24
@@ -395,14 +395,14 @@ asm void Shop4E_Construct(void) {
     dcd 0x04000008  // streq r0, [r0], #-8
     dcd g_VramFreeOffset
     dcd g_GameData
-    dcd data_021883c8
-    dcd data_02150bac
-    dcd data_02150ca0
-    dcd data_021883d0
-    dcd data_021c0c50
+    dcd s_Txt_Shop4E_Construct_0
+    dcd s_Shop4E_Construct_0
+    dcd s_Goods_BeachCafe
+    dcd s_Txt_Shop4E_Construct_1
+    dcd g_Shop4EEntriesShown
 }
 
-#if 0  /* [SH2] real-class draft (the 0x49 draft with this shop's values), 99.7 %: only the loop test multiply differs (ROM mul, here smulbb; unsolved.md "Shop constructors"). Needs struct Shop4EData { u8 unk0[0xF4]; ShopEntry items[1]; }; extern Shop4EData data_02150bac; extern ShopEntry data_02150ca0[]; (non-const, instead of the extern char lines); rename to _ZN11ShopState4EC1EP12StateMachinei */
+#if 0  /* [SH2] real-class draft (the 0x49 draft with this shop's values), 99.7 %: only the loop test multiply differs (ROM mul, here smulbb; unsolved.md "Shop constructors"). Needs struct Shop4EData { u8 unk0[0xF4]; ShopEntry items[1]; }; extern Shop4EData s_Shop4E_Construct_0; extern ShopEntry s_Goods_BeachCafe[]; (non-const, instead of the extern char lines); rename to _ZN11ShopState4EC1EP12StateMachinei */
 }  // extern "C"
 struct TalkArg4E : TalkArg {
     TalkArg4E() {
@@ -417,7 +417,7 @@ struct ShopBase4E {
 
     ShopBase4E(StateMachine *owner, const TalkArg &arg) {
         TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x4e, (TalkArg *)&arg, 3);
-        vtable = data_02188280;
+        vtable = vtbl_Shop4E;
     }
 };
 
@@ -519,7 +519,7 @@ ShopState4E::ShopState4E(StateMachine *owner, int next) : ShopBase4E(owner, Talk
     TextRenderer_SetArea0Chr(&self->text, chr);
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_Print(&self->text, &self->screen, 0x12, 1, data_021883c8, g_GameData->money);
+        TextRenderer_Print(&self->text, &self->screen, 0x12, 1, s_Txt_Shop4E_Construct_0, g_GameData->money);
     }
     TextRenderer_SetArea1Chr(&self->text, chr);
     TextRenderer_UseArea1(&self->text);
@@ -527,11 +527,11 @@ ShopState4E::ShopState4E(StateMachine *owner, int next) : ShopBase4E(owner, Talk
     u8 i = 0;
     u8 icon = 0;
     u8 n = 0;
-    if (data_02150bac.items[0].text != -1) {
+    if (s_Shop4E_Construct_0.items[0].text != -1) {
         do {
-            if (data_02150ca0[i].icon.id != -1) {
-                TextRenderer_Print(&self->text, &self->window, 0x16, y, data_021883d0, data_02150ca0[i].price);
-                Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], data_02150ca0[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
+            if (s_Goods_BeachCafe[i].icon.id != -1) {
+                TextRenderer_Print(&self->text, &self->window, 0x16, y, s_Txt_Shop4E_Construct_1, s_Goods_BeachCafe[i].price);
+                Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], s_Goods_BeachCafe[i].icon.id, 0, icon * 4 + 0x20, icon, 1);
                 self->icons[icon].pos.x = 0x2000;
                 self->icons[icon].pos.y = (y * 8 + 8) << 8;
                 self->icons[icon].pos.unkC = 3;
@@ -539,11 +539,11 @@ ShopState4E::ShopState4E(StateMachine *owner, int next) : ShopBase4E(owner, Talk
                 TextWindow_AddItem(&self->window, (IconSpriteView *)&icons.icons[icon]);
                 icon++;
             }
-            data_021c0c50[n] = data_02150ca0[i];
+            g_Shop4EEntriesShown[n] = s_Goods_BeachCafe[i];
             n++;
             y += 2;
             i++;
-        } while (data_02150ca0[i].text != -1);
+        } while (s_Goods_BeachCafe[i].text != -1);
     }
     TextWindow_SetRows(&self->window, n * 2);
     ListCursor_Init(&self->stock.cursor, &self->cursor, 2, 5, n);
@@ -595,7 +595,7 @@ Shop4E *Shop4E_DeletingDtor(Shop4E *self) {
 static inline void Shop4E_DrawMoney(Shop4E *self) {
     TextRenderer_UseArea0(&self->text);
     if (g_GameData->language) {
-        TextRenderer_PrintAt(&self->text, g_VramFreeOffset >> 5, &self->screen, 0x12, 1, data_021883c8,
+        TextRenderer_PrintAt(&self->text, g_VramFreeOffset >> 5, &self->screen, 0x12, 1, s_Txt_Shop4E_Construct_0,
                       g_GameData->money);
     }
     TextRenderer_UseArea1(&self->text);
@@ -628,29 +628,29 @@ int Shop4E_Update(Shop4E *self, ShopScene *scene) {
     idx = ListCursor_Update(&self->stock.cursor, &self->window, 1);
     if (self->stock.cursor.unk18 == 0) {
         self->stock.cursor.unk18 = 1;
-        int item = data_021c0c50[idx].icon.id;
+        int item = g_Shop4EEntriesShown[idx].icon.id;
         if (item != -1) {
             if (item == 0xb3) {
                 if (g_GameData->language == 2) {
-                    u32 text = (u32)data_021883d8;
+                    u32 text = (u32)s_Txt_Shop4E_Update_FR;
                     StateMachine_Post(self->owner, 8, text, 0, 0, 0);
                 } else if (g_GameData->language == 3) {
-                    u32 text = (u32)data_021883fc;
+                    u32 text = (u32)s_Txt_Shop4E_Update_DE;
                     StateMachine_Post(self->owner, 8, text, 0, 0, 0);
                 } else if (g_GameData->language == 4) {
-                    u32 text = (u32)data_02188424;
+                    u32 text = (u32)s_Txt_Shop4E_Update_IT;
                     StateMachine_Post(self->owner, 8, text, 0, 0, 0);
                 } else if (g_GameData->language == 5) {
-                    u32 text = (u32)data_02188444;
+                    u32 text = (u32)s_Txt_Shop4E_Update_ES;
                     StateMachine_Post(self->owner, 8, text, 0, 0, 0);
                 } else if (g_GameData->language == 1) {
-                    u32 text = (u32)data_02188468;
+                    u32 text = (u32)s_Txt_Shop4E_Update_EN;
                     StateMachine_Post(self->owner, 8, text, 0, 0, 0);
                 }
             } else {
                 Item it;
                 it.id = item;
-                it.variant = data_021c0c50[idx].icon.variant;
+                it.variant = g_Shop4EEntriesShown[idx].icon.variant;
                 it.unk3 = 1;
                 if (_Z12Item_GetNamePK4ItemPc(&it, &self->buf.At(0))) {
                     StateMachine_Post(self->owner, 8, (u32)&self->buf.At(0), 0, 0, 0);
@@ -666,11 +666,11 @@ int Shop4E_Update(Shop4E *self, ShopScene *scene) {
         return 1;
     }
     if (sel != -1) {
-        if (!Shop_CanAfford(&self->stock, data_021c0c50[sel].price)) {
+        if (!Shop_CanAfford(&self->stock, g_Shop4EEntriesShown[sel].price)) {
             Shop_RunScript(scene, 0x3ec);
             self->stock.cursor.selected = -1;
         } else {
-            Shop4E_Buy(self, scene, &data_021c0c50[sel]);
+            Shop4E_Buy(self, scene, &g_Shop4EEntriesShown[sel]);
             Shop4E_DrawMoney(self);
             self->stock.cursor.selected = -1;
         }

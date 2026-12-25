@@ -8,14 +8,14 @@
 #include "game/inventory.h"
 #include "game/TouchRect.h"
 
-/* Slot position {x, y} in pixels (data_0214cc34, 21 entries). */
+/* Slot position {x, y} in pixels (s_IngredientMenu_SlotAtPoint_0, 21 entries). */
 struct U16Point {
     u16 x;
     u16 y;
 };
 
 extern "C" {
-extern const U16Point data_0214cc34[];
+extern const U16Point s_IngredientMenu_SlotAtPoint_0[];
 void _ZN18ScopedRucksackViewD1Ev(void *self);
 void Cooking_SetIngredientList(const Item *items, int n);
 BOOL IngredientMenu_GetItemAt(IngredientMenu *self, int pos, Item *out);
@@ -27,7 +27,7 @@ extern char vtbl_TouchRect[];
 // 0x02046ab0
 int IngredientMenu_SlotAtPoint(u16 x, u16 y) {
     for (u32 i = 0; i < 0x15; i++) {
-        if (TouchRect(data_0214cc34[i].x, data_0214cc34[i].y, 0x18, 0x18).Contains(x, y)) {
+        if (TouchRect(s_IngredientMenu_SlotAtPoint_0[i].x, s_IngredientMenu_SlotAtPoint_0[i].y, 0x18, 0x18).Contains(x, y)) {
             return i;
         }
     }
@@ -150,7 +150,7 @@ void *Vt0217f594_DeletingDtor(void *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214cc34[] = {
+extern const u32 s_IngredientMenu_SlotAtPoint_0[] = {
     0x005c0034, 0x007c0034, 0x009c0034, 0x005c005c, 0x007c005c, 0x009c005c, 0x005c0074, 0x007c0074,
     0x009c0074, 0x005c008c, 0x007c008c, 0x009c008c, 0x005c00a4, 0x007c00a4, 0x009c00a4, 0x005c00bc,
     0x007c00bc, 0x009c00bc, 0x005c00d4, 0x007c00d4, 0x009c00d4, 0x00180020, 0x00180018, 0x005c005c,

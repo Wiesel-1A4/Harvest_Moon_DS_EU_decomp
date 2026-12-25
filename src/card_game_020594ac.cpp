@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern s8 data_0214d640[];  /* [level][5] opponent: chance (%) to remember history[1..4] */
+extern s8 s_CardMatch_UpdateCard_0[];  /* [level][5] opponent: chance (%) to remember history[1..4] */
 void CardMatch_SwapCards(s8 *a, s8 *b);
 void CardMatch_UpdateMarks(CardTable *self);
 BOOL Rand_Chance(u32 percent);
@@ -54,16 +54,16 @@ void CardMatch_UpdateCard(CardTable *self, int i) {
         if (i == self->history[4]) {
             self->history[4] = -1;
         }
-        if (!Rand_Chance(data_0214d640[self->level * 5 + 1])) {
+        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 1])) {
             self->history[1] = -1;
         }
-        if (!Rand_Chance(data_0214d640[self->level * 5 + 2])) {
+        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 2])) {
             self->history[2] = -1;
         }
-        if (!Rand_Chance(data_0214d640[self->level * 5 + 3])) {
+        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 3])) {
             self->history[3] = -1;
         }
-        if (!Rand_Chance(data_0214d640[self->level * 5 + 4])) {
+        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 4])) {
             self->history[4] = -1;
         }
         CardMatch_UpdateMarks(self);
@@ -437,11 +437,11 @@ void CardMatch_UpdateMarks(CardTable *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214d640[] = {
+extern const u32 s_CardMatch_UpdateCard_0[] = {
     0x28286464, 0x46646428, 0x64643246, 0x00326464, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000,
 };
-extern const u32 data_0214d66c[] = {
+extern const u32 s_CT_PostMenuC_0[] = {
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,

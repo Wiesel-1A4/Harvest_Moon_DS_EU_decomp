@@ -24,14 +24,14 @@ struct PickUpPos {
     u16 y;
 };
 
-/* The file's .bss (0x022bc0cc, 0x64 bytes) seen from data_022bc0cc. mwcc addresses this TU's
-   statics from the section start, so every user loads data_022bc0cc and an offset; each offset is
+/* The file's .bss (0x022bc0cc, 0x64 bytes) seen from g_Player_Reset_0. mwcc addresses this TU's
+   statics from the section start, so every user loads g_Player_Reset_0 and an offset; each offset is
    used by one function only, in function order (Reset +0x00, Player_Update +0x18, Mount +0x1A,
    Dismount +0x1C, UpdateWalk +0x1D, UpdateRun +0x1E, LiftHeldItem +0x1F..+0x2B, LiftCarriedEntity
    +0x2C, ThrowHeldItem +0x34, ThrowCarriedEntity +0x50), i.e. they are most likely the functions'
    local statics. +0x1A..+0x63 are defined as such (Mount, Dismount, UpdateWalk, UpdateRun,
    LiftHeldItem, LiftCarriedEntity, ThrowHeldItem, ThrowCarriedEntity); the asm functions still
-   need the data_022bc0cc symbol, so +0x00..+0x19 is the object data_022bc0cc (defined before the
+   need the g_Player_Reset_0 symbol, so +0x00..+0x19 is the object g_Player_Reset_0 (defined before the
    first function: emitted ahead of the local statics). */
 struct PlayerBss {
     u8 unk0;      /* 0x00: cleared by the reset Player_Reset */
@@ -73,28 +73,28 @@ struct PlSpeed {
 
 /* The .bss in front of the local statics (+0x00..+0x19, see PlayerBss); the code uses PlayerBss. */
 struct PlayerBssHead { u8 b[0x18]; };
-namespace dp_bss { extern "C" { PlayerBssHead data_022bc0cc; } }
+namespace dp_bss { extern "C" { PlayerBssHead g_Player_Reset_0; } }
 
 extern "C" {
 
 extern const Item s_EmptyItem;
-extern const u16 data_02154622;
-extern const u16 data_02154626;
-extern const u16 data_02154630;
-extern Item data_021575b8[];
-extern u8 data_021579d0[];
+extern const u16 s_Player_OnToolUse_0;
+extern const u16 s_Player_OnToolUse_1;
+extern const u16 s_ToolExp_Set_0;
+extern Item s_Player_OnNewDay_0[];
+extern u8 s_Player_UpdateAction_0[];
 extern char vtbl_StateMsg[];
-extern char data_02175290[];
-extern char data_02189c38[];
+extern char vtbl_PureVirtualBase[];
+extern char vtbl_ItemArray30[];
 extern char vtbl_ClockVar[];
 extern PlSpeed g_PlayerSpeed;
-extern const char *data_0218c1ac[];
-extern char data_0218c1c8[];
+extern const char *s_Player_CanThrowHeldItem_0[];
+extern char vtbl_Player[];
 extern GameData *g_GameData;
 extern u8 g_TouchFlags;
 extern u16 g_KeysHeld;
 extern u16 g_KeysPressed;
-extern PlayerBss data_022bc0cc;
+extern PlayerBss g_Player_Reset_0;
 extern char g_SpriteMgr[];
 int StateMachine_ChangeState(StateMachine *self, int id, StateArg *arg, int arg4);
 void UiPos_SetShown(void *pos, int show);
@@ -393,7 +393,7 @@ inline u32 PL_Hour() {
 inline void ConstructItems(ItemArray<30> *a) {
     ItemArray<30> *p = a;
     ArrayItem30_Construct(p);
-    *(void **)p = data_02189c38;
+    *(void **)p = vtbl_ItemArray30;
     IArray<Item> *items = p;
     int n = items->Size();
     Item *it = items->Begin();
@@ -506,7 +506,7 @@ inline BOOL PL_NotifyEntity(MovingEntity *e, void *sm) {
 // 0x020fe49c
 Player *Player_Init(Player *self, PlayerScene *scene) {
     MovingEntity_Init(self, 0);
-    *(void **)self = data_0218c1c8;
+    *(void **)self = vtbl_Player;
     self->itemIcon.icon.height = 0;
     self->itemIcon.icon.priority = 0;
     self->itemIcon.icon.unkD = 0;
@@ -580,7 +580,7 @@ Player *Player_Init(Player *self, PlayerScene *scene) {
 
 // 0x020fe688
 Player *Player_Destroy(Player *self) {
-    *(void **)self = data_0218c1c8;
+    *(void **)self = vtbl_Player;
     CharaGfx_FreeAll();
     _ZN18ScopedRucksackViewD1Ev(self->rucksackView);
     IArrayItem_DtorBody(&self->unk108.items);
@@ -590,7 +590,7 @@ Player *Player_Destroy(Player *self) {
 
 // 0x020fe6c0
 Player *Player_Delete(Player *self) {
-    *(void **)self = data_0218c1c8;
+    *(void **)self = vtbl_Player;
     CharaGfx_FreeAll();
     _ZN18ScopedRucksackViewD1Ev(self->rucksackView);
     IArrayItem_DtorBody(&self->unk108.items);
@@ -643,7 +643,7 @@ void Player_Reset(Player *self) {
         Player_HoldItem(&self->held.item, &self->data->held, self->x, self->y - 0x1400);
     }
     Entity_GetPos(self)->map = self->map->id;
-    data_022bc0cc.unk0 = 0;
+    g_Player_Reset_0.unk0 = 0;
     Player_LoadToolPalette(self);
     Player_LoadAnimPalette(self, self->animSet);
     CharaGfx_FreeAll();
@@ -728,7 +728,7 @@ void Player_Animate(Player *self) {
    `case N:` of the action switch; override files replace the master's block of the same N). */
 
 /* The game clock accessor as mwcc compiled it in this function: the inline base constructor
-   (TimeBase, vtable data_02175290) is emitted out of line (VtPureVirtualBase_SetVtable), the destructor is the
+   (TimeBase, vtable vtbl_PureVirtualBase) is emitted out of line (VtPureVirtualBase_SetVtable), the destructor is the
    empty out-of-line ReadingList_ReturnSelf. */
 struct PuClock {
     void *vtable;
@@ -3478,7 +3478,7 @@ int Player_EntityPosMap(EntityPos *pos) {
 
 // 0x02106be4
 void VtPureVirtualBase_SetVtable(void **obj) {
-    *obj = data_02175290;
+    *obj = vtbl_PureVirtualBase;
 }
 
 // 0x02106bf4
@@ -3584,7 +3584,7 @@ void Player_OnNewDay(Player *self, void *scene) {
         g->unk5 = 0;
     } else {
         Item item;
-        PL_CopyItem(&item, &data_021575b8[61]);
+        PL_CopyItem(&item, &s_Player_OnNewDay_0[61]);
         if (Inventory_CountItem(&item) && self->data->held.id != 0x187) {
             g_GameData->unk8E40[5] = 0;
         } else {
@@ -3705,16 +3705,16 @@ void Player_UpdateAction(Player *self, int dir, int anim) {
     } else if (self->action == 0x1f) {
         switch (dir) {
         case 0:
-            y += data_021579d0[0x3c - self->unk325] << 8;
+            y += s_Player_UpdateAction_0[0x3c - self->unk325] << 8;
             break;
         case 1:
-            x -= data_021579d0[0x3c - self->unk325] << 8;
+            x -= s_Player_UpdateAction_0[0x3c - self->unk325] << 8;
             break;
         case 2:
-            y -= data_021579d0[0x3c - self->unk325] << 8;
+            y -= s_Player_UpdateAction_0[0x3c - self->unk325] << 8;
             break;
         case 3:
-            x += data_021579d0[0x3c - self->unk325] << 8;
+            x += s_Player_UpdateAction_0[0x3c - self->unk325] << 8;
             break;
         }
         self->unk18 += self->zVelocity;
@@ -4444,7 +4444,7 @@ BOOL Player_OnToolUse(Player *self) {
         if (tool == 6) {
             ToolExp_Add(self->data->item18.id, GameFlag_Test(0x76b) * 100 + 100);
             u16 v = ToolExp_Get(6);
-            if (v == data_02154630 && Tool6Level_Get() < data_02154626) {
+            if (v == s_ToolExp_Set_0 && Tool6Level_Get() < s_Player_OnToolUse_1) {
                 Tool6Level_Add(1);
                 ToolExp_Set(6, 0);
             }
@@ -4452,7 +4452,7 @@ BOOL Player_OnToolUse(Player *self) {
         if (self->data->item18.id == 7) {
             ToolExp_Add(7, GameFlag_Test(0x76b) * 100 + 100);
             u16 v = ToolExp_Get(7);
-            if (v == data_02154630 && Tool7Level_Get() < data_02154622) {
+            if (v == s_ToolExp_Set_0 && Tool7Level_Get() < s_Player_OnToolUse_0) {
                 Tool7Level_Add(1);
                 ToolExp_Set(7, 0);
             }
@@ -5470,7 +5470,7 @@ BOOL Player_CanThrowHeldItem(Player *self) {
             self->unk638 = 0;
             return FALSE;
         }
-        StateMachine_Post(self->sm, 8, (u32)data_0218c1ac[g_GameData->language - 1], 2, 1, 1);
+        StateMachine_Post(self->sm, 8, (u32)s_Player_CanThrowHeldItem_0[g_GameData->language - 1], 2, 1, 1);
         return FALSE;
     }
     if ((u32)(self->map->id - 0x41) <= 6) {
@@ -6526,13 +6526,13 @@ void ArrayItem30_Dtor(void);
 void ArrayItem30_DeletingDtor(void);
 void Vt0218a038_Dtor(void);
 void Vt0218a038_DeletingDtor(void);
-extern char data_0218c29c[];
-extern char data_0218c2b4[];
-extern char data_0218c2cc[];
-extern char data_0218c2e4[];
-extern char data_0218c2fc[];
+extern char s_Txt_Player_ThrowCarriedEntity_0[];
+extern char s_Txt_Player_ThrowCarriedEntity_1[];
+extern char s_Txt_Player_ThrowCarriedEntity_2[];
+extern char s_Txt_Player_ThrowCarriedEntity_3[];
+extern char s_Txt_Player_ThrowCarriedEntity_4[];
 #pragma explicit_zero_data on
-extern const u32 data_021575b8[] = {
+extern const u32 s_Player_OnNewDay_0[] = {
     0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000,
@@ -6549,12 +6549,12 @@ u32 g_PlayerSpeed[] = {
     0xffff0000, 0x00000002, 0x00000033, 0x00000000, 0x00000052, 0x00000053, 0x00000037, 0x00000053,
     0x000000a6, 0x00000001, 0x000000ae, 0x00000004, 0x00400040, 0x00000100, 0x00000100,
 };
-void *data_0218c1ac[] = {
-    (void *)data_0218c29c, (void *)data_0218c2b4, (void *)data_0218c2cc,
-    (void *)data_0218c2e4, (void *)data_0218c2fc, NULL,
+void *s_Player_CanThrowHeldItem_0[] = {
+    (void *)s_Txt_Player_ThrowCarriedEntity_0, (void *)s_Txt_Player_ThrowCarriedEntity_1, (void *)s_Txt_Player_ThrowCarriedEntity_2,
+    (void *)s_Txt_Player_ThrowCarriedEntity_3, (void *)s_Txt_Player_ThrowCarriedEntity_4, NULL,
     NULL,
 };
-void *data_0218c1c8[] = {
+void *vtbl_Player[] = {
     (void *)Player_Destroy, (void *)Player_Delete, (void *)Player_Update,
     (void *)Player_Animate, (void *)Player_Draw, (void *)MovingEntity_ShowIcon,
     (void *)MovingEntity_HideIcon, NULL, NULL,
@@ -6574,11 +6574,11 @@ void *data_0218c1c8[] = {
     NULL, NULL, NULL,
     NULL, NULL,
 };
-char data_0218c29c[] = "Your basket is full.\x05";
-char data_0218c2b4[] = "Ton panier est plein.\x05";
-char data_0218c2cc[] = "Dein Korb ist voll!\x05";
-char data_0218c2e4[] = "Il tuo cesto \xc1 pieno.\x05";
-char data_0218c2fc[] = "Tu canasta est\xbd llena.\x05";
+char s_Txt_Player_ThrowCarriedEntity_0[] = "Your basket is full.\x05";
+char s_Txt_Player_ThrowCarriedEntity_1[] = "Ton panier est plein.\x05";
+char s_Txt_Player_ThrowCarriedEntity_2[] = "Dein Korb ist voll!\x05";
+char s_Txt_Player_ThrowCarriedEntity_3[] = "Il tuo cesto \xc1 pieno.\x05";
+char s_Txt_Player_ThrowCarriedEntity_4[] = "Tu canasta est\xbd llena.\x05";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

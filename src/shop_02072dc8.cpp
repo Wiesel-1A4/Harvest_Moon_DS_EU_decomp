@@ -3,7 +3,7 @@
 #include "game/ShopState.h"
 #include "game/npc.h"
 
-/* State 0x4D (vtable data_02186c98): meals; buying one may raise NPC 3's affection. */
+/* State 0x4D (vtable vtbl_Shop4D): meals; buying one may raise NPC 3's affection. */
 struct Shop4D : TalkScreenState {
     u8 started;             /* 0x2510: first update done */
     u8 active;              /* 0x2511: set by every update until leaving */
@@ -27,10 +27,10 @@ SHOP_ASSERT_OFFSET(Shop4D, stock, 0x25A4);
 SHOP_ASSERT_OFFSET(Shop4D, window, 0x2628);
 SHOP_ASSERT_OFFSET(Shop4D, nextState, 0x2C30);
 
-/* Static data of this TU (.rodata at data_0214f434): the item table at +0xF4. */
+/* Static data of this TU (.rodata at s_Shop4D_Construct_0): the item table at +0xF4. */
 struct Shop4DData {
     u8 unk0[0xF4];
-    ShopEntry items[1];  /* 0xF4 (data_0214f528) */
+    ShopEntry items[1];  /* 0xF4 (s_Goods_BlueBar) */
 };
 
 extern "C" {
@@ -38,15 +38,15 @@ extern char data_021bfcf4[];
 extern char data_021bfcf8[];
 extern char data_021bfd00[];
 
-extern const Shop4DData data_0214f434;
-extern const ShopEntry data_0214f528[];  /* = data_0214f434.items */
+extern const Shop4DData s_Shop4D_Construct_0;
+extern const ShopEntry s_Goods_BlueBar[];  /* = s_Shop4D_Construct_0.items */
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
 extern char vtbl_ArrayU8_92[];
-extern char data_02186c98[];
-extern const char data_02186df0[];  /* "%10dG" */
-extern const char data_02186df8[];  /* "%6dG" */
-extern ShopEntry data_021bfcf0[];    /* the entries shown (.bss) */
+extern char vtbl_Shop4D[];
+extern const char s_Txt_Shop4D_Construct_0[];  /* "%10dG" */
+extern const char s_Txt_Shop4D_Construct_1[];  /* "%6dG" */
+extern ShopEntry g_Shop4DEntriesShown[];    /* the entries shown (.bss) */
 void TextWindow_Update(TextWindow *self, int a1);
 void Fatigue_Add(int amount);
 void Stamina_Add(int amount);
@@ -79,7 +79,7 @@ Shop4D *Shop4D_Construct(Shop4D *self, StateMachine *owner, int next) {
     arg.unk0 = 1;
     arg.sub = TalkArgSub(0x19, -1, 0x19, -1, 0, 0, 2);
     TalkScreenMain_Construct(self, owner, 0x4d, &arg, 3);
-    self->vtable = data_02186c98;
+    self->vtable = vtbl_Shop4D;
     ConsObj_Construct(&self->cells2514);
     do {
         UiButton *b = &self->button2520;
@@ -118,7 +118,7 @@ Shop4D *Shop4D_Construct(Shop4D *self, StateMachine *owner, int next) {
     u32 chr = g_VramFreeOffset >> 5;
     shop4dret::TextRenderer_SetArea0Chr(&self->text, chr);
     TextRenderer_UseArea0(&self->text);
-    TextRenderer_Print(&self->text, &self->screen, 0x12, 1, data_02186df0, g_GameData->money);
+    TextRenderer_Print(&self->text, &self->screen, 0x12, 1, s_Txt_Shop4D_Construct_0, g_GameData->money);
     TextRenderer_SetArea1Chr(&self->text, chr);
     TextRenderer_UseArea1(&self->text);
     ConsMsgObj msg;
@@ -126,20 +126,20 @@ Shop4D *Shop4D_Construct(Shop4D *self, StateMachine *owner, int next) {
     u8 y = 0;
     u8 i = 0;
     u8 n = 0;
-    if (data_0214f434.items[0].text != -1) {
+    if (s_Shop4D_Construct_0.items[0].text != -1) {
         do {
-            const ShopEntry *e = &data_0214f528[i];
+            const ShopEntry *e = &s_Goods_BlueBar[i];
             if (!Shop_IsGoodsAvailable(&self->stock, e->item)) {
                 y -= 2;
             } else {
-                TextRenderer_Print(&self->text, &self->window, 0x16, y, data_02186df8, e->price);
+                TextRenderer_Print(&self->text, &self->window, 0x16, y, s_Txt_Shop4D_Construct_1, e->price);
                 TextRenderer_Print(&self->text, &self->window, 3, y, ConsMsg_Get(&msg, e->text + 0x1cf));
-                data_021bfcf0[n] = *e;
+                g_Shop4DEntriesShown[n] = *e;
                 n++;
             }
             y += 2;
             i++;
-        } while (data_0214f528[i].text != -1);
+        } while (s_Goods_BlueBar[i].text != -1);
     }
     TextWindow_SetRows(&self->window, n * 2);
     ListCursor_Init(&self->stock.cursor, &self->cursor, 2, 5, n);
@@ -188,7 +188,7 @@ Shop4D *Shop4D_DeletingDtor(Shop4D *self) {
 /* Redraws the player's money. */
 static inline void Shop4D_DrawMoney(Shop4D *self) {
     TextRenderer_UseArea0(&self->text);
-    TextRenderer_PrintAt(&self->text, g_VramFreeOffset >> 5, &self->screen, 0x12, 1, data_02186df0, g_GameData->money);
+    TextRenderer_PrintAt(&self->text, g_VramFreeOffset >> 5, &self->screen, 0x12, 1, s_Txt_Shop4D_Construct_0, g_GameData->money);
     TextRenderer_UseArea1(&self->text);
 }
 
@@ -216,7 +216,7 @@ int Shop4D_Update(Shop4D *self, ShopScene *scene) {
     }
     TextRenderer_UseArea0(&self->text);
     chr = g_VramFreeOffset >> 5;
-    TextRenderer_PrintAt(&self->text, chr, &self->screen, 0x12, 1, data_02186df0, g_GameData->money);
+    TextRenderer_PrintAt(&self->text, chr, &self->screen, 0x12, 1, s_Txt_Shop4D_Construct_0, g_GameData->money);
     TextRenderer_UseArea1(&self->text);
     self->active = 1;
     if (!self->started) {
@@ -228,11 +228,11 @@ int Shop4D_Update(Shop4D *self, ShopScene *scene) {
     idx = ListCursor_Update(&self->stock.cursor, &self->window, 1);
     if (self->stock.cursor.unk18 == 0) {
         self->stock.cursor.unk18 = 1;
-        int item = data_021bfcf0[idx].icon.id;
+        int item = g_Shop4DEntriesShown[idx].icon.id;
         if (item != -1) {
             Item it;
             it.id = item;
-            it.variant = data_021bfcf0[idx].icon.variant;
+            it.variant = g_Shop4DEntriesShown[idx].icon.variant;
             it.unk3 = 1;
             if (_Z12Item_GetNamePK4ItemPc(&it, &self->buf.At(0))) {
                 StateMachine_Post(self->owner, 8, (u32)&self->buf.At(0), 0, 0, 0);
@@ -240,7 +240,7 @@ int Shop4D_Update(Shop4D *self, ShopScene *scene) {
         } else {
             ConsMsgObj msg;
             ConsMsg_LoadBlock(&msg, 0, 0xb);
-            StateMachine_Post(self->owner, 8, (u32)ConsMsg_Get(&msg, data_021bfcf0[idx].text + 0x1cf), 0, 0, 0);
+            StateMachine_Post(self->owner, 8, (u32)ConsMsg_Get(&msg, g_Shop4DEntriesShown[idx].text + 0x1cf), 0, 0, 0);
         }
     }
     if (idx == -1) {
@@ -251,13 +251,13 @@ int Shop4D_Update(Shop4D *self, ShopScene *scene) {
         return 1;
     }
     if (sel != -1) {
-        if (!Shop_CanAfford(&self->stock, data_021bfcf0[sel].price)) {
+        if (!Shop_CanAfford(&self->stock, g_Shop4DEntriesShown[sel].price)) {
             Shop_RunScript(scene, 0x3a4);
             self->stock.cursor.selected = -1;
         } else {
-            Shop4D_Buy(self, scene, &data_021bfcf0[sel]);
+            Shop4D_Buy(self, scene, &g_Shop4DEntriesShown[sel]);
             TextRenderer_UseArea0(&self->text);
-            TextRenderer_PrintAt(&self->text, chr, &self->screen, 0x12, 1, data_02186df0, g_GameData->money);
+            TextRenderer_PrintAt(&self->text, chr, &self->screen, 0x12, 1, s_Txt_Shop4D_Construct_0, g_GameData->money);
             TextRenderer_UseArea1(&self->text);
             self->stock.cursor.selected = -1;
         }

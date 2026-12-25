@@ -12,17 +12,17 @@
  * Harvest Sprite helper screens (0x02060F7C..0x0206928C): talk windows with their own screen
  * (TalkScreenState) and a TextWindow/TextRenderer pair. Names follow the strings in their data:
  *  - SpriteTeamScreen: the helper teams (ctor HSprite_TeamScreenInit(self, owner, prevState), state 0x4F,
- *    vtable data_02184e30 = {D1 HSprite_TeamScreenDestroy, D0 HSprite_TeamScreenDelete, Update HSprite_TeamScreenUpdate, Draw
+ *    vtable s_HSprite_TeamScreenInit_1 = {D1 HSprite_TeamScreenDestroy, D0 HSprite_TeamScreenDelete, Update HSprite_TeamScreenUpdate, Draw
  *    TalkScreenMain_Draw, HSprite_TeamScreenDrawMain, HSprite_TeamScreenLoad, HSprite_TeamScreenPostVBlank, State defaults, OnMessage
  *    TalkState_OnMessage});
- *  - SpriteRulesScreen: "Helpers' Rules" (ctor HSprite_RulesScreenInit, vtable data_02185350 = {D1
+ *  - SpriteRulesScreen: "Helpers' Rules" (ctor HSprite_RulesScreenInit, vtable s_HSprite_RulesScreenInit_0 = {D1
  *    HSprite_RulesScreenDestroy, D0 HSprite_RulesScreenDelete, Update HSprite_RulesScreenUpdate, TalkScreenMain_Draw, HSprite_RulesScreenDrawMain,
  *    HSprite_RulesScreenLoad, HSprite_RulesScreenPostVBlank, ...});
- *  - SpriteDaysScreen: hiring for 1 / 3 / 7 days (ctor HSprite_DaysScreenInit, vtable data_02185770 = {D1
+ *  - SpriteDaysScreen: hiring for 1 / 3 / 7 days (ctor HSprite_DaysScreenInit, vtable s_HSprite_DaysScreenInit_1 = {D1
  *    HSprite_DaysScreenDestroy, D0 HSprite_DaysScreenDelete, Update HSprite_DaysScreenUpdate, TalkScreenMain_Draw, SpriteDaysScreen_DrawMain,
  *    SpriteDaysScreen_VBlank, SpriteDaysScreen_PostVBlank, ...});
  *  - SpriteMapScreen: picks the map the sprites work on (/console/wholemap.bin; sub-engine
- *    TalkScreenState, ctor SpriteMapScreen_Init, vtable data_02185d64 = {D1 SpriteMapScreen_Dtor, D0
+ *    TalkScreenState, ctor SpriteMapScreen_Init, vtable vtbl_SpriteMapScreen = {D1 SpriteMapScreen_Dtor, D0
  *    SpriteMapScreen_Delete, Update SpriteMapScreen_Update, SpriteMapScreen_Draw, SpriteMapScreen_DrawMain, SpriteMapScreen_Load,
  *    SpriteMapScreen_ChangeState, ...}).
  * When `done` is set, the screens change to `nextState` with StateArg {3, value}.

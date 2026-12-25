@@ -10,18 +10,18 @@ static inline bool IsNoDate(DateObj &d) {
 
 extern "C" {
 
-extern s16 data_02148504[];
+extern s16 s_WeddingCandidates[];
 void Marriage_GetWeddingDate(DateObj *out, int npc);
 void _ZdlPv(void *p);
 
 /*
- * First of the nine characters in data_02148504 that has a pending date (Marriage_GetWeddingDate):
+ * First of the nine characters in s_WeddingCandidates that has a pending date (Marriage_GetWeddingDate):
  * returns its season, day of the season (1-based) and character id.
  */
 // 0x02009e54
 BOOL Marriage_FindPendingWedding(int *season, int *day, int *npc) {
     for (u32 i = 0; i < 9; i++) {
-        int id = data_02148504[i];
+        int id = s_WeddingCandidates[i];
         DateObj date;
         Marriage_GetWeddingDate(&date, id);
         if (!IsNoDate(date)) {
@@ -40,13 +40,13 @@ void *Date_EmptyDtor(void *self) {
     return self;
 }
 
-/* D1 of the class with vtable data_02175290 (empty) */
+/* D1 of the class with vtable vtbl_PureVirtualBase (empty) */
 // 0x02009f5c
 void *_ZN2vt15PureVirtualBaseD1Ev(void *self) {
     return self;
 }
 
-/* D0 of the class with vtable data_02175290 */
+/* D0 of the class with vtable vtbl_PureVirtualBase */
 // 0x02009f60
 void *_ZN2vt15PureVirtualBaseD0Ev(void *self) {
     _ZdlPv(self);
@@ -69,7 +69,7 @@ void *DayStamp_DeletingDtor(void *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u16 data_02148504[] = {
+extern const u16 s_WeddingCandidates[] = {
     0x0002, 0x0003, 0x0004, 0x0007, 0x000e, 0x002d, 0x0033, 0x0032, 0x0031,
 };
 extern const u16 s_FestivalDays[] = {

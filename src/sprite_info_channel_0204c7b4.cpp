@@ -4,20 +4,20 @@
 extern "C" {
 int GameCounter_Get(int id);
 void SpriteInfoChannel_SelectSprite(SpriteInfoChannel *self, int index);
-extern char data_02181550[];
-extern char data_02181548[];
+extern char s_Txt_SpriteInfoChannel_Update_1[];
+extern char s_Txt_SpriteInfoChannel_Update_0[];
 
-extern char data_021814b0[];
+extern char vtbl_SpriteInfoChannel[];
 extern GameData *g_GameData;
-extern const char data_02181558[];
-extern const char data_02181560[];
-extern const char data_02181568[];
-extern const char data_02181574[];
-extern const char data_02181580[];
-extern const char data_02181588[];
-extern const char data_02181590[];
-extern const char data_02181598[];
-extern const char data_021815a0[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_FR[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_1_FR[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_DE[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_1_DE[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_IT[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_1_IT[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_ES[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_1_ES[];
+extern const char s_Txt_SpriteInfoChannel_SetRankSlot_EN[];
 void SpriteInfoChannel_ShowText(SpriteInfoChannel *self, int index);
 void SpriteInfoChannel_CollectFlags(SpriteInfoChannel *self);
 void SpriteInfoChannel_ShowTextAnim(SpriteInfoChannel *self, int value, int index);
@@ -34,7 +34,7 @@ const char *_Z14Entity_GetNamei(int id);
 // 0x0204c7b4
 SpriteInfoChannel *SpriteInfoChannel_Construct(SpriteInfoChannel *self, StateMachine *owner) {
     StationProgram_Construct(self, owner, 0x36, 3, 0);
-    self->vtable = data_021814b0;
+    self->vtable = vtbl_SpriteInfoChannel;
     ConsObj_Construct(&self->res1E38);
     UiButtonSprite_Construct2(&self->obj1E44);
     ConsObj_Construct(&self->res1E74);
@@ -177,10 +177,10 @@ BOOL SpriteInfoChannel_Update(SpriteInfoChannel *self, int arg) {
         const char *text;
         if (SpriteInfoChannel_IsSpriteBack(self, self->unk1F64)) {
             self->state++;
-            text = data_02181548;
+            text = s_Txt_SpriteInfoChannel_Update_0;
         } else {
             self->state = 10;
-            text = data_02181550;
+            text = s_Txt_SpriteInfoChannel_Update_1;
         }
         SpriteAnim_Play(self->obj1E44.unk14, 1, 0);
         StateMachine_PostText(self->owner, text, 2, 1, 0);
@@ -241,15 +241,15 @@ void SpriteInfoChannel_SetTextSlot(SpriteInfoChannel *self, int a0, int index) {
 void SpriteInfoChannel_SetRankSlot(SpriteInfoChannel *self, int a0, int which) {
     int lang = g_GameData->language;
     if (lang == 2) {
-        TextSlot_Set(a0, which == 0 ? data_02181558 : data_02181560);
+        TextSlot_Set(a0, which == 0 ? s_Txt_SpriteInfoChannel_SetRankSlot_FR : s_Txt_SpriteInfoChannel_SetRankSlot_1_FR);
     } else if (lang == 3) {
-        TextSlot_Set(a0, which == 0 ? data_02181568 : data_02181574);
+        TextSlot_Set(a0, which == 0 ? s_Txt_SpriteInfoChannel_SetRankSlot_DE : s_Txt_SpriteInfoChannel_SetRankSlot_1_DE);
     } else if (lang == 4) {
-        TextSlot_Set(a0, which == 0 ? data_02181580 : data_02181588);
+        TextSlot_Set(a0, which == 0 ? s_Txt_SpriteInfoChannel_SetRankSlot_IT : s_Txt_SpriteInfoChannel_SetRankSlot_1_IT);
     } else if (lang == 5) {
-        TextSlot_Set(a0, which == 0 ? data_02181590 : data_02181598);
+        TextSlot_Set(a0, which == 0 ? s_Txt_SpriteInfoChannel_SetRankSlot_ES : s_Txt_SpriteInfoChannel_SetRankSlot_1_ES);
     } else if (lang == 1) {
-        TextSlot_Set(a0, which == 0 ? data_02181580 : data_021815a0);
+        TextSlot_Set(a0, which == 0 ? s_Txt_SpriteInfoChannel_SetRankSlot_IT : s_Txt_SpriteInfoChannel_SetRankSlot_EN);
     }
 }
 

@@ -32,8 +32,8 @@ extern char _ZTV13UiTouchButton[];
 extern char _ZTV12UiIconButton[];
 extern char _ZTV12UiIconButton[];
 extern const u32 g_VramFreeOffset;  /* OBJ/BG VRAM offset of the free area (bytes) */
-extern const char *data_0217aeec[];  /* season names: [language - 1][season] */
-extern char data_0217af44[];
+extern const char *s_ListMenuBase_AddGraphicIcon_0[];  /* season names: [language - 1][season] */
+extern char vtbl_ListMenuBase[];
 extern char _ZTV16UiIconButtonBase[];
 extern GameData *g_GameData;
 void SizeBase_Dtor(void *self);
@@ -138,7 +138,7 @@ IconButton *IconButton_Construct(IconButton *self) {
 ListMenuBase *ListMenuBase_Construct(ListMenuBase *self, StateMachine *owner, int id, int screen, bool fadeIn,
                             bool scroll) {
     MenuState_Construct(self, owner, id, screen);
-    self->vtable = data_0217af44;
+    self->vtable = vtbl_ListMenuBase;
     ConsObj_Construct(&self->cmdCells);
     self->screenId = screen;
     BM_BUTTON_CONSTRUCT(b0, self->cmdButtons[0], 0x24);
@@ -336,7 +336,7 @@ void ListMenuBase_AddGraphicIcon(ListMenuBase *self, int x, int y, IconSpriteVie
 
 // 0x02031878
 const char *ListMenuBase_GetSeasonName(ListMenuBase *self, int season) {
-    return data_0217aeec[g_GameData->language * 4 - 4 + season];
+    return s_ListMenuBase_AddGraphicIcon_0[g_GameData->language * 4 - 4 + season];
 }
 
 // 0x020318a8
@@ -444,39 +444,39 @@ void _ZNK9HeapArrayItE4SizeEv(void);
 void _ZN9HeapArrayItE2AtEi(void);
 void _ZNK9HeapArrayItE2AtEi(void);
 void _ZNK9HeapArrayItE6OffsetEv(void);
-extern char data_0217b05c[];
-extern char data_0217b068[];
-extern char data_0217b074[];
-extern char data_0217b080[];
-extern char data_0217b08c[];
-extern char data_0217b098[];
-extern char data_0217b0a4[];
-extern char data_0217b0b0[];
-extern char data_0217b0bc[];
-extern char data_0217b0c8[];
-extern char data_0217b0d4[];
-extern char data_0217b0e0[];
-extern char data_0217b0ec[];
-extern char data_0217b0f8[];
-extern char data_0217b104[];
-extern char data_0217b110[];
-extern char data_0217b11c[];
-extern char data_0217b128[];
+extern char s_Txt_EmitVtables_0[];
+extern char s_Txt_EmitVtables_1[];
+extern char s_Txt_EmitVtables_2[];
+extern char s_Txt_EmitVtables_3[];
+extern char s_Txt_EmitVtables_4[];
+extern char s_Txt_EmitVtables_5[];
+extern char s_Txt_EmitVtables_6[];
+extern char s_Txt_EmitVtables_7[];
+extern char s_Txt_EmitVtables_8[];
+extern char s_Txt_EmitVtables_9[];
+extern char s_Txt_EmitVtables_10[];
+extern char s_Txt_EmitVtables_11[];
+extern char s_Txt_EmitVtables_12[];
+extern char s_Txt_EmitVtables_13[];
+extern char s_Txt_EmitVtables_14[];
+extern char s_Txt_EmitVtables_15[];
+extern char s_Txt_EmitVtables_16[];
+extern char s_Txt_EmitVtables_17[];
 #pragma explicit_zero_data on
 u32 data_0217aedc[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-void *data_0217aeec[] = {
-    (void *)data_0217b05c, (void *)data_0217b068, (void *)data_0217b074,
-    (void *)data_0217b080, (void *)data_0217b08c, (void *)data_0217b098,
-    (void *)data_0217b0a4, (void *)data_0217b0b0, (void *)data_0217b0bc,
-    (void *)data_0217b0c8, (void *)data_0217b0d4, (void *)data_0217b080,
-    (void *)data_0217b0e0, (void *)data_0217b0ec, (void *)data_0217b0f8,
-    (void *)data_0217b104, (void *)data_0217b0e0, (void *)data_0217b110,
-    (void *)data_0217b11c, (void *)data_0217b128, NULL,
+void *s_ListMenuBase_AddGraphicIcon_0[] = {
+    (void *)s_Txt_EmitVtables_0, (void *)s_Txt_EmitVtables_1, (void *)s_Txt_EmitVtables_2,
+    (void *)s_Txt_EmitVtables_3, (void *)s_Txt_EmitVtables_4, (void *)s_Txt_EmitVtables_5,
+    (void *)s_Txt_EmitVtables_6, (void *)s_Txt_EmitVtables_7, (void *)s_Txt_EmitVtables_8,
+    (void *)s_Txt_EmitVtables_9, (void *)s_Txt_EmitVtables_10, (void *)s_Txt_EmitVtables_3,
+    (void *)s_Txt_EmitVtables_11, (void *)s_Txt_EmitVtables_12, (void *)s_Txt_EmitVtables_13,
+    (void *)s_Txt_EmitVtables_14, (void *)s_Txt_EmitVtables_11, (void *)s_Txt_EmitVtables_15,
+    (void *)s_Txt_EmitVtables_16, (void *)s_Txt_EmitVtables_17, NULL,
     NULL,
 };
-void *data_0217af44[] = {
+void *vtbl_ListMenuBase[] = {
     (void *)ListMenuBase_Dtor, (void *)ListMenuBase_DeletingDtor, (void *)ListMenuBase_Update,
     (void *)ListMenuBase_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -502,24 +502,24 @@ void *data_0217b02c[] = {
     (void *)_ZN9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE2AtEi, (void *)_ZNK9HeapArrayItE6OffsetEv,
 };
 #pragma section lm_data2 end
-char data_0217b05c[] = "Spring   ";
-char data_0217b068[] = "Summer   ";
-char data_0217b074[] = "Autumn   ";
-char data_0217b080[] = "Winter   ";
-char data_0217b08c[] = "Printemps";
-char data_0217b098[] = "Et\xc2      ";
-char data_0217b0a4[] = "Automne  ";
-char data_0217b0b0[] = "Hiver    ";
-char data_0217b0bc[] = "Fr\xd0hling ";
-char data_0217b0c8[] = "Sommer   ";
-char data_0217b0d4[] = "Herbst   ";
-char data_0217b0e0[] = "Primavera";
-char data_0217b0ec[] = "Estate   ";
-char data_0217b0f8[] = "Autunno  ";
-char data_0217b104[] = "Inverno  ";
-char data_0217b110[] = "Verano   ";
-char data_0217b11c[] = "Oto\xc8o    ";
-char data_0217b128[] = "Invierno ";
+char s_Txt_EmitVtables_0[] = "Spring   ";
+char s_Txt_EmitVtables_1[] = "Summer   ";
+char s_Txt_EmitVtables_2[] = "Autumn   ";
+char s_Txt_EmitVtables_3[] = "Winter   ";
+char s_Txt_EmitVtables_4[] = "Printemps";
+char s_Txt_EmitVtables_5[] = "Et\xc2      ";
+char s_Txt_EmitVtables_6[] = "Automne  ";
+char s_Txt_EmitVtables_7[] = "Hiver    ";
+char s_Txt_EmitVtables_8[] = "Fr\xd0hling ";
+char s_Txt_EmitVtables_9[] = "Sommer   ";
+char s_Txt_EmitVtables_10[] = "Herbst   ";
+char s_Txt_EmitVtables_11[] = "Primavera";
+char s_Txt_EmitVtables_12[] = "Estate   ";
+char s_Txt_EmitVtables_13[] = "Autunno  ";
+char s_Txt_EmitVtables_14[] = "Inverno  ";
+char s_Txt_EmitVtables_15[] = "Verano   ";
+char s_Txt_EmitVtables_16[] = "Oto\xc8o    ";
+char s_Txt_EmitVtables_17[] = "Invierno ";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

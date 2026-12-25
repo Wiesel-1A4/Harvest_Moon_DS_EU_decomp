@@ -6,74 +6,74 @@
 
 extern "C" {
 
-extern const int data_0214bf88[];
-extern const char *const data_0217e224[];
-extern const char *const data_0217e234[];
-extern const char *const data_0217e244[];
-extern const char *const data_0217e254[];
-extern char data_0217e4a0[];
-extern char data_0217e4b8[];
-extern char data_0217e4c4[];
-extern char data_0217e4c8[];
-extern char data_0217e4d4[];
-extern char data_0217e4e8[];
-extern char data_0217e504[];
-extern char data_0217e510[];
-extern char data_0217e51c[];
-extern char data_0217e530[];
+extern const int s_MineLevelsMenu_AddAchievement_0[];
+extern const char *const s_MineLevelsMenu_AddAchievement_DE[];
+extern const char *const s_MineLevelsMenu_AddAchievement_IT[];
+extern const char *const s_MineLevelsMenu_AddAchievement_ES[];
+extern const char *const s_MineLevelsMenu_AddAchievement_EN[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_FR[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_1_FR[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_0[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_DE[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_1_DE[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_IT[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_1_IT[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_ES[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_1_ES[];
+extern char s_Txt_MineLevelsMenu_AddAchievement_EN[];
 extern GameData *g_GameData;
 
 /* Achievement `i`: "<name> Level" and "Mine Achievement Lv %5d" (GameStats::maxima), "???" while 0. */
 // 0x0203f388
 void MineLevelsMenu_AddAchievement(TextListMenu *self, int x, int y, int i) {
-    int level = g_GameData->stats.maxima[data_0214bf88[i]];
+    int level = g_GameData->stats.maxima[s_MineLevelsMenu_AddAchievement_0[i]];
     if (g_GameData->language == 2) {
         if (level > 0) {
-            TextListMenu_AddLine(self, x, y, data_0217e4a0);
-            TextListMenu_AddLine(self, x, y + 2, data_0217e4b8, level);
+            TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_FR);
+            TextListMenu_AddLine(self, x, y + 2, s_Txt_MineLevelsMenu_AddAchievement_1_FR, level);
         } else {
             for (int j = 0; j < 2; j++) {
-                TextListMenu_AddLine(self, x, y, data_0217e4c4);
+                TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_0);
                 y += 2;
             }
         }
     } else if (g_GameData->language == 3) {
         if (level > 0) {
-            TextListMenu_AddLine(self, x, y, data_0217e4c8, data_0217e224[i]);
-            TextListMenu_AddLine(self, x, y + 2, data_0217e4d4, level);
+            TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_DE, s_MineLevelsMenu_AddAchievement_DE[i]);
+            TextListMenu_AddLine(self, x, y + 2, s_Txt_MineLevelsMenu_AddAchievement_1_DE, level);
         } else {
             for (int j = 0; j < 2; j++) {
-                TextListMenu_AddLine(self, x, y, data_0217e4c4);
+                TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_0);
                 y += 2;
             }
         }
     } else if (g_GameData->language == 4) {
         if (level > 0) {
-            TextListMenu_AddLine(self, x, y, data_0217e4e8);
-            TextListMenu_AddLine(self, x, y + 2, data_0217e504, data_0217e234[i], level);
+            TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_IT);
+            TextListMenu_AddLine(self, x, y + 2, s_Txt_MineLevelsMenu_AddAchievement_1_IT, s_MineLevelsMenu_AddAchievement_IT[i], level);
         } else {
             for (int j = 0; j < 2; j++) {
-                TextListMenu_AddLine(self, x, y, data_0217e4c4);
+                TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_0);
                 y += 2;
             }
         }
     } else if (g_GameData->language == 5) {
         if (level > 0) {
-            TextListMenu_AddLine(self, x, y, data_0217e510, data_0217e244[i]);
-            TextListMenu_AddLine(self, x, y + 2, data_0217e51c, level);
+            TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_ES, s_MineLevelsMenu_AddAchievement_ES[i]);
+            TextListMenu_AddLine(self, x, y + 2, s_Txt_MineLevelsMenu_AddAchievement_1_ES, level);
         } else {
             for (int j = 0; j < 2; j++) {
-                TextListMenu_AddLine(self, x, y, data_0217e4c4);
+                TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_0);
                 y += 2;
             }
         }
     } else if (g_GameData->language == 1) {
         if (level > 0) {
-            TextListMenu_AddLine(self, x, y, data_0217e4c8, data_0217e254[i]);
-            TextListMenu_AddLine(self, x, y + 2, data_0217e530, level);
+            TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_DE, s_MineLevelsMenu_AddAchievement_EN[i]);
+            TextListMenu_AddLine(self, x, y + 2, s_Txt_MineLevelsMenu_AddAchievement_EN, level);
         } else {
             for (int j = 0; j < 2; j++) {
-                TextListMenu_AddLine(self, x, y, data_0217e4c4);
+                TextListMenu_AddLine(self, x, y, s_Txt_MineLevelsMenu_AddAchievement_0);
                 y += 2;
             }
         }
@@ -102,7 +102,7 @@ TextListMenu *MineLevelsMenu_DeletingDtor(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214bf88[] = {
+extern const u32 s_MineLevelsMenu_AddAchievement_0[] = {
     0x00000000, 0x00000001, 0x00000002, 0x00000003, 0x00000000, 0x00000004, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -112,18 +112,18 @@ extern const u32 data_0214bf88[] = {
     0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-char data_0217e4a0[] = "Niveau de progression";
-u32 data_0217e4b8[] = {
+char s_Txt_MineLevelsMenu_AddAchievement_FR[] = "Niveau de progression";
+u32 s_Txt_MineLevelsMenu_AddAchievement_1_FR[] = {
     0x696e696d, 0x206572c1, 0x00643525,
 };
-char data_0217e4c4[] = "???";
-char data_0217e4c8[] = "%s Level";
-char data_0217e4d4[] = "Minenerfolg Lv %5d";
-char data_0217e4e8[] = "Risultato miniera livello";
-char data_0217e504[] = "%s Liv %5d";
-char data_0217e510[] = "Nivel %s";
-char data_0217e51c[] = "Nv alcanzado: %5d";
-char data_0217e530[] = "Mine Achievement Lv %5d";
+char s_Txt_MineLevelsMenu_AddAchievement_0[] = "???";
+char s_Txt_MineLevelsMenu_AddAchievement_DE[] = "%s Level";
+char s_Txt_MineLevelsMenu_AddAchievement_1_DE[] = "Minenerfolg Lv %5d";
+char s_Txt_MineLevelsMenu_AddAchievement_IT[] = "Risultato miniera livello";
+char s_Txt_MineLevelsMenu_AddAchievement_1_IT[] = "%s Liv %5d";
+char s_Txt_MineLevelsMenu_AddAchievement_ES[] = "Nivel %s";
+char s_Txt_MineLevelsMenu_AddAchievement_1_ES[] = "Nv alcanzado: %5d";
+char s_Txt_MineLevelsMenu_AddAchievement_EN[] = "Mine Achievement Lv %5d";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

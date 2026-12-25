@@ -77,7 +77,7 @@ BOOL IngredientMenu_GetItemAt(IngredientMenu *self, int pos, Item *out) {
     return FALSE;
 }
 
-/* D1 of the storage0 view (vtable data_0218a354). */
+/* D1 of the storage0 view (vtable s_FridgeView_Construct_0). */
 
 // 0x02046a04
 void *FridgeView_Dtor(void *self) {

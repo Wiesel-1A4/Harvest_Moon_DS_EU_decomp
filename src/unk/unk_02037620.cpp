@@ -1,6 +1,6 @@
 /*
- * Debug menus: farm animals of one kind (AnimalListMenu, vtable data_0217c3d8) and the
- * start of the single-animal menu (AnimalRecordMenu, vtable data_0217c790).
+ * Debug menus: farm animals of one kind (AnimalListMenu, vtable vtbl_AnimalListMenu) and the
+ * start of the single-animal menu (AnimalRecordMenu, vtable vtbl_AnimalRecordMenu).
  */
 
 #include "game/ListMenu.h"
@@ -19,28 +19,28 @@ struct ListCmdDef {
 
 extern "C" {
 
-extern Int4 data_0214b190;         /* text id per animal kind - 1 */
-extern const int data_0214b1a0[];               /* text id per stage, kind 1 */
-extern const int data_0214b1b0[];               /* text id per stage, kind 2 */
-extern const char *const data_0217c31c[4];      /* kind names (French) */
-extern const char *const data_0217c32c[4];      /* German */
-extern const char *const data_0217c33c[4];      /* Italian */
-extern const char *const data_0217c34c[4];      /* Spanish */
-extern const char *const data_0217c35c[4];      /* English */
-extern const char *const data_0217c36c[];       /* state names (French) */
-extern const char *const data_0217c380[];       /* German */
-extern const char *const data_0217c394[];       /* Italian */
-extern const char *const data_0217c3a8[];       /* Spanish */
-extern const char *const data_0217c3bc[];       /* English */
-extern char data_0217c3d8[];
-extern const char data_0217c4c4[];  /* "Liste %s" */
-extern const char data_0217c4d0[];  /* "%s" */
-extern const char data_0217c4d4[];  /* "Elenco %s" */
-extern const char data_0217c4e0[];  /* "Lista de %s" */
-extern const char data_0217c4ec[];  /* "%s List" */
-extern const char data_0217c640[];  /* "x%d" */
-extern char data_0217c790[];
-extern int data_021bf91c;  /* animal shown by AnimalRecordMenu */
+extern Int4 s_AnimalListMenu_BuildLines_EN;         /* text id per animal kind - 1 */
+extern const int s_Animal_GetKindTextId_0[];               /* text id per stage, kind 1 */
+extern const int s_Animal_GetKindTextId_1[];               /* text id per stage, kind 2 */
+extern const char *const s_AnimalListMenu_DrawTitle_FR[4];      /* kind names (French) */
+extern const char *const s_AnimalListMenu_DrawTitle_DE[4];      /* German */
+extern const char *const s_AnimalListMenu_DrawTitle_IT[4];      /* Italian */
+extern const char *const s_AnimalListMenu_DrawTitle_ES[4];      /* Spanish */
+extern const char *const s_AnimalListMenu_DrawTitle_EN[4];      /* English */
+extern const char *const s_AnimalListMenu_BuildLines_FR[];       /* state names (French) */
+extern const char *const s_AnimalListMenu_BuildLines_DE[];       /* German */
+extern const char *const s_AnimalListMenu_BuildLines_IT[];       /* Italian */
+extern const char *const s_AnimalListMenu_BuildLines_ES[];       /* Spanish */
+extern const char *const s_AnimalListMenu_BuildLines_1_EN[];       /* English */
+extern char vtbl_AnimalListMenu[];
+extern const char s_Txt_AnimalListMenu_DrawTitle_FR[];  /* "Liste %s" */
+extern const char s_Fmt_AnimalListMenu_DrawTitle_DE[];  /* "%s" */
+extern const char s_Txt_AnimalListMenu_DrawTitle_IT[];  /* "Elenco %s" */
+extern const char s_Txt_AnimalListMenu_DrawTitle_ES[];  /* "Lista de %s" */
+extern const char s_Txt_AnimalListMenu_DrawTitle_EN[];  /* "%s List" */
+extern const char s_Txt_AnimalListMenu_BuildLines_0[];  /* "x%d" */
+extern char vtbl_AnimalRecordMenu[];
+extern int g_AnimalListMenu_Update_0;  /* animal shown by AnimalRecordMenu */
 extern GameData *g_GameData;
 extern volatile u8 g_TouchFlags;
 extern volatile u16 g_TouchY;
@@ -66,7 +66,7 @@ char *strncpy(char *dst, const char *src, u32 n);
 // 0x02037620
 AnimalListMenu *AnimalListMenu_Construct(AnimalListMenu *self, StateMachine *owner, int id, int kind) {
     TextListMenu_Construct(self, owner, id, 1, 0);
-    self->vtable = data_0217c3d8;
+    self->vtable = vtbl_AnimalListMenu;
     self->kind = kind;
     self->count = 0;
     return self;
@@ -86,7 +86,7 @@ int AnimalListMenu_Update(AnimalListMenu *self, int arg) {
             u32 row = ((g_TouchY >> 3) - 4) / 5;
             if (row < self->count) {
                 StateArg a;
-                data_021bf91c = self->ids[(self->window.scrollY >> 3) / 5 + row];
+                g_AnimalListMenu_Update_0 = self->ids[(self->window.scrollY >> 3) / 5 + row];
                 a.unk0 = 0;
                 StateMachine_ChangeState(self->owner, 0x11, &a, 0);
                 return 1;
@@ -138,15 +138,15 @@ void AnimalListMenu_InitCommands(AnimalListMenu *self) {
 void AnimalListMenu_DrawTitle(AnimalListMenu *self) {
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c4c4, data_0217c31c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_FR, s_AnimalListMenu_DrawTitle_FR[self->kind - 1]);
     } else if (lang == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c4d0, data_0217c32c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Fmt_AnimalListMenu_DrawTitle_DE, s_AnimalListMenu_DrawTitle_DE[self->kind - 1]);
     } else if (lang == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c4d4, data_0217c33c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_IT, s_AnimalListMenu_DrawTitle_IT[self->kind - 1]);
     } else if (lang == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c4e0, data_0217c34c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_ES, s_AnimalListMenu_DrawTitle_ES[self->kind - 1]);
     } else if (lang == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217c4ec, data_0217c35c[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_EN, s_AnimalListMenu_DrawTitle_EN[self->kind - 1]);
     }
 }
 
@@ -171,15 +171,15 @@ void AnimalListMenu_BuildLines(AnimalListMenu *self) {
         }
         if (a.Data()->vfunc4C(0)) {
             TextListMenu_AddListIcon(self, 0x38, y * 8 + 8, 0x10, 1, 0, 0);
-            TextRenderer_PrintTiles(&self->text, &self->window, 8, y + 1, data_0217c640, a.Data()->vfunc4C(0));
+            TextRenderer_PrintTiles(&self->text, &self->window, 8, y + 1, s_Txt_AnimalListMenu_BuildLines_0, a.Data()->vfunc4C(0));
         }
         if (a.Data()->vfunc4C(1)) {
             TextListMenu_AddListIcon(self, 0x68, y * 8 + 8, 0x11, 1, 0, 0);
-            TextRenderer_PrintTiles(&self->text, &self->window, 0xe, y + 1, data_0217c640, a.Data()->vfunc4C(1));
+            TextRenderer_PrintTiles(&self->text, &self->window, 0xe, y + 1, s_Txt_AnimalListMenu_BuildLines_0, a.Data()->vfunc4C(1));
         }
         if (a.Data()->vfunc4C(2)) {
             TextListMenu_AddListIcon(self, 0x98, y * 8 + 8, 0x12, 1, 0, 0);
-            TextRenderer_PrintTiles(&self->text, &self->window, 0x14, y + 1, data_0217c640, a.Data()->vfunc4C(2));
+            TextRenderer_PrintTiles(&self->text, &self->window, 0x14, y + 1, s_Txt_AnimalListMenu_BuildLines_0, a.Data()->vfunc4C(2));
         }
         int py = (y + 2) * 8;
         TextListMenu_AddListIcon(self, 0x38, py + 8, Animal_GetKindTextId(&a), 1, 0, 0);
@@ -190,19 +190,19 @@ void AnimalListMenu_BuildLines(AnimalListMenu *self) {
         strncpy(buf, name, strlen(name));
         u8 lang = g_GameData->language;
         if (lang == 2) {
-            strcpy(buf + 7, data_0217c36c[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListMenu_BuildLines_FR[a.Data()->vfunc10()]);
         } else if (lang == 3) {
-            strcpy(buf + 7, data_0217c380[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListMenu_BuildLines_DE[a.Data()->vfunc10()]);
         } else if (lang == 4) {
-            strcpy(buf + 7, data_0217c394[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListMenu_BuildLines_IT[a.Data()->vfunc10()]);
         } else if (lang == 5) {
-            strcpy(buf + 7, data_0217c3a8[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListMenu_BuildLines_ES[a.Data()->vfunc10()]);
         } else if (lang == 1) {
-            strcpy(buf + 7, data_0217c3bc[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListMenu_BuildLines_1_EN[a.Data()->vfunc10()]);
         }
-        TextListMenu_AddLine(self, 4, y + 2, data_0217c4d0, buf);
+        TextListMenu_AddLine(self, 4, y + 2, s_Fmt_AnimalListMenu_DrawTitle_DE, buf);
         if (a.Data()->vfunc44()) {
-            Int4 ids = data_0214b190;
+            Int4 ids = s_AnimalListMenu_BuildLines_EN;
             TextListMenu_AddListIcon(self, 0xf8, py + 8, ids.v[self->kind - 1], 1, 0, 0);
         }
         ListMenuBase_DrawBar(self, 8, y + 4, a.Data()->vfunc24(), 1000);
@@ -213,7 +213,7 @@ void AnimalListMenu_BuildLines(AnimalListMenu *self) {
     TextListMenu_DrawLines(self);
 }
 
-/* Inline virtual function (vtable data_02189830) returning 0. */
+/* Inline virtual function (vtable vtbl_AnimalNone) returning 0. */
 // 0x02037f1c
 int AnimalNone_IsFed(void) {
     return 0;
@@ -254,9 +254,9 @@ int Animal_GetKindTextId(AnimalRefView *animal) {
     case 4:
         return stage == 2 ? 0x15 : 0x14;
     case 1:
-        return data_0214b1a0[stage];
+        return s_Animal_GetKindTextId_0[stage];
     case 2:
-        return data_0214b1b0[stage];
+        return s_Animal_GetKindTextId_1[stage];
     case 0:
         break;
     }
@@ -279,8 +279,8 @@ AnimalListMenu *AnimalListMenu_DeletingDtor(AnimalListMenu *self) {
 // 0x02038074
 AnimalRecordMenu *AnimalRecordMenu_Construct(AnimalRecordMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, 0);
-    self->vtable = data_0217c790;
-    self->animal = data_021bf91c;
+    self->vtable = vtbl_AnimalRecordMenu;
+    self->animal = g_AnimalListMenu_Update_0;
     AnimalRefView a;
     AnimalRef_Init(&a, self->animal);
     self->kind = AnimalRef_GetKind(&a);
@@ -307,11 +307,11 @@ int AnimalRecordMenu_Update(AnimalRecordMenu *self, int arg) {
             pn = (int *)((u8 *)pn + i * 12);
             int next = *pn;
             if (next == 0x11) {
-                data_021bf91c = AnimalRecordMenu_NextAnimal(self, 0x11);
+                g_AnimalListMenu_Update_0 = AnimalRecordMenu_NextAnimal(self, 0x11);
                 a.unk0 = 0;
                 StateMachine_ChangeState(self->owner, 0x12, &a, 0);
             } else if (next == 0x12) {
-                data_021bf91c = AnimalRecordMenu_NextAnimal(self, 0x12);
+                g_AnimalListMenu_Update_0 = AnimalRecordMenu_NextAnimal(self, 0x12);
                 a.unk0 = 0;
                 StateMachine_ChangeState(self->owner, 0x11, &a, 0);
             } else {

@@ -123,39 +123,39 @@ void NameEntry_Load(NameEntry *self);
 
 void NameEntry_Draw(NameEntry *self);
 
-extern WindowMode4Data data_02148a10;
-extern const char *const data_02148acc[11];
-extern const char *const data_02148af8[11];
-extern const char *const data_02148b24[11];
-extern const char *const data_02148b50[11];
-extern const char *const data_02148b7c[11];
-extern char *data_02148ba8[];
-extern char *data_02148ec0[];
-extern char *data_021491d8[];
-extern char *data_021494f0[];
-extern char *data_02149808[];
+extern WindowMode4Data s_NameEntry_Update_EN;
+extern const char *const s_NameEntry_Construct_FR[11];
+extern const char *const s_NameEntry_Construct_DE[11];
+extern const char *const s_NameEntry_Construct_IT[11];
+extern const char *const s_NameEntry_Construct_ES[11];
+extern const char *const s_NameEntry_Construct_EN[11];
+extern char *s_NameEntry_Update_IT[];
+extern char *s_NameEntry_Update_FR[];
+extern char *s_NameEntry_Update_DE[];
+extern char *s_NameEntry_Update_1_IT[];
+extern char *s_NameEntry_Update_1_EN[];
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char vtbl_StateMsg[];
-extern char data_021778d4[];
-#define NAMEBUF(n) (((char **)data_021778d4)[n])
-extern char *data_02177924[6];
-extern char data_0217795c[];
-extern char data_02177b20[];
-extern char data_02177b50[];
-extern char data_02177d38[];
-extern char data_02177d3c[];
-extern char data_02177d40[];
-extern char data_02177d44[];
-extern char data_02177d48[];
-extern char data_02177d4c[];
-extern char data_02177d50[];
-extern char data_02177d58[];
-extern char data_02177d5c[];
-extern char data_02177d60[];
-extern char data_02177d64[];
-extern char data_02177d68[];
-extern char data_02177d70[];
+extern char s_StateMachine_PostMenu4_1[];
+#define NAMEBUF(n) (((char **)s_StateMachine_PostMenu4_1)[n])
+extern char *s_NameEntry_Construct_0[6];
+extern char vtbl_NameEntry[];
+extern char s_Txt_NameEntry_Construct_0[];
+extern char s_Txt_NameEntry_Update_0[];
+extern char s_Fmt_NameEntry_Construct_0[];
+extern char s_Txt_NameEntry_Update_1[];
+extern char s_Txt_NameEntry_Update_EN[];
+extern char s_Txt_NameEntry_Update_1_EN[];
+extern char s_Txt_NameEntry_Update_FR[];
+extern char s_Txt_NameEntry_Update_1_FR[];
+extern char s_Txt_NameEntry_Update_DE[];
+extern char s_Txt_NameEntry_Update_1_DE[];
+extern char s_Txt_NameEntry_Update_IT[];
+extern char s_Txt_NameEntry_Update_ES[];
+extern char s_Txt_NameEntry_Update_1_ES[];
+extern char s_Txt_NameEntry_Update_2_ES[];
+extern char s_Txt_NameEntry_Update_3_ES[];
 extern u32 g_VramFreeOffset;
 extern GameData *g_GameData;
 extern u8 g_TouchFlags;
@@ -206,7 +206,7 @@ extern "C" {
 /* Constructor: six touch buttons with their cell resources, the text window with the character rows. */
 NameEntryView *NameEntry_Construct(NameEntryView *self, StateMachine *owner, int id, int mode, int entity) {
     MenuState_Construct(self, owner, id, 1);
-    self->vtable = data_0217795c;
+    self->vtable = vtbl_NameEntry;
     self->id23D0 = id;
     self->mode23D4 = mode;
     self->entity = entity;
@@ -228,18 +228,18 @@ NameEntryView *NameEntry_Construct(NameEntryView *self, StateMachine *owner, int
     TextWindow_FillFrame(&self->text, &self->screen.arr.At(0), 1);
     TextWindow_SetScrollSpeed(&self->text, 0, 0);
     EntityName_Get(1);
-    NAMEBUF(20) = data_02177b20;
-    NAMEBUF(21) = data_02177b20;
-    NAMEBUF(22) = data_02177b20;
-    NAMEBUF(23) = data_02177b20;
-    NAMEBUF(24) = data_02177b20;
-    NAMEBUF(25) = data_02177b20;
+    NAMEBUF(20) = s_Txt_NameEntry_Construct_0;
+    NAMEBUF(21) = s_Txt_NameEntry_Construct_0;
+    NAMEBUF(22) = s_Txt_NameEntry_Construct_0;
+    NAMEBUF(23) = s_Txt_NameEntry_Construct_0;
+    NAMEBUF(24) = s_Txt_NameEntry_Construct_0;
+    NAMEBUF(25) = s_Txt_NameEntry_Construct_0;
     int chr = (g_VramFreeOffset >> 5) + 0x20;
     TextRenderer_SetArea0Chr(&self->renderer, chr);
     TextRenderer_UseArea0(&self->renderer);
     self->unk23C4 = self->renderer.chr;
     for (int k = 0; k < 6; k++) {
-        TextRenderer_Print(&self->renderer, &self->screen, k + 6, 1, data_02177d38, data_02177924[k]);
+        TextRenderer_Print(&self->renderer, &self->screen, k + 6, 1, s_Fmt_NameEntry_Construct_0, s_NameEntry_Construct_0[k]);
     }
     ScreenBuf_SetPalette(&self->screen, 6, 1, 1, 2, 1);
     TextRenderer_SetArea1Chr(&self->renderer, chr);
@@ -250,15 +250,15 @@ NameEntryView *NameEntry_Construct(NameEntryView *self, StateMachine *owner, int
     for (i = 0; i < 12; i++) {
         u8 lang = g_GameData->language;
         if (lang == 1) {
-            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, data_02148b7c[i]);
+            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, s_NameEntry_Construct_EN[i]);
         } else if (lang == 2) {
-            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, data_02148acc[i]);
+            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, s_NameEntry_Construct_FR[i]);
         } else if (lang == 3) {
-            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, data_02148af8[i]);
+            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, s_NameEntry_Construct_DE[i]);
         } else if (lang == 4) {
-            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, data_02148b24[i]);
+            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, s_NameEntry_Construct_IT[i]);
         } else if (lang == 5) {
-            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, data_02148b50[i]);
+            TextRenderer_PrintAt(&self->renderer, c, &self->text, 6, i * 2 + 1, s_NameEntry_Construct_ES[i]);
         }
         c += 0x30;
     }
@@ -350,8 +350,8 @@ NameEntryView *NameEntry_DeletingDtor(NameEntryView *self) {
  * message-0xA posts (StateMachine_PostMenu4 / StateMenu4Msg above): after the template block
  * copy the ROM loads d.unk4, the name text t0, t1, t2 and then the vptr (registers r1, r2, r0, r5,
  * r3); this source loads t1 first (r2, r3, r1, r5, r0). Every fill/copy order and vptr position
- * gives <= 93.4%. Needed for the rest: char-typed name table data_021778d4 (NAMEBUF, the ROM
- * reloads it after each char store), const format tables data_02148acc.. (`const char *const`),
+ * gives <= 93.4%. Needed for the rest: char-typed name table s_StateMachine_PostMenu4_1 (NAMEBUF, the ROM
+ * reloads it after each char store), const format tables s_NameEntry_Construct_FR.. (`const char *const`),
  * per-loop counters, `(u32)scrollY >> 4`, `int chr` hoisted in the first row block.
  */
 
@@ -384,8 +384,8 @@ int NameEntry_Update(NameEntry *self, void *arg) {
             ScreenBuf_SetPalette(&self->screen, self->cursor + 6, 1, 1, 2, 1);
             TextRenderer_UseArea1(&self->renderer);
             for (int i = 0; i < 6; i++) {
-                if (data_02177924[i] == data_02177d3c) {
-                    data_02177924[i] = data_02177b20;
+                if (s_NameEntry_Construct_0[i] == s_Txt_NameEntry_Update_1) {
+                    s_NameEntry_Construct_0[i] = s_Txt_NameEntry_Construct_0;
                 }
             }
         }
@@ -405,20 +405,20 @@ int NameEntry_Update(NameEntry *self, void *arg) {
                 int idx = ((g_TouchY - 0x28) >> 4) * 22 + ((g_TouchX - 0x2c) >> 3);
                 u8 lang = g_GameData->language;
                 if (lang == 1) {
-                    data_02177924[self->cursor] = data_02149808[idx];
+                    s_NameEntry_Construct_0[self->cursor] = s_NameEntry_Update_1_EN[idx];
                 } else if (lang == 2) {
-                    data_02177924[self->cursor] = data_02148ec0[idx];
+                    s_NameEntry_Construct_0[self->cursor] = s_NameEntry_Update_FR[idx];
                 } else if (lang == 3) {
-                    data_02177924[self->cursor] = data_021491d8[idx];
+                    s_NameEntry_Construct_0[self->cursor] = s_NameEntry_Update_DE[idx];
                 } else if (lang == 4) {
-                    data_02177924[self->cursor] = data_02148ba8[idx];
+                    s_NameEntry_Construct_0[self->cursor] = s_NameEntry_Update_IT[idx];
                 } else {
-                    data_02177924[self->cursor] = data_021494f0[idx];
+                    s_NameEntry_Construct_0[self->cursor] = s_NameEntry_Update_1_IT[idx];
                 }
             }
             for (int i = 0; i < 6; i++) {
                 TextRenderer_PrintAt(&self->renderer, self->unk23C4 + i * 4, &self->screen, i + 6, 1,
-                              data_02177d38, data_02177924[i]);
+                              s_Fmt_NameEntry_Construct_0, s_NameEntry_Construct_0[i]);
             }
             if (self->cursor < 5) {
                 self->cursor++;
@@ -446,7 +446,7 @@ int NameEntry_Update(NameEntry *self, void *arg) {
         ScreenBuf_SetPalette(&self->screen, self->cursor + 6, 1, 1, 2, 0);
         last = -1;
         for (int i = 0; i < 6; i++) {
-            if (data_02177924[i] != data_02177b20) {
+            if (s_NameEntry_Construct_0[i] != s_Txt_NameEntry_Construct_0) {
                 last = i;
             }
         }
@@ -457,33 +457,33 @@ int NameEntry_Update(NameEntry *self, void *arg) {
             return 1;
         }
         for (int i = 0; i < last + 1; i++) {
-            if (data_02177924[i] == data_02177b20) {
-                data_02177924[i] = data_02177b50;
+            if (s_NameEntry_Construct_0[i] == s_Txt_NameEntry_Construct_0) {
+                s_NameEntry_Construct_0[i] = s_Txt_NameEntry_Update_0;
             }
         }
         if (last < 5) {
-            data_02177924[last + 1] = data_02177d3c;
+            s_NameEntry_Construct_0[last + 1] = s_Txt_NameEntry_Update_1;
         }
         for (int i = 0; i < 6; i++) {
-            if (data_02177924[i] != data_02177b20) {
-                NAMEBUF(2)[i] = *data_02177924[i];
+            if (s_NameEntry_Construct_0[i] != s_Txt_NameEntry_Construct_0) {
+                NAMEBUF(2)[i] = *s_NameEntry_Construct_0[i];
             }
         }
         for (int i = 0; i < 6; i++) {
-            if (data_02177924[i] == data_02177d3c) {
+            if (s_NameEntry_Construct_0[i] == s_Txt_NameEntry_Update_1) {
                 break;
             }
             u8 lang = g_GameData->language;
             if (lang == 1) {
-                NAMEBUF(8)[i + 4] = *data_02177924[i];
+                NAMEBUF(8)[i + 4] = *s_NameEntry_Construct_0[i];
             } else if (lang == 2) {
-                NAMEBUF(4)[i + 1] = *data_02177924[i];
+                NAMEBUF(4)[i + 1] = *s_NameEntry_Construct_0[i];
             } else if (lang == 3) {
-                NAMEBUF(5)[i + 0xe] = *data_02177924[i];
+                NAMEBUF(5)[i + 0xe] = *s_NameEntry_Construct_0[i];
             } else if (lang == 4) {
-                NAMEBUF(6)[i + 1] = *data_02177924[i];
+                NAMEBUF(6)[i + 1] = *s_NameEntry_Construct_0[i];
             } else if (lang == 5) {
-                NAMEBUF(7)[i + 0xc] = *data_02177924[i];
+                NAMEBUF(7)[i + 0xc] = *s_NameEntry_Construct_0[i];
             }
         }
         {
@@ -533,17 +533,17 @@ int NameEntry_Update(NameEntry *self, void *arg) {
         {
             u8 lang = g_GameData->language;
             if (lang == 1) {
-                StateMachine_PostMenu4(self->owner, data_02148a10, NAMEBUF(8), data_02177d44, data_02177d40);
+                StateMachine_PostMenu4(self->owner, s_NameEntry_Update_EN, NAMEBUF(8), s_Txt_NameEntry_Update_1_EN, s_Txt_NameEntry_Update_EN);
             } else if (lang == 2) {
-                StateMachine_PostMenu4(self->owner, data_02148a10, NAMEBUF(4), data_02177d4c, data_02177d48);
+                StateMachine_PostMenu4(self->owner, s_NameEntry_Update_EN, NAMEBUF(4), s_Txt_NameEntry_Update_1_FR, s_Txt_NameEntry_Update_FR);
             } else if (lang == 3) {
-                StateMachine_PostMenu4(self->owner, data_02148a10, NAMEBUF(5), data_02177d58, data_02177d50);
+                StateMachine_PostMenu4(self->owner, s_NameEntry_Update_EN, NAMEBUF(5), s_Txt_NameEntry_Update_1_DE, s_Txt_NameEntry_Update_DE);
             } else if (lang == 4) {
-                StateMachine_PostMenu4(self->owner, data_02148a10, NAMEBUF(6), data_02177d5c, data_02177d40);
+                StateMachine_PostMenu4(self->owner, s_NameEntry_Update_EN, NAMEBUF(6), s_Txt_NameEntry_Update_IT, s_Txt_NameEntry_Update_EN);
             } else if (lang == 5) {
-                StateMachine_PostMenu4(self->owner, data_02148a10, NAMEBUF(7), data_02177d64, data_02177d60);
+                StateMachine_PostMenu4(self->owner, s_NameEntry_Update_EN, NAMEBUF(7), s_Txt_NameEntry_Update_1_ES, s_Txt_NameEntry_Update_ES);
             } else {
-                StateMachine_PostMenu4(self->owner, data_02148a10, NAMEBUF(9), data_02177d70, data_02177d68);
+                StateMachine_PostMenu4(self->owner, s_NameEntry_Update_EN, NAMEBUF(9), s_Txt_NameEntry_Update_3_ES, s_Txt_NameEntry_Update_2_ES);
             }
         }
         self->unk23E0 = 1;
@@ -617,15 +617,15 @@ int NameEntry_Update(NameEntry *self, void *arg) {
             int chr = self->unk23B4 + (row % 12) * 0x30;
             u8 lang = g_GameData->language;
             if (lang == 1) {
-                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, data_02148b7c[row]);
+                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, s_NameEntry_Construct_EN[row]);
             } else if (lang == 2) {
-                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, data_02148acc[row]);
+                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, s_NameEntry_Construct_FR[row]);
             } else if (lang == 3) {
-                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, data_02148af8[row]);
+                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, s_NameEntry_Construct_DE[row]);
             } else if (lang == 4) {
-                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, data_02148b24[row]);
+                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, s_NameEntry_Construct_IT[row]);
             } else if (lang == 5) {
-                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, data_02148b50[row]);
+                TextRenderer_PrintAt(&self->renderer, chr, &self->text, 6, row * 2 + 1, s_NameEntry_Construct_ES[row]);
             }
         }
         self->unk23C0 = self->text.scrollY;
@@ -636,27 +636,27 @@ int NameEntry_Update(NameEntry *self, void *arg) {
         if (lang == 1) {
             if (row < 11u) {
                 TextRenderer_PrintAt(&self->renderer, self->unk23B4 + (row % 12) * 0x30, &self->text, 6,
-                              row * 2 + 1, data_02148b7c[row]);
+                              row * 2 + 1, s_NameEntry_Construct_EN[row]);
             }
         } else if (lang == 2) {
             if (row < 11u) {
                 TextRenderer_PrintAt(&self->renderer, self->unk23B4 + (row % 12) * 0x30, &self->text, 6,
-                              row * 2 + 1, data_02148acc[row]);
+                              row * 2 + 1, s_NameEntry_Construct_FR[row]);
             }
         } else if (lang == 3) {
             if (row < 11u) {
                 TextRenderer_PrintAt(&self->renderer, self->unk23B4 + (row % 12) * 0x30, &self->text, 6,
-                              row * 2 + 1, data_02148af8[row]);
+                              row * 2 + 1, s_NameEntry_Construct_DE[row]);
             }
         } else if (lang == 4) {
             if (row < 11u) {
                 TextRenderer_PrintAt(&self->renderer, self->unk23B4 + (row % 12) * 0x30, &self->text, 6,
-                              row * 2 + 1, data_02148b24[row]);
+                              row * 2 + 1, s_NameEntry_Construct_IT[row]);
             }
         } else if (lang == 5) {
             if (row < 11u) {
                 TextRenderer_PrintAt(&self->renderer, self->unk23B4 + (row % 12) * 0x30, &self->text, 6,
-                              row * 2 + 1, data_02148b50[row]);
+                              row * 2 + 1, s_NameEntry_Construct_ES[row]);
             }
         }
         self->unk23C0 = self->text.scrollY;
@@ -694,12 +694,12 @@ void NameEntry_PostVBlank(NameEntry *self, int arg) {
 void NameEntry_DeleteChar(NameEntry *self) {
     TextRenderer_UseArea0(&self->renderer);
     for (int i = self->cursor; i < 5; i++) {
-        data_02177924[i] = data_02177924[i + 1];
+        s_NameEntry_Construct_0[i] = s_NameEntry_Construct_0[i + 1];
     }
     NAMEBUF(0x19) = NAMEBUF(0x10);
     for (int i = 0; i < 6; i++) {
-        TextRenderer_PrintAt(&self->renderer, self->unk23C4 + i * 4, &self->screen, i + 6, 1, data_02177d38,
-                             data_02177924[i]);
+        TextRenderer_PrintAt(&self->renderer, self->unk23C4 + i * 4, &self->screen, i + 6, 1, s_Fmt_NameEntry_Construct_0,
+                             s_NameEntry_Construct_0[i]);
     }
     ScreenBuf_SetPalette(&self->screen, self->cursor + 6, 1, 1, 2, 1);
     TextRenderer_UseArea1(&self->renderer);

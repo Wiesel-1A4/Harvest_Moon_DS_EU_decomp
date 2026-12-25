@@ -6,7 +6,7 @@
 /*
  * The six processing machines of the maker shed (map 0x35; src/maker_020f2080.cpp).
  * State: GameData+0x4E54 (u32 bitfield each, Maker_Get / Maker_GetWithPos), tile position
- * table data_0215678a, per-type info data_0215676c. The machine graphics are map patches
+ * table s_MushroomWoodPos, per-type info s_MushroomTypes. The machine graphics are map patches
  * drawn on the current map (g_MakerMap, set by Maker_AttachMap).
  */
 struct MakerRec {
@@ -24,7 +24,7 @@ struct MakerRec {
     u32 unk29 : 3;     /* bits 29-31 */
 };
 
-/* data_0215676c[type] (10 bytes). */
+/* s_MushroomTypes[type] (10 bytes). */
 struct MakerInfo {
     u16 patch;         /* 0x0: product patch base */
     u8 stageTime[6];   /* 0x2: timer per stage */
@@ -32,7 +32,7 @@ struct MakerInfo {
     u8 unk9;           /* 0x9 */
 };
 
-/* data_0215678a[machine]: tile position (patch drawn at x + 1, y + 1). */
+/* s_MushroomWoodPos[machine]: tile position (patch drawn at x + 1, y + 1). */
 struct MakerPos {
     u8 x;
     u8 y;

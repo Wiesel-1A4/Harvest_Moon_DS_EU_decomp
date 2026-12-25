@@ -4,7 +4,7 @@
 
 /*
  * TextListMenu (include/game/ListMenu.h): icon list and destructors; the building
- * information screen BuildingListMenu (vtable data_0217b1d8): house level and building lines.
+ * information screen BuildingListMenu (vtable vtbl_BuildingListMenu): house level and building lines.
  */
 
 #include "game/ListMenu.h"
@@ -12,17 +12,17 @@
 
 extern "C" {
 
-extern char data_0217b1d8[];
-extern char data_0217b218[];
-extern char data_0217b224[];
-extern char data_0217b22c[];
-extern char data_0217b234[];
-extern char data_0217b240[];
-extern char data_0217b24c[];
-extern char data_0217b25c[];
-extern char data_0217b268[];
-extern char data_0217b274[];
-extern char data_0217b280[];
+extern char vtbl_BuildingListMenu[];
+extern char s_Txt_BuildingListMenu_DrawTitle_FR[];
+extern char s_Txt_BuildingListMenu_DrawTitle_DE[];
+extern char s_Txt_BuildingListMenu_DrawTitle_IT[];
+extern char s_Txt_BuildingListMenu_DrawTitle_ES[];
+extern char s_Txt_BuildingListMenu_DrawTitle_EN[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_FR[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_DE[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_IT[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_ES[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_EN[];
 extern GameData *g_GameData;
 void TextWindow_AddItem(TextWindow *self, IconSpriteView *sprite);
 void TextWindow_AddTouchItem(TextWindow *self, IconButton *button);
@@ -166,7 +166,7 @@ TextListMenu *TextListMenu_DeletingDtor(TextListMenu *self) {
 // 0x02032650
 BuildingListMenu *BuildingListMenu_Construct(BuildingListMenu *self, StateMachine *owner, int id) {
     TextListMenu_Construct(self, owner, id, 1, 1);
-    self->vtable = data_0217b1d8;
+    self->vtable = vtbl_BuildingListMenu;
     return self;
 }
 
@@ -190,15 +190,15 @@ void BuildingListMenu_InitWindow(BuildingListMenu *self) {
 void BuildingListMenu_DrawTitle(BuildingListMenu *self) {
     GameData *gd = g_GameData;
     if (gd->language == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b218);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_BuildingListMenu_DrawTitle_FR);
     } else if (gd->language == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b224);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_BuildingListMenu_DrawTitle_DE);
     } else if (gd->language == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b22c);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_BuildingListMenu_DrawTitle_IT);
     } else if (gd->language == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b234);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_BuildingListMenu_DrawTitle_ES);
     } else if (gd->language == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217b240);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_BuildingListMenu_DrawTitle_EN);
     }
 }
 
@@ -225,15 +225,15 @@ void BuildingListMenu_BuildLines(BuildingListMenu *self) {
 void BuildingListMenu_AddHouseLine(BuildingListMenu *self, int x, int y) {
     GameData *gd = g_GameData;
     if (gd->language == 2) {
-        TextListMenu_AddLine(self, x - 2, y, data_0217b24c, gd->sub7808.unk0 + 1);
+        TextListMenu_AddLine(self, x - 2, y, s_Txt_BuildingListMenu_AddHouseLine_FR, gd->sub7808.unk0 + 1);
     } else if (gd->language == 3) {
-        TextListMenu_AddLine(self, x - 2, y, data_0217b25c, gd->sub7808.unk0 + 1);
+        TextListMenu_AddLine(self, x - 2, y, s_Txt_BuildingListMenu_AddHouseLine_DE, gd->sub7808.unk0 + 1);
     } else if (gd->language == 4) {
-        TextListMenu_AddLine(self, x - 2, y, data_0217b268, gd->sub7808.unk0 + 1);
+        TextListMenu_AddLine(self, x - 2, y, s_Txt_BuildingListMenu_AddHouseLine_IT, gd->sub7808.unk0 + 1);
     } else if (gd->language == 5) {
-        TextListMenu_AddLine(self, x - 2, y, data_0217b274, gd->sub7808.unk0 + 1);
+        TextListMenu_AddLine(self, x - 2, y, s_Txt_BuildingListMenu_AddHouseLine_ES, gd->sub7808.unk0 + 1);
     } else if (gd->language == 1) {
-        TextListMenu_AddLine(self, x - 2, y, data_0217b280, gd->sub7808.unk0 + 1);
+        TextListMenu_AddLine(self, x - 2, y, s_Txt_BuildingListMenu_AddHouseLine_EN, gd->sub7808.unk0 + 1);
     }
 }
 
@@ -261,37 +261,37 @@ void ListMenuBase_InitCommands(void);
 void BuildingListMenu_DrawTitle(void);
 void BuildingListMenu_Refresh(void);
 void ListMenuBase_Vfunc3C(void);
-extern char data_0217b28c[];
-extern char data_0217b294[];
-extern char data_0217b2a0[];
-extern char data_0217b2ac[];
-extern char data_0217b2c0[];
-extern char data_0217b2c8[];
-extern char data_0217b2d0[];
-extern char data_0217b2d8[];
-extern char data_0217b2dc[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_0[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_1[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_2[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_3[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_4[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_5[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_6[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_7[];
+extern char s_Txt_BuildingListMenu_AddHouseLine_8[];
 #pragma explicit_zero_data on
-extern const u32 data_0214a86c[] = {
+extern const u32 s_MaterialIcons[] = {
     0x0000000f, 0x0000018d, 0x0000018e, 0x0000018f,
 };
 extern void *const data_0214a87c[] = {
-    (void *)data_0217b2d0, (void *)data_0217b2dc,
+    (void *)s_Txt_BuildingListMenu_AddHouseLine_6, (void *)s_Txt_BuildingListMenu_AddHouseLine_8,
 };
 u32 data_0217b1a0[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
 void *data_0217b1b0[] = {
-    (void *)data_0217b28c, (void *)data_0217b294,
+    (void *)s_Txt_BuildingListMenu_AddHouseLine_0, (void *)s_Txt_BuildingListMenu_AddHouseLine_1,
 };
 void *data_0217b1b8[] = {
-    (void *)data_0217b2a0, (void *)data_0217b2ac, (void *)data_0217b2c0,
-    (void *)data_0217b2c8,
+    (void *)s_Txt_BuildingListMenu_AddHouseLine_2, (void *)s_Txt_BuildingListMenu_AddHouseLine_3, (void *)s_Txt_BuildingListMenu_AddHouseLine_4,
+    (void *)s_Txt_BuildingListMenu_AddHouseLine_5,
 };
 void *data_0217b1c8[] = {
-    (void *)data_0217b2d0, (void *)data_0217b2d8, NULL,
+    (void *)s_Txt_BuildingListMenu_AddHouseLine_6, (void *)s_Txt_BuildingListMenu_AddHouseLine_7, NULL,
     NULL,
 };
-void *data_0217b1d8[] = {
+void *vtbl_BuildingListMenu[] = {
     (void *)BuildingListMenu_Dtor, (void *)BuildingListMenu_DeletingDtor, (void *)TextListMenu_Update,
     (void *)ListMenuBase_Draw, (void *)State_DefaultDrawMain, (void *)ListMenuBase_Load,
     (void *)ListMenuBase_PostVBlank, (void *)State_DefaultOnNewDay, (void *)State_DefaultVfunc20,
@@ -299,25 +299,25 @@ void *data_0217b1d8[] = {
     (void *)ListMenuBase_InitCommands, (void *)BuildingListMenu_DrawTitle, (void *)BuildingListMenu_Refresh,
     (void *)ListMenuBase_Vfunc3C,
 };
-char data_0217b218[] = "B\xbetiment";
-char data_0217b224[] = "Geb\xbfude";
-char data_0217b22c[] = "Edifici";
-char data_0217b234[] = "Edificios";
-char data_0217b240[] = "Building";
-char data_0217b24c[] = "Maison n. %d";
-char data_0217b25c[] = "Haus Lv %d";
-char data_0217b268[] = "Casa Liv %d";
-char data_0217b274[] = "Casa nv %d";
-char data_0217b280[] = "House Lv %d";
-char data_0217b28c[] = "Etable";
-char data_0217b294[] = "Poulailler";
-char data_0217b2a0[] = "Tierstall";
-char data_0217b2ac[] = "Gefl\xd0gelschuppen";
-char data_0217b2c0[] = "Anim.";
-char data_0217b2c8[] = "Pollo";
-char data_0217b2d0[] = "Animal";
-char data_0217b2d8[] = "Ave";
-char data_0217b2dc[] = "Bird";
+char s_Txt_BuildingListMenu_DrawTitle_FR[] = "B\xbetiment";
+char s_Txt_BuildingListMenu_DrawTitle_DE[] = "Geb\xbfude";
+char s_Txt_BuildingListMenu_DrawTitle_IT[] = "Edifici";
+char s_Txt_BuildingListMenu_DrawTitle_ES[] = "Edificios";
+char s_Txt_BuildingListMenu_DrawTitle_EN[] = "Building";
+char s_Txt_BuildingListMenu_AddHouseLine_FR[] = "Maison n. %d";
+char s_Txt_BuildingListMenu_AddHouseLine_DE[] = "Haus Lv %d";
+char s_Txt_BuildingListMenu_AddHouseLine_IT[] = "Casa Liv %d";
+char s_Txt_BuildingListMenu_AddHouseLine_ES[] = "Casa nv %d";
+char s_Txt_BuildingListMenu_AddHouseLine_EN[] = "House Lv %d";
+char s_Txt_BuildingListMenu_AddHouseLine_0[] = "Etable";
+char s_Txt_BuildingListMenu_AddHouseLine_1[] = "Poulailler";
+char s_Txt_BuildingListMenu_AddHouseLine_2[] = "Tierstall";
+char s_Txt_BuildingListMenu_AddHouseLine_3[] = "Gefl\xd0gelschuppen";
+char s_Txt_BuildingListMenu_AddHouseLine_4[] = "Anim.";
+char s_Txt_BuildingListMenu_AddHouseLine_5[] = "Pollo";
+char s_Txt_BuildingListMenu_AddHouseLine_6[] = "Animal";
+char s_Txt_BuildingListMenu_AddHouseLine_7[] = "Ave";
+char s_Txt_BuildingListMenu_AddHouseLine_8[] = "Bird";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

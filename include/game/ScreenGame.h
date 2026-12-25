@@ -21,7 +21,7 @@ public:
 };
 
 /*
- * State 0x40 (ctor ScriptedProgram_Construct(self, owner, screen), vtable data_021825a8 = {D1 ScriptedProgram_Dtor,
+ * State 0x40 (ctor ScriptedProgram_Construct(self, owner, screen), vtable s_ScriptedProgram_Construct_1 = {D1 ScriptedProgram_Dtor,
  * D0 ScriptedProgram_DeletingDtor, Update ScriptedProgram_Update, Draw ScriptedProgram_Draw, ScriptedProgram_DrawMain, ScriptedProgram_Load,
  * ScriptedProgram_PostVBlank, base StationProgram_OnNewDay, State defaults, OnMessage ScriptedProgram_OnMessage}).
  */

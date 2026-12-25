@@ -16,14 +16,14 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217fa8c[];  /* vtable (written out at the end of the file) */
+extern void *s_RecipeIngredientMenu_Construct_0[];  /* vtable (written out at the end of the file) */
 extern CookSession g_CookSession;
 IngredientMenu *_ZN14ItemPickScreenC2EP12StateMachinei(IngredientMenu *self, StateMachine *owner);
 
 // 0x02046f1c
 IngredientMenu *RecipeIngredientMenu_Construct(IngredientMenu *self, StateMachine *owner) {
     _ZN14ItemPickScreenC2EP12StateMachinei(self, owner);
-    self->vtable = data_0217fa8c + 2;
+    self->vtable = s_RecipeIngredientMenu_Construct_0 + 2;
     g_CookSession.unk0 = 0;
     return self;
 }
@@ -46,7 +46,7 @@ extern "C" void MenuState_OnMessage(void);
 extern "C" void StateMsg_Dtor(void);
 extern "C" void StateMsg_DeletingDtor(void);
 }
-extern "C" void *data_0217fa8c[] = {
+extern "C" void *s_RecipeIngredientMenu_Construct_0[] = {
     NULL, NULL, (void *)vtfn::RecipeIngredientMenu_Dtor,
     (void *)vtfn::RecipeIngredientMenu_DeletingDtor, (void *)vtfn::RecipeIngredientMenu_Update, (void *)vtfn::IngredientMenu_Draw,
     (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::IngredientMenu_Load, (void *)vtfn::IngredientMenu_PostVBlank,

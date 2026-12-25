@@ -42,29 +42,29 @@ struct ItemArg {
 
 extern "C" {
 
-extern const u8 data_02154d8c[];
-extern const u8 data_02154d94[];
-extern const u8 data_02154dc4[];
-extern const u8 data_02154dcc[];
-extern const u8 data_02154dd4[];
-extern const u8 data_02154ddc[];
-extern const u8 data_02154de4[];
-extern const u8 data_02154dfc[];
-extern const u8 data_02154e04[];
-extern const u8 data_02154e0c[];
-extern const u8 data_02154e14[];
-extern const u8 data_02154e1c[];
-extern const u8 data_02154e24[];
-extern const u8 data_02154e2c[];
-extern const u8 data_02154e34[];
-extern const u8 data_02154e3c[];
-extern const u8 data_02154e44[];
-extern const u16 data_021553f6[][5];
-extern u16 data_021555a4[];
-extern const s8 data_021555ac[];
+extern const u8 s_SpriteWork_AnimalCare1[];
+extern const u8 s_SpriteWork_AnimalCare2[];
+extern const u8 s_SpriteWork_MilkSize[];
+extern const u8 s_SpriteWork_AnimalCare3Best[];
+extern const u8 s_SpriteWork_WalkSpeed[];
+extern const u8 s_SpriteWork_MilkSizeBest[];
+extern const u8 s_SpriteWork_AnimalCare1Best[];
+extern const u8 s_SpriteWork_AnimalCare3[];
+extern const u8 s_SpriteWork_DebrisItemsBest[];
+extern const u8 s_SpriteWork_FishChance[];
+extern const u8 s_SpriteWork_DebrisItems[];
+extern const u8 s_SpriteWork_WalkSteps[];
+extern const u8 s_SpriteWork_AnimalCare2Best[];
+extern const u8 s_SpriteWork_WoolPlacesBest[];
+extern const u8 s_SpriteWork_WoolPlaces[];
+extern const u8 s_SpriteWork_PauseFrames[];
+extern const u8 s_SpriteWork_IdleAnims[];
+extern const u16 s_SpriteWork_OffscreenFrames[][5];
+extern u16 s_ItemFromFound_0[];
+extern const s8 s_SpriteWork_RestTeamAnims[];
 extern char vtbl_StateMsg[];
 extern GameData *g_GameData;
-extern int data_022b7314;
+extern int g_SpriteWork_WorkerJobWater_0;
 extern char g_SpriteGfxCache[];
 extern char g_ObjCharSlotsMain[];
 extern char g_ObjCharSlotsSub[];
@@ -147,7 +147,7 @@ static inline ItemArg FoundItem(SpriteWorker *self, s16 id) {
 
 /*
  * {found.id, found.variant, 1}: the ROM copies the constant half of an initializer template
- * (data_021555a4 + 2, this file's .rodata) and fills in the rest.
+ * (s_ItemFromFound_0 + 2, this file's .rodata) and fills in the rest.
  */
 /*
  * FoundItem with the found id taken by `const s16 &`: the item's address (sp+6) is then computed
@@ -163,7 +163,7 @@ static inline ItemArg FoundItemRef(SpriteWorker *self, const s16 &id) {
 
 static inline ItemArg ItemFromFound(const Item &found, int tmpl) {
     ItemArg item(0);
-    ((u16 *)&item)[1] = data_021555a4[tmpl];
+    ((u16 *)&item)[1] = s_ItemFromFound_0[tmpl];
     item.id = found.id;
     item.variant = *(const u16 *)&found.variant;
     ItemArg &r = item;
@@ -228,7 +228,7 @@ void SpriteWork_WorkerJobStaminaIdle(SpriteWorker *self) {
                 }
             }
             if (turn) {
-                Entity_SetAnimSet(self, data_021555ac[Rand_UpTo(9)]);
+                Entity_SetAnimSet(self, s_SpriteWork_RestTeamAnims[Rand_UpTo(9)]);
             }
             Entity_SetDir(self, Rand_UpTo(3));
         }
@@ -252,15 +252,15 @@ void SpriteWork_WorkerJobWater(SpriteWorker *self, void *scene) {
     SpriteRec *rec = RecOfId(id);
     SpriteWork_WorkerTickWorkTime(self);
     if (self->actionTimer == 0) {
-        self->actionTimer = data_02154e3c[self->level] + Rand_UpTo(0x1e);
+        self->actionTimer = s_SpriteWork_PauseFrames[self->level] + Rand_UpTo(0x1e);
         self->stepCounter = 0;
         if (rec->bit7 == 1) {
             SpriteWork_WorkerIdle(self);
         } else {
             if (self->targetIndexValid == 0) {
-                self->targetIndex = data_022b7314;
+                self->targetIndex = g_SpriteWork_WorkerJobWater_0;
                 self->targetFound = Field_FindDryCrop(self->GetMap(), &tx, &ty, &self->targetIndex);
-                data_022b7314 = self->targetIndex + 1;
+                g_SpriteWork_WorkerJobWater_0 = self->targetIndex + 1;
                 self->targetIndexValid = 1;
             } else {
                 int prev = self->targetIndex;
@@ -283,7 +283,7 @@ void SpriteWork_WorkerJobWater(SpriteWorker *self, void *scene) {
                 Entity_SetDir(self, dir);
             } else {
                 self->actionTimer = Rand_UpTo(0xb4) + 0x3c;
-                Entity_SetAnimSet(self, data_02154e44[Rand_UpTo(9)]);
+                Entity_SetAnimSet(self, s_SpriteWork_IdleAnims[Rand_UpTo(9)]);
                 Entity_SetDir(self, Rand_UpTo(3));
                 self->unk4C = 1;
                 rec->unk6 = 0;
@@ -297,8 +297,8 @@ void SpriteWork_WorkerJobWater(SpriteWorker *self, void *scene) {
         step = 0x100;
         steps = 0x10;
     } else {
-        step = data_02154dd4[self->level] << 8;
-        steps = data_02154e1c[self->level];
+        step = s_SpriteWork_WalkSpeed[self->level] << 8;
+        steps = s_SpriteWork_WalkSteps[self->level];
     }
     if (self->stepCounter < steps) {
         if (self->animSet == 1) {
@@ -360,7 +360,7 @@ void SpriteWork_WorkerOffscreenProducts(SpriteWorker *self, void *scene) {
     }
     SpriteRec *rec = SelfRec(self);
     if (rec->unk8 == 0) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         self->unk60 = FarmAnimal_ListFindHarvest(self->farmAnimals, self->unk60, &self->unk62);
         if (self->unk60 != -1) {
             if (self->unk62 == self->GetMap()) {
@@ -370,9 +370,9 @@ void SpriteWork_WorkerOffscreenProducts(SpriteWorker *self, void *scene) {
                 int count;
                 u8 t0;
                 if (self->id == 0x53) {
-                    t0 = data_02154e2c[self->level];
+                    t0 = s_SpriteWork_WoolPlacesBest[self->level];
                 } else {
-                    t0 = data_02154e34[self->level];
+                    t0 = s_SpriteWork_WoolPlaces[self->level];
                 }
                 s8 size = t0;
                 s8 variant;
@@ -390,9 +390,9 @@ void SpriteWork_WorkerOffscreenProducts(SpriteWorker *self, void *scene) {
                     y = gd->entityPos[id].y;
                     u8 t;
                     if (self->id == 0x53) {
-                        t = data_02154ddc[self->level];
+                        t = s_SpriteWork_MilkSizeBest[self->level];
                     } else {
-                        t = data_02154dc4[self->level];
+                        t = s_SpriteWork_MilkSize[self->level];
                     }
                     if (t == 1) {
                         item = 0x16f;
@@ -556,7 +556,7 @@ void SpriteWork_WorkerOffscreenProducts(SpriteWorker *self, void *scene) {
 void SpriteWork_WorkerOffscreenDebris(SpriteWorker *self) {
     SpriteRec *rec = SelfRec(self);
     if (rec->unk8 == 0 || self->unk4F == 0) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         int x;
         int y;
         u8 flag;
@@ -569,9 +569,9 @@ void SpriteWork_WorkerOffscreenDebris(SpriteWorker *self) {
                 s16 count = self->targetFound;
                 int amount;
                 if (self->id == 0x5f) {
-                    amount = count * data_02154e04[self->level];
+                    amount = count * s_SpriteWork_DebrisItemsBest[self->level];
                 } else {
-                    amount = count * data_02154e14[self->level];
+                    amount = count * s_SpriteWork_DebrisItems[self->level];
                 }
                 if (flag) {
                     Building_SetStock(0, (s16)(amount + Building_GetStock(0)));
@@ -599,7 +599,7 @@ void SpriteWork_WorkerOffscreenAnimalCare(SpriteWorker *self, void *scene) {
     }
     SpriteRec *rec = SelfRec(self);
     if (rec->unk8 == 0) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         self->unk60 = FarmAnimal_ListFindNeedingCare(self->farmAnimals, self->unk60, &self->targetFound);
         int id = self->unk60;
         if (id != -1) {
@@ -611,15 +611,15 @@ void SpriteWork_WorkerOffscreenAnimalCare(SpriteWorker *self, void *scene) {
                 int bonus = 0;
                 if (self->targetFound == 1) {
                     if (self->id == 0x6b) {
-                        bonus = data_02154de4[self->level];
+                        bonus = s_SpriteWork_AnimalCare1Best[self->level];
                     } else {
-                        bonus = data_02154d8c[self->level];
+                        bonus = s_SpriteWork_AnimalCare1[self->level];
                     }
                 } else if (self->targetFound == 2) {
-                    bonus = self->id == 0x6b ? data_02154e24[self->level] : data_02154d94[self->level];
+                    bonus = self->id == 0x6b ? s_SpriteWork_AnimalCare2Best[self->level] : s_SpriteWork_AnimalCare2[self->level];
                     GameVar_Add(0xb6, 1);
                 } else if (self->targetFound == 3) {
-                    bonus = self->id == 0x6b ? data_02154dcc[self->level] : data_02154dfc[self->level];
+                    bonus = self->id == 0x6b ? s_SpriteWork_AnimalCare3Best[self->level] : s_SpriteWork_AnimalCare3[self->level];
                     GameVar_Add(0xb4, 1);
                 }
                 {
@@ -695,7 +695,7 @@ void SpriteWork_WorkerOffscreenAnimalCare(SpriteWorker *self, void *scene) {
 void SpriteWork_WorkerOffscreenHarvest(SpriteWorker *self, int b) {
     SpriteRec *rec = SelfRec(self);
     if (rec->unk8 == 0 || self->unk4F == 0) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         int x;
         int y;
         if (Field_FindHarvestable(self->GetMap(), &x, &y, 0)) {
@@ -722,7 +722,7 @@ void SpriteWork_WorkerOffscreenHarvest(SpriteWorker *self, int b) {
 // 0x020df31c
 void SpriteWork_WorkerOffscreenFish(SpriteWorker *self, int b) {
     s16 found;
-    if (!FishSpot_Update(self->unk40, data_02154e0c[self->level], &found)) {
+    if (!FishSpot_Update(self->unk40, s_SpriteWork_FishChance[self->level], &found)) {
         return;
     }
     SpriteWork_WorkerGainExperience(self);
@@ -741,7 +741,7 @@ void SpriteWork_WorkerOffscreenStaminaIdle(SpriteWorker *self) {
 void SpriteWork_WorkerOffscreenWater(SpriteWorker *self) {
     SpriteRec *rec = SelfRec(self);
     if (rec->unk8 == 0 || self->unk4F == 0) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         int x;
         int y;
         if (Field_FindDryCrop(self->GetMap(), &x, &y, 0)) {
@@ -769,16 +769,16 @@ BOOL SpriteWork_WorkerInstantProducts(SpriteWorker *self, int n, void *scene) {
     }
     SpriteRec *rec = SelfRec(self);
     for (; n != 0; n--) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         self->unk60 = FarmAnimal_ListFindHarvest(self->farmAnimals, self->unk60, &self->unk62);
         if (self->unk60 != -1) {
             int item;
             int count;
             u8 t0;
             if (self->id == 0x53) {
-                t0 = data_02154e2c[self->level];
+                t0 = s_SpriteWork_WoolPlacesBest[self->level];
             } else {
-                t0 = data_02154e34[self->level];
+                t0 = s_SpriteWork_WoolPlaces[self->level];
             }
             s8 size = t0;
             s8 variant;
@@ -792,9 +792,9 @@ BOOL SpriteWork_WorkerInstantProducts(SpriteWorker *self, int n, void *scene) {
                 case 1: {
                     u8 t;
                     if (self->id == 0x53) {
-                        t = data_02154ddc[self->level];
+                        t = s_SpriteWork_MilkSizeBest[self->level];
                     } else {
-                        t = data_02154dc4[self->level];
+                        t = s_SpriteWork_MilkSize[self->level];
                     }
                     if (t == 1) {
                         item = 0x16f;
@@ -904,7 +904,7 @@ BOOL SpriteWork_WorkerInstantDebris(SpriteWorker *self, int n) {
     SpriteRec *rec = SelfRec(self);
     int map = self->GetMap();
     for (; n != 0; n--) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         int x;
         int y;
         u8 flag;
@@ -913,7 +913,7 @@ BOOL SpriteWork_WorkerInstantDebris(SpriteWorker *self, int n) {
             SpriteWork_WorkerGainExperience(self);
             rec->bit2 = 1;
             s16 count = self->targetFound;
-            int amount = count * (self->id == 0x5f ? data_02154e04[self->level] : data_02154e14[self->level]);
+            int amount = count * (self->id == 0x5f ? s_SpriteWork_DebrisItemsBest[self->level] : s_SpriteWork_DebrisItems[self->level]);
             if (flag) {
                 Building_SetStock(0, (s16)(amount + Building_GetStock(0)));
             } else {
@@ -937,29 +937,29 @@ BOOL SpriteWork_WorkerInstantAnimalCare(SpriteWorker *self, int n, void *scene) 
     
     SpriteRec *rec = SelfRec(self);
     for (; n != 0; n--) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         self->unk60 = FarmAnimal_ListFindNeedingCare(self->farmAnimals, self->unk60, &self->targetFound);
         if (self->unk60 != -1) {
             if (FarmAnimal_ListGiveCare(self->farmAnimals, self->unk60, self->targetFound)) {
                 int add = 0;
                 if (self->targetFound == 1) {
                     if (self->id == 0x6b) {
-                        add = data_02154de4[self->level];
+                        add = s_SpriteWork_AnimalCare1Best[self->level];
                     } else {
-                        add = data_02154d8c[self->level];
+                        add = s_SpriteWork_AnimalCare1[self->level];
                     }
                 } else if (self->targetFound == 2) {
                     if (self->id == 0x6b) {
-                        add = data_02154e24[self->level];
+                        add = s_SpriteWork_AnimalCare2Best[self->level];
                     } else {
-                        add = data_02154d94[self->level];
+                        add = s_SpriteWork_AnimalCare2[self->level];
                     }
                     GameVar_Add(0xb6, 1);
                 } else if (self->targetFound == 3) {
                     if (self->id == 0x6b) {
-                        add = data_02154dcc[self->level];
+                        add = s_SpriteWork_AnimalCare3Best[self->level];
                     } else {
-                        add = data_02154dfc[self->level];
+                        add = s_SpriteWork_AnimalCare3[self->level];
                     }
                     GameVar_Add(0xb4, 1);
                 }
@@ -990,7 +990,7 @@ BOOL SpriteWork_WorkerInstantAnimalCare(SpriteWorker *self, int n, void *scene) 
 BOOL SpriteWork_WorkerInstantHarvest(SpriteWorker *self, int n, int b, int c) {
     SpriteRec *rec = SelfRec(self);
     for (; n != 0; n--) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         int x;
         int y;
         if (Field_FindHarvestable(self->GetMap(), &x, &y, 0)) {
@@ -1013,7 +1013,7 @@ BOOL SpriteWork_WorkerInstantHarvest(SpriteWorker *self, int n, int b, int c) {
 BOOL SpriteWork_WorkerInstantFish(SpriteWorker *self, int n, int b) {
     for (; n != 0; n--) {
         s16 found;
-        if (FishSpot_Roll(self->unk40, data_02154e0c[self->level], &found)) {
+        if (FishSpot_Roll(self->unk40, s_SpriteWork_FishChance[self->level], &found)) {
             SpriteWork_WorkerGainExperience(self);
             ((SpriteRec *)g_GameData->spriteRecs)[self->id - 0x53].bit2 = 1;
             Shipment_ShipItem(&g_GameData->shipment, FoundItem(self, found), 0, b, 1);
@@ -1031,7 +1031,7 @@ BOOL SpriteWork_WorkerInstantStaminaIdle(SpriteWorker *self) {
 BOOL SpriteWork_WorkerInstantWater(SpriteWorker *self, int n, int b, int c) {
     SpriteRec *rec = SelfRec(self);
     for (; n != 0; n--) {
-        rec->unk8 = data_021553f6[rec->team][self->level];
+        rec->unk8 = s_SpriteWork_OffscreenFrames[rec->team][self->level];
         int x;
         int y;
         if ((self->targetFound = Field_FindDryCrop(self->GetMap(), &x, &y, 0)) != 0) {

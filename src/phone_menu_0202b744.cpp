@@ -6,8 +6,8 @@ BOOL GetEventFlag(u32 id);
 
 extern "C" {
 
-extern const int data_0214a094[];             /* script per entry */
-extern const PhoneMenuRect data_0214a104[];   /* touch rectangle per entry */
+extern const int s_PhoneMenu_PostVBlank_0[];             /* script per entry */
+extern const PhoneMenuRect s_PhoneMenu_Update_0[];   /* touch rectangle per entry */
 extern u8 g_TouchFlags;
 extern u16 g_KeysPressed;
 extern u16 g_TouchY;
@@ -59,7 +59,7 @@ void PhoneMenu_PostVBlank(PhoneMenuState *self, PhoneMenuScene *scene) {
         self->waited = 1;
         return;
     }
-    int script = data_0214a094[self->selected];
+    int script = s_PhoneMenu_PostVBlank_0[self->selected];
     if (script == 0x3bf || script == 0x40f) {
         arg.unk0 = 0;
         StateMachine_ChangeState(self->owner, 1, &arg, 0);
@@ -84,10 +84,10 @@ int PhoneMenu_Update(PhoneMenuState *self, PhoneMenuScene *scene) {
     if (g_TouchFlags & 0x10) {
         int i;
         for (i = 0; i < 7; i++) {
-            if (g_TouchX >= data_0214a104[i].x * 8 &&
-                g_TouchX <= (data_0214a104[i].x + data_0214a104[i].w) * 8 &&
-                g_TouchY >= data_0214a104[i].y * 8 &&
-                g_TouchY >= (data_0214a104[i].y + data_0214a104[i].h) * 8) {
+            if (g_TouchX >= s_PhoneMenu_Update_0[i].x * 8 &&
+                g_TouchX <= (s_PhoneMenu_Update_0[i].x + s_PhoneMenu_Update_0[i].w) * 8 &&
+                g_TouchY >= s_PhoneMenu_Update_0[i].y * 8 &&
+                g_TouchY >= (s_PhoneMenu_Update_0[i].y + s_PhoneMenu_Update_0[i].h) * 8) {
                 /* (the original tests the bottom edge with >=) */
                 self->cursorY = i * 2 + 6;
                 self->selected = i;
@@ -124,7 +124,7 @@ int PhoneMenu_Update(PhoneMenuState *self, PhoneMenuScene *scene) {
         self->pressed = 1;
         Fade_Start(6, 1, 1);
         Fade_Start(6, 1, 0);
-        ScriptMgr_RunScript(&scene->runner, data_0214a094[self->selected], 0, 0, 0, 0, 0, 0, 0);
+        ScriptMgr_RunScript(&scene->runner, s_PhoneMenu_PostVBlank_0[self->selected], 0, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }
@@ -143,13 +143,13 @@ void PhoneMenu_OnNewDay(PhoneMenuState *self, int arg) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214a094[] = {
+extern const u32 s_PhoneMenu_PostVBlank_0[] = {
     0x000003a6, 0x00000429, 0x000003c7, 0x000003ee, 0x00000410, 0x000003bf, 0x0000040f, 0x00000000,
     0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern const u32 data_0214a104[] = {
+extern const u32 s_PhoneMenu_Update_0[] = {
     0x020c0406, 0x020c0606, 0x020c0806, 0x020c0a06, 0x020c0c06, 0x020c0e06, 0x020c1006, 0x00000006,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,

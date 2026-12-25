@@ -37,7 +37,7 @@ struct IngredientMenu : MenuState {
 };
 
 /*
- * Item list buffer (g_CookSession; the items follow at data_021bf938): the different items
+ * Item list buffer (g_CookSession; the items follow at g_Cooking_SetIngredientList_0): the different items
  * picked on the item screens (IngredientMenu_StorePicked -> Cooking_SetIngredientList, read back by Cooking_GetIngredientList).
  */
 struct CookSession {

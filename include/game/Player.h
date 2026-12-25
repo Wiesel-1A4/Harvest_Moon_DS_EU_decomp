@@ -11,7 +11,7 @@
 /*
  * The player character (the boy, entity id 0; src/player_020fe49c.cpp). One instance lives in
  * the in-game scene at +0x5C4 (constructor Player_Init(self, scene), called by FieldScene_Construct;
- * reset Player_Reset when a map is entered; FieldScene_GetEntity(scene, 0)). Vtable data_0218c1c8 =
+ * reset Player_Reset when a map is entered; FieldScene_GetEntity(scene, 0)). Vtable vtbl_Player =
  * {D1 Player_Destroy, D0 Player_Delete, vfunc08 Player_Update (update: input, actions, tools),
  * vfunc0C Player_Animate (animate: Player_UpdateAction picks the animation), vfunc10 Player_Draw
  * (draw), MovingEntity_ShowIcon, MovingEntity_HideIcon}. Graphics come from /chara/boy.bin
@@ -152,7 +152,7 @@ inline GameData8E40 *GameData_8E40() { return (GameData8E40 *)g_GameData->unk8E4
 /* Player+0x108 (Player_InitBasket / Player_UpdateBasket). */
 struct Player108 {
     MapSprite sprite;           /* 0x00 */
-    ItemArray<30> items;        /* 0x2C: copy of GameData::items0B3C; vtable data_02189c38 */
+    ItemArray<30> items;        /* 0x2C: copy of GameData::items0B3C; vtable vtbl_ItemArray30 */
     GameDataFBC fbc;            /* 0xA8 */
     u8 spriteLayer;                   /* 0xBC: layer of the sprite */
     u8 unkBD;                   /* 0xBD */

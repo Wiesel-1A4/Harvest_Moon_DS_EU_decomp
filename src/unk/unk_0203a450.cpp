@@ -8,7 +8,7 @@ extern "C" {
 
 extern GameData *g_GameData;
 /* Button state per marriage candidate (Marriage_GetCandidateIndex). */
-extern const int data_0214b4d4[9] = {0x38, 0x36, 0x37, 0x35, 0x31, 0x32, 0x34, 0x33, 0x39};
+extern const int s_FarmAssetsMenu_LayoutFamily_0[9] = {0x38, 0x36, 0x37, 0x35, 0x31, 0x32, 0x34, 0x33, 0x39};
 const char *EntityName_Get(int index);
 int Child_GetStageTextId(void);
 int Marriage_GetCandidateIndex(int id);
@@ -32,7 +32,7 @@ BOOL FarmAssetsMenu_LayoutFamily(FarmAssetsMenu *self, int x, int y, int msg) {
             self->ids[self->btnCount] = 10;
             row = y + 3;
             FarmAssetsMenu_AddButton(self, x * 8 + 0x28, row * 8 + 8, &self->buttons[self->btnCount++],
-                                     data_0214b4d4[Marriage_GetCandidateIndex(Marriage_GetSpouse())]);
+                                     s_FarmAssetsMenu_LayoutFamily_0[Marriage_GetCandidateIndex(Marriage_GetSpouse())]);
             chr = self->baseChr + 0x58;
             TextRenderer_PrintAt(&self->text, chr, &self->window, x + 7, row, "%s", Entity_GetName(Marriage_GetSpouse()));
         }

@@ -23,51 +23,51 @@ extern "C" Birthday Player_GetBirthday(void);  /* GameData::playerBirthday */
 extern "C" {
 
 extern const u32 g_VramFreeOffset;  /* OBJ/BG VRAM offset of the free area (bytes) */
-extern char data_0217e664[];
-extern char data_0217e668[];
-extern char data_0217e670[];
-extern char data_0217e678[];
-extern char data_0217e68c[];
-extern char data_0217e698[];
-extern char data_0217e6a0[];
-extern char data_0217e6b4[];
-extern char data_0217e6c8[];
-extern char data_0217e6dc[];
-extern char data_0217e6f0[];
-extern char data_0217e704[];
-extern char data_0217e71c[];
-extern char data_0217e730[];
-extern char data_0217e740[];
-extern char data_0217e758[];
-extern char data_0217e76c[];
-extern char data_0217e784[];
-extern char data_0217e79c[];
-extern char data_0217e7b4[];
-extern char data_0217e7cc[];
-extern char data_0217e7e4[];
-extern char data_0217e7fc[];
-extern char data_0217e814[];
-extern char data_0217e82c[];
-extern char data_0217e844[];
-extern char data_0217e85c[];
-extern char data_0217e874[];
-extern char data_0217e888[];
-extern char data_0217e8a0[];
-extern char data_0217e8b8[];
-extern char data_0217e8d0[];
-extern char data_0217e8e8[];
-extern char data_0217e904[];
-extern char data_0217e918[];
-extern char data_0217e930[];
-extern char data_0217e948[];
-extern char data_0217e960[];
-extern char data_0217e978[];
-extern char data_0217e994[];
-extern char data_0217e9a4[];
-extern char data_0217e9bc[];
-extern char data_0217e9d4[];
-extern char data_0217e9ec[];
-extern char data_0217ea04[];
+extern char s_Fmt_PlayerRecordMenu_DrawTitle_0[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_0[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_DE[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_IT[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_ES[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_EN[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_FR[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_1_DE[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_2_DE[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_1_IT[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_2_IT[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_1_ES[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_2_ES[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_1_EN[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_1_FR[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_1[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_2[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_3[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_4[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_5[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_3_DE[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_6[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_7[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_8[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_9[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_10[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_3_IT[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_11[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_12[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_13[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_14[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_15[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_3_ES[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_16[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_17[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_18[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_19[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_20[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_2_EN[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_21[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_22[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_23[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_24[];
+extern char s_Txt_PlayerRecordMenu_BuildLines_25[];
+extern char s_Fmt_PlayerRecordMenu_BuildLines_0[];
 extern GameData *g_GameData;
 void ConsBg_Load(int index, void *tileDst, void *mapDst, int palSlot, u8 mainScreen);
 void ListMenuBase_AddIcon(ListMenuBase *self, int x, int y, IconSpriteView *sprite, int index);
@@ -82,7 +82,7 @@ void _Z9GetMedalsv(void);
 
 // 0x0203fc58
 void PlayerRecordMenu_DrawTitle(PlayerRecordMenu *self) {
-    TextRenderer_Print(&self->text, &self->screen, 6, 1, data_0217e664, EntityName_Get(1));
+    TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Fmt_PlayerRecordMenu_DrawTitle_0, EntityName_Get(1));
 }
 
 // 0x0203fca0
@@ -114,37 +114,37 @@ void PlayerRecordMenu_BuildLines(PlayerRecordMenu *self, int type) {
         chr = c0 + 0x34;
         c2 = c0 + 0x68;
         if (g_GameData->language == 2) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 5, data_0217e664, name);
-            TextRenderer_PrintAt(&self->text, c2, &self->window, 4, 3, data_0217e664, farm);
-            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, data_0217e668);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 5, s_Fmt_PlayerRecordMenu_DrawTitle_0, name);
+            TextRenderer_PrintAt(&self->text, c2, &self->window, 4, 3, s_Fmt_PlayerRecordMenu_DrawTitle_0, farm);
+            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, s_Txt_PlayerRecordMenu_BuildLines_0);
         } else if (g_GameData->language == 3) {
-            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, data_0217e670);
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, data_0217e664, name);
-            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, data_0217e664, farm);
+            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, s_Txt_PlayerRecordMenu_BuildLines_DE);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, s_Fmt_PlayerRecordMenu_DrawTitle_0, name);
+            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, s_Fmt_PlayerRecordMenu_DrawTitle_0, farm);
         } else if (g_GameData->language == 4) {
-            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, data_0217e678);
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, data_0217e664, name);
-            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, data_0217e664, farm);
+            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, s_Txt_PlayerRecordMenu_BuildLines_IT);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, s_Fmt_PlayerRecordMenu_DrawTitle_0, name);
+            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, s_Fmt_PlayerRecordMenu_DrawTitle_0, farm);
         } else if (g_GameData->language == 5) {
-            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, data_0217e68c);
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, data_0217e664, name);
-            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, data_0217e664, farm);
+            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, s_Txt_PlayerRecordMenu_BuildLines_ES);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, s_Fmt_PlayerRecordMenu_DrawTitle_0, name);
+            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, s_Fmt_PlayerRecordMenu_DrawTitle_0, farm);
         } else if (g_GameData->language == 1) {
-            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, data_0217e698);
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, data_0217e664, name);
-            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, data_0217e664, farm);
+            TextRenderer_PrintAt(&self->text, c0, &self->window, 4, row, s_Txt_PlayerRecordMenu_BuildLines_EN);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 5, 3, s_Fmt_PlayerRecordMenu_DrawTitle_0, name);
+            TextRenderer_PrintAt(&self->text, c2, &self->window, 5, 5, s_Fmt_PlayerRecordMenu_DrawTitle_0, farm);
         }
         chr = self->firstChr + 0x9c;
         if (g_GameData->language == 2) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, data_0217e6a0, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()), Player_GetBirthday().DayOfSeason() + 1);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, s_Txt_PlayerRecordMenu_BuildLines_FR, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()), Player_GetBirthday().DayOfSeason() + 1);
         } else if (g_GameData->language == 3) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, Player_GetBirthday().DayOfSeason() + 1 >= 10 ? data_0217e6b4 : data_0217e6c8, Player_GetBirthday().DayOfSeason() + 1, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, Player_GetBirthday().DayOfSeason() + 1 >= 10 ? s_Txt_PlayerRecordMenu_BuildLines_1_DE : s_Txt_PlayerRecordMenu_BuildLines_2_DE, Player_GetBirthday().DayOfSeason() + 1, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()));
         } else if (g_GameData->language == 4) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, Player_GetBirthday().DayOfSeason() + 1 >= 10 ? data_0217e6dc : data_0217e6f0, Player_GetBirthday().DayOfSeason() + 1, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, Player_GetBirthday().DayOfSeason() + 1 >= 10 ? s_Txt_PlayerRecordMenu_BuildLines_1_IT : s_Txt_PlayerRecordMenu_BuildLines_2_IT, Player_GetBirthday().DayOfSeason() + 1, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()));
         } else if (g_GameData->language == 5) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, Player_GetBirthday().DayOfSeason() + 1 >= 10 ? data_0217e704 : data_0217e71c, Player_GetBirthday().DayOfSeason() + 1, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, Player_GetBirthday().DayOfSeason() + 1 >= 10 ? s_Txt_PlayerRecordMenu_BuildLines_1_ES : s_Txt_PlayerRecordMenu_BuildLines_2_ES, Player_GetBirthday().DayOfSeason() + 1, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()));
         } else if (g_GameData->language == 1) {
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, data_0217e730, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()), Player_GetBirthday().DayOfSeason() + 1);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, 8, s_Txt_PlayerRecordMenu_BuildLines_1_EN, ListMenuBase_GetSeasonName(self, Player_GetBirthday().Season()), Player_GetBirthday().DayOfSeason() + 1);
         }
         ListMenuBase_AddGraphicIcon(self, 0x28, 0x60, &self->icons[self->iconCount++], 3, ToolLevel_Get(3), 1);
         ListMenuBase_AddGraphicIcon(self, 0x90, 0x60, &self->icons[self->iconCount++], 4, ToolLevel_Get(4), 1);
@@ -167,69 +167,69 @@ void PlayerRecordMenu_BuildLines(PlayerRecordMenu *self, int type) {
         ListMenuBase_AddIcon(self, 0x28, (row + 4) * 8 + 8, &self->icons[self->iconCount++], 0x28);
         if (g_GameData->language == 2) {
             chr = self->firstChr + 0x104;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, data_0217e740);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, s_Txt_PlayerRecordMenu_BuildLines_1_FR);
             chr = self->firstChr + 0x138;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, data_0217e758);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, s_Txt_PlayerRecordMenu_BuildLines_1);
             chr = self->firstChr + 0x16c;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, data_0217e76c, GameVar_Get(0xba));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, s_Txt_PlayerRecordMenu_BuildLines_2, GameVar_Get(0xba));
             chr = self->firstChr + 0x1a0;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, data_0217e784, GameVar_Get(0xbc));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, s_Txt_PlayerRecordMenu_BuildLines_3, GameVar_Get(0xbc));
             chr = self->firstChr + 0x1d4;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, data_0217e79c, GameVar_Get(0xbd));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, s_Txt_PlayerRecordMenu_BuildLines_4, GameVar_Get(0xbd));
             chr = self->firstChr + 0x208;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, data_0217e7b4, GameVar_Get(0xbb));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, s_Txt_PlayerRecordMenu_BuildLines_5, GameVar_Get(0xbb));
         } else if (g_GameData->language == 3) {
             chr = self->firstChr + 0x104;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, data_0217e7cc);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, s_Txt_PlayerRecordMenu_BuildLines_3_DE);
             chr = self->firstChr + 0x138;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, data_0217e7e4);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, s_Txt_PlayerRecordMenu_BuildLines_6);
             chr = self->firstChr + 0x16c;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, data_0217e7fc, GameVar_Get(0xba));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, s_Txt_PlayerRecordMenu_BuildLines_7, GameVar_Get(0xba));
             chr = self->firstChr + 0x1a0;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, data_0217e814, GameVar_Get(0xbc));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, s_Txt_PlayerRecordMenu_BuildLines_8, GameVar_Get(0xbc));
             chr = self->firstChr + 0x1d4;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, data_0217e82c, GameVar_Get(0xbd));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, s_Txt_PlayerRecordMenu_BuildLines_9, GameVar_Get(0xbd));
             chr = self->firstChr + 0x208;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, data_0217e844, GameVar_Get(0xbb));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, s_Txt_PlayerRecordMenu_BuildLines_10, GameVar_Get(0xbb));
         } else if (g_GameData->language == 4) {
             chr = self->firstChr + 0x104;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, data_0217e85c);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, s_Txt_PlayerRecordMenu_BuildLines_3_IT);
             chr = self->firstChr + 0x138;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, data_0217e874);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, s_Txt_PlayerRecordMenu_BuildLines_11);
             chr = self->firstChr + 0x16c;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, data_0217e888, GameVar_Get(0xba));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, s_Txt_PlayerRecordMenu_BuildLines_12, GameVar_Get(0xba));
             chr = self->firstChr + 0x1a0;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, data_0217e8a0, GameVar_Get(0xbc));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, s_Txt_PlayerRecordMenu_BuildLines_13, GameVar_Get(0xbc));
             chr = self->firstChr + 0x1d4;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, data_0217e8b8, GameVar_Get(0xbd));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, s_Txt_PlayerRecordMenu_BuildLines_14, GameVar_Get(0xbd));
             chr = self->firstChr + 0x208;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, data_0217e8d0, GameVar_Get(0xbb));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, s_Txt_PlayerRecordMenu_BuildLines_15, GameVar_Get(0xbb));
         } else if (g_GameData->language == 5) {
             chr = self->firstChr + 0x104;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, data_0217e8e8);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, s_Txt_PlayerRecordMenu_BuildLines_3_ES);
             chr = self->firstChr + 0x138;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, data_0217e904);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, s_Txt_PlayerRecordMenu_BuildLines_16);
             chr = self->firstChr + 0x16c;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, data_0217e918, GameVar_Get(0xba));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, s_Txt_PlayerRecordMenu_BuildLines_17, GameVar_Get(0xba));
             chr = self->firstChr + 0x1a0;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, data_0217e930, GameVar_Get(0xbc));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, s_Txt_PlayerRecordMenu_BuildLines_18, GameVar_Get(0xbc));
             chr = self->firstChr + 0x1d4;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, data_0217e948, GameVar_Get(0xbd));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, s_Txt_PlayerRecordMenu_BuildLines_19, GameVar_Get(0xbd));
             chr = self->firstChr + 0x208;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, data_0217e960, GameVar_Get(0xbb));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, s_Txt_PlayerRecordMenu_BuildLines_20, GameVar_Get(0xbb));
         } else if (g_GameData->language == 1) {
             chr = self->firstChr + 0x104;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, data_0217e978);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x7, s_Txt_PlayerRecordMenu_BuildLines_2_EN);
             chr = self->firstChr + 0x138;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, data_0217e994);
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x9, s_Txt_PlayerRecordMenu_BuildLines_21);
             chr = self->firstChr + 0x16c;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, data_0217e9a4, GameVar_Get(0xba));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xb, s_Txt_PlayerRecordMenu_BuildLines_22, GameVar_Get(0xba));
             chr = self->firstChr + 0x1a0;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, data_0217e9bc, GameVar_Get(0xbc));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xd, s_Txt_PlayerRecordMenu_BuildLines_23, GameVar_Get(0xbc));
             chr = self->firstChr + 0x1d4;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, data_0217e9d4, GameVar_Get(0xbd));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0xf, s_Txt_PlayerRecordMenu_BuildLines_24, GameVar_Get(0xbd));
             chr = self->firstChr + 0x208;
-            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, data_0217e9ec, GameVar_Get(0xbb));
+            TextRenderer_PrintAt(&self->text, chr, &self->window, 4, row + 0x11, s_Txt_PlayerRecordMenu_BuildLines_25, GameVar_Get(0xbb));
         }
     }
     if (type == 0x17 || type == 0xf) {
@@ -253,7 +253,7 @@ void PlayerRecordMenu_BuildLines(PlayerRecordMenu *self, int type) {
             PlayerRecordMenu_DrawToolExpBar(self, 0xd, row, 6);
         }
         chr = self->firstChr + 0xd0;
-        TextRenderer_PrintAt(&self->text, chr, &self->window, 6, row + 4, data_0217ea04, GetMedals());
+        TextRenderer_PrintAt(&self->text, chr, &self->window, 6, row + 4, s_Fmt_PlayerRecordMenu_BuildLines_0, GetMedals());
     }
 }
 
@@ -266,51 +266,51 @@ void PlayerRecordMenu_BuildLines(PlayerRecordMenu *self, int type) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-char data_0217e664[] = "%s";
-char data_0217e668[] = "Titre";
-char data_0217e670[] = "Titel";
-char data_0217e678[] = "Grado raggiunto:";
-char data_0217e68c[] = "T\xc5tulo de";
-char data_0217e698[] = "Title";
-char data_0217e6a0[] = "Anniversaire %s %2d";
-char data_0217e6b4[] = "Geburtstag %2d. %s";
-char data_0217e6c8[] = "Geburtstag %d. %s";
-char data_0217e6dc[] = "Compleanno %2d %s";
-char data_0217e6f0[] = "Compleanno %d %s";
-char data_0217e704[] = "Cumplea\xc8os %2d de %s";
-char data_0217e71c[] = "Cumplea\xc8os %d de %s";
-char data_0217e730[] = "Birthday %s %2d";
-char data_0217e740[] = "    Score \xc2" "cran tactile";
-char data_0217e758[] = "         animaux";
-char data_0217e76c[] = "Caresser %10d points";
-char data_0217e784[] = "Traire   %10d points";
-char data_0217e79c[] = "Tondre   %10d points";
-char data_0217e7b4[] = "Brosser  %10d points";
-char data_0217e7cc[] = "        Bestenliste ";
-char data_0217e7e4[] = "      Tier-Touchscreen";
-char data_0217e7fc[] = "Streicheln %8d Punkte";
-char data_0217e814[] = "Melken     %8d Punkte";
-char data_0217e82c[] = "Scheren    %8d Punkte";
-char data_0217e844[] = "B\xd0rsten    %8d Punkte";
-char data_0217e85c[] = "    Record touch screen";
-char data_0217e874[] = "         Animale";
-char data_0217e888[] = "Carezze      %7d punti";
-char data_0217e8a0[] = "Mungitura    %7d punti";
-char data_0217e8b8[] = "Tosatura     %7d punti";
-char data_0217e8d0[] = "Spazzolatura %7d punti";
-char data_0217e8e8[] = "  R\xc2" "cord pantalla t\xbd" "ctil";
-char data_0217e904[] = "         animales";
-char data_0217e918[] = "Caricias %10d puntos";
-char data_0217e930[] = "Orde\xc8" "ar  %10d puntos";
-char data_0217e948[] = "Esquilar %10d puntos";
-char data_0217e960[] = "Cepillar %10d puntos";
-char data_0217e978[] = " Animal Touch Screen High";
-char data_0217e994[] = "          Score";
-char data_0217e9a4[] = "Petting  %10d Points";
-char data_0217e9bc[] = "Milking  %10d Points";
-char data_0217e9d4[] = "Shearing %10d Points";
-char data_0217e9ec[] = "Brushing %10d Points";
-char data_0217ea04[] = "%20d";
+char s_Fmt_PlayerRecordMenu_DrawTitle_0[] = "%s";
+char s_Txt_PlayerRecordMenu_BuildLines_0[] = "Titre";
+char s_Txt_PlayerRecordMenu_BuildLines_DE[] = "Titel";
+char s_Txt_PlayerRecordMenu_BuildLines_IT[] = "Grado raggiunto:";
+char s_Txt_PlayerRecordMenu_BuildLines_ES[] = "T\xc5tulo de";
+char s_Txt_PlayerRecordMenu_BuildLines_EN[] = "Title";
+char s_Txt_PlayerRecordMenu_BuildLines_FR[] = "Anniversaire %s %2d";
+char s_Txt_PlayerRecordMenu_BuildLines_1_DE[] = "Geburtstag %2d. %s";
+char s_Txt_PlayerRecordMenu_BuildLines_2_DE[] = "Geburtstag %d. %s";
+char s_Txt_PlayerRecordMenu_BuildLines_1_IT[] = "Compleanno %2d %s";
+char s_Txt_PlayerRecordMenu_BuildLines_2_IT[] = "Compleanno %d %s";
+char s_Txt_PlayerRecordMenu_BuildLines_1_ES[] = "Cumplea\xc8os %2d de %s";
+char s_Txt_PlayerRecordMenu_BuildLines_2_ES[] = "Cumplea\xc8os %d de %s";
+char s_Txt_PlayerRecordMenu_BuildLines_1_EN[] = "Birthday %s %2d";
+char s_Txt_PlayerRecordMenu_BuildLines_1_FR[] = "    Score \xc2" "cran tactile";
+char s_Txt_PlayerRecordMenu_BuildLines_1[] = "         animaux";
+char s_Txt_PlayerRecordMenu_BuildLines_2[] = "Caresser %10d points";
+char s_Txt_PlayerRecordMenu_BuildLines_3[] = "Traire   %10d points";
+char s_Txt_PlayerRecordMenu_BuildLines_4[] = "Tondre   %10d points";
+char s_Txt_PlayerRecordMenu_BuildLines_5[] = "Brosser  %10d points";
+char s_Txt_PlayerRecordMenu_BuildLines_3_DE[] = "        Bestenliste ";
+char s_Txt_PlayerRecordMenu_BuildLines_6[] = "      Tier-Touchscreen";
+char s_Txt_PlayerRecordMenu_BuildLines_7[] = "Streicheln %8d Punkte";
+char s_Txt_PlayerRecordMenu_BuildLines_8[] = "Melken     %8d Punkte";
+char s_Txt_PlayerRecordMenu_BuildLines_9[] = "Scheren    %8d Punkte";
+char s_Txt_PlayerRecordMenu_BuildLines_10[] = "B\xd0rsten    %8d Punkte";
+char s_Txt_PlayerRecordMenu_BuildLines_3_IT[] = "    Record touch screen";
+char s_Txt_PlayerRecordMenu_BuildLines_11[] = "         Animale";
+char s_Txt_PlayerRecordMenu_BuildLines_12[] = "Carezze      %7d punti";
+char s_Txt_PlayerRecordMenu_BuildLines_13[] = "Mungitura    %7d punti";
+char s_Txt_PlayerRecordMenu_BuildLines_14[] = "Tosatura     %7d punti";
+char s_Txt_PlayerRecordMenu_BuildLines_15[] = "Spazzolatura %7d punti";
+char s_Txt_PlayerRecordMenu_BuildLines_3_ES[] = "  R\xc2" "cord pantalla t\xbd" "ctil";
+char s_Txt_PlayerRecordMenu_BuildLines_16[] = "         animales";
+char s_Txt_PlayerRecordMenu_BuildLines_17[] = "Caricias %10d puntos";
+char s_Txt_PlayerRecordMenu_BuildLines_18[] = "Orde\xc8" "ar  %10d puntos";
+char s_Txt_PlayerRecordMenu_BuildLines_19[] = "Esquilar %10d puntos";
+char s_Txt_PlayerRecordMenu_BuildLines_20[] = "Cepillar %10d puntos";
+char s_Txt_PlayerRecordMenu_BuildLines_2_EN[] = " Animal Touch Screen High";
+char s_Txt_PlayerRecordMenu_BuildLines_21[] = "          Score";
+char s_Txt_PlayerRecordMenu_BuildLines_22[] = "Petting  %10d Points";
+char s_Txt_PlayerRecordMenu_BuildLines_23[] = "Milking  %10d Points";
+char s_Txt_PlayerRecordMenu_BuildLines_24[] = "Shearing %10d Points";
+char s_Txt_PlayerRecordMenu_BuildLines_25[] = "Brushing %10d Points";
+char s_Fmt_PlayerRecordMenu_BuildLines_0[] = "%20d";
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

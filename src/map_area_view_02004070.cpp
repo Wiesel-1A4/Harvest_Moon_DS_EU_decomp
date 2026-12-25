@@ -5,7 +5,7 @@
 #include "game/WindowModeMsg.h"
 
 /*
- * State 4 of the state machine (constructor MapAreaView_Construct, vtable data_02174930 = {D1
+ * State 4 of the state machine (constructor MapAreaView_Construct, vtable vtbl_MapAreaView = {D1
  * MapAreaView_Dtor, D0 MapAreaView_DeletingDtor, MapAreaView_Update, MapAreaView_Draw, State default,
  * MapAreaView_Load, MapAreaView_PostVBlank, MapAreaView_OnNewDay, MapAreaView_Vfunc20, MapAreaView_Vfunc24, FieldStateBase_OnMessage}).
  * Only the fields used by the decompiled functions are named.
@@ -58,10 +58,10 @@ struct MavArrowPos {
     u8 x;
     u8 y;
 };
-extern const MavArrowPos data_021481f0[];
+extern const MavArrowPos s_MapAreaView_Update_0[];
 extern char vtbl_State[];
 extern char vtbl_TouchRect[];
-extern char data_02174930[];
+extern char vtbl_MapAreaView[];
 extern void *vtbl_BottomWindow[];
 extern char vtbl_WindowModeMsg[];
 extern void *vtbl_ConsObj[];
@@ -71,13 +71,13 @@ extern char _ZTV11UiTouchBase[];
 extern char _ZTV13UiTouchButton[];
 extern char _ZTV13UiTouchButton[];
 extern char vtbl_FieldStateBase[];
-extern char data_02191c08[];
-extern char data_02192d2c[];
-extern char data_02192d6c[];
+extern char s_ArrowCells[];
+extern char s_TabPalette[];
+extern char s_BuildPlacement_Construct_FR[];
 extern volatile u8 g_TouchFlags;
 extern u16 g_TouchY;
 extern u16 g_TouchX;
-extern char data_022b6cc8[];
+extern char g_MapIcons[];
 extern char g_SubOamBuffer[];
 extern char g_SpriteGfxCache[];
 extern u8 g_SpriteMgr[];
@@ -186,7 +186,7 @@ extern "C" GameData *const g_GameData;
 
 /* Inlined destructor chain of state 4: saves the view position, members, field-state base, State. */
 static inline void MapAreaView_Destroy(MapAreaView *self) {
-    self->vtable = data_02174930;
+    self->vtable = vtbl_MapAreaView;
     /* `v` declared before `pos` but assigned after it: pos is coloured first (ROM pos r5 / v r6) */
     int v;
     S16Pos *pos = g_GameData->unk7818;
@@ -201,7 +201,7 @@ static inline void MapAreaView_Destroy(MapAreaView *self) {
     Prowler_ResetShown(MAV_SCENE(self)->ent35F4);
     Pets_ResetShown(MAV_SCENE(self)->ent34);
     PlayerEvent_Nop(MAV_SCENE(self)->player);
-    MapIcons_ClearSubMap(data_022b6cc8);
+    MapIcons_ClearSubMap(g_MapIcons);
     Tint_SetSubEnabled(0);
     Field_DetachMap(0);
     SpriteGfxCache_ReleaseScreen(g_SpriteGfxCache, 0);
@@ -306,7 +306,7 @@ MapAreaView *MapAreaView_Construct(MapAreaView *self, StateMachine *owner, State
     self->owner = owner;
     self->vtable = vtbl_FieldStateBase;
     mavc::BottomWindow_Construct(self->unkC);
-    self->vtable = data_02174930;
+    self->vtable = vtbl_MapAreaView;
     mavc::ConsObj_Construct((u8 *)self + 0x1DA4);
     {
         MavButton *b = (MavButton *)((u8 *)self + 0x1DB0);
@@ -347,11 +347,11 @@ MapAreaView *MapAreaView_Construct(MapAreaView *self, StateMachine *owner, State
     mavc::ObjCharSlots_Init(g_ObjCharSlotsSub, 0x138, 0x3ff);
     mavc::ConsObj_Load(&((u8 *)self)[0x1DA4], 0, 1, 2, 0);
     mavc::CellSprite_LoadCells(&((u8 *)self)[0x1DB0], (void *)((u32)self + 0x1DA4), 2);
-    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1DF0], data_02191c08, 0, 0);
-    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E20], data_02191c08, 1, 0);
-    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E50], data_02191c08, 2, 0);
-    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E80], data_02191c08, 3, 0);
-    mavc::Pal_LoadObj(data_02192d2c, 0, data_02192d6c - data_02192d2c, 0);
+    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1DF0], s_ArrowCells, 0, 0);
+    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E20], s_ArrowCells, 1, 0);
+    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E50], s_ArrowCells, 2, 0);
+    mavc::CellSprite_SetAnimation(&((u8 *)self)[0x1E80], s_ArrowCells, 3, 0);
+    mavc::Pal_LoadObj(s_TabPalette, 0, s_BuildPlacement_Construct_FR - s_TabPalette, 0);
     Map_Load(self->unk1EC0, self->unk1EB0, 0);
     mavc::Field_AttachMap(self->unk1EC0, 0);
     Tint_SetSubEnabled(1);
@@ -366,7 +366,7 @@ MapAreaView *MapAreaView_Construct(MapAreaView *self, StateMachine *owner, State
     mavc::Prowler_LoadGfx(scene->ent35F4, scene, 0);
     mavc::Pets_CheckOnMap(scene->ent34, self->unk1EC0, 0);
     mavc::Player_LoadHeldItemGfxSub(scene->player);
-    mavc::MapIcons_SetSubMap(data_022b6cc8, self->unk1EC0);
+    mavc::MapIcons_SetSubMap(g_MapIcons, self->unk1EC0);
     mavc::Fade_Start(1, 1, 0);
     return self;
 }
@@ -454,7 +454,7 @@ void MapAreaView_Draw(MapAreaView *self, FieldScene *scene) {
     ((FsEntity *)scene->ent35F4)->Draw(self->unk1EC0);
     Pets_Draw(scene->ent34, self->unk1EC0);
     Map_DrawObjects(self->unk1EC0);
-    MapIcons_Draw(data_022b6cc8, self->unk1EC0);
+    MapIcons_Draw(g_MapIcons, self->unk1EC0);
 }
 
 // 0x02004bc4
@@ -552,7 +552,7 @@ static inline int MavClamp(int lo, int v, int hi) {
 }
 
 /* Initial value of the scroll speed: a call, so `speed` is a dynamically initialised static with the
-   compiler's guard (.bss data_021bf908), globals_data.md [DR3]. */
+   compiler's guard (.bss g_MavClamp_0), globals_data.md [DR3]. */
 static inline int MavSpeedInit(int v) { return v; }
 
 /* Field scene bytes used by the update (player at +0x5C4). */
@@ -584,7 +584,7 @@ BOOL MapAreaView_Update(MapAreaView *self, FieldScene *scene) {
         if (self->unk1EBC == 0) {
             if (g_TouchFlags & 0x10) {
                 for (u32 i = 0; i < 4; i++) {
-                    if (MavTouchRect(data_021481f0[i].x, data_021481f0[i].y, w, h)
+                    if (MavTouchRect(s_MapAreaView_Update_0[i].x, s_MapAreaView_Update_0[i].y, w, h)
                             .Contains(g_TouchX, g_TouchY)) {
                         static int speed = MavSpeedInit(0x200);
                         switch (i) {
@@ -838,7 +838,7 @@ void _ZThn48_N12UiButtonBaseD0Ev(void);
 void _ZN11UiTouchBaseD1Ev(void);
 void _ZN11UiTouchBaseD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 data_021481f0[] = {
+extern const u32 s_MapAreaView_Update_0[] = {
     0xa8740074, 0x54e85400,
 };
 u32 data_02174918[] = {
@@ -848,7 +848,7 @@ void *vtbl_TouchRect[] = {
     (void *)TouchRect_Dtor, (void *)TouchRect_DeletingDtor, NULL,
     NULL,
 };
-void *data_02174930[] = {
+void *vtbl_MapAreaView[] = {
     (void *)MapAreaView_Dtor, (void *)MapAreaView_DeletingDtor, (void *)MapAreaView_Update,
     (void *)MapAreaView_Draw, (void *)State_DefaultDrawMain, (void *)MapAreaView_Load,
     (void *)MapAreaView_PostVBlank, (void *)MapAreaView_OnNewDay, (void *)MapAreaView_Vfunc20,

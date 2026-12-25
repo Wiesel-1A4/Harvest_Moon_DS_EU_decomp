@@ -28,7 +28,7 @@ struct DateRange {
     u16 d1;   /* 0x6 */
 };
 /* The two single date ranges of goods 0x89 / 0x8A (static data of the original TU, addressed from the
-   .rodata section start: ldr =s_ShopGoodsTable; ldrb [#0xdbc], ldrh from data_0214ed30 = section + 0xD00). */
+   .rodata section start: ldr =s_ShopGoodsTable; ldrb [#0xdbc], ldrh from s_shop_0206a694_0 = section + 0xD00). */
 struct SpecialRodata {
     u8 pad[0xdbc];
     DateRange r89;   /* 0xDBC */
@@ -40,22 +40,22 @@ void _Z8AddMoneyi(int amount);
 void _Z9AddMedalsi(int amount);
 
 extern const Item s_ShopGoodsTable[];  /* goods table (static in the original: addressed from the section start) */
-extern const DateRange data_0214e29c[];
-extern const DateRange data_0214e31c[];
-extern const DateRange data_0214e37c[];
-extern const DateRange data_0214e4b4[];
-extern const DateRange data_0214e57c[];
-extern const DateRange data_0214e6f4[];
-extern const DateRange data_0214e744[];
-extern const DateRange data_0214e7ac[];
-extern const DateRange data_0214e8d4[];
-extern const DateRange data_0214e9fc[];
-extern const DateRange data_0214eb3c[];
-extern const DateRange data_0214eb9c[];
-extern const DateRange data_0214ec3c[];
-extern char data_0214ed30[];
-extern const DateRange data_0214ed64[];
-extern const char data_021865a8[];
+extern const DateRange s_DvdSaleDates_02[];
+extern const DateRange s_DvdSaleDates_03[];
+extern const DateRange s_DvdSaleDates_04[];
+extern const DateRange s_DvdSaleDates_05[];
+extern const DateRange s_DvdSaleDates_06[];
+extern const DateRange s_DvdSaleDates_07[];
+extern const DateRange s_DvdSaleDates_08[];
+extern const DateRange s_DvdSaleDates_09[];
+extern const DateRange s_DvdSaleDates_10[];
+extern const DateRange s_DvdSaleDates_11[];
+extern const DateRange s_DvdSaleDates_12[];
+extern const DateRange s_DvdSaleDates_13[];
+extern const DateRange s_DvdSaleDates_14[];
+extern char s_shop_0206a694_0[];
+extern const DateRange s_DvdSaleDates_15[];
+extern const char s_Txt_ListCursor_UpdateQuantity_0[];
 extern char vtbl_ClockVar[];
 extern GameData *g_GameData;
 void _ZN18ScopedRucksackViewD1Ev(RucksackViewObj *self);
@@ -103,11 +103,11 @@ struct StorageView : ItemViewObj {
 
 // 0x0206a694
 void ListCursor_ClearQuantity(ListCursor *self, TextWindow *window, TextRenderer *renderer) {
-    TextRenderer_PrintTiles(renderer, window, self->qtyX, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-    TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY, data_021865a8);
-    TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-    TextRenderer_PrintTiles(renderer, window, self->qtyX + 1, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
-    TextRenderer_PrintTiles(renderer, window, self->qtyX + 2, self->index * self->rowStep + self->qtyY + 1, data_021865a8);
+    TextRenderer_PrintTiles(renderer, window, self->qtyX, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+    TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY, s_Txt_ListCursor_UpdateQuantity_0);
+    TextRenderer_PrintTiles(renderer, window, self->qtyX + 3, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+    TextRenderer_PrintTiles(renderer, window, self->qtyX + 1, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
+    TextRenderer_PrintTiles(renderer, window, self->qtyX + 2, self->index * self->rowStep + self->qtyY + 1, s_Txt_ListCursor_UpdateQuantity_0);
 }
 
 /* Copies a table Item high halfword first, as the ROM does. */
@@ -1517,70 +1517,70 @@ int Shop_IsSpecialGoodsAvailable(ShopStock *self, int item) {
         break;
     case 0x7b:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0x22, 0x32, data_0214e29c)
+            RANGE_LOOP(0x22, 0x32, s_DvdSaleDates_02)
         }
         break;
     case 0x7c:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0x32, 0x3e, data_0214e31c)
+            RANGE_LOOP(0x32, 0x3e, s_DvdSaleDates_03)
         }
         break;
     case 0x7d:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0x3e, 0x65, data_0214e37c)
+            RANGE_LOOP(0x3e, 0x65, s_DvdSaleDates_04)
         }
         break;
     case 0x7e:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0x65, 0x7e, data_0214e4b4)
+            RANGE_LOOP(0x65, 0x7e, s_DvdSaleDates_05)
         }
         break;
     case 0x7f:
         last = g_GameData->language != 0 ? 0x7f : 0xad;
-        RANGE_LOOP(0x7e, last, data_0214e57c)
+        RANGE_LOOP(0x7e, last, s_DvdSaleDates_06)
         break;
     case 0x80:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0xad, 0xb7, data_0214e6f4)
+            RANGE_LOOP(0xad, 0xb7, s_DvdSaleDates_07)
         }
         break;
     case 0x81:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0xb7, 0xc4, data_0214e744)
+            RANGE_LOOP(0xb7, 0xc4, s_DvdSaleDates_08)
         }
         break;
     case 0x82:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0xc4, 0xe9, data_0214e7ac)
+            RANGE_LOOP(0xc4, 0xe9, s_DvdSaleDates_09)
         }
         break;
     case 0x83:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0xe9, 0x10e, data_0214e8d4)
+            RANGE_LOOP(0xe9, 0x10e, s_DvdSaleDates_10)
         }
         break;
     case 0x84:
         last = g_GameData->language != 0 ? 0x10f : 0x136;
-        RANGE_LOOP(0x10e, last, data_0214e9fc)
+        RANGE_LOOP(0x10e, last, s_DvdSaleDates_11)
         break;
     case 0x85:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0x136, 0x142, data_0214eb3c)
+            RANGE_LOOP(0x136, 0x142, s_DvdSaleDates_12)
         }
         break;
     case 0x86:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0x142, 0x156, data_0214eb9c)
+            RANGE_LOOP(0x142, 0x156, s_DvdSaleDates_13)
         }
         break;
     case 0x87:
         if (g_GameData->language == 0) {
-            RANGE_LOOP(0x156, 0x17b, data_0214ec3c)
+            RANGE_LOOP(0x156, 0x17b, s_DvdSaleDates_14)
         }
         break;
     case 0x88:
         last = g_GameData->language != 0 ? 0x17c : 0x18c;
-        RANGE_LOOP(0x17b, last, data_0214ed64)
+        RANGE_LOOP(0x17b, last, s_DvdSaleDates_15)
         break;
     case 0x89:
         if (g_GameData->language == 0) {

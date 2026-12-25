@@ -67,16 +67,16 @@ template <class T> static inline void HeapArray_Resize(HeapArray<T> *a, int n) {
 }
 
 /*
- * Local Array<char, 20> (vtable data_0217ab74 = {D1 CharArray20_Dtor, D0 CharArray20_DeletingDtor, the
+ * Local Array<char, 20> (vtable vtbl_CharArray20 = {D1 CharArray20_Dtor, D0 CharArray20_DeletingDtor, the
  * Array<char, 20> methods below}); destroyed with the IArray<char> destructor body IArrayChar_DtorBody.
  */
-extern "C" char data_0217ab74[];
+extern "C" char vtbl_CharArray20[];
 
 struct CharArray20 {
     void *vtable;  /* 0x0 */
     char m[20];    /* 0x4 */
 
-    CharArray20() { vtable = data_0217ab74; }
+    CharArray20() { vtable = vtbl_CharArray20; }
     Array<char, 20> *Arr() { return (Array<char, 20> *)this; }
 };
 
@@ -88,7 +88,7 @@ extern char _ZTV12UiButtonBase[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
 extern char vtbl_LocalU16Buffer[];
-extern char data_02174cbc[];
+extern char vtbl_SizeBase[];
 extern char vtbl_RectObj[];
 extern char _ZTVN2vt10HeapU16BufE[];
 extern char _ZTV17UiTouchButtonDown[];
@@ -99,12 +99,12 @@ extern char vtbl_MenuButton[];
 extern char vtbl_MenuButton_Touch[];
 extern const u32 g_VramFreeOffset;
 extern TextStyle g_TextStyle2;
-extern char data_0217ab74[];
-extern char data_0217ada8[];
-extern char data_021923c8[];
-extern char data_0219246c[];
-extern char data_021928cc[];
-extern char data_02192d2c[];
+extern char vtbl_CharArray20[];
+extern char vtbl_TextPrinter[];
+extern char s_CardListMenu_Construct_0[];
+extern char s_TabTiles[];
+extern char s_TabTiles_FR[];
+extern char s_TabPalette[];
 extern GameData *g_GameData;
 extern u8 g_TouchFlags;
 extern u16 g_TouchY;
@@ -534,8 +534,8 @@ TextWindow *TextWindow_Construct(TextWindow *self, int main) {
 /*
  * Sets the window up: a 32 x `rows` screen, shown at tile (x, y), w x h tiles; loads the window font
  * (language 2 has its own) to BG0 and BG1 characters and places the scroll buttons. The font size
- * comes from an end symbol at 0x021928CC that is another relocation than data_021928cc (two pool
- * words): written as `data_02192d2c - 0x460` (same address).
+ * comes from an end symbol at 0x021928CC that is another relocation than s_TabTiles_FR (two pool
+ * words): written as `s_TabPalette - 0x460` (same address).
  */
 // 0x0202e4ec
 void TextWindow_Setup(TextWindow *self, int x, int y, int w, int h, int rows) {
@@ -553,30 +553,30 @@ void TextWindow_Setup(TextWindow *self, int x, int y, int w, int h, int rows) {
     self->count = 0;
     if (self->mainEngine) {
         if (g_GameData->language == 2) {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GX_LoadBG1Char(data_021928cc, 0, size);
-            GX_LoadBG0Char(data_021928cc, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GX_LoadBG1Char(s_TabTiles_FR, 0, size);
+            GX_LoadBG0Char(s_TabTiles_FR, 0, size);
         } else {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GX_LoadBG1Char(data_0219246c, 0, size);
-            GX_LoadBG0Char(data_0219246c, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GX_LoadBG1Char(s_TabTiles, 0, size);
+            GX_LoadBG0Char(s_TabTiles, 0, size);
         }
     } else {
         if (g_GameData->language == 2) {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GXS_LoadBG1Char(data_021928cc, 0, size);
-            GXS_LoadBG0Char(data_021928cc, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GXS_LoadBG1Char(s_TabTiles_FR, 0, size);
+            GXS_LoadBG0Char(s_TabTiles_FR, 0, size);
         } else {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GXS_LoadBG1Char(data_0219246c, 0, size);
-            GXS_LoadBG0Char(data_0219246c, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GXS_LoadBG1Char(s_TabTiles, 0, size);
+            GXS_LoadBG0Char(s_TabTiles, 0, size);
         }
     }
-    CellSprite_SetAnimation(&self->up, data_021923c8, 0, 0);
+    CellSprite_SetAnimation(&self->up, s_CardListMenu_Construct_0, 0, 0);
     int upY = self->y * 8 + 0x10;
     self->up.y = upY << 8;
     self->up.baseY = upY;
-    CellSprite_SetAnimation(&self->down, data_021923c8, 1, 0);
+    CellSprite_SetAnimation(&self->down, s_CardListMenu_Construct_0, 1, 0);
     int downY = (self->y + self->visibleRows) * 8 - 0x10;
     self->down.y = downY << 8;
     self->down.baseY = downY;
@@ -599,23 +599,23 @@ void TextWindow_InitFrame(TextWindow *self, int full) {
     self->fullFrame = full;
     if (self->mainEngine) {
         if (g_GameData->language == 2) {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GX_LoadBG2Char(data_021928cc, 0, size);
-            GX_LoadBG0Char(data_021928cc, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GX_LoadBG2Char(s_TabTiles_FR, 0, size);
+            GX_LoadBG0Char(s_TabTiles_FR, 0, size);
         } else {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GX_LoadBG2Char(data_0219246c, 0, size);
-            GX_LoadBG0Char(data_0219246c, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GX_LoadBG2Char(s_TabTiles, 0, size);
+            GX_LoadBG0Char(s_TabTiles, 0, size);
         }
     } else {
         if (g_GameData->language == 2) {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GXS_LoadBG2Char(data_021928cc, 0, size);
-            GXS_LoadBG0Char(data_021928cc, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GXS_LoadBG2Char(s_TabTiles_FR, 0, size);
+            GXS_LoadBG0Char(s_TabTiles_FR, 0, size);
         } else {
-            u32 size = (data_02192d2c - 0x460) - data_0219246c;
-            GXS_LoadBG2Char(data_0219246c, 0, size);
-            GXS_LoadBG0Char(data_0219246c, 0, size);
+            u32 size = (s_TabPalette - 0x460) - s_TabTiles;
+            GXS_LoadBG2Char(s_TabTiles, 0, size);
+            GXS_LoadBG0Char(s_TabTiles, 0, size);
         }
     }
 }
@@ -915,7 +915,7 @@ void TextWindow_SetFramePalette(TextWindow *self, u32 x, u32 y, u32 w, u32 h, in
 
 // 0x0202f484
 void HeapU16Buf_Construct(HeapU16Buf *self) {
-    self->vtable = data_02174cbc;
+    self->vtable = vtbl_SizeBase;
     self->width = 0;
     self->height = 0;
 }
@@ -923,7 +923,7 @@ void HeapU16Buf_Construct(HeapU16Buf *self) {
 // 0x0202f4a0
 void TextPrinter_Construct(TextPrinter *self, void *screen, u32 chr, u8 *glyphs, const void *style) {
     const u32 *s = (const u32 *)style;
-    self->vtable = data_0217ada8;
+    self->vtable = vtbl_TextPrinter;
     self->screen = screen;
     self->chr = chr;
     self->glyphs = glyphs;

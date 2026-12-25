@@ -20,13 +20,13 @@ static void Unused() {
 
 extern "C" {
 
-extern void *data_0217b14c[];  /* defined at the end of the file */
+extern void *s_TextListMenu_Construct_0[];  /* defined at the end of the file */
 void TextWindow_SetScrollSpeed(TextWindow *self, int a1, int a2);
 
 // 0x020319f4
 TextListMenu *TextListMenu_Construct(TextListMenu *self, StateMachine *owner, int id, int screen, bool scroll) {
     ListMenuBase_Construct(self, owner, id, screen, true, false);
-    self->vtable = data_0217b14c;
+    self->vtable = s_TextListMenu_Construct_0;
     self->listIconCount = 0;
     self->bank = 0;
     self->firstIcon = 0;
@@ -67,7 +67,7 @@ extern "C" void StateMsg_DeletingDtor(void);
 #pragma explicit_zero_data on
 static void *s_unk0217b144[] = {NULL, NULL};  /* vtable header */
 #pragma explicit_zero_data reset
-extern "C" void *data_0217b14c[] = {
+extern "C" void *s_TextListMenu_Construct_0[] = {
     (void *)vtfn::TextListMenu_Dtor, (void *)vtfn::TextListMenu_DeletingDtor, (void *)vtfn::TextListMenu_Update,
     (void *)vtfn::ListMenuBase_Draw, (void *)vtfn::State_DefaultDrawMain, (void *)vtfn::ListMenuBase_Load,
     (void *)vtfn::ListMenuBase_PostVBlank, (void *)vtfn::State_DefaultOnNewDay, (void *)vtfn::State_DefaultVfunc20,

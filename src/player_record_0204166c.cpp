@@ -4,7 +4,7 @@
 
 #include "game/RecordPage.h"
 
-/* {key, value} pair of the lookup table data_0214c0a0 (8 entries). */
+/* {key, value} pair of the lookup table s_ToolExpIndex (8 entries). */
 struct ToolExpPair {
     int key;    /* 0x0 */
     int value;  /* 0x4 */
@@ -12,15 +12,15 @@ struct ToolExpPair {
 
 extern "C" {
 
-extern const ToolExpPair data_0214c0a0[];
+extern const ToolExpPair s_ToolExpIndex[];
 BOOL Inventory_CountItem(const Item *item);
 
-/* data_0214c0a0 lookup: the value for `key`, 3 if it is not in the table. */
+/* s_ToolExpIndex lookup: the value for `key`, 3 if it is not in the table. */
 // 0x0204166c
 int PlayerRecordMenu_GetToolExpIndex(PlayerRecordMenu *self, int key) {
     for (u32 i = 0; i < 8; i++) {
-        if (key == data_0214c0a0[i].key) {
-            return data_0214c0a0[i].value;
+        if (key == s_ToolExpIndex[i].key) {
+            return s_ToolExpIndex[i].value;
         }
     }
     return 3;
@@ -62,7 +62,7 @@ PlayerRecordMenu *PlayerRecordMenu_DeletingDtor(PlayerRecordMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 data_0214c0a0[] = {
+extern const u32 s_ToolExpIndex[] = {
     0x00000003,
 };
 extern const u32 data_0214c0a4[] = {

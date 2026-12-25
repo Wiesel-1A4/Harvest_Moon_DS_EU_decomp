@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern FestivalRec data_02152970[];
+extern FestivalRec s_TimeBase_GetFestivalToday_0[];
 
 }  // extern "C"
 
@@ -31,7 +31,7 @@ int TimeBase::GetFestivalToday() const {
     u32 season = GetSeason();
     u8 doy = season * 30 + day;
     for (int i = 0; i < NUM_FESTIVALS; i++) {
-        FestivalRec *rec = &data_02152970[i];
+        FestivalRec *rec = &s_TimeBase_GetFestivalToday_0[i];
         if (rec->dayOfYear == doy) {
             return i;
         }
@@ -44,12 +44,12 @@ u8 IsGatheringFestival(int festival) {
     if (!InRange(festival, 0, 0xd)) {
         return 0;
     }
-    return data_02152970[festival].isGathering;
+    return s_TimeBase_GetFestivalToday_0[festival].isGathering;
 }
 
 /* tbl_Festivals (defined in a namespace view: the code uses the non-const declaration). */
 namespace festival_def {
-extern "C" const FestivalRec data_02152970[NUM_FESTIVALS] = {
+extern "C" const FestivalRec s_TimeBase_GetFestivalToday_0[NUM_FESTIVALS] = {
     {0, 1, 0},
     {13, 0, 0},
     {17, 1, 0},
