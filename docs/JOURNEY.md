@@ -13,15 +13,15 @@ projects (see Credits in the [README](../README.md)).
 
 | | |
 |---|---|
-| Functions written in C/C++ | **5055 / 5059 (99.92 %)** |
-| Code bytes written in C/C++ | **99.55 %** (0x146310 of 0x147ACC) |
+| Functions done | **5055 / 5059 (99.92 %)**, of which 4980 (98.4 %) are C/C++ and 75 are library assembly |
+| Code bytes done | **99.55 %** (0x146310 of 0x147ACC), 98.7 % in C/C++ |
 | ROM | byte-identical, SHA1 `c7613da8…` |
 | Source | 316 game files, 118 library files, 90 headers |
 | Data | 214 files own their data (strings, tables, vtables) in C |
 
 ## Progress
 
-| stage | milestone | functions / code bytes |
+| stage | milestone | functions / code bytes done |
 |---|---|---|
 | start | the ROM rebuilds from "asm baseline" sources; first batches; NitroSDK | – |
 | breadth | parallel workers on address-ordered batches | 79.6 % / 51.0 % → 89.8 % / 59.0 % |

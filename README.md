@@ -9,8 +9,18 @@ copy of the game to build it.**
 
 ## Status
 
-* **5055 of 5059 functions (99.92 %) and 99.55 % of the code bytes are C/C++.**
-* Four functions are still inline assembly. Each has a C draft beside it and a documented reason
+* **5055 of 5059 functions (99.92 %) and 99.55 % of the code bytes are done.** In detail:
+
+  | | functions | code bytes |
+  |---|---|---|
+  | C/C++ | 4980 (98.4 %) | 98.7 % |
+  | library routines kept as readable assembly | 75 (1.5 %) | 0.8 % |
+  | not done yet | 4 (0.1 %) | 0.45 % |
+
+* The library routines are low-level code of the NitroSDK and the compiler's runtime, such as memory copies and
+  floating-point arithmetic, written as assembly with real instruction names. The game's own code is C++ except for
+  three of the four open functions.
+* The four open functions are raw assembly. Each has a C draft beside it and a documented reason
   ([docs/STATUS.md](docs/STATUS.md)).
 * These numbers cover the game's main program (ARM9). The small program for the second processor (ARM7) is not
   decompiled; the build takes it from your ROM.

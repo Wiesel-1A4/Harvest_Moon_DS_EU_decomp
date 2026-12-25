@@ -3,15 +3,19 @@
 **The decompilation is complete.** The ROM rebuilds byte-identical (`python tools/build.py` ends with
 `OK (c7613da8…)`).
 
-* 5055 / 5059 functions (99.92 %) and 99.55 % of the code bytes are C/C++. `python tools/progress.py`
-  prints the numbers.
-* The libraries (NitroSDK, NitroSystem, MSL, CodeWarrior runtime) are C except `UnwindStack`.
+* 5055 / 5059 functions (99.92 %) and 99.55 % of the code bytes are done. `python tools/progress.py` prints these
+  numbers. They count library routines that are written as readable assembly as source.
+* C/C++ alone: 4980 / 5059 functions (98.4 %) and 98.7 % of the code bytes.
+* The other 75 done functions (0.8 % of the code bytes) are low-level routines in `libs/nitro/` and `libs/runtime/`:
+  start-up code, cache and memory routines, floating-point and integer arithmetic. They are inline assembly with real
+  instruction names. A few unnamed library fragments are assembly as well.
+* NitroSystem and MSL are C. In the game's own code (`src/`) only three functions are assembly.
 * Every function has a name. Some names are cautious guesses from what the code does.
 * The ARM7 program is not decompiled; the build takes it from your ROM.
 
-## The four functions still in assembly
+## The four open functions
 
-Each has a C draft in `#if 0` beside it. The analysis is in [idioms/unsolved.md](idioms/unsolved.md).
+They are raw assembly words. Each has a C draft in `#if 0` beside it. The analysis is in [idioms/unsolved.md](idioms/unsolved.md).
 
 | function | best C | blocker |
 |---|---|---|
