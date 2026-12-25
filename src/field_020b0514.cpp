@@ -61,7 +61,7 @@ extern GameData *g_GameData;
 extern Map *g_FieldMaps[2];   /* two field maps (Field_AttachMap) */
 extern u8 g_RipeGrassPerBlock[7][8];   /* per 8x8 block of field 0 (1-based): count of flag5 kind-0x14 tiles */
 extern char g_MapIcons[];
-s16 Building_GetUnk2(int idx);
+s16 Basement_GetSeasonStone(int idx);
 MapTile Field_ReadTile(int mapId, int x, int y);
 int Field_Water(int mapId, int x, int y, int arg);
 int Field_PickUp(int mapId, int x, int y, FieldItem *out);
@@ -910,7 +910,7 @@ void Field_DailyUpdate(void) {
             s = GameClockObj()->GetSeason();
             weather = 0;
         } else {
-            int v = Building_GetUnk2(map - 6);
+            int v = Basement_GetSeasonStone(map - 6);
             if (v == -1) {
                 s = 3;
             } else {

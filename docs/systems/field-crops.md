@@ -54,11 +54,11 @@ bit 1 hammer, bit 2 axe). The header's `DropDef` still calls bytes 0-4 `unk0[5]`
 6..0x16 forageables (flowers, coloured grasses, mushrooms, Bamboo Shoot, Wild Grape), 0x17 debris
 (no item), 0x18 Lumber, 0x19 Material Stone, 0x1A Gold Lumber.
 
-**Crop records** `CropDef` (12 bytes, `data_02154132`, kind 0x14 = `data_02154222`): `u16 patch`,
+**Crop records** `CropDef` (12 bytes, `s_CropTypes`, kind 0x14 = `data_02154222`): `u16 patch`,
 `vals[5]` = days per stage (0xFF = ripe stage), `last` = stage to regrow to after harvest (0xFF =
 removed), byte 8-9 = withered patch, byte 0xA = season (4 = any). Trees: `BigObjDef` (10 bytes,
-`data_0215422e`). `Crop_AdjustStageDays` (0x020B5C10, src/crop_020b5c10.cpp) changes a stage's
-day count by +-1 with a per-field-map modifier (`data_02154388`).
+`s_FruitTreeTypes`). `Crop_AdjustStageDays` (0x020B5C10, src/crop_020b5c10.cpp) changes a stage's
+day count by +-1 with a per-field-map modifier (`s_SoilOfFieldMap`).
 
 ## Tools (player, src/unk/unk_020e50b4.cpp, tool_action_020e7388.cpp)
 
@@ -71,7 +71,7 @@ fills at water tiles, src/player_020fe49c.cpp `case 5`); the other ids 0..5 are 
   (arg 0) also sets game flag 0x76B and checks the three "water spots" (`Field_RollWaterSpots`
   0x020B4E38 at new game, `Field_CheckWaterSpot` 0x020B4F58; counters 0x14..0x1C).
 - `Field_Sow` (0x020B0924): seed item 0xC7..0xDF, 3x3 for crop seeds. Crop: tilled empty tile ->
-  type 1, kind `data_02154344[item - 0xC7]` (kind 0x13 becomes 0x12 with 222/256 chance),
+  type 1, kind `s_SeedKinds[item - 0xC7]` (kind 0x13 becomes 0x12 with 222/256 chance),
   quality = seed variant. Tree seeds 0xDB..0xDF need four tilled empty tiles (2x2 type 2). Sowing
   the same seed again on an unsprouted seed may raise its quality (50 %, once per day).
 - `Field_UseSickle` (0x020B14E8): cuts crops, weeds/forageables, withered crops; ripe grass ->
@@ -86,15 +86,15 @@ fills at water tiles, src/player_020fe49c.cpp `case 5`); the other ids 0..5 are 
 - `Field_PickUp` (0x020B100C): ripe crop / fruit / object item into the hand (src/player_020fe49c.cpp).
   `Field_PutDownItem` (0x020B1320): Stone, Branch, Lumber, Material Stone, Gold Lumber put back
   as objects. (The player code declares it with three arguments; the item is the 4th.)
-- `Field_SpawnEffect` (0x020B1C74): tool effect sprite through `data_022b6cc8`.
+- `Field_SpawnEffect` (0x020B1C74): tool effect sprite through `g_MapIcons`.
 - Stamina (src/stamina_02122568.cpp, stamina_021226c8.cpp): stamina = `GameData::unkD`, max `unkE`.
-  `Stamina_UseTool` (0x021226C8) takes `data_02157c98[tool * 7 + level][variant]`; some tools only
+  `Stamina_UseTool` (0x021226C8) takes `s_Stamina_UseTool_0[tool * 7 + level][variant]`; some tools only
   cost stamina when flag 0x76B (set by the field tools when they changed something) is set.
   `Stamina_AccessoryDelta` changes losses when accessory 0x137 is worn.
 
 Field actions of the tools (src/tool_action_020e7388.cpp): `ToolAction_Water` (Field_Water over a w x h
 area by tool level; the water left is GameData+0x7422 for can variants <= 4, +0x7423 for >= 5;
-`WateringCan_Fill` / `WateringCan_ClampWater` from the capacity table data_02155934), `ToolAction_HoeTile`
+`WateringCan_Fill` / `WateringCan_ClampWater` from the capacity table s_WateringCanSize), `ToolAction_HoeTile`
 (mine cell item or tilling), `ToolAction_HammerTile` (rocks, buried mine items), `ToolAction_AxeTile` (lumber,
 max 99, or the stock once building record 1 exists). Mine digs count in GameStats counters 10 / 11
 (`Stats_IncBuriedItemsDug`, `Stats_IncMineCellItems`).
@@ -140,7 +140,7 @@ crops are removed, grass cut back, trees above size 3 set to 3 (event use not id
 ## Dropdata (src/dropdata_020b53ac.cpp)
 
 `Drop_ScatterObjects` (0x020B5940) reads row `n` (0x34 bytes) of `/map/dropdata.bin` per outdoor
-area: 26 `{min, max}` counts for `data_02154360`: 2x2 kinds 3/4/5 (`Drop_ScatterLarge` 0x020B541C),
+area: 26 `{min, max}` counts for `s_ScatterKinds`: 2x2 kinds 3/4/5 (`Drop_ScatterLarge` 0x020B541C),
 1x1 kinds 6..0x16, 2, 1, 0 (`Drop_ScatterSmall` 0x020B53AC), then untill (`Drop_UntillRandom`
 0x020B5738), lumber decay 0x18 -> 0x17 (`Drop_DecayLumber` 0x020B5790) and felling trees
 (`Drop_FellTrees` 0x020B5818) as chances. `Field_ClearObject` (0x020B55E4) clears a tile or a

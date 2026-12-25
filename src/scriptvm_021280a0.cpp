@@ -187,7 +187,7 @@ BOOL InRange_IntE(const int &v, const int &lo, const int &hi);
 int GameVar_Get(int id);
 void GameVar_Set(int id, int value);
 DateObj Marriage_GetWeddingDate(int npc);
-BOOL Building_GetOwnedBit(int index);
+BOOL House_HasFurniture(int index);
 BOOL Item_Equals(const Item *a, const Item *b);
 BOOL Script_ReturnTrue(const Item *item);
 BOOL Item_IsFood(const Item *item);
@@ -1782,7 +1782,7 @@ int ScriptRunner::CallNative(int id) {
         return 1;
     case 0xcb: {
         int r = 0;
-        if (Building_GetOwnedBit(4)) {
+        if (House_HasFurniture(4)) {
             for (int i = 0; i < 0x2f4; i++) {
                 if (GameFlag_Test(i + 0x47)) {
                     r = 1;

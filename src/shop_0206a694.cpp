@@ -72,8 +72,8 @@ int Shop_IsSpecialGoodsAvailable(ShopStock *self, int id);
 BOOL Animal_Count(int a, int b);
 BOOL _Z12GetEventFlagj(int flag);
 int GameVar_Get(int id);
-void Building_SetOwnedBit(int id, int value);
-BOOL Building_GetOwnedBit(int id);
+void House_SetFurniture(int id, int value);
+BOOL House_HasFurniture(int id);
 int Building_GetStock(int x);
 void Building_AddStock(int x, s16 n);
 int Building_Count(int x);
@@ -273,37 +273,37 @@ BOOL Shop_IsGoodsAvailable(ShopStock *self, int id) {
         }
         break;
     case 0x1b:
-        if (g_GameData->unk61EC[5].flag && !Building_GetOwnedBit(0x11)) {
+        if (g_GameData->unk61EC[5].flag && !House_HasFurniture(0x11)) {
             return TRUE;
         }
         break;
     case 0x1c:
-        if (g_GameData->unk61EC[5].flag && !Building_GetOwnedBit(0x12)) {
+        if (g_GameData->unk61EC[5].flag && !House_HasFurniture(0x12)) {
             return TRUE;
         }
         break;
     case 0x1d:
-        if (g_GameData->unk61EC[5].flag && !Building_GetOwnedBit(0x13)) {
+        if (g_GameData->unk61EC[5].flag && !House_HasFurniture(0x13)) {
             return TRUE;
         }
         break;
     case 0x1e:
-        if (g_GameData->unk61EC[5].flag && !Building_GetOwnedBit(0x14)) {
+        if (g_GameData->unk61EC[5].flag && !House_HasFurniture(0x14)) {
             return TRUE;
         }
         break;
     case 0x1f:
-        if (g_GameData->unk61EC[5].flag && !Building_GetOwnedBit(0x15)) {
+        if (g_GameData->unk61EC[5].flag && !House_HasFurniture(0x15)) {
             return TRUE;
         }
         break;
     case 0x20:
-        if (g_GameData->unk61EC[5].flag && !Building_GetOwnedBit(0x16)) {
+        if (g_GameData->unk61EC[5].flag && !House_HasFurniture(0x16)) {
             return TRUE;
         }
         break;
     case 0x21:
-        if (g_GameData->sub7808.unk0 != 2 && Building_GetOwnedBit(2)) {
+        if (g_GameData->sub7808.unk0 != 2 && House_HasFurniture(2)) {
             return TRUE;
         }
         break;
@@ -871,22 +871,22 @@ BOOL Shop_ApplyPurchase(ShopStock *self, int id) {
         Rucksack_SetLevel(2);
         return TRUE;
     case 27:
-        Building_SetOwnedBit(0x11, 1);
+        House_SetFurniture(0x11, 1);
         return TRUE;
     case 28:
-        Building_SetOwnedBit(0x12, 1);
+        House_SetFurniture(0x12, 1);
         return TRUE;
     case 29:
-        Building_SetOwnedBit(0x13, 1);
+        House_SetFurniture(0x13, 1);
         return TRUE;
     case 30:
-        Building_SetOwnedBit(0x14, 1);
+        House_SetFurniture(0x14, 1);
         return TRUE;
     case 31:
-        Building_SetOwnedBit(0x15, 1);
+        House_SetFurniture(0x15, 1);
         return TRUE;
     case 32:
-        Building_SetOwnedBit(0x16, 1);
+        House_SetFurniture(0x16, 1);
         return TRUE;
     case 33:
         return TRUE;
@@ -990,10 +990,10 @@ BOOL Shop_ApplyPurchase(ShopStock *self, int id) {
         GameFlag_Set(0x363);
         return TRUE;
     case 117:
-        Building_SetOwnedBit(3, 1);
+        House_SetFurniture(3, 1);
         return TRUE;
     case 118:
-        Building_SetOwnedBit(4, 1);
+        House_SetFurniture(4, 1);
         return TRUE;
     case 64:
         GameFlag_Set(0x2e);
@@ -1191,7 +1191,7 @@ void Shop_CalcBuyLimits(ShopStock *self, s16 id, s8 variant, u32 price, bool med
     self->storageCap = 0;
     switch (storage) {
     case 0:
-        if (!Building_GetOwnedBit(0)) {
+        if (!House_HasFurniture(0)) {
             self->storageCap = 0;
         } else if (ItemView162_Find(&storage1, &item, 0) != storage1.View162()->Size()) {
             item.unk3 = 99;
@@ -1209,7 +1209,7 @@ void Shop_CalcBuyLimits(ShopStock *self, s16 id, s8 variant, u32 price, bool med
         }
         break;
     case 1:
-        if (!Building_GetOwnedBit(7)) {
+        if (!House_HasFurniture(7)) {
             self->storageCap = 0;
         } else if (ItemView162_Find(&storage2, &item, 0) != storage2.View162()->Size()) {
             item.unk3 = 99;
@@ -1227,7 +1227,7 @@ void Shop_CalcBuyLimits(ShopStock *self, s16 id, s8 variant, u32 price, bool med
         }
         break;
     case 2:
-        if (!Building_GetOwnedBit(8)) {
+        if (!House_HasFurniture(8)) {
             self->storageCap = 0;
         } else if (ItemView162_Find(&storage0, &item, 0) != storage0.View162()->Size()) {
             item.unk3 = 99;
@@ -1245,7 +1245,7 @@ void Shop_CalcBuyLimits(ShopStock *self, s16 id, s8 variant, u32 price, bool med
         }
         break;
     case 3:
-        if (!Building_GetOwnedBit(1)) {
+        if (!House_HasFurniture(1)) {
             self->storageCap = 0;
         } else if (ItemView162_Find(&storage3, &item, 0) != storage3.View162()->Size()) {
             item.unk3 = 99;

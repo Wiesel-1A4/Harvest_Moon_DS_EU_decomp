@@ -142,8 +142,10 @@ game names are tentative.
 * 0x02189be0 marker lies 0x60 bytes inside `game_data_020a0f58` (clamp constants 0x02189b80.. used by
   0x020a10c4, which sits between GameData vtable methods) — either the marker is not always first in
   the block or GameData's text starts later; unresolved.
-* The two big data-only stretches are probably several data files each (no evidence for their
-  internal boundaries; data→data references were deliberately not used as same-TU evidence).
+* The two big data-only stretches are several data files each. Solved for `.rodata`: 0x0215896c–0x02158bc4 is one table
+  (s_BoyCharaPacks), then come 52 villager schedules, one file each (src/npc_schedule/; every file is a run of
+  constants sorted by size), and the templates of the script commands (src/data/script_templates.cpp). In `.data` the
+  gift reactions, field areas and map warps are files of their own (src/data/); the rest is pictures.
 * `.bss` 0x021c6814–0x022b6814 (~1 MiB, heap/buffers referenced from 0x020c0760) is inside
   `font_020bde2c`; boundary placement in `.bss` relies on the size-drop heuristic when no reference
   decides.

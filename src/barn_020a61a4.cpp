@@ -52,8 +52,8 @@ void FarmAnimal_ListFeedOneOnMap(void *arg, int id);
 void FarmAnimal_ListFeedOneOnMapExcept(void *arg, int id, int animal);
 void Warp_MoveTo(int a, int b, int c, int d);
 void Warp_PlaceFarmBuildingDoor(int id);
-void MapArea_SetFarmArea(u8 a, int b, int c, int d, int e);
-void MapArea_SetFarmArea2(u8 a, int b, int c, int d, int e);
+void MapArea_SetBarnSign(u8 a, int b, int c, int d, int e);
+void MapArea_SetCoopSign(u8 a, int b, int c, int d, int e);
 void Map_SetAttrRect(Map *self, int x, int y, int w, int h, int add, int mask);
 void Map_PutPatch(Map *self, int x, int y, int patch);
 
@@ -96,7 +96,7 @@ BOOL Building_SubStock(int i, int n) {
 }
 
 // 0x020a6264
-int Barn_MapIdToIndex(int x) {
+int Building_ToStockKind(int x) {
     switch (x) {
     case 3:
         return 3;
@@ -335,10 +335,10 @@ void Barn_Build(int id, int type, int state, int x, int y) {
     int py = y << 4;
     if (type == 1) {
         Field_ClearArea(x, y, 6, 6);
-        MapArea_SetFarmArea((u8)idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
+        MapArea_SetBarnSign((u8)idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
     } else {
         Field_ClearArea(x, y, 5, 6);
-        MapArea_SetFarmArea2((u8)idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
+        MapArea_SetCoopSign((u8)idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
     }
 }
 
@@ -385,12 +385,12 @@ void Barn_Demolish(int id) {
         GameFlag_Set(0x790);
         w = 6;
         h = 6;
-        MapArea_SetFarmArea((u8)idx, 0, 0, 0, 0);
+        MapArea_SetBarnSign((u8)idx, 0, 0, 0, 0);
     } else {
         GameFlag_Set(0x791);
         w = 5;
         h = 6;
-        MapArea_SetFarmArea2((u8)idx, 0, 0, 0, 0);
+        MapArea_SetCoopSign((u8)idx, 0, 0, 0, 0);
     }
     Field_RestoreArea(x, y, w, h);
     Barn_Clear(id);

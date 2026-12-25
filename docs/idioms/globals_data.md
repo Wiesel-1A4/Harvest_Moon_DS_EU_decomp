@@ -20,9 +20,9 @@ and the data pass: core MATCHING.md. Item templates in .rodata: items_structs.md
 * The TextPrinter character global must be `const` (`extern const u32 g_MenuTextFirstChr;`) for the ROM's load
   order [O].
 * Tables read *before* earlier stores to `self` (hoisted loads) need `extern const` (`const s16
-  data_021511d0[]`) [S]; table loads scheduled above earlier stores need `extern void *const
-  data_021580e4[]` [AD].
-* The opposite: a const table copied into a local struct inside a loop (`Int4 t = data_0214b190;`) is
+  s_ConsoleGameD_Init_0[]`) [S]; table loads scheduled above earlier stores need `extern void *const
+  s_HeadSignCells[]` [AD].
+* The opposite: a const table copied into a local struct inside a loop (`Int4 t = s_AnimalListKindIcons;`) is
   hoisted out of the loop unless the extern is non-const [M] (same for item templates, items_structs.md).
 * A table byte reloaded after a store through a tile/record pointer (ROM `ldrb [rX, #6]` twice) is read
   through a *pointer variable* (`const CropDef *def = (const CropDef *)data_02154222;`): accessed by the
@@ -32,7 +32,7 @@ and the data pass: core MATCHING.md. Item templates in .rodata: items_structs.md
 
 ## The declared size of a global steers scheduling [W]
 
-A field-wise copy of a rectangle out of static data (`WinRect(data_02178e84.clearAll)`, `TouchRect(d.x,
+A field-wise copy of a rectangle out of static data (`WinRect(s_WindowMode_DefaultVfunc14_1.clearAll)`, `TouchRect(d.x,
 d.y, d.w, d.h)`) comes out like the ROM (data address loaded before the vptr, strict load/store pairs)
 only when the extern object is declared `2 * offset + 4` bytes long (offset = position of the copied
 fields in the object; sometimes +8 works too): 0x02022A7C (rect at 0x10, size 0x24), 0x02022AD4 (0x20,
@@ -44,7 +44,7 @@ load/store pairs). The 30 touch rectangles of 0x02012BA8 need one namespace view
 declared size 2*offset+4 [BE].
 
 Not only copies [NM]: Tint_SetSubEnabled (0x020BFFD4) stores `tint[0] = 0` into g_PalState and
-`data_021c0f1c[0] = 0`; the ROM's `mov r2, #0` before `ldr r0, =data_021c0f1c` came only with a view
+`g_Pal_Init_1[0] = 0`; the ROM's `mov r2, #0` before `ldr r0, =g_Pal_Init_1` came only with a view
 of g_PalState declared exactly 0x1E bytes, i.e. ending with the last field the function touches
 (`curTint` at 0x1C; the view must have no 4-aligned member or its size rounds up to 0x20, which
 fails; every size from 0x20 to 0x60 gave the other order). So for any schedule-only diff around
@@ -77,12 +77,12 @@ relocations point into it after the link.
 ## Per-function views of one global [W]
 
 mwcc accepts `extern "C"` redeclarations of the same symbol with *different types* in different
-namespaces (`namespace view20 { extern "C" RectView<0x20> data_02178e84; }` next to the file-level
-`extern BottomWindowStatics data_02178e84;`), and each use gets the type it names. Use it when two functions need
+namespaces (`namespace view20 { extern "C" RectView<0x20> s_WindowMode_DefaultVfunc14_1; }` next to the file-level
+`extern BottomWindowStatics s_WindowMode_DefaultVfunc14_1;`), and each use gets the type it names. Use it when two functions need
 different declared sizes (bottom_window_0202258c.cpp) or one function needs a `const` global while the others need
 the plain one (`namespace constgd`, regalloc.md). More uses:
 * base/value registers swapped on a .bss global were fixed by a namespace view with a struct type
-  (`namespace pl_throw { extern "C" PL_Unk022bc0cc data_022bc0cc; }`, every access of the function
+  (`namespace pl_throw { extern "C" PL_Unk022bc0cc g_Player_Reset_0; }`, every access of the function
   through the view) [AE];
 * separate static arrays of one .bss are addressed from the section start only where they are indexed
   with constants - declare them as separate externs (a struct blocks load hoisting) and give the init
@@ -98,7 +98,7 @@ the plain one (`namespace constgd`, regalloc.md). More uses:
 ## Section-start addressing and split dsd symbols
 
 * Static tables of the original TU are addressed from the .rodata section start (`ldr =s_ShopGoodsTable;
-  ldrb [#0xdbc]`, halfwords from `s_ShopGoodsTable + 0xd00` = dsd's `data_0214ed30`): index the section-start
+  ldrb [#0xdbc]`, halfwords from `s_ShopGoodsTable + 0xd00` = dsd's `s_shop_0206a694_0`): index the section-start
   symbol (`extern const Item s_ShopGoodsTable[]; s_ShopGoodsTable[61]`), mwcc splits the offsets the same way [Q].
 * A TU-static table at .rodata+0xF4 read in a rotated loop (`ldr =section; ldrsh [#0xf4]` for the entry
   test, `ldr =section+0xf4` for the body and the bottom test) matched as an explicit `if
@@ -111,14 +111,14 @@ the plain one (`namespace constgd`, regalloc.md). More uses:
 * A string/data address that appears twice in one literal pool is two different symbols at the same
   address (e.g. end of one font = start of the next, 0x0202E4EC): unsolved, stays asm [L]. [FX]: write
   the first one as an offset from the *next* symbol (`GXS_LoadBG1Char(s_RucksackBg1Chars, 0x20,
-  (data_021923c8 - 0x20) - s_RucksackBg1Chars); Pal_LoadBg(data_021923a8, 0x20, data_021923c8 -
-  data_021923a8, 0)`): mwcc keeps two pool words and fmatch resolves `data_021923c8+-0x20` to
-  data_021923a8 (0x02035FCC / 0x020362C4, matched and built [CT]).
+  (s_CardListCells - 0x20) - s_RucksackBg1Chars); Pal_LoadBg(s_TabPalette2, 0x20, s_CardListCells -
+  s_TabPalette2, 0)`): mwcc keeps two pool words and fmatch resolves `s_CardListCells+-0x20` to
+  s_TabPalette2 (0x02035FCC / 0x020362C4, matched and built [CT]).
 * Linker-script symbols (`ARM9_CTOR_START`, ...) can be referenced from C (libraries.md).
-* Interleaved per-language tables that dsd split per element (x of season s at data_02148350 + 8 * s,
+* Interleaved per-language tables that dsd split per element (x of season s at s_BirthdaySeasonX + 8 * s,
   width 4 bytes later, each its own `data_` symbol) [EB]: declare every split symbol as its own
-  `const T sym[][4]` and index `[lang][0]`; fmatch compares relocations by name, so `data_02148350[lang][1]`
-  (reloc `data_02148350+0x8`) does not match `data_02148358`. A width read as `ldr rX, [rB, lr]` with
+  `const T sym[][4]` and index `[lang][0]`; fmatch compares relocations by name, so `s_BirthdaySeasonX[lang][1]`
+  (reloc `s_BirthdaySeasonX+0x8`) does not match `s_BirthdayState_HandleTouch_1`. A width read as `ldr rX, [rB, lr]` with
   `lsl lr, lang, #5` computed first is a byte offset, `*(const int *)((const u8 *)tbl + lang * 32)`;
   `tbl[lang][0]` gives the scaled `[rB, lang, lsl #5]` form (0x02006424).
 * **Split symbol vs member path changes alias analysis** [XR]: the sconmap frame hook 0x020E40C4 walks
@@ -132,8 +132,8 @@ the plain one (`namespace constgd`, regalloc.md). More uses:
   namespace view of the section-start symbol as a padded struct, `namespace sgv { extern "C" const
   SpecialRodata s_ShopGoodsTable; }` with `struct SpecialRodata { u8 pad[0xdbc]; DateRange r89, r8a; }`,
   read as `sgv::s_ShopGoodsTable.r89.d0` (mwcc splits `sec+0xd00` itself). The hand-split form (byte array
-  at 0xdbc plus `*(const u16 *)(data_0214ed30 + 0xbe)`): 75.9 %. The records follow the 17 entries of
-  data_0214ed64 - probably one-entry statics read with a constant index. MATCH.
+  at 0xdbc plus `*(const u16 *)(s_shop_0206a694_0 + 0xbe)`): 75.9 %. The records follow the 17 entries of
+  s_DvdSaleDates_15 - probably one-entry statics read with a constant index. MATCH.
 
 ## Data pass: layout of the defined data [DP]
 
@@ -207,7 +207,7 @@ the plain one (`namespace constgd`, regalloc.md). More uses:
 * dsd sees addresses in byte tables: relocs.txt entries inside an unaligned s8 table are false
   (fishing_020e9264.cpp); ignore them.
 * A global object with an inline constructor makes the TU's static initialiser: `MapIcons
-  data_022b6cc8;` emits `__sinit_<file>` in .init and its pointer in .ctor; with the .init/.ctor
+  g_MapIcons;` emits `__sinit_<file>` in .init and its pointer in .ctor; with the .init/.ctor
   ranges copied, dmatch compares both (fmatch skips .init functions) (unk_020c1570.cpp).
 * C library .bss (`tools/datapass/autobss_c.py`): the file's `extern T x;` becomes `T x;` after the
   functions; an anonymous `extern struct {...} x;` gets a tag first; a sizing compile finds dsd symbols
@@ -244,18 +244,18 @@ the plain one (`namespace constgd`, regalloc.md). More uses:
   vtable goes last there) and put the ones after it into a second section [T2]; `rename.py --add`
   the next object's start, then `--fold` the vt+8 symbol.
 * **dsd member symbols of a struct (no fold needed)**: the 0x54-byte input state of
-  sys/input_020bea98 is referenced as 8 member symbols (data_021c0e95 .. data_021c0eca) from ~40
+  sys/input_020bea98 is referenced as 8 member symbols (g_MenuTabState_Construct_0 .. data_021c0eca) from ~40
   files, hundreds of C uses (`volatile u16`, `char[]`, asm `dcd`). Folding would rewrite all of them
   and risks the split-symbol vs member-path codegen change above [XR]. Instead the dp_def block
   defines every dsd symbol as its own .bss object in address order (`DpBytes1 g_TouchFlags;
-  DpBytes3 data_021c0e95; u16 g_KeysHeld[1]; ...`): same bytes, same symbols; the file's own code
+  DpBytes3 g_MenuTabState_Construct_0; u16 g_KeysHeld[1]; ...`): same bytes, same symbols; the file's own code
   keeps `extern InputState g_TouchFlags;`.
 * **Objects straddling two files' ranges** (found by a struct access that runs past the range end):
   give the whole object to one file and drop the other file's line in docs/tu_split_delinks.txt (and
   delinks.txt). The item table s_ItemTable (405 x 12 bytes): unk_020ab208 owns 0x02152e00..; the
   dish-list / item-list state g_CookSession is one 0x30-byte object (`recipe` at +8 = dsd's
-  g_RecipeShown, items at +0x10 = data_021bf938): unk_02042d0c owns .bss 0x021bf928-0x021bf958;
-  player_0210e8b4's word 0x021576b8 is the end of the item template at data_021575b8+0xFE, so it
+  g_RecipeShown, items at +0x10 = g_Cooking_SetIngredientList_0): unk_02042d0c owns .bss 0x021bf928-0x021bf958;
+  player_0210e8b4's word 0x021576b8 is the end of the item template at s_Player_OnNewDay_0+0xFE, so it
   belongs to player_020fe49c's .rodata (0x021575b8-0x021576bc). The files left without data own
   none (their tu_split entry has only .text).
 * A real `DayStamp` temporary (`DayStamp(y, s, d).days`) emits weak DayStamp D1/D0 and a vtable
@@ -290,11 +290,11 @@ the plain one (`namespace constgd`, regalloc.md). More uses:
   the section start that several functions load, *each with its own offsets*. `python
   tools/datapass/statics.py [SYM...]` lists function -> offsets per .bss symbol (`--all` for every
   symbol; by default only symbols with exclusive offsets in a function that is still asm). In
-  player_020fe49c (data_022bc0cc, 0x64 bytes) every offset belonged to one function, in function
+  player_020fe49c (g_Player_Reset_0, 0x64 bytes) every offset belonged to one function, in function
   order: Reset +0x00, Player_Update +0x18, Mount +0x1A, Dismount +0x1C, UpdateWalk +0x1D, UpdateRun
   +0x1E, LiftHeldItem +0x1F..+0x2B, LiftCarriedEntity +0x2C/+0x30, ThrowHeldItem +0x34..+0x4C,
   ThrowCarriedEntity +0x50..+0x60. Same shape: unk_020e50b4's g_ToolAction (0x020E58DC +0x01..+0x0B,
-  0x020E5B38 +0x0C..+0x47, 0x020E6B60 +0x48..+0x4D) and unk_020c32bc's guard words data_022b72ec.
+  0x020E5B38 +0x0C..+0x47, 0x020E6B60 +0x48..+0x4D) and unk_020c32bc's guard words g_FarmAnimal_1.
 * **Why it matters**: a function-local static is not aliased by pointer stores (a `self->` store or
   a constant can be scheduled across its store, a load of it is CSE'd across `self->x = ...`) and is
   not clobbered by the division helpers (`frames` kept in r4 across `_s32_div_f`); it *is* reloaded
@@ -306,10 +306,10 @@ the plain one (`namespace constgd`, regalloc.md). More uses:
   .bss), after the objects defined before the first function and before the objects defined after
   the functions. Asm functions still reference the dsd symbol, so: define the part in front of the
   first converted static under the dsd name *before the first function* (`struct PlayerBssHead { u8
-  b[0x1A]; }; namespace dp_bss { extern "C" { PlayerBssHead data_022bc0cc; } }` - a struct, not a
+  b[0x1A]; }; namespace dp_bss { extern "C" { PlayerBssHead g_Player_Reset_0; } }` - a struct, not a
   u8 array), the statics in their functions, and the rest after the last static as one object in
   the dp_def block (`PlayerBssTail data_022bc100;`, start symbol added with `rename.py --add
-  "data_022bc100 kind:bss addr:0x022bc100"`). The code keeps its `extern PlayerBss data_022bc0cc;`
+  "data_022bc100 kind:bss addr:0x022bc100"`). The code keeps its `extern PlayerBss g_Player_Reset_0;`
   view for the asm-era accesses. Converting a matched C function's fields to statics left it
   matching (UpdateWalk/UpdateRun/LiftCarriedEntity), so convert every function in front of the
   first asm user.
@@ -327,7 +327,7 @@ pragma mwcc puts value and guard together in .bss (shared base register, wrong b
 value goes to .data and the block matches. These statics are emitted at the function's position in the
 TU's data: objects that must precede them are defined before the first function (a
 `namespace dp_head { extern "C" { … } }` block), the rest after the functions. 0x020C7330 and
-0x020C7544 matched the same way [N2] (their statics and guards replaced the `data_022b72ec[8]` stand-in
+0x020C7544 matched the same way [N2] (their statics and guards replaced the `g_FarmAnimal_1[8]` stand-in
 of dp_head); their last diffs were a pass-1 pressure tie (scheduling.md [N2]) and a declaration order
 (`s32 hh_ = hh;` between `bottom` and `top`, found with sim.py --move). FA_STATIC_INIT / FarmAnimalStatics in include/game/FarmAnimal.h are now unused.
 
@@ -355,7 +355,7 @@ of dp_head); their last diffs were a pass-1 pressure tie (scheduling.md [N2]) an
 
 ## Round 14 notes [TL]
 
-* The [FX] two-symbols-at-one-address form (`(data_02192d2c - 0x460) - data_0219246c`, end of font A =
+* The [FX] two-symbols-at-one-address form (`(s_TabPalette - 0x460) - s_TabTiles`, end of font A =
   start of font B at 0x021928CC) solved TextWindow_Setup 0x0202E4EC (listed as "cannot be written"),
   TextWindow_InitFrame 0x0202E6F4, SubScreen_InitDisplay 0x020255CC, MainScreen_InitDisplay 0x02025750
   (helper H1) and the font loads of BuildPlacement_Construct 0x02009F88 (draft, helper H2).
@@ -377,7 +377,7 @@ of dp_head); their last diffs were a pass-1 pressure tie (scheduling.md [N2]) an
   0x10 bytes before w (`ffff0000 0 2 4`, a block that starts several TUs' .data) are defined *before the
   first function* so the shared .data section starts with them; the function's statics follow, the
   dp_def objects after the functions come next (TU-local weak TouchRect vtable copy, the BuildPlacement
-  vtable). MapAreaView_Update 0x02004D18 has the same guard (`data_02174900 + 0x14`, guard data_021bf908).
+  vtable). MapAreaView_Update 0x02004D18 has the same guard (`data_02174900 + 0x14`, guard g_MavClamp_0).
 * **Section creation order**: a string literal used in a function gets its section when the function is
   compiled, the shared .data section when the first initialised variable is defined. Entity_GetName
   0x020BA7C8 (fallback literal = SJIS fullwidth `"\x81H" x 6` at 0x0218A83C, after the .data block):
@@ -395,9 +395,9 @@ of dp_head); their last diffs were a pass-1 pressure tie (scheduling.md [N2]) an
   the statics, then `data_02174918[]`); the TU's .bss holds only the guard, so its delinks range starts at
   0x021bf908 (g_SceneManager/904/905 belong to earlier objects - crt0 / scene manager use them).
 * **A pooled `end - start` size whose start register is reused** [UX] (Rucksack ctor, helper UXA): spell the
-  start as an offset of a *different* symbol, `Pal_LoadBg(s_RucksackBg1Chars + 0x300, 0x20, data_021923c8 -
+  start as an offset of a *different* symbol, `Pal_LoadBg(s_RucksackBg1Chars + 0x300, 0x20, s_CardListCells -
   (s_RucksackBg1Chars + 0x300), 0)`; `c8 - (c8 - 0x20)` folds to 0x20. Twice-pooled addresses as neighbour
-  offsets: `data_021923c8 - 0x20`, `data_0219246c + 0x460` (StorageMenu_Construct).
+  offsets: `s_CardListCells - 0x20`, `s_TabTiles + 0x460` (StorageMenu_Construct).
 * **Aggregate copies from .rodata inside a loop come from a non-const extern** [UX] (ContestEntry_BuildList
   0x02060ABC MATCH, helper UXB): with `const` the front end hoists the five `{const char *v[5]}` copies out
   of the loop (frame 0x10C instead of 0xA8). An s8 count the ROM reads/increments as a byte:
@@ -416,7 +416,7 @@ of dp_head); their last diffs were a pass-1 pressure tie (scheduling.md [N2]) an
   first function (gx.c `sIsDispOn`). gx.c's .data (GXi_DmaId, sIsDispOn) had been given to gx_load2d.c
   by the TU split; moved back.
 * **A guarded static's guard addressed as its section start** [EX] (MapAreaView_Update 0x02004D18, helper
-  EXB): the ROM addresses the guard as `data_021bf908 + 0`; with other .bss objects defined in the TU it
+  EXB): the ROM addresses the guard as `g_MavClamp_0 + 0`; with other .bss objects defined in the TU it
   becomes `.bss + 8`. The objects in front (g_SceneManager/904/905) belong to earlier TUs: the TU's .bss
   range now starts at the guard and the 8 bytes before it are left to dsd (no TU owns them; the build
   is fine with such a gap).

@@ -87,9 +87,9 @@ The steps in the order they were found; the last one, [NS2], is the version in t
 * Still TODO 0xEF: like 0xF0 (H2ByteBuf) with a rotated `id = Animal_FindNext(a2, -1, a1, id)` loop (the
   -1 derived from the zero register, `u8` count, `if (count) buf.data[pos++] = 10;`,
   FarmAnimal_ListRemove(P(0x35c8), id), `if (a1 == 3 || a1 == 5) GameVar_Add(0xbe, 1)`), then the animal name
-  `data_0218c434[(lang - 1) * 3 + k]` with k from `a1 != 5 ? (a1 != 3 ? 0 : 1) : 2` (the k = 0 index comes
-  out as `(1 - lang) * -3`) and the format `lang == 4 ? data_0218c624 : (count > 1 ? data_0218c420 :
-  data_0218c40c)[lang - 1]`, written out in both count branches.
+  `s_AnimalDeathCauses[(lang - 1) * 3 + k]` with k from `a1 != 5 ? (a1 != 3 ? 0 : 1) : 2` (the k = 0 index comes
+  out as `(1 - lang) * -3`) and the format `lang == 4 ? s_Txt_AnimalDeathPlural_IT : (count > 1 ? s_AnimalDeathTextsPlural :
+  s_AnimalDeathTexts)[lang - 1]`, written out in both count branches.
 * Open: `this` lands in r6/r7 instead of r4 (single cases such as 0x4E or 0x33 move it; the
   member-function form `EventScript::CallNative` does not help), which shifts every case's callee-saved
   registers; the stack layout above the inline-local groups (compare with `--stacklist`; Batch BA's

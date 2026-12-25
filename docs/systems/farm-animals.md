@@ -9,8 +9,8 @@ coops that house them. Function names are those of the source (config/eur/arm9/s
 * Entity ids 0x37..0x52 (28 animals), record `GameData::animals[id - 0x37]` (`AnimalRec`, 0x18
   bytes at GameData+0x5EAC, include/game/GameData.h).
 * `AnimalRec::kind`: 0 empty, 1 **Cow**, 2 **Sheep**, 3 **Chicken**, 4 **Duck** (English kind
-  names: string table data_0217c35c; animal list menu, src/unk/unk_02037620.cpp).
-* Condition (`unk0_8`, 0..5): strings data_0217c3bc = 0 Healthy, 1 Unhappy, 2 Sick,
+  names: string table s_AnimalListKindNames_EN; animal list menu, src/unk/unk_02037620.cpp).
+* Condition (`unk0_8`, 0..5): strings s_AnimalListHealthTexts_EN = 0 Healthy, 1 Unhappy, 2 Sick,
   3 Passed (Illness), 4 Passed (Old Age); 5 = gone (set by `Animal_LeaveMap`, skipped by the list).
 
 ## AnimalRec fields (as far as proven)
@@ -22,8 +22,8 @@ coops that house them. Function names are those of the source (config/eur/arm9/s
 | `unk0_11` (0..1000) | days lived | +1 per new day; old-age death chance > 600/660/720 days (cow) |
 | `unk0_21` (0..1000) | affection | script opcode 0x8A; list menu bar /1000; egg size 400/800 |
 | `unk0_31` | fed today | grazing (6000 ticks outside) / barn trough; list menu icon |
-| `unk4_3` (0..6) | days unhappy | roll table data_02154cd0[days] for falling sick |
-| `unk4_6` (0..4) | days sick | roll table data_02154cd8[days] for dying |
+| `unk4_3` (0..6) | days unhappy | roll table s_Cow_FallsIllChance[days] for falling sick |
+| `unk4_6` (0..4) | days sick | roll table s_Cow_DiesIllChance[days] for dying |
 | `unk4_9` | product variant | copied into the variant of milk/wool/egg items |
 | `unk6_1` | petted today | +1 affection and heart icon; missing it costs 2 affection |
 | `unkE` | outdoor time today | ticks on map 1 (farm); 4500 rain, 6000 grazing, 7500 sun |
@@ -50,9 +50,9 @@ else 2. `Animal_SheepGetStage` (0x0209E968): >= 14 adult/pregnant, else 2.
 
 ## Accessor classes (src/animal_0209e580.cpp, include/game/AnimalRef.h)
 
-`AnimalRef_Init(&obj, id)` (0x0209E764) builds `{vptr data_02189094, {class vptr, id}}` on the
-stack; the inner vtable depends on the kind (cow data_021894f4, sheep data_021893e0, chicken
-data_021891b8, duck data_021890a4, empty data_02189830). Slots (offsets as in AnimalRef.h):
+`AnimalRef_Init(&obj, id)` (0x0209E764) builds `{vptr vtbl_AnimalRef, {class vptr, id}}` on the
+stack; the inner vtable depends on the kind (cow vtbl_AnimalCow, sheep vtbl_AnimalSheep, chicken
+vtbl_AnimalChicken, duck vtbl_AnimalDuck, empty vtbl_AnimalNone). Slots (offsets as in AnimalRef.h):
 
 * 0x0C stage, 0x10/0x70 condition, 0x14/0x18 pregnant, 0x1C/0x20 birthday, 0x24/0x28 affection,
   0x44/0x74 fed, 0x54 product item, 0x58/0x6C product variant, 0x80/0x84 outdoor time,
@@ -66,11 +66,11 @@ data_021891b8, duck data_021890a4, empty data_02189830). Slots (offsets as in An
 * `Animal_Count` / `Animal_FindNext` (existing names) filter by kind, stage and condition.
 
 Class tree of the accessors (one 0x10C-byte vtable each, ROM data): `AnimalData` (abstract,
-data_02189944) -> `AnimalNone` (kind 0, data_02189830: getters return -1 / 0, setters are empty,
+vtbl_AnimalData) -> `AnimalNone` (kind 0, vtbl_AnimalNone: getters return -1 / 0, setters are empty,
 `AnimalNone_IsEmpty` = 1) and `AnimalCommon` (data_0218971c: the record accessors and the default
 stubs `AnimalCommon_*` for features a kind lacks) -> `AnimalLivestock` (data_02189608) -> `AnimalCow`
-(data_021894f4) / `AnimalSheep` (data_021893e0); `AnimalCommon` -> `AnimalPoultry` (data_021892cc) ->
-`AnimalChicken` (data_021891b8) / `AnimalDuck` (data_021890a4). Slot 2 (0x08) is IsEmpty
+(vtbl_AnimalCow) / `AnimalSheep` (vtbl_AnimalSheep); `AnimalCommon` -> `AnimalPoultry` (data_021892cc) ->
+`AnimalChicken` (vtbl_AnimalChicken) / `AnimalDuck` (vtbl_AnimalDuck). Slot 2 (0x08) is IsEmpty
 (`Animal_IsEmpty` returns 0 for the four real kinds). Some return-0 stubs were emitted in other TUs
 (`AnimalCommon_SheepIsUnshorn` in contest_entry_0205c660.cpp, `AnimalCommon_IsPregnant` /
 `_SheepIsFullyShorn` in console_state_020832dc.cpp, `AnimalNone_SetAffection` in console_game_02085714.cpp).
@@ -126,9 +126,14 @@ rolls storm damage.
   `Building_Place`, `Building_Finish`, `Building_Destroy`, `Building_ClearSite`,
   `Building_FindAt`, `Building_DailyDamage`, `Building_RestoreMapLinks`.
 * House: `Building_GetHouseLevel` (0x020A6044, GameData+0x7808, picks map 0x4A..0x4C for 0x30),
-  owned bits `Building_GetOwnedBit` (0x020A5FC0, 76 refs) / `Building_SetOwnedBit` (shop
-  purchases; gate storage boxes and house patches - exact meaning per bit unknown).
-* Stock counters `GameData::stock[0..4]` (0..999; 3 fodder, 4 chicken feed):
+  furniture and machines `House_HasFurniture` (0x020A5FC0, 76 refs) / `House_SetFurniture`: 0 tool box, 1 beauty
+  box, 2 coffee table, 3 television, 4 DVD player, 5 clock, 6 socks, 7 shelves, 8 refrigerator, 9 kitchen, 10 pot,
+  11 mixer, 12 frying pan, 13 steamer, 14 oven, 15 big bed, 17 mayonnaise, 18 cheese, 19 yogurt, 20 yarn, 21 seed,
+  22 canned food maker (0, 1, 3, 7, 8 and 9 follow from the code, the others from what the scripts deliver).
+* Basement: `Basement_CountRooms` (buildings 12..14), `Basement_GetSeasonStone` (0x020A60F0: item 0x182 + season
+  that lies in the room, -1 none; without one it is always winter there, `Field_*` in src/field_020b0514.cpp).
+* Stock counters `GameData::stock[0..7]` (0..999): 0 lumber, 1 stone, 2 golden lumber, 3 fodder, 4 bird feed,
+  5..7 large, middle, small fish; `Building_ToStockKind` (0x020A6264) gives the kind a building keeps:
   `Building_GetStock` (0x020A6188), `Building_SetStock`, `Building_AddStock` (0x020A61A4),
   `Building_SubStock`.
 

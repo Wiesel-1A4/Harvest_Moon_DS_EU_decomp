@@ -51,7 +51,7 @@ A best-fit heap over the main arena (`Mem_GameHeap`): `Heap_Init` / `Heap_Alloc`
   /message/itemmsg?.bin, created by the title scene once the language is known (`ItemMsgArchive_Construct`).
 * u16 buffers (game/U16Buf.h): `ScreenBuf` (abstract vtable vtbl_LocalU16Buffer), copied with
   `ScreenBuf_Blit(dst, src, x, y)` (0x0200E698) through two `BufRect`s (`BufRect_Copy`, destination
-  vtable data_02174c48, source data_02175d14, `BufRect_Blit` 0x0200E940); `ScreenBuf_CopyFrom` /
+  vtable vtbl_BufRectDst, source vtbl_BufRectSrc, `BufRect_Blit` 0x0200E940); `ScreenBuf_CopyFrom` /
   `ScreenBuf_CopyRectFrom` fill from a u16 array. `SubScreen_InitDisplay` (0x020255CC) /
   `MainScreen_InitDisplay` (0x02025750) set up an engine's BG layout, VRAM, palettes and BG3 characters;
   `BgChar_LoadSolid` (0x0202598C) loads single-colour characters.

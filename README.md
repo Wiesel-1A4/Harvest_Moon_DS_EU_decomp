@@ -24,9 +24,12 @@ copy of the game to build it.**
   ([docs/STATUS.md](docs/STATUS.md)).
 * These numbers cover the game's main program (ARM9). The small program for the second processor (ARM7) is not
   decompiled; the build takes it from your ROM.
-* About 19 % of the initialized data (tables, strings, vtables) is defined in the source. The rest is linked from your
-  ROM.
-* Every function has a name. About 7,800 data symbols still have placeholder names (`data_XXXXXXXX`).
+* All tables, texts and class tables of the main program are defined in the source, most of them with real types and
+  names: villager schedules, gift reactions, shop goods, mine floors, map doors and so on. The pictures inside the
+  program (160 KB of character graphics, window frames and palettes) are not part of the source; the build takes them
+  from your ROM.
+* Every function has a name. About 890 of 8,150 data symbols still have placeholder names (`data_XXXXXXXX`),
+  and about 270 are only named after the function that uses them.
 * Code and data can grow or shrink: everything is linked from relocatable objects, so references follow
   when the layout moves.
 
@@ -105,7 +108,7 @@ notice changes there.
   with CodeWarrior for DS 2.0 (`mwccarm 2.0/sp1p5`, `-O4,p`, `-str reuse`).
 * Libraries: NitroSDK (2.0/base), NitroSystem FND/SND (1.2/sp3), MSL C and the CodeWarrior runtime. See
   [docs/sdk_report.md](docs/sdk_report.md).
-* The original file boundaries (443 files) were recovered from data references, string literals and marker
+* The original file boundaries (about 490 files) were recovered from data references, string literals and marker
   words: [docs/tu_split.md](docs/tu_split.md).
 * The secure-area checksum in the ROM header needs the ARM7 BIOS key. `tools/fix_header.py` copies it from
   your ROM.

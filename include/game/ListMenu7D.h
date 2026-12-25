@@ -32,7 +32,7 @@ LM7D_ASSERT_OFFSET(rowEntry, 0x384C);
 
 /* Entry of the list (s_Utensils, 6 entries of 0x1C bytes). */
 struct UtensilEntry {
-    int flag;              /* 0x00: Building_GetOwnedBit index of the utensil that enables the entry; 0x18 = always */
+    int flag;              /* 0x00: House_HasFurniture index of the utensil that enables the entry; 0x18 = always */
     int icon;              /* 0x04: utensil item id, shown as an icon (ListMenuBase_AddGraphicIcon) */
     const char *text[5];   /* 0x08: by language - 1 */
 };

@@ -53,7 +53,7 @@ Small objects wrapping one ItemArray, built on the stack: **`RucksackView_Constr
 (56 references; size **`RucksackView_Size`** 0x020B8CD0), **`FridgeView_Construct`** 0x020B8D38
 (storage0), **`ToolBoxView_Construct`** 0x020B8D68 (storage1; new game puts the starting tools
 here), **`ShelfView_Construct`** 0x020B8D98 (storage2), **`BeautyBoxView_Construct`** 0x020B8DCC
-(storage3). The mapping follows the furniture flags (`Building_GetOwnedBit` (0x020A5FC0): 8 fridge, 0 tool box, 7 shelf,
+(storage3). The mapping follows the furniture flags (`House_HasFurniture` (0x020A5FC0): 8 fridge, 0 tool box, 7 shelf,
 1 beauty box; GameData::sub7808.bits) and the Item_Fits* checks in **`Inventory_AddCounterItem`**.
 Operations: **`ItemView54_HasRoom`** / **`_Add`** / **`_Find`** (0x020202D8 / 0x02020374 /
 0x02020460) and the same for 162 slots (0x02020504 / 0x020205A0 / 0x0202068C); C++ methods

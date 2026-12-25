@@ -36,10 +36,10 @@ extern char g_SpriteMgr[];
 extern char g_ObjCharSlotsMain[];
 int GameVar_Get(int id);
 BOOL Child_Exists(void);
-BOOL Building_GetOwnedBit(int id);
+BOOL House_HasFurniture(int id);
 int Building_GetHouseLevel(void);
-int Building_Count12To14(void);
-int Building_GetUnk2(int index);
+int Basement_CountRooms(void);
+int Basement_GetSeasonStone(int index);
 void Barn_DrawInterior(Map *map);
 void Field_ApplyToMap(Map *map);
 BOOL Field_IsFieldMap(int map);
@@ -361,7 +361,7 @@ void Map_LoadGround(Map *self) {
     case 0x31:
     case 0x32:
     case 0x33: {
-        int v = Building_GetUnk2(self->id - 0x30);
+        int v = Basement_GetSeasonStone(self->id - 0x30);
         if (v == -1 || v == 0x185) {
             v = 0x182;
         }
@@ -441,7 +441,7 @@ int Map_GetFileIndex(int id, int season) {
             break;
         }
     } else if (id >= 0x31 && id <= 0x33) {
-        if (id - 0x30 < Building_Count12To14()) {
+        if (id - 0x30 < Basement_CountRooms()) {
             id = 0x4d;
         } else {
             id = 0x4e;
@@ -480,7 +480,7 @@ void Map_Reload(Map *self) {
 }
 
 static inline void MapPlaceIfOwned(Map *self, int id) {
-    if (Building_GetOwnedBit(id)) {
+    if (House_HasFurniture(id)) {
         Map_PlaceFixture(self, id);
     }
 }
@@ -540,7 +540,7 @@ void Map_SetupObjects(Map *self, int season) {
         }
     } else if (id == 0x36) {
         for (int i = 0x11; i < 0x17; i++) {
-            if (Building_GetOwnedBit(i)) {
+            if (House_HasFurniture(i)) {
                 Map_PlaceFixture(self, i);
             }
         }
@@ -1024,7 +1024,7 @@ void Map_PlaceFixture(Map *self, int index) {
         Map_PutPatch(self, 0x1b, 0x12, 0x1103);
         Map_PutPatch(self, 0x1b, 0x11, 0x2104);
         Map_SetAttrRect(self, 0x1b, 0x12, 3, 4, 0x42, 0xff);
-        if (Building_GetOwnedBit(0)) {
+        if (House_HasFurniture(0)) {
             Map_PutPatch(self, 0x1a, 0x12, 3);
             Map_SetAttrRect(self, 0x1a, 0x12, 1, 4, 2, 2);
         }
@@ -1068,7 +1068,7 @@ void Map_PlaceFixture(Map *self, int index) {
         Map_PutPatch(self, 0x1c, 7, 0xd);
         Map_PutPatch(self, 0x19, 2, 0x110a);
         Map_SetAttrRect(self, 0x19, 7, 4, 1, 0x42, 0xff);
-        if (Building_GetOwnedBit(5)) {
+        if (House_HasFurniture(5)) {
             Map_PutPatch(self, 0x19, 7, 0xe);
         }
         break;
@@ -1078,7 +1078,7 @@ void Map_PlaceFixture(Map *self, int index) {
         Map_PutPatch(self, 0x20, 7, 0x12);
         Map_PutPatch(self, 0x1d, 3, 0x110c);
         Map_SetAttrRect(self, 0x1d, 7, 4, 1, 0x42, 0xff);
-        if (Building_GetOwnedBit(7)) {
+        if (House_HasFurniture(7)) {
             Map_PutPatch(self, 0x1c, 7, 0xf);
         }
         break;
@@ -1093,7 +1093,7 @@ void Map_PlaceFixture(Map *self, int index) {
         Map_SetAttrRect(self, 0x21, 7, 2, 6, 0x42, 0xff);
         Map_SetAttrRect(self, 0x23, 7, 4, 2, 0x42, 0xff);
         Map_SetAttrRect(self, 0x27, 7, 2, 8, 0x42, 0xff);
-        if (Building_GetOwnedBit(8)) {
+        if (House_HasFurniture(8)) {
             Map_PutPatch(self, 0x20, 7, 0x13);
         }
         if (level == 2) {
@@ -1199,7 +1199,7 @@ void Map_ApplyPatchSet(Map *self, u16 index) {
         break;
     }
     case 14: {
-        int v = Building_GetUnk2(self->id - 0x30);
+        int v = Basement_GetSeasonStone(self->id - 0x30);
         if (v != -1) {
             Map_PutPatch(self, 0x17, 8, v + 0xe7e);
         } else {

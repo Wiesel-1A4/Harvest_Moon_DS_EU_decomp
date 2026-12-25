@@ -26,7 +26,7 @@ evaluation order).
   by reference (`ScreenArg(const u16 &v)`) [O].
 * **Outgoing stack argument stored before a table load** (`str y, [sp]; sub r2, lang, #1; ldr r3, [fmt,
   r2, lsl #2]; str r3, [sp, #4]` where mwcc hoists the `sub; ldr` above the `str y`): the table must be
-  declared *non-const* (`extern const char *data_0217ce88[5];`, not `const char *const`) - a load of a
+  declared *non-const* (`extern const char *s_FarmAssetsMenu_LayoutRecipes_DE[5];`, not `const char *const`) - a load of a
   writable global may alias the argument store and stays behind it. 0x0203B164 (the language-indexed
   format of the farm-assets page; with `const` 91.3 %, every local/type form unchanged) [FX].
 * `ldreq r0, =g; moveq r1, #0; beq join` / `...; ldr r0, =g; add r1, ...` / `join: str r1, [r0, #k]`
@@ -187,7 +187,7 @@ validated model, the patched compilers and the analysis scripts):
   global aliases every pointer store (extern or defined globals, file-scope `static`, block-scope
   `extern`, namespace views, `restrict`/`this`, other types all alias), two different globals do not
   alias each other, and a **function-local `static`** aliases nothing (mwcc even hoists the
-  `self` store above it). So `data_022bc0cc + 0x1A / + 0x1C` are function-local statics (`static u8
+  `self` store above it). So `g_Player_Reset_0 + 0x1A / + 0x1C` are function-local statics (`static u8
   count; count = 0; ... count++;`); with a `static PlayerBss` stand-in both functions MATCH, but the
   file must own that .bss first (data pass). Symptom to look for: a constant or `self` store
   scheduled across a .bss store in the ROM but not in the draft.
@@ -327,12 +327,12 @@ validated model, the patched compilers and the analysis scripts):
   read hoisted between ldm/stm copies is also a block split in the wrong place (TalkState_Construct
   0x0200C1A0 MATCH, helper MID2-B: +6 / +4 pcodes from views of the button and CellSprite calls).
 * **A constructor argument read after the other member stores** of a stack temporary: the constructor
-  takes it by `const T &` and reads it in its init list (TouchRect height `*(u16 *)(data_02179284 +
+  takes it by `const T &` and reads it in its init list (TouchRect height `*(u16 *)(s_WindowMode3_Update_0 +
   0x6C)`, WindowMode4_Update 0x02024D9C / WindowMode3_Update 0x02024980 MATCH; a local `TouchRectH` copy of
   the class with its own Contains*, since casting `this` to TouchRect folds `&x` wrongly).
 * Same symptom, still open: a literal-pool address load and a stack-argument store swapped by pass 2
   while cc_nopost has the ROM order (Map_SetupObjects 0x020ED640: ROM `mov r5, #0x78` before `ldr r2,
-  =data_0215651c`; MineGrid_Setup: ROM `ldr r0, =g_MineGrid` before `str r1, [sp, #8]`). The model
+  =s_TreePatches_Map2`; MineGrid_Setup: ROM `ldr r0, =g_MineGrid` before `str r1, [sp, #8]`). The model
   (sched/model.py) explains the first only if the ROM's literal load has no alias edge to the stack
   store; declared types of the symbol (u8/char/s16/u32/const/2-D) and argument temporaries change nothing.
 * **Arguments loaded before a call in the argument list** [FP] (helper PET, 0x020FAC64): the ROM's
@@ -571,8 +571,8 @@ validated model, the patched compilers and the analysis scripts):
   constants in r2/r1, both strb right after the strh) but interleaves the 7 literal loads the ROM issues
   together; `live=K` for K=2..12 never gives the whole block; not a split (tscan flat); volatile
   serialisation of the stores: worse. Next: which extra live value at the block start causes it.
-* Map_SetupObjects 0x020ED640 [EX]: in the 2-line diff only the `data_0215651c` literal load moves above
-  `mov r5, #0x78` (the stack argument's value); the `data_021566f4` literal right after it stays put, so
+* Map_SetupObjects 0x020ED640 [EX]: in the 2-line diff only the `s_TreePatches_Map2` literal load moves above
+  `mov r5, #0x78` (the stack argument's value); the `s_TreeCells_Map2` literal right after it stays put, so
   whatever makes pass 2 treat the first literal as critical is specific to that symbol / argument.
 * **Pass 2 skipped in the ROM, not an alias question** [EX] (helper EXB; Map_SetupObjects 0x020ED640,
   MineGrid_Setup): the ROM's order of the literal load / stack-argument block is exactly the cc_nopost
@@ -726,8 +726,8 @@ validated model, the patched compilers and the analysis scripts):
   the header's declaration around the include (`#define Icon_Load256 Icon_Load256_IntDecl`). A plain
   `const int *` address-taken read, `volatile`, or `u32` / int reads do not move the load.
 * **Declared size of a global changes pass-1 aliasing** [HX] (helper HXA, TextPrinter_DrawChar8 0x0202F56C
-  MATCH, 31 lines -> 0): `data_0217ac2c[0]` loaded early, `[1]` after the stack stores in the ROM;
-  `extern const u32 data_0217ac2c[1];` makes the `[1]` read an access past the declared object (worst-case
+  MATCH, 31 lines -> 0): `s_TextPrinter_DrawChar8_2[0]` loaded early, `[1]` after the stack stores in the ROM;
+  `extern const u32 s_TextPrinter_DrawChar8_2[1];` makes the `[1]` read an access past the declared object (worst-case
   alias set), so it stays behind the stack-object stores; with `[]` it is hoisted. Check the declared size
   whenever one global load is scheduled too early against stack / argument stores.
 * **Stack-object member stores interleaved with loads = a constructor taking `const T &`** [HX] (helper HXA,
@@ -756,7 +756,7 @@ validated model, the patched compilers and the analysis scripts):
   a plain const read is CSE'd across the calls, a second non-const namespace view is a different object and
   adds a second literal-pool word for the same symbol; `*(u32 *)&view` (const cast away, same object) reloads
   with the shared pool word. Same class (helper KXB, DramaChannel_Construct 0x0204FDD4 MATCH): `extern const
-  char *const data_02181b44[];` lets the text-table load leave the stack store `mov r2, #0; str r2, [sp]`
+  char *const s_DramaTitleTexts[];` lets the text-table load leave the stack store `mov r2, #0; str r2, [sp]`
   alone (with `const char *[]` the round-18 draft needed two volatile reads to imitate it). The opposite of
   [FX] (0x0203B164 needs the table non-const to keep the load *behind* the store).
 * **`cmp; lsl; movne` in an if-converted block = the computation sits in the test block after the compare**
@@ -831,13 +831,13 @@ validated model, the patched compilers and the analysis scripts):
   outgoing stores keep their order among themselves (set x set); it is independent of const scalars and non-escaped
   locals.
 * **TextPrinter `str r0, [sp]` slot = the chr global is const** [MX] (SellMenu_Construct 0x0206FC2C and
-  StorageMenu_Construct 0x0201AFEC MATCH, open since round 15): ROM `ldr r5, [r1]` (chr = data_021795a8) immediately
+  StorageMenu_Construct 0x0201AFEC MATCH, open since round 15): ROM `ldr r5, [r1]` (chr = s_CookConfirm_Redraw_0) immediately
   followed by the style argument `str r0, [sp]`; ours put `add r1, r4, #0x24c` between them because the writable-global
   load gave the outgoing store a 2-cycle edge, so it was not ready in the next cycle. `extern "C" const u32
-  data_021795a8;` removes the edge; the store then wins the cycle by height (its edge to the later `ldr r3, [sp,
+  s_CookConfirm_Redraw_0;` removes the edge; the store then wins the cycle by height (its edge to the later `ldr r3, [sp,
   #glyph+8]` - glyphs is an escaped local - was always there; the [LX] "missing edge" analysis had modelled globals as
   never aliasing stack stores, `model.py` default `glob_alias=False`). StorageMenu needed the const read kept in a
-  named node: `u32 chr = data_021795a8; chr = (u32)(int)chr;` (a plain const read is substituted into each use and
+  named node: `u32 chr = s_CookConfirm_Redraw_0; chr = (u32)(int)chr;` (a plain const read is substituted into each use and
   rotates r5/r6/r7); the same const also fixed its glyphs1 `add r6, sp, #0xb8` position. Rule: **a global load issued
   right before (or together with) an outgoing stack-argument store in the ROM = the global is const** (as [KX]
   BirthdayState); a global load kept *behind* the store = writable ([FX] 0x0203B164). model.py knows

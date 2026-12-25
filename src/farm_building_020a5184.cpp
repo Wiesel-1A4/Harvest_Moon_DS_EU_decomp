@@ -46,7 +46,7 @@ extern GameData *g_GameData;
 void _ZN6BitRefC1EP8BitArrayj(BitRef *ref, IBitArray *array, u32 index);
 void Building_Destroy(int id);
 void Building_ClearSite(int id);
-void Building_SetOwnedBit(int index, bool value);
+void House_SetFurniture(int index, bool value);
 u32 Building_GetHouseLevel(void);
 void Building_SetStock(int idx, int v);
 void Field_ResetMapTiles(int obj);
@@ -172,7 +172,7 @@ void Building_Destroy(int id) {
         break;
     case 8:
         for (int i = 0x11; i < 0x17; i++) {
-            Building_SetOwnedBit(i, 0);
+            House_SetFurniture(i, 0);
         }
         Warp_MoveTo(1, 5, 0, 0);
         break;
@@ -400,7 +400,7 @@ void Building_RestoreMapLinks(void) {
 }
 
 // 0x020a5f3c
-void Building_SetOwnedBit(int index, bool value) {
+void House_SetFurniture(int index, bool value) {
     BitRef ref;
     _ZN6BitRefC1EP8BitArrayj(&ref, &g_GameData->sub7808.bits, index);
     ref = value;
@@ -408,7 +408,7 @@ void Building_SetOwnedBit(int index, bool value) {
 }
 
 // 0x020a5fc0
-bool Building_GetOwnedBit(int index) {
+bool House_HasFurniture(int index) {
     BitRef ref;
     _ZN6BitRefC1EP8BitArrayj(&ref, &g_GameData->sub7808.bits, index);
     bool value = ref;
@@ -434,7 +434,7 @@ void Building_ApplyHouseLevel(void) {
 }
 
 // 0x020a60a0
-int Building_Count12To14(void) {
+int Basement_CountRooms(void) {
     int n = 0;
     if (g_GameData->unk61EC[9].flag) {
         n++;
@@ -449,7 +449,7 @@ int Building_Count12To14(void) {
 }
 
 // 0x020a60f0
-s16 Building_GetUnk2(int idx) {
+s16 Basement_GetSeasonStone(int idx) {
     BuildingRef ref(idx + 11);
     Unk61ECRec *rec = ref.Rec();
     if (rec->flag) {
@@ -459,7 +459,7 @@ s16 Building_GetUnk2(int idx) {
 }
 
 // 0x020a612c
-void Building_SetUnk2(int idx, u16 v) {
+void Basement_SetSeasonStone(int idx, u16 v) {
     BuildingRef ref(idx + 11);
     ref.Rec()->unk2 = v;
 }

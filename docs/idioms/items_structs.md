@@ -61,7 +61,7 @@ disappears).
 ## Aggregate initializers and templates in the TU's .rodata
 
 * Aggregate initializers `{id, variant, 1}` load the constant half from a template in the TU's .rodata
-  (data_021555a4 + 0/+2/+4): write `((u16 *)&item)[1] = data_021555a4[k];` with a non-const extern (a
+  (s_ItemFromFound_0 + 0/+2/+4): write `((u16 *)&item)[1] = s_ItemFromFound_0[k];` with a non-const extern (a
   const one is hoisted out of the loop) [X].
 * **Aggregate initializers with a constant field** (`Item item = {id, variant, 1};`, also a compound
   literal `&(Item){...}`, which mwcc accepts in C++) copy the constant half from a template in the TU's
@@ -69,7 +69,7 @@ disappears).
   computed into a register *before* the stores (`add r2, sp, #N` ... `mov r0, r2`) [BA]. Without owning
   the .rodata: a temporary of a struct that copy-constructs its base from the template field of a view of
   the section-start symbol, `struct CopyItem : Item { CopyItem(const Item &t, int id, int v) : Item(t) {
-  this->id = id; variant = v; } };` passed as `&(const Item &)CopyItem(data_0216f670.tmpl7D, id, v)` -
+  this->id = id; variant = v; } };` passed as `&(const Item &)CopyItem(s_ScriptRunner_CallNative_0.tmpl7D, id, v)` -
   identical code and slot group; field stores of the template half, a member-wise `*this = t`,
   reference/pointer helpers and by-value argument classes all gave the address after the stores or the
   stores through the register. `Item item = CopyItem(...)` gives the ROM's temporary + halfword copy into
@@ -81,8 +81,8 @@ disappears).
 * **Items built in stack slots below a copy** [FX] (0x020B97C4): `{src.id, src.variant, n}` items at the
   lowest slots (below a named item and its source) are locals of small static inline helpers that
   build and pass them (`SetSlot1(item, rest)` with `Item t; t.id = ...; Player_SetHeldItem(&t);`); the
-  aggregate with the constant 99 (only the high half from the .rodata template, `ldrh [=data_021545c8,
-  #6]`, then `strh id; strb variant`) as `((u16 *)&t)[1] = ((const u16 *)&data_021545c8)[3];` before the
+  aggregate with the constant 99 (only the high half from the .rodata template, `ldrh [=s_SetSlot1Full_0,
+  #6]`, then `strh id; strb variant`) as `((u16 *)&t)[1] = ((const u16 *)&s_SetSlot1Full_0)[3];` before the
   field stores. The one copied by halfwords into a named item is `Item t = MakeItem(item, n);` with
   `Item &r = add; return r;` in the inline.
 * **Chain of halfword copies through two temporaries** (`strh [sp]` from one of two calls, then

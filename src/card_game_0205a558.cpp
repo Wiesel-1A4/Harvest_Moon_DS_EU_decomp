@@ -1,6 +1,6 @@
 // Card mini-games of the medal card screen (CardGame.h: Double Up, pick a higher card) and the
 // screen's base state (layout MenuState: field-state base + sub-engine BG0 screen, vtable
-// data_021832b0).
+// vtbl_CardScreenBase).
 
 #include "game/CardGame.h"
 #include "game/MenuState.h"

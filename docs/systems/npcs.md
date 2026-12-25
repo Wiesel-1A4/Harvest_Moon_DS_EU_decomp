@@ -69,8 +69,11 @@ per id in g_HumanNpcs[0x34], built by **`HumanNpcList_Init`** (0x020F2954) with
 
 Schedules: `s_NpcSchedules[id]` = `ScheduleVariant` table (12 bytes: route, day, weather, special,
 flag); **`HumanNpc_Setup`** (0x020F3778) installs it, **`HumanNpc_RefreshScheduleTable`**
-(0x020F3520) swaps in the alternative tables. A route is `RouteEntry[]` {hour, minute, map,
-moves}; **`HumanNpc_IsNextStopDue`** (0x020F66F0) compares the clock with the next stop.
+(0x020F3520) swaps in the alternative tables. The tables are in src/npc_schedule/, one file per
+villager; types and condition names in include/game/human_npc.h, map names in include/game/map_id.h.
+Written in the natural order (steps, list and route of each routine, then the table) mwcc sorts them
+into exactly the order of the ROM, so the original had one file per villager in this order too. A
+route is `RouteEntry[]` {hour, minute, map, moves}; **`HumanNpc_IsNextStopDue`** (0x020F66F0) compares the clock with the next stop.
 Movement stops for the player (**`HumanNpc_IsBlockedByPlayer`** 0x020F61C0) and other NPCs
 (**`HumanNpc_IsBlockedByNpc`** 0x020F63CC); **`HumanNpc_Halt`** (0x020F6198) is used by the player
 code when talking (*guess*).
@@ -99,7 +102,8 @@ src/player_events_02114130.cpp checks whether all 0x50 flags are set (an event c
 Maps 0x39..0x40. `GameData::sub5234`: unk1 = mine 0..3 (**`Mine_GetId`** / **`Mine_SetId`**
 0x020F7534 / 0x020F7564), unk2 = floor (**`Mine_GetFloor`** / **`Mine_SetFloor`** 0x020F754C /
 0x020F757C); floor 0xFF, multiples of 10/50 are special, mine 3 goes up to 0xFFFF. The floor grid
-is GameData::mineCells (one byte per tile: low nibble cell kind, high nibble buried item), size per
+is GameData::mineCells (one byte per tile; high nibble: a rock, 0 none, 1 empty, n + 2 with item n of the
+mine's rock list; low nibble: what is buried in the ground; see `MineFloorDef` in human_npc.h), size per
 map s_GridSizeByMap, state g_MineGrid. **`Mine_GenerateFloor`** 0x020F72EC, **`Mine_GetCell`**
 0x020F6C6C, **`Mine_TakeCellItem`** 0x020F6CC4 / **`Mine_DigBuriedItem`** 0x020F7030 (called by
 the tool code 0x020E78C8 / 0x020E79B0; the found item goes into the hands), **`Mine_ClearCell`**
@@ -122,4 +126,4 @@ Not NPC code but in these files: the /chara/boy.bin sub-file cache g_CharaGfx:
 ## Important globals
 
 g_GameData (0x021C0E20) GameData*, s_NpcSchedules schedule tables, g_HumanNpcs the HumanNpc objects,
-g_MineGrid mine grid state, s_MineGridTables mine cell tables, data_0215734c mine floor tables.
+g_MineGrid mine grid state, s_MineGridTables mine cell tables, s_MineFloorDefs mine floor tables (`MineFloorDef`).

@@ -222,7 +222,7 @@ struct Unk61ECRec {
     u16 unk0_5 : 11;
     union {
         u16 unk2;            /* 0x2 */
-        s16 unk2s;           /* 0x2: -1 = no position (Building_Place, Building_GetUnk2) */
+        s16 unk2s;           /* 0x2: -1 = no position (Building_Place, Basement_GetSeasonStone) */
         struct {
             u8 x;            /* 0x2: building position in 16-pixel units (door: Map_SetDoor) */
             u8 y;            /* 0x3 */

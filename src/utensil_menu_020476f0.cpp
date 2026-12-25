@@ -18,7 +18,7 @@ extern volatile u16 g_TouchY;
 extern volatile u16 g_TouchX;
 void ScreenBuf_SetPalette(void *self, int a1, int a2, int a3, int a4, int a5);
 void UtensilMenu_HighlightRow(UtensilMenu *self, int row);
-BOOL Building_GetOwnedBit(int id);
+BOOL House_HasFurniture(int id);
 void Fade_Start(int a0, int a1, int a2);
 int Sound_PlaySeq(int se, int a1);
 void _ZdlPv(void *p);
@@ -98,7 +98,7 @@ void UtensilMenu_Refresh(UtensilMenu *self) {
     const UtensilEntry *e = s_Utensils;
     for (i = 0; i < 6; e++, i++) {
         if (e->flag != 0x18) {
-            if (Building_GetOwnedBit(e->flag)) {
+            if (House_HasFurniture(e->flag)) {
                 ListMenuBase_AddGraphicIcon(self, 0x48, y * 8 + 8, &self->icons[self->iconCount++], e->icon, 0, 1);
                 TextRenderer_Print(&self->text, &self->window, 8, y, e->text[g_GameData->language - 1]);
                 self->rowEntry[self->numRows++] = i;

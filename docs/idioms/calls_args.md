@@ -106,7 +106,7 @@ Symptom: argument registers or the order of argument computations around a `bl` 
   {r0-r3}`) [J]. A `push {r0-r3}` plus `add rX, sp, #N` of a u16 parameter is its address passed on
   (`InRange_U16(&code, &r->first, &r->last)`) [BD].
 * Constants passed to a `const int &` parameter (an out-of-line `const int &Max(const int &a, const int
-  &b) { return a > b ? a : b; }`) are one 4-byte .data object per call site (data_0218aaa0..): pass the
+  &b) { return a > b ? a : b; }`) are one 4-byte .data object per call site (s_ShadowRight8_Level3..): pass the
   extern `const int data_X` objects until the data pass [BD].
 * `TextRenderer_Print` (TextRenderer draw) and `TextPrinter_Printf` (TextPrinter draw) are printf-like variadic
   functions: declare them with `...`, a fixed prototype changes the register allocation of the constant

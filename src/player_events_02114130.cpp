@@ -83,7 +83,7 @@ int PlayerTitle_GetLevel(void);
 BOOL Child_Exists(void);
 u32 FishRecord_GetTotalCaught(void);
 int Building_GetHouseLevel(void);
-int Building_Count12To14(void);
+int Basement_CountRooms(void);
 BOOL Barn_FindFreeSlot(int *out);
 BOOL Building_CoopsFull(void);
 BOOL Building_BarnsFull(void);
@@ -1401,7 +1401,7 @@ BOOL Building_AreAllBuilt(void) {
     if (!BuildingRecs()[11 - 3].flag) {
         return FALSE;
     }
-    if (Building_Count12To14() < 2) {
+    if (Basement_CountRooms() < 2) {
         return FALSE;
     }
     return BuildingRecs()[15 - 3].flag ? TRUE : FALSE;

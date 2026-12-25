@@ -4,7 +4,7 @@
 
 /*
  * State 1: the diary (save / load) screen ("Load", "Save", "Diary 1", "Diary 2", "Do you want to
- * overwrite?", ... in five languages, s_Txt_Diary_PostCancel_DE..data_0217739c).
+ * overwrite?", ... in five languages, s_Txt_Diary_PostCancel_DE..s_Txt_Diary_PostCancel_6_EN).
  *
  * The file owns its data [T2]: .rodata and .data are written out after the functions (autoall,
  * namespace dp_def) except the eight U16Buf vtables, which the compiler emits from the shadows

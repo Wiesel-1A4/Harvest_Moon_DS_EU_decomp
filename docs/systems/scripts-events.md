@@ -23,7 +23,7 @@ Function names are those of the source (config/eur/arm9/symbols.txt). Guesses ar
 
 ## The VM (include/game/ScriptVM.h, src/script_vm_0212bd20.cpp)
 
-`ScriptVM` (0x354 bytes; vtable data_0218cb98 = {D1, D0, Run, CallNative pure}):
+`ScriptVM` (0x354 bytes; vtable vtbl_ScriptVM = {D1, D0, Run, CallNative pure}):
 
 | off | field | |
 |---|---|---|
@@ -31,12 +31,12 @@ Function names are those of the source (config/eur/arm9/symbols.txt). Guesses ar
 | 0x008 / 0x00C / 0x010 | code, pc, codeSize | CODE chunk |
 | 0x014..0x01C | numStrings, strOffsets, strData | STR chunk |
 | 0x020 / 0x024 | numJumpTables, jumpTables | JUMP chunk |
-| 0x028 | ScriptStack stack | vtable data_0218cbb0, `s32 data[100]`, `sp` at +0x194; a push onto a full stack is dropped |
+| 0x028 | ScriptStack stack | vtable vtbl_ScriptStack, `s32 data[100]`, `sp` at +0x194; a push onto a full stack is dropped |
 | 0x1C0 | `s32 vars[100]` | locals |
 | 0x350 | frameBase | added to operands whose opcode has bit 7 set |
 
 * Opcodes (low 7 bits, enum in the .cpp). The ops are NOP, the ASSIGN family (=, +=, -=, *=, /=, %=
-  on `vars[index]`), the arithmetic and logic ops, INC/DEC/NEG/LNOT, CMP (pushes data_0218cb84
+  on `vars[index]`), the arithmetic and logic ops, INC/DEC/NEG/LNOT, CMP (pushes s_CompareResults
   {gt, lt, eq}), PUSHVAR/POPVAR, DUP/DROP, PUSH32/16/8, JMP, conditional jumps on the popped top
   (<0, <=0, ==0, !=0, >=0, >0), JMP_POP, END, CALL (native id operand), and SWITCH (binary search,
   `ScriptVM_FindCase`).
@@ -50,7 +50,7 @@ Function names are those of the source (config/eur/arm9/symbols.txt). Guesses ar
 
 ## ScriptRunner (src/script_runner_*.cpp)
 
-`ScriptRunner : ScriptVM` (0x384 bytes; vtable data_0218caec = {D1, D0, Run, CallNative, OnLoad,
+`ScriptRunner : ScriptVM` (0x384 bytes; vtable vtbl_ScriptRunner = {D1, D0, Run, CallNative, OnLoad,
 OnUpdate}) adds `waitCount` 0x354, `waitFrames` 0x358 (-1 = no wait), `language` 0x35C, `context`
 0x360, `archive` 0x364 and `args[7]` 0x368.
 
@@ -117,7 +117,7 @@ go to `ScriptRunner::CallNative`. `self` is the scene, the VM sits at +8 and the
 * Text and menus are sent as state-machine messages. 0x2D..0x30 build a type-8 message with
   **`StateMsg_InitText`** (0x020606F4) (show text in 4 window styles), sent with
   `StateMachine_Message` and freed with **`StateMsg_Dtor`** (0x020063C8). 0x31..0x34 are choice
-  menus with 2..5 rows (templates data_02157c34..bd4). 0x35 uses **`StateMsg_InitWindowMode3`**
+  menus with 2..5 rows (templates s_MenuTemplate2..bd4). 0x35 uses **`StateMsg_InitWindowMode3`**
   (0x0211F590, type 9). 0x36..0x38 are mode-4 menus (**`StateMsg_InitWindowMode4`** 0x0211F4F4,
   type 10). 0x39 posts message 2 and pushes the result (*guess*: the menu selection). 0x3A is
   **`Script_PostText`** (0x0211F480).
@@ -236,8 +236,8 @@ slots next to them (`Entity_GetNameSlot`) are part of the NPC/name code.
 |---|---|
 | g_GameData (0x021C0E20) | `GameData *`: vars.flags (event flags), vars (game variables), language |
 | tbl_ScriptFileByLang (0x0218CA40) | script archive path per language |
-| data_0218caec / data_0218cb98 / data_0218cbb0 | ScriptRunner / ScriptVM / ScriptStack vtables |
-| data_0218cb84 | CMP results {gt, lt, eq} |
+| vtbl_ScriptRunner / vtbl_ScriptVM / vtbl_ScriptStack | ScriptRunner / ScriptVM / ScriptStack vtables |
+| s_CompareResults | CMP results {gt, lt, eq} |
 | vtbl_StateMsg | StateMsg vtable {StateMsg_Dtor, StateMsg_DeletingDtor} |
 | vtbl_TalkState | TalkState vtable |
 | s_TalkScriptsDuringEvent / s_TalkScripts / s_SpriteTalkScripts | talk script tables (Player_GetTalkScript) |

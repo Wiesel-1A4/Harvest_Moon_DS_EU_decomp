@@ -32,14 +32,14 @@ The new game starts at year 0, spring, day 1 (index 1), 6:00 (`GameData_InitNewG
 
 ## Festivals
 
-`tbl_Festivals` (`data_02152970`, 14 `FestivalRec` {dayOfYear, isGathering, u16}).
+`tbl_Festivals` (`s_TimeBase_GetFestivalToday_0`, 14 `FestivalRec` {dayOfYear, isGathering, u16}).
 `TimeBase::GetFestivalToday` (0x02099090) returns the festival index of the date or -1;
 `IsGatheringFestival` (0x0209912C) tells whether villagers gather (1) or not (0, e.g. Thanksgiving-type
 days per the header comment).
 
 ## Weather (src/weather_020bc40c.cpp)
 
-Weather ids, from the per-season table `data_02154638` {fairChance, stormChance, fair, bad, storm}:
+Weather ids, from the per-season table `s_Weather_Draw_0` {fairChance, stormChance, fair, bad, storm}:
 0 = fair; bad = 1 in spring/summer/autumn, 2 in winter; storm = 3, in winter 4. The usual reading is
 1 rain, 2 snow, 3 typhoon, 4 blizzard (a guess from the table; only spring and autumn have no storm
 chance, summer 13/255, winter 26/255).
@@ -69,14 +69,14 @@ State `g_ClockHud` (`ClockHud`, 0xC bytes: mode, prevMode, flags, slide, window)
 - `ClockHud_Update` (0x0212119C): per frame; window slide (flag 8, 8 steps) and BG3 slide (flag 2,
   10 steps), the mode handlers `ClockHud_DrawSteps` (0x021219C4) / `ClockHud_DrawStamina` (0x02121B78) / `ClockHud_UpdateFriendPanel` (in
   src/clock_hud_02121874.cpp), then `ClockHud_DrawTime`.
-- `ClockHud_ApplyScroll` (0x0212130C): writes the BG3 offset (`data_02157c7c`) and the window 0
-  rectangle (`data_02157c88`).
+- `ClockHud_ApplyScroll` (0x0212130C): writes the BG3 offset (`s_ClockHudSlideOffsets`) and the window 0
+  rectangle (`s_ClockHudWindowHeights`).
 - `ClockHud_Refresh` (0x021213B8) -> `ClockHud_DrawDate` (0x021213C4): season, day, weekday, weather
   icon (`Weather_GetToday` * 4 + base tile), then `ClockHud_DrawTime` (0x021215B4): AM/PM, hour, the
   colon (blinks every other minute outdoors) and the tens of minutes (the clock shows 10-minute steps).
 
 Part 2 (src/clock_hud_02121874.cpp, despite the file name): the info panel under the clock.
-`ClockHud_Init` (0x021223C4) loads the per-language /sconmap file (`data_0218c6cc`: palette, BG3 tiles);
+`ClockHud_Init` (0x021223C4) loads the per-language /sconmap file (`s_HudScreenPaths`: palette, BG3 tiles);
 `ClockHud_Show` / `ClockHud_Hide` (0x02122390 / 0x02122368) slide the HUD in and out; `ClockHud_ShowPanel`
 (0x021221D0) and `ClockHud_SetMode` (0x02122288) pick the panel: mode 0 pedometer steps
 (`ClockHud_SetupStepsPanel` / `ClockHud_DrawSteps`, 0x02121874 / 0x021219C4), mode 1 stamina and fatigue

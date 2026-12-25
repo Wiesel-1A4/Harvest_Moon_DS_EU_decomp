@@ -1,4 +1,4 @@
-// Item list buffer (g_CookSession / data_021bf938) and a D1/D0 pair over ListMenuBase_DtorBody.
+// Item list buffer (g_CookSession / g_Cooking_SetIngredientList_0) and a D1/D0 pair over ListMenuBase_DtorBody.
 
 #include "game/ItemPickMenu.h"
 

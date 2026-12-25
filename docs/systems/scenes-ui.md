@@ -115,7 +115,7 @@ identified.
 ## Harvest Sprite Station (states 0x32..0x40)
 
 Pause-menu tab 5 opens the selector 0x32 (title "Harvest Sprite Station", cons_obj 0x15). Button
-i (0..8) is enabled by event flag 0xAD + i and opens channel 0x34 + i (`data_0214d52c`) with arg
+i (0..8) is enabled by event flag 0xAD + i and opens channel 0x34 + i (`s_Txt_SpriteStation_Update_0`) with arg
 screen = i + 1; before 6:00 buttons 0, 1 and 6 go to 0x33 ("no broadcast"), and in the EU ROM
 buttons 2, 3, 5 and 8 (Sprite Info, Farm King, Valley News, Quiz) always go to 0x33 (no time check
 at 0x020542F8). `State_GetReturnState` maps 0x33..0x40 back to 0x32.

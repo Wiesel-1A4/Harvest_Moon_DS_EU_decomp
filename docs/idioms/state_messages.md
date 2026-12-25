@@ -32,7 +32,7 @@ Each message in a different branch gets its own stack slots (earlier declared = 
 
 When the text is an address constant that the ROM loads *before* the vptr (literal pool order text,
 vptr; the per-language titles `if (g_GameData->language == 2) StateMachine_PostText(owner,
-data_0218161c, 2, 1, 1); else if (== 3) ...`, 0x0204D460, 0x020544D8), the text was a **local
+s_Txt_FarmKingChannel_Construct_FR, 2, 1, 1); else if (== 3) ...`, 0x0204D460, 0x020544D8), the text was a **local
 variable**: `StateMachine_PostText` copies it into `u32 v` and StateMsg uses `v` twice (temporary and
 copy). Why it works: mwcc forward-substitutes a local that is assigned once and used once (so a plain
 `u32 t = (u32)data_X;` or a constant argument is folded into its use inside the constructor, after the
@@ -127,7 +127,7 @@ deeper (stack_frames.md) [BB, BE].
   early, `d.unk4.w[1] = w1; d.unk4.w[1] = (int)w1;` after vptr/type: all ten menu blocks identical)
   and the diary 0x02012BA8 load-path menus (t3 early, a private DiaryMenuMsg; no per-language
   variant needed). The diary's save-path menu with texts from a table stays the plain
-  UiScreenMsg.h StateMachine_PostMenu4 with the index `data_0214897c[lang * 3 - 3]`, `[lang * 3 -
+  UiScreenMsg.h StateMachine_PostMenu4 with the index `s_Diary_PostCancel_5[lang * 3 - 3]`, `[lang * 3 -
   2]`, `[lang * 3 - 1]` (gives the ROM's `rsb; sub r0, r4, #0xd; mul`; `(lang - 1) * 3`, a 2-D table
   and the [N2] message do not) [GD].
 * **Message slot groups of the diary [GD]**: the eight `s_EmptyString` cancel posts sit one inline
@@ -152,7 +152,7 @@ deeper (stack_frames.md) [BB, BE].
   before them; `sim.py` showed that numbering 3 of the message temporaries below it fixes it (moving
   the load later cannot: the pass-2 model needs it among the first pass-1 instructions). Source form:
   the texts as `u32` locals at the call site in the order t3, t2, t1 (`u32 c = (u32)data_X; u32 b =
-  ...; u32 a = ...; PostM10(self->owner, data_02150740, a, b, c);`), and in the constructor every
+  ...; u32 a = ...; PostM10(self->owner, s_MedalShop_Update_FR, a, b, c);`), and in the constructor every
   parameter stored twice with different casts (`d.unk8.w[0] = t2; d.unk8.w[0] = (int)t2;` likewise
   t3, and `unk0 = d.unk0; unk0 = (int)t1;`): the front end drops the duplicates, the locals stay
   variables created before the owner load. All three doubled stores are needed (90.4 / 85.1 % without

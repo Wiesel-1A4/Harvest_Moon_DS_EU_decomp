@@ -444,7 +444,7 @@ void MapArea_MoveBuildingAreaB(int kind, int x0, int y0, int x1, int y1) {
 }
 
 // 0x020ebd60
-void MapArea_SetFarmArea(int index, int x0, int y0, int x1, int y1) {
+void MapArea_SetBarnSign(int index, int x0, int y0, int x1, int y1) {
     MapArea *a = &s_MapAreas_BarnSigns[index];
 
     a->x0 = x0;
@@ -454,7 +454,7 @@ void MapArea_SetFarmArea(int index, int x0, int y0, int x1, int y1) {
 }
 
 // 0x020ebd90
-void MapArea_SetFarmArea2(int index, int x0, int y0, int x1, int y1) {
+void MapArea_SetCoopSign(int index, int x0, int y0, int x1, int y1) {
     MapArea *a = &s_MapAreas_CoopSigns[index];
 
     a->x0 = x0;
@@ -592,7 +592,7 @@ MapArea s_MapAreas_Lake[] = {
     { 1376, 120, 1408, 136, 482 },
     {    0,   0,    0,   0,  -1 },
 };
-// on MAP_FARM, one area per farm building; corners are -1 (unset) until MapArea_SetFarmArea/2
+// on MAP_FARM, one area per farm building; corners are -1 (unset) until MapArea_SetBarnSign/2
 MapArea s_MapAreas_BarnSigns[] = {
     { 65535, 65535, 65535, 65535, 449 },
     { 65535, 65535, 65535, 65535, 449 },

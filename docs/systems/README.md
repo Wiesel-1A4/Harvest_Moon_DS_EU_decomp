@@ -45,3 +45,17 @@ config/eur/renames.txt.
 
 * src/npc_020acaec.cpp holds the game statistics (`Stats_*`) as well as the `NpcRef` accessors.
 * The `GameData` field names `item18` / `item1C` are the tool and the held item.
+
+## Oddities of the original
+
+These look like mistakes in the source, but the ROM does it this way:
+
+* `MapArea_FindIndex` (0x020EB8BC) tests a farm building for type 1 (barn) twice, so a chicken coop never finds
+  its table.
+* `Fishing_SetBiteTimer` (0x020E8564) sets no waiting time from 9:00 to 17:00; the numbers for it are in the tables
+  but are never read.
+* `CounterItem_GetBuilding` (0x020B9634) gives building 2 for bird feed, and `CounterItem_Add` then reads building record
+  2 - 3 = -1, a byte in front of the table.
+* `WorkOrder_PlaceCarpenter` (0x020C1F4C): order 6 (second basement room) falls through into order 7 and so needs the
+  third room to be under construction as well.
+

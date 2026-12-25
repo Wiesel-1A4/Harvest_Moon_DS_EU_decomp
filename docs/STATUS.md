@@ -11,6 +11,8 @@
   instruction names. A few unnamed library fragments are assembly as well.
 * NitroSystem and MSL are C. In the game's own code (`src/`) only three functions are assembly.
 * Every function has a name. Some names are cautious guesses from what the code does.
+* Data: all of `.rodata` and `.data` is defined in source (0x4FA74 bytes), except 0x28220 bytes of pictures inside the
+  program. Those are taken from the ROM at build time on purpose (`PICTURES` in tools/progress.py).
 * The ARM7 program is not decompiled; the build takes it from your ROM.
 
 ## The four open functions
@@ -28,31 +30,25 @@ They are raw assembly words. Each has a C draft in `#if 0` beside it. The analys
 
 All code and data are linked from relocatable objects, so the layout can change:
 
-* In a test build with 0x40 bytes of code inserted near the start, `tools/shift_check.py` found 20,286
-  pointers moved correctly and no real pointer left behind. That ROM boots and runs in melonDS.
+* In a test build with 0x40 bytes of code inserted near the start, all 19,988 references of
+  `config/eur/arm9/relocs.txt` moved with their targets (`tools/shift_check.py` compares such a build). An earlier build
+  of this kind was run in melonDS: it boots and plays.
+* `tools/pointer_check.py` finds pointers that a table writes as plain numbers. The ROM would still match, but the table
+  would break when something moves. There are none.
 * The heap and TCM arena starts are computed from the section ends in the linker script
   (tools/lcf_keep.py), and crt0 clears `.bss` up to the linker's `ARM9_BSS_END`.
-* 242 data words that only look like pointers (NPC route steps and a few value tables) were marked as
-  relocations by dsd and would have moved too. `tools/false_relocs.py` removed them; they are listed in
-  `config/eur/arm9/relocs_removed.txt`. False pointers into `.rodata`/`.data` in other tables have not
-  been searched for.
+* 274 data words that only look like pointers (NPC route steps, coordinates, sine values and other number tables) were
+  marked as relocations by dsd and would have moved too. They are removed and listed in
+  `config/eur/arm9/relocs_removed.txt`.
 * Fixed by design: the section bases (ARM9 0x02000000, ITCM 0x01FF8000, DTCM 0x027E0000), the secure area
   and crt0 at the start of ARM9, and hardware registers.
 
 ## Open work
 
-* **Names**: about 7,800 `data_XXXXXXXX` symbols and several hundred `unkXX` fields have no meaning yet.
-* **Data passes**: 214 of the 443 files own their data in C, about 19 % of the `.data` and `.rodata` bytes. The rest is
-  still linked from the extracted binary. Cases that need manual work:
-  * ranges that look wrong (an object straddles into another file's range): player_0210e8b4,
-    unk_020ab1f0, unk_020432f8;
-  * unk_0212119c (its data is used by script_native_game.cpp); sys/input_020bea98 (about 40 files
-    reference symbols inside its struct); unk_020013a0 (code references `_ZTV5Scene` implicitly);
-    npc_020af8fc, game_clock_020bb238, map_020ec5b4 and main (temporaries, or a vtable repeated in
-    several files);
-  * about 30 files with mixed strings, pointer tables and vtables that the generators in
-    `tools/datapass/` refuse;
-  * the files that still contain assembly.
+* **Names**: about 890 of 8,150 data symbols are still called `data_XXXXXXXX` (mostly unused copies of class tables and
+  single constants), about 270 have the name of the function that uses them and a number (`s_Foo_Update_0`), and several
+  hundred `unkXX` fields have no meaning yet.
+* **Types**: some tables are still plain words or bytes where a record type would say more.
 * **Duplicate types**: `include/game/AnimalRef.h` against the copy in src/animal_0209e580.cpp;
   TextWindowTouch / TextWindowButton against UiTouchArea / UiButtonY (TextPrinter.h); `ButtonSpriteRaw`
   in TalkState.h.

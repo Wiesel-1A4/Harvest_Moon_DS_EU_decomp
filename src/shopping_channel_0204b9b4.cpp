@@ -27,7 +27,7 @@ extern const u8 s_ShoppingProductTextIds[];
 extern char vtbl_ShoppingChannel[];
 void ShoppingChannel_PickProduct(ShoppingChannel *self);
 void ShoppingChannel_ShowText(ShoppingChannel *self, int index);
-BOOL Building_GetOwnedBit(int id);
+BOOL House_HasFurniture(int id);
 int Building_GetHouseLevel(void);
 int GameCounter_Get(int id);
 void GameCounter_Set(int id, u8 value);
@@ -231,22 +231,22 @@ void ShoppingChannel_PickProduct(ShoppingChannel *self) {
             do {
                 switch (start) {
                 case 0:
-                    if (!Building_GetOwnedBit(0)) {
+                    if (!House_HasFurniture(0)) {
                         self->choice = 0;
                         break;
                     }
                 case 1:
-                    if (!Building_GetOwnedBit(1)) {
+                    if (!House_HasFurniture(1)) {
                         self->choice = 1;
                         break;
                     }
                 case 2:
-                    if (!Building_GetOwnedBit(2)) {
+                    if (!House_HasFurniture(2)) {
                         self->choice = 2;
                         break;
                     }
                 case 3:
-                    if (!Building_GetOwnedBit(5)) {
+                    if (!House_HasFurniture(5)) {
                         self->choice = 5;
                     } else {
                         start = 0;
@@ -263,12 +263,12 @@ void ShoppingChannel_PickProduct(ShoppingChannel *self) {
             do {
                 switch (start) {
                 case 0:
-                    if (!Building_GetOwnedBit(7)) {
+                    if (!House_HasFurniture(7)) {
                         self->choice = 7;
                         goto found;
                     }
                 case 1:
-                    if (!Building_GetOwnedBit(8)) {
+                    if (!House_HasFurniture(8)) {
                         self->choice = 8;
                         goto found;
                     }
@@ -277,7 +277,7 @@ void ShoppingChannel_PickProduct(ShoppingChannel *self) {
                     break;
                 }
             } while (self->choice == 0x18 && tries < 2);
-            if (!Building_GetOwnedBit(9)) {
+            if (!House_HasFurniture(9)) {
                 self->choice = 9;
                 break;
             }
@@ -286,27 +286,27 @@ void ShoppingChannel_PickProduct(ShoppingChannel *self) {
             do {
                 switch (start) {
                 case 0:
-                    if (!Building_GetOwnedBit(0xa)) {
+                    if (!House_HasFurniture(0xa)) {
                         self->choice = 0xa;
                         break;
                     }
                 case 1:
-                    if (!Building_GetOwnedBit(0xb)) {
+                    if (!House_HasFurniture(0xb)) {
                         self->choice = 0xb;
                         break;
                     }
                 case 2:
-                    if (!Building_GetOwnedBit(0xc)) {
+                    if (!House_HasFurniture(0xc)) {
                         self->choice = 0xc;
                         break;
                     }
                 case 3:
-                    if (!Building_GetOwnedBit(0xd)) {
+                    if (!House_HasFurniture(0xd)) {
                         self->choice = 0xd;
                         break;
                     }
                 case 4:
-                    if (!Building_GetOwnedBit(0xe)) {
+                    if (!House_HasFurniture(0xe)) {
                         self->choice = 0xe;
                     } else {
                         start = 0;
@@ -318,7 +318,7 @@ void ShoppingChannel_PickProduct(ShoppingChannel *self) {
             break;
         }
         case 2:
-            if (!Building_GetOwnedBit(0xf)) {
+            if (!House_HasFurniture(0xf)) {
                 self->choice = 0xf;
             }
             break;

@@ -110,6 +110,22 @@ Each discovery solved a whole family of functions:
 What is left are four functions that each need one compiler behaviour no source form was found for
 ([STATUS.md](STATUS.md)).
 
+## Phase 6 – the data
+
+The functions were done, but about 70 % of the tables and texts still came from the extracted binary.
+
+* **Names**: 6,500 data symbols got names from the code that uses them and from what the values do.
+* **Villager schedules**: 94 KB of small tables in a seemingly random order. mwcc sorts the constants of a file by
+  size, with a sort that shuffles equal sizes in a fixed way. Written in the order a person would write them (steps of
+  a stop, the stop, the route of the day, at the end the table of routes), all 52 files came out in the order of the ROM
+  at the first try. A strange order can be a hint at the source order.
+* **Typed tables** (tools/datapass/typed.py): the generator reads the struct definitions from the headers and writes a
+  table with its fields; the compiled result is compared at once. That turned the hex words of about 150 files into records.
+* **False pointers**: numbers that look like addresses had cut tables in two and made pictures begin at the wrong
+  place. A coordinate pair, a sine value and three gift reactions were among them.
+* **Pointers as numbers**: a table can match although it holds an address as a plain number. It breaks when the code
+  moves. tools/pointer_check.py compares the relocations of the objects with the known ones.
+
 ## Lessons for other projects
 
 1. Get a byte-identical rebuild first; then every change is testable.

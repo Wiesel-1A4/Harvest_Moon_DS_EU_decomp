@@ -20,7 +20,7 @@ Sources: `include/game/GameData.h` (layout, offset checks), `include/game/Contai
 | `GameData_Destroy` / `GameData_Delete` | 0x020A2F60 / 0x020A2FFC | complete / deleting destructor |
 | `GameData::Serialize` | 0x020A4114 | save and load (the `SaveStream` decides the direction) |
 
-GameData's vtable is `data_02189bf8`. The containers inside it are small polymorphic templates
+GameData's vtable is `vtbl_GameData`. The containers inside it are small polymorphic templates
 (Containers.h): `Array<T,N>` / `ItemArray<N>` (vptr + `T m[N]`), and `BitArray<N>` (vptr + words),
 used through `BitRef` for single bits. Their destructors and accessors are the many 4- to 20-byte
 functions at 0x020A2E5C..0x020A2F0C and 0x020A4BDC..0x020A50F0 (left unnamed; they should become
@@ -114,8 +114,8 @@ wrapped in a lock (CARD_LockBackup) and only done when the backup type is flash 
 
 | function | address | |
 |---|---|---|
-| `Save_WriteSlot` | 0x020B5CE4 | serialize through the writer stream (vtable `data_0218a258`), CRC16, write slot and header |
-| `Save_LoadSlot` | 0x020B6380 | read slot, check CRC16, deserialize through the reader stream (`data_0218a244`) |
+| `Save_WriteSlot` | 0x020B5CE4 | serialize through the writer stream (vtable `vtbl_SaveWriter`), CRC16, write slot and header |
+| `Save_LoadSlot` | 0x020B6380 | read slot, check CRC16, deserialize through the reader stream (`vtbl_SaveReader`) |
 | `Save_ReadSlotInfos` | 0x020B67EC | copies the first 0x28 bytes of each valid slot (time, language, names) for the diary's file list |
 | `Save_IsSlotEmpty` | 0x020B5CC0 | time 0 and both name strings empty |
 | `Save_ReadHeader` | 0x020B6D54 | reads the flash header; returns the read result |

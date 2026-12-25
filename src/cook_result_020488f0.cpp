@@ -2,7 +2,7 @@
 // Decompile by replacing an `asm` function with C/C++ (keep its `// 0xADDRESS` comment);
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
-// State 0x7F (ctor CookResult_Construct, vtable data_02180118): a field state with the bottom-screen
+// State 0x7F (ctor CookResult_Construct, vtable vtbl_CookResult): a field state with the bottom-screen
 // window (FieldStateBase, game/BottomWindow.h).
 
 #include "game/BottomWindow.h"

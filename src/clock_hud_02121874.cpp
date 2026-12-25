@@ -1,6 +1,6 @@
 // Field clock display (game/ClockHud.h), part 2: the info panels below the clock (mode 0 pedometer,
 // mode 1 counters, mode 2 friendship of the talked-to character), number drawing, slide-in setup
-// and the screen initialisation (/sconmap per-language file data_0218c6cc).
+// and the screen initialisation (/sconmap per-language file s_HudScreenPaths).
 
 #include "types.h"
 #include "game/GameData.h"

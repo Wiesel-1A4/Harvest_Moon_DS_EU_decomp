@@ -16,7 +16,7 @@ Names below are the proposals of the rename list (`renames_part_player.txt`) unl
 
 | type | size | notes |
 | --- | --- | --- |
-| `Player` | 0x6C4 | vtable `data_0218c1c8` = {D1, D0, update, animate, draw, MovingEntity_ShowIcon (0x020EAB14), MovingEntity_HideIcon (0x020EAC20)} |
+| `Player` | 0x6C4 | vtable `vtbl_Player` = {D1, D0, update, animate, draw, MovingEntity_ShowIcon (0x020EAB14), MovingEntity_HideIcon (0x020EAC20)} |
 | `PlayerData` | 0x20 | GameData+0x0C (`Player::data`, +0x1DC): stamina 0x01 / maxStamina 0x02, fatigue 0x03 / maxFatigue 0x1D, money 0x04, `item18` 0x0C = equipped tool, `held` 0x10 = item in hand (-1 none), `accessory` 0x14, `unk18` 0x18 = carried entity id (-1 none), set-flags 0x1C |
 | `PlayerItemIcon` | 0x28 | Player+0x70: icon of the equipped tool |
 | `PlayerHeldItem` | 0x58 | Player+0x98: held item icon (`OamSprite`), bobbing (`CarryBob`), splash sprite at +0x28 |
@@ -127,12 +127,12 @@ current one, which selects cons_msg 0/0xB + 0x196 ("Learner Lv .." .. "Deity"), 
 ## Globals
 
 - `g_GameData` (0x021C0E20) (GameData): `PlayerData` at +0x0C, basket items `items0B3C`, `unkFBC`, `unk8E40`.
-- `data_022bc0cc` (0x64 bytes, `PlayerBss` / `PL_Unk022bc0cc`): the file's .bss = the functions' local
+- `g_Player_Reset_0` (0x64 bytes, `PlayerBss` / `PL_Unk022bc0cc`): the file's .bss = the functions' local
   statics (counters, lift/flight start and target positions), each offset used by one function;
   Mount/Dismount/UpdateWalk/UpdateRun/LiftHeldItem/LiftCarriedEntity define theirs as `static`
   (docs/idioms/globals_data.md [PD]).
 - `g_KeysHeld` / `g_KeysPressed`: pad held / pressed bits used by the walk/run handlers.
-- `data_0218c1c8`: Player vtable. `g_SpriteMgr`: OAM manager used for drawing.
+- `vtbl_Player`: Player vtable. `g_SpriteMgr`: OAM manager used for drawing.
 
 ## Comment contradictions found
 

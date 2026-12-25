@@ -855,7 +855,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
   FUN_00592a10 for spilled nodes in ascending number with a running frame offset (FUN_004fc8a0), so the lower node
   gets the lower sp offset - cost and degree play no part.
 * **A const global read that must keep its own node: assign it twice** [MX] (StorageMenu_Construct 0x0201AFEC):
-  `u32 chr = data_021795a8; chr = (u32)(int)chr;` with the global const - a plain const read is substituted into every
+  `u32 chr = s_CookConfirm_Redraw_0; chr = (u32)(int)chr;` with the global const - a plain const read is substituted into every
   use (the value becomes a later back-end node and the callee-saved rotation changes).
 ## Round 22 notes [NX]
 

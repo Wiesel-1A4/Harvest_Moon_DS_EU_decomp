@@ -21,8 +21,8 @@ BOOL Item_FitsRucksack(const Item *item);
 BOOL Item_FitsShelf(const Item *item);
 void Warp_MoveTo(int a, int b, int c, int d);
 void Warp_PlaceFarmBuildingDoor(int id);
-void MapArea_SetFarmArea(u8 a, int b, int c, int d, int e);
-void MapArea_SetFarmArea2(u8 a, int b, int c, int d, int e);
+void MapArea_SetBarnSign(u8 a, int b, int c, int d, int e);
+void MapArea_SetCoopSign(u8 a, int b, int c, int d, int e);
 
 }  // extern "C"
 
@@ -155,13 +155,13 @@ void Building_PlaceAll(void) {
         }
         if (shown) {
             if (!coop) {
-                MapArea_SetFarmArea(idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
+                MapArea_SetBarnSign(idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
             } else {
-                MapArea_SetFarmArea2(idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
+                MapArea_SetCoopSign(idx, px + 8, py + 0x50, px + 0x18, py + 0x60);
             }
         } else {
-            MapArea_SetFarmArea(idx, 0, 0, 0, 0);
-            MapArea_SetFarmArea2(idx, 0, 0, 0, 0);
+            MapArea_SetBarnSign(idx, 0, 0, 0, 0);
+            MapArea_SetCoopSign(idx, 0, 0, 0, 0);
             Warp_MoveTo(1, idx + 6, 0, 0);
         }
     }

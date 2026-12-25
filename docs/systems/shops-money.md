@@ -38,7 +38,7 @@ also reached from the telephone menu.
 | 0x45 | src/shop_02073e80.cpp | Saibara | **`Shop45_Construct`** 0x02073E80 |
 | 0x46 | src/shop_02075478.cpp | Gotz | **`Shop46_Construct`** 0x02075478 |
 | 0x47 | src/shop_02076b70.cpp | ? (goods with quantity) | **`Shop47_Construct`** 0x02076B70 |
-| 0x48 | src/shop_menu_0206e630.cpp | generic shop menu (table data_0214edfc) | **`ShopMenu_Construct`** 0x0206E630 |
+| 0x48 | src/shop_menu_0206e630.cpp | generic shop menu (table s_ShopState48_ShopState48_0) | **`ShopMenu_Construct`** 0x0206E630 |
 | 0x49 | src/shop_02081078.cpp | meals (faces 0x2E) | **`Shop49_Construct`** 0x02081078 |
 | 0x4A | src/shop_02079a80.cpp | ? | **`Shop4A_Construct`** 0x02079A80 |
 | 0x4B | src/shop_0207c708.cpp | goods for medals (recipe books) | **`Shop4B_Construct`** 0x0207C708 |
@@ -64,7 +64,7 @@ Shared helpers (src/shop_0206a694.cpp, `ShopStock` = ListCursor + limits, 0x24 b
 * Availability examples from **`Shop_IsGoodsAvailable`**: animal goods need an animal of that kind
   (`Animal_Count`), seeds are sold from the last day of the previous season, goods 0x17 (*guess*:
   the blue feather) when one candidate's affection is >= 50000, furniture goods when not yet owned
-  (`Building_GetOwnedBit` (0x020A5FC0)).
+  (`House_HasFurniture` (0x020A5FC0)).
 
 `ListCursor` (0x1C bytes, game/ListCursor.h, a plain struct): set up by **`ListCursor_Init`** 0x02069B88, driven by **`ListCursor_Update`** 0x02069C18 (returns
 the index, -1 cancel, -2 chosen) and drawn by **`ListCursor_DrawSprite`** 0x02069FC4; quantity

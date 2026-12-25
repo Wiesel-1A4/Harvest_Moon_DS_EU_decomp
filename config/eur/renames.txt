@@ -12996,3 +12996,11 @@ fold s_NsAddItem_0
 + main s_ScriptItemTemplate kind:data(any) addr:0x02157c74
 s_Txt_NsTextS5_IT s_Txt_AnimalDeathPlural_IT
 + main s_CookContestLimits2 kind:data(any) addr:0x02157c60
+Building_GetOwnedBit House_HasFurniture
+Building_SetOwnedBit House_SetFurniture
+Building_Count12To14 Basement_CountRooms
+Building_GetUnk2 Basement_GetSeasonStone
+Building_SetUnk2 Basement_SetSeasonStone
+Barn_MapIdToIndex Building_ToStockKind
+MapArea_SetFarmArea2 MapArea_SetCoopSign
+MapArea_SetFarmArea MapArea_SetBarnSign

@@ -46,7 +46,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   K1 0x020CA050 and K2 0x020CD85C updates: **MATCH [NE]** (case-0 locals declared at function scope
   between the long-lived locals, `s8 pdir`; regalloc.md / scheduling.md [NE]).
 * 0x02074B74 (list rebuild) [R, U, NM, SC, RA]: **solved [SH]** - the entry pointer is no named `p` but
-  the spelled-out `data_0214f79c[i].field` of a non-const table (a CSE temp, created after the
+  the spelled-out `s_Goods_Blacksmith[i].field` of a non-const table (a CSE temp, created after the
   `icon*0x1c` temp), and `y` is an `int` with u8 updates (`y = (u8)(y + 2)`): a u8 y is merged into
   the CSE temp of its `(int)` conversion (two Print calls) and coloured last (regalloc.md [SH]).
 * 0x02074B74 (list rebuild, 95.5%, `#if 0`): the row counter `y` is always coloured after the entry
@@ -90,10 +90,10 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   `sub r1, lim, #0x700; cmp x, r1; movlt r1, #0; cmp r1, #0; beq` range test and an uninitialised `u8
   dir`) [AE]. Not finished: 0x0210D4C0 (throw landing, 0xEA8 bytes, 47% draft in the helper's notes), the
   32 KB update 0x020FEB68 and the 6.7 KB 0x02107408 [AE].
-  [DR] 0x0210A004 / 0x0210A1D0 explained: the counters at data_022bc0cc+0x1A / +0x1C are
+  [DR] 0x0210A004 / 0x0210A1D0 explained: the counters at g_Player_Reset_0+0x1A / +0x1C are
   *function-local statics* (they do not alias the `self->` stores, scheduling.md [DR]); with a
   `static` stand-in both MATCH - waiting for the data pass of player_020fe49c.cpp (the .bss
-  data_022bc0cc, 0x64 bytes, is probably this TU's statics; the `unk1D[0]/[1]` counters look the
+  g_Player_Reset_0, 0x64 bytes, is probably this TU's statics; the `unk1D[0]/[1]` counters look the
   same; layout order of function-local statics not worked out). 0x0210A1D0 has a 96.1 % `#if 0`
   draft: its range test is a statement-expression macro `NEAR(v, c)` with `lim` in its own local
   (an inline returning BOOL materialises the result), the `flags31D == 1` exit is the fall-through
@@ -144,7 +144,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
     that leave many dead pcodes for the back-end DCE (e.g. dead stores into a local aggregate, unused
     class-pointer results of inlines, big inline bodies whose results die), measured with
     a block-limit sweep;
-  - the `.bss` vs `data_022bc0cc` pool word is only the relocation name (no diff for fmatch).
+  - the `.bss` vs `g_Player_Reset_0` pool word is only the relocation name (no diff for fmatch).
 * Pet updates 0x020F8C00, 0x020FAC64, 0x020FCF10 (self r9 vs ROM r4 for three rounds): **MATCH [NE]**
   (helper PET2: the loop counter reset in each arm of `if (day)`, a split-lifetime node that keeps
   self's degree up; regalloc.md [NE]).
@@ -205,7 +205,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   0x020D82F0 (94.5%), 0x020D7C98 (82.1%), 0x020D845C (75.8%). Source order of the two reads, index
   locals, map/i/idx declared at the top (all positions), types of i/end/map (48 combinations), reusing
   `team` for the index, volatile reads through inline accessors (maps/team/base), the optimisation
-  pragmas and declared sizes of data_022b7314 (stored just before in 0x020D82F0): no change.
+  pragmas and declared sizes of g_SpriteWork_WorkerJobWater_0 (stored just before in 0x020D82F0): no change.
   [XN]: 0x020D82F0 matched - `int map;` declared before `i`, assigned after it (regalloc.md
   "Declared before, assigned after"); 0x020D845C 90.3 % draft (same tail trick, `int res` written
   `(s8)(res + 1)`, one shared `s16 i2; u16 k2;` pair for the two n > 6 loops; left: section-2 head,
@@ -270,7 +270,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
     increment*: `u8 w = D.w; self->x = D.x - w / 2u; for (i = 0; i < w; i++, w = D.w) { if (i == 0 ||
     i == w - 1) { u8 h = D.h; self->y = D.y - h / 2u; for (j = 0; j < h; j++, h = D.h) { call;
     self->y++; } } else { two calls with D.y -/+ D.h / 2u } self->x++; }` (D = g_ToolAction; the
-    inner loop then matches completely). Left, registers only: the head (`ldr =data_02155904` /
+    inner loop then matches completely). Left, registers only: the head (`ldr =s_ToolTiles_Axe` /
     timer swap r0/r1; `D.x = self->x` load vs the 0x20 constant swap r1/r2) and the outer `w` / `x +
     1` registers (r1/r2). Tried without change: restrict / member-function `this`, a file-static
     copy of the rectangle, declared sizes 0xC..0x50, const views for the start reads, guarded
@@ -404,7 +404,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   FUN_004e5880 / FUN_004e9f10 copy the calling statement's weight) inherit the global value, which is
   1 after the function body - so the ROM's weight-1 test is most likely a statement created later
   (IRO pass / inline expansion / a statement stamped after the loop closed), not a source loop
-  form. Rotated `for` loops over `data_02150d30.items` (the guard folds to `[d30, #0xf4]`, the body
+  form. Rotated `for` loops over `s_Shop49_Construct_0.items` (the guard folds to `[d30, #0xf4]`, the body
   keeps the e24 literal only with a `ShopEntry *tbl` local) give 95.9 %, still `smulbb`, and a
   split-before-every-weight-1-statement compiler finds none before their test either.
 * 0x0206D8D4: MATCH [SH2] - a section-start struct view (globals_data.md [SH2]); was: a constant-index table read in a loop whose hoisted loads come out in
@@ -550,7 +550,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   [GY] **4 of 4131 lines, size equal** (draft in src, `#if 0`): the final-else leaf of the five chains
   posts through `CE_TEXT_S` (25 dead doubles after the owner copy = a code-free pass-1 split before
   InitText, scheduling.md [GY]); the two pools are fixed with it. Left: the two 2-way pairs `if (k == 2)
-  TEXT else TEXT` at 0x3480 / 0x35E4 (else leaves data_021846b8 / data_02184754): ROM parent `ldr r5;
+  TEXT else TEXT` at 0x3480 / 0x35E4 (else leaves s_Txt_ContestEntry_Update_34 / s_Txt_ContestEntry_Update_36): ROM parent `ldr r5;
   mov r3, #1; add r0, sp, #0x400`, ours `ldr r5; add r0; mov r3` (with the split the else leaf's pass-1
   order is `[O] | [M R3 T R2 S]`, so call 1 hoists M; the ROM needs `O R3 (T|S) M` in the else leaf).
   All 34 placements (none/pre/site/d1/mid/post on then x else leaf) give 4
@@ -606,12 +606,12 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   addressing; left: self in sb instead of r4 and one extra spill (frame 0x20 vs 0x1C); 24 declaration
   orders of the locals: no change.
 * Map_SetupObjects 0x020ED640 (`#if 0` 99.8 %): only the map-2 block: ROM `mov r5, #0x78` before the
-  data_0215651c literal load, ours after; cc_nopost (pass 1) of the draft already has the ROM order, so
+  s_TreePatches_Map2 literal load, ours after; cc_nopost (pass 1) of the draft already has the ROM order, so
   pass 2 reorders ours - the ROM's pass-1 input must differ somewhere in that block. The sub7808 max
   needed `Unk7808 &lv = g_GameData->sub7808;` (unk4 read as `[&sub7808, #4]`) and, in the 0x30 case,
   `int a = lv.unk0; int b = lv.unk4; switch (a < b ? b : a)`. [MID2]: the same pass-2 swap of a literal
   address load and a stack-argument store as MineGrid_Setup (scheduling.md [MID2]); argument temporaries,
-  casts and seven declared types of data_0215651c: no change.
+  casts and seven declared types of s_TreePatches_Map2: no change.
   [NE] (helper MO): the ROM order of both blocks (Map_SetupObjects and MineGrid_Setup) is exactly our
   cc_nopost order, pass 2 changes ours; the same block gets the ROM order whenever it is the
   function's *last* block (pass 2 skips it, scheduling.md [NE]), so small testbeds must not end with
@@ -639,7 +639,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   155: `&seq`/`&o`/`&area` kept in callee-saved registers in the ROM; next: build the rectangles
   through pointer/reference variables). ShopMenu / DramaChannel not retried.
 * MapAreaView_Update 0x02004D18 and BuildPlacement_HandleInput 0x0200BEA0 (not attempted): touch arrows
-  with a guarded function-local static scroll speed (`data_02174900 + 0x14 = 0x200`, guard data_021bf908;
+  with a guarded function-local static scroll speed (`data_02174900 + 0x14 = 0x200`, guard g_MavClamp_0;
   `data_02175450 + 0x14 = 0x1000`, guard data_021bf90c) inside a static rectangle-size object (w/h at
   +0x10/+0x12). BuildPlacement's static sits at the start of build_placement_02009f88's .data, so its
   TU boundary needs checking first (globals_data.md [FA-PDP] for the guard form). (BuildPlacement_HandleInput
@@ -752,7 +752,7 @@ of them is a block split. Still open:
 * WindowMode2_Draw 0x02023734 (`#if 0`, 98.3 %, 4 lines): text base hoisted 3 slots early (cc_none already).
   WindowMode2_BuildText 0x020233F4 87.8 % unchanged (~90 variants; `base` looks like a back-end pcode-CSE value).
 * TextPrinter_DrawChar8 0x0202F56C (adiff 57 of 155): &seq in r5, one
-  callee-saved register too many, data_0217ac2c[1] / screen size loaded early. DrawChar16 not retried.
+  callee-saved register too many, s_TextPrinter_DrawChar8_2[1] / screen size loaded early. DrawChar16 not retried.
 * ShopMenu_Construct 0x0206E630 (41.7 %): the loop keeps the icons
   base in r4 and recomputes `icons + icon * 0x1c`, spills -1 and n in the ROM.
 * DramaChannel_Construct 0x0204FDD4 65.1 % unchanged (sim.py `--move v21=15.5`: text must be pushed in an early
@@ -870,7 +870,7 @@ of them is a block split. Still open:
 * Tint_Calc 0x020C0510: `#if 0` draft now 96.6 % / 2 lines (helper JXB, scheduling.md [JX]); left the ROM's
   `cmp; lsl r4, r6, #16; movne r7, #100` (ours `movne` before the `lsl`, a pass-2 tie in the if-converted
   block; l16 locals, store orders, else arms, a split after the if: no change).
-* TextSlot_SetDate 0x0204F33C: 69 adiff lines (was 75): default-branch season index `data_021819c0[0][season + (language * 4 - 4)][0]`. Left:
+* TextSlot_SetDate 0x0204F33C: 69 adiff lines (was 75): default-branch season index `s_TextSlot_SetDate_2[0][season + (language * 4 - 4)][0]`. Left:
   the language 3/5/4 `day / 10` blocks are pure colouring (tens v74 is a selection-time value coloured late;
   sim.py needs it numbered among the division's back-end values v234-v240), and the default branch divides a
   *copy* of day for the ones (own sign `lsr`), which every copy form folds back into day.
@@ -940,7 +940,7 @@ of them is a block split. Still open:
 ## Round 21 near-misses [MX]
 
 * MATCH: SellMenu_Construct (`_ZN10SellMenu60C1EP12StateMachine`) and StorageMenu_Construct
-  (`_ZN11StoreMenu61C1EP12StateMachinei`): the chr global `data_021795a8` const (outgoing-argument store no longer
+  (`_ZN11StoreMenu61C1EP12StateMachinei`): the chr global `s_CookConfirm_Redraw_0` const (outgoing-argument store no longer
   ordered behind its load, scheduling.md [MX]); CalendarState_Construct (helper MXB: block-local element base before
   the sprite stores, scheduling.md [MX]).
 * CardListMenu_Update 0x020330D4: 98.6 %, unchanged (helper MXA). Decoded: the

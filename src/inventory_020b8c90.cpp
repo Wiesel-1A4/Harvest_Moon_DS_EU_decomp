@@ -20,7 +20,7 @@ u32 ItemView54_Find(RucksackViewObj *view, const Item *item, u32 start);  /* ind
 int ItemView162_Add(ItemViewObj *view, const Item *item, int amount);     /* add, returns amount added */
 u32 ItemView162_Find(ItemViewObj *view, const Item *item, u32 start);
 void _ZN17ScopedStorageViewD1Ev(void *view);   /* storage view destructor */
-bool Building_GetOwnedBit(int index);
+bool House_HasFurniture(int index);
 int Building_GetStock(int x);
 void Building_AddStock(int x, s16 n);
 void Building_SubStock(int x, s16 n);
@@ -465,25 +465,25 @@ int Inventory_AddCounterItem(int x, int amount) {  // add (or remove) `amount` o
     if (rest == 0) {
         goto end;
     }
-    if (Building_GetOwnedBit(8) && Item_FitsFridge(&item)) {
+    if (House_HasFurniture(8) && Item_FitsFridge(&item)) {
         rest = Fridge_AddItems(&item, rest);
     }
     if (rest == 0) {
         goto end;
     }
-    if (Building_GetOwnedBit(0) && Item_FitsToolBox(&item)) {
+    if (House_HasFurniture(0) && Item_FitsToolBox(&item)) {
         rest = ToolBox_AddItems(&item, rest);
     }
     if (rest == 0) {
         goto end;
     }
-    if (Building_GetOwnedBit(7) && Item_FitsShelf(&item)) {
+    if (House_HasFurniture(7) && Item_FitsShelf(&item)) {
         rest = Shelf_AddItems(&item, rest);
     }
     if (rest == 0) {
         goto end;
     }
-    if (Building_GetOwnedBit(1) && Item_FitsBeautyBox(&item)) {
+    if (House_HasFurniture(1) && Item_FitsBeautyBox(&item)) {
         rest = BeautyBox_AddItems(&item, rest);
     }
     if (rest == 0) {
@@ -599,70 +599,70 @@ int Inventory_AddItem(const Item *item, int amount) {  // add (or remove) `amoun
     }
     switch (Item_GetStorageKind(item)) {
     case 0:
-        if (Building_GetOwnedBit(8)) {
+        if (House_HasFurniture(8)) {
             rest = Fridge_AddItems(item, rest);
         }
         break;
     case 1:
-        if (Building_GetOwnedBit(0)) {
+        if (House_HasFurniture(0)) {
             rest = ToolBox_AddItems(item, rest);
         }
         break;
     case 2:
-        if (Building_GetOwnedBit(7)) {
+        if (House_HasFurniture(7)) {
             rest = Shelf_AddItems(item, rest);
         }
         break;
     case 3:
-        if (Building_GetOwnedBit(1)) {
+        if (House_HasFurniture(1)) {
             rest = BeautyBox_AddItems(item, rest);
         }
         break;
     case 4:
         rest = CounterItem_Add(0, rest);
-        if (rest != 0 && Building_GetOwnedBit(7)) {
+        if (rest != 0 && House_HasFurniture(7)) {
             rest = Shelf_AddItems(item, rest);
         }
         break;
     case 5:
         rest = CounterItem_Add(1, rest);
-        if (rest != 0 && Building_GetOwnedBit(7)) {
+        if (rest != 0 && House_HasFurniture(7)) {
             rest = Shelf_AddItems(item, rest);
         }
         break;
     case 6:
         rest = CounterItem_Add(2, rest);
-        if (rest != 0 && Building_GetOwnedBit(7)) {
+        if (rest != 0 && House_HasFurniture(7)) {
             rest = Shelf_AddItems(item, rest);
         }
         break;
     case 7:
         rest = CounterItem_Add(3, rest);
-        if (rest != 0 && Building_GetOwnedBit(7)) {
+        if (rest != 0 && House_HasFurniture(7)) {
             rest = Shelf_AddItems(item, rest);
         }
         break;
     case 8:
         rest = CounterItem_Add(4, rest);
-        if (rest != 0 && Building_GetOwnedBit(7)) {
+        if (rest != 0 && House_HasFurniture(7)) {
             rest = Shelf_AddItems(item, rest);
         }
         break;
     case 9:
         rest = CounterItem_Add(5, rest);
-        if (rest != 0 && Building_GetOwnedBit(8)) {
+        if (rest != 0 && House_HasFurniture(8)) {
             rest = Fridge_AddItems(item, rest);
         }
         break;
     case 10:
         rest = CounterItem_Add(6, rest);
-        if (rest != 0 && Building_GetOwnedBit(8)) {
+        if (rest != 0 && House_HasFurniture(8)) {
             rest = Fridge_AddItems(item, rest);
         }
         break;
     case 11:
         rest = CounterItem_Add(7, rest);
-        if (rest != 0 && Building_GetOwnedBit(8)) {
+        if (rest != 0 && House_HasFurniture(8)) {
             rest = Fridge_AddItems(item, rest);
         }
         break;

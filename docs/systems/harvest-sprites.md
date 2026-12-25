@@ -27,13 +27,13 @@ Function names are those of the source (config/eur/arm9/symbols.txt).
 ## Accessor (src/harvest_sprite_020a0344.cpp)
 
 `SpriteRef_Init(&ref, id)` (0x020A0370) builds `{vptr vtbl_SpriteRef, {class vptr, id}}`;
-`HSprite_IsWorkerId` (0x020A0344) picks the class: worker records (vtable data_02189ac8) or
-the 0xA7..0xAE records (data_02189a90, `HSprite_Extra*`). Slots: 2/3 friendship, 4/5
+`HSprite_IsWorkerId` (0x020A0344) picks the class: worker records (vtable vtbl_HSpriteStatusA) or
+the 0xA7..0xAE records (vtbl_HSpriteStatusB, `HSprite_Extra*`). Slots: 2/3 friendship, 4/5
 experience, 6/7 set rescued (+ bit3/bit4), 8 rescued, 9 bit3, 10 bit4.
 
-The accessor's inner classes: `HSpriteStatus` (base, data_02189b00, empty default setters
-`HSpriteStatus_Default*`), `HSpriteStatusA` (workers 0x53..0xA6, data_02189ac8) and `HSpriteStatusB`
-(0xA7..0xAE, data_02189a90). Slot 7 is SetRescued (`HSprite_SetRescued` / `HSprite_ExtraSetRescued`);
+The accessor's inner classes: `HSpriteStatus` (base, vtbl_HSpriteStatus, empty default setters
+`HSpriteStatus_Default*`), `HSpriteStatusA` (workers 0x53..0xA6, vtbl_HSpriteStatusA) and `HSpriteStatusB`
+(0xA7..0xAE, vtbl_HSpriteStatusB). Slot 7 is SetRescued (`HSprite_SetRescued` / `HSprite_ExtraSetRescued`);
 script native 0xDF rescues 0xA7..0xAE through it.
 
 
@@ -87,5 +87,5 @@ Team, rules and map screens share the talk-screen bases (slot 4 DrawMain, 5 Load
 
 ## Globals
 
-* data_022b7314: work-slot/target index shared by the workers (reset by `SpriteWork_Reset`).
+* g_SpriteWork_WorkerJobWater_0: work-slot/target index shared by the workers (reset by `SpriteWork_Reset`).
 * data_0218b28c: SpriteWorker vtable.

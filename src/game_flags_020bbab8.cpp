@@ -32,8 +32,8 @@ void ShoppingChannel_DailyUpdate();
 void SpriteInfoChannel_DailyUpdate();
 void FarmKingChannel_DailyUpdate();
 void DramaChannel_DailyUpdate();
-int Building_GetOwnedBit(int id);
-int Building_Count12To14();
+int House_HasFurniture(int id);
+int Basement_CountRooms();
 void Field_RollWaterSpots(int x);
 void PlayerEvent_InitLetters();
 void MIi_CpuClear32(u32 value, void *dest, u32 size);
@@ -113,21 +113,21 @@ void GameFlags_UpdateConditionFlags() {
             BOOL done = FALSE;
             switch (i) {
             case 2:
-                done = Building_GetOwnedBit(0);
+                done = House_HasFurniture(0);
                 break;
             case 3:
-                done = Building_GetOwnedBit(1);
+                done = House_HasFurniture(1);
                 break;
             case 4:
-                done = Building_GetOwnedBit(8);
+                done = House_HasFurniture(8);
             case 5:
-                done = Building_GetOwnedBit(7);
+                done = House_HasFurniture(7);
                 break;
             case 6:
-                done = Building_GetOwnedBit(3);
+                done = House_HasFurniture(3);
                 break;
             case 7:
-                done = Building_GetOwnedBit(9);
+                done = House_HasFurniture(9);
                 break;
             case 8:
                 for (int j = 0; j < 0x19; j++) {
@@ -176,7 +176,7 @@ void GameFlags_UpdateConditionFlags() {
                 }
                 break;
             case 17:
-                if (Building_Count12To14() > 0) {
+                if (Basement_CountRooms() > 0) {
                     done = TRUE;
                 }
                 break;

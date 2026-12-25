@@ -3,7 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 // State 0x32 (SpriteStation): the Harvest Sprite Station, pause-menu tab 5. Nine channel buttons
-// (event flag 0xAD + i enables button i) lead to the channels 0x34 + i (data_0214d52c), or to 0x33
+// (event flag 0xAD + i enables button i) lead to the channels 0x34 + i (s_Txt_SpriteStation_Update_0), or to 0x33
 // ("no broadcast") before 6:00 for buttons 0, 1, 6 and always for buttons 2, 3, 5, 8; and the
 // constructor of state 0x33.
 

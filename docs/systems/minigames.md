@@ -10,7 +10,7 @@ T (cartridge), BE (contest Update draft). See docs/idioms/batches.md.
 ## Card games (medal card screen)
 
 The card screen is `CardTable` (include/game/Screen54608.h, states 0x68..0x6A = dealer Hops / Tep / Jum
-(`data_021828ec`), `CardTable_Construct` 0x02054608 in src/card_table_0205457c.cpp; slots `CardTable_Update`,
+(`s_CardTable_Construct_0`), `CardTable_Construct` 0x02054608 in src/card_table_0205457c.cpp; slots `CardTable_Update`,
 `_Draw`, `_DrawMain`, `_Load`, `_PostVBlank`; `CardTable_LoadPart` loads one card part). Matching game:
 `CardMatch_NewGame`, `CardMatch_HitTest`, `CardMatch_TurnCard`, `CardMatch_CheckPair`,
 `CardMatch_OpponentChoose` (the computer's turn after the player chose "Second"). No script was found
@@ -20,11 +20,11 @@ Win/lose shows cons_bg picture 0xF / 0x10 on the sub BG1 and plays SE 0xD8 / 0xD
 
 | game | data | functions |
 |---|---|---|
-| Matching (concentration) | members of Screen54608: `cards[14]` (+0x33B2), `state[14]` (+0x33A4), `history[5]` (+0x33D8), `level` (+0x33D6), `showMarks` (+0x3398) | **CardMatch_DealCards** (0x02059890): 6 pairs of equal rank + 2 single cards of different ranks, 100 swaps (**CardMatch_SwapCards** 0x02059B64). **CardMatch_UpdateCard** (0x020594AC): per-slot flip / hide state machine; records the turned slot in `history[]` and lets the computer opponent forget entries with the per-level chance table `data_0214d640` ([level][5] %). **CardMatch_UpdateMarks** (0x02059B78): marks the remembered slots |
+| Matching (concentration) | members of Screen54608: `cards[14]` (+0x33B2), `state[14]` (+0x33A4), `history[5]` (+0x33D8), `level` (+0x33D6), `showMarks` (+0x3398) | **CardMatch_DealCards** (0x02059890): 6 pairs of equal rank + 2 single cards of different ranks, 100 swaps (**CardMatch_SwapCards** 0x02059B64). **CardMatch_UpdateCard** (0x020594AC): per-slot flip / hide state machine; records the turned slot in `history[]` and lets the computer opponent forget entries with the per-level chance table `s_CardMatchMemoryChance` ([level][5] %). **CardMatch_UpdateMarks** (0x02059B78): marks the remembered slots |
 | High-low ("Double Up") | `HighLowGame` (CardGame.h, 0x174 bytes, at Screen54608+0x2B78) | **HighLowGame_Construct** 0x0205A558 / **_Dtor** 0x0205A5F4, **_Start** 0x0205A678 (two random different cards), **_Update** 0x0205A844 (choice higher/lower/same, OK button), **_FlipDealerCard** 0x0205ACA4, **_FlipPlayerCard** 0x0205AD6C, **_CompareCards** 0x0205AE38. `outcome` 1 won, 2 lost, 3 won with "same" |
 | Pick a higher card | `PickCardGame` (CardGame.h, 0x1B4 bytes, at +0x29C4) | **PickCardGame_Construct** 0x0205AF10 / **_Dtor** 0x0205AF8C, **_Start** 0x0205AFF0 (5 different cards, card[0] = dealer), **_Update** 0x0205B254 (cursor 0..3), **_FlipCard** 0x0205B948, **_CompareCards** 0x0205B860 (tie counts as a win) |
 
-The screen's base state (layout `MenuState`, vtable `data_021832b0`, src/card_game_0205a558.cpp):
+The screen's base state (layout `MenuState`, vtable `vtbl_CardScreenBase`, src/card_game_0205a558.cpp):
 **CardScreenBase_Construct** 0x0205BA48, **_Dtor** 0x0205BBD8, **_DeletingDtor** 0x0205BC6C,
 **_DtorBody** 0x0205BD08 (non-virtual copy used by the derived destructor) and the State slots
 **_Update** 0x0205BD9C, **_DrawSub** 0x0205BDAC, **_DrawMain** 0x0205BDBC, **_VBlank** 0x0205BDD0,
@@ -50,16 +50,16 @@ animal (0x34..0x36 the player's pets, >= 0x37 `GameData::animals[arg - 0x37]`, -
 
 | game | state (ctor) | 5-slot class (ctor, vtable, size) | play counter / high score var | after-game scripts | reward |
 |---|---|---|---|---|---|
-| A | 0x2E (**ConsoleStateA_Construct** 0x020832DC) | `ConsoleGameA` (0x020856A8, data_0218892c, 0x93D8) | 0xB7 / 0xBB | 0x74..0x77 at 50/100/300/500 plays | animal value +0..2 by score (data_02151228 thresholds); pet 0x34: Unk5E64Rec value |
-| B | 0x30 (**ConsoleStateB_Construct** 0x02083C20) | `ConsoleGameB` (0x0208759C, data_02188910, 0xD528) | 0xB9 / 0xBD | 0x7B..0x7D at 100/300/700 | colours > 80 % cleared -> animal colour bits, item 0x2E/0x2F/0x30 by count with the animal's quality *(guess: wool)* |
-| C | 0x2F (**ConsoleStateC_Construct** 0x0208453C) | `ConsoleGameC` (0x0208B114, data_021888f4, 0x9514) | 0xB8 / 0xBC | 0x7E..0x80 at 100/300/700 | item 0x16F/0x170/0x171 with the animal's quality *(guess: milk)* |
-| D | 0x31 (**ConsoleStateD_Construct** 0x02084DA4) | `ConsoleGameD` (0x0208CA8C, data_021888d8, 0x719C) | 0xB5 / 0xBA | 0x70..0x73 at 50/100/300/500 | rank 1..3 (s_ConsoleRankLimits) added to the animal/pet value |
+| A | 0x2E (**ConsoleStateA_Construct** 0x020832DC) | `ConsoleGameA` (0x020856A8, vtbl_ConsoleGameA, 0x93D8) | 0xB7 / 0xBB | 0x74..0x77 at 50/100/300/500 plays | animal value +0..2 by score (s_ConsoleGameA_ScoreLimit3 thresholds); pet 0x34: Unk5E64Rec value |
+| B | 0x30 (**ConsoleStateB_Construct** 0x02083C20) | `ConsoleGameB` (0x0208759C, vtbl_ConsoleGameB, 0xD528) | 0xB9 / 0xBD | 0x7B..0x7D at 100/300/700 | colours > 80 % cleared -> animal colour bits, item 0x2E/0x2F/0x30 by count with the animal's quality *(guess: wool)* |
+| C | 0x2F (**ConsoleStateC_Construct** 0x0208453C) | `ConsoleGameC` (0x0208B114, vtbl_ConsoleGameC, 0x9514) | 0xB8 / 0xBC | 0x7E..0x80 at 100/300/700 | item 0x16F/0x170/0x171 with the animal's quality *(guess: milk)* |
+| D | 0x31 (**ConsoleStateD_Construct** 0x02084DA4) | `ConsoleGameD` (0x0208CA8C, vtbl_ConsoleGameD, 0x719C) | 0xB5 / 0xBA | 0x70..0x73 at 50/100/300/500 | rank 1..3 (s_ConsoleRankLimits) added to the animal/pet value |
 
 Gameplay as far as the code shows:
 - **A**: each pen point near an existing sprite advances its state (0/2/4/6), otherwise a new
   sprite is placed (up to 127, `count1A08`); `ConsoleGameA_UpdateSprites` (0x020873DC) ages
   them back and sums the score (10/20/30/150 per sprite state). A bonus target at a random
-  position from `data_02152618` starts a 180-frame bonus when hit.
+  position from `s_ConsoleGameA_StartPositions` starts a 180-frame bonus when hit.
 - **B**: the pen erases the BG1 picture; `ConsoleGameB_CountColours` (0x02089800)
   counts the pixels of up to 6 colours (animal colour bits,
   `animalValue`) and `ConsoleGameB_UpdateProgress` (0x0208ACF0) the colours above 80 %.
@@ -100,7 +100,7 @@ above, change to the next state, restore the field BGM):
 src/console_screen_game_0208f15c.cpp holds a second copy of each game as a 7-slot `ScreenGame`
 (include/game/ConsoleScreenGame.h): {D1, D0, Start, Update (returns `done`), Draw, VBlank
 (OAM + screens to VRAM), IsBusy (advances `exitStep`, FALSE at 7)}. These play themselves: the
-pen moves automatically through waypoint tables (`data_021527fc`, `..808`, `..814`, `..828`) with
+pen moves automatically through waypoint tables (`s_ConsoleScreenGameA_Waypoints`, `..808`, `..814`, `..828`) with
 **Console_GetDirection** (0x0208F15C) and **Console_MoveByDirection** (0x0208F240), driven by the
 screen's exitStep sequence. They are the demonstrations of the station tutorial lessons: state 0x40
 (`ScriptedProgram`, src/scripted_program_02052ddc.cpp) creates one in `ScriptedProgram_StartGame` on message
@@ -127,10 +127,10 @@ Extra copies: **ConsoleScreenGameA_UpdateSprites** 0x02090DA0, **ConsoleScreenGa
 - **Console_PlayKindJingle** (0x02097D60, SE 0xAC..0xB9 by kind), **Console_ApplyColourMask**
   (0x02097E58, mask at file offset 0x40000), **Console_MergeBg1Chars** (0x020982E8).
 - `ConsoleSprites` (0x1AD8 bytes, ConsoleGame.h): reward sprites by rank, 8/4/4/0 entries of
-  `data_02151598`: **ConsoleSprites_Construct** 0x02098318, **_Dtor** 0x020983D8, **_Start**
+  `s_ConsoleResultSprites`: **ConsoleSprites_Construct** 0x02098318, **_Dtor** 0x020983D8, **_Start**
   0x020983DC, **_Update** 0x0209849C.
 - `TouchFx02098588` (TouchAnimalFx.h; ConsoleGame.h calls the same object `ConsoleSprites`): 18
-  sprites at `data_02152928` shown one by one, started only after a new high score:
+  sprites at `s_TouchFx_SpritesReset_0` shown one by one, started only after a new high score:
   **TouchFx_SpritesInit** 0x02098588, dtor 0x02098648, **TouchFx_SpritesReset** 0x0209864C (src/touch_fx_0209864c.cpp),
   **TouchFx_SpritesUpdate** 0x020986F8.
 - Falling particles `TouchFx0209881c` (game B, +0xD4BC): **TouchFx_ParticlesInit** 0x0209881C,
@@ -138,10 +138,10 @@ Extra copies: **ConsoleScreenGameA_UpdateSprites** 0x02090DA0, **ConsoleScreenGa
 - Rising sprites `TouchFx02098bcc` (game D, +0x7100): **TouchFx_RisingInit** 0x02098BCC,
   `TouchFx_RisingDestroy` / `_Clear` / `_Update` / `_Spawn` (0x02098C84 .. 0x02098DD4).
 
-Tables: `data_021511a4` (BG2 tile base per kind), `data_02151228` (score thresholds per kind,
-4 s16), `s_ConsoleRankLimits` (game D rank limits), `data_021514e8` / `data_02151388` /
-`data_02151438` / `data_02151174` (file offset/size pairs per kind or language),
-`data_02152618` (bonus target positions), `data_02151b18` (game D per-kind data).
+Tables: `s_ConsolePicturePos` (BG2 tile base per kind), `s_ConsoleGameA_ScoreLimit3` (score thresholds per kind,
+4 s16), `s_ConsoleRankLimits` (game D rank limits), `s_ConsoleKindCharSpans` / `s_ConsoleKindStartCharSpans` /
+`s_ConsoleKindPaletteSpans` / `s_ConsoleStateA_Construct_0` (file offset/size pairs per kind or language),
+`s_ConsoleGameA_StartPositions` (bonus target positions), `s_ConsoleGameD_Targets` (game D per-kind data).
 Input globals used directly: `g_TouchFlags` (touch flags), `g_KeysPressed` (pressed keys),
 `g_TouchX` / `g_TouchY` (touch x / y).
 
@@ -150,7 +150,7 @@ Input globals used directly: `g_TouchFlags` (touch flags), `g_KeysPressed` (pres
 `ContestEntryState` (include/game/ContestEntry.h, over TalkScreenState, states 0x5B..0x5E =
 0x5A + kind 1..4), lists the player's animals of one kind in a talk window and asks to enter
 one; when opened from the shop states 0x42/0x43 it shows the money and waits for a price script.
-Vtable `data_02183440`: **ContestEntry_Construct** 0x0205BF9C (called from
+Vtable `vtbl_ContestEntry`: **ContestEntry_Construct** 0x0205BF9C (called from
 `StateMachine_CreateState`), **_Dtor** 0x0205C410, **_DeletingDtor** 0x0205C534,
 **_Update** 0x0205C660 (16 KB, asm; draft + generator under batch BE), base Draw 0x0201834C,
 **_DrawMain** 0x02060760, **_VBlank** 0x020607A8, **_PostVBlank** 0x020607C4 (returns to
@@ -179,9 +179,9 @@ Source: src/cartridge_020986f8.cpp (which also holds the touch-animal effects 0x
 ## Cooking (not a mini game)
 
 src/fryingpan_0204abdc.cpp matches the ingredients put into a utensil against that utensil's
-recipe file (`data_0214d060`: path + record count, records `CookRecipe` 0x2D4 bytes) and returns
+recipe file (`s_RecipeFiles`: path + record count, records `CookRecipe` 0x2D4 bytes) and returns
 the dish plus its stamina/fatigue values; no match gives the utensil's failed dish
-(`data_0214d090`). Caller: the cooking result state 0x7F (`CookResult_Draw`, src/cook_result_020488f0.cpp;
+(`s_FailedDishes`). Caller: the cooking result state 0x7F (`CookResult_Draw`, src/cook_result_020488f0.cpp;
 the `Cooking` object is the `CookResultState` itself); the values are stamina / fatigue.
 **Cooking_MatchRecipe** 0x0204ABDC, **Cooking_TakeRequired** 0x0204AE28 (all required items),
 **Cooking_TakeAnyOf** 0x0204AF98 (one of a group), **Cooking_OnlyExtrasLeft** 0x0204B0B8,
@@ -191,7 +191,7 @@ The cooking screens are states 0x74..0x7F. Shared session block `CookSession` at
 (1 = free cooking), recipe +8, utensil +0xC (0 frying pan, 1 pot, 2 oven, 3 mixer, 4 steamer, 5 none),
 up to 8 items +0x10; `Cooking_SetIngredientList` / `Cooking_GetIngredientList`). Recipe path: dish list
 0x74 + utensil -> recipe page 0x7A (`CookRecipe_*`) -> Cook, or pick ingredients 0x7C
-(`RecipeIngredientMenu_*`) -> utensil 0x7D (`UtensilMenu_*`, owned utensils by `Building_GetOwnedBit`) ->
+(`RecipeIngredientMenu_*`) -> utensil 0x7D (`UtensilMenu_*`, owned utensils by `House_HasFurniture`) ->
 confirm 0x7E (`CookConfirm_*`) -> result 0x7F. Free path: pick 0x7B (`IngredientMenu_*`, rucksack and
 refrigerator, only items of kind 1) -> 0x7D -> 0x7E -> 0x7F. 0x7F removes the ingredients
 (`Cooking_RemoveIngredients`), matches the recipe, adds the dish (`Cooking_AddDish`). Failed dishes are the

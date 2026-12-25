@@ -96,8 +96,8 @@ file that fits the diff you are looking at.
   `void func_XXXXXXXX(void);` and data as `extern char data_XXXXXXXX[];`. The asm blocks need those
   declarations (the inline assembler rejects undeclared names), so:
   * put `#include`s and type/class definitions **above** the top `extern "C" {`;
-  * to give data a real type, **edit its declaration in place** (`extern char data_021c0e20[];` →
-    `extern GameData *data_021c0e20;`) – never add a second, different declaration (the deliberate
+  * to give data a real type, **edit its declaration in place** (`extern char g_GameData[];` →
+    `extern GameData *g_GameData;`) – never add a second, different declaration (the deliberate
     exception: namespace views, idioms/globals_data.md);
   * when a function becomes C++, **keep** its `void func_XXXXXXXX(void);` line while asm in the file
     still calls it; after `rename.py` it reads `void _ZN...(void);`, which is how asm reaches the method;
@@ -105,7 +105,7 @@ file that fits the diff you are looking at.
 * Writing a function as a C++ method or with a C++ (non-`extern "C"`) signature changes its linker name
   to the mangled name. Then run `python tools/rename.py func_XXXXXXXX <mangled name>` (fmatch prints the
   compiled name as `[compiled: ...]`): it updates symbols.txt, every reference in src/include, and logs
-  the rename. Do the same to give data symbols real names (`python tools/rename.py data_021c0e20 g_GameData`).
+  the rename. Do the same to give data symbols real names (`python tools/rename.py g_GameData g_GameData`).
 * Don't give C++ methods `func_XXXXXXXX` names; renames of that symbol would rewrite them.
 * Asm functions can be typed: `asm int f(int x) { nofralloc ... }` keeps C callers in the same file
   compiling (tools/restore_asm.py reuses a declared prototype).
@@ -118,7 +118,7 @@ file that fits the diff you are looking at.
 * A file owns its data only after its data pass (next section). Until then its string literals, tables,
   vtables and globals live in the original data (dsd's delinked objects), and the code must contain **no
   string literals, no `static`/global variable definitions, no const tables** - reference the original
-  objects instead: `extern "C" const char data_02175050[];` (fmatch warns if the object defines data).
+  objects instead: `extern "C" const char s_Txt_ReadingList_RebuildPage_FR[];` (fmatch warns if the object defines data).
 * `static` local helper functions are fine (they are code).
 
 ## Data pass (making a file own its data)
@@ -149,7 +149,9 @@ commits per file. Missing steps in the list above: dsd needs a symbol at the end
 --add` one at the next object), and `--fold` rewrites relocs.txt (commit it). Layout idioms:
 idioms/globals_data.md "Data pass: layout" [DP]. Round 2: `autoall.py` (any C++ file: every dsd object as
 a namespace-view definition after the functions), `autobss_c.py` (C library .bss), `endsyms.py [--add]`
-(range-end symbols); idioms/globals_data.md [DP2]. `statics.py [SYM]`: function-local statics in a
+(range-end symbols); idioms/globals_data.md [DP2]. `typed.py FILE [SYM=TYPE...]`: writes the raw
+tables of a pass with their real fields (types from the declarations and headers) and checks the result; afterwards
+`python tools/pointer_check.py` must find no pointer written as a number. `statics.py [SYM]`: function-local statics in a
 .bss (one dsd symbol, per-function offsets; idioms/globals_data.md [PD]).
 
 Worked examples: `src/unk/unk_02001588.cpp` (class `SingletonBase`: its destructor defines D1/D0 and the

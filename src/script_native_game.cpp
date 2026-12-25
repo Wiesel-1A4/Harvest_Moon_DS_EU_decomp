@@ -797,16 +797,16 @@ int Recipe_IsCategoryKnown(int);
 int SpriteWork_IsJobTimerFull(void);
 int GameVar_Add(int, int);
 int FishRecord_GetCount(int);
-int Building_SetOwnedBit(int, int);
+int House_SetFurniture(int, int);
 int Building_GetHouseLevel(void);
-int Building_Count12To14(void);
-int Building_GetUnk2(int);
-void Building_SetUnk2(int, int);
+int Basement_CountRooms(void);
+int Basement_GetSeasonStone(int);
+void Basement_SetSeasonStone(int, int);
 void Building_SetStock(int, int);
 int Building_GetStock(int);
 void Building_AddStock(int, int);
 void Building_SubStock(int, int);
-int Barn_MapIdToIndex(int);
+int Building_ToStockKind(int);
 void Barn_AssignAnimal(int);
 void Barn_StartIncubation(int, int, int);
 int Barn_IsBusy(int, int);
@@ -1899,7 +1899,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     }
     case 0x9f: {
         BOOL b = POP() != 0;
-        Building_SetOwnedBit(POP(), b);
+        House_SetFurniture(POP(), b);
         return 1;
     }
     case 0x8e: {
@@ -2074,13 +2074,13 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     case 0xbc: {
         int a1 = POP();
         int a2 = POP();
-        int t1 = Barn_MapIdToIndex(a2);
+        int t1 = Building_ToStockKind(a2);
         Building_SetStock(t1, (s16)a1);
         return 1;
     }
     case 0xbd: {
         int a1 = POP();
-        int t1 = Barn_MapIdToIndex(a1);
+        int t1 = Building_ToStockKind(a1);
         int t2 = Building_GetStock(t1);
         PUSH(t2);
         return 1;
@@ -2088,14 +2088,14 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
     case 0xbe: {
         int a1 = POP();
         int a2 = POP();
-        int t1 = Barn_MapIdToIndex(a2);
+        int t1 = Building_ToStockKind(a2);
         Building_AddStock(t1, (s16)a1);
         return 1;
     }
     case 0xbf: {
         int a1 = POP();
         int a2 = POP();
-        int t1 = Barn_MapIdToIndex(a2);
+        int t1 = Building_ToStockKind(a2);
         Building_SubStock(t1, (s16)a1);
         return 1;
     }
@@ -2690,19 +2690,19 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         return 1;
     }
     case 0x11a: {
-        int t1 = Building_Count12To14();
+        int t1 = Basement_CountRooms();
         PUSH(t1);
         return 0;
     }
     case 0x11b: {
         int a1 = POP();
-        int t1 = Building_GetUnk2(a1);
+        int t1 = Basement_GetSeasonStone(a1);
         PUSH(t1);
         return 0;
     }
     case 0x11c: {
         int a1 = POP();
-        Building_SetUnk2(POP(), a1);
+        Basement_SetSeasonStone(POP(), a1);
         if (a1 != -1) {
             int s = F(s32, 0xc94);
             if (s >= 0x31 || s <= 0x33) {
