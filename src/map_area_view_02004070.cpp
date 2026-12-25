@@ -58,7 +58,7 @@ struct MavArrowPos {
     u8 x;
     u8 y;
 };
-extern const MavArrowPos s_MapAreaView_Update_0[];
+extern const MavArrowPos s_MapAreaViewArrowPos[];
 extern char vtbl_State[];
 extern char vtbl_TouchRect[];
 extern char vtbl_MapAreaView[];
@@ -584,7 +584,7 @@ BOOL MapAreaView_Update(MapAreaView *self, FieldScene *scene) {
         if (self->unk1EBC == 0) {
             if (g_TouchFlags & 0x10) {
                 for (u32 i = 0; i < 4; i++) {
-                    if (MavTouchRect(s_MapAreaView_Update_0[i].x, s_MapAreaView_Update_0[i].y, w, h)
+                    if (MavTouchRect(s_MapAreaViewArrowPos[i].x, s_MapAreaViewArrowPos[i].y, w, h)
                             .Contains(g_TouchX, g_TouchY)) {
                         static int speed = MavSpeedInit(0x200);
                         switch (i) {
@@ -797,8 +797,6 @@ static void EmitVtables(void *p) {
  * A namespace view: the code above keeps its own declarations of these names.
  */
 namespace dp_def {
-struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
-struct DpBytes3 { u8 b[3]; };  /* byte table outside a char-array section */
 extern "C" {
 void TouchRect_Dtor(void);
 void TouchRect_DeletingDtor(void);
@@ -838,8 +836,12 @@ void _ZThn48_N12UiButtonBaseD0Ev(void);
 void _ZN11UiTouchBaseD1Ev(void);
 void _ZN11UiTouchBaseD0Ev(void);
 #pragma explicit_zero_data on
-extern const u32 s_MapAreaView_Update_0[] = {
-    0xa8740074, 0x54e85400,
+/* {x, y} of the four scroll arrows (up, down, left, right). */
+extern const MavArrowPos s_MapAreaViewArrowPos[] = {
+    { 116,   0 },
+    { 116, 168 },
+    {   0,  84 },
+    { 232,  84 },
 };
 u32 data_02174918[] = {
     0x00000000, 0x00000000,

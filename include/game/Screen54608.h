@@ -14,7 +14,7 @@
  * (src/card_game_0205a558.cpp, layout of MenuState). Only the fields used here are named.
  * The matching game deals 14 cards (6 pairs + 2 single cards, cards[]); the computer opponent
  * remembers the last five turned slots (history[], marked by the arr3190 sprites) with a chance
- * per level from s_CardMatch_UpdateCard_0 (src/card_game_020594ac.cpp).
+ * per level from s_CardMatchMemoryChance (src/card_game_020594ac.cpp).
  */
 struct CardTable {
     void *vtable;                 /* 0x0000 */
@@ -63,7 +63,7 @@ struct CardTable {
     u16 medalsChr;                /* 0x33CE: first character of the medals text */
     s8 betState;                   /* 0x33D0: 1 = bet menu shown, 2 = bet placed */
     s8 rnd[5];                    /* 0x33D1: per sprite of arr328C: frames until it animates again */
-    s8 level;                     /* 0x33D6: opponent level (s_CardMatch_UpdateCard_0) */
+    s8 level;                     /* 0x33D6: opponent level (s_CardMatchMemoryChance) */
     s8 unk33D7;                   /* 0x33D7 */
     s8 history[5];                /* 0x33D8: last turned slots (-1 = forgotten) */
     s8 opponentScript[0xA];              /* 0x33DD: opponent script (card slots, 0x78 turn, 0x79 compare, 0x7A done) */

@@ -9,7 +9,7 @@
 #include "game/GameData.h"
 #include "game/data_table.h"
 
-/* State per cooking tool (s_CookRecipe_Update_0, 6 ints). */
+/* State per cooking tool (s_CookRecipeToolStates, 6 ints). */
 struct StateTable6 {
     int v[6];
 };
@@ -62,7 +62,7 @@ void Pal_MarkObjExtDirty(int a0);
 void Pal_ApplyObjExtBlend(BOOL mainScreen);
 void SpriteMgr_Add(void *a0, int a1, int a2, UiPos *pos, int a4);
 
-extern const StateTable6 s_CookRecipe_Update_0;
+extern const StateTable6 s_CookRecipeToolStates;
 extern char vtbl_ConsObj[];
 extern char vtbl_StateMsg[];
 extern char s_EmptyString[];
@@ -135,7 +135,7 @@ int CookRecipe_Update(CookRecipeScreen *self) {
         }
     } else if (self->btn5CF8.touch.state == 1 && self->nextState == self->id) {
         Cooking_SetIngredientList(NULL, 0);
-        StateTable6 states = s_CookRecipe_Update_0;
+        StateTable6 states = s_CookRecipeToolStates;
         self->nextState = states.v[self->tool];
         Sound_PlaySeq(0x6d, 2);
         Fade_Start(6, 1, 0);
@@ -211,7 +211,8 @@ CookRecipeScreen *CookRecipe_DeletingDtor(CookRecipeScreen *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const StateTable6 s_CookRecipe_Update_0 = {
+/* Per cooking tool: the state to change to. */
+extern const StateTable6 s_CookRecipeToolStates = {
     { 116, 117, 118, 119, 120, 121 },
 };
 extern const MenuTemplates s_MenuTemplates_0214cb40 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };

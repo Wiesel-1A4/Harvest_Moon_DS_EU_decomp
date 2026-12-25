@@ -26,7 +26,7 @@ u32 Shipment_GetCount(int i);
 
 extern "C" {
 
-extern const int s_FarmAssetsMenu_LayoutRecipes_0[];           /* button state per recipe category */
+extern const int s_FarmAssetsRecipeButtonIds[];           /* button state per recipe category */
 extern const char *s_FarmAssetsMenu_LayoutRecipes_DE[5];  /* recipe count formats per language - 1 */
 extern const char *s_FarmAssetsMenu_LayoutRecipes_1_DE[5];  /* the same for German */
 extern GameData *g_GameData;
@@ -55,7 +55,7 @@ void FarmAssetsMenu_LayoutRecipes(FarmAssetsMenu *self, int x, int y, int msg) {
             break;
         }
     }
-    self->ids[self->btnCount] = n ? s_FarmAssetsMenu_LayoutRecipes_0[i] : 0;
+    self->ids[self->btnCount] = n ? s_FarmAssetsRecipeButtonIds[i] : 0;
     FarmAssetsMenu_AddButton(self, x * 8 + 0x28, y * 8 + 8, &self->buttons[self->btnCount++], 0x2b);
     u16 chr = self->baseChr + 0x23c;
     int lang = g_GameData->language;
@@ -284,7 +284,7 @@ void FarmAssetsMenu_DrawBar(FarmAssetsMenu *self, int x, int y, int value, int m
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const int s_FarmAssetsMenu_LayoutRecipes_0[] = {
+extern const int s_FarmAssetsRecipeButtonIds[] = {
     20, 21, 22, 23, 24, 25,
 };
 extern const MenuTemplates s_MenuTemplates_0214b510 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };

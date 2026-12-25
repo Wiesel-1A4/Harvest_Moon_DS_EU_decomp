@@ -12,11 +12,11 @@ struct MineItemName {
 
 extern "C" {
 
-extern const MineItemName s_MineItemNames_A[];
-extern const MineItemName s_MineItemNames_B[];
-extern const MineItemName s_MineItemNames_C[];
-extern const MineItemName s_MineItemNames_D[];
-extern const MineItemName s_MineItemNames_E[];
+extern const MineItemName s_MineItemNames_FR[];
+extern const MineItemName s_MineItemNames_DE[];
+extern const MineItemName s_MineItemNames_IT[];
+extern const MineItemName s_MineItemNames_ES[];
+extern const MineItemName s_MineItemNames_EN[];
 extern GameData *g_GameData;
 int MineItemsMenu_GetEntrySprite(TextListMenu *self, int id, int *extra);
 const char *Item_GetNameStr(const Item *item);
@@ -26,32 +26,32 @@ const char *Item_GetNameStr(const Item *item);
 const char *MineItemsMenu_GetEntryName(TextListMenu *self, int id) {
     if (g_GameData->language == 2) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == s_MineItemNames_A[i].id) {
-                return s_MineItemNames_A[i].name;
+            if (id == s_MineItemNames_FR[i].id) {
+                return s_MineItemNames_FR[i].name;
             }
         }
     } else if (g_GameData->language == 3) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == s_MineItemNames_B[i].id) {
-                return s_MineItemNames_B[i].name;
+            if (id == s_MineItemNames_DE[i].id) {
+                return s_MineItemNames_DE[i].name;
             }
         }
     } else if (g_GameData->language == 4) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == s_MineItemNames_C[i].id) {
-                return s_MineItemNames_C[i].name;
+            if (id == s_MineItemNames_IT[i].id) {
+                return s_MineItemNames_IT[i].name;
             }
         }
     } else if (g_GameData->language == 5) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == s_MineItemNames_D[i].id) {
-                return s_MineItemNames_D[i].name;
+            if (id == s_MineItemNames_ES[i].id) {
+                return s_MineItemNames_ES[i].name;
             }
         }
     } else if (g_GameData->language == 1) {
         for (u32 i = 0; i < 0x13; i++) {
-            if (id == s_MineItemNames_E[i].id) {
-                return s_MineItemNames_E[i].name;
+            if (id == s_MineItemNames_EN[i].id) {
+                return s_MineItemNames_EN[i].name;
             }
         }
     }
@@ -164,116 +164,118 @@ extern char s_Txt_MineItemNames_E_16_1[];
 extern char s_Txt_MineItemNames_E_17_1[];
 extern char s_Txt_MineItemNames_E_18_1[];
 #pragma explicit_zero_data on
-extern const u32 s_MineItemNames_A[] = {
-    0x00000002,
+/* Short names of the mine finds for the list, by language: {list entry id, name}; 19 per language. */
+extern const MineItemName s_MineItemNames_FR[] = {
+    { 0x02, s_Txt_MineItemNames_A_0_1 },
+    { 0x03, s_Txt_MineItemNames_A_1_1 },
+    { 0x09, s_Txt_MineItemNames_A_2_1 },
+    { 0x16, s_Txt_MineItemNames_A_3_1 },
+    { 0x17, s_Txt_MineItemNames_A_4_1 },
+    { 0x18, s_Txt_MineItemNames_A_5_1 },
+    { 0x19, s_Txt_MineItemNames_A_6_1 },
+    { 0x1A, s_Txt_MineItemNames_A_7_1 },
+    { 0x1B, s_Txt_MineItemNames_A_8_1 },
+    { 0x1C, s_Txt_MineItemNames_A_9_1 },
+    { 0x1D, s_Txt_MineItemNames_A_10_1 },
+    { 0x1E, s_Txt_MineItemNames_A_11_1 },
+    { 0x1F, s_Txt_MineItemNames_A_12_1 },
+    { 0x20, s_Txt_MineItemNames_A_13_1 },
+    { 0x21, s_Txt_MineItemNames_A_14_1 },
+    { 0x22, s_Txt_MineItemNames_A_15_1 },
+    { 0x23, s_Txt_MineItemNames_A_16_1 },
+    { 0x24, s_Txt_MineItemNames_A_17_1 },
+    { 0x25, s_Txt_MineItemNames_A_18_1 },
 };
-extern void *const data_0214bb90[] = {
-    (void *)s_Txt_MineItemNames_A_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_A_1_1,
-    (void *)0x9, (void *)s_Txt_MineItemNames_A_2_1, (void *)0x16,
-    (void *)s_Txt_MineItemNames_A_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_A_4_1,
-    (void *)0x18, (void *)s_Txt_MineItemNames_A_5_1, (void *)0x19,
-    (void *)s_Txt_MineItemNames_A_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_A_7_1,
-    (void *)0x1b, (void *)s_Txt_MineItemNames_A_8_1, (void *)0x1c,
-    (void *)s_Txt_MineItemNames_A_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_A_10_1,
-    (void *)0x1e, (void *)s_Txt_MineItemNames_A_11_1, (void *)0x1f,
-    (void *)s_Txt_MineItemNames_A_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_A_13_1,
-    (void *)0x21, (void *)s_Txt_MineItemNames_A_14_1, (void *)0x22,
-    (void *)s_Txt_MineItemNames_A_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_A_16_1,
-    (void *)0x24, (void *)s_Txt_MineItemNames_A_17_1, (void *)0x25,
-    (void *)s_Txt_MineItemNames_A_18_1,
+extern const MineItemName s_MineItemNames_DE[] = {
+    { 0x02, s_Txt_MineItemNames_B_0_1 },
+    { 0x03, s_Txt_MineItemNames_B_1_1 },
+    { 0x09, s_Txt_MineItemNames_B_2_1 },
+    { 0x16, s_Txt_MineItemNames_B_3_1 },
+    { 0x17, s_Txt_MineItemNames_B_4_1 },
+    { 0x18, s_Txt_MineItemNames_B_5_1 },
+    { 0x19, s_Txt_MineItemNames_B_6_1 },
+    { 0x1A, s_Txt_MineItemNames_B_7_1 },
+    { 0x1B, s_Txt_MineItemNames_B_8_1 },
+    { 0x1C, s_Txt_MineItemNames_B_9_1 },
+    { 0x1D, s_Txt_MineItemNames_B_10_1 },
+    { 0x1E, s_Txt_MineItemNames_B_11_1 },
+    { 0x1F, s_Txt_MineItemNames_B_12_1 },
+    { 0x20, s_Txt_MineItemNames_B_13_1 },
+    { 0x21, s_Txt_MineItemNames_B_14_1 },
+    { 0x22, s_Txt_MineItemNames_B_15_1 },
+    { 0x23, s_Txt_MineItemNames_B_16_1 },
+    { 0x24, s_Txt_MineItemNames_B_17_1 },
+    { 0x25, s_Txt_MineItemNames_B_18_1 },
 };
-extern const u32 s_MineItemNames_B[] = {
-    0x00000002,
+extern const MineItemName s_MineItemNames_IT[] = {
+    { 0x02, s_Txt_MineItemNames_C_0_1 },
+    { 0x03, s_Txt_MineItemNames_C_1_1 },
+    { 0x09, s_Txt_MineItemNames_C_2_1 },
+    { 0x16, s_Txt_MineItemNames_C_3_1 },
+    { 0x17, s_Txt_MineItemNames_C_4_1 },
+    { 0x18, s_Txt_MineItemNames_C_5_1 },
+    { 0x19, s_Txt_MineItemNames_C_6_1 },
+    { 0x1A, s_Txt_MineItemNames_C_7_1 },
+    { 0x1B, s_Txt_MineItemNames_C_8_1 },
+    { 0x1C, s_Txt_MineItemNames_C_9_1 },
+    { 0x1D, s_Txt_MineItemNames_C_10_1 },
+    { 0x1E, s_Txt_MineItemNames_C_11_1 },
+    { 0x1F, s_Txt_MineItemNames_C_12_1 },
+    { 0x20, s_Txt_MineItemNames_C_13_1 },
+    { 0x21, s_Txt_MineItemNames_C_14_1 },
+    { 0x22, s_Txt_MineItemNames_C_15_1 },
+    { 0x23, s_Txt_MineItemNames_C_16_1 },
+    { 0x24, s_Txt_MineItemNames_C_17_1 },
+    { 0x25, s_Txt_MineItemNames_C_18_1 },
 };
-extern void *const data_0214bc28[] = {
-    (void *)s_Txt_MineItemNames_B_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_B_1_1,
-    (void *)0x9, (void *)s_Txt_MineItemNames_B_2_1, (void *)0x16,
-    (void *)s_Txt_MineItemNames_B_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_B_4_1,
-    (void *)0x18, (void *)s_Txt_MineItemNames_B_5_1, (void *)0x19,
-    (void *)s_Txt_MineItemNames_B_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_B_7_1,
-    (void *)0x1b, (void *)s_Txt_MineItemNames_B_8_1, (void *)0x1c,
-    (void *)s_Txt_MineItemNames_B_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_B_10_1,
-    (void *)0x1e, (void *)s_Txt_MineItemNames_B_11_1, (void *)0x1f,
-    (void *)s_Txt_MineItemNames_B_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_B_13_1,
-    (void *)0x21, (void *)s_Txt_MineItemNames_B_14_1, (void *)0x22,
-    (void *)s_Txt_MineItemNames_B_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_B_16_1,
-    (void *)0x24, (void *)s_Txt_MineItemNames_B_17_1, (void *)0x25,
-    (void *)s_Txt_MineItemNames_B_18_1,
+extern const MineItemName s_MineItemNames_ES[] = {
+    { 0x02, s_Txt_MineItemNames_D_0_1 },
+    { 0x03, s_Txt_MineItemNames_D_1_1 },
+    { 0x09, s_Txt_MineItemNames_D_2_1 },
+    { 0x16, s_Txt_MineItemNames_D_3_1 },
+    { 0x17, s_Txt_MineItemNames_D_4_1 },
+    { 0x18, s_Txt_MineItemNames_D_5_1 },
+    { 0x19, s_Txt_MineItemNames_D_6_1 },
+    { 0x1A, s_Txt_MineItemNames_D_7_1 },
+    { 0x1B, s_Txt_MineItemNames_D_8_1 },
+    { 0x1C, s_Txt_MineItemNames_D_9_1 },
+    { 0x1D, s_Txt_MineItemNames_D_10_1 },
+    { 0x1E, s_Txt_MineItemNames_D_11_1 },
+    { 0x1F, s_Txt_MineItemNames_D_12_1 },
+    { 0x20, s_Txt_MineItemNames_D_13_1 },
+    { 0x21, s_Txt_MineItemNames_D_14_1 },
+    { 0x22, s_Txt_MineItemNames_D_15_1 },
+    { 0x23, s_Txt_MineItemNames_D_16_1 },
+    { 0x24, s_Txt_MineItemNames_D_17_1 },
+    { 0x25, s_Txt_MineItemNames_D_18_1 },
 };
-extern const u32 s_MineItemNames_C[] = {
-    0x00000002,
+extern const MineItemName s_MineItemNames_EN[] = {
+    { 0x02, s_Txt_MineItemNames_E_0_1 },
+    { 0x03, s_Txt_MineItemNames_E_1_1 },
+    { 0x09, s_Txt_MineItemNames_E_2_1 },
+    { 0x16, s_Txt_MineItemNames_E_3_1 },
+    { 0x17, s_Txt_MineItemNames_E_4_1 },
+    { 0x18, s_Txt_MineItemNames_E_5_1 },
+    { 0x19, s_Txt_MineItemNames_E_6_1 },
+    { 0x1A, s_Txt_MineItemNames_E_7_1 },
+    { 0x1B, s_Txt_MineItemNames_E_8_1 },
+    { 0x1C, s_Txt_MineItemNames_E_9_1 },
+    { 0x1D, s_Txt_MineItemNames_E_10_1 },
+    { 0x1E, s_Txt_MineItemNames_E_11_1 },
+    { 0x1F, s_Txt_MineItemNames_E_12_1 },
+    { 0x20, s_Txt_MineItemNames_E_13_1 },
+    { 0x21, s_Txt_MineItemNames_E_14_1 },
+    { 0x22, s_Txt_MineItemNames_E_15_1 },
+    { 0x23, s_Txt_MineItemNames_E_16_1 },
+    { 0x24, s_Txt_MineItemNames_E_17_1 },
+    { 0x25, s_Txt_MineItemNames_E_18_1 },
 };
-extern void *const data_0214bcc0[] = {
-    (void *)s_Txt_MineItemNames_C_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_C_1_1,
-    (void *)0x9, (void *)s_Txt_MineItemNames_C_2_1, (void *)0x16,
-    (void *)s_Txt_MineItemNames_C_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_C_4_1,
-    (void *)0x18, (void *)s_Txt_MineItemNames_C_5_1, (void *)0x19,
-    (void *)s_Txt_MineItemNames_C_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_C_7_1,
-    (void *)0x1b, (void *)s_Txt_MineItemNames_C_8_1, (void *)0x1c,
-    (void *)s_Txt_MineItemNames_C_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_C_10_1,
-    (void *)0x1e, (void *)s_Txt_MineItemNames_C_11_1, (void *)0x1f,
-    (void *)s_Txt_MineItemNames_C_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_C_13_1,
-    (void *)0x21, (void *)s_Txt_MineItemNames_C_14_1, (void *)0x22,
-    (void *)s_Txt_MineItemNames_C_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_C_16_1,
-    (void *)0x24, (void *)s_Txt_MineItemNames_C_17_1, (void *)0x25,
-    (void *)s_Txt_MineItemNames_C_18_1,
-};
-extern const u32 s_MineItemNames_D[] = {
-    0x00000002,
-};
-extern void *const data_0214bd58[] = {
-    (void *)s_Txt_MineItemNames_D_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_D_1_1,
-    (void *)0x9, (void *)s_Txt_MineItemNames_D_2_1, (void *)0x16,
-    (void *)s_Txt_MineItemNames_D_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_D_4_1,
-    (void *)0x18, (void *)s_Txt_MineItemNames_D_5_1, (void *)0x19,
-    (void *)s_Txt_MineItemNames_D_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_D_7_1,
-    (void *)0x1b, (void *)s_Txt_MineItemNames_D_8_1, (void *)0x1c,
-    (void *)s_Txt_MineItemNames_D_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_D_10_1,
-    (void *)0x1e, (void *)s_Txt_MineItemNames_D_11_1, (void *)0x1f,
-    (void *)s_Txt_MineItemNames_D_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_D_13_1,
-    (void *)0x21, (void *)s_Txt_MineItemNames_D_14_1, (void *)0x22,
-    (void *)s_Txt_MineItemNames_D_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_D_16_1,
-    (void *)0x24, (void *)s_Txt_MineItemNames_D_17_1, (void *)0x25,
-    (void *)s_Txt_MineItemNames_D_18_1,
-};
-extern const u32 s_MineItemNames_E[] = {
-    0x00000002,
-};
-extern void *const data_0214bdf0[] = {
-    (void *)s_Txt_MineItemNames_E_0_1, (void *)0x3, (void *)s_Txt_MineItemNames_E_1_1,
-    (void *)0x9, (void *)s_Txt_MineItemNames_E_2_1, (void *)0x16,
-    (void *)s_Txt_MineItemNames_E_3_1, (void *)0x17, (void *)s_Txt_MineItemNames_E_4_1,
-    (void *)0x18, (void *)s_Txt_MineItemNames_E_5_1, (void *)0x19,
-    (void *)s_Txt_MineItemNames_E_6_1, (void *)0x1a, (void *)s_Txt_MineItemNames_E_7_1,
-    (void *)0x1b, (void *)s_Txt_MineItemNames_E_8_1, (void *)0x1c,
-    (void *)s_Txt_MineItemNames_E_9_1, (void *)0x1d, (void *)s_Txt_MineItemNames_E_10_1,
-    (void *)0x1e, (void *)s_Txt_MineItemNames_E_11_1, (void *)0x1f,
-    (void *)s_Txt_MineItemNames_E_12_1, (void *)0x20, (void *)s_Txt_MineItemNames_E_13_1,
-    (void *)0x21, (void *)s_Txt_MineItemNames_E_14_1, (void *)0x22,
-    (void *)s_Txt_MineItemNames_E_15_1, (void *)0x23, (void *)s_Txt_MineItemNames_E_16_1,
-    (void *)0x24, (void *)s_Txt_MineItemNames_E_17_1, (void *)0x25,
-    (void *)s_Txt_MineItemNames_E_18_1, NULL, (void *)0x4,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    (void *)0x3, NULL, NULL,
-    NULL, NULL, NULL,
-    NULL, (void *)0x2, NULL,
-    NULL, NULL, NULL,
-    NULL, (void *)0x5, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    (void *)0x4, NULL, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, (void *)0x3,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    NULL, (void *)0x6, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, NULL,
-    (void *)0x2, NULL, NULL,
-    NULL, NULL, NULL,
-    NULL, NULL, (void *)0x4c,
-    (void *)0x4d, (void *)0x4e, (void *)0x4f,
+extern const u32 data_0214be84[] = {
+     0,  4,  0,  0,  0,  0,  0,  0,  3,  0,  0,  0,  0,  0,  0,  2,
+     0,  0,  0,  0,  0,  5,  0,  0,  0,  0,  0,  0,  0,  4,  0,  0,
+     0,  0,  0,  0,  0,  3,  0,  0,  0,  0,  0,  0,  0,  6,  0,  0,
+     0,  0,  0,  0,  0,  2,  0,  0,  0,  0,  0,  0,  0, 76, 77, 78,
+    79,
 };
 char s_Txt_MineItemNames_A_0_1[] = "Pi\xc1" "ce";
 char s_Txt_MineItemNames_A_1_1[] = "Herbe noire";

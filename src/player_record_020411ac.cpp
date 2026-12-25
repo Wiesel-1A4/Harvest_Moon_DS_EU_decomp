@@ -7,8 +7,8 @@
 
 extern "C" {
 
-extern const int s_ToolLevelLimits[];  /* = s_PlayerRecordMenu_DrawToolLevel_0 - 1 */
-extern const int s_PlayerRecordMenu_DrawToolLevel_0[];  /* tool experience thresholds {0, 6000, 18000, 36000, ...} */
+extern const int s_ToolLevelLimits[];  /* = s_ToolLevelNextLimits - 1 */
+extern const int s_ToolLevelNextLimits[];  /* tool experience thresholds {0, 6000, 18000, 36000, ...} */
 extern u32 g_VramFreeOffset;
 extern char s_Txt_PlayerRecordMenu_DrawToolLevel_FR[];
 extern char s_Txt_PlayerRecordMenu_DrawToolLevel_DE[];
@@ -54,7 +54,7 @@ void PlayerRecordMenu_DrawToolLevel(PlayerRecordMenu *self, int x, int y, int to
     int exp = ToolExp_Get(PlayerRecordMenu_GetToolExpIndex(self, tool));
     int stage = 0;
     for (u32 i = 1; i < 5; i++) {
-        if (exp <= s_PlayerRecordMenu_DrawToolLevel_0[i]) {
+        if (exp <= s_ToolLevelNextLimits[i]) {
             stage = i;
             break;
         }
@@ -62,14 +62,14 @@ void PlayerRecordMenu_DrawToolLevel(PlayerRecordMenu *self, int x, int y, int to
     int den;
     int num;
     num = exp - s_ToolLevelLimits[stage];
-    den = s_PlayerRecordMenu_DrawToolLevel_0[stage] - s_ToolLevelLimits[stage];
+    den = s_ToolLevelNextLimits[stage] - s_ToolLevelLimits[stage];
     float ratio = (float)num / (float)den;
     u32 tiles = g_VramFreeOffset;
     TextRenderer_SetGaugeTiles(&self->text, tiles >> 5, stage + 4);
     TextRenderer_DrawGauge(&self->text, &self->window, x + 6, y, 9, (u32)(72.0f * ratio), 0);
     int stars = 0;
     for (u32 i = 0; i < 5; i++) {
-        if (s_PlayerRecordMenu_DrawToolLevel_0[i] <= exp) {
+        if (s_ToolLevelNextLimits[i] <= exp) {
             stars = i;
         }
     }
@@ -93,10 +93,12 @@ void PlayerRecordMenu_DrawToolLevel(PlayerRecordMenu *self, int x, int y, int to
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+/* Tool experience: level i covers (s_ToolLevelLimits[i], s_ToolLevelNextLimits[i]]; the first of these two
+   symbols is one entry before the second in the same table. */
 extern const int s_ToolLevelLimits[] = {
     0,
 };
-extern const int s_PlayerRecordMenu_DrawToolLevel_0[] = {
+extern const int s_ToolLevelNextLimits[] = {
         0,  6000, 18000, 36000, 65535,
 };
 char s_Txt_PlayerRecordMenu_DrawToolLevel_FR[] = "Chantier";

@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 #include "game/RecordPage.h"
+#include "game/data_table.h"
 
 /* {key, value} pair of the lookup table s_ToolExpIndex (8 entries). */
 struct ToolExpPair {
@@ -62,21 +63,19 @@ PlayerRecordMenu *PlayerRecordMenu_DeletingDtor(PlayerRecordMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_ToolExpIndex[] = {
-    0x00000003,
+/* {key, value} pairs; see PlayerRecordMenu_GetToolExpIndex. */
+/* {key, value} pairs; see PlayerRecordMenu_GetToolExpIndex. */
+extern const ToolExpPair s_ToolExpIndex[] = {
+    { 3, 3 },
+    { 4, 4 },
+    { 0, 0 },
+    { 2, 2 },
+    { 5, 5 },
+    { 1, 1 },
+    { 7, 7 },
+    { 6, 6 },
 };
-extern const u32 data_0214c0a4[] = {
-    0x00000003, 0x00000004, 0x00000004, 0x00000000, 0x00000000, 0x00000002, 0x00000002, 0x00000005,
-    0x00000005, 0x00000001, 0x00000001, 0x00000007, 0x00000007, 0x00000006, 0x00000006, 0x00000000,
-    0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const MenuTemplates s_MenuTemplates_0214c0e0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 4 }, { 3 }, { 2 }, { 6 }, { 5 } } };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

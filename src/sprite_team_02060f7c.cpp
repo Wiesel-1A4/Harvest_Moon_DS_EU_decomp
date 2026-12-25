@@ -7,23 +7,23 @@
 #include "game/StateMachine.h"
 #include "game/data_table.h"
 
-/* Helper team table (.bss of this file, 7 entries, filled by the constructor). */
+/* One row of the team list. */
 struct SpriteTeamEntry {
     const char *name;  /* 0x0 */
     int kind;          /* 0x4 */
     u16 unk8;          /* 0x8 */
     u16 unkA;          /* 0xA */
-    int unkC;          /* 0xC */
+    int goods;         /* 0xC: goods id that has to be available (Shop_IsGoodsAvailable), -1 = always */
 };
 
 extern "C" {
 
 extern char s_HSprite_TeamScreenInit_0[];
-extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_DE[];
-extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_ES[];
-extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_IT[];
-extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_FR[];
-extern SpriteTeamEntry s_SpriteTeamScreen_Destroy_EN[];
+extern SpriteTeamEntry s_SpriteTeamOptions_DE[];
+extern SpriteTeamEntry s_SpriteTeamOptions_ES[];
+extern SpriteTeamEntry s_SpriteTeamOptions_IT[];
+extern SpriteTeamEntry s_SpriteTeamOptions_FR[];
+extern SpriteTeamEntry s_SpriteTeamOptions_EN[];
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
@@ -122,15 +122,15 @@ extern "C" TextRenderer *TextRenderer_Print(TextRenderer *self, void *screen, in
 #define TEAM_NAME()                                                                              \
     do {                                                                                         \
         if (g_GameData->language == 1) {                                                         \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_EN[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamOptions_EN[i].name); \
         } else if (g_GameData->language == 2) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_FR[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamOptions_FR[i].name); \
         } else if (g_GameData->language == 3) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_DE[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamOptions_DE[i].name); \
         } else if (g_GameData->language == 4) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_IT[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamOptions_IT[i].name); \
         } else if (g_GameData->language == 5) {                                                  \
-            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamScreen_Destroy_ES[i].name); \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, s_SpriteTeamOptions_ES[i].name); \
         }                                                                                        \
     } while (0)
 
@@ -140,7 +140,7 @@ extern "C" TextRenderer *TextRenderer_Print(TextRenderer *self, void *screen, in
         g_SpriteTeams[n].kind = tbl[i].kind;                    \
         g_SpriteTeams[n].unk8 = tbl[i].unk8;                    \
         g_SpriteTeams[n].unkA = tbl[i].unkA;                    \
-        g_SpriteTeams[n].unkC = tbl[i].unkC;                    \
+        g_SpriteTeams[n].goods = tbl[i].goods;                    \
     } while (0)
 
 static inline int TeamW(int a, int b) { return g_GameData->language != 0 ? a : b; }
@@ -236,15 +236,15 @@ SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *o
     row = 2;
     if (*(const char *const *)(s_HSprite_TeamScreenInit_0 + 0x334) != 0) {
         do {
-            if (!Shop_IsGoodsAvailable(&self->cursor, s_SpriteTeamScreen_Destroy_EN[i].unkC)) {
+            if (!Shop_IsGoodsAvailable(&self->cursor, s_SpriteTeamOptions_EN[i].goods)) {
                 row = row - 4;
                 self->enabled[i] = 0;
             } else {
-                kind0 = s_SpriteTeamScreen_Destroy_EN[i].kind;
+                kind0 = s_SpriteTeamOptions_EN[i].kind;
                 if (kind0 != -1) {
                     self->enabled[i] = 1;
                     TEAM_NAME();
-                    kind = s_SpriteTeamScreen_Destroy_EN[i].kind;
+                    kind = s_SpriteTeamOptions_EN[i].kind;
                     tmview::TextRenderer_Print(&self->text, &self->window, 0x1b, row, s_Fmt_HSprite_TeamScreenInit_0,
                         SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), kind));
                     count = 0;
@@ -285,21 +285,21 @@ SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *o
                     TEAM_NAME();
                 }
                 if (g_GameData->language == 1) {
-                    TEAM_COPY(s_SpriteTeamScreen_Destroy_EN);
+                    TEAM_COPY(s_SpriteTeamOptions_EN);
                 } else if (g_GameData->language == 2) {
-                    TEAM_COPY(s_SpriteTeamScreen_Destroy_FR);
+                    TEAM_COPY(s_SpriteTeamOptions_FR);
                 } else if (g_GameData->language == 3) {
-                    TEAM_COPY(s_SpriteTeamScreen_Destroy_DE);
+                    TEAM_COPY(s_SpriteTeamOptions_DE);
                 } else if (g_GameData->language == 4) {
-                    TEAM_COPY(s_SpriteTeamScreen_Destroy_IT);
+                    TEAM_COPY(s_SpriteTeamOptions_IT);
                 } else if (g_GameData->language == 5) {
-                    TEAM_COPY(s_SpriteTeamScreen_Destroy_ES);
+                    TEAM_COPY(s_SpriteTeamOptions_ES);
                 }
                 n++;
             }
             i++;
             row = row + 4;
-        } while (s_SpriteTeamScreen_Destroy_EN[i].name != 0);
+        } while (s_SpriteTeamOptions_EN[i].name != 0);
     }
     TextWindow_SetRows(&self->window, n * 4);
     UiPos_SetShown((UiPos *)&self->window.up.x, 0);
@@ -608,7 +608,9 @@ extern char s_Txt_SpriteTeamScreen_Destroy_FR_1_0[];
 extern char s_Txt_SpriteTeamScreen_Destroy_IT_1_0[];
 #pragma explicit_zero_data on
 extern const MenuTemplates s_HSprite_TeamScreenInit_0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
-extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_DE[] = {
+/* The team list per language: seven Harvest Sprite teams {name, team, 0, unkA, goods id}, then the Back
+   entry and the end. */
+extern const SpriteTeamEntry s_SpriteTeamOptions_DE[] = {
     { s_Txt_SpriteTeamScreen_Destroy_DE_0_0,  0, 0, 2, 93 },
     { s_Txt_SpriteTeamScreen_Destroy_DE_1_0,  1, 0, 4, 91 },
     { s_Txt_SpriteTeamScreen_Destroy_DE_2_0,  2, 0, 0, 94 },
@@ -619,7 +621,7 @@ extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_DE[] = {
     { s_Txt_HSprite_TeamScreenUpdate_DE,     -1, 0, 0, -1 },
     { NULL,                                  -1, 0, 0, -1 },
 };
-extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_ES[] = {
+extern const SpriteTeamEntry s_SpriteTeamOptions_ES[] = {
     { s_Txt_SpriteTeamScreen_Destroy_ES_0_0,  0, 0, 2, 93 },
     { s_Txt_SpriteTeamScreen_Destroy_ES_1_0,  1, 0, 4, 91 },
     { s_Txt_SpriteTeamScreen_Destroy_ES_2_0,  2, 0, 0, 94 },
@@ -630,7 +632,7 @@ extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_ES[] = {
     { s_Txt_HSprite_TeamScreenUpdate_ES,     -1, 0, 0, -1 },
     { NULL,                                  -1, 0, 0, -1 },
 };
-extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_IT[] = {
+extern const SpriteTeamEntry s_SpriteTeamOptions_IT[] = {
     { s_Txt_SpriteTeamScreen_Destroy_IT_0_0,  0, 0, 2, 93 },
     { s_Txt_SpriteTeamScreen_Destroy_IT_1_0,  1, 0, 4, 91 },
     { s_Txt_SpriteTeamScreen_Destroy_IT_2_0,  2, 0, 0, 94 },
@@ -641,7 +643,7 @@ extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_IT[] = {
     { s_Txt_HSprite_TeamScreenUpdate_IT,     -1, 0, 0, -1 },
     { NULL,                                  -1, 0, 0, -1 },
 };
-extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_FR[] = {
+extern const SpriteTeamEntry s_SpriteTeamOptions_FR[] = {
     { s_Txt_SpriteTeamScreen_Destroy_FR_0_0,  0, 0, 2, 93 },
     { s_Txt_SpriteTeamScreen_Destroy_FR_1_0,  1, 0, 4, 91 },
     { s_Txt_SpriteTeamScreen_Destroy_FR_2_0,  2, 0, 0, 94 },
@@ -652,7 +654,7 @@ extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_FR[] = {
     { s_Txt_HSprite_TeamScreenUpdate_FR,     -1, 0, 0, -1 },
     { NULL,                                  -1, 0, 0, -1 },
 };
-extern const SpriteTeamEntry s_SpriteTeamScreen_Destroy_EN[] = {
+extern const SpriteTeamEntry s_SpriteTeamOptions_EN[] = {
     { s_Txt_SpriteTeamScreen_Destroy_EN_0_0,  0, 0, 2, 93 },
     { s_Txt_SpriteTeamScreen_Destroy_EN_1_0,  1, 0, 4, 91 },
     { s_Txt_SpriteTeamScreen_Destroy_EN_2_0,  2, 0, 0, 94 },

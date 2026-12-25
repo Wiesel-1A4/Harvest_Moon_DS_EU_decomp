@@ -642,9 +642,9 @@ extern char g_TextStyle[];
 void DC_FlushRange(const void *p, u32 size);
 
 
-extern const u16 s_DvdList_CollectEntries_0[];
+extern const u16 s_DvdCategoryTitles[];
 extern char data_021487a2[];
-extern char s_DvdList_Update_0[];
+extern char s_DvdCategoryTvIds[];
 extern char s_WindowFrameTemplates[];
 extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
@@ -1672,8 +1672,9 @@ void *vtbl_ArrayU16x32[] = {
     NULL, NULL, NULL,
     (void *)RectObj_Dtor, (void *)RectObj_DeletingDtor,
 };
+/* Five words read as the cursor start of BufRect_InitCursor, then BufRect's two destructors and BufRect_Index. */
 int s_BufRect_Blit_0[] = {
-    0x0000001, 0x0000000, 0x0000000, 0x0000000, 0x0000000, 0x2006DF0, 0x2006EF8, 0x2006B78,
+    0x0000001, 0x0000000, 0x0000000, 0x0000000, 0x0000000, (int)BufRect_Dtor, (int)BufRect_DeletingDtor, (int)BufRect_Index,
 };
 #pragma section bg_data3 end
 char s_Path_BufRect_Blit_0[] = "/console/background.bin";

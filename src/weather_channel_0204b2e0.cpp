@@ -36,7 +36,7 @@ extern const u8 s_WeatherChannel_Update_0;
 extern char vtbl_BottomWindow[];
 extern char vtbl_WindowModeMsg[];
 extern char vtbl_FieldStateBase[];
-extern const char *s_WeatherChannel_Update_1[];
+extern const char *s_WeatherGreetings[];
 extern char vtbl_WeatherChannel[];
 extern GameData *g_GameData;
 void State_Dtor(void *self);
@@ -124,11 +124,11 @@ BOOL WeatherChannel_Update(WeatherChannel *self, int arg) {
         int hour = clock->GetTime() / 1500 % 24;
         const char *text;
         if (hour < 12) {
-            text = s_WeatherChannel_Update_1[g_GameData->language * 3 - 3];
+            text = s_WeatherGreetings[g_GameData->language * 3 - 3];
         } else if (hour < 19) {
-            text = s_WeatherChannel_Update_1[g_GameData->language * 3 - 2];
+            text = s_WeatherGreetings[g_GameData->language * 3 - 2];
         } else {
-            text = s_WeatherChannel_Update_1[g_GameData->language * 3 - 1];
+            text = s_WeatherGreetings[g_GameData->language * 3 - 1];
         }
         TextSlot_Set(0, text);
         WeatherChannel_ShowText(self, 0);
@@ -251,7 +251,8 @@ extern const U8Table<56> s_WeatherChannel_Update_0 = { {
 u32 data_0218128c[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-const char *s_WeatherChannel_Update_1[] = {
+/* Morning, day and evening greeting per language: index (language - 1) * 3 + time of day. */
+const char *s_WeatherGreetings[] = {
               s_Txt_WeatherChannel_Update_1_0,           s_Txt_WeatherChannel_Update_1_1,
               s_Txt_WeatherChannel_Update_1_2,           s_Txt_WeatherChannel_Update_1_3,
               s_Txt_WeatherChannel_Update_1_4,           s_Txt_WeatherChannel_Update_1_5,

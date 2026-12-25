@@ -1,6 +1,7 @@
 /* List menu: one farm animal (AnimalRecordMenu) - commands. */
 
 #include "game/ListMenu.h"
+#include "game/data_table.h"
 
 /* (slot, text id) of a command. */
 struct ListCmdDef {
@@ -10,13 +11,13 @@ struct ListCmdDef {
 
 extern "C" {
 
-extern const ListCmdDef s_AnimalRecordMenu_InitCommands_0[];  /* per animal kind - 1 */
+extern const ListCmdDef s_AnimalRecordCommands[];  /* per animal kind - 1 */
 
 // 0x02038298
 void AnimalRecordMenu_InitCommands(AnimalRecordMenu *self) {
     ListMenuBase_LoadCommandCells(self, 9);
     ListMenuBase_AddCommand(self, 4, 5);
-    ListMenuBase_AddCommand(self, s_AnimalRecordMenu_InitCommands_0[self->kind - 1].slot, s_AnimalRecordMenu_InitCommands_0[self->kind - 1].textId);
+    ListMenuBase_AddCommand(self, s_AnimalRecordCommands[self->kind - 1].slot, s_AnimalRecordCommands[self->kind - 1].textId);
     if (self->count >= 2) {
         ListMenuBase_AddCommand(self, 6, 0x11);
         ListMenuBase_AddCommand(self, 5, 0x12);
@@ -32,20 +33,14 @@ void AnimalRecordMenu_InitCommands(AnimalRecordMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const u32 s_AnimalRecordMenu_InitCommands_0[] = {
-    0x00000002,
+/* Per animal kind - 1: the command {slot, text id} added to the record menu. */
+extern const ListCmdDef s_AnimalRecordCommands[] = {
+    { 2, 0x0F },
+    { 3, 0x10 },
+    { 0, 0x0D },
+    { 1, 0x0E },
 };
-extern const u32 data_0214b2b8[] = {
-    0x0000000f, 0x00000003, 0x00000010, 0x00000000, 0x0000000d, 0x00000001, 0x0000000e, 0x00000000,
-    0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+extern const MenuTemplates s_MenuTemplates_0214b2d4 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };
 #pragma explicit_zero_data reset
 }  // extern "C"
 }  // namespace dp_def

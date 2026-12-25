@@ -3,6 +3,7 @@
 // check with `python tools/fmatch.py <this file>` and `python tools/build.py`.
 
 #include "game/GameClock.h"
+#include "game/CalendarState.h"
 
 static inline bool IsNoDate(DateObj &d) {
     return d->GetTime() == 0xFFFFFFFF;
@@ -72,14 +73,29 @@ extern "C" {
 extern const s16 s_WeddingCandidates[] = {
      2,  3,  4,  7, 14, 45, 51, 50, 49,
 };
-extern const u16 s_FestivalDays[] = {
-    0x0100, 0x0e00, 0x1200, 0x1600, 0x0101, 0x0701, 0x1401, 0x1801, 0x0902, 0x1502, 0x1e02, 0x0e03,
-    0x1803, 0x1e03, 0x00ff, 0x0002, 0x00ca, 0x0003, 0x00d0, 0x0004, 0x00d7, 0x0007, 0x00dd, 0x000e,
-    0x0105, 0x002d, 0x010c, 0x0033, 0x0117, 0x0032, 0x011d, 0x0031, 0x010a, 0x00cb, 0x00d1, 0x00d8,
-    0x00df, 0x0106, 0x010d, 0x0118, 0x011e, 0x006c, 0x006d, 0x006e, 0x006f, 0x0070, 0x0076, 0x0077,
-    0x0078, 0x0079, 0x0600, 0x0501, 0x1802, 0x1d00, 0x1003, 0x0800, 0x1d03, 0x1e01, 0x1a03, 0x0000,
-    0x0000, 0x0003, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000,
+/* The 14 festival days of the calendar {season, day}. */
+extern const FestivalDay s_FestivalDays[] = {
+    { 0,  1 },
+    { 0, 14 },
+    { 0, 18 },
+    { 0, 22 },
+    { 1,  1 },
+    { 1,  7 },
+    { 1, 20 },
+    { 1, 24 },
+    { 2,  9 },
+    { 2, 21 },
+    { 2, 30 },
+    { 3, 14 },
+    { 3, 24 },
+    { 3, 30 },
+};
+/* Not referenced by name. */
+extern const u16 data_02148532[] = {
+     255,    2,  202,    3,  208,    4,  215,    7,  221,   14,  261,   45,  268,   51,  279,   50,
+     285,   49,  266,  203,  209,  216,  223,  262,  269,  280,  286,  108,  109,  110,  111,  112,
+     118,  119,  120,  121, 1536, 1281, 6146, 7424, 4099, 2048, 7427, 7681, 6659,    0,    0,    3,
+       0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
 };
 #pragma explicit_zero_data reset
 }  // extern "C"

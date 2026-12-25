@@ -12,7 +12,7 @@
  * vtbl_PhoneMenu = {D1 PhoneMenu_Dtor, D0 PhoneMenu_DeletingDtor, Update PhoneMenu_Update, Draw PhoneMenu_Draw,
  * State default, PhoneMenu_Load, PhoneMenu_PostVBlank, PhoneMenu_OnNewDay (empty), State defaults, OnMessage
  * MenuState_OnMessage}. Derived from the menu-like state base (MenuState, game/MenuTab.h).
- * Choosing an entry runs its script s_PhoneMenu_PostVBlank_0[entry]; leaving goes to state 1 (B, or the
+ * Choosing an entry runs its script s_PhoneMenuScripts[entry]; leaving goes to state 1 (B, or the
  * Temple / TV Shopping scripts) or to state 0x42 + entry. Only used fields are named.
  */
 struct PhoneMenuState : MenuState {
@@ -41,7 +41,7 @@ PHONE_ASSERT_OFFSET(window, 0x2400);
 PHONE_ASSERT_OFFSET(text, 0x29D8);
 PHONE_ASSERT_OFFSET(pressed, 0x2A08);
 
-/* Touch rectangle of an entry in tiles (s_PhoneMenu_Update_0). */
+/* Touch rectangle of an entry in tiles (s_PhoneMenuRects). */
 struct PhoneMenuRect {
     u8 x;  /* 0x0 */
     u8 y;  /* 0x1 */

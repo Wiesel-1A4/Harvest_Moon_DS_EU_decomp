@@ -5,7 +5,7 @@
 
 extern "C" {
 
-extern s8 s_CardMatch_UpdateCard_0[];  /* [level][5] opponent: chance (%) to remember history[1..4] */
+extern s8 s_CardMatchMemoryChance[];  /* [level][5] opponent: chance (%) to remember history[1..4] */
 void CardMatch_SwapCards(s8 *a, s8 *b);
 void CardMatch_UpdateMarks(CardTable *self);
 BOOL Rand_Chance(u32 percent);
@@ -55,16 +55,16 @@ void CardMatch_UpdateCard(CardTable *self, int i) {
         if (i == self->history[4]) {
             self->history[4] = -1;
         }
-        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 1])) {
+        if (!Rand_Chance(s_CardMatchMemoryChance[self->level * 5 + 1])) {
             self->history[1] = -1;
         }
-        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 2])) {
+        if (!Rand_Chance(s_CardMatchMemoryChance[self->level * 5 + 2])) {
             self->history[2] = -1;
         }
-        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 3])) {
+        if (!Rand_Chance(s_CardMatchMemoryChance[self->level * 5 + 3])) {
             self->history[3] = -1;
         }
-        if (!Rand_Chance(s_CardMatch_UpdateCard_0[self->level * 5 + 4])) {
+        if (!Rand_Chance(s_CardMatchMemoryChance[self->level * 5 + 4])) {
             self->history[4] = -1;
         }
         CardMatch_UpdateMarks(self);
@@ -438,7 +438,8 @@ void CardMatch_UpdateMarks(CardTable *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const S8Table<44> s_CardMatch_UpdateCard_0 = { {
+/* Per opponent level, 5 bytes: chances (%) to keep history[1..4] (read at level * 5 + 1..4). */
+extern const S8Table<44> s_CardMatchMemoryChance = { {
     100, 100,  40,  40,  40, 100, 100,  70,  70,  50, 100, 100, 100, 100,  50,   0,
       0,   0,   0,   0,   4,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
       0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,

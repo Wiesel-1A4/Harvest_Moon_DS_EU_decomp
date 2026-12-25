@@ -353,7 +353,7 @@ struct ConsoleGameD {
     u16 lifeIcons;                 /* 0x710E: 0..6, icons objs78 (ConsoleGameD_UpdateLifeIcons) */
     s8 obj60HideTimer;                    /* 0x7110: frames until obj60 is hidden */
     u8 pad7111[3];
-    u8 unk7114[0x80];              /* 0x7114: s_ConsoleGameD_Init_1[kind] */
+    u8 unk7114[0x80];              /* 0x7114: s_ConsoleGameD_Targets[kind] */
     s16 unk7194;                   /* 0x7194: shown with s_Fmt_ConsoleGameB_Update_0 */
     s16 unk7194Timer;                   /* 0x7196: frames to show unk7194 */
     s8 unk7198;                    /* 0x7198: 1 when the score passed 999 */

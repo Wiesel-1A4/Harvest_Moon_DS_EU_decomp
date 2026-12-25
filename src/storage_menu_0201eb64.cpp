@@ -14,28 +14,28 @@
 extern "C" {
 
 extern const Item s_EmptyItem;
-extern const int s_StIsStoragePos_0;
-extern const int s_StIsStoragePos_1;
-extern const int s_StIsRucksackPos_0;
-extern const int s_StIsRucksackPos_1;
-extern const int s_StIsEquipPos_0;
-extern const int s_StIsEquipPos_1;
-extern const int s_StorageMenu_GetItemAt_0;
-extern const int s_StorageMenu_GetItemAt_1;
-extern const int s_StorageMenu_GetItemAt_2;
-extern const int s_StorageMenu_GetItemAt_3;
-extern const int s_StorageMenu_SetItemAt_0;
-extern const int s_StorageMenu_SetItemAt_1;
-extern const int s_StorageMenu_SetItemAt_2;
-extern const int s_StorageMenu_SetItemAt_3;
-extern const int s_StorageMenu_PosToSlot_0;
-extern const int s_StorageMenu_PosToSlot_1;
-extern const int s_StorageMenu_PosToSlot_2;
-extern const int s_StorageMenu_PosToSlot_3;
-extern const int s_StorageMenu_SlotToPos_0;
-extern const int s_StorageMenu_SlotToPos_1;
-extern const int s_StorageMenu_SlotToPos_2;
-extern const int s_StorageMenu_SlotToPos_3;
+extern const int s_StorageFirstStoragePos;
+extern const int s_StorageLastStoragePos;
+extern const int s_StorageFirstRucksackPos;
+extern const int s_StorageLastRucksackPos;
+extern const int s_StorageFirstEquipPos;
+extern const int s_StorageLastEquipPos;
+extern const int s_StorageGetItemAt_RucksackFirst;
+extern const int s_StorageGetItemAt_RucksackLast;
+extern const int s_StorageGetItemAt_StorageFirst;
+extern const int s_StorageGetItemAt_StorageLast;
+extern const int s_StorageSetItemAt_RucksackFirst;
+extern const int s_StorageSetItemAt_RucksackLast;
+extern const int s_StorageSetItemAt_StorageFirst;
+extern const int s_StorageSetItemAt_StorageLast;
+extern const int s_StoragePosToSlot_RucksackFirst;
+extern const int s_StoragePosToSlot_RucksackLast;
+extern const int s_StoragePosToSlot_StorageFirst;
+extern const int s_StoragePosToSlot_StorageLast;
+extern const int s_StorageSlotToPos_RucksackFirst;
+extern const int s_StorageSlotToPos_RucksackLast;
+extern const int s_StorageSlotToPos_StorageFirst;
+extern const int s_StorageSlotToPos_StorageLast;
 extern char g_StorageMenu_MoveItem_12[];
 void StorageMenu_DropSelection(StorageMenu *self);
 BOOL InRange_IntB(const int &v, const int &lo, const int &hi);
@@ -66,9 +66,9 @@ RucksackViewObj *RucksackView_Construct(RucksackViewObj *self);
 void Fade_Start(int a0, int a1, int a2);
 
 /* Puts the picked-up item into the rucksack (one, or the whole stack when cursorTimer >= 8). */
-static inline BOOL StIsEquipPos(int pos) { return InRange_IntC(pos, s_StIsEquipPos_0, s_StIsEquipPos_1); }
-static inline BOOL StIsRucksackPos(int pos) { return InRange_IntC(pos, s_StIsRucksackPos_0, s_StIsRucksackPos_1); }
-static inline BOOL StIsStoragePos(int pos) { return InRange_IntC(pos, s_StIsStoragePos_0, s_StIsStoragePos_1); }
+static inline BOOL StIsEquipPos(int pos) { return InRange_IntC(pos, s_StorageFirstEquipPos, s_StorageLastEquipPos); }
+static inline BOOL StIsRucksackPos(int pos) { return InRange_IntC(pos, s_StorageFirstRucksackPos, s_StorageLastRucksackPos); }
+static inline BOOL StIsStoragePos(int pos) { return InRange_IntC(pos, s_StorageFirstStoragePos, s_StorageLastStoragePos); }
 
 // 0x0201eb64
 void StorageMenu_PutIntoRucksack(StorageMenu *self) {
@@ -186,14 +186,14 @@ BOOL StorageMenu_GetItemAt(StorageMenu *self, int pos, Item *out) {
         *out = *Player_GetAccessory();
         return TRUE;
     }
-    if (InRange_IntC(pos, s_StorageMenu_GetItemAt_0, s_StorageMenu_GetItemAt_1)) {
+    if (InRange_IntC(pos, s_StorageGetItemAt_RucksackFirst, s_StorageGetItemAt_RucksackLast)) {
         RucksackViewObj view;
         RucksackView_Construct(&view);
         *out = view.items->At(pos - 3);
         _ZN18ScopedRucksackViewD1Ev(&view);
         return TRUE;
     }
-    if (!InRange_IntC(pos, s_StorageMenu_GetItemAt_2, s_StorageMenu_GetItemAt_3)) {
+    if (!InRange_IntC(pos, s_StorageGetItemAt_StorageFirst, s_StorageGetItemAt_StorageLast)) {
         return FALSE;
     }
     *out = self->storage.items->At(pos - 0x39);
@@ -221,14 +221,14 @@ BOOL StorageMenu_SetItemAt(StorageMenu *self, int pos, const Item *in) {
     case 2:
         return Player_SetAccessory(in);
     }
-    if (InRange_IntC(pos, s_StorageMenu_SetItemAt_0, s_StorageMenu_SetItemAt_1)) {
+    if (InRange_IntC(pos, s_StorageSetItemAt_RucksackFirst, s_StorageSetItemAt_RucksackLast)) {
         RucksackViewObj view;
         RucksackView_Construct(&view);
         view.items->At(pos - 3) = *in;
         _ZN18ScopedRucksackViewD1Ev(&view);
         return TRUE;
     }
-    if (!InRange_IntC(pos, s_StorageMenu_SetItemAt_2, s_StorageMenu_SetItemAt_3)) {
+    if (!InRange_IntC(pos, s_StorageSetItemAt_StorageFirst, s_StorageSetItemAt_StorageLast)) {
         return FALSE;
     }
     self->storage.items->At(pos - 0x39) = *in;
@@ -246,14 +246,14 @@ int StorageMenu_PosToSlot(StorageMenu *self, int pos) {
     case 2:
         return 5;
     }
-    if (InRange_IntC(pos, s_StorageMenu_PosToSlot_0, s_StorageMenu_PosToSlot_1)) {
+    if (InRange_IntC(pos, s_StoragePosToSlot_RucksackFirst, s_StoragePosToSlot_RucksackLast)) {
         int i = pos - 3;
         int hi = (self->pageFirst + 1) * 18;
         int lo = self->pageFirst * 18;
         if (i >= lo && i < hi) {
             return i - lo + 6;
         }
-    } else if (InRange_IntC(pos, s_StorageMenu_PosToSlot_2, s_StorageMenu_PosToSlot_3)) {
+    } else if (InRange_IntC(pos, s_StoragePosToSlot_StorageFirst, s_StoragePosToSlot_StorageLast)) {
         int i = pos - 0x39;
         int hi = (self->pageSecond + 1) * 18;
         int lo = self->pageSecond * 18;
@@ -275,11 +275,11 @@ int StorageMenu_SlotToPos(StorageMenu *self, int slot) {
     case 5:
         return 2;
     }
-    if (InRange_IntB(slot, s_StorageMenu_SlotToPos_0, s_StorageMenu_SlotToPos_1)) {
+    if (InRange_IntB(slot, s_StorageSlotToPos_RucksackFirst, s_StorageSlotToPos_RucksackLast)) {
         int i = self->pageFirst * 18 + (slot - 6);
         return i + 3;
     }
-    if (!InRange_IntB(slot, s_StorageMenu_SlotToPos_2, s_StorageMenu_SlotToPos_3)) {
+    if (!InRange_IntB(slot, s_StorageSlotToPos_StorageFirst, s_StorageSlotToPos_StorageLast)) {
         return -1;
     }
     int j = self->pageSecond * 18 + (slot - 0x18);

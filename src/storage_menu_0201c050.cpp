@@ -15,48 +15,48 @@ void StorageMenu_DrawMain(StorageMenu *self);
 
 void StorageMenu_DrawSub(StorageMenu *self);
 
-extern const ArgWords s_StoreMenu61_StoreMenu61_0;
+extern const ArgWords s_StorageEmptyMsgArg;
 extern const u8 s_StorageSlotPos[];
-extern const u8 s_StorageMenu_DrawSub_0[];
+extern const u8 s_StorageSlotPosY[];
 extern const Item s_EmptyItem;
 extern char vtbl_BottomWindow[];
 extern char vtbl_ConsObj[];
 extern char vtbl_StateMsg[];
 extern char s_EmptyString[];
-extern char s_StorageMenu_Update_0[];
-extern const int s_StorageMenu_Update_1;
-extern char s_StorageMenu_Update_2[];
-extern const int s_StorageMenu_Update_3;
-extern const int s_StIsStoragePos_0;
-extern const int s_StIsStoragePos_1;
-extern const int s_StIsRucksackPos_0;
-extern const int s_StIsRucksackPos_1;
-extern const int s_StIsEquipPos_0;
-extern const int s_StIsEquipPos_1;
-extern const int s_StorageMenu_MoveItem_0;
-extern const int s_StorageMenu_MoveItem_1;
-extern const int s_StorageMenu_MoveItem_2;
-extern const int s_StorageMenu_MoveItem_3;
-extern const int s_StorageMenu_MoveItem_4;
-extern const int s_StorageMenu_MoveItem_5;
-extern const int s_StorageMenu_MoveItem_6;
-extern const int s_StorageMenu_MoveItem_7;
-extern const int s_StorageMenu_MoveItem_8;
-extern const int s_StorageMenu_MoveItem_9;
-extern const int s_StorageMenu_MoveItem_10;
-extern const int s_StorageMenu_MoveItem_11;
-extern const int s_StorageMenu_SwapItems_0;
-extern const int s_StorageMenu_SwapItems_1;
-extern const int s_StorageMenu_SwapItems_2;
-extern const int s_StorageMenu_SwapItems_3;
-extern const int s_StorageMenu_SwapItems_4;
-extern const int s_StorageMenu_SwapItems_5;
-extern const int s_StorageMenu_SwapItems_6;
-extern const int s_StorageMenu_SwapItems_7;
-extern char s_StorageMenu_Update_4[];
-extern char s_StorageMenu_Update_5[];
-extern char s_StorageMenu_Update_6[];
-extern char s_StorageMenu_Update_7[];
+extern char s_StorageRucksackPageLastSlot[];
+extern const int s_StoragePageLastSlot;
+extern char s_StorageRucksackPageFirstSlot[];
+extern const int s_StoragePageFirstSlot;
+extern const int s_StorageFirstStoragePos;
+extern const int s_StorageLastStoragePos;
+extern const int s_StorageFirstRucksackPos;
+extern const int s_StorageLastRucksackPos;
+extern const int s_StorageFirstEquipPos;
+extern const int s_StorageLastEquipPos;
+extern const int s_StorageMove_ToRucksackFirst;
+extern const int s_StorageMove_ToRucksackLast;
+extern const int s_StorageMove_FromRucksackFirst;
+extern const int s_StorageMove_FromRucksackLast;
+extern const int s_StorageMove_ToStorageFirst;
+extern const int s_StorageMove_ToStorageLast;
+extern const int s_StorageMove_FromStorageFirst;
+extern const int s_StorageMove_FromStorageLast;
+extern const int s_StorageMove_ToItemSlotFirst;
+extern const int s_StorageMove_ToItemSlotLast;
+extern const int s_StorageMove_FromItemSlotFirst;
+extern const int s_StorageMove_FromItemSlotLast;
+extern const int s_StorageSwapStackA_FromFirst;
+extern const int s_StorageSwapStackA_FromLast;
+extern const int s_StorageSwapStackA_ToFirst;
+extern const int s_StorageSwapStackA_ToLast;
+extern const int s_StorageSwapStackB_FromFirst;
+extern const int s_StorageSwapStackB_FromLast;
+extern const int s_StorageSwapStackB_ToFirst;
+extern const int s_StorageSwapStackB_ToLast;
+extern char s_StorageDragOnCellFirst[];
+extern char s_StorageDragOnCellLast[];
+extern char s_StorageDragOffCellFirst[];
+extern char s_StorageDragOffCellLast[];
 extern char vtbl_StorageMenu[];
 extern char s_Txt_StorageMenu_DrawRucksackPage_0[];
 extern const u32 g_MenuTextFirstChr;
@@ -201,7 +201,7 @@ void StorageMenu_DropSelection(StorageMenu *self) {
         return;
     }
     StateMachine_Post(self->owner, 8, (u32)s_EmptyString, 0, 0, 0);
-    ArgWords arg = s_StoreMenu61_StoreMenu61_0;
+    ArgWords arg = s_StorageEmptyMsgArg;
     BottomWindow_ShowText(self->msgWindow, (const StateMsgArg *)&arg);
     int slot = StorageMenu_PosToSlot(self, self->selected);
     self->selected = -1;
@@ -214,9 +214,9 @@ void StorageMenu_DropSelection(StorageMenu *self) {
 }
 
 /* Item position classes (each call copies the position into its own parameter slot). */
-static inline BOOL StIsEquipPos(int pos) { return InRange_IntC(pos, s_StIsEquipPos_0, s_StIsEquipPos_1); }
-static inline BOOL StIsRucksackPos(int pos) { return InRange_IntC(pos, s_StIsRucksackPos_0, s_StIsRucksackPos_1); }
-static inline BOOL StIsStoragePos(int pos) { return InRange_IntC(pos, s_StIsStoragePos_0, s_StIsStoragePos_1); }
+static inline BOOL StIsEquipPos(int pos) { return InRange_IntC(pos, s_StorageFirstEquipPos, s_StorageLastEquipPos); }
+static inline BOOL StIsRucksackPos(int pos) { return InRange_IntC(pos, s_StorageFirstRucksackPos, s_StorageLastRucksackPos); }
+static inline BOOL StIsStoragePos(int pos) { return InRange_IntC(pos, s_StorageFirstStoragePos, s_StorageLastStoragePos); }
 static inline BOOL StDiffers(const Item *a, const Item *b) { return !Item_Equals(a, b); }
 
 /* Rucksack view on the stack (constructor / destructor out of line). */
@@ -288,15 +288,15 @@ void StorageMenu_MoveItem(StorageMenu *self, int from, int to) {
     if (!Item_IsNone(&b)) {
         BOOL swap = TRUE;
         BOOL ok = FALSE;
-        if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMenu_MoveItem_0, s_StorageMenu_MoveItem_1)) {
-            if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMenu_MoveItem_2, s_StorageMenu_MoveItem_3)) {
+        if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMove_ToRucksackFirst, s_StorageMove_ToRucksackLast)) {
+            if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMove_FromRucksackFirst, s_StorageMove_FromRucksackLast)) {
                 ok = TRUE;
             }
         }
         if (!ok) {
             ok = FALSE;
-            if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMenu_MoveItem_4, s_StorageMenu_MoveItem_5)) {
-                if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMenu_MoveItem_6, s_StorageMenu_MoveItem_7)) {
+            if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMove_ToStorageFirst, s_StorageMove_ToStorageLast)) {
+                if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMove_FromStorageFirst, s_StorageMove_FromStorageLast)) {
                     ok = TRUE;
                 }
             }
@@ -310,8 +310,8 @@ void StorageMenu_MoveItem(StorageMenu *self, int from, int to) {
         }
         swap = FALSE;
         ok = FALSE;
-        if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMenu_MoveItem_8, s_StorageMenu_MoveItem_9)) {
-            if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMenu_MoveItem_10, s_StorageMenu_MoveItem_11)) {
+        if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMove_ToItemSlotFirst, s_StorageMove_ToItemSlotLast)) {
+            if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMove_FromItemSlotFirst, s_StorageMove_FromItemSlotLast)) {
                 ok = TRUE;
             }
         }
@@ -438,8 +438,8 @@ void StorageMenu_SwapItems(StorageMenu *self, int from, int to) {
             }
             if (stack) {
                 ok = FALSE;
-                if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMenu_SwapItems_0, s_StorageMenu_SwapItems_1)) {
-                    if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMenu_SwapItems_2, s_StorageMenu_SwapItems_3)) {
+                if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageSwapStackA_FromFirst, s_StorageSwapStackA_FromLast)) {
+                    if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageSwapStackA_ToFirst, s_StorageSwapStackA_ToLast)) {
                         ok = TRUE;
                     }
                 }
@@ -466,8 +466,8 @@ void StorageMenu_SwapItems(StorageMenu *self, int from, int to) {
             }
             if (stack) {
                 ok = FALSE;
-                if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageMenu_SwapItems_4, s_StorageMenu_SwapItems_5)) {
-                    if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageMenu_SwapItems_6, s_StorageMenu_SwapItems_7)) {
+                if (InRange_IntB(StorageMenu_PosToSlot(self, from), s_StorageSwapStackB_FromFirst, s_StorageSwapStackB_FromLast)) {
+                    if (InRange_IntB(StorageMenu_PosToSlot(self, to), s_StorageSwapStackB_ToFirst, s_StorageSwapStackB_ToLast)) {
                         ok = TRUE;
                     }
                 }
@@ -538,12 +538,12 @@ extern "C" u16 g_KeysPressed;
 extern "C" u16 g_TouchY;
 extern "C" u16 g_KeysRepeated;
 extern "C" u16 g_TouchX;
-extern "C" const int s_StorageMenu_Update_0;
-extern "C" const int s_StorageMenu_Update_2;
-extern "C" const int s_StorageMenu_Update_4;
-extern "C" const int s_StorageMenu_Update_5;
-extern "C" const int s_StorageMenu_Update_6;
-extern "C" const int s_StorageMenu_Update_7;
+extern "C" const int s_StorageRucksackPageLastSlot;
+extern "C" const int s_StorageRucksackPageFirstSlot;
+extern "C" const int s_StorageDragOnCellFirst;
+extern "C" const int s_StorageDragOnCellLast;
+extern "C" const int s_StorageDragOffCellFirst;
+extern "C" const int s_StorageDragOffCellLast;
 }
 
 extern "C" {
@@ -718,12 +718,12 @@ int StorageMenu_Update(StorageMenu *self, void *scene) {
                     if (++self->cursorTimer >= 8) {
                         StorageMenu_DrawSlotFrame(self, slot);
                     }
-                } else if (InRange_IntB(slot, suv::s_StorageMenu_Update_4, suv::s_StorageMenu_Update_5)) {
+                } else if (InRange_IntB(slot, suv::s_StorageDragOnCellFirst, suv::s_StorageDragOnCellLast)) {
                     SuDragIcon(self, slot);
                 }
             }
         } else if (self->selected != -1 && self->cursorTimer >= 8 &&
-                   InRange_IntB(slot, suv::s_StorageMenu_Update_6, suv::s_StorageMenu_Update_7)) {
+                   InRange_IntB(slot, suv::s_StorageDragOffCellFirst, suv::s_StorageDragOffCellLast)) {
             SuDragIcon(self, slot);
         }
         return 1;
@@ -817,8 +817,8 @@ int StorageMenu_Update(StorageMenu *self, void *scene) {
     BOOL first;
     int row;
     dir = keys | suv::g_KeysRepeated;
-    second = InRange_IntB(self->cursor, s_StorageMenu_Update_3, s_StorageMenu_Update_1);
-    first = InRange_IntB(self->cursor, suv::s_StorageMenu_Update_2, suv::s_StorageMenu_Update_0);
+    second = InRange_IntB(self->cursor, s_StoragePageFirstSlot, s_StoragePageLastSlot);
+    first = InRange_IntB(self->cursor, suv::s_StorageRucksackPageFirstSlot, suv::s_StorageRucksackPageLastSlot);
     row = self->cursor / 3;
     col = self->cursor % 3;
     if (dir & 0x40) {
@@ -902,9 +902,9 @@ void StorageMenu_DrawSub(StorageMenu *self) {
     self->btn426C.VCall2();
     self->btn42AC.VCall2();
     self->btn42EC.VCall2();
-    if (!InRange_IntB(self->cursor, s_StorageMenu_Update_3, s_StorageMenu_Update_1)) {
+    if (!InRange_IntB(self->cursor, s_StoragePageFirstSlot, s_StoragePageLastSlot)) {
         self->cursorSpr.pos.x = s_StorageSlotPos[self->cursor * 2] << 8;
-        self->cursorSpr.pos.y = s_StorageMenu_DrawSub_0[self->cursor * 2] << 8;
+        self->cursorSpr.pos.y = s_StorageSlotPosY[self->cursor * 2] << 8;
         self->cursorSpr.VCall2();
     }
     if (self->redrawFirst) {
@@ -930,9 +930,9 @@ void StorageMenu_DrawMain(StorageMenu *self) {
     self->spr41F4.VCall2();
     self->spr4224.VCall2();
     BottomWindow_Draw(self->msgWindow);
-    if (InRange_IntB(self->cursor, s_StorageMenu_Update_3, s_StorageMenu_Update_1)) {
+    if (InRange_IntB(self->cursor, s_StoragePageFirstSlot, s_StoragePageLastSlot)) {
         self->cursorSpr.pos.x = s_StorageSlotPos[self->cursor * 2] << 8;
-        self->cursorSpr.pos.y = s_StorageMenu_DrawSub_0[self->cursor * 2] << 8;
+        self->cursorSpr.pos.y = s_StorageSlotPosY[self->cursor * 2] << 8;
         self->cursorSpr.VCall2();
     }
     if (self->redrawSecond) {
@@ -1024,10 +1024,12 @@ struct DpBytes1 { u8 b[1]; };  /* byte table outside a char-array section */
 struct DpBytes83 { u8 b[83]; };  /* byte table outside a char-array section */
 extern "C" {
 #pragma explicit_zero_data on
+/* Pixel position {x, y} of each slot (0..2 equipment, 3..23 rucksack page, 24..41 storage page), u8 pairs;
+   s_StorageSlotPosY is the same table from its second byte on. */
 extern const DpBytes1 s_StorageSlotPos = {{
     0x10,
 }};
-extern const DpBytes83 s_StorageMenu_DrawSub_0 = {{
+extern const DpBytes83 s_StorageSlotPosY = {{
     0x84, 0x10, 0x9c, 0x10, 0xb4, 0x40, 0x68, 0x40, 0x88, 0x40, 0xa8, 0x68, 0x68, 0x68, 0x88, 0x68,
     0xa8, 0x80, 0x68, 0x80, 0x88, 0x80, 0xa8, 0x98, 0x68, 0x98, 0x88, 0x98, 0xa8, 0xb0, 0x68, 0xb0,
     0x88, 0xb0, 0xa8, 0xc8, 0x68, 0xc8, 0x88, 0xc8, 0xa8, 0xe0, 0x68, 0xe0, 0x88, 0xe0, 0xa8, 0x68,

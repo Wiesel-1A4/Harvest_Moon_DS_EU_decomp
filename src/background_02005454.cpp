@@ -39,9 +39,9 @@ struct PathFile : FileObj {
 extern "C" {
 
 extern const s8 s_Txt_BackgroundState_Construct_0[];
-extern const u16 s_BackgroundState_Draw_0[];
-extern u32 s_BackgroundState_Construct_0[];
-extern u32 s_BackgroundState_Construct_1[];
+extern const u16 s_ConsolePicturePos[];
+extern u32 s_ConsoleKindPaletteSpans[];
+extern u32 s_ConsoleKindCharSpans[];
 extern const char *s_TouchAnimalPathByLang[];
 extern char vtbl_State[];
 extern char vtbl_BackgroundState[];
@@ -172,8 +172,8 @@ BackgroundState *BackgroundState_Construct(BackgroundState *self, StateMachine *
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_TouchAnimalPathByLang[g_FileLanguage[0]]);
-    FileObj_Seek(&f2, s_BackgroundState_Construct_1[self->unkC * 2], 0);
-    f2.Read(s_BackgroundState_Construct_1[self->unkC * 2 + 1], buf);
+    FileObj_Seek(&f2, s_ConsoleKindCharSpans[self->unkC * 2], 0);
+    f2.Read(s_ConsoleKindCharSpans[self->unkC * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GXS_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 0);
@@ -183,8 +183,8 @@ BackgroundState *BackgroundState_Construct(BackgroundState *self, StateMachine *
     const char *path_f3 = s_TouchAnimalPathByLang[g_FileLanguage[0]];
     FileObj f3;
     f3.Open(path_f3);
-    FileObj_Seek(&f3, s_BackgroundState_Construct_0[self->unkC * 2], 0);
-    f3.Read(s_BackgroundState_Construct_0[self->unkC * 2 + 1], buf);
+    FileObj_Seek(&f3, s_ConsoleKindPaletteSpans[self->unkC * 2], 0);
+    f3.Read(s_ConsoleKindPaletteSpans[self->unkC * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 0);
     Pal_LoadObj(buf, 0, 0x200, 0);
     _ZdaPv(buf);
@@ -222,7 +222,7 @@ void BackgroundState_Draw(BackgroundState *self, int a) {
         self->done = TRUE;
     }
     if (g_TouchFlags & 8) {
-        Console_PutTiles(self->screen, s_BackgroundState_Draw_0[self->unkC], 0x310, 8, 8, 5);
+        Console_PutTiles(self->screen, s_ConsolePicturePos[self->unkC], 0x310, 8, 8, 5);
     }
     if (self->timer != 0) {
         self->timer--;

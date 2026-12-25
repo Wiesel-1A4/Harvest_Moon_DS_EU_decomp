@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern char s_RecipeScreen_Update_0[];
+extern char s_RecipeToolStates[];
 extern char s_RecipeScreen_InitScreen_0[];
 
 extern char vtbl_TouchRect[];
@@ -14,11 +14,11 @@ extern char vtbl_ArrU16Buf4_Array[];
 extern char vtbl_ArrayU8_92[];
 extern const unsigned int s_CookConfirm_Redraw_0;
 extern char g_TextStyle[];
-extern const char *const s_RecipeScreen_Redraw_FR[];
-extern const char *const s_RecipeScreen_Redraw_DE[];
-extern const char *const s_RecipeScreen_Redraw_IT[];
-extern const char *const s_RecipeScreen_Redraw_ES[];
-extern const char *const s_RecipeScreen_Redraw_EN[];
+extern const char *const s_RecipeToolNames_FR[];
+extern const char *const s_RecipeToolNames_DE[];
+extern const char *const s_RecipeToolNames_IT[];
+extern const char *const s_RecipeToolNames_ES[];
+extern const char *const s_RecipeToolNames_EN[];
 extern char vtbl_RecipeScreen[];
 extern char vtbl_RecipeChrBase[];
 extern char s_Fmt_RecipeScreen_Redraw_0[];
@@ -202,7 +202,7 @@ struct RecipeSlotPos {
 };
 
 extern "C" {
-extern const RecipeSlotPos s_RecipeScreen_SlotAtPoint_0[];  /* touch cells of the slots (24x24) */
+extern const RecipeSlotPos s_RecipeSlotPos[];  /* touch cells of the slots (24x24) */
 int RecipeScreen_SlotAtPoint(u16 x, u16 y);
 BOOL Item_IsNone(const Item *item);
 BOOL Item_Equals(const Item *a, const Item *b);
@@ -243,7 +243,7 @@ MenuState *MenuState_Construct(MenuState *self, StateMachine *owner, int id, int
 void MenuState_DtorBody(MenuState *self);
 void RecipeScreen_DrawSlotFrames(Screen02035fcc *self);
 int RecipeScreen_GetSlotX(int slot);
-extern const int s_RecipeScreen_GetSlotItem_0[];  /* cooking tool item ids */
+extern const int s_RecipeToolItems[];  /* cooking tool item ids */
 int RecipeScreen_GetSlotY(int slot);
 u16 RecipeScreen_GetIconTile(int slot, BOOL b);
 u16 RecipeScreen_GetIconPalette(int slot, BOOL b);
@@ -426,19 +426,19 @@ void RecipeScreen_Redraw(Screen02035fcc *self) {  // Redraw (slot 12): dish, too
         TextPrinter_Printf(&printer, 6, 0xd, s_Txt_RecipeScreen_Redraw_EN);
     }
     if (g_GameData->language == 2) {
-        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeScreen_Redraw_FR[self->tool]);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeToolNames_FR[self->tool]);
         TextPrinter_Printf(&printer, 6, 0x13, s_Txt_RecipeScreen_Redraw_1_FR);
     } else if (g_GameData->language == 3) {
-        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeScreen_Redraw_DE[self->tool]);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeToolNames_DE[self->tool]);
         TextPrinter_Printf(&printer, 6, 0x13, s_Txt_RecipeScreen_Redraw_1_DE);
     } else if (g_GameData->language == 4) {
-        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeScreen_Redraw_IT[self->tool]);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeToolNames_IT[self->tool]);
         TextPrinter_Printf(&printer, 6, 0x13, s_Txt_RecipeScreen_Redraw_1_IT);
     } else if (g_GameData->language == 5) {
-        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeScreen_Redraw_ES[self->tool]);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeToolNames_ES[self->tool]);
         TextPrinter_Printf(&printer, 6, 0x13, s_Txt_RecipeScreen_Redraw_1_ES);
     } else if (g_GameData->language == 1) {
-        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeScreen_Redraw_EN[self->tool]);
+        TextPrinter_Printf(&printer, 6, 0xf, s_Fmt_RecipeScreen_Redraw_0, s_RecipeToolNames_EN[self->tool]);
         TextPrinter_Printf(&printer, 6, 0x13, s_Txt_RecipeScreen_Redraw_1_EN);
     }
     u32 size = glyphs.Arr()->Size();
@@ -464,7 +464,7 @@ int RecipeScreen_Update(Screen02035fcc *self) {  // Update
     ((UiDrawable *)&self->button540C)->VCall3();
     if (self->button53CC.touch.state == 1) {
         if (self->nextState == self->id) {
-            self->nextState = ((const int *)s_RecipeScreen_Update_0)[self->tool];
+            self->nextState = ((const int *)s_RecipeToolStates)[self->tool];
             Sound_PlaySeq(0x6d, 2);
             if (self->nextState != self->id) {
                 Fade_Start(6, 1, 0);
@@ -636,7 +636,7 @@ BOOL RecipeScreen_GetSlotItem(Screen02035fcc *self, int slot, Item *out) {
             out->id = Recipe_GetDish(self->recipe);
             return TRUE;
         case 1:
-            out->id = s_RecipeScreen_GetSlotItem_0[self->tool];
+            out->id = s_RecipeToolItems[self->tool];
             return TRUE;
         default:
             slot -= 2;
@@ -692,7 +692,7 @@ u16 RecipeScreen_GetIconPalette(int slot, BOOL b) {
 // 0x02037478
 int RecipeScreen_SlotAtPoint(u16 x, u16 y) {
     for (u32 i = 2; i < 10; i++) {
-        if (TouchRect(s_RecipeScreen_SlotAtPoint_0[i].x, s_RecipeScreen_SlotAtPoint_0[i].y, 0x18, 0x18).Contains(x, y)) {
+        if (TouchRect(s_RecipeSlotPos[i].x, s_RecipeSlotPos[i].y, 0x18, 0x18).Contains(x, y)) {
             return i;
         }
     }
@@ -871,14 +871,16 @@ extern char s_Txt_RecipeScreen_DeletingDtor_26[];
 extern char s_Txt_RecipeScreen_DeletingDtor_27[];
 extern char s_Txt_RecipeScreen_DeletingDtor_28[];
 #pragma explicit_zero_data on
-extern const U8Table<24> s_RecipeScreen_Update_0 = { {
-    20,  0,  0,  0, 21,  0,  0,  0, 22,  0,  0,  0, 23,  0,  0,  0,
-    24,  0,  0,  0, 25,  0,  0,  0,
-} };
-extern const int s_RecipeScreen_GetSlotItem_0[] = {
+/* Per cooking tool: the state to change to (frying pan, pot, oven, mixer, steamer, no tool). */
+extern const int s_RecipeToolStates[] = {
+    20, 21, 22, 23, 24, 25,
+};
+/* Item id of each cooking tool, same order; -1 = none. */
+extern const int s_RecipeToolItems[] = {
     195, 197, 196, 194, 198,  -1,
 };
-extern const RecipeSlotPos s_RecipeScreen_SlotAtPoint_0[] = {
+/* Pixel corners; RecipeScreen_SlotAtPoint tests entries 2..9, the ingredient slots. */
+extern const RecipeSlotPos s_RecipeSlotPos[] = {
     {  52, 164 },
     {  52, 164 },
     {  52, 164 },
@@ -905,27 +907,28 @@ extern const MenuTemplates s_MenuTemplates_0214b09c = { { { 0, 4 }, { 0, 2 }, { 
 u32 data_0217bd64[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000004,
 };
-const char *s_RecipeScreen_Redraw_FR[] = {
+/* Cooking tool names per language, same order. */
+const char *s_RecipeToolNames_FR[] = {
     s_Txt_RecipeScreen_DeletingDtor_0, s_Txt_RecipeScreen_DeletingDtor_1,
     s_Txt_RecipeScreen_DeletingDtor_2, s_Txt_RecipeScreen_DeletingDtor_3,
     s_Txt_RecipeScreen_DeletingDtor_4, s_Txt_RecipeScreen_DeletingDtor_5,
 };
-const char *s_RecipeScreen_Redraw_DE[] = {
+const char *s_RecipeToolNames_DE[] = {
      s_Txt_RecipeScreen_DeletingDtor_6,  s_Txt_RecipeScreen_DeletingDtor_7,
      s_Txt_RecipeScreen_DeletingDtor_8,  s_Txt_RecipeScreen_DeletingDtor_9,
     s_Txt_RecipeScreen_DeletingDtor_10, s_Txt_RecipeScreen_DeletingDtor_11,
 };
-const char *s_RecipeScreen_Redraw_IT[] = {
+const char *s_RecipeToolNames_IT[] = {
     s_Txt_RecipeScreen_DeletingDtor_12, s_Txt_RecipeScreen_DeletingDtor_13,
     s_Txt_RecipeScreen_DeletingDtor_14, s_Txt_RecipeScreen_DeletingDtor_15,
     s_Txt_RecipeScreen_DeletingDtor_16, s_Txt_RecipeScreen_DeletingDtor_17,
 };
-const char *s_RecipeScreen_Redraw_ES[] = {
+const char *s_RecipeToolNames_ES[] = {
     s_Txt_RecipeScreen_DeletingDtor_18, s_Txt_RecipeScreen_DeletingDtor_19,
     s_Txt_RecipeScreen_DeletingDtor_20, s_Txt_RecipeScreen_DeletingDtor_21,
     s_Txt_RecipeScreen_DeletingDtor_22, s_Txt_RecipeScreen_DeletingDtor_23,
 };
-const char *s_RecipeScreen_Redraw_EN[] = {
+const char *s_RecipeToolNames_EN[] = {
       s_Txt_RecipeScreen_DeletingDtor_24,   s_Txt_RecipeScreen_DeletingDtor_25,
       s_Txt_RecipeScreen_DeletingDtor_26,   s_Txt_RecipeScreen_DeletingDtor_15,
       s_Txt_RecipeScreen_DeletingDtor_27,   s_Txt_RecipeScreen_DeletingDtor_28,

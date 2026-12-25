@@ -7,8 +7,8 @@ BOOL GetEventFlag(u32 id);
 
 extern "C" {
 
-extern const int s_PhoneMenu_PostVBlank_0[];             /* script per entry */
-extern const PhoneMenuRect s_PhoneMenu_Update_0[];   /* touch rectangle per entry */
+extern const int s_PhoneMenuScripts[];             /* script per entry */
+extern const PhoneMenuRect s_PhoneMenuRects[];   /* touch rectangle per entry */
 extern u8 g_TouchFlags;
 extern u16 g_KeysPressed;
 extern u16 g_TouchY;
@@ -60,7 +60,7 @@ void PhoneMenu_PostVBlank(PhoneMenuState *self, PhoneMenuScene *scene) {
         self->waited = 1;
         return;
     }
-    int script = s_PhoneMenu_PostVBlank_0[self->selected];
+    int script = s_PhoneMenuScripts[self->selected];
     if (script == 0x3bf || script == 0x40f) {
         arg.unk0 = 0;
         StateMachine_ChangeState(self->owner, 1, &arg, 0);
@@ -85,10 +85,10 @@ int PhoneMenu_Update(PhoneMenuState *self, PhoneMenuScene *scene) {
     if (g_TouchFlags & 0x10) {
         int i;
         for (i = 0; i < 7; i++) {
-            if (g_TouchX >= s_PhoneMenu_Update_0[i].x * 8 &&
-                g_TouchX <= (s_PhoneMenu_Update_0[i].x + s_PhoneMenu_Update_0[i].w) * 8 &&
-                g_TouchY >= s_PhoneMenu_Update_0[i].y * 8 &&
-                g_TouchY >= (s_PhoneMenu_Update_0[i].y + s_PhoneMenu_Update_0[i].h) * 8) {
+            if (g_TouchX >= s_PhoneMenuRects[i].x * 8 &&
+                g_TouchX <= (s_PhoneMenuRects[i].x + s_PhoneMenuRects[i].w) * 8 &&
+                g_TouchY >= s_PhoneMenuRects[i].y * 8 &&
+                g_TouchY >= (s_PhoneMenuRects[i].y + s_PhoneMenuRects[i].h) * 8) {
                 /* (the original tests the bottom edge with >=) */
                 self->cursorY = i * 2 + 6;
                 self->selected = i;
@@ -125,7 +125,7 @@ int PhoneMenu_Update(PhoneMenuState *self, PhoneMenuScene *scene) {
         self->pressed = 1;
         Fade_Start(6, 1, 1);
         Fade_Start(6, 1, 0);
-        ScriptMgr_RunScript(&scene->runner, s_PhoneMenu_PostVBlank_0[self->selected], 0, 0, 0, 0, 0, 0, 0);
+        ScriptMgr_RunScript(&scene->runner, s_PhoneMenuScripts[self->selected], 0, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }
@@ -144,11 +144,13 @@ void PhoneMenu_OnNewDay(PhoneMenuState *self, int arg) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const int s_PhoneMenu_PostVBlank_0[] = {
+/* First seven words: script id per telephone menu entry; MenuTemplates follow. */
+extern const int s_PhoneMenuScripts[] = {
      934, 1065,  967, 1006, 1040,  959, 1039,    0,    3,    0,    0,    0,    0,    0,    0,    2,
        0,    0,    0,    0,    0,    0,    4,    0,    0,    0,    0,    0,
 };
-extern const PhoneMenuRect s_PhoneMenu_Update_0[] = {
+/* {x, y, width, height} in tiles of the seven entries; the rows after them are not rectangles. */
+extern const PhoneMenuRect s_PhoneMenuRects[] = {
     { 6,  4, 12, 2 },
     { 6,  6, 12, 2 },
     { 6,  8, 12, 2 },

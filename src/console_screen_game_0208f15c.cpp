@@ -29,19 +29,25 @@ static inline void SetObjAffine(OamAttr *oam, const MtxFx22 *m) {
     oam[3].affineParam = (s16)(m->_11 >> 4);
 }
 
+/* Start position in pixels. */
+struct ConsolePoint {
+    u8 x;
+    u8 y;
+};
+
 extern "C" {
 
-extern const u16 s_BackgroundState_Draw_0[];
+extern const u16 s_ConsolePicturePos[];
 extern const s16 s_ConsoleGameD_Init_0[];
-extern u32 s_ConsoleScreenGameA_Start_0[];
-extern u32 s_BackgroundState_Construct_0[];
-extern const u32 s_BackgroundState_Construct_1[];
-extern const u8 s_ConsoleScreenGameB_Start_0[];
-extern u32 s_ConsoleScreenGameA_Start_1[];
-extern const s16 s_ConsoleScreenGameA_Draw_0[];
-extern const s16 s_ConsoleScreenGameB_Draw_0[];
-extern const s16 s_ConsoleScreenGameC_Draw_0[];
-extern const s16 s_ConsoleScreenGameD_Draw_0[];
+extern u32 s_ConsoleKindStartCharSpans[];
+extern u32 s_ConsoleKindPaletteSpans[];
+extern const u32 s_ConsoleKindCharSpans[];
+extern const u8 s_ConsoleScreenGameB_StartPositions[];
+extern u32 s_ConsoleLangCharSpans[];
+extern const s16 s_ConsoleScreenGameA_Waypoints[];
+extern const s16 s_ConsoleScreenGameB_Waypoints[];
+extern const s16 s_ConsoleScreenGameC_Waypoints[];
+extern const s16 s_ConsoleScreenGameD_Waypoints[];
 extern const s16 FX_SinCosTable_[];
 extern const char *s_TouchAnimalPathByLang[];
 extern char vtbl_ClosingFile[];
@@ -444,8 +450,8 @@ void ConsoleScreenGameA_Start(ConsoleScreenGameA *self) {
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_TouchAnimalPathByLang[g_FileLanguage]);
-    FileObj_Seek(&f2, s_ConsoleScreenGameA_Start_0[10 * 2], 0);
-    f2.Read(s_ConsoleScreenGameA_Start_0[10 * 2 + 1], buf);
+    FileObj_Seek(&f2, s_ConsoleKindStartCharSpans[10 * 2], 0);
+    f2.Read(s_ConsoleKindStartCharSpans[10 * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GX_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 0xc, 1);
@@ -455,8 +461,8 @@ void ConsoleScreenGameA_Start(ConsoleScreenGameA *self) {
     const char *path_f3 = s_TouchAnimalPathByLang[g_FileLanguage];
     FileObj f3;
     f3.Open(path_f3);
-    FileObj_Seek(&f3, s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 2], 0);
-    f3.Read(s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f3, s_ConsoleLangCharSpans[g_GameData->language * 2 - 2], 0);
+    f3.Read(s_ConsoleLangCharSpans[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GX_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -472,8 +478,8 @@ void ConsoleScreenGameA_Start(ConsoleScreenGameA *self) {
 
     buf = (u8 *)_Znam(0x800);
     PathFile f5(s_TouchAnimalPathByLang[g_FileLanguage]);
-    FileObj_Seek(&f5, s_BackgroundState_Construct_0[10 * 2], 0);
-    f5.Read(s_BackgroundState_Construct_0[10 * 2 + 1], buf);
+    FileObj_Seek(&f5, s_ConsoleKindPaletteSpans[10 * 2], 0);
+    f5.Read(s_ConsoleKindPaletteSpans[10 * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 1);
     Pal_LoadObj(buf, 0, 0x200, 1);
     _ZdaPv(buf);
@@ -574,8 +580,8 @@ void ConsoleScreenGameA_Draw(ConsoleScreenGameA *self) {
     u16 px = self->obj15F0.x >> 8;
     u16 py = self->obj15F0.y >> 8;
     if (self->exitStep == 3) {
-        Console_GetDirection(s_ConsoleScreenGameA_Draw_0[self->waypoint], s_ConsoleScreenGameA_Draw_0[self->waypoint + 1], px, py, &dirX, &dirY);
-        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameA_Draw_0[self->waypoint], s_ConsoleScreenGameA_Draw_0[self->waypoint + 1], px, py));
+        Console_GetDirection(s_ConsoleScreenGameA_Waypoints[self->waypoint], s_ConsoleScreenGameA_Waypoints[self->waypoint + 1], px, py, &dirX, &dirY);
+        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameA_Waypoints[self->waypoint], s_ConsoleScreenGameA_Waypoints[self->waypoint + 1], px, py));
         if (dist > 2) {
             dist = 2;
         }
@@ -585,7 +591,7 @@ void ConsoleScreenGameA_Draw(ConsoleScreenGameA *self) {
         self->obj15F0.y = py << 8;
         self->unk1DA4 = px;
         self->unk1DA6 = py;
-        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameA_Draw_0[self->waypoint], s_ConsoleScreenGameA_Draw_0[self->waypoint + 1], px, py)) <= 2) {
+        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameA_Waypoints[self->waypoint], s_ConsoleScreenGameA_Waypoints[self->waypoint + 1], px, py)) <= 2) {
             if (self->waypoint == 4) {
                 self->done = 0;
             } else {
@@ -624,7 +630,7 @@ void ConsoleScreenGameA_Draw(ConsoleScreenGameA *self) {
         Console_PutTiles(self->screen1DBE, 0x268, 0xa, 1, 2, 9);
         Console_PrintDigits(self->screen1DBE, 0x266, 2, 9, s_Fmt_ConsoleScreenGameA_Draw_0, self->unk1D90);
         Console_PrintDigits(self->screen1DBE, 0x269, 2, 9, s_Fmt_ConsoleScreenGameA_Draw_1, self->unk1D94);
-        Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[10], 0x300, 8, 8, 0xc);
+        Console_PutTiles(self->screen2DBE, s_ConsolePicturePos[10], 0x300, 8, 8, 0xc);
         self->countdown--;
         self->unk1D90 = self->countdown / 60;
         self->unk1D94 = self->countdown % 60;
@@ -651,7 +657,7 @@ void ConsoleScreenGameA_Draw(ConsoleScreenGameA *self) {
             Console_PutTiles(self->screen1DBE, 0x2a1, 0xe, 4, 2, 8);
             Console_PutTiles(self->screen1DBE, 0x3b, 0x12, 4, 2, 8);
             Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleScreenGameA_Start_0, self->unk1D84);
-            Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[10], s_BackgroundState_Draw_0[10], 8, 8, 0xc);
+            Console_PutTiles(self->screen2DBE, s_ConsolePicturePos[10], s_ConsolePicturePos[10], 8, 8, 0xc);
             self->done = 0;
         }
     }
@@ -683,8 +689,8 @@ void ConsoleScreenGameA_VBlank(ConsoleScreenGameA *self) {
     const char *path = s_TouchAnimalPathByLang[g_FileLanguage];
     FileObj file;
     file.Open(path);
-    FileObj_Seek(&file, s_BackgroundState_Construct_1[20], 0);
-    file.Read(s_BackgroundState_Construct_1[21], G2_GetBG2CharPtr());
+    FileObj_Seek(&file, s_ConsoleKindCharSpans[20], 0);
+    file.Read(s_ConsoleKindCharSpans[21], G2_GetBG2CharPtr());
     Console_FillScreenBuf(self->screen2DBE, 5);
 }
 
@@ -1059,8 +1065,8 @@ void ConsoleScreenGameB_Start(ConsoleScreenGameB *self) {
 
     f.Open(s_TouchAnimalPathByLang[g_FileLanguage]);
     buf = (u8 *)_Znam(0x8000);
-    FileObj_Seek(&f, s_BackgroundState_Construct_1[0x11 * 2], 0);
-    f.Read(s_BackgroundState_Construct_1[0x11 * 2 + 1], buf);
+    FileObj_Seek(&f, s_ConsoleKindCharSpans[0x11 * 2], 0);
+    f.Read(s_ConsoleKindCharSpans[0x11 * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GX_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 1);
@@ -1075,8 +1081,8 @@ void ConsoleScreenGameB_Start(ConsoleScreenGameB *self) {
     _ZdaPv(buf);
 
     buf = (u8 *)_Znam(0x8000);
-    FileObj_Seek(&f, s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 2], 0);
-    f.Read(s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f, s_ConsoleLangCharSpans[g_GameData->language * 2 - 2], 0);
+    f.Read(s_ConsoleLangCharSpans[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GX_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -1092,8 +1098,8 @@ void ConsoleScreenGameB_Start(ConsoleScreenGameB *self) {
     _ZdaPv(buf);
 
     buf = (u8 *)_Znam(0x800);
-    FileObj_Seek(&f, s_BackgroundState_Construct_0[0x11 * 2], 0);
-    f.Read(s_BackgroundState_Construct_0[0x11 * 2 + 1], buf);
+    FileObj_Seek(&f, s_ConsoleKindPaletteSpans[0x11 * 2], 0);
+    f.Read(s_ConsoleKindPaletteSpans[0x11 * 2 + 1], buf);
     FileObj_Seek(&f, 0x18b600, 0);
     f.Read(0x20, buf);
     Pal_LoadBg(buf, 0, 0x200, 1);
@@ -1149,8 +1155,8 @@ void ConsoleScreenGameB_Start(ConsoleScreenGameB *self) {
     self->unk910 = 0;
     self->score = 0;
     u8 idx = Rand_UpTo(3) * 2;
-    self->unk91C = s_ConsoleScreenGameB_Start_0[idx];
-    self->unk91E = s_ConsoleScreenGameB_Start_0[idx + 1];
+    self->unk91C = s_ConsoleScreenGameB_StartPositions[idx];
+    self->unk91E = s_ConsoleScreenGameB_StartPositions[idx + 1];
     self->unk920 = self->unk91C;
     self->unk922 = self->unk91E;
     self->bonusTimeRunning = 0;
@@ -1241,8 +1247,8 @@ void ConsoleScreenGameB_Draw(ConsoleScreenGameB *self) {
     u16 px = self->spr04.x >> 8;
     u16 py = self->spr04.y >> 8;
     if (self->exitStep == 3) {
-        Console_GetDirection(s_ConsoleScreenGameB_Draw_0[self->waypoint], s_ConsoleScreenGameB_Draw_0[self->waypoint + 1], px, py, &dirX, &dirY);
-        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameB_Draw_0[self->waypoint], s_ConsoleScreenGameB_Draw_0[self->waypoint + 1], px, py));
+        Console_GetDirection(s_ConsoleScreenGameB_Waypoints[self->waypoint], s_ConsoleScreenGameB_Waypoints[self->waypoint + 1], px, py, &dirX, &dirY);
+        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameB_Waypoints[self->waypoint], s_ConsoleScreenGameB_Waypoints[self->waypoint + 1], px, py));
         if (dist > 2) {
             dist = 2;
         }
@@ -1252,7 +1258,7 @@ void ConsoleScreenGameB_Draw(ConsoleScreenGameB *self) {
         self->spr04.y = py << 8;
         self->lineX = px;
         self->lineY = py;
-        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameB_Draw_0[self->waypoint], s_ConsoleScreenGameB_Draw_0[self->waypoint + 1], px, py)) <= 2) {
+        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameB_Waypoints[self->waypoint], s_ConsoleScreenGameB_Waypoints[self->waypoint + 1], px, py)) <= 2) {
             if (self->waypoint == 4) {
                 self->done = 0;
             } else {
@@ -1278,7 +1284,7 @@ void ConsoleScreenGameB_Draw(ConsoleScreenGameB *self) {
         Console_PrintDigits(self->screen92E, 0x26e, 2, 9, s_Fmt_ConsoleScreenGameB_Draw_0, self->timer918Secs);
         Console_PrintDigits(self->screen92E, 0x270, 2, 9, s_Fmt_ConsoleScreenGameA_Draw_1, self->timer918Rem);
         Console_DrawFrame(self->screen92E, 0x1a1, 6, 6, 7);
-        Console_PutTiles(self->screenF2E, s_BackgroundState_Draw_0[0x11], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screenF2E, s_ConsolePicturePos[0x11], 0x308, 8, 8, 5);
         if (self->timer918 - self->timer918 / 4 * 4 == 0) {
             self->unk922--;
         }
@@ -1291,7 +1297,7 @@ void ConsoleScreenGameB_Draw(ConsoleScreenGameB *self) {
             Console_PutTiles(self->screen92E, 0x3b, 0x12, 4, 2, 8);
             Console_DrawFrame(self->screen92E, 0x1a1, 6, 6, 7);
             self->bonusTimeRunning = 0;
-            Console_PutTiles(self->screenF2E, s_BackgroundState_Draw_0[0x11], s_BackgroundState_Draw_0[0x11], 8, 8, 5);
+            Console_PutTiles(self->screenF2E, s_ConsolePicturePos[0x11], s_ConsolePicturePos[0x11], 8, 8, 5);
         } else if (self->timer918 == 0x3c) {
             self->unk920 = 0x200;
         } else if (self->timer918 == 0x78) {
@@ -2261,8 +2267,8 @@ void ConsoleScreenGameC_Start(ConsoleScreenGameC *self) {
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_TouchAnimalPathByLang[g_FileLanguage]);
-    FileObj_Seek(&f2, s_BackgroundState_Construct_1[0xe * 2], 0);
-    f2.Read(s_BackgroundState_Construct_1[0xe * 2 + 1], buf);
+    FileObj_Seek(&f2, s_ConsoleKindCharSpans[0xe * 2], 0);
+    f2.Read(s_ConsoleKindCharSpans[0xe * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GX_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 1);
@@ -2272,8 +2278,8 @@ void ConsoleScreenGameC_Start(ConsoleScreenGameC *self) {
     const char *path_f3 = s_TouchAnimalPathByLang[g_FileLanguage];
     FileObj f3;
     f3.Open(path_f3);
-    FileObj_Seek(&f3, s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 2], 0);
-    f3.Read(s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f3, s_ConsoleLangCharSpans[g_GameData->language * 2 - 2], 0);
+    f3.Read(s_ConsoleLangCharSpans[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GX_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -2289,8 +2295,8 @@ void ConsoleScreenGameC_Start(ConsoleScreenGameC *self) {
 
     buf = (u8 *)_Znam(0x800);
     PathFile f5(s_TouchAnimalPathByLang[g_FileLanguage]);
-    FileObj_Seek(&f5, s_BackgroundState_Construct_0[0xe * 2], 0);
-    f5.Read(s_BackgroundState_Construct_0[0xe * 2 + 1], buf);
+    FileObj_Seek(&f5, s_ConsoleKindPaletteSpans[0xe * 2], 0);
+    f5.Read(s_ConsoleKindPaletteSpans[0xe * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 1);
     Pal_LoadObj(buf, 0, 0x200, 1);
     _ZdaPv(buf);
@@ -2429,8 +2435,8 @@ void ConsoleScreenGameC_Draw(ConsoleScreenGameC *self) {
     u16 px = self->spr04.x >> 8;
     u16 py = self->spr04.y >> 8;
     if (self->exitStep == 3) {
-        Console_GetDirection(s_ConsoleScreenGameC_Draw_0[self->waypoint], s_ConsoleScreenGameC_Draw_0[self->waypoint + 1], px, py, &dirX, &dirY);
-        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameC_Draw_0[self->waypoint], s_ConsoleScreenGameC_Draw_0[self->waypoint + 1], px, py));
+        Console_GetDirection(s_ConsoleScreenGameC_Waypoints[self->waypoint], s_ConsoleScreenGameC_Waypoints[self->waypoint + 1], px, py, &dirX, &dirY);
+        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameC_Waypoints[self->waypoint], s_ConsoleScreenGameC_Waypoints[self->waypoint + 1], px, py));
         if (dist > 2) {
             dist = 2;
         }
@@ -2440,7 +2446,7 @@ void ConsoleScreenGameC_Draw(ConsoleScreenGameC *self) {
         self->spr04.y = py << 8;
         self->lineX = px;
         self->lineY = py;
-        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameC_Draw_0[self->waypoint], s_ConsoleScreenGameC_Draw_0[self->waypoint + 1], px, py)) <= 2) {
+        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameC_Waypoints[self->waypoint], s_ConsoleScreenGameC_Waypoints[self->waypoint + 1], px, py)) <= 2) {
             if (self->waypoint == 8) {
                 self->done = 0;
             } else {
@@ -2755,8 +2761,8 @@ void ConsoleScreenGameD_Start(ConsoleScreenGameD *self) {
 
     buf = (u8 *)_Znam(0x8000);
     PathFile f2(s_TouchAnimalPathByLang[g_FileLanguage]);
-    FileObj_Seek(&f2, s_BackgroundState_Construct_1[6 * 2], 0);
-    f2.Read(s_BackgroundState_Construct_1[6 * 2 + 1], buf);
+    FileObj_Seek(&f2, s_ConsoleKindCharSpans[6 * 2], 0);
+    f2.Read(s_ConsoleKindCharSpans[6 * 2 + 1], buf);
     DC_FlushRange(buf, 0x8000);
     GX_LoadBG2Char(buf, 0, 0x8000);
     Console_FillBgScreen(2, 5, 1);
@@ -2766,8 +2772,8 @@ void ConsoleScreenGameD_Start(ConsoleScreenGameD *self) {
     const char *path_f3 = s_TouchAnimalPathByLang[g_FileLanguage];
     FileObj f3;
     f3.Open(path_f3);
-    FileObj_Seek(&f3, s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 2], 0);
-    f3.Read(s_ConsoleScreenGameA_Start_1[g_GameData->language * 2 - 1], buf);
+    FileObj_Seek(&f3, s_ConsoleLangCharSpans[g_GameData->language * 2 - 2], 0);
+    f3.Read(s_ConsoleLangCharSpans[g_GameData->language * 2 - 1], buf);
     DC_FlushRange(buf, 0x6000);
     GX_LoadBG0Char(buf, 0, 0x6000);
     _ZdaPv(buf);
@@ -2783,8 +2789,8 @@ void ConsoleScreenGameD_Start(ConsoleScreenGameD *self) {
 
     buf = (u8 *)_Znam(0x800);
     PathFile f5(s_TouchAnimalPathByLang[g_FileLanguage]);
-    FileObj_Seek(&f5, s_BackgroundState_Construct_0[6 * 2], 0);
-    f5.Read(s_BackgroundState_Construct_0[6 * 2 + 1], buf);
+    FileObj_Seek(&f5, s_ConsoleKindPaletteSpans[6 * 2], 0);
+    f5.Read(s_ConsoleKindPaletteSpans[6 * 2 + 1], buf);
     Pal_LoadBg(buf, 0, 0x200, 1);
     Pal_LoadObj(buf, 0, 0x200, 1);
     _ZdaPv(buf);
@@ -2945,8 +2951,8 @@ void ConsoleScreenGameD_Draw(ConsoleScreenGameD *self) {
     u16 px = self->obj04.x >> 8;
     u16 py = self->obj04.y >> 8;
     if (self->exitStep == 3) {
-        Console_GetDirection(s_ConsoleScreenGameD_Draw_0[self->waypoint], s_ConsoleScreenGameD_Draw_0[self->waypoint + 1], px, py, &dirX, &dirY);
-        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameD_Draw_0[self->waypoint], s_ConsoleScreenGameD_Draw_0[self->waypoint + 1], px, py));
+        Console_GetDirection(s_ConsoleScreenGameD_Waypoints[self->waypoint], s_ConsoleScreenGameD_Waypoints[self->waypoint + 1], px, py, &dirX, &dirY);
+        int dist = FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameD_Waypoints[self->waypoint], s_ConsoleScreenGameD_Waypoints[self->waypoint + 1], px, py));
         if (dist > 2) {
             dist = 2;
         }
@@ -2956,7 +2962,7 @@ void ConsoleScreenGameD_Draw(ConsoleScreenGameD *self) {
         self->obj04.y = py << 8;
         self->lineX = px;
         self->lineY = py;
-        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameD_Draw_0[self->waypoint], s_ConsoleScreenGameD_Draw_0[self->waypoint + 1], px, py)) <= 2) {
+        if (FxSM_ToInt(Fx_Distance(s_ConsoleScreenGameD_Waypoints[self->waypoint], s_ConsoleScreenGameD_Waypoints[self->waypoint + 1], px, py)) <= 2) {
             if (self->waypoint == 4) {
                 self->done = 0;
                 self->spr34.unk0E = 1;
@@ -2982,7 +2988,7 @@ void ConsoleScreenGameD_Draw(ConsoleScreenGameD *self) {
             self->penCount += 500;
             self->unk7198 += 500;
             self->unk719A = 0x78;
-            Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[6], 0x308, 8, 8, 5);
+            Console_PutTiles(self->screenAF4, s_ConsolePicturePos[6], 0x308, 8, 8, 5);
             self->obj60HideTimer = 0x78;
             Console_PlayKindJingle(6);
             self->obj60.unk0E = 0;
@@ -3016,7 +3022,7 @@ void ConsoleScreenGameD_Draw(ConsoleScreenGameD *self) {
             }
             if (self->obj60HideTimer == 0) {
                 self->obj60.unk0E = 1;
-                Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[6], 0x300, 8, 8, 5);
+                Console_PutTiles(self->screenAF4, s_ConsolePicturePos[6], 0x300, 8, 8, 5);
                 self->obj60HideTimer = 0x78;
                 Sound_PlaySeq(0xad, 2);
             }
@@ -3060,7 +3066,7 @@ void ConsoleScreenGameD_Draw(ConsoleScreenGameD *self) {
     if (self->obj60HideTimer != 0) {
         self->obj60HideTimer--;
         if (self->obj60HideTimer == 0) {
-            Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[6], s_BackgroundState_Draw_0[6], 8, 8, 5);
+            Console_PutTiles(self->screenAF4, s_ConsolePicturePos[6], s_ConsolePicturePos[6], 8, 8, 5);
             self->obj60.unk0E = 0;
             self->done = 0;
         }
@@ -3680,24 +3686,44 @@ void *vtbl_ConsoleScreenGameA[] = {
     NULL, NULL, NULL,
     (void *)_ZN11ClosingFileD1Ev, (void *)_ZN11ClosingFileD0Ev,
 };
-extern const U8Table<8> s_ConsoleScreenGameB_Start_0 = { {
-     16,  40,  16, 120, 140, 170, 220, 170,
-} };
+/* Start positions; one is picked at random. */
+extern const ConsolePoint s_ConsoleScreenGameB_StartPositions[] = {
+    {  16,  40 },
+    {  16, 120 },
+    { 140, 170 },
+    { 220, 170 },
+};
 extern const MenuTemplates s_MenuTemplates_021526e0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 2 }, { 4 }, { 3 } } };
-extern const u32 s_ConsoleScreenGameA_Start_1[] = {
-     32768,  32768,  65536,  32768,  98304,  32768, 131072,  32768, 163840,  32768,
+/* Per language: {file offset, size} of character data in the touch game data file. */
+extern const u32 s_ConsoleLangCharSpans[][2] = {
+    {  32768, 32768 },
+    {  65536, 32768 },
+    {  98304, 32768 },
+    { 131072, 32768 },
+    { 163840, 32768 },
 };
-extern const s16 s_ConsoleScreenGameA_Draw_0[] = {
-    168,  64, 148, 128, 128,  40,
+/* {x, y} points the automatic pen moves through (drawing a line); likewise for games B, C and D. */
+extern const s16 s_ConsoleScreenGameA_Waypoints[][2] = {
+    { 168,  64 },
+    { 148, 128 },
+    { 128,  40 },
 };
-extern const s16 s_ConsoleScreenGameB_Draw_0[] = {
-    108, 108, 208,  64, 120,  32,
+extern const s16 s_ConsoleScreenGameB_Waypoints[][2] = {
+    { 108, 108 },
+    { 208,  64 },
+    { 120,  32 },
 };
-extern const s16 s_ConsoleScreenGameC_Draw_0[] = {
-    128, 108, 196, 120, 128, 148, 196, 120, 128, 108,
+extern const s16 s_ConsoleScreenGameC_Waypoints[][2] = {
+    { 128, 108 },
+    { 196, 120 },
+    { 128, 148 },
+    { 196, 120 },
+    { 128, 108 },
 };
-extern const s16 s_ConsoleScreenGameD_Draw_0[] = {
-    108, 128, 220,  80, 128,  40,
+extern const s16 s_ConsoleScreenGameD_Waypoints[][2] = {
+    { 108, 128 },
+    { 220,  80 },
+    { 128,  40 },
 };
 extern const MenuTemplates s_MenuTemplates_02152834 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };
 char s_Fmt_ConsoleScreenGameA_Start_0[] = "%5d";

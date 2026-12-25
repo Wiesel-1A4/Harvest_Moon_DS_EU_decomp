@@ -11,6 +11,7 @@
 #include "game/GameClock.h"
 #include "game/MenuTab.h"
 #include "game/UiScreenMsg.h"
+#include "game/data_table.h"
 
 /*
  * State 0x32 (ctor SpriteStation_Construct(self, owner), vtable vtbl_SpriteStation = {D1 SpriteStation_Dtor, D0
@@ -56,6 +57,12 @@ struct FieldEntityView {
     int unk3C;  /* 0x3C */
 };
 
+/* Button position in pixels. */
+struct StationButtonPos {
+    u8 x;
+    u8 y;
+};
+
 extern "C" {
 extern char g_SpriteMgr[];
 void _ZN13UiTouchButtonD1Ev(void *self);
@@ -67,7 +74,7 @@ void SpriteMgr_Add(void *a0, int a1, int a2, UiPos *pos, int a4);
 void __cxa_vec_cleanup(void *arr, u32 n, u32 size, void (*dtor)(void *));
 
 extern const u8 s_Txt_SpriteStation_Update_0[];  /* state of each button */
-extern const u8 s_SpriteStation_Construct_0[][2];  /* button positions (x, y in pixels) */
+extern const u8 s_SpriteStationButtonPos[][2];  /* button positions (x, y in pixels) */
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
@@ -132,8 +139,8 @@ SpriteStation *SpriteStation_Construct(SpriteStation *self, StateMachine *owner)
         /* cell 2 * i (+1 when enabled); the button address as a byte offset (the ROM keeps the
            array base and an i * 0x40 induction variable apart) */
         CellSprite_LoadCells((UiDrawable *)((u8 *)self->buttons + i * 0x40), &self->res2588, i * 2 + self->enabled[i]);
-        self->buttons[i].pos.x = s_SpriteStation_Construct_0[i][0] << 8;
-        self->buttons[i].pos.y = s_SpriteStation_Construct_0[i][1] << 8;
+        self->buttons[i].pos.x = s_SpriteStationButtonPos[i][0] << 8;
+        self->buttons[i].pos.y = s_SpriteStationButtonPos[i][1] << 8;
         self->buttons[i].touch.x = -0x10;
         self->buttons[i].touch.y = -0xc;
         self->buttons[i].touch.w = 0x20;
@@ -322,17 +329,20 @@ void _ZN2vt15PureVirtualBaseD1Ev(void);
 void _ZN2vt15PureVirtualBaseD0Ev(void);
 #pragma explicit_zero_data on
 extern const char s_Txt_SpriteStation_Update_0[] = "456789:;<";
-extern const u32 s_SpriteStation_Construct_0[] = {
-    0x58905850, 0x805058d0, 0x80d08090, 0xa890a850, 0x0000a8d0, 0x00000000, 0x00000004, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000006, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000005, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+/* {x, y} in pixels of the nine buttons. */
+extern const StationButtonPos s_SpriteStationButtonPos[] = {
+    {  80,  88 },
+    { 144,  88 },
+    { 208,  88 },
+    {  80, 128 },
+    { 144, 128 },
+    { 208, 128 },
+    {  80, 168 },
+    { 144, 168 },
+    { 208, 168 },
+    {   0,   0 },
 };
+extern const MenuTemplates s_MenuTemplates_0214d54c = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 2 }, { 4 }, { 3 } } };
 u32 data_021826e0[] = {
     0xffff0000, 0x00000002, 0x00000004, 0x00000000, 0x00000000, 0x00000000,
 };

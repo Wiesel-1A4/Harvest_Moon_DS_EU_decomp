@@ -25,7 +25,7 @@ bool Collection_HasFlag(u32 index);
 extern "C" {
 
 extern const CardPos s_CardSlotPos[6];
-extern const CategoryRanges s_CardList_GetCategoryRange_0;
+extern const CategoryRanges s_CardCategoryRanges;
 extern char s_Txt_CardListMenu_DrawTitle_FR[];
 extern char s_Txt_CardListMenu_DrawTitle_DE[];
 extern char s_Txt_CardListMenu_DrawTitle_IT[];
@@ -590,7 +590,7 @@ void CardList_CountCollected(int category, int *count, int *total) {
 
 // 0x02033b98
 void CardList_GetCategoryRange(int category, int *start, int *end) {
-    CategoryRanges ranges = s_CardList_GetCategoryRange_0;
+    CategoryRanges ranges = s_CardCategoryRanges;
     *start = ranges.r[category].start;
     *end = ranges.r[category].end;
 }
@@ -702,7 +702,8 @@ extern const CardPos s_CardSlotPos[] = {
     { 14, 15 },
     { 22, 15 },
 };
-extern const u32 s_CardList_GetCategoryRange_0[] = {
+/* Five {first, end} ranges of card numbers, one per category; the last pair is not read. */
+extern const u32 s_CardCategoryRanges[] = {
        0,  608,  608, 1216, 1216, 1824, 1824, 2432, 2432, 3040,   30,  200,
 };
 extern const MenuTemplates s_MenuTemplates_0214aadc = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 3 }, { 2 }, { 6 }, { 5 }, { 4 } } };

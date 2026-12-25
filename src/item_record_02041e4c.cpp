@@ -9,7 +9,7 @@ bool Shipment_IsRecorded(int category, int item, int base);
 
 extern "C" {
 
-extern const int s_ItemRecordMenu_IsListed_0[];
+extern const int s_ItemRecordItems[];
 extern TextStyle g_TextStyle;
 extern const char *const s_ItemRecordMenu_DrawRows_0[];
 extern char s_Txt_ItemRecordMenu_DrawTitle_FR[];
@@ -164,7 +164,7 @@ int ItemRecordMenu_GetAltForm(ItemRecordMenu *self, int item) {
 // 0x02042418
 BOOL ItemRecordMenu_IsListed(ItemRecordMenu *self, int item) {
     for (u32 i = 0; i < 0x83; i++) {
-        if (item == s_ItemRecordMenu_IsListed_0[i]) {
+        if (item == s_ItemRecordItems[i]) {
             return TRUE;
         }
     }
@@ -206,7 +206,8 @@ ItemRecordMenu *ItemRecordMenu_DeletingDtor(ItemRecordMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const int s_ItemRecordMenu_IsListed_0[] = {
+/* Item ids listed by the item record menu (131). */
+extern const int s_ItemRecordItems[] = {
     161, 172, 175, 114, 174, 115, 125, 155, 178, 176, 177, 112,  94,  96, 116, 156,
     145, 146, 142, 103, 187, 151, 188, 329, 330, 352, 127, 192, 129, 153, 105, 147,
     356, 354, 355, 357, 124, 138, 139, 140, 143, 141, 128, 137, 150, 131, 130, 126,

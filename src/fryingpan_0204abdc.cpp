@@ -245,8 +245,9 @@ extern void *const data_0214d064[] = {
     (void *)0x16, (void *)s_Txt_RecipeFiles_4_0, (void *)0xe,
     (void *)s_Txt_RecipeFiles_5_0, (void *)0x14,
 };
-extern const u32 s_FailedDishes[] = {
-    0x00000017, 0x00000041, 0x00000054, 0x00000068, 0x00000077, 0x0000008b, 0x00000000,
+/* Dish made per utensil when no recipe matches. */
+extern const int s_FailedDishes[] = {
+     23,  65,  84, 104, 119, 139,   0,
 };
 char s_Txt_RecipeFiles_0_0[] = "/console/fryingpan.bin";
 char s_Txt_RecipeFiles_1_0[] = "/console/pan.bin";

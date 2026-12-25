@@ -77,19 +77,20 @@ void ContestEntry_SetRowIcons(ContestEntryState *self, u8 i, int row, AnimalRefV
 
 }  // extern "C"
 
-/* Five texts by age class (vfunc10), one table per language (.rodata, copied to the stack). */
+/* Five health state texts (vfunc10: healthy, unhappy, sick, died of illness, died of old age), one table per
+   language (.rodata, copied to the stack). */
 struct CeAgeTexts {
     const char *v[5];
 };
 
 extern "C" {
-extern CeAgeTexts s_ContestEntry_BuildList_0;  /* French */
-extern CeAgeTexts s_ContestEntry_BuildList_1;  /* German */
-extern CeAgeTexts s_ContestEntry_BuildList_2;  /* Italian */
-extern CeAgeTexts s_ContestEntry_BuildList_3;  /* Spanish */
-extern CeAgeTexts s_ContestEntry_BuildList_4;  /* English */
+extern CeAgeTexts s_AnimalHealthTexts_FR;  /* French */
+extern CeAgeTexts s_AnimalHealthTexts_DE;  /* German */
+extern CeAgeTexts s_AnimalHealthTexts_IT;  /* Italian */
+extern CeAgeTexts s_AnimalHealthTexts_ES;  /* Spanish */
+extern CeAgeTexts s_AnimalHealthTexts_EN;  /* English */
 
-/* Lists the player's animals of `kind`: icons, the three product counts, name, age class, fed mark, value bar. */
+/* Lists the player's animals of `kind`: icons, the three product counts, name, health, fed mark, value bar. */
 // 0x02060abc
 void ContestEntry_BuildList(ContestEntryState *self) {
     u16 i = 0;
@@ -106,11 +107,11 @@ void ContestEntry_BuildList(ContestEntryState *self) {
         TextRenderer_PrintTiles(&self->text, &self->window, 0xd, row + 1, s_Txt_ContestEntry_BuildList_0, a.Data()->vfunc4C(1));
         TextRenderer_PrintTiles(&self->text, &self->window, 0x13, row + 1, s_Txt_ContestEntry_BuildList_0, a.Data()->vfunc4C(2));
         TextRenderer_Print(&self->text, &self->window, 7, row + 2, s_Fmt_ContestEntry_BuildList_0, _Z14Entity_GetNamei(id));
-        CeAgeTexts fr = s_ContestEntry_BuildList_0;
-        CeAgeTexts de = s_ContestEntry_BuildList_1;
-        CeAgeTexts it = s_ContestEntry_BuildList_2;
-        CeAgeTexts es = s_ContestEntry_BuildList_3;
-        CeAgeTexts en = s_ContestEntry_BuildList_4;
+        CeAgeTexts fr = s_AnimalHealthTexts_FR;
+        CeAgeTexts de = s_AnimalHealthTexts_DE;
+        CeAgeTexts it = s_AnimalHealthTexts_IT;
+        CeAgeTexts es = s_AnimalHealthTexts_ES;
+        CeAgeTexts en = s_AnimalHealthTexts_EN;
         u8 lang = g_GameData->language;
         if (lang == 2) {
             TextRenderer_Print(&self->text, &self->window, 0xe, row + 2, s_Fmt_ContestEntry_BuildList_0, fr.v[a.Data()->vfunc10()]);
@@ -172,19 +173,19 @@ extern char s_Txt_ContestEntry_BuildList_4_0_2[];
 extern char s_Txt_ContestEntry_BuildList_4_0_3[];
 extern char s_Txt_ContestEntry_BuildList_4_0_4[];
 #pragma explicit_zero_data on
-extern const CeAgeTexts s_ContestEntry_BuildList_0 = {
+extern const CeAgeTexts s_AnimalHealthTexts_FR = {
     { s_Txt_ContestEntry_BuildList_0_0_0, s_Txt_ContestEntry_BuildList_0_0_1, s_Txt_ContestEntry_BuildList_0_0_2, s_Txt_ContestEntry_BuildList_0_0_3, s_Txt_ContestEntry_BuildList_0_0_4 },
 };
-extern const CeAgeTexts s_ContestEntry_BuildList_1 = {
+extern const CeAgeTexts s_AnimalHealthTexts_DE = {
     { s_Txt_ContestEntry_BuildList_1_0_0, s_Txt_ContestEntry_BuildList_1_0_1, s_Txt_ContestEntry_BuildList_1_0_2, s_Txt_ContestEntry_BuildList_1_0_3, s_Txt_ContestEntry_BuildList_1_0_4 },
 };
-extern const CeAgeTexts s_ContestEntry_BuildList_2 = {
+extern const CeAgeTexts s_AnimalHealthTexts_IT = {
     { s_Txt_ContestEntry_BuildList_2_0_0, s_Txt_ContestEntry_BuildList_2_0_1, s_Txt_ContestEntry_BuildList_2_0_2, s_Txt_ContestEntry_BuildList_2_0_3, s_Txt_ContestEntry_BuildList_2_0_4 },
 };
-extern const CeAgeTexts s_ContestEntry_BuildList_3 = {
+extern const CeAgeTexts s_AnimalHealthTexts_ES = {
     { s_Txt_ContestEntry_BuildList_3_0_0, s_Txt_ContestEntry_BuildList_3_0_1, s_Txt_ContestEntry_BuildList_3_0_2, s_Txt_ContestEntry_BuildList_3_0_3, s_Txt_ContestEntry_BuildList_3_0_4 },
 };
-extern const CeAgeTexts s_ContestEntry_BuildList_4 = {
+extern const CeAgeTexts s_AnimalHealthTexts_EN = {
     { s_Txt_ContestEntry_BuildList_4_0_0, s_Txt_ContestEntry_BuildList_4_0_1, s_Txt_ContestEntry_BuildList_4_0_2, s_Txt_ContestEntry_BuildList_4_0_3, s_Txt_ContestEntry_BuildList_4_0_4 },
 };
 char s_Txt_ContestEntry_BuildList_0_0_0[] = "En bonne sant\xc2";

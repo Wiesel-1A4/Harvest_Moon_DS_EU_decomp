@@ -23,7 +23,7 @@ UI_GD_ASSERT_OFFSET(ShoppingChannel, unk1F1C, 0x1F1C);
 
 extern "C" {
 
-extern const u8 s_ShoppingChannel_PickProduct_0[];
+extern const u8 s_ShoppingProductTextIds[];
 extern char vtbl_ShoppingChannel[];
 void ShoppingChannel_PickProduct(ShoppingChannel *self);
 void ShoppingChannel_ShowText(ShoppingChannel *self, int index);
@@ -326,7 +326,7 @@ void ShoppingChannel_PickProduct(ShoppingChannel *self) {
     found:
         if (self->choice != 0x18) {
             self->text1 = 0xd;
-            self->text2 = s_ShoppingChannel_PickProduct_0[self->choice];
+            self->text2 = s_ShoppingProductTextIds[self->choice];
             return;
         }
     } while (--n >= 0);
@@ -378,7 +378,8 @@ void ConsMsg_DeletingDtor(void);
 void ConsObj_Dtor(void);
 void ConsObj_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const U8Table<16> s_ShoppingChannel_PickProduct_0 = { {
+/* Text index of each product of the shopping channel. */
+extern const U8Table<16> s_ShoppingProductTextIds = { {
     14, 15, 16,  0,  0, 17,  0, 19, 18, 20, 21, 22, 23, 24, 25, 26,
 } };
 void *data_0218140c[] = {

@@ -15,7 +15,7 @@ struct QuizChannel : StationProgram {
     u16 unk1E80;          /* 0x1E80: number of set flags (QuizChannel_CountAnswered) */
     u16 unk1E82;          /* 0x1E82: 0x23 - unk1E80 */
     u16 unk1E84;          /* 0x1E84: random unset flag index (QuizChannel_PickQuestion) */
-    u16 unk1E86;          /* 0x1E86: s_QuizChannel_Construct_0[unk1E84]: the right menu row */
+    u16 unk1E86;          /* 0x1E86: s_QuizAnswers[unk1E84]: the right menu row */
     u8 flags[0x23];       /* 0x1E88: flag 0xB + i */
 };
 
@@ -31,7 +31,7 @@ extern "C" {
 
 extern const Item s_QuizChannel_Update_0[];
 extern const WindowMode3Data s_QuizChannel_ShowChoices_0;
-extern const u8 s_QuizChannel_Construct_0[];
+extern const u8 s_QuizAnswers[];
 extern char vtbl_QuizChannel[];
 extern char s_Txt_QuizChannel_Construct_0[];
 void QuizChannel_CountAnswered(QuizChannel *self);
@@ -61,7 +61,7 @@ QuizChannel *QuizChannel_Construct(QuizChannel *self, StateMachine *owner) {
     self->obj1E44.pos.y = 0x5000;
     QuizChannel_CountAnswered(self);
     self->unk1E84 = QuizChannel_PickQuestion(self);
-    self->unk1E86 = s_QuizChannel_Construct_0[self->unk1E84];
+    self->unk1E86 = s_QuizAnswers[self->unk1E84];
     self->state = 0;
     return self;
 }
@@ -267,6 +267,8 @@ void ConsMsg_DeletingDtor(void);
 void ConsObj_Dtor(void);
 void ConsObj_DeletingDtor(void);
 #pragma explicit_zero_data on
+/* The menu templates of the screen (61 words, continuing through s_QuizChannel_ShowChoices_0), then Items
+   (row 61 is read by QuizChannel_Update). */
 extern const Item s_QuizChannel_Update_0[] = {
     { 0, 0, 0 },
     { 4, 0, 0 },
@@ -312,7 +314,8 @@ extern const u32 s_QuizChannel_ShowChoices_0[] = {
     0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x01000181,
 };
-extern const U8Table<32> s_QuizChannel_Construct_0 = { {
+/* Per quiz question (32): the right menu row (0..2). */
+extern const U8Table<32> s_QuizAnswers = { {
     0, 2, 1, 0, 2, 2, 0, 2, 2, 0, 2, 2, 2, 2, 2, 0,
     0, 2, 0, 1, 2, 2, 0, 0, 1, 2, 2, 1, 1, 0, 0, 1,
 } };

@@ -8,7 +8,7 @@
 struct SpriteDaysEntry {
     const char *name;  /* 0x0 */
     u8 unk4[6];        /* 0x4 */
-    u16 price;         /* 0xA: medals per sprite and day */
+    u16 days;          /* 0xA: days hired (1, 3, 7), 0 for the other options; the cost is days * team price */
     u8 unkC[4];        /* 0xC */
 };
 
@@ -16,16 +16,11 @@ extern "C" {
 
 extern char s_SpriteDaysScreen_Destroy_0[];
 extern WindowMode4Data s_StateMachine_PostMenu4_0;
-extern const SpriteDaysEntry s_HSprite_DaysScreenInit_ES[];
-extern char data_0214dd66[];
-extern const SpriteDaysEntry s_HSprite_DaysScreenInit_IT[];
-extern char data_0214ddc6[];
-extern const SpriteDaysEntry s_HSprite_DaysScreenInit_FR[];
-extern char data_0214de26[];
-extern const SpriteDaysEntry s_HSprite_DaysScreenInit_DE[];
-extern char data_0214de86[];
-extern const SpriteDaysEntry s_HSprite_DaysScreenInit_EN[];
-extern char data_0214dee6[];
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_ES[];
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_IT[];
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_FR[];
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_DE[];
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_EN[];
 extern char vtbl_HeapArrayU8[];
 extern char vtbl_ConsObj[];
 extern char _ZTV12UiButtonBase[];
@@ -154,7 +149,7 @@ extern "C" TextRenderer *TextRenderer_Print(TextRenderer *self, void *screen, in
                 dyview::TextRenderer_Print(&self->text, &self->window, 3, row, tbl[n].name);     \
                 if (n < 3) {                                                                     \
                     dyview::TextRenderer_Print(&self->text, &self->window, 0x18, row, s_Fmt_SpriteDaysScreen_Destroy_0, \
-                        tbl[n].price * SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), self->value)); \
+                        tbl[n].days * SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), self->value)); \
                 }                                                                                \
                 n++;                                                                             \
                 row += 4;                                                                        \
@@ -235,15 +230,15 @@ SpriteDaysScreen *HSprite_DaysScreenInit(SpriteDaysScreen *self, StateMachine *o
         }
     }
     if (g_GameData->language == 1) {
-        DAYS_LIST(0x274, s_HSprite_DaysScreenInit_EN);
+        DAYS_LIST(0x274, s_SpriteHireDaysOptions_EN);
     } else if (g_GameData->language == 2) {
-        DAYS_LIST(0x1b4, s_HSprite_DaysScreenInit_FR);
+        DAYS_LIST(0x1b4, s_SpriteHireDaysOptions_FR);
     } else if (g_GameData->language == 3) {
-        DAYS_LIST(0x214, s_HSprite_DaysScreenInit_DE);
+        DAYS_LIST(0x214, s_SpriteHireDaysOptions_DE);
     } else if (g_GameData->language == 4) {
-        DAYS_LIST(0x154, s_HSprite_DaysScreenInit_IT);
+        DAYS_LIST(0x154, s_SpriteHireDaysOptions_IT);
     } else if (g_GameData->language == 5) {
-        DAYS_LIST(0xf4, s_HSprite_DaysScreenInit_ES);
+        DAYS_LIST(0xf4, s_SpriteHireDaysOptions_ES);
     }
     ListCursor_Init(&self->cursor, &self->button2570, 2, 7, n);
     self->cursor.step = 4;
@@ -321,13 +316,13 @@ inline int StateMachine_PostMenu4(StateMachine *sm, const WindowMode4Data &tmpl,
         StateMachine_Post(sm, 8, text, a, b, c);     \
     } while (0)
 
-/* One language of the option handling: options a/b/c hire for 1/3/7 days (cost tbl[sel].price
+/* One language of the option handling: options a/b/c hire for 1/3/7 days (cost tbl[sel].days
    per day, from GameData::medals; menu message 10 with t1..t3, `fail` when too expensive),
    option d leaves to the team/map screen, option e cancels with text et. */
 #define HIRE_OPTION(tbl, a, b, c, t1, t2, t3, fail, d, e, et)                                     \
     do {                                                                                          \
         if (strcmp(tbl[sel].name, a) == 0 || strcmp(tbl[sel].name, b) == 0 || strcmp(tbl[sel].name, c) == 0) {               \
-            if (tbl[sel].price * SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), self->value) <= \
+            if (tbl[sel].days * SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), self->value) <= \
                 gd->medals) {                                                                     \
                 StateMachine_PostMenu4(self->owner, s_StateMachine_PostMenu4_0, t1, t2, t3);                   \
                 if (strcmp(tbl[sel].name, a) == 0) {                                                       \
@@ -421,23 +416,23 @@ int HSprite_DaysScreenUpdate(SpriteDaysScreen *self, PhoneMenuScene *scene) {
     if (sel != -1 && (u32)(BottomWindow_GetMode(self->unkC) - 2) > 2) {
         gd = g_GameData;
         if (gd->language == 1) {
-            HIRE_OPTION(s_HSprite_DaysScreenInit_EN, s_Txt_HSprite_DaysScreenUpdate_2_EN, s_Txt_HSprite_DaysScreenUpdate_3_EN, s_Txt_HSprite_DaysScreenUpdate_4_EN, s_Txt_HSprite_DaysScreenUpdate_9_EN,
+            HIRE_OPTION(s_SpriteHireDaysOptions_EN, s_Txt_HSprite_DaysScreenUpdate_2_EN, s_Txt_HSprite_DaysScreenUpdate_3_EN, s_Txt_HSprite_DaysScreenUpdate_4_EN, s_Txt_HSprite_DaysScreenUpdate_9_EN,
                         s_Txt_HSprite_DaysScreenUpdate_8_EN, s_Txt_HSprite_DaysScreenUpdate_7_EN, s_Txt_HSprite_DaysScreenUpdate_10_EN, s_Txt_HSprite_DaysScreenUpdate_EN, s_Txt_HSprite_DaysScreenUpdate_1_EN,
                         s_Txt_HSprite_DaysScreenUpdate_6_EN);
         } else if (gd->language == 2) {
-            HIRE_OPTION(s_HSprite_DaysScreenInit_FR, s_Txt_HSprite_DaysScreenUpdate_FR, s_Txt_HSprite_DaysScreenUpdate_2_FR, s_Txt_HSprite_DaysScreenUpdate_3_FR, s_Txt_HSprite_DaysScreenUpdate_9_FR,
+            HIRE_OPTION(s_SpriteHireDaysOptions_FR, s_Txt_HSprite_DaysScreenUpdate_FR, s_Txt_HSprite_DaysScreenUpdate_2_FR, s_Txt_HSprite_DaysScreenUpdate_3_FR, s_Txt_HSprite_DaysScreenUpdate_9_FR,
                         s_Txt_HSprite_DaysScreenUpdate_8_FR, s_Txt_HSprite_DaysScreenUpdate_7_FR, s_Txt_HSprite_DaysScreenUpdate_10_FR, s_Txt_HSprite_DaysScreenUpdate_1_FR, s_Txt_HSprite_DaysScreenUpdate_4_FR,
                         s_Txt_HSprite_DaysScreenUpdate_6_FR);
         } else if (gd->language == 3) {
-            HIRE_OPTION(s_HSprite_DaysScreenInit_DE, s_Txt_HSprite_DaysScreenUpdate_DE, s_Txt_HSprite_DaysScreenUpdate_3_DE, s_Txt_HSprite_DaysScreenUpdate_2_DE, s_Txt_HSprite_DaysScreenUpdate_9_DE,
+            HIRE_OPTION(s_SpriteHireDaysOptions_DE, s_Txt_HSprite_DaysScreenUpdate_DE, s_Txt_HSprite_DaysScreenUpdate_3_DE, s_Txt_HSprite_DaysScreenUpdate_2_DE, s_Txt_HSprite_DaysScreenUpdate_9_DE,
                         s_Txt_HSprite_DaysScreenUpdate_8_DE, s_Txt_HSprite_DaysScreenUpdate_7_DE, s_Txt_HSprite_DaysScreenUpdate_10_DE, s_Txt_HSprite_DaysScreenUpdate_1_DE, s_Txt_HSprite_DaysScreenUpdate_4_DE,
                         s_Txt_HSprite_DaysScreenUpdate_6_DE);
         } else if (gd->language == 4) {
-            HIRE_OPTION(s_HSprite_DaysScreenInit_IT, s_Txt_HSprite_DaysScreenUpdate_2_IT, s_Txt_HSprite_DaysScreenUpdate_3_IT, s_Txt_HSprite_DaysScreenUpdate_4_IT, s_Txt_HSprite_DaysScreenUpdate_8_IT,
+            HIRE_OPTION(s_SpriteHireDaysOptions_IT, s_Txt_HSprite_DaysScreenUpdate_2_IT, s_Txt_HSprite_DaysScreenUpdate_3_IT, s_Txt_HSprite_DaysScreenUpdate_4_IT, s_Txt_HSprite_DaysScreenUpdate_8_IT,
                         s_Txt_HSprite_DaysScreenUpdate_7_IT, s_Txt_HSprite_DaysScreenUpdate_7_EN, s_Txt_HSprite_DaysScreenUpdate_9_IT, s_Txt_HSprite_DaysScreenUpdate_1_IT, s_Txt_HSprite_DaysScreenUpdate_IT,
                         s_Txt_HSprite_DaysScreenUpdate_6_IT);
         } else if (gd->language == 5) {
-            HIRE_OPTION(s_HSprite_DaysScreenInit_ES, s_Txt_HSprite_DaysScreenUpdate_ES, s_Txt_HSprite_DaysScreenUpdate_2_ES, s_Txt_HSprite_DaysScreenUpdate_3_ES, s_Txt_HSprite_DaysScreenUpdate_8_ES,
+            HIRE_OPTION(s_SpriteHireDaysOptions_ES, s_Txt_HSprite_DaysScreenUpdate_ES, s_Txt_HSprite_DaysScreenUpdate_2_ES, s_Txt_HSprite_DaysScreenUpdate_3_ES, s_Txt_HSprite_DaysScreenUpdate_8_ES,
                         s_Txt_HSprite_DaysScreenUpdate_7_ES, s_Txt_HSprite_DaysScreenUpdate_7_EN, s_Txt_HSprite_DaysScreenUpdate_9_ES, s_Txt_HSprite_DaysScreenUpdate_4_ES, s_Txt_HSprite_DaysScreenUpdate_1_ES,
                         s_Txt_HSprite_DaysScreenUpdate_6_ES);
         }
@@ -551,52 +546,49 @@ extern const u32 s_StateMachine_PostMenu4_0[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern const u16 s_HSprite_DaysScreenInit_ES[] = {
-    0x5870, 0x0218, 0xffff, 0xffff, 0x0000,
+/* Options of the hiring screen per language: three periods, then Back and Quit; a NULL name ends the list. */
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_ES[] = {
+    { s_Txt_HSprite_DaysScreenUpdate_ES,   { 255, 255, 255, 255, 0, 0 }, 1, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_2_ES, { 255, 255, 255, 255, 0, 0 }, 3, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_3_ES, { 255, 255, 255, 255, 0, 0 }, 7, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_4_ES, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_1_ES, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { NULL,                                { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
 };
-extern const u16 data_0214dd66[] = {
-    0x0001, 0xffff, 0xffff, 0x58a0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58a8,
-    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x58c0, 0x0218, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x5888, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_IT[] = {
+    { s_Txt_HSprite_DaysScreenUpdate_2_IT, { 255, 255, 255, 255, 0, 0 }, 1, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_3_IT, { 255, 255, 255, 255, 0, 0 }, 3, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_4_IT, { 255, 255, 255, 255, 0, 0 }, 7, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_1_IT, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_IT,   { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { NULL,                                { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
 };
-extern const u16 s_HSprite_DaysScreenInit_IT[] = {
-    0x590c, 0x0218, 0xffff, 0xffff, 0x0000,
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_FR[] = {
+    { s_Txt_HSprite_DaysScreenUpdate_FR,   { 255, 255, 255, 255, 0, 0 }, 1, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_2_FR, { 255, 255, 255, 255, 0, 0 }, 3, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_3_FR, { 255, 255, 255, 255, 0, 0 }, 7, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_1_FR, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_4_FR, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { NULL,                                { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
 };
-extern const u16 data_0214ddc6[] = {
-    0x0001, 0xffff, 0xffff, 0x5918, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x5924,
-    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x5900, 0x0218, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x5868, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_DE[] = {
+    { s_Txt_HSprite_DaysScreenUpdate_DE,   { 255, 255, 255, 255, 0, 0 }, 1, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_3_DE, { 255, 255, 255, 255, 0, 0 }, 3, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_2_DE, { 255, 255, 255, 255, 0, 0 }, 7, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_1_DE, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_4_DE, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { NULL,                                { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
 };
-extern const u16 s_HSprite_DaysScreenInit_FR[] = {
-    0x5890, 0x0218, 0xffff, 0xffff, 0x0000,
+extern const SpriteDaysEntry s_SpriteHireDaysOptions_EN[] = {
+    { s_Txt_HSprite_DaysScreenUpdate_2_EN, { 255, 255, 255, 255, 0, 0 }, 1, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_3_EN, { 255, 255, 255, 255, 0, 0 }, 3, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_4_EN, { 255, 255, 255, 255, 0, 0 }, 7, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_EN,   { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { s_Txt_HSprite_DaysScreenUpdate_1_EN, { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
+    { NULL,                                { 255, 255, 255, 255, 0, 0 }, 0, { 255, 255, 255, 255 } },
 };
-extern const u16 data_0214de26[] = {
-    0x0001, 0xffff, 0xffff, 0x58e0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58e8,
-    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x5898, 0x0218, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x58f0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
-};
-extern const u16 s_HSprite_DaysScreenInit_DE[] = {
-    0x5880, 0x0218, 0xffff, 0xffff, 0x0000,
-};
-extern const u16 data_0214de86[] = {
-    0x0001, 0xffff, 0xffff, 0x58d8, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58d0,
-    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x58c8, 0x0218, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x58f8, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff,
-};
-extern const u16 s_HSprite_DaysScreenInit_EN[] = {
-    0x5878, 0x0218, 0xffff, 0xffff, 0x0000,
-};
-extern const u16 data_0214dee6[] = {
-    0x0001, 0xffff, 0xffff, 0x58b0, 0x0218, 0xffff, 0xffff, 0x0000, 0x0003, 0xffff, 0xffff, 0x58b8,
-    0x0218, 0xffff, 0xffff, 0x0000, 0x0007, 0xffff, 0xffff, 0x5858, 0x0218, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x5860, 0x0218, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000,
-    0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0xffff, 0xffff, 0x0000, 0x0000, 0x0004, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0003,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+extern const u32 data_0214df3c[] = {
+    0, 4, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0,
 };
 u32 data_02185758[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004, 0x00000000, 0x00000000,

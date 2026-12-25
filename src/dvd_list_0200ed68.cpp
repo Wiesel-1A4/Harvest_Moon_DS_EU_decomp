@@ -13,7 +13,7 @@
 
 typedef Array<u8, 0xF00> ByteArrayF00;
 
-/* {first, end} index range (table s_DvdList_CollectCategories_0: 18 categories). */
+/* {first, end} index range (table s_DvdCategoryRanges: 18 categories). */
 struct U16Range {
     u16 start;
     u16 end;
@@ -23,7 +23,7 @@ struct U16Range {
  * State 0x71 (constructor DvdList_Construct, vtable vtbl_DvdList = {D1 DvdList_Dtor, D0 DvdList_DeletingDtor,
  * DvdList_Update, DvdList_Draw, State default, DvdList_Load, DvdList_PostVBlank, State defaults,
  * FieldStateBase_OnMessage}): a list of 18 categories whose entries are unlocked by the flags
- * 0x47 + s_DvdList_CollectCategories_0[category] (GameFlag_Test). Derived from the field-state base.
+ * 0x47 + s_DvdCategoryRanges[category] (GameFlag_Test). Derived from the field-state base.
  * Only used fields are named.
  */
 struct DvdList {
@@ -51,7 +51,7 @@ struct DvdList {
     u16 pad2BFE;
     ConsMsgObj msg2C00;        /* 0x2C00 */
     ConsMsgObj msg2C08;        /* 0x2C08 */
-    u16 title;               /* 0x2C10: s_DvdList_CollectEntries_0[category] */
+    u16 title;               /* 0x2C10: s_DvdCategoryTitles[category] */
     u16 textIndex;           /* 0x2C12: string index in msg2C08 */
     u8 skipTitle;            /* 0x2C14: the message file starts with a title string */
     u8 pad2C15[3];
@@ -104,9 +104,9 @@ struct DbButton {
 
 extern "C" {
 
-extern const u16 s_DvdList_CollectEntries_0[];
-extern const U16Range s_DvdList_CollectCategories_0[];
-extern char s_DvdList_Update_0[];
+extern const u16 s_DvdCategoryTitles[];
+extern const U16Range s_DvdCategoryRanges[];
+extern char s_DvdCategoryTvIds[];
 extern char s_WindowFrameTemplates[];
 extern char vtbl_State[];
 extern char vtbl_HeapArrayU8[];
@@ -375,7 +375,7 @@ BOOL DvdList_Update(DvdList *self, FieldScene *scene) {
         break;
     case 4:
         DvdList_OpenEntry(self);
-        MapTv_Load(&FieldScene_GetMap(scene, 1)->unk1C, ((const u8 *)s_DvdList_Update_0)[self->category]);
+        MapTv_Load(&FieldScene_GetMap(scene, 1)->unk1C, ((const u8 *)s_DvdCategoryTvIds)[self->category]);
         Fade_Start(1, 0, 0);
         self->unk3D00 = FALSE;
         self->mode++;
@@ -794,8 +794,8 @@ void DvdList_AddEntry(DvdList *self, int id) {
 void DvdList_CollectCategories(DvdList *self) {
     self->count = 0;
     for (int i = 0; i < 0x12; i++) {
-        int end = s_DvdList_CollectCategories_0[i].end;
-        for (int j = s_DvdList_CollectCategories_0[i].start; j < end; j++) {
+        int end = s_DvdCategoryRanges[i].end;
+        for (int j = s_DvdCategoryRanges[i].start; j < end; j++) {
             if (GameFlag_Test(j + 0x47)) {
                 DvdList_AddEntry(self, i);
                 break;
@@ -807,10 +807,10 @@ void DvdList_CollectCategories(DvdList *self) {
 /* Lists the unlocked entries of the current category. */
 // 0x02010638
 void DvdList_CollectEntries(DvdList *self) {
-    self->title = s_DvdList_CollectEntries_0[self->category];
+    self->title = s_DvdCategoryTitles[self->category];
     self->count = 0;
-    int start = s_DvdList_CollectCategories_0[self->category].start;
-    int n = s_DvdList_CollectCategories_0[self->category].end - start;
+    int start = s_DvdCategoryRanges[self->category].start;
+    int n = s_DvdCategoryRanges[self->category].end - start;
     for (int i = 0; i < n; i++) {
         if (GameFlag_Test(start + i + 0x47)) {
             DvdList_AddEntry(self, i);
@@ -975,19 +975,34 @@ void Vt02174c8c_DeletingDtor(void);
 void SizeBase_VDtor(void);
 void SizeBase_DeletingDtor(void);
 #pragma explicit_zero_data on
-extern const u16 s_DvdList_CollectEntries_0[] = {
+/* Per DVD category (18): text id of its title. */
+extern const u16 s_DvdCategoryTitles[] = {
      18,  52,  68,  80, 119, 144, 191, 201, 214, 251, 288, 328, 340, 360, 397, 414,
     414, 414,
 };
-extern const u16 s_DvdList_CollectCategories_0[] = {
-    0x0000,
+/* Per DVD category: {first, end} of its DVD numbers (owned flag = 0x47 + number). */
+extern const U16Range s_DvdCategoryRanges[] = {
+    {   0,  34 },
+    {  34,  50 },
+    {  50,  62 },
+    {  62, 101 },
+    { 101, 126 },
+    { 126, 173 },
+    { 173, 183 },
+    { 183, 196 },
+    { 196, 233 },
+    { 233, 270 },
+    { 270, 310 },
+    { 310, 322 },
+    { 322, 342 },
+    { 342, 379 },
+    { 379, 396 },
+    { 396, 516 },
+    { 516, 636 },
+    { 636, 756 },
 };
-extern const u16 data_021487a2[] = {
-    0x0022, 0x0022, 0x0032, 0x0032, 0x003e, 0x003e, 0x0065, 0x0065, 0x007e, 0x007e, 0x00ad, 0x00ad,
-    0x00b7, 0x00b7, 0x00c4, 0x00c4, 0x00e9, 0x00e9, 0x010e, 0x010e, 0x0136, 0x0136, 0x0142, 0x0142,
-    0x0156, 0x0156, 0x017b, 0x017b, 0x018c, 0x018c, 0x0204, 0x0204, 0x027c, 0x027c, 0x02f4,
-};
-extern const U8Table<20> s_DvdList_Update_0 = { {
+/* Per DVD category: value given to MapTv_Load for the TV on the map (18 used). */
+extern const U8Table<20> s_DvdCategoryTvIds = { {
      7, 12,  3,  8,  9,  4, 15, 18,  2,  2, 13, 14,  5,  4,  2, 16,
      1, 17,  0,  0,
 } };

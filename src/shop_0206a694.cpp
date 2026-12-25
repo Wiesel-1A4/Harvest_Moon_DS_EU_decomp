@@ -1617,6 +1617,8 @@ int Shop_IsSpecialGoodsAvailable(ShopStock *self, int item) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
+/* Rows 0..60 (244 bytes) are no items but the menu templates of the shop screens. From row 61 on:
+   the items Shop_IsGoodsAvailable looks for in the inventory (rows 64..86 in s_ShopGoodsTableTail). */
 extern const Item s_ShopGoodsTable[] = {
     { 0x000, 0, 0 },
     { 0x004, 0, 0 },
@@ -1683,19 +1685,70 @@ extern const Item s_ShopGoodsTable[] = {
     { 0x12F, 2, 0 },
     { 0x12F, 3, 0 },
 };
-extern const u32 data_0214e130[] = {
-    0x0004012f, 0x0005012f, 0x0007012f, 0x00010130, 0x00020130, 0x00010131, 0x00020131, 0x00010133,
-    0x00020133, 0x00010134, 0x00020134, 0x00010135, 0x00020135, 0x00010137, 0x00020137, 0x00010138,
-    0x00020138, 0x00000125, 0x0000012a, 0x0000012b, 0x00000128, 0x0000012c, 0x0000012d, 0x00060101,
-    0x00030001, 0x00060101, 0x00030001, 0x00060101, 0x00030001, 0x00060101, 0x00030001, 0x00040201,
-    0x00030101, 0x00040201, 0x00030101, 0x00040201, 0x00030101, 0x00040201, 0x00030101, 0x00090301,
-    0x00030201, 0x00090301, 0x00030201, 0x00090301, 0x00030201, 0x00090301, 0x00030201, 0x00070002,
-    0x00030301, 0x00070002, 0x00030301, 0x00070002, 0x00030301, 0x00070002, 0x00030301, 0x00050102,
-    0x00030002, 0x00050102, 0x00030002, 0x00050102, 0x00030002, 0x00050102, 0x00030002, 0x00030202,
-    0x00030102, 0x00030202, 0x00030102, 0x00030202, 0x00030102, 0x00030202, 0x00030102, 0x00080302,
-    0x00030102, 0x00080302, 0x00030202, 0x00080302, 0x00030202, 0x00080302, 0x00030202, 0x00060003,
-    0x00030202, 0x00060003, 0x00030302, 0x00060003, 0x00030302, 0x00060003, 0x00030302, 0x00040103,
-    0x00030003, 0x00040103, 0x00030003,
+extern const Item s_ShopGoodsTableTail[] = {
+    { 0x12F, 4, 0 },
+    { 0x12F, 5, 0 },
+    { 0x12F, 7, 0 },
+    { 0x130, 1, 0 },
+    { 0x130, 2, 0 },
+    { 0x131, 1, 0 },
+    { 0x131, 2, 0 },
+    { 0x133, 1, 0 },
+    { 0x133, 2, 0 },
+    { 0x134, 1, 0 },
+    { 0x134, 2, 0 },
+    { 0x135, 1, 0 },
+    { 0x135, 2, 0 },
+    { 0x137, 1, 0 },
+    { 0x137, 2, 0 },
+    { 0x138, 1, 0 },
+    { 0x138, 2, 0 },
+    { 0x125, 0, 0 },
+    { 0x12A, 0, 0 },
+    { 0x12B, 0, 0 },
+    { 0x128, 0, 0 },
+    { 0x12C, 0, 0 },
+    { 0x12D, 0, 0 },
+};
+/* DVDs sold by the shops (Shop_IsSpecialGoodsAvailable; same numbering as s_DvdCategoryRanges, owned flag
+   0x47 + number): one row per DVD from the category's first number on: two dates
+   {year (1-based), season, day (1-based)} that both have to be reached. The function does not read the
+   first group's dates (ids 0..0x21). */
+extern const DateRange s_DvdSaleDates_01[] = {
+    { 1, 1, 6, 1, 0, 3 },
+    { 1, 1, 6, 1, 0, 3 },
+    { 1, 1, 6, 1, 0, 3 },
+    { 1, 1, 6, 1, 0, 3 },
+    { 1, 2, 4, 1, 1, 3 },
+    { 1, 2, 4, 1, 1, 3 },
+    { 1, 2, 4, 1, 1, 3 },
+    { 1, 2, 4, 1, 1, 3 },
+    { 1, 3, 9, 1, 2, 3 },
+    { 1, 3, 9, 1, 2, 3 },
+    { 1, 3, 9, 1, 2, 3 },
+    { 1, 3, 9, 1, 2, 3 },
+    { 2, 0, 7, 1, 3, 3 },
+    { 2, 0, 7, 1, 3, 3 },
+    { 2, 0, 7, 1, 3, 3 },
+    { 2, 0, 7, 1, 3, 3 },
+    { 2, 1, 5, 2, 0, 3 },
+    { 2, 1, 5, 2, 0, 3 },
+    { 2, 1, 5, 2, 0, 3 },
+    { 2, 1, 5, 2, 0, 3 },
+    { 2, 2, 3, 2, 1, 3 },
+    { 2, 2, 3, 2, 1, 3 },
+    { 2, 2, 3, 2, 1, 3 },
+    { 2, 2, 3, 2, 1, 3 },
+    { 2, 3, 8, 2, 1, 3 },
+    { 2, 3, 8, 2, 2, 3 },
+    { 2, 3, 8, 2, 2, 3 },
+    { 2, 3, 8, 2, 2, 3 },
+    { 3, 0, 6, 2, 2, 3 },
+    { 3, 0, 6, 2, 3, 3 },
+    { 3, 0, 6, 2, 3, 3 },
+    { 3, 0, 6, 2, 3, 3 },
+    { 3, 1, 4, 3, 0, 3 },
+    { 3, 1, 4, 3, 0, 3 },
 };
 extern const DateRange s_DvdSaleDates_02[] = {
     { 3, 0, 6, 6, 0, 3 },
@@ -2029,6 +2082,7 @@ extern const DateRange s_DvdSaleDates_13[] = {
     { 13, 0, 1, 6, 0, 18 },
     { 13, 0, 1, 6, 0, 18 },
 };
+/* DateRange rows like above (s_shop_0206a694_0 is a cut through the same table). */
 extern const u32 s_DvdSaleDates_14[] = {
     0x00090101, 0x00120106, 0x00090101, 0x00120106, 0x00090101, 0x00120106, 0x00090101, 0x00120106,
     0x00090101, 0x00120206, 0x00090101, 0x00120206, 0x00090101, 0x00120206, 0x00090101, 0x00120206,
@@ -2043,6 +2097,7 @@ extern const u32 s_shop_0206a694_0[] = {
     0x00120008, 0x00090101, 0x00120008, 0x00090101, 0x00120108, 0x00090101, 0x00120108, 0x00090101,
     0x00120108, 0x00090101, 0x00120108, 0x00090101, 0x00120108,
 };
+/* The last two rows are the single date ranges of goods 0x89 and 0x8A (SpecialRodata). */
 extern const DateRange s_DvdSaleDates_15[] = {
     {  1, 1,  9,  6, 0, 23 },
     {  1, 1,  9,  6, 0, 23 },

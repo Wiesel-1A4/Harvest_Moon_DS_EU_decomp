@@ -45,7 +45,8 @@ struct WholeMapData {
      * scheduling of the field-wise rectangle copy in WholeMap_Update: only 2 * 0x14 + 4 = 0x2C
      * gives the ROM's order (see "Cleanup W idioms" in docs/MATCHING.md).
      */
-    u8 unk1C[0x10];
+    u8 unk1C[8];
+    void *unk24[2];    /* 0x24: in the ROM the vtable of TouchRect */
 };
 
 #define REG_DB_BG1CNT (*(volatile u16 *)0x0400100A)
@@ -888,7 +889,8 @@ WholeMapData s_WholeMap_Construct_0 = {
     0,
     224,
     192,
-    { 0, 0, 0, 0, 0, 0, 0, 0, 16, 83, 0, 2, 32, 84, 0, 2 },
+    { 0, 0, 0, 0, 0, 0, 0, 0 },
+    { (void *)TouchRect_Dtor, (void *)TouchRect_DeletingDtor },
 };
 /* (_ZTVN2vt7U16Buf6E, _ZTVN2vt7U16Buf9E: compiler-emitted, last objects of the shared .data) */
 #pragma section wm_data2 begin

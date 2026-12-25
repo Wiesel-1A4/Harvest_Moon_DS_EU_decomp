@@ -154,10 +154,10 @@ extern const u32 g_MenuTextFirstChr;
 extern char s_CookConfirm_Redraw_0[];
 extern const u32 g_VramFreeOffset;
 extern char g_TextStyle[];
-extern char s_SellMenu60_SellMenu60_1[];
-extern char s_SellMenu60_SellMenu60_2[];
-extern const char *s_SellMenu_Update_0[];
-extern const char *s_SellMenu_Update_1[];
+extern char s_SellEquipLabels[];
+extern char s_SellRucksackLabels[];
+extern const char *s_SellQuantityQuestion[];
+extern const char *s_SellQuantityButtons[];
 extern char vtbl_SellMenu[];
 extern char vtbl_BgTileRef0218688c[];
 extern char vtbl_BgTileRef0218689c[];
@@ -399,8 +399,8 @@ extern "C" IconSpriteView *UiIconSprite_Construct(IconSpriteView *self);
 extern "C" void _ZN12UiIconSpriteD1Ev(void *self);
 extern "C" const u32 s_CookConfirm_Redraw_0;
 extern "C" char g_TextStyle[];
-extern "C" const char *const s_SellMenu60_SellMenu60_1[];
-extern "C" const char *const s_SellMenu60_SellMenu60_2[];
+extern "C" const char *const s_SellEquipLabels[];
+extern "C" const char *const s_SellRucksackLabels[];
 /* const: the outgoing stack-argument store of TextPrinter_Construct must not depend on the chr load
    (a writable global load orders every later outgoing-argument store behind it, scheduling.md [MX]) */
 }
@@ -705,8 +705,8 @@ SellMenu60::SellMenu60(StateMachine *owner)
     u32 chr = s60::s_CookConfirm_Redraw_0;
     TextPrinter printer;
     TextPrinter_Construct(&printer, &bg1Screen, chr, glyphs.data, s60::g_TextStyle);
-    TextPrinter_Printf(&printer, 5, 9, s60::s_SellMenu60_SellMenu60_1[g_GameData->language - 1]);
-    TextPrinter_Printf(&printer, 0xc, 9, s60::s_SellMenu60_SellMenu60_2[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer, 5, 9, s60::s_SellEquipLabels[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer, 0xc, 9, s60::s_SellRucksackLabels[g_GameData->language - 1]);
     u32 size = glyphs.Arr()->Size();
     DC_FlushRange(&glyphs.Arr()->At(0), size);
     size = glyphs.Arr()->Size();
@@ -876,14 +876,14 @@ int SellMenu_Update(State0206fc2c *self, GameScene0206 *scene) {
         self->buttons[3].VCall3();
         chr = g_VramFreeOffset >> 5;
         TextRenderer_PrintAt(&self->renderer, chr + 0x30, &TALK_SCREEN(self), 1, 1,
-                      s_SellMenu_Update_0[g_GameData->language * 2 - 2]);
+                      s_SellQuantityQuestion[g_GameData->language * 2 - 2]);
         TextRenderer_PrintAt(&self->renderer, chr + 0x4e, &TALK_SCREEN(self), 1, 3,
-                      s_SellMenu_Update_0[g_GameData->language * 2 - 1]);
+                      s_SellQuantityQuestion[g_GameData->language * 2 - 1]);
         TextRenderer_PrintAt(&self->renderer, chr + 0x6e, &TALK_SCREEN(self), 0x10, 3, s_Fmt_SellMenu_Update_0, self->count);
         TextRenderer_PrintAt(&self->renderer, chr + 0x74, &TALK_SCREEN(self), 0x16, 3,
-                      s_SellMenu_Update_1[g_GameData->language * 2 - 2]);
+                      s_SellQuantityButtons[g_GameData->language * 2 - 2]);
         TextRenderer_PrintAt(&self->renderer, chr + 0x86, &TALK_SCREEN(self), 0x16, 5,
-                      s_SellMenu_Update_1[g_GameData->language * 2 - 1]);
+                      s_SellQuantityButtons[g_GameData->language * 2 - 1]);
         if ((keys & 0x40) || (self->button8470.touch.state & 2)) {
             self->count++;
             if (view->item.unk3 < self->count) {
@@ -1798,6 +1798,7 @@ extern char s_Txt_SellMenu_Update_1_7[];
 extern char s_Txt_SellMenu_Update_1_8[];
 extern char s_Txt_SellMenu_Update_1_9[];
 #pragma explicit_zero_data on
+/* Top-left corner in pixels of each of the 21 rucksack cells. */
 extern const SlotCell s_SellMenuSlotPos[] = {
     {  52,  92 },
     {  52, 124 },
@@ -1821,6 +1822,7 @@ extern const SlotCell s_SellMenuSlotPos[] = {
     { 212, 124 },
     { 212, 156 },
 };
+/* Sell price in G of an item by its level (Item::variant); one table per item id with several levels. */
 extern const u32 s_SellPrice_Item12F[] = {
         0,   500,  1000,  1500,  2500,  5000, 25000, 25000,
 };
@@ -1852,8 +1854,18 @@ extern const u32 s_SellPrice_Item137[] = {
          0, 100000, 250000, 400000,
 };
 extern const u32 s_SellPrice_Item138[] = {
-          0,  100000,  250000,  400000, 1572896, 1572888, 6029404, 1048628, 1048584, 6291472, 3670112,
-     262148,
+         0, 100000, 250000, 400000,
+};
+/* Eight {x, y} pairs with no symbol of their own in the code. */
+extern const SlotCell data_0214f410[] = {
+    { 32, 24 },
+    { 24, 24 },
+    { 92, 92 },
+    { 52, 16 },
+    {  8, 16 },
+    { 16, 96 },
+    { 96, 56 },
+    {  4,  4 },
 };
 extern const U8Table<4> s_SellMenu60_SellMenu60_0 = { {
     0, 0, 0, 0,
@@ -1861,23 +1873,25 @@ extern const U8Table<4> s_SellMenu60_SellMenu60_0 = { {
 u32 data_0218672c[] = {
     0xffff0000, 0x00000002, 0x00000000, 0x00000003, 0x00000004, 0x00000014,
 };
-const char *s_SellMenu60_SellMenu60_1[] = {
+/* Equipment abbreviation and "Rucksack" by language (GameData::language - 1). */
+const char *s_SellEquipLabels[] = {
     s_Txt_SellMenu60_SellMenu60_1_EN, s_Txt_SellMenu60_SellMenu60_1_EN,
     s_Txt_SellMenu60_SellMenu60_1_DE, s_Txt_SellMenu60_SellMenu60_1_EN,
     s_Txt_SellMenu60_SellMenu60_1_EN,
 };
-const char *s_SellMenu60_SellMenu60_2[] = {
+const char *s_SellRucksackLabels[] = {
     s_Txt_SellMenu60_SellMenu60_2_EN, s_Txt_SellMenu60_SellMenu60_2_FR,
     s_Txt_SellMenu60_SellMenu60_2_EN, s_Txt_SellMenu60_SellMenu60_2_IT,
     s_Txt_SellMenu60_SellMenu60_2_ES,
 };
-const char *s_SellMenu_Update_0[] = {
+/* Two lines per language (index language * 2 - 2 and - 1); the buttons below likewise. */
+const char *s_SellQuantityQuestion[] = {
     s_Txt_SellMenu_Update_0_0, s_Txt_SellMenu_Update_0_1, s_Txt_SellMenu_Update_0_2,
     s_Txt_SellMenu_Update_0_3, s_Txt_SellMenu_Update_0_4, s_Txt_SellMenu_Update_0_5,
     s_Txt_SellMenu_Update_0_6, s_Txt_SellMenu_Update_0_7, s_Txt_SellMenu_Update_0_8,
     s_Txt_SellMenu_Update_0_9,
 };
-const char *s_SellMenu_Update_1[] = {
+const char *s_SellQuantityButtons[] = {
                    s_Txt_SellMenu_Update_1_0,                s_Txt_SellMenu_Update_1_1,
                    s_Txt_SellMenu_Update_1_2,                s_Txt_SellMenu_Update_1_3,
                    s_Txt_SellMenu_Update_1_4,                s_Txt_SellMenu_Update_1_5,

@@ -14,13 +14,13 @@ struct U16Point {
 
 extern "C" {
 
-extern const U16Point s_StorageMenu_RucksackCellAt_0[];
+extern const U16Point s_StorageRucksackCellPos[];
 
-/* Index (+3) of the 24x24 cell of s_StorageMenu_RucksackCellAt_0 that contains (x, y), -1 if none. */
+/* Index (+3) of the 24x24 cell of s_StorageRucksackCellPos that contains (x, y), -1 if none. */
 // 0x0201f46c
 int StorageMenu_RucksackCellAt(void *self, u16 x, u16 y) {
     for (u32 i = 0; i < 21; i++) {
-        if (TouchRect(s_StorageMenu_RucksackCellAt_0[i].x, s_StorageMenu_RucksackCellAt_0[i].y, 0x18, 0x18).Contains(x, y)) {
+        if (TouchRect(s_StorageRucksackCellPos[i].x, s_StorageRucksackCellPos[i].y, 0x18, 0x18).Contains(x, y)) {
             return i + 3;
         }
     }
@@ -36,7 +36,8 @@ int StorageMenu_RucksackCellAt(void *self, u16 x, u16 y) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const U16Point s_StorageMenu_RucksackCellAt_0[] = {
+/* Top-left corners in pixels; StorageMenu_RucksackCellAt reads the first 21 (the rucksack touch cells). */
+extern const U16Point s_StorageRucksackCellPos[] = {
     {  52,  92 },
     {  52, 124 },
     {  52, 156 },

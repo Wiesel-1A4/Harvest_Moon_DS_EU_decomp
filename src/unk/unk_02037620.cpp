@@ -20,19 +20,19 @@ struct ListCmdDef {
 
 extern "C" {
 
-extern Int4 s_AnimalListMenu_BuildLines_EN;         /* text id per animal kind - 1 */
-extern const int s_Animal_GetKindTextId_0[];               /* text id per stage, kind 1 */
-extern const int s_Animal_GetKindTextId_1[];               /* text id per stage, kind 2 */
-extern const char *const s_AnimalListMenu_DrawTitle_FR[4];      /* kind names (French) */
-extern const char *const s_AnimalListMenu_DrawTitle_DE[4];      /* German */
-extern const char *const s_AnimalListMenu_DrawTitle_IT[4];      /* Italian */
-extern const char *const s_AnimalListMenu_DrawTitle_ES[4];      /* Spanish */
-extern const char *const s_AnimalListMenu_DrawTitle_EN[4];      /* English */
-extern const char *const s_AnimalListMenu_BuildLines_FR[];       /* state names (French) */
-extern const char *const s_AnimalListMenu_BuildLines_DE[];       /* German */
-extern const char *const s_AnimalListMenu_BuildLines_IT[];       /* Italian */
-extern const char *const s_AnimalListMenu_BuildLines_ES[];       /* Spanish */
-extern const char *const s_AnimalListMenu_BuildLines_1_EN[];       /* English */
+extern Int4 s_AnimalListKindIcons;         /* list icon per animal kind - 1 */
+extern const int s_CowStageTextIds[];               /* text id per stage, kind 1 */
+extern const int s_SheepStageTextIds[];               /* text id per stage, kind 2 */
+extern const char *const s_AnimalListKindNames_FR[4];      /* kind names (French) */
+extern const char *const s_AnimalListKindNames_DE[4];      /* German */
+extern const char *const s_AnimalListKindNames_IT[4];      /* Italian */
+extern const char *const s_AnimalListKindNames_ES[4];      /* Spanish */
+extern const char *const s_AnimalListKindNames_EN[4];      /* English */
+extern const char *const s_AnimalListHealthTexts_FR[];       /* state names (French) */
+extern const char *const s_AnimalListHealthTexts_DE[];       /* German */
+extern const char *const s_AnimalListHealthTexts_IT[];       /* Italian */
+extern const char *const s_AnimalListHealthTexts_ES[];       /* Spanish */
+extern const char *const s_AnimalListHealthTexts_EN[];       /* English */
 extern char vtbl_AnimalListMenu[];
 extern const char s_Txt_AnimalListMenu_DrawTitle_FR[];  /* "Liste %s" */
 extern const char s_Fmt_AnimalListMenu_DrawTitle_DE[];  /* "%s" */
@@ -139,15 +139,15 @@ void AnimalListMenu_InitCommands(AnimalListMenu *self) {
 void AnimalListMenu_DrawTitle(AnimalListMenu *self) {
     u8 lang = g_GameData->language;
     if (lang == 2) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_FR, s_AnimalListMenu_DrawTitle_FR[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_FR, s_AnimalListKindNames_FR[self->kind - 1]);
     } else if (lang == 3) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Fmt_AnimalListMenu_DrawTitle_DE, s_AnimalListMenu_DrawTitle_DE[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Fmt_AnimalListMenu_DrawTitle_DE, s_AnimalListKindNames_DE[self->kind - 1]);
     } else if (lang == 4) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_IT, s_AnimalListMenu_DrawTitle_IT[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_IT, s_AnimalListKindNames_IT[self->kind - 1]);
     } else if (lang == 5) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_ES, s_AnimalListMenu_DrawTitle_ES[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_ES, s_AnimalListKindNames_ES[self->kind - 1]);
     } else if (lang == 1) {
-        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_EN, s_AnimalListMenu_DrawTitle_EN[self->kind - 1]);
+        TextRenderer_Print(&self->text, &self->screen, 6, 1, s_Txt_AnimalListMenu_DrawTitle_EN, s_AnimalListKindNames_EN[self->kind - 1]);
     }
 }
 
@@ -191,19 +191,19 @@ void AnimalListMenu_BuildLines(AnimalListMenu *self) {
         strncpy(buf, name, strlen(name));
         u8 lang = g_GameData->language;
         if (lang == 2) {
-            strcpy(buf + 7, s_AnimalListMenu_BuildLines_FR[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListHealthTexts_FR[a.Data()->vfunc10()]);
         } else if (lang == 3) {
-            strcpy(buf + 7, s_AnimalListMenu_BuildLines_DE[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListHealthTexts_DE[a.Data()->vfunc10()]);
         } else if (lang == 4) {
-            strcpy(buf + 7, s_AnimalListMenu_BuildLines_IT[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListHealthTexts_IT[a.Data()->vfunc10()]);
         } else if (lang == 5) {
-            strcpy(buf + 7, s_AnimalListMenu_BuildLines_ES[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListHealthTexts_ES[a.Data()->vfunc10()]);
         } else if (lang == 1) {
-            strcpy(buf + 7, s_AnimalListMenu_BuildLines_1_EN[a.Data()->vfunc10()]);
+            strcpy(buf + 7, s_AnimalListHealthTexts_EN[a.Data()->vfunc10()]);
         }
         TextListMenu_AddLine(self, 4, y + 2, s_Fmt_AnimalListMenu_DrawTitle_DE, buf);
         if (a.Data()->vfunc44()) {
-            Int4 ids = s_AnimalListMenu_BuildLines_EN;
+            Int4 ids = s_AnimalListKindIcons;
             TextListMenu_AddListIcon(self, 0xf8, py + 8, ids.v[self->kind - 1], 1, 0, 0);
         }
         ListMenuBase_DrawBar(self, 8, y + 4, a.Data()->vfunc24(), 1000);
@@ -255,9 +255,9 @@ int Animal_GetKindTextId(AnimalRefView *animal) {
     case 4:
         return stage == 2 ? 0x15 : 0x14;
     case 1:
-        return s_Animal_GetKindTextId_0[stage];
+        return s_CowStageTextIds[stage];
     case 2:
-        return s_Animal_GetKindTextId_1[stage];
+        return s_SheepStageTextIds[stage];
     case 0:
         break;
     }
@@ -407,60 +407,64 @@ extern char s_Txt_AnimalListMenu_BuildLines_1_EN_2[];
 extern char s_Txt_AnimalListMenu_BuildLines_1_EN_3[];
 extern char s_Txt_AnimalListMenu_BuildLines_1_EN_4[];
 #pragma explicit_zero_data on
-extern const Int4 s_AnimalListMenu_BuildLines_EN = {
+/* List icon per animal kind - 1 (cow, sheep, chicken, duck). */
+extern const Int4 s_AnimalListKindIcons = {
     { 34, 34, 37, 37 },
 };
-extern const int s_Animal_GetKindTextId_0[] = {
+/* Text id per growth stage. */
+extern const int s_CowStageTextIds[] = {
     12, 13, 14, 15,
 };
-extern const int s_Animal_GetKindTextId_1[] = {
+/* Text id per growth stage; -1 = none. */
+extern const int s_SheepStageTextIds[] = {
     44, -1, 47, 46,
 };
 extern const MenuTemplates s_MenuTemplates_0214b1c0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 3 }, { 2 }, { 6 }, { 5 }, { 4 } } };
 u32 data_0217c304[] = {
     0xffff0000, 0x00000052, 0x00000004, 0x00000037, 0x00000002, 0x00000000,
 };
-const char *s_AnimalListMenu_DrawTitle_FR[] = {
+/* Per language: the kind names (cow, sheep, chicken, duck), then the five health states. */
+const char *s_AnimalListKindNames_FR[] = {
     s_Txt_AnimalListMenu_DrawTitle_FR_0, s_Txt_AnimalListMenu_DrawTitle_FR_1,
     s_Txt_AnimalListMenu_DrawTitle_FR_2, s_Txt_AnimalListMenu_DrawTitle_FR_3,
 };
-const char *s_AnimalListMenu_DrawTitle_DE[] = {
+const char *s_AnimalListKindNames_DE[] = {
     s_Txt_AnimalListMenu_DrawTitle_DE_0, s_Txt_AnimalListMenu_DrawTitle_DE_1,
     s_Txt_AnimalListMenu_DrawTitle_DE_2, s_Txt_AnimalListMenu_DrawTitle_DE_3,
 };
-const char *s_AnimalListMenu_DrawTitle_IT[] = {
+const char *s_AnimalListKindNames_IT[] = {
     s_Txt_AnimalListMenu_DrawTitle_IT_0, s_Txt_AnimalListMenu_DrawTitle_IT_1,
     s_Txt_AnimalListMenu_DrawTitle_IT_2, s_Txt_AnimalListMenu_DrawTitle_IT_3,
 };
-const char *s_AnimalListMenu_DrawTitle_ES[] = {
+const char *s_AnimalListKindNames_ES[] = {
     s_Txt_AnimalListMenu_DrawTitle_ES_0, s_Txt_AnimalListMenu_DrawTitle_ES_1,
     s_Txt_AnimalListMenu_DrawTitle_ES_2, s_Txt_AnimalListMenu_DrawTitle_ES_3,
 };
-const char *s_AnimalListMenu_DrawTitle_EN[] = {
+const char *s_AnimalListKindNames_EN[] = {
     s_Txt_AnimalListMenu_DrawTitle_EN_0, s_Txt_AnimalListMenu_DrawTitle_EN_1,
     s_Txt_AnimalListMenu_DrawTitle_EN_2, s_Txt_AnimalListMenu_DrawTitle_EN_3,
 };
-const char *s_AnimalListMenu_BuildLines_FR[] = {
+const char *s_AnimalListHealthTexts_FR[] = {
     s_Txt_AnimalListMenu_BuildLines_FR_0, s_Txt_AnimalListMenu_BuildLines_FR_1,
     s_Txt_AnimalListMenu_BuildLines_FR_2, s_Txt_AnimalListMenu_BuildLines_FR_3,
     s_Txt_AnimalListMenu_BuildLines_FR_4,
 };
-const char *s_AnimalListMenu_BuildLines_DE[] = {
+const char *s_AnimalListHealthTexts_DE[] = {
     s_Txt_AnimalListMenu_BuildLines_DE_0, s_Txt_AnimalListMenu_BuildLines_DE_1,
     s_Txt_AnimalListMenu_BuildLines_DE_2, s_Txt_AnimalListMenu_BuildLines_DE_3,
     s_Txt_AnimalListMenu_BuildLines_DE_4,
 };
-const char *s_AnimalListMenu_BuildLines_IT[] = {
+const char *s_AnimalListHealthTexts_IT[] = {
     s_Txt_AnimalListMenu_BuildLines_IT_0, s_Txt_AnimalListMenu_BuildLines_IT_1,
     s_Txt_AnimalListMenu_BuildLines_IT_2, s_Txt_AnimalListMenu_BuildLines_IT_3,
     s_Txt_AnimalListMenu_BuildLines_IT_4,
 };
-const char *s_AnimalListMenu_BuildLines_ES[] = {
+const char *s_AnimalListHealthTexts_ES[] = {
     s_Txt_AnimalListMenu_BuildLines_ES_0, s_Txt_AnimalListMenu_BuildLines_ES_1,
     s_Txt_AnimalListMenu_BuildLines_ES_2, s_Txt_AnimalListMenu_BuildLines_ES_3,
     s_Txt_AnimalListMenu_BuildLines_ES_4,
 };
-const char *s_AnimalListMenu_BuildLines_1_EN[] = {
+const char *s_AnimalListHealthTexts_EN[] = {
     s_Txt_AnimalListMenu_BuildLines_1_EN_0, s_Txt_AnimalListMenu_BuildLines_1_EN_1,
     s_Txt_AnimalListMenu_BuildLines_1_EN_2, s_Txt_AnimalListMenu_BuildLines_1_EN_3,
     s_Txt_AnimalListMenu_BuildLines_1_EN_4,                                   NULL,

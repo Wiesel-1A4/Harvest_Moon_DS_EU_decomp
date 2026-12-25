@@ -40,6 +40,12 @@ public:
     int id;  /* 0x4 */
 };
 
+/* Start position in pixels. */
+struct ConsolePoint {
+    u8 x;
+    u8 y;
+};
+
 struct ConsoleAnimal {
     void *vtable;      /* 0x0 */
     void *dataVtable;  /* 0x4: ConsoleAnimalData */
@@ -49,8 +55,8 @@ struct ConsoleAnimal {
 };
 
 /*
- * Per-kind score thresholds (4 s16 per kind, s_ConsoleGameA_UpdateResult_0); the code addresses the
- * first three columns through the symbols s_ConsoleGameA_UpdateResult_0/2a/2c.
+ * Per-kind score thresholds (4 s16 per kind, s_ConsoleGameA_ScoreLimit3); the code addresses the
+ * first three columns through the symbols s_ConsoleGameA_ScoreLimit3/2a/2c.
  */
 struct ConsoleScoreTbl {
     s16 score;
@@ -77,19 +83,19 @@ static inline void SetObjAffine(OamAttr *oam, const MtxFx22 *m) {
 
 extern "C" {
 
-extern const u8 s_ConsoleGameB_Init_0[];
-extern const u16 s_BackgroundState_Draw_0[];
+extern const u8 s_ConsoleGameB_StartPositions[];
+extern const u16 s_ConsolePicturePos[];
 extern const s16 s_ConsoleGameD_Init_0[];
-extern const ConsoleScoreTbl s_ConsoleGameA_UpdateResult_0[];
-extern const ConsoleScoreTbl s_ConsoleGameA_UpdateResult_1[];
-extern const ConsoleScoreTbl s_ConsoleGameA_UpdateResult_2[];
+extern const ConsoleScoreTbl s_ConsoleGameA_ScoreLimit3[];
+extern const ConsoleScoreTbl s_ConsoleGameA_ScoreLimit2[];
+extern const ConsoleScoreTbl s_ConsoleGameA_ScoreLimit1[];
 extern const ConsoleRankLimits s_ConsoleRankLimits[];
-extern char data_021512da[];
-extern char data_021512dc[];
-extern const u32 s_BackgroundState_Construct_1[];
-extern const u32 s_ConsoleGameA_UpdateResult_3[][2];
-extern char s_ConsoleGameD_Init_1[];
-extern const u8 s_ConsoleGameA_Init_0[];
+extern char s_ConsoleRankLimits_rank2[];
+extern char s_ConsoleRankLimits_rank1[];
+extern const u32 s_ConsoleKindCharSpans[];
+extern const u32 s_ConsoleResultSprites[][2];
+extern char s_ConsoleGameD_Targets[];
+extern const u8 s_ConsoleGameA_StartPositions[];
 extern const char *s_ConsoleGamePathByLang[];
 extern char vtbl_ClosingFile[];
 extern char vtbl_StateMsg[];
@@ -297,8 +303,8 @@ void ConsoleGameA_Init(ConsoleGameA *self, int kind, int arg) {
     self->unk1DAA = 0xf0;
     self->unk1DAC = 0xaf;
     u8 idx = Rand_UpTo(3) * 2 + kind * 8;
-    self->unk1DB4 = s_ConsoleGameA_Init_0[idx];
-    self->unk1DB6 = s_ConsoleGameA_Init_0[idx + 1];
+    self->unk1DB4 = s_ConsoleGameA_StartPositions[idx];
+    self->unk1DB6 = s_ConsoleGameA_StartPositions[idx + 1];
     self->unk1DB8 = self->unk1DB4;
     self->unk1DBA = self->unk1DB6;
     self->unk1DAE = 0;
@@ -401,7 +407,7 @@ void ConsoleGameA_Update(ConsoleGameA *self, void *scene) {
         Console_PutTiles(self->screen1DBE, 0x268, 0xa, 1, 2, 9);
         Console_PrintDigits(self->screen1DBE, 0x266, 2, 9, s_Fmt_ConsoleGameA_Update_1, self->unk1D90);
         Console_PrintDigits(self->screen1DBE, 0x269, 2, 9, s_Fmt_ConsoleGameA_Update_2, self->unk1D94);
-        Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[self->kind], 0x300, 8, 8, 0xc);
+        Console_PutTiles(self->screen2DBE, s_ConsolePicturePos[self->kind], 0x300, 8, 8, 0xc);
         self->countdown--;
         self->unk1D90 = self->countdown / 60;
         self->unk1D94 = self->countdown % 60;
@@ -428,7 +434,7 @@ void ConsoleGameA_Update(ConsoleGameA *self, void *scene) {
             Console_PutTiles(self->screen1DBE, 0x2a1, 0xe, 4, 2, 8);
             Console_PutTiles(self->screen1DBE, 0x3b, 0x12, 4, 2, 8);
             Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->unk1D84);
-            u16 t = s_BackgroundState_Draw_0[self->kind];
+            u16 t = s_ConsolePicturePos[self->kind];
             Console_PutTiles(self->screen2DBE, t, t, 8, 8, 0xc);
         }
     }
@@ -455,8 +461,8 @@ void ConsoleGameA_Draw(ConsoleGameA *self) {
     const char *path = s_ConsoleGamePathByLang[g_TextLanguage[0]];
     FileObj file;
     file.Open(path);
-    FileObj_Seek(&file, s_BackgroundState_Construct_1[self->kind * 2], 0);
-    file.Read(s_BackgroundState_Construct_1[self->kind * 2 + 1], G2S_GetBG2CharPtr());
+    FileObj_Seek(&file, s_ConsoleKindCharSpans[self->kind * 2], 0);
+    file.Read(s_ConsoleKindCharSpans[self->kind * 2 + 1], G2S_GetBG2CharPtr());
     Console_FillScreenBuf(self->screen2DBE, 5);
     if (self->kind == 0x11) {
         const char *path2 = s_ConsoleGamePathByLang[g_TextLanguage[0]];
@@ -512,9 +518,9 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
                 Unk5E64Rec *rec = &g_GameData->sub5E64.recs[0];
                 s16 score = self->highScore;
                 int v = rec->unk6;
-                if (score >= s_ConsoleGameA_UpdateResult_0[self->kind].score) {
+                if (score >= s_ConsoleGameA_ScoreLimit3[self->kind].score) {
                     v += 3;
-                } else if (score >= s_ConsoleGameA_UpdateResult_1[self->kind].score) {
+                } else if (score >= s_ConsoleGameA_ScoreLimit2[self->kind].score) {
                     v += 2;
                 } else {
                     v += 1;
@@ -526,19 +532,19 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
                 StateMachine_Post((StateMachine *)((u8 *)scene + 0x3680), 0x11);
             } else {
                 s16 score = self->highScore;
-                if (score >= s_ConsoleGameA_UpdateResult_0[self->kind].score) {
+                if (score >= s_ConsoleGameA_ScoreLimit3[self->kind].score) {
                     ConsoleAnimal a;
                     AnimalRef_Init(&a, self->initArg);
                     a.Data()->SetValue(a.Data()->GetValue() + 2);
                     a.Data()->GetValue();
                     AnimalRef_Destroy(&a);
-                } else if (score >= s_ConsoleGameA_UpdateResult_1[self->kind].score) {
+                } else if (score >= s_ConsoleGameA_ScoreLimit2[self->kind].score) {
                     ConsoleAnimal a;
                     AnimalRef_Init(&a, self->initArg);
                     a.Data()->SetValue(a.Data()->GetValue() + 1);
                     a.Data()->GetValue();
                     AnimalRef_Destroy(&a);
-                } else if (score >= s_ConsoleGameA_UpdateResult_2[self->kind].score) {
+                } else if (score >= s_ConsoleGameA_ScoreLimit1[self->kind].score) {
                     ConsoleAnimal a;
                     AnimalRef_Init(&a, self->initArg);
                     a.Data()->SetValue(a.Data()->GetValue());
@@ -571,7 +577,7 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
         Console_PutTiles(self->screen1DBE, 0x3b, 0x12, 4, 2, 8);
         Console_PutTiles(self->screen1DBE, 0x108, 0x51, 0xf, 5, 8);
         Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->finalScore);
-        u16 t = s_BackgroundState_Draw_0[self->kind];
+        u16 t = s_ConsolePicturePos[self->kind];
         Console_PutTiles(self->screen2DBE, t, t, 8, 8, 0xc);
     }
     if (self->unk1D9C == 0x5a) {
@@ -619,21 +625,21 @@ void ConsoleGameA_UpdateResult(ConsoleGameA *self, void *scene) {
         if (self->initArg != -1) {
             FieldScene_GetEntity(scene, self->initArg)->vfunc14(1, 0x78);
         }
-        Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screen2DBE, s_ConsolePicturePos[self->kind], 0x308, 8, 8, 5);
         self->unk93C0 = 1;
-        if (self->finalScore >= s_ConsoleGameA_UpdateResult_0[self->kind].score) {
-            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
-        } else if (self->finalScore >= s_ConsoleGameA_UpdateResult_1[self->kind].score) {
-            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
-        } else if (self->finalScore >= s_ConsoleGameA_UpdateResult_2[self->kind].score) {
-            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
+        if (self->finalScore >= s_ConsoleGameA_ScoreLimit3[self->kind].score) {
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleResultSprites[self->kind * 8], 8);
+        } else if (self->finalScore >= s_ConsoleGameA_ScoreLimit2[self->kind].score) {
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleResultSprites[self->kind * 8 + 4], 4);
+        } else if (self->finalScore >= s_ConsoleGameA_ScoreLimit1[self->kind].score) {
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleResultSprites[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->spriteSet, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
+            ConsoleSprites_Start(self->spriteSet, s_ConsoleResultSprites[self->kind * 8], 0);
         }
         Console_PlayKindJingle(self->kind);
     }
     if (self->unk1D9C == 0x118 && self->highScore < self->finalScore) {
-        Console_PutTiles(self->screen2DBE, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
+        Console_PutTiles(self->screen2DBE, s_ConsolePicturePos[self->kind], 0x310, 8, 8, 5);
         Console_PutTiles(self->screen1DBE, 0x47, 0xec, 0x11, 3, 8);
         Console_PrintDigits(self->screen1DBE, 0x2a6, 5, 9, s_Fmt_ConsoleGameA_Update_0, self->finalScore);
         Sound_PlaySeq(0xc5, 2);
@@ -993,8 +999,8 @@ void ConsoleGameB_Init(ConsoleGameB *self, int kind, int arg) {
     self->touchFlags = 0;
     self->score = 0;
     u8 idx = Rand_UpTo(3) * 2;
-    self->unk8A0 = s_ConsoleGameB_Init_0[idx];
-    self->unk8A2 = s_ConsoleGameB_Init_0[idx + 1];
+    self->unk8A0 = s_ConsoleGameB_StartPositions[idx];
+    self->unk8A2 = s_ConsoleGameB_StartPositions[idx + 1];
     self->unk8A4 = self->unk8A0;
     self->unk8A6 = self->unk8A2;
     self->unk898 = 0;
@@ -1131,7 +1137,7 @@ void ConsoleGameB_Update(ConsoleGameB *self, void *scene) {
         Console_PrintDigits(self->screen8B2, 0x26e, 2, 9, s_Fmt_ConsoleGameB_Update_0, self->countdownSecs);
         Console_PrintDigits(self->screen8B2, 0x270, 2, 9, s_Fmt_ConsoleGameA_Update_2, self->countdownRem);
         Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
-        Console_PutTiles(self->screenEB2, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screenEB2, s_ConsolePicturePos[self->kind], 0x308, 8, 8, 5);
         if (self->countdown - self->countdown / 4 * 4 == 0) {
             self->unk8A6--;
         }
@@ -1144,7 +1150,7 @@ void ConsoleGameB_Update(ConsoleGameB *self, void *scene) {
             Console_PutTiles(self->screen8B2, 0x3b, 0x12, 4, 2, 8);
             Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
             self->unk898 = 0;
-            u16 t = s_BackgroundState_Draw_0[self->kind];
+            u16 t = s_ConsolePicturePos[self->kind];
             Console_PutTiles(self->screenEB2, t, t, 8, 8, 5);
         } else if (self->countdown == 0x3c) {
             self->unk8A4 = 0x200;
@@ -1262,7 +1268,7 @@ void ConsoleGameB_UpdateResult(ConsoleGameB *self, void *scene) {
         Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
         self->spr04.x = 0xf000;
         self->spr04.y = 0xaf00;
-        u16 t = s_BackgroundState_Draw_0[self->kind];
+        u16 t = s_ConsolePicturePos[self->kind];
         Console_PutTiles(self->screenEB2, t, t, 8, 8, 5);
         if (self->highScore < self->score) {
             GameVar_Set(0xbd, self->score);
@@ -1308,21 +1314,21 @@ void ConsoleGameB_UpdateResult(ConsoleGameB *self, void *scene) {
         Console_PrintDigits(self->screen8B2, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timeLeftRem);
         Console_PrintDigits(self->screen8B2, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen8B2, 0x1a1, 6, 6, 7);
-        Console_PutTiles(self->screenEB2, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screenEB2, s_ConsolePicturePos[self->kind], 0x308, 8, 8, 5);
         if (self->score >= 0x42f7) {
-            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
+            ConsoleSprites_Start(self->sprites, s_ConsoleResultSprites[self->kind * 8], 8);
         } else if (self->score >= 10000) {
-            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
+            ConsoleSprites_Start(self->sprites, s_ConsoleResultSprites[self->kind * 8 + 4], 4);
         } else if (self->score >= 4000) {
-            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
+            ConsoleSprites_Start(self->sprites, s_ConsoleResultSprites[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->sprites, s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
+            ConsoleSprites_Start(self->sprites, s_ConsoleResultSprites[self->kind * 8], 0);
         }
         self->unkD4C0 = 1;
         Console_PlayKindJingle(self->kind);
     } else if (self->unk888 == 0xd2) {
         if (self->highScore < self->score) {
-            Console_PutTiles(self->screenEB2, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
+            Console_PutTiles(self->screenEB2, s_ConsolePicturePos[self->kind], 0x310, 8, 8, 5);
             Console_PutTiles(self->screen8B2, 0x47, 0xec, 0x11, 3, 8);
             Console_PutTiles(self->screen8B2, 0x268, 0xa, 1, 2, 8);
             Console_PrintDigits(self->screen8B2, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->timeLeftSecs);
@@ -2490,15 +2496,15 @@ void ConsoleGameC_UpdateResult(ConsoleGameC *self, void *scene) {
         Console_PrintDigits(self->screen28FA, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timerRem);
         Console_PrintDigits(self->screen28FA, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen28FA, 0x181, 7, 7, 7);
-        Console_PutTiles(self->screen2EFA, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screen2EFA, s_ConsolePicturePos[self->kind], 0x308, 8, 8, 5);
         if (self->score >= 22500) {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8], 8);
         } else if (self->score >= 10000) {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8 + 4], 4);
         } else if (self->score >= 3000) {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8], 0);
         }
         self->unk9504 = 1;
         Console_PlayKindJingle(self->kind);
@@ -2510,7 +2516,7 @@ void ConsoleGameC_UpdateResult(ConsoleGameC *self, void *scene) {
             Console_PrintDigits(self->screen28FA, 0x269, 2, 8, s_Fmt_ConsoleGameA_Update_2, self->timerRem);
             Console_PrintDigits(self->screen28FA, 0x2a6, 5, 9, s_Fmt_ConsoleGameA_Update_0, self->score);
             Console_DrawFrame(self->screen28FA, 0x181, 7, 7, 7);
-            Console_PutTiles(self->screen2EFA, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
+            Console_PutTiles(self->screen2EFA, s_ConsolePicturePos[self->kind], 0x310, 8, 8, 5);
             self->spr30.unk0C = 1;
             Sound_PlaySeq(0xc5, 2);
         }
@@ -2750,7 +2756,7 @@ void ConsoleGameD_Init(ConsoleGameD *self, int kind, int arg) {
     self->obj60HideTimer = 0;
     self->unk7194 = 0;
     self->unk7194Timer = 0;
-    MI_CpuCopy8(s_ConsoleGameD_Init_1 + kind * 0x80, self->unk7114, 0x80);
+    MI_CpuCopy8(s_ConsoleGameD_Targets + kind * 0x80, self->unk7114, 0x80);
     self->spr34Anim = 0;
     self->nextJingleScore = 0x40;
     self->unk7104 = 0;
@@ -2869,7 +2875,7 @@ void ConsoleGameD_Update(ConsoleGameD *self, void *scene) {
     if (self->obj60HideTimer != 0) {
         self->obj60HideTimer--;
         if (self->obj60HideTimer == 0) {
-            Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], s_BackgroundState_Draw_0[self->kind], 8, 8, 5);
+            Console_PutTiles(self->screenAF4, s_ConsolePicturePos[self->kind], s_ConsolePicturePos[self->kind], 8, 8, 5);
             self->obj60.unk0E = 0;
         }
     }
@@ -2972,7 +2978,7 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
         fx32 sx = FxSM_Make32(0, 0x800);
         MTX_Scale22_(&m, sx, sy);
         SetObjAffine((OamAttr *)g_SubOamBuffer, &m);
-        Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x300, 8, 8, 5);
+        Console_PutTiles(self->screenAF4, s_ConsolePicturePos[self->kind], 0x300, 8, 8, 5);
         SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->spr34, 0);
         SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->obj04, 1);
         SpriteMgr_Add(g_SpriteMgr, 0, 0x7f, &self->obj60, 1);
@@ -3047,7 +3053,7 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
         Console_PrintDigits(self->screen4F4, 0x2a6, 5, 8, s_Fmt_ConsoleGameA_Update_0, self->score);
         Console_DrawFrame(self->screen4F4, 0x1a1, 6, 6, 7);
         self->obj60.unk0E = 0;
-        Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], s_BackgroundState_Draw_0[self->kind], 8, 8, 5);
+        Console_PutTiles(self->screenAF4, s_ConsolePicturePos[self->kind], s_ConsolePicturePos[self->kind], 8, 8, 5);
         if (*(s16 *)&self->highScore < self->score) {
             GameVar_Set(0xba, self->score);
         }
@@ -3070,22 +3076,22 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
         if (self->unk7198 == 1 && self->arg != -1) {
             FieldScene_GetEntity(scene, self->arg)->vfunc14(1, 0x78);
         }
-        Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
+        Console_PutTiles(self->screenAF4, s_ConsolePicturePos[self->kind], 0x308, 8, 8, 5);
         self->unk7104 = 1;
         if (self->score >= s_ConsoleRankLimits[self->kind].rank3) {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 8);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8], 8);
         } else if (self->score >= s_ConsoleRankLimits[self->kind].rank2) {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8 + 4], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8 + 4], 4);
         } else if (self->score >= s_ConsoleRankLimits[self->kind].rank1) {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 4);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8], 4);
         } else {
-            ConsoleSprites_Start(self->sprites, &s_ConsoleGameA_UpdateResult_3[self->kind * 8], 0);
+            ConsoleSprites_Start(self->sprites, &s_ConsoleResultSprites[self->kind * 8], 0);
         }
         Console_PlayKindJingle(self->kind);
     } else if (self->unk04D0 == 0xd2) {
         if (*(s16 *)&self->highScore < self->score) {
             TouchFx_SpritesReset(self->touchFxSprites);
-            Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x310, 8, 8, 5);
+            Console_PutTiles(self->screenAF4, s_ConsolePicturePos[self->kind], 0x310, 8, 8, 5);
             Console_PutTiles(self->screen4F4, 0x47, 0xec, 0x11, 3, 8);
             Console_PutTiles(self->screen4F4, 0x268, 0xa, 1, 2, 8);
             Console_PrintDigits(self->screen4F4, 0x266, 2, 8, s_Fmt_ConsoleGameA_Update_1, self->unk04C4);
@@ -3120,7 +3126,7 @@ void ConsoleGameD_UpdateResult(ConsoleGameD *self, void *scene) {
 }
 
 
-/* The 16 touch targets of ConsoleGameD (u8 unk7114[0x80] in the header: s_ConsoleGameD_Init_1[kind]) [EX]. */
+/* The 16 touch targets of ConsoleGameD (u8 unk7114[0x80] in the header: s_ConsoleGameD_Targets[kind]) [EX]. */
 struct CGDTarget {
     u32 state; /* 0: bonus, 1: penalty, 2: used */
     s16 x;
@@ -3152,7 +3158,7 @@ void ConsoleGameD_PenAt(ConsoleGameD *self, int x, int y) {
                 self->unk7194 += 500;
                 self->unk7194Timer = 0x78;
                 if (self->obj60HideTimer == 0) {
-                    Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x308, 8, 8, 5);
+                    Console_PutTiles(self->screenAF4, s_ConsolePicturePos[self->kind], 0x308, 8, 8, 5);
                     self->obj60HideTimer = 0x78;
                     Console_PlayKindJingle(self->kind);
                     self->obj60.unk0E = 0;
@@ -3181,7 +3187,7 @@ void ConsoleGameD_PenAt(ConsoleGameD *self, int x, int y) {
                 }
                 if (self->obj60HideTimer == 0) {
                     self->obj60.unk0E = 1;
-                    Console_PutTiles(self->screenAF4, s_BackgroundState_Draw_0[self->kind], 0x300, 8, 8, 5);
+                    Console_PutTiles(self->screenAF4, s_ConsolePicturePos[self->kind], 0x300, 8, 8, 5);
                     self->obj60HideTimer = 0x78;
                     switch (self->kind) {
                     case 0:
@@ -3458,434 +3464,221 @@ void StateMsg_DeletingDtor(void);
 void _ZN11ClosingFileD1Ev(void);
 void _ZN11ClosingFileD0Ev(void);
 #pragma explicit_zero_data on
-extern const U8Table<8> s_ConsoleGameB_Init_0 = { {
-     75,  67,  75, 121, 117, 121, 191,  67,
-} };
-extern const u16 s_BackgroundState_Draw_0[] = {
+/* One of four start positions, picked at random (three are used). */
+extern const ConsolePoint s_ConsoleGameB_StartPositions[] = {
+    {  75,  67 },
+    {  75, 121 },
+    { 117, 121 },
+    { 191,  67 },
+};
+/* Per game kind: BG screen position (32 cells per row) of its 8x8-tile picture. */
+extern const u16 s_ConsolePicturePos[] = {
     204, 233, 138, 105, 197, 100, 100, 100, 197, 100, 100, 100, 197, 100, 100, 100,
     295, 261, 261, 231, 167, 130,
 };
-extern const s16 s_ConsoleGameD_Init_0[] = {
-    123,  44, 114,  20, 111,  29, 113,  15,  76,  20,  71,  15,  32,  24,  32,  24,
-     76,  20,  71,  15,  32,  24,  32,  24,  76,  20,  71,  15,  32,  24,  32,  24,
-     79,  43,  57,  16,  61,  20,  97,  31,  75,  45,  35,  18,
+/* Per game kind: {x, y} in pixels of the sprite obj60. */
+extern const s16 s_ConsoleGameD_Init_0[][2] = {
+    { 123, 44 },
+    { 114, 20 },
+    { 111, 29 },
+    { 113, 15 },
+    {  76, 20 },
+    {  71, 15 },
+    {  32, 24 },
+    {  32, 24 },
+    {  76, 20 },
+    {  71, 15 },
+    {  32, 24 },
+    {  32, 24 },
+    {  76, 20 },
+    {  71, 15 },
+    {  32, 24 },
+    {  32, 24 },
+    {  79, 43 },
+    {  57, 16 },
+    {  61, 20 },
+    {  97, 31 },
+    {  75, 45 },
+    {  35, 18 },
 };
-extern const u16 s_ConsoleGameA_UpdateResult_0[] = {
-    0x2710,
+/* Score thresholds per kind, one table of {limit3, limit2, limit1, unused} s16 rows that the code
+   addresses through three symbols (kind * 4 entries from each symbol's start, 8 bytes per kind). */
+extern const s16 s_ConsoleGameA_ScoreLimit3 = 10000;
+extern const s16 s_ConsoleGameA_ScoreLimit2 = 10000;
+extern const s16 s_ConsoleGameA_ScoreLimit1[] = {
+    10000,     0, 10000, 10000, 10000,     0, 10000, 10000, 10000,     0, 10000, 10000, 10000,     0,
+     8000,  3000,  1000,     0,  9500,  4000,  1000,     0, 12500,  4000,  1000,     0, 13500,  4000,
+     1000,     0,  8000,  3000,  1000,     0,  9500,  4000,  1000,     0, 12500,  4000,  1000,     0,
+    13500,  4000,  1000,     0,  8000,  3000,  1000,     0,  9500,  4000,  1000,     0, 12500,  4000,
+     1000,     0, 13500,  4000,  1000,     0,  6500,  3500,  1000,     0,  8000,  4500,  1000,     0,
+    11000,  4000,  1000,     0, 10000, 10000, 10000,     0, 10000, 10000, 10000,     0,  8500,  4000,
+     1000,     0,
 };
-extern const u16 s_ConsoleGameA_UpdateResult_1[] = {
-    0x2710,
+/* Score thresholds per kind for ConsoleGameD: rows of s16 {rank3, rank2, rank1, unused}, 8 bytes per
+   kind (ConsoleRankLimits); the rest of the table is in the two symbols after this one. */
+extern const s16 s_ConsoleRankLimits = 5500;
+extern const s16 s_ConsoleRankLimits_rank2 = 3000;
+extern const s16 s_ConsoleRankLimits_rank1[] = {
+     1000,     0,  9000,  5000,  1000,     0,  6000,  3000,  1000,     0,  6000,  3000,  1000,     0,
+    11000,  4000,  1000,     0, 12000,  4000,  1000,     0, 14000,  4500,  1000,     0, 15000,  5000,
+     1000,     0, 11000,  4000,  1000,     0, 12000,  4000,  1000,     0, 14000,  4500,  1000,     0,
+    15000,  5000,  1000,     0, 11000,  4000,  1000,     0, 12000,  4000,  1000,     0, 14000,  4500,
+     1000,     0, 15000,  5000,  1000,     0, 10000,  5000,  1000,     0, 14000,  5000,  1000,     0,
+    15500,  5000,  1000,     0,  8000,  4000,  1000,     0,  8000,  4000,  1000,     0, 10500,  4000,
+     1000,     0,
 };
-extern const u32 s_ConsoleGameA_UpdateResult_2[] = {
-    0x00002710, 0x27102710, 0x00002710, 0x27102710, 0x00002710, 0x27102710, 0x00002710, 0x0bb81f40,
-    0x000003e8, 0x0fa0251c, 0x000003e8, 0x0fa030d4, 0x000003e8, 0x0fa034bc, 0x000003e8, 0x0bb81f40,
-    0x000003e8, 0x0fa0251c, 0x000003e8, 0x0fa030d4, 0x000003e8, 0x0fa034bc, 0x000003e8, 0x0bb81f40,
-    0x000003e8, 0x0fa0251c, 0x000003e8, 0x0fa030d4, 0x000003e8, 0x0fa034bc, 0x000003e8, 0x0dac1964,
-    0x000003e8, 0x11941f40, 0x000003e8, 0x0fa02af8, 0x000003e8, 0x27102710, 0x00002710, 0x27102710,
-    0x00002710, 0x0fa02134, 0x000003e8,
+/* Per game kind: {file offset, size} in the touch game data file (s_TouchAnimalPathByLang): character data. */
+extern const u32 s_ConsoleKindStartCharSpans[][2] = {
+    {  294912, 32768 },
+    {  327680, 32768 },
+    {  360448, 32768 },
+    {  393216, 32768 },
+    {  557056, 32768 },
+    {  589824, 32768 },
+    {  622592, 32768 },
+    {  655360, 32768 },
+    {  819200, 32768 },
+    {  851968, 32768 },
+    {  884736, 32768 },
+    {  917504, 32768 },
+    { 1081344, 32768 },
+    { 1114112, 32768 },
+    { 1146880, 32768 },
+    { 1179648, 32768 },
+    { 1343488, 32768 },
+    { 1376256, 32768 },
+    { 1441792, 32768 },
+    { 1474560, 32768 },
+    { 1507328, 32768 },
+    { 1572864, 32768 },
 };
-extern const u16 s_ConsoleRankLimits[] = {
-    0x157c,
+/* Per game kind: {file offset, size} of the palette. */
+extern const u32 s_ConsoleKindPaletteSpans[][2] = {
+    { 1613824, 512 },
+    { 1614336, 512 },
+    { 1614848, 512 },
+    { 1615360, 512 },
+    { 1615872, 512 },
+    { 1615872, 512 },
+    { 1615872, 512 },
+    { 1615872, 512 },
+    { 1616384, 512 },
+    { 1616384, 512 },
+    { 1616384, 512 },
+    { 1616384, 512 },
+    { 1616896, 512 },
+    { 1616896, 512 },
+    { 1616896, 512 },
+    { 1616896, 512 },
+    { 1617408, 512 },
+    { 1617408, 512 },
+    { 1617408, 512 },
+    { 1617920, 512 },
+    { 1618432, 512 },
+    { 1618944, 512 },
 };
-extern const u16 data_021512da[] = {
-    0x0bb8,
+/* Per game kind: {file offset, size} of character data (BG2). */
+extern const u32 s_ConsoleKindCharSpans[][2] = {
+    {  294912, 32768 },
+    {  327680, 32768 },
+    {  360448, 32768 },
+    {  393216, 32768 },
+    {  425984, 32768 },
+    {  458752, 32768 },
+    {  491520, 32768 },
+    {  524288, 32768 },
+    {  688128, 32768 },
+    {  720896, 32768 },
+    {  753664, 32768 },
+    {  786432, 32768 },
+    {  950272, 32768 },
+    {  983040, 32768 },
+    { 1015808, 32768 },
+    { 1048576, 32768 },
+    { 1212416, 32768 },
+    { 1245184, 32768 },
+    { 1310720, 32768 },
+    { 1474560, 32768 },
+    { 1507328, 32768 },
+    { 1540096, 32768 },
 };
-extern const u32 data_021512dc[] = {
-    0x000003e8, 0x13882328, 0x000003e8, 0x0bb81770, 0x000003e8, 0x0bb81770, 0x000003e8, 0x0fa02af8,
-    0x000003e8, 0x0fa02ee0, 0x000003e8, 0x119436b0, 0x000003e8, 0x13883a98, 0x000003e8, 0x0fa02af8,
-    0x000003e8, 0x0fa02ee0, 0x000003e8, 0x119436b0, 0x000003e8, 0x13883a98, 0x000003e8, 0x0fa02af8,
-    0x000003e8, 0x0fa02ee0, 0x000003e8, 0x119436b0, 0x000003e8, 0x13883a98, 0x000003e8, 0x13882710,
-    0x000003e8, 0x138836b0, 0x000003e8, 0x13883c8c, 0x000003e8, 0x0fa01f40, 0x000003e8, 0x0fa01f40,
-    0x000003e8, 0x0fa02904, 0x000003e8,
+/* Per game kind: the sprites of the result screen; rows 0..3 and 4..7 are the sets for the thresholds. */
+extern const ConsoleSpriteDef s_ConsoleResultSprites[][8] = {
+    { { 2, 109, 91 },  { 2, 149, 86 },  { 2, 122, 105 }, { 2, 153, 103 }, { 3, 125, 94 },  { 3, 120, 100 }, { 3, 147, 87 },  { 3, 120, 80 } },
+    { { 2, 113, 86 },  { 2, 116, 115 }, { 2, 140, 93 },  { 2, 140, 123 }, { 3, 124, 100 }, { 3, 136, 104 }, { 3, 96, 46 },   { 3, 176, 104 } },
+    { { 2, 107, 87 },  { 2, 134, 89 },  { 2, 123, 115 }, { 2, 152, 109 }, { 3, 119, 99 },  { 3, 151, 105 }, { 3, 118, 81 },  { 3, 105, 55 } },
+    { { 2, 138, 100 }, { 2, 144, 127 }, { 2, 113, 116 }, { 2, 117, 73 },  { 3, 125, 154 }, { 3, 161, 112 }, { 3, 122, 108 }, { 3, 113, 59 } },
+    { { 2, 108, 81 },  { 2, 169, 78 },  { 2, 153, 118 }, { 2, 197, 102 }, { 3, 113, 53 },  { 3, 150, 82 },  { 3, 191, 62 },  { 3, 116, 114 } },
+    { { 2, 152, 58 },  { 2, 92, 100 },  { 2, 140, 122 }, { 2, 206, 65 },  { 3, 126, 78 },  { 3, 157, 46 },  { 3, 153, 88 },  { 3, 191, 104 } },
+    { { 2, 1401, 60 }, { 2, 114, 109 }, { 2, 207, 57 },  { 2, 210, 99 },  { 3, 110, 72 },  { 3, 169, 39 },  { 3, 159, 72 },  { 3, 162, 118 } },
+    { { 2, 100, 81 },  { 2, 148, 120 }, { 2, 194, 120 }, { 2, 185, 43 },  { 3, 130, 47 },  { 3, 148, 80 },  { 3, 203, 89 },  { 3, 108, 119 } },
+    { { 2, 108, 81 },  { 2, 169, 78 },  { 2, 153, 118 }, { 2, 197, 102 }, { 3, 113, 53 },  { 3, 150, 82 },  { 3, 191, 62 },  { 3, 116, 114 } },
+    { { 2, 152, 58 },  { 2, 92, 100 },  { 2, 140, 122 }, { 2, 206, 65 },  { 3, 126, 78 },  { 3, 157, 46 },  { 3, 153, 88 },  { 3, 191, 104 } },
+    { { 2, 121, 45 },  { 2, 114, 109 }, { 2, 207, 57 },  { 2, 210, 99 },  { 3, 110, 72 },  { 3, 169, 39 },  { 3, 159, 72 },  { 3, 162, 118 } },
+    { { 2, 100, 81 },  { 2, 148, 120 }, { 2, 194, 120 }, { 2, 185, 43 },  { 3, 130, 47 },  { 3, 148, 80 },  { 3, 203, 89 },  { 3, 108, 119 } },
+    { { 2, 108, 81 },  { 2, 169, 78 },  { 2, 153, 118 }, { 2, 197, 102 }, { 3, 113, 53 },  { 3, 150, 82 },  { 3, 191, 62 },  { 3, 116, 114 } },
+    { { 2, 152, 58 },  { 2, 92, 100 },  { 2, 140, 122 }, { 2, 206, 65 },  { 3, 126, 78 },  { 3, 157, 46 },  { 3, 153, 88 },  { 3, 191, 104 } },
+    { { 2, 121, 45 },  { 2, 114, 109 }, { 2, 207, 57 },  { 2, 210, 99 },  { 3, 110, 72 },  { 3, 169, 39 },  { 3, 159, 72 },  { 3, 162, 118 } },
+    { { 2, 100, 81 },  { 2, 148, 120 }, { 2, 194, 120 }, { 2, 185, 43 },  { 3, 130, 47 },  { 3, 148, 80 },  { 3, 203, 89 },  { 3, 108, 119 } },
+    { { 2, 98, 99 },   { 2, 140, 85 },  { 2, 172, 69 },  { 2, 159, 110 }, { 3, 120, 73 },  { 3, 153, 53 },  { 3, 126, 117 }, { 3, 188, 104 } },
+    { { 2, 122, 54 },  { 2, 196, 102 }, { 2, 121, 129 }, { 2, 205, 65 },  { 3, 105, 96 },  { 3, 189, 140 }, { 3, 169, 56 },  { 3, 160, 85 } },
+    { { 2, 97, 88 },   { 2, 111, 34 },  { 2, 149, 65 },  { 2, 189, 115 }, { 3, 102, 54 },  { 3, 150, 105 }, { 3, 192, 80 },  { 3, 189, 51 } },
+    { { 2, 118, 139 }, { 2, 145, 105 }, { 2, 174, 112 }, { 2, 146, 84 },  { 3, 128, 76 },  { 3, 125, 118 }, { 3, 167, 91 },  { 3, 174, 126 } },
+    { { 2, 109, 91 },  { 2, 127, 87 },  { 2, 106, 120 }, { 2, 163, 106 }, { 3, 129, 102 }, { 3, 162, 82 },  { 3, 102, 78 },  { 3, 184, 101 } },
+    { { 2, 187, 74 },  { 2, 111, 155 }, { 2, 151, 81 },  { 2, 32, 70 },   { 3, 69, 32 },   { 3, 103, 86 },  { 3, 225, 107 }, { 3, 176, 155 } },
 };
-extern const u32 s_ConsoleScreenGameA_Start_0[] = {
-     294912,   32768,  327680,   32768,  360448,   32768,  393216,   32768,  557056,   32768,  589824,
-      32768,  622592,   32768,  655360,   32768,  819200,   32768,  851968,   32768,  884736,   32768,
-     917504,   32768, 1081344,   32768, 1114112,   32768, 1146880,   32768, 1179648,   32768, 1343488,
-      32768, 1376256,   32768, 1441792,   32768, 1474560,   32768, 1507328,   32768, 1572864,   32768,
+/* Per game kind: the 16 touch targets (state 0 bonus, 1 penalty, 2 off). */
+extern const CGDTarget s_ConsoleGameD_Targets[][16] = {
+    { { 0, 106, 97 }, { 0, 131, 66 }, { 0, 131, 84 }, { 0, 131, 97 }, { 0, 146, 112 }, { 0, 163, 97 }, { 1, 106, 84 }, { 1, 131, 128 }, { 1, 146, 128 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 87, 105 }, { 0, 118, 37 }, { 0, 118, 66 }, { 0, 118, 105 }, { 0, 133, 66 }, { 0, 131, 92 }, { 0, 154, 92 }, { 0, 154, 105 }, { 0, 175, 92 }, { 1, 87, 92 }, { 1, 118, 150 }, { 1, 133, 150 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 120, 45 }, { 0, 120, 77 }, { 0, 120, 97 }, { 0, 104, 97 }, { 0, 143, 111 }, { 0, 162, 97 }, { 1, 104, 77 }, { 1, 120, 143 }, { 1, 143, 143 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 85, 61 }, { 0, 106, 38 }, { 0, 106, 74 }, { 0, 106, 102 }, { 0, 135, 129 }, { 0, 152, 135 }, { 0, 168, 102 }, { 1, 135, 156 }, { 1, 152, 156 }, { 1, 168, 129 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 40, 70 }, { 0, 40, 90 }, { 0, 86, 42 }, { 0, 86, 70 }, { 0, 111, 70 }, { 0, 111, 90 }, { 0, 111, 123 }, { 0, 151, 70 }, { 0, 151, 90 }, { 0, 200, 123 }, { 1, 111, 152 }, { 1, 151, 123 }, { 1, 200, 70 }, { 1, 200, 152 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 30, 70 }, { 0, 30, 90 }, { 0, 77, 42 }, { 0, 77, 70 }, { 0, 105, 70 }, { 0, 105, 90 }, { 0, 105, 125 }, { 0, 157, 70 }, { 0, 157, 90 }, { 0, 200, 125 }, { 0, 240, 152 }, { 1, 111, 152 }, { 1, 151, 125 }, { 1, 200, 70 }, { 1, 200, 152 }, { 2, 0, 0 } },
+    { { 0, 22, 61 }, { 0, 22, 82 }, { 0, 77, 61 }, { 0, 77, 82 }, { 0, 105, 70 }, { 0, 105, 82 }, { 0, 105, 125 }, { 0, 151, 70 }, { 0, 151, 82 }, { 0, 214, 123 }, { 0, 240, 125 }, { 1, 105, 152 }, { 1, 151, 125 }, { 1, 214, 70 }, { 1, 214, 152 }, { 2, 0, 0 } },
+    { { 0, 22, 61 }, { 0, 22, 82 }, { 0, 77, 61 }, { 0, 77, 82 }, { 0, 105, 70 }, { 0, 105, 82 }, { 0, 105, 160 }, { 0, 151, 70 }, { 0, 151, 82 }, { 0, 214, 160 }, { 0, 240, 134 }, { 1, 105, 174 }, { 1, 151, 160 }, { 1, 214, 70 }, { 1, 214, 174 }, { 2, 0, 0 } },
+    { { 0, 40, 70 }, { 0, 40, 90 }, { 0, 86, 42 }, { 0, 86, 70 }, { 0, 111, 70 }, { 0, 111, 90 }, { 0, 111, 123 }, { 0, 151, 70 }, { 0, 151, 90 }, { 0, 200, 123 }, { 1, 111, 152 }, { 1, 151, 123 }, { 1, 200, 70 }, { 1, 200, 152 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 30, 70 }, { 0, 30, 90 }, { 0, 77, 42 }, { 0, 77, 70 }, { 0, 105, 70 }, { 0, 105, 90 }, { 0, 105, 125 }, { 0, 157, 70 }, { 0, 157, 90 }, { 0, 200, 125 }, { 0, 240, 152 }, { 1, 111, 152 }, { 1, 151, 125 }, { 1, 200, 70 }, { 1, 200, 152 }, { 2, 0, 0 } },
+    { { 0, 22, 61 }, { 0, 22, 82 }, { 0, 77, 61 }, { 0, 77, 82 }, { 0, 105, 70 }, { 0, 105, 82 }, { 0, 105, 125 }, { 0, 151, 70 }, { 0, 151, 82 }, { 0, 214, 123 }, { 0, 240, 125 }, { 1, 105, 152 }, { 1, 151, 125 }, { 1, 214, 70 }, { 1, 214, 152 }, { 2, 0, 0 } },
+    { { 0, 22, 61 }, { 0, 22, 82 }, { 0, 77, 61 }, { 0, 77, 82 }, { 0, 105, 70 }, { 0, 105, 82 }, { 0, 105, 160 }, { 0, 151, 70 }, { 0, 151, 82 }, { 0, 214, 160 }, { 0, 240, 134 }, { 1, 105, 174 }, { 1, 151, 160 }, { 1, 214, 70 }, { 1, 214, 174 }, { 2, 0, 0 } },
+    { { 0, 40, 70 }, { 0, 40, 90 }, { 0, 86, 42 }, { 0, 86, 70 }, { 0, 111, 70 }, { 0, 111, 90 }, { 0, 111, 123 }, { 0, 151, 70 }, { 0, 151, 90 }, { 0, 200, 123 }, { 1, 111, 152 }, { 1, 151, 123 }, { 1, 200, 70 }, { 1, 200, 152 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 30, 70 }, { 0, 30, 90 }, { 0, 77, 42 }, { 0, 77, 70 }, { 0, 105, 70 }, { 0, 105, 90 }, { 0, 105, 125 }, { 0, 157, 70 }, { 0, 157, 90 }, { 0, 200, 125 }, { 0, 240, 152 }, { 1, 111, 152 }, { 1, 151, 125 }, { 1, 200, 70 }, { 1, 200, 152 }, { 2, 0, 0 } },
+    { { 0, 22, 61 }, { 0, 22, 82 }, { 0, 77, 61 }, { 0, 77, 82 }, { 0, 105, 70 }, { 0, 105, 82 }, { 0, 105, 125 }, { 0, 151, 70 }, { 0, 151, 82 }, { 0, 214, 123 }, { 0, 240, 125 }, { 1, 105, 152 }, { 1, 151, 125 }, { 1, 214, 70 }, { 1, 214, 152 }, { 2, 0, 0 } },
+    { { 0, 22, 61 }, { 0, 22, 82 }, { 0, 77, 61 }, { 0, 77, 82 }, { 0, 105, 70 }, { 0, 105, 82 }, { 0, 105, 160 }, { 0, 151, 70 }, { 0, 151, 82 }, { 0, 214, 160 }, { 0, 240, 134 }, { 1, 105, 174 }, { 1, 151, 160 }, { 1, 214, 70 }, { 1, 214, 174 }, { 2, 0, 0 } },
+    { { 0, 64, 40 }, { 0, 64, 63 }, { 0, 82, 71 }, { 0, 82, 85 }, { 0, 82, 128 }, { 0, 114, 71 }, { 0, 114, 128 }, { 0, 165, 71 }, { 0, 165, 85 }, { 0, 165, 111 }, { 0, 120, 85 }, { 1, 114, 85 }, { 1, 114, 149 }, { 1, 165, 128 }, { 1, 184, 85 }, { 2, 0, 0 } },
+    { { 0, 52, 40 }, { 0, 52, 63 }, { 0, 75, 67 }, { 0, 75, 75 }, { 0, 75, 121 }, { 0, 117, 67 }, { 0, 117, 121 }, { 0, 156, 67 }, { 0, 156, 75 }, { 0, 191, 67 }, { 0, 191, 87 }, { 1, 117, 163 }, { 1, 156, 121 }, { 1, 189, 114 }, { 1, 206, 67 }, { 2, 0, 0 } },
+    { { 0, 50, 52 }, { 0, 50, 102 }, { 0, 63, 52 }, { 0, 63, 75 }, { 0, 63, 102 }, { 0, 63, 120 }, { 0, 115, 75 }, { 0, 115, 102 }, { 0, 115, 120 }, { 0, 177, 52 }, { 0, 177, 102 }, { 1, 115, 52 }, { 1, 115, 158 }, { 1, 177, 158 }, { 1, 216, 75 }, { 2, 0, 0 } },
+    { { 0, 70, 67 }, { 0, 70, 88 }, { 0, 110, 51 }, { 0, 110, 67 }, { 0, 110, 88 }, { 0, 110, 137 }, { 0, 137, 88 }, { 0, 137, 110 }, { 1, 155, 110 }, { 1, 155, 137 }, { 1, 178, 88 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 94, 45 }, { 0, 94, 67 }, { 0, 111, 95 }, { 0, 111, 105 }, { 0, 148, 95 }, { 0, 123, 105 }, { 1, 111, 143 }, { 1, 130, 105 }, { 1, 148, 143 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } },
+    { { 0, 21, 76 }, { 0, 35, 23 }, { 0, 35, 59 }, { 0, 86, 59 }, { 0, 86, 76 }, { 0, 111, 111 }, { 0, 111, 105 }, { 0, 154, 59 }, { 0, 154, 76 }, { 1, 154, 105 }, { 1, 185, 59 }, { 1, 185, 105 }, { 1, 185, 168 }, { 2, 0, 0 }, { 2, 0, 0 }, { 2, 0, 0 } },
 };
-extern const u32 s_BackgroundState_Construct_0[] = {
-    1613824,     512, 1614336,     512, 1614848,     512, 1615360,     512, 1615872,     512, 1615872,
-        512, 1615872,     512, 1615872,     512, 1616384,     512, 1616384,     512, 1616384,     512,
-    1616384,     512, 1616896,     512, 1616896,     512, 1616896,     512, 1616896,     512, 1617408,
-        512, 1617408,     512, 1617408,     512, 1617920,     512, 1618432,     512, 1618944,     512,
+/* Per game kind: four start positions; one of the first three is picked at random. */
+extern const ConsolePoint s_ConsoleGameA_StartPositions[][4] = {
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
+    { { 69, 43 }, { 43, 85 },  { 112, 103 }, { 184, 57 } },
+    { { 51, 39 }, { 25, 66 },  { 182, 49 },  { 101, 102 } },
+    { { 70, 22 }, { 19, 64 },  { 97, 96 },   { 183, 48 } },
+    { { 70, 22 }, { 19, 64 },  { 97, 96 },   { 183, 48 } },
+    { { 69, 43 }, { 43, 85 },  { 112, 103 }, { 184, 57 } },
+    { { 51, 39 }, { 25, 66 },  { 182, 49 },  { 101, 102 } },
+    { { 70, 22 }, { 19, 64 },  { 97, 96 },   { 183, 48 } },
+    { { 70, 22 }, { 19, 64 },  { 97, 96 },   { 183, 48 } },
+    { { 69, 43 }, { 43, 85 },  { 112, 103 }, { 184, 57 } },
+    { { 51, 39 }, { 25, 66 },  { 182, 49 },  { 101, 102 } },
+    { { 70, 22 }, { 19, 64 },  { 97, 96 },   { 183, 48 } },
+    { { 70, 22 }, { 19, 64 },  { 97, 96 },   { 183, 48 } },
+    { { 64, 71 }, { 82, 128 }, { 114, 128 }, { 165, 71 } },
+    { { 75, 67 }, { 75, 121 }, { 117, 121 }, { 191, 67 } },
+    { { 63, 52 }, { 63, 75 },  { 63, 102 },  { 115, 120 } },
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
+    { { 36, 64 }, { 118, 58 }, { 114, 170 }, { 169, 161 } },
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
+    { { 0, 0 },   { 0, 0 },    { 0, 0 },     { 0, 0 } },
 };
-extern const u32 s_BackgroundState_Construct_1[] = {
-     294912,   32768,  327680,   32768,  360448,   32768,  393216,   32768,  425984,   32768,  458752,
-      32768,  491520,   32768,  524288,   32768,  688128,   32768,  720896,   32768,  753664,   32768,
-     786432,   32768,  950272,   32768,  983040,   32768, 1015808,   32768, 1048576,   32768, 1212416,
-      32768, 1245184,   32768, 1310720,   32768, 1474560,   32768, 1507328,   32768, 1540096,   32768,
-};
-extern const u32 s_ConsoleGameA_UpdateResult_3[][2] = {
-    { 0x000002, 0x5B006D },
-    { 0x000002, 0x560095 },
-    { 0x000002, 0x69007A },
-    { 0x000002, 0x670099 },
-    { 0x000003, 0x5E007D },
-    { 0x000003, 0x640078 },
-    { 0x000003, 0x570093 },
-    { 0x000003, 0x500078 },
-    { 0x000002, 0x560071 },
-    { 0x000002, 0x730074 },
-    { 0x000002, 0x5D008C },
-    { 0x000002, 0x7B008C },
-    { 0x000003, 0x64007C },
-    { 0x000003, 0x680088 },
-    { 0x000003, 0x2E0060 },
-    { 0x000003, 0x6800B0 },
-    { 0x000002, 0x57006B },
-    { 0x000002, 0x590086 },
-    { 0x000002, 0x73007B },
-    { 0x000002, 0x6D0098 },
-    { 0x000003, 0x630077 },
-    { 0x000003, 0x690097 },
-    { 0x000003, 0x510076 },
-    { 0x000003, 0x370069 },
-    { 0x000002, 0x64008A },
-    { 0x000002, 0x7F0090 },
-    { 0x000002, 0x740071 },
-    { 0x000002, 0x490075 },
-    { 0x000003, 0x9A007D },
-    { 0x000003, 0x7000A1 },
-    { 0x000003, 0x6C007A },
-    { 0x000003, 0x3B0071 },
-    { 0x000002, 0x51006C },
-    { 0x000002, 0x4E00A9 },
-    { 0x000002, 0x760099 },
-    { 0x000002, 0x6600C5 },
-    { 0x000003, 0x350071 },
-    { 0x000003, 0x520096 },
-    { 0x000003, 0x3E00BF },
-    { 0x000003, 0x720074 },
-    { 0x000002, 0x3A0098 },
-    { 0x000002, 0x64005C },
-    { 0x000002, 0x7A008C },
-    { 0x000002, 0x4100CE },
-    { 0x000003, 0x4E007E },
-    { 0x000003, 0x2E009D },
-    { 0x000003, 0x580099 },
-    { 0x000003, 0x6800BF },
-    { 0x000002, 0x3C0579 },
-    { 0x000002, 0x6D0072 },
-    { 0x000002, 0x3900CF },
-    { 0x000002, 0x6300D2 },
-    { 0x000003, 0x48006E },
-    { 0x000003, 0x2700A9 },
-    { 0x000003, 0x48009F },
-    { 0x000003, 0x7600A2 },
-    { 0x000002, 0x510064 },
-    { 0x000002, 0x780094 },
-    { 0x000002, 0x7800C2 },
-    { 0x000002, 0x2B00B9 },
-    { 0x000003, 0x2F0082 },
-    { 0x000003, 0x500094 },
-    { 0x000003, 0x5900CB },
-    { 0x000003, 0x77006C },
-    { 0x000002, 0x51006C },
-    { 0x000002, 0x4E00A9 },
-    { 0x000002, 0x760099 },
-    { 0x000002, 0x6600C5 },
-    { 0x000003, 0x350071 },
-    { 0x000003, 0x520096 },
-    { 0x000003, 0x3E00BF },
-    { 0x000003, 0x720074 },
-    { 0x000002, 0x3A0098 },
-    { 0x000002, 0x64005C },
-    { 0x000002, 0x7A008C },
-    { 0x000002, 0x4100CE },
-    { 0x000003, 0x4E007E },
-    { 0x000003, 0x2E009D },
-    { 0x000003, 0x580099 },
-    { 0x000003, 0x6800BF },
-    { 0x000002, 0x2D0079 },
-    { 0x000002, 0x6D0072 },
-    { 0x000002, 0x3900CF },
-    { 0x000002, 0x6300D2 },
-    { 0x000003, 0x48006E },
-    { 0x000003, 0x2700A9 },
-    { 0x000003, 0x48009F },
-    { 0x000003, 0x7600A2 },
-    { 0x000002, 0x510064 },
-    { 0x000002, 0x780094 },
-    { 0x000002, 0x7800C2 },
-    { 0x000002, 0x2B00B9 },
-    { 0x000003, 0x2F0082 },
-    { 0x000003, 0x500094 },
-    { 0x000003, 0x5900CB },
-    { 0x000003, 0x77006C },
-    { 0x000002, 0x51006C },
-    { 0x000002, 0x4E00A9 },
-    { 0x000002, 0x760099 },
-    { 0x000002, 0x6600C5 },
-    { 0x000003, 0x350071 },
-    { 0x000003, 0x520096 },
-    { 0x000003, 0x3E00BF },
-    { 0x000003, 0x720074 },
-    { 0x000002, 0x3A0098 },
-    { 0x000002, 0x64005C },
-    { 0x000002, 0x7A008C },
-    { 0x000002, 0x4100CE },
-    { 0x000003, 0x4E007E },
-    { 0x000003, 0x2E009D },
-    { 0x000003, 0x580099 },
-    { 0x000003, 0x6800BF },
-    { 0x000002, 0x2D0079 },
-    { 0x000002, 0x6D0072 },
-    { 0x000002, 0x3900CF },
-    { 0x000002, 0x6300D2 },
-    { 0x000003, 0x48006E },
-    { 0x000003, 0x2700A9 },
-    { 0x000003, 0x48009F },
-    { 0x000003, 0x7600A2 },
-    { 0x000002, 0x510064 },
-    { 0x000002, 0x780094 },
-    { 0x000002, 0x7800C2 },
-    { 0x000002, 0x2B00B9 },
-    { 0x000003, 0x2F0082 },
-    { 0x000003, 0x500094 },
-    { 0x000003, 0x5900CB },
-    { 0x000003, 0x77006C },
-    { 0x000002, 0x630062 },
-    { 0x000002, 0x55008C },
-    { 0x000002, 0x4500AC },
-    { 0x000002, 0x6E009F },
-    { 0x000003, 0x490078 },
-    { 0x000003, 0x350099 },
-    { 0x000003, 0x75007E },
-    { 0x000003, 0x6800BC },
-    { 0x000002, 0x36007A },
-    { 0x000002, 0x6600C4 },
-    { 0x000002, 0x810079 },
-    { 0x000002, 0x4100CD },
-    { 0x000003, 0x600069 },
-    { 0x000003, 0x8C00BD },
-    { 0x000003, 0x3800A9 },
-    { 0x000003, 0x5500A0 },
-    { 0x000002, 0x580061 },
-    { 0x000002, 0x22006F },
-    { 0x000002, 0x410095 },
-    { 0x000002, 0x7300BD },
-    { 0x000003, 0x360066 },
-    { 0x000003, 0x690096 },
-    { 0x000003, 0x5000C0 },
-    { 0x000003, 0x3300BD },
-    { 0x000002, 0x8B0076 },
-    { 0x000002, 0x690091 },
-    { 0x000002, 0x7000AE },
-    { 0x000002, 0x540092 },
-    { 0x000003, 0x4C0080 },
-    { 0x000003, 0x76007D },
-    { 0x000003, 0x5B00A7 },
-    { 0x000003, 0x7E00AE },
-    { 0x000002, 0x5B006D },
-    { 0x000002, 0x57007F },
-    { 0x000002, 0x78006A },
-    { 0x000002, 0x6A00A3 },
-    { 0x000003, 0x660081 },
-    { 0x000003, 0x5200A2 },
-    { 0x000003, 0x4E0066 },
-    { 0x000003, 0x6500B8 },
-    { 0x000002, 0x4A00BB },
-    { 0x000002, 0x9B006F },
-    { 0x000002, 0x510097 },
-    { 0x000002, 0x460020 },
-    { 0x000003, 0x200045 },
-    { 0x000003, 0x560067 },
-    { 0x000003, 0x6B00E1 },
-    { 0x000003, 0x9B00B0 },
-};
-extern const U8Table<2816> s_ConsoleGameD_Init_1 = { {
-      0,   0,   0,   0, 106,   0,  97,   0,   0,   0,   0,   0, 131,   0,  66,   0,
-      0,   0,   0,   0, 131,   0,  84,   0,   0,   0,   0,   0, 131,   0,  97,   0,
-      0,   0,   0,   0, 146,   0, 112,   0,   0,   0,   0,   0, 163,   0,  97,   0,
-      1,   0,   0,   0, 106,   0,  84,   0,   1,   0,   0,   0, 131,   0, 128,   0,
-      1,   0,   0,   0, 146,   0, 128,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  87,   0, 105,   0,   0,   0,   0,   0, 118,   0,  37,   0,
-      0,   0,   0,   0, 118,   0,  66,   0,   0,   0,   0,   0, 118,   0, 105,   0,
-      0,   0,   0,   0, 133,   0,  66,   0,   0,   0,   0,   0, 131,   0,  92,   0,
-      0,   0,   0,   0, 154,   0,  92,   0,   0,   0,   0,   0, 154,   0, 105,   0,
-      0,   0,   0,   0, 175,   0,  92,   0,   1,   0,   0,   0,  87,   0,  92,   0,
-      1,   0,   0,   0, 118,   0, 150,   0,   1,   0,   0,   0, 133,   0, 150,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0, 120,   0,  45,   0,   0,   0,   0,   0, 120,   0,  77,   0,
-      0,   0,   0,   0, 120,   0,  97,   0,   0,   0,   0,   0, 104,   0,  97,   0,
-      0,   0,   0,   0, 143,   0, 111,   0,   0,   0,   0,   0, 162,   0,  97,   0,
-      1,   0,   0,   0, 104,   0,  77,   0,   1,   0,   0,   0, 120,   0, 143,   0,
-      1,   0,   0,   0, 143,   0, 143,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  85,   0,  61,   0,   0,   0,   0,   0, 106,   0,  38,   0,
-      0,   0,   0,   0, 106,   0,  74,   0,   0,   0,   0,   0, 106,   0, 102,   0,
-      0,   0,   0,   0, 135,   0, 129,   0,   0,   0,   0,   0, 152,   0, 135,   0,
-      0,   0,   0,   0, 168,   0, 102,   0,   1,   0,   0,   0, 135,   0, 156,   0,
-      1,   0,   0,   0, 152,   0, 156,   0,   1,   0,   0,   0, 168,   0, 129,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  40,   0,  70,   0,   0,   0,   0,   0,  40,   0,  90,   0,
-      0,   0,   0,   0,  86,   0,  42,   0,   0,   0,   0,   0,  86,   0,  70,   0,
-      0,   0,   0,   0, 111,   0,  70,   0,   0,   0,   0,   0, 111,   0,  90,   0,
-      0,   0,   0,   0, 111,   0, 123,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  90,   0,   0,   0,   0,   0, 200,   0, 123,   0,
-      1,   0,   0,   0, 111,   0, 152,   0,   1,   0,   0,   0, 151,   0, 123,   0,
-      1,   0,   0,   0, 200,   0,  70,   0,   1,   0,   0,   0, 200,   0, 152,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  30,   0,  70,   0,   0,   0,   0,   0,  30,   0,  90,   0,
-      0,   0,   0,   0,  77,   0,  42,   0,   0,   0,   0,   0,  77,   0,  70,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  90,   0,
-      0,   0,   0,   0, 105,   0, 125,   0,   0,   0,   0,   0, 157,   0,  70,   0,
-      0,   0,   0,   0, 157,   0,  90,   0,   0,   0,   0,   0, 200,   0, 125,   0,
-      0,   0,   0,   0, 240,   0, 152,   0,   1,   0,   0,   0, 111,   0, 152,   0,
-      1,   0,   0,   0, 151,   0, 125,   0,   1,   0,   0,   0, 200,   0,  70,   0,
-      1,   0,   0,   0, 200,   0, 152,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  22,   0,  61,   0,   0,   0,   0,   0,  22,   0,  82,   0,
-      0,   0,   0,   0,  77,   0,  61,   0,   0,   0,   0,   0,  77,   0,  82,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  82,   0,
-      0,   0,   0,   0, 105,   0, 125,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  82,   0,   0,   0,   0,   0, 214,   0, 123,   0,
-      0,   0,   0,   0, 240,   0, 125,   0,   1,   0,   0,   0, 105,   0, 152,   0,
-      1,   0,   0,   0, 151,   0, 125,   0,   1,   0,   0,   0, 214,   0,  70,   0,
-      1,   0,   0,   0, 214,   0, 152,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  22,   0,  61,   0,   0,   0,   0,   0,  22,   0,  82,   0,
-      0,   0,   0,   0,  77,   0,  61,   0,   0,   0,   0,   0,  77,   0,  82,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  82,   0,
-      0,   0,   0,   0, 105,   0, 160,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  82,   0,   0,   0,   0,   0, 214,   0, 160,   0,
-      0,   0,   0,   0, 240,   0, 134,   0,   1,   0,   0,   0, 105,   0, 174,   0,
-      1,   0,   0,   0, 151,   0, 160,   0,   1,   0,   0,   0, 214,   0,  70,   0,
-      1,   0,   0,   0, 214,   0, 174,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  40,   0,  70,   0,   0,   0,   0,   0,  40,   0,  90,   0,
-      0,   0,   0,   0,  86,   0,  42,   0,   0,   0,   0,   0,  86,   0,  70,   0,
-      0,   0,   0,   0, 111,   0,  70,   0,   0,   0,   0,   0, 111,   0,  90,   0,
-      0,   0,   0,   0, 111,   0, 123,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  90,   0,   0,   0,   0,   0, 200,   0, 123,   0,
-      1,   0,   0,   0, 111,   0, 152,   0,   1,   0,   0,   0, 151,   0, 123,   0,
-      1,   0,   0,   0, 200,   0,  70,   0,   1,   0,   0,   0, 200,   0, 152,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  30,   0,  70,   0,   0,   0,   0,   0,  30,   0,  90,   0,
-      0,   0,   0,   0,  77,   0,  42,   0,   0,   0,   0,   0,  77,   0,  70,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  90,   0,
-      0,   0,   0,   0, 105,   0, 125,   0,   0,   0,   0,   0, 157,   0,  70,   0,
-      0,   0,   0,   0, 157,   0,  90,   0,   0,   0,   0,   0, 200,   0, 125,   0,
-      0,   0,   0,   0, 240,   0, 152,   0,   1,   0,   0,   0, 111,   0, 152,   0,
-      1,   0,   0,   0, 151,   0, 125,   0,   1,   0,   0,   0, 200,   0,  70,   0,
-      1,   0,   0,   0, 200,   0, 152,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  22,   0,  61,   0,   0,   0,   0,   0,  22,   0,  82,   0,
-      0,   0,   0,   0,  77,   0,  61,   0,   0,   0,   0,   0,  77,   0,  82,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  82,   0,
-      0,   0,   0,   0, 105,   0, 125,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  82,   0,   0,   0,   0,   0, 214,   0, 123,   0,
-      0,   0,   0,   0, 240,   0, 125,   0,   1,   0,   0,   0, 105,   0, 152,   0,
-      1,   0,   0,   0, 151,   0, 125,   0,   1,   0,   0,   0, 214,   0,  70,   0,
-      1,   0,   0,   0, 214,   0, 152,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  22,   0,  61,   0,   0,   0,   0,   0,  22,   0,  82,   0,
-      0,   0,   0,   0,  77,   0,  61,   0,   0,   0,   0,   0,  77,   0,  82,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  82,   0,
-      0,   0,   0,   0, 105,   0, 160,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  82,   0,   0,   0,   0,   0, 214,   0, 160,   0,
-      0,   0,   0,   0, 240,   0, 134,   0,   1,   0,   0,   0, 105,   0, 174,   0,
-      1,   0,   0,   0, 151,   0, 160,   0,   1,   0,   0,   0, 214,   0,  70,   0,
-      1,   0,   0,   0, 214,   0, 174,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  40,   0,  70,   0,   0,   0,   0,   0,  40,   0,  90,   0,
-      0,   0,   0,   0,  86,   0,  42,   0,   0,   0,   0,   0,  86,   0,  70,   0,
-      0,   0,   0,   0, 111,   0,  70,   0,   0,   0,   0,   0, 111,   0,  90,   0,
-      0,   0,   0,   0, 111,   0, 123,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  90,   0,   0,   0,   0,   0, 200,   0, 123,   0,
-      1,   0,   0,   0, 111,   0, 152,   0,   1,   0,   0,   0, 151,   0, 123,   0,
-      1,   0,   0,   0, 200,   0,  70,   0,   1,   0,   0,   0, 200,   0, 152,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  30,   0,  70,   0,   0,   0,   0,   0,  30,   0,  90,   0,
-      0,   0,   0,   0,  77,   0,  42,   0,   0,   0,   0,   0,  77,   0,  70,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  90,   0,
-      0,   0,   0,   0, 105,   0, 125,   0,   0,   0,   0,   0, 157,   0,  70,   0,
-      0,   0,   0,   0, 157,   0,  90,   0,   0,   0,   0,   0, 200,   0, 125,   0,
-      0,   0,   0,   0, 240,   0, 152,   0,   1,   0,   0,   0, 111,   0, 152,   0,
-      1,   0,   0,   0, 151,   0, 125,   0,   1,   0,   0,   0, 200,   0,  70,   0,
-      1,   0,   0,   0, 200,   0, 152,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  22,   0,  61,   0,   0,   0,   0,   0,  22,   0,  82,   0,
-      0,   0,   0,   0,  77,   0,  61,   0,   0,   0,   0,   0,  77,   0,  82,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  82,   0,
-      0,   0,   0,   0, 105,   0, 125,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  82,   0,   0,   0,   0,   0, 214,   0, 123,   0,
-      0,   0,   0,   0, 240,   0, 125,   0,   1,   0,   0,   0, 105,   0, 152,   0,
-      1,   0,   0,   0, 151,   0, 125,   0,   1,   0,   0,   0, 214,   0,  70,   0,
-      1,   0,   0,   0, 214,   0, 152,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  22,   0,  61,   0,   0,   0,   0,   0,  22,   0,  82,   0,
-      0,   0,   0,   0,  77,   0,  61,   0,   0,   0,   0,   0,  77,   0,  82,   0,
-      0,   0,   0,   0, 105,   0,  70,   0,   0,   0,   0,   0, 105,   0,  82,   0,
-      0,   0,   0,   0, 105,   0, 160,   0,   0,   0,   0,   0, 151,   0,  70,   0,
-      0,   0,   0,   0, 151,   0,  82,   0,   0,   0,   0,   0, 214,   0, 160,   0,
-      0,   0,   0,   0, 240,   0, 134,   0,   1,   0,   0,   0, 105,   0, 174,   0,
-      1,   0,   0,   0, 151,   0, 160,   0,   1,   0,   0,   0, 214,   0,  70,   0,
-      1,   0,   0,   0, 214,   0, 174,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  64,   0,  40,   0,   0,   0,   0,   0,  64,   0,  63,   0,
-      0,   0,   0,   0,  82,   0,  71,   0,   0,   0,   0,   0,  82,   0,  85,   0,
-      0,   0,   0,   0,  82,   0, 128,   0,   0,   0,   0,   0, 114,   0,  71,   0,
-      0,   0,   0,   0, 114,   0, 128,   0,   0,   0,   0,   0, 165,   0,  71,   0,
-      0,   0,   0,   0, 165,   0,  85,   0,   0,   0,   0,   0, 165,   0, 111,   0,
-      0,   0,   0,   0, 120,   0,  85,   0,   1,   0,   0,   0, 114,   0,  85,   0,
-      1,   0,   0,   0, 114,   0, 149,   0,   1,   0,   0,   0, 165,   0, 128,   0,
-      1,   0,   0,   0, 184,   0,  85,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  52,   0,  40,   0,   0,   0,   0,   0,  52,   0,  63,   0,
-      0,   0,   0,   0,  75,   0,  67,   0,   0,   0,   0,   0,  75,   0,  75,   0,
-      0,   0,   0,   0,  75,   0, 121,   0,   0,   0,   0,   0, 117,   0,  67,   0,
-      0,   0,   0,   0, 117,   0, 121,   0,   0,   0,   0,   0, 156,   0,  67,   0,
-      0,   0,   0,   0, 156,   0,  75,   0,   0,   0,   0,   0, 191,   0,  67,   0,
-      0,   0,   0,   0, 191,   0,  87,   0,   1,   0,   0,   0, 117,   0, 163,   0,
-      1,   0,   0,   0, 156,   0, 121,   0,   1,   0,   0,   0, 189,   0, 114,   0,
-      1,   0,   0,   0, 206,   0,  67,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  50,   0,  52,   0,   0,   0,   0,   0,  50,   0, 102,   0,
-      0,   0,   0,   0,  63,   0,  52,   0,   0,   0,   0,   0,  63,   0,  75,   0,
-      0,   0,   0,   0,  63,   0, 102,   0,   0,   0,   0,   0,  63,   0, 120,   0,
-      0,   0,   0,   0, 115,   0,  75,   0,   0,   0,   0,   0, 115,   0, 102,   0,
-      0,   0,   0,   0, 115,   0, 120,   0,   0,   0,   0,   0, 177,   0,  52,   0,
-      0,   0,   0,   0, 177,   0, 102,   0,   1,   0,   0,   0, 115,   0,  52,   0,
-      1,   0,   0,   0, 115,   0, 158,   0,   1,   0,   0,   0, 177,   0, 158,   0,
-      1,   0,   0,   0, 216,   0,  75,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  70,   0,  67,   0,   0,   0,   0,   0,  70,   0,  88,   0,
-      0,   0,   0,   0, 110,   0,  51,   0,   0,   0,   0,   0, 110,   0,  67,   0,
-      0,   0,   0,   0, 110,   0,  88,   0,   0,   0,   0,   0, 110,   0, 137,   0,
-      0,   0,   0,   0, 137,   0,  88,   0,   0,   0,   0,   0, 137,   0, 110,   0,
-      1,   0,   0,   0, 155,   0, 110,   0,   1,   0,   0,   0, 155,   0, 137,   0,
-      1,   0,   0,   0, 178,   0,  88,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  94,   0,  45,   0,   0,   0,   0,   0,  94,   0,  67,   0,
-      0,   0,   0,   0, 111,   0,  95,   0,   0,   0,   0,   0, 111,   0, 105,   0,
-      0,   0,   0,   0, 148,   0,  95,   0,   0,   0,   0,   0, 123,   0, 105,   0,
-      1,   0,   0,   0, 111,   0, 143,   0,   1,   0,   0,   0, 130,   0, 105,   0,
-      1,   0,   0,   0, 148,   0, 143,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,  21,   0,  76,   0,   0,   0,   0,   0,  35,   0,  23,   0,
-      0,   0,   0,   0,  35,   0,  59,   0,   0,   0,   0,   0,  86,   0,  59,   0,
-      0,   0,   0,   0,  86,   0,  76,   0,   0,   0,   0,   0, 111,   0, 111,   0,
-      0,   0,   0,   0, 111,   0, 105,   0,   0,   0,   0,   0, 154,   0,  59,   0,
-      0,   0,   0,   0, 154,   0,  76,   0,   1,   0,   0,   0, 154,   0, 105,   0,
-      1,   0,   0,   0, 185,   0,  59,   0,   1,   0,   0,   0, 185,   0, 105,   0,
-      1,   0,   0,   0, 185,   0, 168,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-      2,   0,   0,   0,   0,   0,   0,   0,   2,   0,   0,   0,   0,   0,   0,   0,
-} };
-extern const U8Table<192> s_ConsoleGameA_Init_0 = { {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-     69,  43,  43,  85, 112, 103, 184,  57,  51,  39,  25,  66, 182,  49, 101, 102,
-     70,  22,  19,  64,  97,  96, 183,  48,  70,  22,  19,  64,  97,  96, 183,  48,
-     69,  43,  43,  85, 112, 103, 184,  57,  51,  39,  25,  66, 182,  49, 101, 102,
-     70,  22,  19,  64,  97,  96, 183,  48,  70,  22,  19,  64,  97,  96, 183,  48,
-     69,  43,  43,  85, 112, 103, 184,  57,  51,  39,  25,  66, 182,  49, 101, 102,
-     70,  22,  19,  64,  97,  96, 183,  48,  70,  22,  19,  64,  97,  96, 183,  48,
-     64,  71,  82, 128, 114, 128, 165,  71,  75,  67,  75, 121, 117, 121, 191,  67,
-     63,  52,  63,  75,  63, 102, 115, 120,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,  36,  64, 118,  58, 114, 170, 169, 161,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-} };
 /* .data after ConsoleGameA_PenAt's static (+0x1C): the {0, 0} header of the D vtable [EX]. */
 static u32 s_vtHeadD[2] = {0, 0};
 void *vtbl_ConsoleGameD[] = {

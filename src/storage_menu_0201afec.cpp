@@ -45,9 +45,9 @@ extern char _ZTV15UiTouchButtonUp[];
 extern char _ZTV17UiTouchButtonDown[];
 extern char _ZTVN2vt9U16Buf768E[];
 extern const Item s_EmptyItem;
-extern const ArgWords s_StoreMenu61_StoreMenu61_0;
-extern const char *const s_StoreMenu61_StoreMenu61_1[];
-extern const char *const s_StoreMenu61_StoreMenu61_2[];
+extern const ArgWords s_StorageEmptyMsgArg;
+extern const char *const s_StorageRucksackLabels[];
+extern const char *const s_StorageEquipLabels[];
 extern const void *const s_WindowFrameTemplates[];
 extern const char s_StoreMenu61_StoreMenu61_3[];
 extern const char s_EmptyString[];
@@ -417,8 +417,8 @@ StoreMenu61::StoreMenu61(StateMachine *owner, int id)
     chr = (u32)(int)chr; /* twice assigned: keeps chr its own node with the const read ([MX]) */
     TextPrinter printer1;
     TextPrinter_Construct(&printer1, &framesFirst, chr, glyphs1.data, g_TextStyle);
-    TextPrinter_Printf(&printer1, 5, 9, s_StoreMenu61_StoreMenu61_2[g_GameData->language - 1]);
-    TextPrinter_Printf(&printer1, 0xc, 9, s_StoreMenu61_StoreMenu61_1[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer1, 5, 9, s_StorageEquipLabels[g_GameData->language - 1]);
+    TextPrinter_Printf(&printer1, 0xc, 9, s_StorageRucksackLabels[g_GameData->language - 1]);
     u32 size = glyphs1.Arr()->Size();
     DC_FlushRange(&glyphs1.Arr()->At(0), size);
     size = glyphs1.Arr()->Size();
@@ -467,7 +467,7 @@ StoreMenu61::StoreMenu61(StateMachine *owner, int id)
         slots[i].redraw = 1;
     }
     StateMachine_Post(ST_SM->owner, 8, (u32)s_EmptyString, 0, 0, 0);
-    ArgWords arg = s_StoreMenu61_StoreMenu61_0;
+    ArgWords arg = s_StorageEmptyMsgArg;
     BottomWindow_ShowText(&msgWindow, &arg);
     ConsObj_Load(&cells436C.obj, 0x13, 1, 1, 0);
     CellSprite_LoadCells((UiDrawable *)&btn426C, &cells436C.obj, 0);
@@ -603,80 +603,86 @@ extern char s_Txt_StoreMenu61_StoreMenu61_1_ES_2[];
 extern char s_Txt_StoreMenu61_StoreMenu61_1_EN_2[];
 extern char s_Txt_StoreMenu61_StoreMenu61_1_FR_2[];
 #pragma explicit_zero_data on
-extern const ArgWords s_StoreMenu61_StoreMenu61_0 = { 0x21781C8, 0 };
-extern const char *const s_StoreMenu61_StoreMenu61_1[] = {
+extern const ArgWords s_StorageEmptyMsgArg = { (u32)s_Txt_StoreMenu61_StoreMenu61_0, 0 };
+/* "Rucksack" and the equipment abbreviation by language (GameData::language - 1). */
+extern const char *const s_StorageRucksackLabels[] = {
     s_Txt_StoreMenu61_StoreMenu61_1_EN_2, s_Txt_StoreMenu61_StoreMenu61_1_FR_2,
     s_Txt_StoreMenu61_StoreMenu61_1_EN_2, s_Txt_StoreMenu61_StoreMenu61_1_IT_2,
     s_Txt_StoreMenu61_StoreMenu61_1_ES_2,
 };
-extern const char *const s_StoreMenu61_StoreMenu61_2[] = {
+extern const char *const s_StorageEquipLabels[] = {
     s_Txt_StoreMenu61_StoreMenu61_2_EN_2, s_Txt_StoreMenu61_StoreMenu61_2_EN_2,
     s_Txt_StoreMenu61_StoreMenu61_2_DE_2, s_Txt_StoreMenu61_StoreMenu61_2_EN_2,
     s_Txt_StoreMenu61_StoreMenu61_2_EN_2,
 };
 extern const MenuTemplates s_MenuTemplates_02149b50 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };
+/* Not referenced by name. */
 u32 data_02177d78[] = {
     0xffff0000, 0x00000002,
 };
-int s_StorageMenu_Update_0 = 23;
-int s_StorageMenu_Update_1 = 41;
-int s_StorageMenu_Update_2[] = {
+/* Bounds (first, last) of the slot and item position ranges tested by the storage menu functions.
+   Item positions: 0..2 equipment, 3..56 rucksack, 57..218 storage. Screen slots: 0..2 equipment,
+   3..23 rucksack page, 24..41 storage page (StorageMenu_PosToSlot). */
+int s_StorageRucksackPageLastSlot = 23;
+int s_StoragePageLastSlot = 41;
+int s_StorageRucksackPageFirstSlot[] = {
     6, 0,
 };
-int s_StorageMenu_Update_3 = 24;
-int s_StIsStoragePos_0 = 57;
-int s_StIsStoragePos_1 = 218;
-int s_StIsRucksackPos_0 = 3;
-int s_StIsRucksackPos_1 = 56;
-int s_StIsEquipPos_0[] = {
+int s_StoragePageFirstSlot = 24;
+int s_StorageFirstStoragePos = 57;
+int s_StorageLastStoragePos = 218;
+int s_StorageFirstRucksackPos = 3;
+int s_StorageLastRucksackPos = 56;
+int s_StorageFirstEquipPos[] = {
     0, 4,
 };
-int s_StIsEquipPos_1 = 2;
-int s_StorageMenu_MoveItem_0 = 6;
-int s_StorageMenu_MoveItem_1 = 23;
-int s_StorageMenu_MoveItem_2 = 6;
-int s_StorageMenu_MoveItem_3 = 23;
-int s_StorageMenu_MoveItem_4 = 24;
-int s_StorageMenu_MoveItem_5 = 41;
-int s_StorageMenu_MoveItem_6 = 24;
-int s_StorageMenu_MoveItem_7 = 41;
-int s_StorageMenu_MoveItem_8 = 3;
-int s_StorageMenu_MoveItem_9 = 41;
-int s_StorageMenu_MoveItem_10 = 3;
-int s_StorageMenu_MoveItem_11 = 41;
-int s_StorageMenu_SwapItems_0 = 6;
-int s_StorageMenu_SwapItems_1 = 0x17;
-int s_StorageMenu_SwapItems_2 = 6;
-int s_StorageMenu_SwapItems_3 = 0x17;
-int s_StorageMenu_SwapItems_4 = 6;
-int s_StorageMenu_SwapItems_5 = 0x17;
-int s_StorageMenu_SwapItems_6 = 6;
-int s_StorageMenu_SwapItems_7 = 0x17;
-int s_StorageMenu_Update_4 = 6;
-int s_StorageMenu_Update_5 = 23;
-int s_StorageMenu_Update_6 = 6;
-int s_StorageMenu_Update_7 = 23;
-int s_StorageMenu_GetItemAt_0 = 3;
-int s_StorageMenu_GetItemAt_1 = 56;
-int s_StorageMenu_GetItemAt_2 = 57;
-int s_StorageMenu_GetItemAt_3 = 218;
-int s_StorageMenu_SetItemAt_0 = 3;
-int s_StorageMenu_SetItemAt_1 = 56;
-int s_StorageMenu_SetItemAt_2 = 57;
-int s_StorageMenu_SetItemAt_3 = 218;
-int s_StorageMenu_PosToSlot_0 = 3;
-int s_StorageMenu_PosToSlot_1 = 56;
-int s_StorageMenu_PosToSlot_2 = 57;
-int s_StorageMenu_PosToSlot_3 = 218;
-int s_StorageMenu_SlotToPos_0 = 6;
-int s_StorageMenu_SlotToPos_1 = 23;
-int s_StorageMenu_SlotToPos_2 = 24;
-int s_StorageMenu_SlotToPos_3 = 41;
-int s_StorageMenu_DrawSlotFrame_0 = 3;
-int s_StorageMenu_DrawSlotFrame_1 = 41;
-int s_StorageMenu_DrawSlotCount_0 = 3;
-int s_StorageMenu_DrawSlotCount_1[] = {
-    0x0000029, 0x0000000, 0x0000000, 0x2005310, 0x2005420, 0x0000000, 0x0000000,
+int s_StorageLastEquipPos = 2;
+int s_StorageMove_ToRucksackFirst = 6;
+int s_StorageMove_ToRucksackLast = 23;
+int s_StorageMove_FromRucksackFirst = 6;
+int s_StorageMove_FromRucksackLast = 23;
+int s_StorageMove_ToStorageFirst = 24;
+int s_StorageMove_ToStorageLast = 41;
+int s_StorageMove_FromStorageFirst = 24;
+int s_StorageMove_FromStorageLast = 41;
+int s_StorageMove_ToItemSlotFirst = 3;
+int s_StorageMove_ToItemSlotLast = 41;
+int s_StorageMove_FromItemSlotFirst = 3;
+int s_StorageMove_FromItemSlotLast = 41;
+int s_StorageSwapStackA_FromFirst = 6;
+int s_StorageSwapStackA_FromLast = 0x17;
+int s_StorageSwapStackA_ToFirst = 6;
+int s_StorageSwapStackA_ToLast = 0x17;
+int s_StorageSwapStackB_FromFirst = 6;
+int s_StorageSwapStackB_FromLast = 0x17;
+int s_StorageSwapStackB_ToFirst = 6;
+int s_StorageSwapStackB_ToLast = 0x17;
+int s_StorageDragOnCellFirst = 6;
+int s_StorageDragOnCellLast = 23;
+int s_StorageDragOffCellFirst = 6;
+int s_StorageDragOffCellLast = 23;
+int s_StorageGetItemAt_RucksackFirst = 3;
+int s_StorageGetItemAt_RucksackLast = 56;
+int s_StorageGetItemAt_StorageFirst = 57;
+int s_StorageGetItemAt_StorageLast = 218;
+int s_StorageSetItemAt_RucksackFirst = 3;
+int s_StorageSetItemAt_RucksackLast = 56;
+int s_StorageSetItemAt_StorageFirst = 57;
+int s_StorageSetItemAt_StorageLast = 218;
+int s_StoragePosToSlot_RucksackFirst = 3;
+int s_StoragePosToSlot_RucksackLast = 56;
+int s_StoragePosToSlot_StorageFirst = 57;
+int s_StoragePosToSlot_StorageLast = 218;
+int s_StorageSlotToPos_RucksackFirst = 6;
+int s_StorageSlotToPos_RucksackLast = 23;
+int s_StorageSlotToPos_StorageFirst = 24;
+int s_StorageSlotToPos_StorageLast = 41;
+int s_StorageFrameFirstSlot = 3;
+int s_StorageFrameLastSlot = 41;
+int s_StorageCountFirstSlot = 3;
+/* The words after the bound are the vtable of TouchRect. */
+int s_StorageCountLastSlot[] = {
+    41, 0, 0, (int)TouchRect_Dtor, (int)TouchRect_DeletingDtor, 0, 0,
 };
 void *vtbl_ArrU16Buf4[] = {
     (void *)_ZN2vt7U16Buf4D1Ev, (void *)_ZN2vt7U16Buf4D0Ev, (void *)_ZN2vt7U16Buf43PtrEi,

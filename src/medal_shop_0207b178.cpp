@@ -62,7 +62,7 @@ u32 AddMedals(int amount);
 
 extern "C" {
 
-extern const int s_MedalShop_Construct_0[];          /* x of the third label per language */
+extern const int s_MedalShopLabelX[];          /* x of the third label per language */
 extern WindowMode4Data s_MedalShop_Update_FR;
 extern char vtbl_StateMsg[];
 extern u32 g_VramFreeOffset;  /* first free BG character * 32 (TextRenderer) */
@@ -175,7 +175,7 @@ State4C *MedalShop_Construct(State4C *self, StateMachine *owner) {
     TextRenderer_Print(&self->text, &self->screen, 1, 3, s_MedalShop_Construct_1[(1 - g_GameData->language) * -3]);
     TextRenderer_Print(&self->text, &self->screen, 0x12, 3, s_Txt_MedalShop_Construct_0, g_GameData->money);
     TextRenderer_Print(&self->text, &self->screen, 1, 5, s_MedalShop_Construct_1[g_GameData->language * 3 - 2]);
-    TextRenderer_Print(&self->text, &self->screen, s_MedalShop_Construct_0[g_GameData->language - 1], 5,
+    TextRenderer_Print(&self->text, &self->screen, s_MedalShopLabelX[g_GameData->language - 1], 5,
                   s_MedalShop_Construct_1[g_GameData->language * 3 - 1]);
     REG_DB_BG1CNT = (REG_DB_BG1CNT & ~3) | 2;
     ConsBg_Load(0xc, G2S_GetBG1CharPtr(), 0, 4, 0);
@@ -652,7 +652,8 @@ extern char s_Txt_ArrayU16x1536_DeletingDtor_12[];
 extern char s_Txt_ArrayU16x1536_DeletingDtor_13[];
 extern char s_Txt_ArrayU16x1536_DeletingDtor_14[];
 #pragma explicit_zero_data on
-extern const int s_MedalShop_Construct_0[] = {
+/* First five words: x of the third label, by language - 1; MenuTemplates follow. */
+extern const int s_MedalShopLabelX[] = {
     22, 21, 17, 22, 18,  0,  4,  0,  0,  0,  0,  0,  0,  3,  0,  0,
      0,  0,  0,
 };

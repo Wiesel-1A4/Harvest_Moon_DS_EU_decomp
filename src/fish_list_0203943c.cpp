@@ -6,7 +6,7 @@
 
 extern "C" {
 
-extern const int s_FishListMenu_BuildLines_0[];   /* icon text id per fish 0x34..0x39 */
+extern const int s_FishListIconIds[];   /* list icon per fish 0x34..0x39 */
 extern const char s_Txt_FishListMenu_DrawTitle_FR[];  /* "Liste de pêche" */
 extern const char s_Txt_FishListMenu_DrawTitle_DE[];  /* "Angelliste" */
 extern const char s_Txt_FishListMenu_DrawTitle_IT[];  /* "Elenco pesca" */
@@ -96,7 +96,7 @@ void FishListMenu_BuildLines(FishListMenu *self) {
             BOOL hasIcon = fish >= 0x34 && fish < 0x3a;
             x = 1;
             if (hasIcon) {
-                TextListMenu_AddListIcon(self, 0x30, y * 8 + 8, s_FishListMenu_BuildLines_0[fish - 0x34], 0, 0, 0);
+                TextListMenu_AddListIcon(self, 0x30, y * 8 + 8, s_FishListIconIds[fish - 0x34], 0, 0, 0);
                 x += 2;
             }
             TextListMenu_AddLine(self, x, y, s_Fmt_FishListMenu_BuildLines_0, FishRecord_GetName(fish));
@@ -199,7 +199,8 @@ FishListMenu *FishListMenu_DeletingDtor(FishListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const int s_FishListMenu_BuildLines_0[] = {
+/* List icon id per fish 0x34..0x39. */
+extern const int s_FishListIconIds[] = {
     325, 322, 327, 326, 323, 324,
 };
 extern const MenuTemplates s_MenuTemplates_0214b3e0 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 6 }, { 5 }, { 4 }, { 3 }, { 2 } } };

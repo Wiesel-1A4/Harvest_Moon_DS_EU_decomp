@@ -109,7 +109,7 @@ struct BirthdayStaticsView19C {
 namespace view19c { extern "C" BirthdayStaticsView19C s_ScreenBuf_CopyFrom_0; }
 
 /* Per-language, per-season value with an 8-byte stride (two interleaved tables, x at
-   s_BirthdayState_Construct_1 and width at s_BirthdayState_HandleTouch_0). */
+   s_BirthdaySeasonX and width at s_BirthdaySeasonW). */
 struct SeasonVal {
     int v;
     int pad;
@@ -129,11 +129,11 @@ struct SizeBaseObj {
 
 extern "C" {
 
-extern char s_BirthdayState_Construct_0[];
+extern char s_BirthdayTitleTexts[];
 extern WindowMode4Data s_BirthdayState_Update_0;
-extern const char *s_BirthdayState_Update_1[];
-extern const SeasonVal s_BirthdayState_Construct_1[][4];
-extern const SeasonVal s_BirthdayState_HandleTouch_0[][4];
+extern const char *s_BirthdayConfirmTexts[];
+extern const SeasonVal s_BirthdaySeasonX[][4];
+extern const SeasonVal s_BirthdaySeasonW[][4];
 extern const SeasonVal s_BirthdayState_HandleTouch_1[][4];
 extern const SeasonVal s_BirthdayState_HandleTouch_2[][4];
 extern const SeasonVal s_BirthdayState_HandleTouch_3[][4];
@@ -146,7 +146,7 @@ extern char _ZTV12UiButtonBase[];
 extern char _ZTV11UiTouchBase[];
 extern char s_ScreenBuf_CopyFrom_0[];
 extern char s_BirthdayState_Construct_2[];
-extern const char *s_BirthdayState_SelectSeason_0[];
+extern const char *s_BirthdaySeasonNames[];
 extern char vtbl_BirthdayState[];
 extern char vtbl_StateMsg[];
 extern char _ZTVN2vt9U16Buf768E[];
@@ -245,8 +245,8 @@ struct U059SeasonXW {
 };
 namespace u059v {
 extern "C" const u32 g_VramFreeOffset;
-extern "C" const U059SeasonXW s_BirthdayState_Construct_1[][4];
-extern "C" const char *const s_BirthdayState_Construct_0[];
+extern "C" const U059SeasonXW s_BirthdaySeasonX[][4];
+extern "C" const char *const s_BirthdayTitleTexts[];
 extern "C" TextStyle g_TextStyle;
 extern "C" TextStyle g_TextStyle2;
 }
@@ -284,25 +284,25 @@ BirthdayState *BirthdayState_Construct(BirthdayState *self, StateMachine *owner)
     TextRenderer_SetArea0Chr(&self->text, chr);
     TextRenderer_SetArea1Chr(&self->text, chr);
     TextRenderer_UseArea0(&self->text);
-    int end = TextRenderer_Print(&self->text, &self->screen, 5, 1, u059v::s_BirthdayState_Construct_0[g_GameData->language - 1]);
+    int end = TextRenderer_Print(&self->text, &self->screen, 5, 1, u059v::s_BirthdayTitleTexts[g_GameData->language - 1]);
     self->chr23C4 = end + 0xe;
     self->chr23C6 = end + 0x1e;
     int base = tile + 8;
     for (int s = 0; s < 4; s++) {
         int lang = g_GameData->language;
         int i;
-        for (i = 0; i < u059v::s_BirthdayState_Construct_1[lang][s].w; i++) {
+        for (i = 0; i < u059v::s_BirthdaySeasonX[lang][s].w; i++) {
             int w2;  /* second width read: its own named local; lang reassigned (registers r8 / r10) */
             int w = self->screen.width;
             int c = base + i;
-            *(u16 *)((u8 *)self->screen.Buf()->Data() + w * 10 + (i + u059v::s_BirthdayState_Construct_1[lang][s].x) * 2) = c + 0x5000;
+            *(u16 *)((u8 *)self->screen.Buf()->Data() + w * 10 + (i + u059v::s_BirthdaySeasonX[lang][s].x) * 2) = c + 0x5000;
             lang = g_GameData->language;
             w2 = self->screen.width;
-            *(u16 *)((u8 *)self->screen.Buf()->Data() + w2 * 12 + (i + u059v::s_BirthdayState_Construct_1[lang][s].x) * 2) =
-                c + u059v::s_BirthdayState_Construct_1[lang][s].w + 0x5000;
+            *(u16 *)((u8 *)self->screen.Buf()->Data() + w2 * 12 + (i + u059v::s_BirthdaySeasonX[lang][s].x) * 2) =
+                c + u059v::s_BirthdaySeasonX[lang][s].w + 0x5000;
             lang = g_GameData->language;
         }
-        base += u059v::s_BirthdayState_Construct_1[lang][s].w * 2;
+        base += u059v::s_BirthdaySeasonX[lang][s].w * 2;
     }
     TextRenderer_UseArea1(&self->text);
     self->text.SetStyle(u059v::g_TextStyle);
@@ -365,7 +365,7 @@ ScreenBuf768View *_ZN2vt9U16Buf768D1Ev(ScreenBuf768View *self) {
         (U059_SCREEN(self)->Data() + (y) * w_)[x] = (chr) + ((pal) << 12);        \
     } while (0)
 /* Touch column tx (tiles) inside the name of season s. */
-/* (dsd split the table per season: x of season s at s_BirthdayState_Construct_1 + 8 * s, width 4 bytes later.) */
+/* (dsd split the table per season: x of season s at s_BirthdaySeasonX + 8 * s, width 4 bytes later.) */
 #define U059_IN_SEASON0(lang, xs, ws, tx) (xs[lang][0].v <= (tx) && (tx) < xs[lang][0].v + ws[lang][0].v)
 #define U059_IN_SEASON(lang, xs, ws, tx) \
     ((tx) >= xs[lang][0].v && (tx) < xs[lang][0].v + *(const int *)((const u8 *)ws + (lang) * 32))
@@ -420,8 +420,8 @@ int BirthdayState_Update(BirthdayStateRaw *self, int arg) {
         case 0: {
             TextSlot_SetDate(0, self->season, self->day);
             int lang = g_GameData->language;
-            StateMachine_PostMenu4(self->owner, s_BirthdayState_Update_0, s_BirthdayState_Update_1[lang * 3],
-                                   s_BirthdayState_Update_1[lang * 3 + 1], s_BirthdayState_Update_1[lang * 3 + 2], 1);
+            StateMachine_PostMenu4(self->owner, s_BirthdayState_Update_0, s_BirthdayConfirmTexts[lang * 3],
+                                   s_BirthdayConfirmTexts[lang * 3 + 1], s_BirthdayConfirmTexts[lang * 3 + 2], 1);
             self->step = 1;
             break;
         }
@@ -488,7 +488,7 @@ BOOL BirthdayState_HandleTouch(BirthdayStateRaw *self) {
             int lang = g_GameData->language;
             int tx = *(u16 *)g_TouchX >> 3;
             u32 season = 4;
-            if (U059_IN_SEASON0(lang, s_BirthdayState_Construct_1, s_BirthdayState_HandleTouch_0, tx)) {
+            if (U059_IN_SEASON0(lang, s_BirthdaySeasonX, s_BirthdaySeasonW, tx)) {
                 season = 0;
             } else if (U059_IN_SEASON(lang, s_BirthdayState_HandleTouch_1, s_BirthdayState_HandleTouch_2, tx)) {
                 season = 1;
@@ -532,14 +532,14 @@ void BirthdayState_SetIconTiles(BirthdayStateRaw *self, int x) {
 void BirthdayState_SelectSeason(BirthdayStateRaw *self, int season) {
     if (self->season != 0xFF) {
         int lang = g_GameData->language;
-        SubBg_FillRect(self, s_BirthdayState_Construct_1[lang][self->season].v, 5, s_BirthdayState_HandleTouch_0[lang][self->season].v, 2, 0);
+        SubBg_FillRect(self, s_BirthdaySeasonX[lang][self->season].v, 5, s_BirthdaySeasonW[lang][self->season].v, 2, 0);
     }
     self->season = season;
     int lang = g_GameData->language;
-    SubBg_FillRect(self, s_BirthdayState_Construct_1[lang][self->season].v, 5, s_BirthdayState_HandleTouch_0[lang][self->season].v, 2,
+    SubBg_FillRect(self, s_BirthdaySeasonX[lang][self->season].v, 5, s_BirthdaySeasonW[lang][self->season].v, 2,
                   (u059c::g_VramFreeOffset >> 5) + 4 + 0x4000);
     TextRenderer_PrintAt(self->text, *(u16 *)self->unk23C4 + 0xC, U059_SCREEN(self), 0x12, 1,
-                  s_BirthdayState_SelectSeason_0[season + (g_GameData->language * 4 - 4)]);
+                  s_BirthdaySeasonNames[season + (g_GameData->language * 4 - 4)]);
 }
 
 // 0x02006808
@@ -1019,7 +1019,9 @@ extern char s_Txt_BufRect_DeletingDtor_37[];
 extern char s_Txt_BufRect_DeletingDtor_38[];
 extern char s_Txt_BufRect_DeletingDtor_39[];
 #pragma explicit_zero_data on
-extern const char *const s_BirthdayState_Construct_0[] = {
+/* "Birthday" for languages 1..5. The words after the five pointers are the screen's MenuTemplates, which
+   continue in s_BirthdayState_Update_0. */
+extern const char *const s_BirthdayTitleTexts[] = {
     s_Txt_BufRect_DeletingDtor_11, s_Txt_BufRect_DeletingDtor_17, s_Txt_BufRect_DeletingDtor_12,
     s_Txt_BufRect_DeletingDtor_13, s_Txt_BufRect_DeletingDtor_14,                          NULL,
                 (const char *)0x4,                          NULL,                          NULL,
@@ -1036,7 +1038,8 @@ extern const u32 s_BirthdayState_Update_0[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern const char *const s_BirthdayState_Update_1[] = {
+/* Per language (GameData::language 0..5, 0 = Japanese): question, yes, no. */
+extern const char *const s_BirthdayConfirmTexts[] = {
     s_Txt_BufRect_DeletingDtor_21,  s_Txt_BufRect_DeletingDtor_8, s_Txt_BufRect_DeletingDtor_10,
     s_Txt_BufRect_DeletingDtor_16,  s_Txt_BufRect_DeletingDtor_7,  s_Txt_BufRect_DeletingDtor_2,
     s_Txt_BufRect_DeletingDtor_19,  s_Txt_BufRect_DeletingDtor_3,  s_Txt_BufRect_DeletingDtor_4,
@@ -1044,28 +1047,16 @@ extern const char *const s_BirthdayState_Update_1[] = {
     s_Txt_BufRect_DeletingDtor_15,  s_Txt_BufRect_DeletingDtor_1,  s_Txt_BufRect_DeletingDtor_2,
     s_Txt_BufRect_DeletingDtor_20,  s_Txt_BufRect_DeletingDtor_5,  s_Txt_BufRect_DeletingDtor_6,
 };
-extern const u32 s_BirthdayState_Construct_1[] = {
-    0x00000008,
-};
-extern const u32 s_BirthdayState_HandleTouch_0[] = {
-    0x00000002,
-};
-extern const u32 s_BirthdayState_HandleTouch_1[] = {
-    0x0000000e,
-};
-extern const u32 s_BirthdayState_HandleTouch_2[] = {
-    0x00000002,
-};
-extern const u32 s_BirthdayState_HandleTouch_3[] = {
-    0x00000014,
-};
-extern const u32 s_BirthdayState_HandleTouch_4[] = {
-    0x00000002,
-};
-extern const u32 s_BirthdayState_HandleTouch_5[] = {
-    0x00000018,
-};
-extern const u32 s_BirthdayState_HandleTouch_6[] = {
+/* One s32 [6 languages][4 seasons] table of {x, width} (tiles) of the season names, cut into several symbols
+   by the way the code addresses it: from here x of season 0, then width of season 0, and so on. */
+extern const s32 s_BirthdaySeasonX = 8;
+extern const s32 s_BirthdaySeasonW = 2;
+extern const s32 s_BirthdayState_HandleTouch_1 = 14;
+extern const s32 s_BirthdayState_HandleTouch_2 = 2;
+extern const s32 s_BirthdayState_HandleTouch_3 = 20;
+extern const s32 s_BirthdayState_HandleTouch_4 = 2;
+extern const s32 s_BirthdayState_HandleTouch_5 = 24;
+extern const s32 s_BirthdayState_HandleTouch_6[] = {
      2,  8,  4, 13,  6, 20,  3, 24,  5,  7,  7, 15,  3, 19,  6, 26,
      4,  5,  6, 12,  6, 19,  5, 25,  5,  5,  7, 13,  5, 19,  6, 26,
      5,  6,  7, 14,  5, 20,  4, 25,  6,
@@ -1077,7 +1068,8 @@ u32 s_ScreenBuf_CopyFrom_0[] = {
 U8Table<16> s_BirthdayState_Construct_2 = { {
     0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
 } };
-const char *s_BirthdayState_SelectSeason_0[] = {
+/* Season names, four per language (season + (language - 1) * 4), then two NULLs. */
+const char *s_BirthdaySeasonNames[] = {
     s_Txt_BufRect_DeletingDtor_22, s_Txt_BufRect_DeletingDtor_23, s_Txt_BufRect_DeletingDtor_24,
     s_Txt_BufRect_DeletingDtor_25, s_Txt_BufRect_DeletingDtor_26, s_Txt_BufRect_DeletingDtor_27,
     s_Txt_BufRect_DeletingDtor_28, s_Txt_BufRect_DeletingDtor_29, s_Txt_BufRect_DeletingDtor_30,
@@ -1139,10 +1131,9 @@ void *vtbl_SizeBase[] = {
 void *vtbl_RectObj[] = {
     (void *)RectObj_Dtor, (void *)RectObj_DeletingDtor,
 };
-U8Table<20> s_BufRect_CopyFrom_0 = { {
-    1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0,
-} };
+s32 s_BufRect_CopyFrom_0[] = {
+    1, 0, 0, 0, 0,
+};
 void *vtbl_BufRect[] = {
     (void *)BufRect_Dtor, (void *)BufRect_DeletingDtor, (void *)BufRect_Index,
 };

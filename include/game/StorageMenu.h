@@ -65,7 +65,7 @@ struct U8Point {
  * stores Rucksack_GetLevel() at +0x414C), vtable vtbl_StorageMenu = {D1 StorageMenu_Dtor, D0
  * StorageMenu_DeletingDtor, ..., draw StorageMenu_DrawSub / StorageMenu_DrawMain, load StorageMenu_LoadVram, update
  * StorageMenu_PostVBlank, ...}; slot positions s_StorageSlotPos ({u8 x, u8 y} per slot), rucksack hit cells
- * s_StorageMenu_RucksackCellAt_0. Item positions (StorageMenu_GetItemAt / StorageMenu_SetItemAt): 0..2 the three equipment slots,
+ * s_StorageRucksackCellPos. Item positions (StorageMenu_GetItemAt / StorageMenu_SetItemAt): 0..2 the three equipment slots,
  * 3..56 the rucksack, 57.. the storage; StorageMenu_PosToSlot / StorageMenu_SlotToPos map positions to the visible
  * slots (3..5 equipment, 6..23 rucksack page, 24..41 storage page, 18 items per page).
  * Only the fields used by the decompiled functions are named.

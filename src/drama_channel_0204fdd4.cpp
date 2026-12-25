@@ -53,7 +53,7 @@ extern "C" {
 extern char vtbl_DramaChannel[];
 void G2x_SetBlendBrightnessExt_(void *reg, int a1, int a2, int a3, int a4, int a5);
 extern GameData *g_GameData;
-extern const char *const s_DramaState_DramaState_1[];  /* const: the text load does not alias the stack-argument store */
+extern const char *const s_DramaTitleTexts[];  /* const: the text load does not alias the stack-argument store */
 void G2x_ChangeBlendBrightness_(u16 *ptr, int brightness);
 extern char s_Txt_DramaChannel_Update_FR[];
 extern char s_Txt_DramaChannel_Update_DE[];
@@ -62,7 +62,7 @@ extern char s_Txt_DramaChannel_Update_ES[];
 extern char s_Txt_DramaChannel_Update_EN[];
 
 extern Global022bcf4c g_SpriteMgr;
-extern const u8 s_DramaState_DramaState_0[];
+extern const u8 s_DramaEpisodeCounts[];
 BOOL _Z12GetEventFlagj(int flag);
 int GameCounter_Get(int id);
 void GameCounter_Set(int id, u8 value);
@@ -121,8 +121,8 @@ DramaState::DramaState(StateMachine *owner) : DcBase(owner) {
     int week = (GameClockObj()->GetTime() / 36000 - 1) / 7;
     self->unk1EC8 = 8;
     self->unk1ECC = week % 23;
-    self->unk1ED0 = s_DramaState_DramaState_0[4];
-    const char *text = s_DramaState_DramaState_1[g_GameData->language - 1];
+    self->unk1ED0 = s_DramaEpisodeCounts[4];
+    const char *text = s_DramaTitleTexts[g_GameData->language - 1];
     dcview::ConsObj_Load(&self->res1E74, 0x26, self->res1E38.tileSlot + self->res1E38.tileBlocks, 6, 0);
     TextSlot_Set(0, text);
     CellSprite_LoadCells(&self->obj1E80, &self->res1E74, 0);
@@ -292,7 +292,7 @@ void DramaChannel_DailyUpdate(void) {
     int weekday = clock->GetTime() / 36000 % 7;
     int index = (weekday + 6) % 7;
     int v = GameCounter_Get(index + 6) + 1;
-    if (v >= s_DramaState_DramaState_0[index]) {
+    if (v >= s_DramaEpisodeCounts[index]) {
         v = 0;
     }
     GameCounter_Set(index + 6, v);
@@ -331,14 +331,15 @@ extern char s_Txt_DramaState_DramaState_1_EN[];
 extern char s_Txt_DramaState_DramaState_1_ES[];
 extern char s_Txt_DramaState_DramaState_1_IT[];
 #pragma explicit_zero_data on
-extern const U8Table<8> s_DramaState_DramaState_0 = { {
+/* Number of episodes of the drama of each weekday; entry 4 is the one this screen shows. */
+extern const U8Table<8> s_DramaEpisodeCounts = { {
     23, 26, 20, 26, 23, 31, 52,  0,
 } };
 extern const MenuTemplates s_MenuTemplates_0214d304 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };
 u32 data_02181b34[] = {
     0xffff0000, 0x00000000, 0x00000002, 0x00000004,
 };
-const char *s_DramaState_DramaState_1[] = {
+const char *s_DramaTitleTexts[] = {
              s_Txt_DramaState_DramaState_1_EN,          s_Txt_DramaState_DramaState_1_FR,
              s_Txt_DramaState_DramaState_1_DE,          s_Txt_DramaState_DramaState_1_IT,
              s_Txt_DramaState_DramaState_1_ES,                                      NULL,

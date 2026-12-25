@@ -9,7 +9,7 @@
 
 extern "C" {
 
-extern const int s_SpouseRecordMenu_DrawRecord_0[];
+extern const int s_SpouseIconIds[];
 extern char s_Fmt_SpouseRecordMenu_DrawTitle_0[];
 extern char s_Txt_SpouseRecordMenu_DrawRecord_EN[];
 extern char s_Txt_SpouseRecordMenu_DrawRecord_FR[];
@@ -88,7 +88,7 @@ void SpouseRecordMenu_DrawRecord(TextListMenu *self) {
     TextListMenu_ClearIcons(self);
     self->lineCount = 0;
     NpcRef ref(Marriage_GetSpouse());
-    TextListMenu_AddListIcon(self, 0x30, 0x10, s_SpouseRecordMenu_DrawRecord_0[Marriage_GetCandidateIndex(Marriage_GetSpouse())], 1, 0, 0);
+    TextListMenu_AddListIcon(self, 0x30, 0x10, s_SpouseIconIds[Marriage_GetCandidateIndex(Marriage_GetSpouse())], 1, 0, 0);
     TextListMenu_AddLine(self, 4, 1, s_Fmt_SpouseRecordMenu_DrawTitle_0, Entity_GetName(Marriage_GetSpouse()));
     ListMenuBase_DrawBar(self, 7, 3, ref.GetAffection(), 0xffff);
     u32 birthday = ref.GetBirthday();
@@ -168,7 +168,8 @@ TextListMenu *SpouseRecordMenu_DeletingDtor(TextListMenu *self) {
 namespace dp_def {
 extern "C" {
 #pragma explicit_zero_data on
-extern const int s_SpouseRecordMenu_DrawRecord_0[] = {
+/* List icon id per marriage candidate (Marriage_GetCandidateIndex). */
+extern const int s_SpouseIconIds[] = {
     56, 54, 55, 53, 49, 50, 52, 51, 57,
 };
 extern const MenuTemplates s_MenuTemplates_0214ca34 = { { { 0, 4 }, { 0, 3 }, { 0, 2 } }, { { 5 }, { 4 }, { 3 }, { 6 }, { 2 } } };

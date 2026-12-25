@@ -312,8 +312,8 @@ void WindowMode2_CloseWhenDone(WindowMode2 *self);
 void WindowMode3_Draw(WindowMode3 *self);
 void WindowMode4_Draw(WindowMode4 *self);
 extern BottomWindowStatics s_WindowMode_DefaultVfunc14_1;
-extern const u16 s_BottomWindow_ClearInner_0[];
-extern const u16 s_WindowMode_DefaultVfunc14_0[];
+extern const u16 s_WindowInnerTile[];
+extern const u16 s_WindowClearTile[];
 extern char vtbl_WindowMode0[];
 extern char vtbl_WindowMode[];
 void BottomWindow_ClearAll(BottomWindow *self);
@@ -558,13 +558,13 @@ void WindowMode_DefaultVfunc14(WindowMode *self) {
 /* Clears the whole window area (s_WindowMode_DefaultVfunc14_1.clearAll). */
 // 0x02022a7c
 void BottomWindow_ClearAll(BottomWindow *self) {
-    ScreenBuf_CopyRectFrom(self->screen, s_WindowMode_DefaultVfunc14_0, WinRect(view10::s_WindowMode_DefaultVfunc14_1.rect));
+    ScreenBuf_CopyRectFrom(self->screen, s_WindowClearTile, WinRect(view10::s_WindowMode_DefaultVfunc14_1.rect));
 }
 
 /* Clears the inside of the window frame (s_WindowMode_DefaultVfunc14_1.clearInner). */
 // 0x02022ad4
 void BottomWindow_ClearInner(BottomWindow *self) {
-    ScreenBuf_CopyRectFrom(self->screen, s_BottomWindow_ClearInner_0, WinRect(view20::s_WindowMode_DefaultVfunc14_1.rect));
+    ScreenBuf_CopyRectFrom(self->screen, s_WindowInnerTile, WinRect(view20::s_WindowMode_DefaultVfunc14_1.rect));
 }
 
 /* TRUE while a text message (mode 2) is shown and not finished. */
@@ -946,7 +946,7 @@ void WindowMode2_Draw(WindowMode2 *self) {
         WinU16Buf120 buf;
         ScreenBuf_BlitClipped((ScreenBuf *)self->owner->screen, (ScreenBuf *)&buf, 1, 3);
         ScreenBuf_Blit(self->owner->screen, &buf, 1, 1);
-        ScreenBuf_CopyRectFrom(self->owner->screen, s_BottomWindow_ClearInner_0, WinRect(view34::s_WindowMode_DefaultVfunc14_1.rect));
+        ScreenBuf_CopyRectFrom(self->owner->screen, s_WindowInnerTile, WinRect(view34::s_WindowMode_DefaultVfunc14_1.rect));
         IArrayU16_DtorBody(buf.arr);
         SizeBase_Dtor(&buf);
         self->state = 0;
@@ -2107,15 +2107,19 @@ extern char s_WindowFrameScreen_6[];
 extern char s_WindowFrameScreen_7[];
 extern char s_WindowFrameScreen_8[];
 #pragma explicit_zero_data on
+/* Screen entry not referenced by name. */
 extern const u16 data_02149e04[] = {
     0x0ff3,
 };
-extern const u16 s_BottomWindow_ClearInner_0[] = {
+/* Screen entry repeated over a window's inner rectangle (ScreenBuf_CopyRectFrom). */
+extern const u16 s_WindowInnerTile[] = {
     1,
 };
-extern const u16 s_WindowMode_DefaultVfunc14_0[] = {
+/* Screen entry 0, repeated to clear a window rectangle. */
+extern const u16 s_WindowClearTile[] = {
     0, 0,
 };
+/* Nine window frame screens; the words after them are MenuTemplates. */
 extern void *const s_WindowFrameTemplates[] = {
     (void *)s_WindowFrameScreen_0, (void *)s_WindowFrameScreen_1, (void *)s_WindowFrameScreen_2,
     (void *)s_WindowFrameScreen_3, (void *)s_WindowFrameScreen_4, (void *)s_WindowFrameScreen_5,

@@ -212,7 +212,7 @@ struct Screen02035fcc : MenuState {
     Item ingredients[8];       /* 0x5C3C */
     int ingredientCount;       /* 0x5C5C */
     int recipe;                /* 0x5C60 */
-    int tool;                  /* 0x5C64: index into s_RecipeScreen_GetSlotItem_0 */
+    int tool;                  /* 0x5C64: index into s_RecipeToolItems */
 };
 
 LM_ASSERT_OFFSET(Screen02035fcc, res53C0, 0x53C0);

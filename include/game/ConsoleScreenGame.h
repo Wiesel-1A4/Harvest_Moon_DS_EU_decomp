@@ -91,7 +91,7 @@ struct ConsoleScreenGameA {
     u8 unk93CC[0x93D8 - 0x93CC];    /* 0x93CC */
     u16 exitStep;                   /* 0x93D8: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0x93DA: returned by Update */
-    s8 waypoint;                    /* 0x93DB: index into s_ConsoleScreenGameA_Draw_0 (x, y pairs) */
+    s8 waypoint;                    /* 0x93DB: index into s_ConsoleScreenGameA_Waypoints (x, y pairs) */
     u8 unk93DC[0x93E0 - 0x93DC];    /* 0x93DC */
 };
 
@@ -158,7 +158,7 @@ struct ConsoleScreenGameB {
     u8 unkD598[0xD5A4 - 0xD598];    /* 0xD598 */
     u16 exitStep;                   /* 0xD5A4: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0xD5A6: returned by Update */
-    s8 waypoint;                    /* 0xD5A7: index into s_ConsoleScreenGameB_Draw_0 (x, y pairs) */
+    s8 waypoint;                    /* 0xD5A7: index into s_ConsoleScreenGameB_Waypoints (x, y pairs) */
     u8 unkD5A8;                     /* 0xD5A8 */
     u8 unkD5A9[0xD5AC - 0xD5A9];    /* 0xD5A9 */
 };
@@ -206,7 +206,7 @@ struct ConsoleScreenGameC {
     u8 unk9508[0x9514 - 0x9508];    /* 0x9508 */
     u16 exitStep;                   /* 0x9514: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0x9516: returned by Update */
-    s8 waypoint;                    /* 0x9517: index into s_ConsoleScreenGameC_Draw_0 (x, y pairs) */
+    s8 waypoint;                    /* 0x9517: index into s_ConsoleScreenGameC_Waypoints (x, y pairs) */
     u8 unk9518[0x951C - 0x9518];    /* 0x9518 */
 };
 
@@ -254,7 +254,7 @@ struct ConsoleScreenGameD {
     u8 unk7104[0x7110 - 0x7104];    /* 0x7104 */
     u16 exitStep;                   /* 0x7110: ending step, +1 per IsBusy call (Draw acts on 3..6) */
     u8 done;                        /* 0x7112: returned by Update */
-    s8 waypoint;                    /* 0x7113: index into s_ConsoleScreenGameD_Draw_0 (x, y pairs) */
+    s8 waypoint;                    /* 0x7113: index into s_ConsoleScreenGameD_Waypoints (x, y pairs) */
     u16 lifeIcons;                  /* 0x7114: 0..6, icons objs78 (ConsoleScreenGameD_UpdateLifeIcons) */
     s8 obj60HideTimer;                     /* 0x7116: frames until obj60 is hidden */
     u8 pad7117;

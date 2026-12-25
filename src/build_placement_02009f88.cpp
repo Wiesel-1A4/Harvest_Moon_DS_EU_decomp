@@ -4,6 +4,7 @@
 
 #include "game/BuildPlacement.h"
 #include "game/GameData.h"
+#include "game/data_table.h"
 
 /* The first object of the TU's .data (0x02175450), defined before the functions so the shared .data section
    starts with it; BuildPlacement_HandleInput's statics follow at +0x10 (globals_data.md [DR3]). */
@@ -724,16 +725,14 @@ extern const u32 s_BuildPlacement_Update_FR[] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-extern const u32 s_BuildPlacementArrowPos[] = {
-    0xa8740074, 0x54e85400, 0x00000000, 0x00000003, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000004, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+/* {x, y} of the four scroll arrows (up, down, left, right); 24x24 touch cells. */
+extern const BpArrowPos s_BuildPlacementArrowPos[] = {
+    { 116,   0 },
+    { 116, 168 },
+    {   0,  84 },
+    { 232,  84 },
 };
+extern const MenuTemplates s_MenuTemplates_02148688 = { { { 0, 3 }, { 0, 2 }, { 0, 4 } }, { { 4 }, { 6 }, { 5 }, { 3 }, { 2 } } };
 /* Weak TouchRect vtable copy of this TU (the linker uses src/map_area_view_02004070.cpp's, vtbl_TouchRect). */
 void *data_02175468[] = {
     NULL, NULL, (void *)TouchRect_Dtor, (void *)TouchRect_DeletingDtor, NULL, NULL,
