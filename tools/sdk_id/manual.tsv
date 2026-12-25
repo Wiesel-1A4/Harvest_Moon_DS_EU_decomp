@@ -1,0 +1,54 @@
+address	name	library	confidence	evidence
+# Hand-checked identifications, merged into docs/sdk_matches.tsv by match.py (only where the automatic pass has no name,
+# or always when the last column is "override"). Lines starting with '#' are ignored.
+#
+# --- libsyscall stubs (secure area) ---
+0x020002A8	SVC_UncompressRL16FromDevice	NitroSDK syscall	exact	svc #0x15; bx lr == pokediamond lib/syscall/_svc_mw.s (last stub; ref size includes padding)
+0x020004F8	SVC_WaitIntr	NitroSDK syscall	likely	svc #4; bx lr (SDK 3.2 _svc_mw.s additionally clears r2 first)
+#
+# --- crt0 -> game entry ---
+0x02000BB4	NitroMain	game (main.o, entry called by crt0)	callgraph	tail of _start (crt0) jumps here; first function after crt0/BuildInfo = start of game code
+#
+# --- NitroSystem SND ---
+0x02135910	NNS_SndArcStrmStop	NitroSystem SND	likely	only callee is sndarc_stream:StopStrm (= NitroSystem 071126 sndarc_stream.c NNS_SndArcStrmStop body); between NNS_SndArcStrmMoveVolume and NNS_SndArcStrmStart
+#
+# --- NitroSDK ---
+0x0213A1D4	MI_UncompressLZ16	NitroSDK MI	likely	fuzzy 0.81 vs ntrtwl mi_uncompress.c MI_UncompressLZ16 (2.0/base); directly after MI_UncompressLZ8 in MI_uncompress.o
+0x0213BBDC	FSi_ReadDirCommand	NitroSDK FS	likely	FS default command table slot after FSi_SeekDirCommand (table @0x02174534/38); calls FSi_ReadTable x3; fuzzy 0.48 vs pokediamond FS_command_default.c
+0x0213D6B8	TP_GetUserInfo	NitroSDK SPI	likely	calls TP_CalcCalibrateParam; tp.c order TP_Init < TP_GetUserInfo < TP_SetCalibrateParam; fuzzy 0.52 vs ntrtwl tp.c
+0x0213D72C	TP_SetCalibrateParam	NitroSDK SPI	likely	OS_DisableInterrupts/RestoreInterrupts pair; tp.c order (after TP_GetUserInfo, before TP_RequestAutoSamplingStartAsync); SDK 3.0 version smaller than 4.2
+0x0214002C	CARD_TerminateForPulledOut	NitroSDK CARD	likely	calls PM_ForceToPowerOff, CARDi_SendtoPxi, OS_Terminate; called by CARDi_PulledOutCallback (CARD_pullOut.c)
+0x021404AC	CTRDGi_InitModuleInfo	NitroSDK CTRDG	likely	fuzzy 0.68 vs ntrtwl ctrdg_proc.c; called by CTRDG_Init
+0x0214068C	CTRDGi_PulledOutCallback	NitroSDK CTRDG	likely	PXI callback registered by CTRDG_Init, calls CTRDG_TerminateForPulledOut; fuzzy 0.70 vs ntrtwl
+#
+# --- MSL C ---
+0x021408E4	abs	MSL_C	exact	== pokediamond lib/MSL_C/src/arith.c abs (12 bytes); arith.o sits between ansi_files.o and buffer_io.o as in pokediamond
+0x021408F0	labs	MSL_C	exact	== zeldaret/st libs/c/src/arith.c labs built with mwcc 2.0 (same 12 bytes as abs); follows abs as in arith.c
+0x02142DCC	vsprintf	MSL_C	likely	tail-calls vsnprintf(s, -1, fmt, args); between vsnprintf and sprintf (MSL printf.c order)
+#
+# --- runtime: dsd function boundaries that differ from the real objects (bytes verified with tools/sdk_id/embedded.py) ---
+0x02143580	__dorounddecup	MSL_C	exact	== pokediamond MSL_fp_ansi.s __dorounddecup (0x50 bytes); dsd size 0x4c, its last insn is the 4-byte dsd function 0x021435CC	override
+0x021435CC	(tail of __dorounddecup)	MSL_C	exact	'bx lr' at the end of __dorounddecup, wrongly split off by dsd
+0x02144A94	_fadd	runtime	exact	== pokediamond RUNTIME_f_add.s _fadd (0x224 bytes); dsd size 0x21c, tail is the 8-byte dsd function 0x02144CB0	override
+0x02144CB0	(tail of _fadd)	runtime	exact	last 8 bytes of _fadd (mvn r0,#0x80000000; bx lr), wrongly split off by dsd
+0x021446C8	_drsb	runtime	exact	== pokediamond RUNTIME_d_sub.s _drsb (0x18 bytes); not a dsd function (gap after _dmul)
+0x02144F00	_frdiv	runtime	exact	== pokediamond RUNTIME_f_div.s _frdiv (0xc: swap r0/r1, falls into _fdiv); not a dsd function (unreferenced gap before _fdiv)
+0x021455A8	_frsb	runtime	exact	== pokediamond RUNTIME_f_sub.s _frsb (0xc: swap r0/r1, falls into _fsub); not a dsd function (unreferenced gap before _fsub)
+0x0214582C	_ll_mod	runtime	exact	== pokediamond RUNTIME_ll_div.s _ll_mod (0x10); dsd merged it with _ll_sdiv (dsd size 0x1c0)	override
+0x0214583C	_ll_sdiv	runtime	exact	== pokediamond RUNTIME_ll_div.s _ll_sdiv (0x1b0); inside dsd func_0214582C+0x10
+0x021459EC	_ll_udiv	runtime	exact	== pokediamond RUNTIME_ll_div.s _ll_udiv (0xc); dsd merged it with _ull_mod (dsd size 0x48)	override
+0x021459F8	_ull_mod	runtime	exact	== pokediamond RUNTIME_ll_div.s _ull_mod (0x3c); inside dsd func_021459EC+0xc
+0x02145C40	_u32_div_f	runtime	exact	== pokediamond RUNTIME_u32_div_f.s _u32_div_f (0x8); dsd merged it with _u32_div_not_0_f (dsd size 0x1e4)	override
+0x02145C48	_u32_div_not_0_f	runtime	exact	== pokediamond RUNTIME_u32_div_f.s _u32_div_not_0_f (0x1dc); inside dsd func_02145C40+0x8
+#
+# --- C++ runtime (no byte-level reference available; semantics + zeldaret/st symbol sizes/order) ---
+0x02146004	BinarySearch	runtime (C++ EH)	likely	size 0x64 and position match zeldaret/st _Z12BinarySearchP19ExceptionTableIndexmPc; called by the function that calls __FindExceptionTable
+0x02146170	CurrentAction	runtime (C++ EH)	likely	size 0x1c and position match zeldaret/st _Z13CurrentActionPK14ActionIterator
+0x02146F9C	HandleUnexpected	runtime (C++ EH)	likely	size 0x60 and position match zeldaret/st _Z16HandleUnexpectedP12ThrowContextP13ExceptionInfoP16ex_specificationPc
+0x021471D8	SetupCatchInfo	runtime (C++ EH)	likely	size 0x5c and position match zeldaret/st _Z14SetupCatchInfoP12ThrowContextll
+0x02147414	__cxa_vec_ctor	runtime (C++)	likely	(array,count,size,ctor,dtor): ctor loop + cleanup on throw; size 0xb0 = zeldaret/st __cxa_vec_ctor; called by game array constructions
+0x021474C4	__cxa_vec_cleanup	runtime (C++)	likely	(array,count,size,dtor): reverse dtor loop, catch(...)->terminate thunk at 0x0214750C; size 0x48 = zeldaret/st __cxa_vec_cleanup
+0x02147520	dthandler	runtime (C++)	likely	default terminate handler (-> abort); stored in the terminate-handler variable @0x021BF8DC (NMWException)
+0x0214752C	duhandler	runtime (C++)	likely	default unexpected handler (-> terminate); stored in the unexpected-handler variable @0x021BF8E0 (NMWException)
+0x02147538	_ZSt9terminatev	runtime (C++)	likely	std::terminate(): calls the handler stored @0x021BF8DC
+0x02147550	__register_global_object	runtime (C++)	likely	pushes (object,dtor) on the global destructor chain; 0x20 bytes like zeldaret/ph+st __register_global_object; called by __sinit_* and static ctors

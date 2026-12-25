@@ -1,0 +1,152 @@
+#include "game/UiScreen.h"
+#include "game/GameData.h"
+
+/* Screen 0x0204DC10 (vtable data_02181708). */
+struct MusicChannel : StationProgram {
+    ConsObj res1E38;  /* 0x1E38 */
+    ButtonSpriteView obj1E44;  /* 0x1E44 */
+    ConsObj res1E74;  /* 0x1E74 */
+    UiButton button1E80;  /* 0x1E80 */
+    int state;            /* 0x1EC0 */
+    u8 closing;           /* 0x1EC4 */
+};
+
+UI_GD_ASSERT_OFFSET(MusicChannel, closing, 0x1EC4);
+
+extern "C" {
+void Sound_PlaySeq(int a0, int a1);
+void Fade_Start(int a0, int a1, int a2);
+extern GameData *g_GameData;
+extern char data_02181790[];
+extern char data_021817d4[];
+extern char data_02181804[];
+extern char data_02181830[];
+extern char data_0218186c[];
+
+extern char data_02181708[];
+BOOL _Z12GetEventFlagj(int flag);
+int GameCounter_Get(int id);
+void GameCounter_Set(int id, u8 value);
+
+// 0x0204dbd8
+void FarmKingChannel_DailyUpdate(void) {
+    if (!_Z12GetEventFlagj(0xb0)) {
+        return;
+    }
+    int v = GameCounter_Get(5) + 1;
+    if (v >= 0x78) {
+        v = 0;
+    }
+    GameCounter_Set(5, v);
+}
+
+}  // extern "C"
+/* ConsObj_Construct seen as returning its object (+2 result-copy pcodes): the 100-pcode block split then
+   falls before the touch-area stores as in the ROM (scheduling.md [SH2]/[MID2]). */
+namespace mcview {
+extern "C" ConsObj *ConsObj_Construct(ConsObj *self);
+}
+extern "C" {
+
+// 0x0204dc10
+MusicChannel *MusicChannel_Construct(MusicChannel *self, StateMachine *owner) {
+    StationProgram_Construct(self, owner, 0x38, 5, 0);
+    self->vtable = data_02181708;
+    mcview::ConsObj_Construct(&self->res1E38);
+    UiButtonSprite_Construct2(&self->obj1E44);
+    mcview::ConsObj_Construct(&self->res1E74);
+    UI_BUTTON_CONSTRUCT(b, self->button1E80, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
+    ConsObj_LoadSub(&self->res1E38, 0x17, 8, self->res1DF8.tileSlot + self->res1DF8.tileBlocks, 4);
+    CellSprite_LoadCells(&self->obj1E44, &self->res1E38, 1);
+    self->obj1E44.pos.x = 0x5000;
+    self->obj1E44.pos.y = 0x5000;
+    ConsObj_Load(&self->res1E74, 2, self->res1E38.NextTileSlot(), 6, 0);
+    CellSprite_LoadCells(&self->button1E80, &self->res1E74, 0);
+    self->button1E80.pos.x = 0x1000;
+    self->button1E80.pos.y = 0x9c00;
+    self->button1E80.touch.x = -0x10;
+    self->button1E80.touch.y = -0xc;
+    self->button1E80.touch.w = 0x20;
+    self->button1E80.touch.h = 0x18;
+    self->state = 0;
+    self->closing = 0;
+    return self;
+}
+// 0x0204ddb0
+MusicChannel *MusicChannel_Dtor(MusicChannel *self) {
+    self->res1E74.Destroy();
+    self->res1E38.Destroy();
+    StationProgram_DtorBody(self);
+    return self;
+}
+
+// 0x0204ddfc
+MusicChannel *MusicChannel_DeletingDtor(MusicChannel *self) {
+    self->res1E74.Destroy();
+    self->res1E38.Destroy();
+    StationProgram_DtorBody(self);
+    _ZdlPv(self);
+    return self;
+}
+
+// 0x0204de50
+BOOL MusicChannel_Update(MusicChannel *self, int arg) {
+    if (Fade_IsActive(0)) {
+        return FALSE;
+    }
+    self->button1E80.VCall3();
+    if (self->button1E80.touch.state == 1) {
+        Sound_PlaySeq(0x6d, 2);
+        Fade_Start(7, 1, 0);
+        self->closing = 1;
+        return FALSE;
+    }
+    if (StationProgram_Update(self, arg)) {
+        return FALSE;
+    }
+    switch (self->state) {
+    case 0:
+        if (g_GameData->language == 2) {
+            StateMachine_PostText(self->owner, data_02181790, 2, 1, 0);
+        } else if (g_GameData->language == 3) {
+            StateMachine_PostText(self->owner, data_021817d4, 2, 1, 0);
+        } else if (g_GameData->language == 4) {
+            StateMachine_PostText(self->owner, data_02181804, 2, 1, 0);
+        } else if (g_GameData->language == 5) {
+            StateMachine_PostText(self->owner, data_02181830, 2, 1, 0);
+        } else if (g_GameData->language == 1) {
+            StateMachine_PostText(self->owner, data_0218186c, 2, 1, 0);
+        }
+        self->state++;
+        return FALSE;
+    }
+    return FALSE;
+}
+
+// 0x0204e164
+void MusicChannel_Draw(MusicChannel *self) {
+    StationProgram_Draw(self);
+    self->obj1E44.VCall2();
+    self->button1E80.VCall2();
+}
+
+// 0x0204e198
+void MusicChannel_Load(MusicChannel *self) {
+    StationProgram_Load(self);
+}
+
+// 0x0204e1a4
+void MusicChannel_PostVBlank(MusicChannel *self, int arg) {
+    if (Fade_IsActive(0)) {
+        return;
+    }
+    if (self->closing) {
+        StateArg a;
+        a.unk0 = 0;
+        StateMachine_ChangeState(self->owner, 0x3d, &a, 0);
+        return;
+    }
+    StationProgram_PostVBlank(self, arg);
+}
+
+}  // extern "C"

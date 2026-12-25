@@ -1,0 +1,20 @@
+# Game data: never commit (copyrighted)
+*.nds
+*.bin
+*.sav
+/extract/
+/build/
+
+# Downloaded tools
+/external/
+/tools/bin/
+/tools/mwccarm/
+
+# Generated
+/build.ninja
+/.ninja_*
+/objdiff.json
+__pycache__/
+*.pyc
+/sha1
+/check_modules

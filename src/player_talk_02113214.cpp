@@ -1,0 +1,104 @@
+#include "game/Player.h"
+
+/* Script run when the player talks to an entity (part of the player code). */
+
+extern "C" {
+
+extern const int s_TalkScriptsDuringEvent[];  /* script per entity while a script is running (runner context set) */
+extern const int s_TalkScripts[];  /* talk script per entity 0..0x52 */
+extern const int s_SpriteTalkScripts[];  /* talk script per entity 0x53.. */
+BOOL _Z12GetEventFlagj(u32 id);
+int Marriage_GetSpouse(void);
+int Child_GetStage(void);
+void ClockHud_ShowPanel(int mode, u32 a);
+
+/*
+ * Talk script for `entity`. Once one of the event flags 0x253..0x25B is set, entity 1 (by
+ * Child_GetStage: 0/1/other), 11 and 12 get other scripts; entity 0x31 has none (-1) while it is
+ * the spouse (Marriage_GetSpouse).
+ */
+// 0x02113214
+int Player_GetTalkScript(Player *self, int entity) {
+    BOOL flag = FALSE;
+    if (self->data->accessory.id == 0x12b) {
+        ClockHud_ShowPanel(2, entity);
+    }
+    if (_Z12GetEventFlagj(0x253) || _Z12GetEventFlagj(0x254) || _Z12GetEventFlagj(0x255) ||
+        _Z12GetEventFlagj(0x256) || _Z12GetEventFlagj(0x257) || _Z12GetEventFlagj(0x25b) ||
+        _Z12GetEventFlagj(0x25a) || _Z12GetEventFlagj(0x259) || _Z12GetEventFlagj(0x258)) {
+        flag = TRUE;
+    }
+    if (self->scene->runner.context != 0) {
+        if (flag) {
+            if (entity == 1) {
+                switch (Child_GetStage()) {
+                case 0:
+                    return 8;
+                case 1:
+                    return 7;
+                default:
+                    return 6;
+                }
+            }
+            if (entity == 11) {
+                return 0x1b;
+            }
+            if (entity == 12) {
+                return 0x17;
+            }
+        }
+        return s_TalkScriptsDuringEvent[entity];
+    }
+    if (entity < 0x53) {
+        if (flag) {
+            if (entity == 1) {
+                switch (Child_GetStage()) {
+                case 0:
+                    return 0x45f;
+                case 1:
+                    return 0x45e;
+                default:
+                    return 0x45d;
+                }
+            }
+            if (entity == 11) {
+                return 0x470;
+            }
+            if (entity == 12) {
+                return 0x46c;
+            }
+        }
+        if (entity == 0x31 && entity == Marriage_GetSpouse()) {
+            return -1;
+        }
+        return s_TalkScripts[entity];
+    }
+    return s_SpriteTalkScripts[entity - 0x53];
+}
+
+}  // extern "C"
+
+/* .rodata of the TU, defined after the functions (an initialiser seen before a use is folded). */
+extern "C" const int s_TalkScriptsDuringEvent[] = {
+    8, 8, 0x34, 0x2a, 0x2b, 0x30, 0x33, 0x25, 0x35, 0x23, 0x15, 0x1c,
+    0x18, 5, 0xe, 0x38, 0x27, 0x31, 0x2f, 1, 0x10, 0x3a, 0xb, 0x12,
+    0x16, 0xf, 2, 0x1d, 0x2c, 0x29, 0x36, 8, 0xa, 3, 0x28, 0x2d,
+    0x32, 0x1a, 0xd, 0x26, 0x19, 9, 0x2e, 0xc, 8, 0x11, 0x37, 0x14,
+    0x13, 0x24, 0x1e, 0x39,
+};
+extern "C" const int s_TalkScripts[] = {
+    0x45f, 0x45f, 0x4db, 0x4d0, 0x4d1, 0x4d7, 0x4da, 0x4ca, 0x4dc, 0x4c8, 0x46a, 0x471,
+    0x46d, 0x45c, 0x464, 0x4df, 0x4cc, 0x4d8, 0x4d6, 0x459, 0x466, 0x4d2, 0x461, 0x467,
+    0x46b, 0x465, 0x45a, 0x472, 0x4d3, 0x4ce, 0x4dd, 0x4cf, 0x45f, 0x45b, 0x4cd, 0x4d4,
+    0x4d9, 0x46f, 0x463, 0x4cb, 0x46e, 0x460, 0x4d5, 0x462, 0x468, 0x45f, 0x4de, 0x469,
+    0x45f, 0x4c9, 0x473, 0x4e0,
+};
+extern "C" const int s_SpriteTalkScripts[] = {
+    0x4a4, 0x4a5, 0x4a6, 0x4a8, 0x4a9, 0x4aa, 0x4ab, 0x4ac, 0x4ad, 0x4ae, 0x4af, 0x4a7,
+    0x48c, 0x48d, 0x48e, 0x490, 0x491, 0x492, 0x493, 0x494, 0x495, 0x496, 0x497, 0x48f,
+    0x4bc, 0x4bd, 0x4be, 0x4c0, 0x4c1, 0x4c2, 0x4c3, 0x4c4, 0x4c5, 0x4c6, 0x4c7, 0x4bf,
+    0x480, 0x481, 0x482, 0x484, 0x485, 0x486, 0x487, 0x488, 0x489, 0x48a, 0x48b, 0x483,
+    0x474, 0x475, 0x476, 0x478, 0x479, 0x47a, 0x47b, 0x47c, 0x47d, 0x47e, 0x47f, 0x477,
+    0x498, 0x499, 0x49a, 0x49c, 0x49d, 0x49e, 0x49f, 0x4a0, 0x4a1, 0x4a2, 0x4a3, 0x49b,
+    0x4b0, 0x4b1, 0x4b2, 0x4b4, 0x4b5, 0x4b6, 0x4b7, 0x4b8, 0x4b9, 0x4ba, 0x4bb, 0x4b3,
+};

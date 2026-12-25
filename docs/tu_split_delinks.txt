@@ -1,0 +1,1794 @@
+libs/nitro/init/secure_area.c:
+    .text       start:0x02000000 end:0x02000800
+
+libs/nitro/init/crt0.c:
+    .text       start:0x02000800 end:0x02000bb4
+
+src/main.cpp:
+    .text       start:0x02000bb4 end:0x020013a0
+    .data       start:0x02174680 end:0x021746d0
+
+src/scene_manager_020013a0.cpp:
+    .text       start:0x020013a0 end:0x02001588
+    .data       start:0x021746d0 end:0x02174728
+
+src/unk/unk_02001588.cpp:
+    .text       start:0x02001588 end:0x020015dc
+    .data       start:0x02174728 end:0x02174738
+
+src/unk/unk_020015dc.cpp:
+    .text       start:0x020015dc end:0x02001fcc
+    .rodata     start:0x02147c3c end:0x021481f0
+
+src/unk/unk_02001fcc.cpp:
+    .text       start:0x02001fcc end:0x02001fe4
+    .data       start:0x02174738 end:0x02174748
+
+src/state_machine_02001fe4.cpp:
+    .text       start:0x02001fe4 end:0x02004070
+    .data       start:0x02174748 end:0x02174900
+
+src/map_area_view_02004070.cpp:
+    .text       start:0x02004070 end:0x02005454
+    .rodata     start:0x021481f0 end:0x021481f8
+    .data       start:0x02174900 end:0x021749fc
+    .bss        start:0x021bf900 end:0x021bf90c
+
+src/background_02005454.cpp:
+    .text       start:0x02005454 end:0x020059f4
+    .rodata     start:0x021481f8 end:0x02148200
+    .data       start:0x021749fc end:0x02174a9c
+
+src/birthday_state_020059f4.cpp:
+    .text       start:0x020059f4 end:0x02006f2c
+    .rodata     start:0x02148200 end:0x02148504
+    .data       start:0x02174a9c end:0x02174eb0
+
+src/blank_screen_02006f2c.cpp:
+    .text       start:0x02006f2c end:0x02007070
+    .data       start:0x02174eb0 end:0x02174ef0
+
+src/reading_list_02007070.cpp:
+    .text       start:0x02007070 end:0x02007c60
+    .data       start:0x02174ef0 end:0x02175050
+
+src/reading_list_02007c60.cpp:
+    .text       start:0x02007c60 end:0x02008118
+    .data       start:0x02175050 end:0x021751f4
+
+src/reading_list_02008118.cpp:
+    .text       start:0x02008118 end:0x020087ac
+    .data       start:0x021751f4 end:0x02175210
+
+src/reading_list_020087ac.cpp:
+    .text       start:0x020087ac end:0x020098b8
+    .data       start:0x02175210 end:0x0217544c
+
+src/calendar_020098b8.cpp:
+    .text       start:0x020098b8 end:0x02009e54
+    .data       start:0x0217544c end:0x02175450
+
+src/calendar_02009e54.cpp:
+    .text       start:0x02009e54 end:0x02009f88
+    .rodata     start:0x02148504 end:0x021485a8
+
+src/build_placement_02009f88.cpp:
+    .text       start:0x02009f88 end:0x0200c190
+    .rodata     start:0x021485a8 end:0x0214877c
+    .data       start:0x02175450 end:0x02175b10
+    .bss        start:0x021bf90c end:0x021bf910
+
+src/background_0200c190.cpp:
+    .text       start:0x0200c190 end:0x0200ed68
+    .data       start:0x02175b10 end:0x02175e34
+
+src/dvd_list_0200ed68.cpp:
+    .text       start:0x0200ed68 end:0x0201072c
+    .rodata     start:0x0214877c end:0x021487fc
+    .data       start:0x02175e34 end:0x02176170
+
+src/diary_0201072c.cpp:
+    .text       start:0x0201072c end:0x02017f48
+    .rodata     start:0x021487fc end:0x021489bc
+    .data       start:0x02176170 end:0x021773b8
+
+src/talk_screen_02017f48.cpp:
+    .text       start:0x02017f48 end:0x020180a0
+    .data       start:0x021773b8 end:0x021774e4
+
+src/talk_screen_020180a0.cpp:
+    .text       start:0x020180a0 end:0x02018138
+    .bss        start:0x021bf910 end:0x021bf914
+
+src/talk_screen_02018138.cpp:
+    .text       start:0x02018138 end:0x02018304
+    .data       start:0x021774e4 end:0x02177608
+
+src/talk_screen_02018304.cpp:
+    .text       start:0x02018304 end:0x0201839c
+    .bss        start:0x021bf914 end:0x021bf918
+
+src/menu_state_0201839c.cpp:
+    .text       start:0x0201839c end:0x020189c8
+    .data       start:0x02177608 end:0x02177798
+
+src/icon_020189c8.cpp:
+    .text       start:0x020189c8 end:0x02018c3c
+    .data       start:0x02177798 end:0x021777ac
+
+src/sprite_02018c3c.cpp:
+    .text       start:0x02018c3c end:0x02018c90
+    .rodata     start:0x021489bc end:0x02148a10
+
+src/ui_sprite_02018c90.cpp:
+    .text       start:0x02018c90 end:0x020191c8
+    .data       start:0x021777ac end:0x021778d0
+
+src/name_entry_020191c8.cpp:
+    .text       start:0x020191c8 end:0x0201afec
+    .rodata     start:0x02148a10 end:0x02149b20
+    .data       start:0x021778d0 end:0x02177d78
+
+src/storage_menu_0201afec.cpp:
+    .text       start:0x0201afec end:0x0201c050
+    .rodata     start:0x02149b20 end:0x02149c44
+    .data       start:0x02177d78 end:0x02178314
+
+src/storage_menu_0201c050.cpp:
+    .text       start:0x0201c050 end:0x0201e15c
+    .rodata     start:0x02149c44 end:0x02149c98
+    .data       start:0x02178314 end:0x0217831c
+    .bss        start:0x021bf918 end:0x021bf91c
+
+src/storage_menu_0201e15c.cpp:
+    .text       start:0x0201e15c end:0x0201e48c
+    .data       start:0x0217831c end:0x02178370
+
+src/storage_menu_0201e48c.cpp:
+    .text       start:0x0201e48c end:0x0201e5c4
+    .data       start:0x02178370 end:0x02178454
+
+src/storage_menu_0201e5c4.cpp:
+    .text       start:0x0201e5c4 end:0x0201e6fc
+    .data       start:0x02178454 end:0x021784fc
+
+src/storage_menu_0201e6fc.cpp:
+    .text       start:0x0201e6fc end:0x0201ea2c
+    .data       start:0x021784fc end:0x0217858c
+
+src/storage_menu_0201ea2c.cpp:
+    .text       start:0x0201ea2c end:0x0201eb64
+    .data       start:0x0217858c end:0x02178678
+
+src/storage_menu_0201eb64.cpp:
+    .text       start:0x0201eb64 end:0x0201f46c
+
+src/storage_menu_0201f46c.cpp:
+    .text       start:0x0201f46c end:0x0201f550
+    .rodata     start:0x02149c98 end:0x02149e04
+
+src/storage_menu_0201f550.cpp:
+    .text       start:0x0201f550 end:0x0201fa30
+
+src/storage_menu_0201fa30.cpp:
+    .text       start:0x0201fa30 end:0x02020200
+    .data       start:0x02178678 end:0x02178944
+
+src/unk/unk_02020200.cpp:
+    .text       start:0x02020200 end:0x02020820
+
+src/sprite_give_02020820.cpp:
+    .text       start:0x02020820 end:0x020220c0
+    .data       start:0x02178944 end:0x02178e78
+
+src/sprite_give_020220c0.cpp:
+    .text       start:0x020220c0 end:0x0202258c
+    .data       start:0x02178e78 end:0x02178e84
+
+src/bottom_window_0202258c.cpp:
+    .text       start:0x0202258c end:0x0202533c
+    .rodata     start:0x02149e04 end:0x02149f24
+    .data       start:0x02178e84 end:0x02179534
+
+src/field_state_base_0202533c.cpp:
+    .text       start:0x0202533c end:0x020255cc
+    .data       start:0x02179534 end:0x02179590
+
+src/cons_bg_020255cc.cpp:
+    .text       start:0x020255cc end:0x020264f8
+    .init       start:0x021478f4 end:0x021479b8
+    .ctor       start:0x02174650 end:0x02174654
+    .data       start:0x02179590 end:0x021797c4
+
+src/face_020264f8.cpp:
+    .text       start:0x020264f8 end:0x02026644
+    .data       start:0x021797c4 end:0x021797d8
+
+src/cons_msg_02026644.cpp:
+    .text       start:0x02026644 end:0x020267f8
+    .data       start:0x021797d8 end:0x02179868
+
+src/menu_tab_020267f8.cpp:
+    .text       start:0x020267f8 end:0x02026db8
+    .data       start:0x02179868 end:0x021798f8
+
+src/rucksack_02026db8.cpp:
+    .text       start:0x02026db8 end:0x02029fa8
+    .rodata     start:0x02149f24 end:0x0214a090
+    .data       start:0x021798f8 end:0x0217a020
+
+src/credits_02029fa8.cpp:
+    .text       start:0x02029fa8 end:0x0202acc8
+    .rodata     start:0x0214a090 end:0x0214a094
+    .data       start:0x0217a020 end:0x0217a214
+
+src/phone_menu_0202acc8.cpp:
+    .text       start:0x0202acc8 end:0x0202b744
+    .data       start:0x0217a214 end:0x0217a564
+
+src/phone_menu_0202b744.cpp:
+    .text       start:0x0202b744 end:0x0202bb00
+    .rodata     start:0x0214a094 end:0x0214a2b4
+
+src/wholemap_0202bb00.cpp:
+    .text       start:0x0202bb00 end:0x0202d548
+    .rodata     start:0x0214a2b4 end:0x0214a658
+    .data       start:0x0217a564 end:0x0217ab6c
+
+src/unk/unk_0202d548.cpp:
+    .text       start:0x0202d548 end:0x0202f4f8
+    .data       start:0x0217ab6c end:0x0217ac2c
+
+src/text_printer_0202f4f8.cpp:
+    .text       start:0x0202f4f8 end:0x0202f7d8
+    .rodata     start:0x0214a658 end:0x0214a660
+
+src/text_printer_0202f7d8.cpp:
+    .text       start:0x0202f7d8 end:0x0202fe30
+    .rodata     start:0x0214a660 end:0x0214a75c
+
+src/text_printer_0202fe30.cpp:
+    .text       start:0x0202fe30 end:0x02030aec
+    .data       start:0x0217ac2c end:0x0217aedc
+
+src/list_menu_02030aec.cpp:
+    .text       start:0x02030aec end:0x020319f4
+    .data       start:0x0217aedc end:0x0217b134
+
+src/text_list_menu_020319f4.cpp:
+    .text       start:0x020319f4 end:0x02031a8c
+    .data       start:0x0217b134 end:0x0217b19c
+
+src/text_list_menu_02031a8c.cpp:
+    .text       start:0x02031a8c end:0x0203217c
+    .rodata     start:0x0214a75c end:0x0214a86c
+    .data       start:0x0217b19c end:0x0217b1a0
+
+src/unk/unk_0203217c.cpp:
+    .text       start:0x0203217c end:0x02032990
+    .rodata     start:0x0214a86c end:0x0214a884
+    .data       start:0x0217b1a0 end:0x0217b2e4
+
+src/unk/unk_02032990.cpp:
+    .text       start:0x02032990 end:0x02032c0c
+    .data       start:0x0217b2e4 end:0x0217b31c
+
+src/building_list_02032c0c.cpp:
+    .text       start:0x02032c0c end:0x02032e24
+    .rodata     start:0x0214a884 end:0x0214aa7c
+    .data       start:0x0217b31c end:0x0217b614
+
+src/card_list_02032e24.cpp:
+    .text       start:0x02032e24 end:0x020330d4
+    .data       start:0x0217b614 end:0x0217b704
+
+src/unk/unk_020330d4.cpp:
+    .text       start:0x020330d4 end:0x02033fb0
+    .rodata     start:0x0214aa7c end:0x0214abd0
+    .data       start:0x0217b704 end:0x0217b75c
+
+src/flag_list_02033fb0.cpp:
+    .text       start:0x02033fb0 end:0x020345e0
+    .data       start:0x0217b75c end:0x0217b7cc
+
+src/flag_list_020345e0.cpp:
+    .text       start:0x020345e0 end:0x02034754
+    .data       start:0x0217b7cc end:0x0217b7f4
+
+src/child_record_02034754.cpp:
+    .text       start:0x02034754 end:0x02034788
+    .data       start:0x0217b7f4 end:0x0217b864
+
+src/child_record_02034788.cpp:
+    .text       start:0x02034788 end:0x02034ce0
+    .data       start:0x0217b864 end:0x0217b93c
+
+src/child_record_02034ce0.cpp:
+    .text       start:0x02034ce0 end:0x02034d58
+    .rodata     start:0x0214abd0 end:0x0214ad00
+
+src/sprite_list_02034d58.cpp:
+    .text       start:0x02034d58 end:0x02034e2c
+    .data       start:0x0217b93c end:0x0217b9a4
+
+src/sprite_list_02034e2c.cpp:
+    .text       start:0x02034e2c end:0x02034f48
+    .data       start:0x0217b9a4 end:0x0217ba04
+
+src/unk/unk_02034f48.cpp:
+    .text       start:0x02034f48 end:0x020357ac
+    .rodata     start:0x0214ad00 end:0x0214aeb0
+    .data       start:0x0217ba04 end:0x0217bb50
+
+src/recipe_list_020357ac.cpp:
+    .text       start:0x020357ac end:0x02035af4
+    .data       start:0x0217bb50 end:0x0217bba8
+
+src/recipe_list_02035af4.cpp:
+    .text       start:0x02035af4 end:0x02035e4c
+    .rodata     start:0x0214aeb0 end:0x0214af14
+    .data       start:0x0217bba8 end:0x0217bd5c
+
+src/recipe_list_02035e4c.cpp:
+    .text       start:0x02035e4c end:0x02035f8c
+    .data       start:0x0217bd5c end:0x0217bd64
+
+src/recipe_list_02035f8c.cpp:
+    .text       start:0x02035f8c end:0x02035fcc
+    .rodata     start:0x0214af14 end:0x0214b020
+
+src/recipe_screen_02035fcc.cpp:
+    .text       start:0x02035fcc end:0x02037620
+    .rodata     start:0x0214b020 end:0x0214b190
+    .data       start:0x0217bd64 end:0x0217c304
+
+src/unk/unk_02037620.cpp:
+    .text       start:0x02037620 end:0x02038298
+    .rodata     start:0x0214b190 end:0x0214b2b4
+    .data       start:0x0217c304 end:0x0217c644
+    .bss        start:0x021bf91c end:0x021bf920
+
+src/animal_record_02038298.cpp:
+    .text       start:0x02038298 end:0x02038318
+    .rodata     start:0x0214b2b4 end:0x0214b3c8
+
+src/animal_record_02038318.cpp:
+    .text       start:0x02038318 end:0x020384f4
+    .data       start:0x0217c644 end:0x0217ca54
+
+src/unk/unk_020384f4.cpp:
+    .text       start:0x020384f4 end:0x02039408
+    .data       start:0x0217ca54 end:0x0217cc1c
+
+src/fish_list_02039408.cpp:
+    .text       start:0x02039408 end:0x0203943c
+    .data       start:0x0217cc1c end:0x0217cc74
+
+src/fish_list_0203943c.cpp:
+    .text       start:0x0203943c end:0x02039bbc
+    .rodata     start:0x0214b3c8 end:0x0214b4d4
+    .data       start:0x0217cc74 end:0x0217ce68
+
+src/unk/unk_02039bbc.cpp:
+    .text       start:0x02039bbc end:0x0203a38c
+    .data       start:0x0217ce68 end:0x0217d074
+    .bss        start:0x021bf920 end:0x021bf924
+
+src/unk/unk_0203a38c.cpp:
+    .text       start:0x0203a38c end:0x0203a450
+    .data       start:0x0217d074 end:0x0217d07c
+
+src/unk/unk_0203a450.cpp:
+    .text       start:0x0203a450 end:0x0203a9e0
+    .rodata     start:0x0214b4d4 end:0x0214b4f8
+    .data       start:0x0217d07c end:0x0217d080
+
+src/unk/unk_0203a9e0.cpp:
+    .text       start:0x0203a9e0 end:0x0203ad54
+    .data       start:0x0217d080 end:0x0217d088
+
+src/unk/unk_0203ad54.cpp:
+    .text       start:0x0203ad54 end:0x0203b164
+    .data       start:0x0217d088 end:0x0217d130
+
+src/unk/unk_0203b164.cpp:
+    .text       start:0x0203b164 end:0x0203bdd4
+    .rodata     start:0x0214b4f8 end:0x0214b604
+
+src/balance_sheet_0203bdd4.cpp:
+    .text       start:0x0203bdd4 end:0x0203be08
+    .data       start:0x0217d130 end:0x0217d188
+
+src/balance_sheet_0203be08.cpp:
+    .text       start:0x0203be08 end:0x0203c0a8
+    .data       start:0x0217d188 end:0x0217d1fc
+
+src/balance_sheet_0203c0a8.cpp:
+    .text       start:0x0203c0a8 end:0x0203cc68
+    .data       start:0x0217d1fc end:0x0217d3b8
+
+src/balance_graph_0203cc68.cpp:
+    .text       start:0x0203cc68 end:0x0203ccbc
+    .data       start:0x0217d3b8 end:0x0217d428
+
+src/balance_graph_0203ccbc.cpp:
+    .text       start:0x0203ccbc end:0x0203d048
+    .data       start:0x0217d428 end:0x0217d49c
+
+src/balance_graph_0203d048.cpp:
+    .text       start:0x0203d048 end:0x0203d4ac
+    .data       start:0x0217d49c end:0x0217d4f4
+
+src/balance_graph_0203d4ac.cpp:
+    .text       start:0x0203d4ac end:0x0203d65c
+    .data       start:0x0217d4f4 end:0x0217d55c
+
+src/balance_graph_0203d65c.cpp:
+    .text       start:0x0203d65c end:0x0203d880
+    .data       start:0x0217d55c end:0x0217d58c
+
+src/balance_graph_0203d880.cpp:
+    .text       start:0x0203d880 end:0x0203d9c4
+    .data       start:0x0217d58c end:0x0217d5b8
+
+src/balance_graph_0203d9c4.cpp:
+    .text       start:0x0203d9c4 end:0x0203dbac
+    .data       start:0x0217d5b8 end:0x0217d5bc
+
+src/balance_totals_0203dbac.cpp:
+    .text       start:0x0203dbac end:0x0203dc58
+    .data       start:0x0217d5bc end:0x0217d62c
+
+src/balance_totals_0203dc58.cpp:
+    .text       start:0x0203dc58 end:0x0203ddd0
+    .data       start:0x0217d62c end:0x0217d6a0
+
+src/balance_totals_0203ddd0.cpp:
+    .text       start:0x0203ddd0 end:0x0203e42c
+    .rodata     start:0x0214b604 end:0x0214b708
+    .data       start:0x0217d6a0 end:0x0217d6f0
+
+src/mine_stats_0203e42c.cpp:
+    .text       start:0x0203e42c end:0x0203e45c
+    .data       start:0x0217d6f0 end:0x0217d748
+
+src/mine_stats_0203e45c.cpp:
+    .text       start:0x0203e45c end:0x0203e8a4
+    .rodata     start:0x0214b708 end:0x0214b98c
+    .data       start:0x0217d748 end:0x0217dad8
+
+src/mine_items_0203e8a4.cpp:
+    .text       start:0x0203e8a4 end:0x0203e8d4
+    .data       start:0x0217dad8 end:0x0217db30
+
+src/mine_items_0203e8d4.cpp:
+    .text       start:0x0203e8d4 end:0x0203ebd4
+    .data       start:0x0217db30 end:0x0217db88
+
+src/mine_items_0203ebd4.cpp:
+    .text       start:0x0203ebd4 end:0x0203ec04
+    .rodata     start:0x0214b98c end:0x0214bb8c
+
+src/mine_items_0203ec04.cpp:
+    .text       start:0x0203ec04 end:0x0203ed5c
+    .rodata     start:0x0214bb8c end:0x0214bf88
+    .data       start:0x0217db88 end:0x0217e204
+
+src/mine_levels_0203ed5c.cpp:
+    .text       start:0x0203ed5c end:0x0203f388
+    .data       start:0x0217e204 end:0x0217e4a0
+
+src/mine_levels_0203f388.cpp:
+    .text       start:0x0203f388 end:0x0203f684
+    .rodata     start:0x0214bf88 end:0x0214c088
+    .data       start:0x0217e4a0 end:0x0217e548
+
+src/pet_list_0203f684.cpp:
+    .text       start:0x0203f684 end:0x0203f6b8
+    .data       start:0x0217e548 end:0x0217e5a0
+
+src/pet_list_0203f6b8.cpp:
+    .text       start:0x0203f6b8 end:0x0203fa1c
+    .data       start:0x0217e5a0 end:0x0217e608
+
+src/pet_list_0203fa1c.cpp:
+    .text       start:0x0203fa1c end:0x0203faf4
+    .data       start:0x0217e608 end:0x0217e60c
+
+src/player_record_0203faf4.cpp:
+    .text       start:0x0203faf4 end:0x0203fc58
+    .data       start:0x0217e60c end:0x0217e664
+
+src/player_record_0203fc58.cpp:
+    .text       start:0x0203fc58 end:0x020411ac
+    .data       start:0x0217e664 end:0x0217ea0c
+
+src/player_record_020411ac.cpp:
+    .text       start:0x020411ac end:0x02041588
+    .rodata     start:0x0214c088 end:0x0214c0a0
+    .data       start:0x0217ea0c end:0x0217ea58
+
+src/player_record_02041588.cpp:
+    .text       start:0x02041588 end:0x0204166c
+    .data       start:0x0217ea58 end:0x0217ea60
+
+src/player_record_0204166c.cpp:
+    .text       start:0x0204166c end:0x02041710
+    .rodata     start:0x0214c0a0 end:0x0214c1d4
+
+src/shipment_list_02041710.cpp:
+    .text       start:0x02041710 end:0x02041924
+    .data       start:0x0217ea60 end:0x0217eab8
+    .bss        start:0x021bf924 end:0x021bf928
+
+src/shipment_list_02041924.cpp:
+    .text       start:0x02041924 end:0x02041a40
+    .data       start:0x0217eab8 end:0x0217eb14
+
+src/shipment_list_02041a40.cpp:
+    .text       start:0x02041a40 end:0x02041c5c
+    .data       start:0x0217eb14 end:0x0217eb60
+
+src/shipment_list_02041c5c.cpp:
+    .text       start:0x02041c5c end:0x02041c9c
+    .rodata     start:0x0214c1d4 end:0x0214c710
+
+src/item_record_02041c9c.cpp:
+    .text       start:0x02041c9c end:0x02041e4c
+    .data       start:0x0217eb60 end:0x0217ebd4
+
+src/item_record_02041e4c.cpp:
+    .text       start:0x02041e4c end:0x02042528
+    .rodata     start:0x0214c710 end:0x0214ca10
+    .data       start:0x0217ebd4 end:0x0217ec14
+
+src/spouse_record_02042528.cpp:
+    .text       start:0x02042528 end:0x0204255c
+    .data       start:0x0217ec14 end:0x0217ec84
+
+src/spouse_record_0204255c.cpp:
+    .text       start:0x0204255c end:0x02042d0c
+    .rodata     start:0x0214ca10 end:0x0214cb28
+    .data       start:0x0217ec84 end:0x0217ee20
+
+src/dish_list_02042d0c.cpp:
+    .text       start:0x02042d0c end:0x020432f8
+    .data       start:0x0217ee20 end:0x0217f094
+    .bss        start:0x021bf928 end:0x021bf958
+
+src/dish_list_020432f8.cpp:
+    .text       start:0x020432f8 end:0x020433e0
+
+src/cook_recipe_020433e0.cpp:
+    .text       start:0x020433e0 end:0x02043b14
+    .data       start:0x0217f094 end:0x0217f408
+
+src/cook_recipe_02043b14.cpp:
+    .text       start:0x02043b14 end:0x02044374
+    .rodata     start:0x0214cb28 end:0x0214cc34
+    .data       start:0x0217f408 end:0x0217f48c
+
+src/ingredient_menu_02044374.cpp:
+    .text       start:0x02044374 end:0x020463ec
+    .data       start:0x0217f48c end:0x0217f974
+
+src/ingredient_menu_020463ec.cpp:
+    .text       start:0x020463ec end:0x0204662c
+    .data       start:0x0217f974 end:0x0217fa00
+
+src/ingredient_menu_0204662c.cpp:
+    .text       start:0x0204662c end:0x02046ab0
+    .data       start:0x0217fa00 end:0x0217fa7c
+
+src/ingredient_menu_02046ab0.cpp:
+    .text       start:0x02046ab0 end:0x02046f1c
+    .rodata     start:0x0214cc34 end:0x0214cca8
+
+src/recipe_ingredients_02046f1c.cpp:
+    .text       start:0x02046f1c end:0x02046f4c
+    .data       start:0x0217fa7c end:0x0217fad0
+
+src/recipe_ingredients_02046f4c.cpp:
+    .text       start:0x02046f4c end:0x0204743c
+    .data       start:0x0217fad0 end:0x0217fae4
+
+src/utensil_menu_0204743c.cpp:
+    .text       start:0x0204743c end:0x020476f0
+    .data       start:0x0217fae4 end:0x0217fbd8
+
+src/utensil_menu_020476f0.cpp:
+    .text       start:0x020476f0 end:0x02047aec
+    .rodata     start:0x0214cca8 end:0x0214cf3c
+    .data       start:0x0217fbd8 end:0x0217fd24
+
+src/cook_confirm_02047aec.cpp:
+    .text       start:0x02047aec end:0x020483e0
+    .data       start:0x0217fd24 end:0x02180100
+
+src/cook_confirm_020483e0.cpp:
+    .text       start:0x020483e0 end:0x02048474
+    .rodata     start:0x0214cf3c end:0x0214cf54
+
+src/cook_confirm_02048474.cpp:
+    .text       start:0x02048474 end:0x020488f0
+    .rodata     start:0x0214cf54 end:0x0214d040
+
+src/cook_result_020488f0.cpp:
+    .text       start:0x020488f0 end:0x02049e2c
+    .rodata     start:0x0214d040 end:0x0214d060
+    .data       start:0x02180100 end:0x021806b0
+
+src/cook_result_02049e2c.cpp:
+    .text       start:0x02049e2c end:0x0204abdc
+    .data       start:0x021806b0 end:0x0218120c
+
+src/fryingpan_0204abdc.cpp:
+    .text       start:0x0204abdc end:0x0204b2e0
+    .rodata     start:0x0214d060 end:0x0214d0ac
+    .data       start:0x0218120c end:0x0218128c
+
+src/weather_channel_0204b2e0.cpp:
+    .text       start:0x0204b2e0 end:0x0204b9b4
+    .rodata     start:0x0214d0ac end:0x0214d0e4
+    .data       start:0x0218128c end:0x0218140c
+
+src/shopping_channel_0204b9b4.cpp:
+    .text       start:0x0204b9b4 end:0x0204c7b4
+    .rodata     start:0x0214d0e4 end:0x0214d0f4
+    .data       start:0x0218140c end:0x02181498
+
+src/sprite_info_channel_0204c7b4.cpp:
+    .text       start:0x0204c7b4 end:0x0204d3bc
+    .data       start:0x02181498 end:0x021815a8
+
+src/sprite_info_channel_0204d3bc.cpp:
+    .text       start:0x0204d3bc end:0x0204d460
+    .rodata     start:0x0214d0f4 end:0x0214d150
+
+src/farm_king_channel_0204d460.cpp:
+    .text       start:0x0204d460 end:0x0204d820
+    .data       start:0x021815a8 end:0x02181690
+
+src/farm_king_channel_0204d820.cpp:
+    .text       start:0x0204d820 end:0x0204dbd8
+    .data       start:0x02181690 end:0x021816f0
+
+src/music_channel_0204dbd8.cpp:
+    .text       start:0x0204dbd8 end:0x0204e20c
+    .data       start:0x021816f0 end:0x02181898
+
+src/music_player_0204e20c.cpp:
+    .text       start:0x0204e20c end:0x0204eecc
+    .data       start:0x02181898 end:0x021819b0
+
+src/music_player_0204eecc.cpp:
+    .text       start:0x0204eecc end:0x0204f090
+    .rodata     start:0x0214d150 end:0x0214d260
+
+src/valley_news_0204f090.cpp:
+    .text       start:0x0204f090 end:0x0204f33c
+    .data       start:0x021819b0 end:0x02181b34
+
+src/valley_news_0204f33c.cpp:
+    .text       start:0x0204f33c end:0x0204f798
+    .rodata     start:0x0214d260 end:0x0214d280
+
+src/valley_news_0204f798.cpp:
+    .text       start:0x0204f798 end:0x0204fdd4
+    .rodata     start:0x0214d280 end:0x0214d2fc
+
+src/drama_channel_0204fdd4.cpp:
+    .text       start:0x0204fdd4 end:0x020508e4
+    .rodata     start:0x0214d2fc end:0x0214d3f8
+    .data       start:0x02181b34 end:0x02181d48
+
+src/tutorial_channel_020508e4.cpp:
+    .text       start:0x020508e4 end:0x02050e10
+    .data       start:0x02181d48 end:0x02181ea8
+
+src/tutorial_menu_02050e10.cpp:
+    .text       start:0x02050e10 end:0x02051854
+    .data       start:0x02181ea8 end:0x021821f8
+
+src/tutorial_menu_02051854.cpp:
+    .text       start:0x02051854 end:0x0205226c
+    .data       start:0x021821f8 end:0x02182518
+
+src/tutorial_menu_0205226c.cpp:
+    .text       start:0x0205226c end:0x02052594
+    .rodata     start:0x0214d3f8 end:0x0214d404
+
+src/quiz_channel_02052594.cpp:
+    .text       start:0x02052594 end:0x02052ddc
+    .rodata     start:0x0214d404 end:0x0214d51c
+    .data       start:0x02182518 end:0x021825a0
+
+src/scripted_program_02052ddc.cpp:
+    .text       start:0x02052ddc end:0x02052eb0
+    .rodata     start:0x0214d51c end:0x0214d52c
+
+src/scripted_program_02052eb0.cpp:
+    .text       start:0x02052eb0 end:0x02053218
+    .data       start:0x021825a0 end:0x021825e4
+
+src/station_program_02053218.cpp:
+    .text       start:0x02053218 end:0x02053920
+    .data       start:0x021825e4 end:0x021826e0
+
+src/sprite_station_02053920.cpp:
+    .text       start:0x02053920 end:0x0205457c
+    .rodata     start:0x0214d52c end:0x0214d640
+    .data       start:0x021826e0 end:0x021828dc
+
+src/card_table_0205457c.cpp:
+    .text       start:0x0205457c end:0x020594ac
+    .data       start:0x021828dc end:0x02183298
+
+src/card_game_020594ac.cpp:
+    .text       start:0x020594ac end:0x0205a558
+    .rodata     start:0x0214d640 end:0x0214d6e4
+
+src/card_game_0205a558.cpp:
+    .text       start:0x0205a558 end:0x0205be0c
+    .data       start:0x02183298 end:0x02183420
+
+src/card_game_0205be0c.cpp:
+    .text       start:0x0205be0c end:0x0205bf9c
+    .rodata     start:0x0214d6e4 end:0x0214d7e0
+
+src/contest_entry_0205bf9c.cpp:
+    .text       start:0x0205bf9c end:0x0205c660
+    .data       start:0x02183420 end:0x02183530
+
+src/contest_entry_0205c660.cpp:
+    .text       start:0x0205c660 end:0x02060844
+    .rodata     start:0x0214d7e0 end:0x0214d840
+    .data       start:0x02183530 end:0x02184cc0
+
+src/contest_entry_02060844.cpp:
+    .text       start:0x02060844 end:0x02060f7c
+    .rodata     start:0x0214d840 end:0x0214d8a4
+    .data       start:0x02184cc0 end:0x02184e18
+
+src/sprite_team_02060f7c.cpp:
+    .text       start:0x02060f7c end:0x02062d94
+    .rodata     start:0x0214d8a4 end:0x0214dc68
+    .data       start:0x02184e18 end:0x02185338
+    .bss        start:0x021bf958 end:0x021bf9c8
+
+src/sprite_rules_02062d94.cpp:
+    .text       start:0x02062d94 end:0x02063d58
+    .data       start:0x02185338 end:0x02185758
+
+src/sprite_days_02063d58.cpp:
+    .text       start:0x02063d58 end:0x02065f40
+    .rodata     start:0x0214dc68 end:0x0214df74
+    .data       start:0x02185758 end:0x02185c40
+
+src/wholemap_02065f40.cpp:
+    .text       start:0x02065f40 end:0x02066924
+    .data       start:0x02185c40 end:0x0218603c
+    .bss        start:0x021bf9c8 end:0x021bf9d8
+
+src/wholemap_02066924.cpp:
+    .text       start:0x02066924 end:0x0206928c
+    .rodata     start:0x0214df74 end:0x0214e030
+    .data       start:0x0218603c end:0x02186348
+
+src/wholemap_0206928c.cpp:
+    .text       start:0x0206928c end:0x02069b88
+    .data       start:0x02186348 end:0x021865a8
+
+src/list_cursor_02069b88.cpp:
+    .text       start:0x02069b88 end:0x0206a03c
+
+src/list_cursor_0206a03c.cpp:
+    .text       start:0x0206a03c end:0x0206a5e8
+    .data       start:0x021865a8 end:0x021865b0
+
+src/list_cursor_0206a5e8.cpp:
+    .text       start:0x0206a5e8 end:0x0206a694
+    .data       start:0x021865b0 end:0x021865b4
+
+src/shop_0206a694.cpp:
+    .text       start:0x0206a694 end:0x0206e630
+    .rodata     start:0x0214e030 end:0x0214edfc
+
+src/shop_menu_0206e630.cpp:
+    .text       start:0x0206e630 end:0x0206fc2c
+    .rodata     start:0x0214edfc end:0x0214f314
+    .data       start:0x021865b4 end:0x0218672c
+    .bss        start:0x021bf9d8 end:0x021bfc40
+
+src/sell_menu_0206fc2c.cpp:
+    .text       start:0x0206fc2c end:0x02072dc8
+    .rodata     start:0x0214f314 end:0x0214f434
+    .data       start:0x0218672c end:0x02186c78
+
+src/shop_02072dc8.cpp:
+    .text       start:0x02072dc8 end:0x02073e80
+    .rodata     start:0x0214f434 end:0x0214f6a8
+    .data       start:0x02186c78 end:0x02186e00
+    .bss        start:0x021bfc40 end:0x021bfe40
+
+src/shop_02073e80.cpp:
+    .text       start:0x02073e80 end:0x02075478
+    .rodata     start:0x0214f6a8 end:0x0214f934
+    .data       start:0x02186e00 end:0x02186f80
+    .bss        start:0x021bfe40 end:0x021bffc0
+
+src/shop_02075478.cpp:
+    .text       start:0x02075478 end:0x02076b70
+    .rodata     start:0x0214f934 end:0x0214fbf0
+    .data       start:0x02186f80 end:0x02187100
+    .bss        start:0x021bffc0 end:0x021c0170
+
+src/shop_02076b70.cpp:
+    .text       start:0x02076b70 end:0x02077b48
+    .rodata     start:0x0214fbf0 end:0x0214feac
+    .data       start:0x02187100 end:0x02187280
+    .bss        start:0x021c0170 end:0x021c03e0
+
+src/shop_02077b48.cpp:
+    .text       start:0x02077b48 end:0x02079a80
+    .rodata     start:0x0214feac end:0x02150228
+    .data       start:0x02187280 end:0x021874a8
+    .bss        start:0x021c03e0 end:0x021c0650
+
+src/shop_02079a80.cpp:
+    .text       start:0x02079a80 end:0x0207b178
+    .rodata     start:0x02150228 end:0x021506f4
+    .data       start:0x021874a8 end:0x02187630
+    .bss        start:0x021c0650 end:0x021c0a10
+
+src/medal_shop_0207b178.cpp:
+    .text       start:0x0207b178 end:0x0207c708
+    .rodata     start:0x021506f4 end:0x021507fc
+    .data       start:0x02187630 end:0x02187a10
+
+src/shop_0207c708.cpp:
+    .text       start:0x0207c708 end:0x0207eaf0
+    .rodata     start:0x021507fc end:0x021509f8
+    .data       start:0x02187a10 end:0x021880e8
+    .bss        start:0x021c0a10 end:0x021c0ba8
+
+src/shop_0207eaf0.cpp:
+    .text       start:0x0207eaf0 end:0x020801e4
+    .rodata     start:0x021509f8 end:0x02150bac
+    .data       start:0x021880e8 end:0x02188268
+    .bss        start:0x021c0ba8 end:0x021c0c50
+
+src/shop_020801e4.cpp:
+    .text       start:0x020801e4 end:0x02081078
+    .rodata     start:0x02150bac end:0x02150d30
+    .data       start:0x02188268 end:0x02188488
+    .bss        start:0x021c0c50 end:0x021c0cc8
+
+src/shop_02081078.cpp:
+    .text       start:0x02081078 end:0x02081ce8
+    .rodata     start:0x02150d30 end:0x02150e84
+    .data       start:0x02188488 end:0x021885f8
+    .bss        start:0x021c0cc8 end:0x021c0d10
+
+src/shop_02081ce8.cpp:
+    .text       start:0x02081ce8 end:0x020832dc
+    .rodata     start:0x02150e84 end:0x02151174
+    .data       start:0x021885f8 end:0x02188770
+    .bss        start:0x021c0d10 end:0x021c0e00
+
+src/console_state_020832dc.cpp:
+    .text       start:0x020832dc end:0x02085714
+    .rodata     start:0x02151174 end:0x0215119c
+    .data       start:0x02188770 end:0x021888b4
+
+src/console_game_02085714.cpp:
+    .text       start:0x02085714 end:0x0208f15c
+    .rodata     start:0x0215119c end:0x021526d8
+    .data       start:0x021888b4 end:0x0218899c
+
+src/console_screen_game_0208f15c.cpp:
+    .text       start:0x0208f15c end:0x0209864c
+    .rodata     start:0x021526d8 end:0x02152928
+    .data       start:0x0218899c end:0x02188aac
+    .bss        start:0x021c0e00 end:0x021c0e20
+
+src/touch_fx_0209864c.cpp:
+    .text       start:0x0209864c end:0x020986f8
+    .rodata     start:0x02152928 end:0x02152970
+
+src/cartridge_020986f8.cpp:
+    .text       start:0x020986f8 end:0x02099070
+    .data       start:0x02188aac end:0x02188b9c
+
+src/festival_02099070.cpp:
+    .text       start:0x02099070 end:0x0209917c
+    .rodata     start:0x02152970 end:0x021529a8
+    .data       start:0x02188b9c end:0x02188bb4
+
+src/entity_0209917c.cpp:
+    .text       start:0x0209917c end:0x0209df78
+    .rodata     start:0x021529a8 end:0x02152a30
+    .data       start:0x02188bb4 end:0x02188bf4
+
+src/recipe_book_0209df78.cpp:
+    .text       start:0x0209df78 end:0x0209e51c
+    .data       start:0x02188bf4 end:0x02189074
+
+src/cooking_0209e51c.cpp:
+    .text       start:0x0209e51c end:0x0209e580
+    .rodata     start:0x02152a30 end:0x02152b28
+
+src/animal_0209e580.cpp:
+    .text       start:0x0209e580 end:0x020a0344
+    .rodata     start:0x02152b28 end:0x02152c44
+    .data       start:0x02189074 end:0x02189a60
+    .bss        start:0x021c0e20 end:0x021c0e24
+
+src/harvest_sprite_020a0344.cpp:
+    .text       start:0x020a0344 end:0x020a0b54
+    .data       start:0x02189a60 end:0x02189b30
+
+src/event_flags_020a0b54.cpp:
+    .text       start:0x020a0b54 end:0x020a0db4
+    .rodata     start:0x02152c44 end:0x02152c60
+
+src/game_vars_020a0db4.cpp:
+    .text       start:0x020a0db4 end:0x020a0f58
+    .data       start:0x02189b30 end:0x02189b80
+
+src/game_data_020a0f58.cpp:
+    .text       start:0x020a0f58 end:0x020a5104
+    .rodata     start:0x02152c60 end:0x02152cd4
+    .data       start:0x02189b80 end:0x02189fc0
+
+src/game_data_dtors_020a5104.cpp:
+    .text       start:0x020a5104 end:0x020a5184
+    .data       start:0x02189fc0 end:0x0218a060
+
+src/farm_building_020a5184.cpp:
+    .text       start:0x020a5184 end:0x020a61a4
+    .rodata     start:0x02152cd4 end:0x02152e00
+
+src/barn_020a61a4.cpp:
+    .text       start:0x020a61a4 end:0x020a8398
+    .data       start:0x0218a060 end:0x0218a0a0
+    .bss        start:0x021c0e24 end:0x021c0e28
+
+src/unk/unk_020a8398.cpp:
+    .text       start:0x020a8398 end:0x020a8ce8
+
+src/item_class_020a8ce8.cpp:
+    .text       start:0x020a8ce8 end:0x020a9470
+    .data       start:0x0218a0a0 end:0x0218a148
+
+src/item_020a9470.cpp:
+    .text       start:0x020a9470 end:0x020ab1f0
+    .data       start:0x0218a148 end:0x0218a150
+
+src/item_price_020ab1f0.cpp:
+    .text       start:0x020ab1f0 end:0x020ab208
+
+src/unk/unk_020ab208.cpp:
+    .text       start:0x020ab208 end:0x020ab220
+    .rodata     start:0x02152e00 end:0x02154104
+
+src/gift_020ab220.cpp:
+    .text       start:0x020ab220 end:0x020ac9a0
+
+src/item_msg_archive_020ac9a0.cpp:
+    .text       start:0x020ac9a0 end:0x020acaec
+    .data       start:0x0218a150 end:0x0218a1c8
+    .bss        start:0x021c0e28 end:0x021c0e2c
+
+src/npc_020acaec.cpp:
+    .text       start:0x020acaec end:0x020af8fc
+
+src/npc_020af8fc.cpp:
+    .text       start:0x020af8fc end:0x020afba4
+    .data       start:0x0218a1c8 end:0x0218a208
+
+src/unk/unk_020afba4.cpp:
+    .text       start:0x020afba4 end:0x020b0378
+
+src/plowarea_del_020b0378.cpp:
+    .text       start:0x020b0378 end:0x020b0514
+    .data       start:0x0218a208 end:0x0218a220
+
+src/field_020b0514.cpp:
+    .text       start:0x020b0514 end:0x020b53ac
+    .rodata     start:0x02154104 end:0x02154360
+    .bss        start:0x021c0e2c end:0x021c0e6c
+
+src/dropdata_020b53ac.cpp:
+    .text       start:0x020b53ac end:0x020b5c10
+    .rodata     start:0x02154360 end:0x0215437c
+    .data       start:0x0218a220 end:0x0218a234
+
+src/crop_020b5c10.cpp:
+    .text       start:0x020b5c10 end:0x020b5ca8
+    .rodata     start:0x0215437c end:0x02154498
+
+src/save_game_020b5ca8.cpp:
+    .text       start:0x020b5ca8 end:0x020b7370
+    .data       start:0x0218a234 end:0x0218a2ec
+
+src/unk/unk_020b7370.cpp:
+    .text       start:0x020b7370 end:0x020b7fa0
+    .rodata     start:0x02154498 end:0x02154530
+
+src/unk/unk_020b7fa0.cpp:
+    .text       start:0x020b7fa0 end:0x020b8c20
+    .rodata     start:0x02154530 end:0x021545c8
+
+src/basket_020b8c20.cpp:
+    .text       start:0x020b8c20 end:0x020b8c90
+    .data       start:0x0218a2ec end:0x0218a308
+
+src/inventory_020b8c90.cpp:
+    .text       start:0x020b8c90 end:0x020ba278
+    .rodata     start:0x021545c8 end:0x021545d0
+
+src/item_view_020ba278.cpp:
+    .text       start:0x020ba278 end:0x020ba4b8
+    .data       start:0x0218a308 end:0x0218a39c
+
+src/entity_name_020ba4b8.cpp:
+    .text       start:0x020ba4b8 end:0x020badb8
+    .data       start:0x0218a39c end:0x0218aa1c
+
+src/time_util_020badb8.cpp:
+    .text       start:0x020badb8 end:0x020bb238
+    .rodata     start:0x021545d0 end:0x02154620
+    .data       start:0x0218aa1c end:0x0218aa20
+
+src/game_clock_020bb238.cpp:
+    .text       start:0x020bb238 end:0x020bb3f8
+    .data       start:0x0218aa20 end:0x0218aa70
+
+src/rucksack_level_020bb3f8.cpp:
+    .text       start:0x020bb3f8 end:0x020bb490
+    .data       start:0x0218aa70 end:0x0218aa84
+
+src/tool_level_020bb490.cpp:
+    .text       start:0x020bb490 end:0x020bb540
+    .rodata     start:0x02154620 end:0x02154624
+
+src/tool_level_020bb540.cpp:
+    .text       start:0x020bb540 end:0x020bb5cc
+    .rodata     start:0x02154624 end:0x0215462c
+
+src/pedometer_020bb5cc.cpp:
+    .text       start:0x020bb5cc end:0x020bbab8
+    .rodata     start:0x0215462c end:0x02154638
+    .data       start:0x0218aa84 end:0x0218aa8c
+
+src/game_flags_020bbab8.cpp:
+    .text       start:0x020bbab8 end:0x020bc40c
+
+src/weather_020bc40c.cpp:
+    .text       start:0x020bc40c end:0x020bc9d8
+    .rodata     start:0x02154638 end:0x02154678
+
+src/fade_020bc9d8.cpp:
+    .text       start:0x020bc9d8 end:0x020bddd0
+    .rodata     start:0x02154678 end:0x02154690
+    .bss        start:0x021c0e6c end:0x021c0e8c
+
+src/file_020bddd0.cpp:
+    .text       start:0x020bddd0 end:0x020bde2c
+    .bss        start:0x021c0e8c end:0x021c0e90
+
+src/sys/file_020bde2c.cpp:
+    .text       start:0x020bde2c end:0x020bdfd4
+
+src/sys/font_020bdfd4.cpp:
+    .text       start:0x020bdfd4 end:0x020bea98
+    .data       start:0x0218aa8c end:0x0218aba8
+    .bss        start:0x021c0e90 end:0x021c0e94
+
+src/sys/input_020bea98.cpp:
+    .text       start:0x020bea98 end:0x020bf1f8
+    .bss        start:0x021c0e94 end:0x021c0ee8
+
+src/sys/heap_020bf1f8.cpp:
+    .text       start:0x020bf1f8 end:0x020bf2a0
+    .bss        start:0x021c0ee8 end:0x021c0eec
+
+src/sys/palette_020bf2a0.cpp:
+    .text       start:0x020bf2a0 end:0x020c066c
+    .init       start:0x021479b8 end:0x02147ba8
+    .rodata     start:0x02154690 end:0x02154914
+    .ctor       start:0x02174654 end:0x02174658
+    .data       start:0x0218aba8 end:0x0218ac88
+    .bss        start:0x021c0eec end:0x021c6728
+
+src/sys/random_020c066c.cpp:
+    .text       start:0x020c066c end:0x020c0760
+    .data       start:0x0218ac88 end:0x0218ac8c
+
+src/sys/sound_020c0760.cpp:
+    .text       start:0x020c0760 end:0x020c0ab8
+    .bss        start:0x021c6728 end:0x022b6814
+
+src/sys/util_020c0ab8.cpp:
+    .text       start:0x020c0ab8 end:0x020c0d50
+    .bss        start:0x022b6814 end:0x022b6cc8
+
+src/sys/archive_020c0d50.cpp:
+    .text       start:0x020c0d50 end:0x020c1570
+    .data       start:0x0218ac8c end:0x0218ae24
+
+src/unk/unk_020c1570.cpp:
+    .text       start:0x020c1570 end:0x020c243c
+    .init       start:0x02147ba8 end:0x02147be8
+    .ctor       start:0x02174658 end:0x0217465c
+    .bss        start:0x022b6cc8 end:0x022b72d0
+
+src/unk/unk_020c243c.cpp:
+    .text       start:0x020c243c end:0x020c32bc
+    .rodata     start:0x02154914 end:0x02154a38
+    .bss        start:0x022b72d0 end:0x022b72ec
+
+src/unk/unk_020c32bc.cpp:
+    .text       start:0x020c32bc end:0x020d6bd8
+    .rodata     start:0x02154a38 end:0x02154d80
+    .data       start:0x0218ae24 end:0x0218b26c
+    .bss        start:0x022b72ec end:0x022b731c
+
+src/sprite_work_020d6bd8.cpp:
+    .text       start:0x020d6bd8 end:0x020d7904
+    .bss        start:0x022b731c end:0x022b9e6c
+
+src/sprite_work_020d7904.cpp:
+    .text       start:0x020d7904 end:0x020ddeb8
+    .rodata     start:0x02154d80 end:0x021555a4
+    .data       start:0x0218b26c end:0x0218b2e8
+
+src/sprite_jobs_020ddeb8.cpp:
+    .text       start:0x020ddeb8 end:0x020e00e8
+    .rodata     start:0x021555a4 end:0x021555b8
+
+src/static_entity_020e00e8.cpp:
+    .text       start:0x020e00e8 end:0x020e0d74
+    .rodata     start:0x021555b8 end:0x021556b0
+    .data       start:0x0218b2e8 end:0x0218b32c
+    .bss        start:0x022b9e6c end:0x022ba130
+
+src/unk/unk_020e0d74.cpp:
+    .text       start:0x020e0d74 end:0x020e40c4
+    .rodata     start:0x021556b0 end:0x021558f8
+    .data       start:0x0218b32c end:0x0218b400
+
+src/sconmap_020e40c4.cpp:
+    .text       start:0x020e40c4 end:0x020e50b4
+    .rodata     start:0x021558f8 end:0x021558fc
+    .data       start:0x0218b400 end:0x0218b4e4
+    .bss        start:0x022ba130 end:0x022ba210
+
+src/unk/unk_020e50b4.cpp:
+    .text       start:0x020e50b4 end:0x020e7388
+    .rodata     start:0x021558fc end:0x02155934
+    .bss        start:0x022ba210 end:0x022ba268
+
+src/tool_action_020e7388.cpp:
+    .text       start:0x020e7388 end:0x020e7db0
+    .rodata     start:0x02155934 end:0x0215594c
+
+src/fishing_020e7db0.cpp:
+    .text       start:0x020e7db0 end:0x020e829c
+    .rodata     start:0x0215594c end:0x02155ac4
+    .bss        start:0x022ba268 end:0x022ba26c
+
+src/fishing_020e829c.cpp:
+    .text       start:0x020e829c end:0x020e8700
+    .data       start:0x0218b4e4 end:0x0218b57c
+
+src/fishing_020e8700.cpp:
+    .text       start:0x020e8700 end:0x020e9264
+
+src/fishing_020e9264.cpp:
+    .text       start:0x020e9264 end:0x020ea030
+    .rodata     start:0x02155ac4 end:0x021561cc
+
+src/entity_020ea030.cpp:
+    .text       start:0x020ea030 end:0x020eacfc
+    .data       start:0x0218b57c end:0x0218b5d4
+
+src/map_warp_020eacfc.cpp:
+    .text       start:0x020eacfc end:0x020eb1c4
+
+src/map_area_020eb1c4.cpp:
+    .text       start:0x020eb1c4 end:0x020ebdc0
+    .data       start:0x0218b5d4 end:0x0218be70
+
+src/map_area_020ebdc0.cpp:
+    .text       start:0x020ebdc0 end:0x020ebe58
+    .rodata     start:0x021561cc end:0x02156244
+
+src/map_anim_020ebe58.cpp:
+    .text       start:0x020ebe58 end:0x020ec5b4
+    .data       start:0x0218be70 end:0x0218bf5c
+
+src/map_020ec5b4.cpp:
+    .text       start:0x020ec5b4 end:0x020ec63c
+    .data       start:0x0218bf5c end:0x0218bfac
+
+src/map_020ec63c.cpp:
+    .text       start:0x020ec63c end:0x020f2080
+    .rodata     start:0x02156244 end:0x0215676c
+    .data       start:0x0218bfac end:0x0218bff8
+
+src/maker_020f2080.cpp:
+    .text       start:0x020f2080 end:0x020f2954
+    .rodata     start:0x0215676c end:0x02156798
+    .bss        start:0x022ba26c end:0x022ba270
+
+src/human_npc_020f2954.cpp:
+    .text       start:0x020f2954 end:0x020f3748
+    .bss        start:0x022ba270 end:0x022bc084
+
+src/human_npc_020f3748.cpp:
+    .text       start:0x020f3748 end:0x020f3778
+    .data       start:0x0218bff8 end:0x0218c04c
+
+src/human_npc_mine_020f3778.cpp:
+    .text       start:0x020f3778 end:0x020f7c9c
+    .rodata     start:0x02156798 end:0x021573c0
+    .data       start:0x0218c04c end:0x0218c074
+    .bss        start:0x022bc084 end:0x022bc08c
+
+src/unk/unk_020f7c9c.cpp:
+    .text       start:0x020f7c9c end:0x020f7e20
+    .bss        start:0x022bc08c end:0x022bc0cc
+
+src/pet_020f7e20.cpp:
+    .text       start:0x020f7e20 end:0x020fe49c
+    .rodata     start:0x021573c0 end:0x021575b8
+    .data       start:0x0218c074 end:0x0218c170
+
+src/player_020fe49c.cpp:
+    .text       start:0x020fe49c end:0x0210e8b4
+    .rodata     start:0x021575b8 end:0x021576bc
+    .data       start:0x0218c170 end:0x0218c314
+    .bss        start:0x022bc0cc end:0x022bc130
+
+src/player_0210e8b4.cpp:
+    .text       start:0x0210e8b4 end:0x0210e904
+
+src/player_0210e904.cpp:
+    .text       start:0x0210e904 end:0x02113214
+
+src/player_talk_02113214.cpp:
+    .text       start:0x02113214 end:0x02113418
+    .rodata     start:0x021576bc end:0x021579ac
+
+src/player_02113418.cpp:
+    .text       start:0x02113418 end:0x02113dd0
+
+src/player_mine_02113dd0.cpp:
+    .text       start:0x02113dd0 end:0x02114130
+    .rodata     start:0x021579ac end:0x02157acc
+
+src/player_events_02114130.cpp:
+    .text       start:0x02114130 end:0x02117154
+    .rodata     start:0x02157acc end:0x02157b60
+
+src/field_scene_02117154.cpp:
+    .text       start:0x02117154 end:0x02119194
+    .data       start:0x0218c314 end:0x0218c3d8
+    .bss        start:0x022bc130 end:0x022bc94c
+
+src/field_scene_sprites_02119194.cpp:
+    .text       start:0x02119194 end:0x021192d0
+
+src/script_native_game.cpp:
+    .text       start:0x021192d0 end:0x0211f4f4
+    .rodata     start:0x02157b60 end:0x02157b98
+    .data       start:0x0218c3d8 end:0x0218c658
+
+src/state_msg_0211f4f4.cpp:
+    .text       start:0x0211f4f4 end:0x0211f590
+    .rodata     start:0x02157b98 end:0x02157bb4
+
+src/state_msg_0211f590.cpp:
+    .text       start:0x0211f590 end:0x0211f640
+    .rodata     start:0x02157bb4 end:0x02157c54
+
+src/unk/unk_0211f640.cpp:
+    .text       start:0x0211f640 end:0x02120d74
+    .data       start:0x0218c658 end:0x0218c6a4
+
+src/move_list_02120d74.cpp:
+    .text       start:0x02120d74 end:0x0212119c
+
+src/clock_hud_0212119c.cpp:
+    .text       start:0x0212119c end:0x02121874
+    .rodata     start:0x02157c54 end:0x02157c90
+
+src/clock_hud_02121874.cpp:
+    .text       start:0x02121874 end:0x02122568
+    .data       start:0x0218c6a4 end:0x0218c780
+
+src/stamina_02122568.cpp:
+    .text       start:0x02122568 end:0x021226c8
+    .rodata     start:0x02157c90 end:0x02157c98
+
+src/stamina_021226c8.cpp:
+    .text       start:0x021226c8 end:0x0212286c
+    .rodata     start:0x02157c98 end:0x02157de0
+
+src/unk/unk_0212286c.cpp:
+    .text       start:0x0212286c end:0x02124ebc
+    .rodata     start:0x02157de0 end:0x02158088
+    .data       start:0x0218c780 end:0x0218c838
+
+src/unk/unk_02124ebc.cpp:
+    .text       start:0x02124ebc end:0x02124fdc
+    .data       start:0x0218c838 end:0x0218c858
+
+src/effect_02124fdc.cpp:
+    .text       start:0x02124fdc end:0x021271a8
+    .init       start:0x02147be8 end:0x02147c3c
+    .rodata     start:0x02158088 end:0x0215893c
+    .ctor       start:0x0217465c end:0x02174660
+    .data       start:0x0218c858 end:0x0218c8e4
+    .bss        start:0x022bc94c end:0x022bd54c
+
+src/unk/unk_021271a8.cpp:
+    .text       start:0x021271a8 end:0x021271d8
+    .rodata     start:0x0215893c end:0x0215896c
+
+src/unk/unk_021271d8.cpp:
+    .text       start:0x021271d8 end:0x0212727c
+    .bss        start:0x022bd54c end:0x022bd60c
+
+src/effect_0212727c.cpp:
+    .text       start:0x0212727c end:0x021276fc
+    .data       start:0x0218c8e4 end:0x0218c8f8
+
+src/boy_021276fc.cpp:
+    .text       start:0x021276fc end:0x02127784
+    .data       start:0x0218c8f8 end:0x0218ca10
+
+src/boy_02127784.cpp:
+    .text       start:0x02127784 end:0x02127d7c
+    .rodata     start:0x0215896c end:0x02158970
+    .bss        start:0x022bd60c end:0x022bd710
+
+src/data/rodata_02158970.c:
+    .rodata     start:0x02158970 end:0x0216f77c
+
+src/script_runner_02127d7c.cpp:
+    .text       start:0x02127d7c end:0x02127e84
+    .data       start:0x0218ca10 end:0x0218cb7c
+
+src/script_runner_02127e84.cpp:
+    .text       start:0x02127e84 end:0x021280a0
+    .rodata     start:0x0216f77c end:0x0216f780
+
+src/scriptvm_021280a0.cpp:
+    .text       start:0x021280a0 end:0x0212b488
+    .data       start:0x0218cb7c end:0x0218cb84
+
+src/script_items_0212b488.cpp:
+    .text       start:0x0212b488 end:0x0212bd20
+
+src/script_vm_0212bd20.cpp:
+    .text       start:0x0212bd20 end:0x0212cb6c
+    .data       start:0x0218cb84 end:0x0218cbb8
+
+src/title_0212cb6c.cpp:
+    .text       start:0x0212cb6c end:0x021311e8
+    .rodata     start:0x0216f780 end:0x0216f890
+    .data       start:0x0218cbb8 end:0x0218cd3c
+
+src/data/data_0218cd3c.c:
+    .data       start:0x0218cd3c end:0x021bf4a4
+
+libs/nitro_system/fnd/NNS_FND_list.c:
+    .text       start:0x021311e8 end:0x021313f0
+
+libs/nitro_system/fnd/NNS_FND_heapcommon.c:
+    .text       start:0x021313f0 end:0x02131524
+    .bss        start:0x022bd710 end:0x022bd720
+
+libs/nitro_system/fnd/NNS_FND_frameheap.c:
+    .text       start:0x02131524 end:0x021317fc
+
+libs/nitro_system/snd/NNS_SND_main.c:
+    .text       start:0x021317fc end:0x0213191c
+    .bss        start:0x022bd720 end:0x022bd744
+
+libs/nitro_system/snd/NNS_SND_resource_mgr.c:
+    .text       start:0x0213191c end:0x02131a40
+    .bss        start:0x022bd744 end:0x022bd750
+
+libs/nitro_system/snd/NNS_SND_player.c:
+    .text       start:0x02131a40 end:0x021322c8
+    .bss        start:0x022bd750 end:0x022be028
+
+libs/nitro_system/snd/NNS_SND_stream.c:
+    .text       start:0x021322c8 end:0x021328e8
+    .bss        start:0x022be028 end:0x022be0f8
+
+libs/nitro_system/snd/NNS_SND_capture.c:
+    .text       start:0x021328e8 end:0x02132b6c
+    .bss        start:0x022be0f8 end:0x022be170
+
+libs/nitro_system/snd/NNS_SND_sndarc.c:
+    .text       start:0x02132b6c end:0x0213326c
+    .bss        start:0x022be170 end:0x022be174
+
+libs/nitro_system/snd/NNS_SND_heap.c:
+    .text       start:0x0213326c end:0x02133614
+
+libs/nitro_system/snd/NNS_SND_sndarc_loader.c:
+    .text       start:0x02133614 end:0x0213412c
+    .bss        start:0x022be174 end:0x022be1b0
+
+libs/nitro_system/snd/NNS_SND_sndarc_player.c:
+    .text       start:0x0213412c end:0x02134314
+
+libs/nitro_system/snd/NNS_SND_sndarc_stream.c:
+    .text       start:0x02134314 end:0x02135ba4
+    .rodata     start:0x0216f890 end:0x0216f954
+    .bss        start:0x022be1b0 end:0x022bf00c
+
+libs/nitro/fx/fx_sincos.c:
+    .rodata     start:0x0216f954 end:0x02173954
+
+libs/nitro_system/snd/NNS_SND_fader.c:
+    .text       start:0x02135ba4 end:0x02135c54
+
+libs/nitro/fx/fx_mtx22.c:
+    .text       start:0x02135c54 end:0x02135c78
+
+libs/nitro/fx/fx_cp.c:
+    .text       start:0x02135c78 end:0x02135d48
+
+libs/nitro/fx/fx_atan.c:
+    .text       start:0x02135d48 end:0x02135ef0
+    .rodata     start:0x02173954 end:0x02173a58
+
+libs/nitro/gx/gx.c:
+    .text       start:0x02135ef0 end:0x021361c8
+    .bss        start:0x022bf00c end:0x022bf010
+
+libs/nitro/gx/gxstate.c:
+    .text       start:0x021361c8 end:0x02136228
+
+libs/nitro/gx/gx_vramcnt.c:
+    .text       start:0x02136228 end:0x02136b70
+    .bss        start:0x022bf010 end:0x022bf02c
+
+libs/nitro/gx/gx_bgcnt.c:
+    .text       start:0x02136b70 end:0x02136fe0
+
+libs/nitro/gx/gx_g2.c:
+    .text       start:0x02136fe0 end:0x021370b0
+
+libs/nitro/gx/gx_load2d.c:
+    .text       start:0x021370b0 end:0x02137b18
+    .data       start:0x021bf4a4 end:0x021bf4ac
+    .bss        start:0x022bf02c end:0x022bf048
+
+libs/nitro/os/os_irqHandler.c:
+    .text       start:0x02137b18 end:0x02137b8c
+
+libs/nitro/os/os_irqTable.c:
+    .text       start:0x02137b8c end:0x02137c98
+    .data       start:0x021bf4ac end:0x021bf4bc
+    .bss        start:0x022bf048 end:0x022bf0a8
+
+libs/nitro/os/os_interrupt.c:
+    .text       start:0x02137c98 end:0x02137f40
+
+libs/nitro/os/os_spinLock.c:
+    .text       start:0x02137f40 end:0x021382cc
+    .bss        start:0x022bf0a8 end:0x022bf0ac
+
+libs/nitro/os/os_thread.c:
+    .text       start:0x021382cc end:0x02138b40
+    .bss        start:0x022bf0ac end:0x022bf328
+
+libs/nitro/os/os_context.c:
+    .text       start:0x02138b40 end:0x02138c34
+
+libs/nitro/os/os_emulator.c:
+    .text       start:0x02138c34 end:0x02138d88
+    .data       start:0x021bf4bc end:0x021bf4c0
+
+libs/nitro/os/os_message.c:
+    .text       start:0x02138d88 end:0x02138e2c
+
+libs/nitro/os/os_mutex.c:
+    .text       start:0x02138e2c end:0x0213901c
+
+libs/nitro/os/os_cache.c:
+    .text       start:0x0213901c end:0x021390ec
+
+libs/nitro/os/os_init.c:
+    .text       start:0x021390ec end:0x02139130
+
+libs/nitro/os/os_arena.c:
+    .text       start:0x02139130 end:0x0213947c
+    .bss        start:0x022bf328 end:0x022bf330
+
+libs/nitro/os/os_tcm.c:
+    .text       start:0x0213947c end:0x02139490
+
+libs/nitro/os/os_protectionUnit.c:
+    .text       start:0x02139490 end:0x021394b0
+
+libs/nitro/os/os_protectionRegion.c:
+    .text       start:0x021394b0 end:0x021394c0
+
+libs/nitro/os/os_exception.c:
+    .text       start:0x021394c0 end:0x021396bc
+    .bss        start:0x022bf330 end:0x022bf3bc
+
+libs/nitro/os/os_timer.c:
+    .text       start:0x021396bc end:0x021396d8
+    .bss        start:0x022bf3bc end:0x022bf3c0
+
+libs/nitro/os/os_tick.c:
+    .text       start:0x021396d8 end:0x021397c4
+    .bss        start:0x022bf3c0 end:0x022bf3d0
+
+libs/nitro/os/os_valarm.c:
+    .text       start:0x021397c4 end:0x02139820
+    .bss        start:0x022bf3d0 end:0x022bf3e4
+
+libs/nitro/os/os_system.c:
+    .text       start:0x02139820 end:0x021398c4
+
+libs/nitro/os/os_reset.c:
+    .text       start:0x021398c4 end:0x0213994c
+    .bss        start:0x022bf3e4 end:0x022bf3e8
+
+libs/nitro/os/os_ownerInfo.c:
+    .text       start:0x0213994c end:0x021399c4
+
+libs/nitro/os/os_vramExclusive.c:
+    .text       start:0x021399c4 end:0x021399f8
+    .bss        start:0x022bf3e8 end:0x022bf400
+
+libs/nitro/os/os_terminate_proc.c:
+    .text       start:0x021399f8 end:0x02139a14
+
+libs/nitro/mi/mi_wram.c:
+    .text       start:0x02139a14 end:0x02139a24
+
+libs/nitro/mi/mi_dma.c:
+    .text       start:0x02139a24 end:0x02139e54
+
+libs/nitro/mi/mi_memory.c:
+    .text       start:0x02139e54 end:0x0213a12c
+
+libs/nitro/mi/mi_swap.c:
+    .text       start:0x0213a12c end:0x0213a134
+
+libs/nitro/mi/mi_uncompress.c:
+    .text       start:0x0213a134 end:0x0213a2b8
+
+libs/nitro/mi/mi_dma_card.c:
+    .text       start:0x0213a2b8 end:0x0213a32c
+
+libs/nitro/mi/mi_init.c:
+    .text       start:0x0213a32c end:0x0213a344
+
+libs/nitro/snd/snd_interface.c:
+    .text       start:0x0213a344 end:0x0213a6fc
+
+libs/nitro/snd/snd_main.c:
+    .text       start:0x0213a6fc end:0x0213a75c
+    .bss        start:0x022bf400 end:0x022bf420
+
+libs/nitro/snd/snd_command.c:
+    .text       start:0x0213a75c end:0x0213aeac
+    .bss        start:0x022bf420 end:0x022c0f00
+
+libs/nitro/snd/snd_alarm.c:
+    .text       start:0x0213aeac end:0x0213af70
+    .bss        start:0x022c0f00 end:0x022c0f60
+
+libs/nitro/snd/snd_work.c:
+    .text       start:0x0213af70 end:0x0213b040
+    .bss        start:0x022c0f60 end:0x022c0f64
+
+libs/nitro/snd/snd_util.c:
+    .text       start:0x0213b040 end:0x0213b0b0
+    .rodata     start:0x02173a58 end:0x0217452c
+
+libs/nitro/snd/snd_bank.c:
+    .text       start:0x0213b0b0 end:0x0213b4a4
+
+libs/nitro/pxi/pxi_init.c:
+    .text       start:0x0213b4a4 end:0x0213b4b0
+
+libs/nitro/pxi/pxi_fifo.c:
+    .text       start:0x0213b4b0 end:0x0213b7cc
+    .bss        start:0x022c0f64 end:0x022c0fe8
+
+libs/nitro/fs/fs_command.c:
+    .text       start:0x0213b7cc end:0x0213b9b8
+
+libs/nitro/fs/fs_command_default.c:
+    .text       start:0x0213b9b8 end:0x0213c318
+    .rodata     start:0x0217452c end:0x02174550
+    .data       start:0x021bf4c0 end:0x021bf4c4
+
+libs/nitro/fs/fs_archive.c:
+    .text       start:0x0213c318 end:0x0213cbb4
+    .bss        start:0x022c0fe8 end:0x022c0ff8
+
+libs/nitro/fs/fs_file.c:
+    .text       start:0x0213cbb4 end:0x0213d0d4
+    .bss        start:0x022c0ff8 end:0x022c0ffc
+
+libs/nitro/fs/fs_rom.c:
+    .text       start:0x0213d0d4 end:0x0213d3bc
+    .data       start:0x021bf4c4 end:0x021bf4c8
+    .bss        start:0x022c0ffc end:0x022c1070
+
+libs/nitro/spi/spi_tp.c:
+    .text       start:0x0213d3bc end:0x0213dc54
+    .bss        start:0x022c1070 end:0x022c10ac
+
+libs/nitro/spi/spi_pm.c:
+    .text       start:0x0213dc54 end:0x0213e630
+    .bss        start:0x022c10ac end:0x022c1118
+
+libs/nitro/rtc/rtc_external.c:
+    .text       start:0x0213e630 end:0x0213ed38
+    .bss        start:0x022c1118 end:0x022c1140
+
+libs/nitro/rtc/rtc_internal.c:
+    .text       start:0x0213ed38 end:0x0213ed80
+
+libs/nitro/rtc/rtc_convert.c:
+    .text       start:0x0213ed80 end:0x0213ee3c
+
+libs/nitro/card/card_common.c:
+    .text       start:0x0213ee3c end:0x0213f184
+    .bss        start:0x022c1140 end:0x022c17e0
+
+libs/nitro/card/card_backup.c:
+    .text       start:0x0213f184 end:0x0213f70c
+
+libs/nitro/card/card_rom.c:
+    .text       start:0x0213f70c end:0x0213fdc0
+    .bss        start:0x022c17e0 end:0x022c1a20
+
+libs/nitro/card/card_request.c:
+    .text       start:0x0213fdc0 end:0x0213ffa0
+
+libs/nitro/card/card_pullOut.c:
+    .text       start:0x0213ffa0 end:0x02140110
+    .bss        start:0x022c1a20 end:0x022c1a2c
+
+libs/nitro/ctrdg/ctrdg.c:
+    .text       start:0x02140110 end:0x02140428
+    .bss        start:0x022c1a2c end:0x022c1a40
+
+libs/nitro/ctrdg/ctrdg_init.c:
+    .text       start:0x02140428 end:0x02140660
+    .bss        start:0x022c1a40 end:0x022c1b20
+
+libs/nitro/ctrdg/ctrdg_proc.c:
+    .text       start:0x02140660 end:0x021406e4
+
+libs/msl/MSL_ARM_abort_exit.c:
+    .text       start:0x021406e4 end:0x0214087c
+    .bss        start:0x022c1b20 end:0x022c1d50
+
+libs/msl/MSL_Common_ansi_files.c:
+    .text       start:0x0214087c end:0x021408fc
+    .data       start:0x021bf4c8 end:0x021bf5ac
+
+libs/msl/MSL_Common_buffer_io.c:
+    .text       start:0x021408fc end:0x021409b8
+
+libs/msl/MSL_Common_file_io.c:
+    .text       start:0x021409b8 end:0x02140aa0
+
+libs/msl/MSL_Common_mbstring.c:
+    .text       start:0x02140aa0 end:0x02140b80
+    .data       start:0x021bf5ac end:0x021bf7c8
+
+libs/msl/MSL_Common_mem.c:
+    .text       start:0x02140b80 end:0x02140c2c
+
+libs/msl/MSL_Common_mem_funcs.c:
+    .text       start:0x02140c2c end:0x02140cdc
+
+libs/msl/MSL_Common_printf.c:
+    .text       start:0x02140cdc end:0x02142e10
+    .rodata     start:0x02174550 end:0x02174650
+    .data       start:0x021bf7c8 end:0x021bf808
+
+libs/msl/MSL_Common_signal.c:
+    .text       start:0x02142e10 end:0x02142f40
+    .bss        start:0x022c1d50 end:0x022c206c
+
+libs/msl/MSL_Common_string.c:
+    .text       start:0x02142f40 end:0x021431c4
+
+libs/msl/MSL_DPMath_s_copysign.c:
+    .text       start:0x021431c4 end:0x021431ec
+
+libs/msl/MSL_DPMath_s_fabs.c:
+    .text       start:0x021431ec end:0x0214320c
+
+libs/msl/MSL_DPMath_s_frexp.c:
+    .text       start:0x0214320c end:0x021432c8
+
+libs/msl/MSL_DPMath_s_ldexp.c:
+    .text       start:0x021432c8 end:0x02143514
+
+libs/msl/MSL_fp_ansi.c:
+    .text       start:0x02143514 end:0x02143ea8
+    .data       start:0x021bf808 end:0x021bf8dc
+
+libs/msl/MSL_math.c:
+    .text       start:0x02143ea8 end:0x02143fc0
+
+libs/runtime/RUNTIME_d_add.c:
+    .text       start:0x02143fc0 end:0x021442d8
+
+libs/runtime/RUNTIME_d_dtoull.c:
+    .text       start:0x021442d8 end:0x02144364
+
+libs/runtime/RUNTIME_d_mul.c:
+    .text       start:0x02144364 end:0x021446e0
+
+libs/runtime/RUNTIME_d_sub.c:
+    .text       start:0x021446e0 end:0x02144cb8
+
+libs/runtime/RUNTIME_f_cmp.c:
+    .text       start:0x02144cb8 end:0x02144f0c
+
+libs/runtime/RUNTIME_f_div.c:
+    .text       start:0x02144f0c end:0x021452c4
+
+libs/runtime/RUNTIME_f_ftoi.c:
+    .text       start:0x021452c4 end:0x021452f8
+
+libs/runtime/RUNTIME_f_ftou.c:
+    .text       start:0x021452f8 end:0x02145338
+
+libs/runtime/RUNTIME_f_itof.c:
+    .text       start:0x02145338 end:0x021453c8
+
+libs/runtime/RUNTIME_f_mul.c:
+    .text       start:0x021453c8 end:0x021455b4
+
+libs/runtime/RUNTIME_f_sub.c:
+    .text       start:0x021455b4 end:0x021459ec
+
+libs/runtime/RUNTIME_ll_div.c:
+    .text       start:0x021459ec end:0x02145a34
+
+libs/runtime/RUNTIME_s32_div_f.c:
+    .text       start:0x02145a34 end:0x02145e24
+
+libs/runtime/RUNTIME_ieee_status.c:
+    .text       start:0x02145e24 end:0x02145e28
+
+libs/runtime/RUNTIME_ARM_semihosted_console_io.c:
+    .text       start:0x02145e28 end:0x0214618c
+
+libs/runtime/unk_0214618c.c:
+    .text       start:0x0214618c end:0x02147348
+
+libs/runtime/RUNTIME_CPLUS_StaticInitializers.c:
+    .text       start:0x02147348 end:0x02147570
+    .data       start:0x021bf8dc end:0x021bf900
+    .bss        start:0x022c206c end:0x022c2080
+
+libs/runtime/unk_02147570.c:
+    .text       start:0x02147570 end:0x021478e8
+
+libs/runtime/RUNTIME_NITRO_eabi_init.c:
+    .text       start:0x021478e8 end:0x021478f4
+

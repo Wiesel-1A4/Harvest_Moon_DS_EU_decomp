@@ -1,0 +1,523 @@
+// Shop state 0x44 (game/ShopState.h): constructor, destructors, update, draw, leaving, buying.
+
+#include "game/ShopState.h"
+
+/*
+ * State 0x44 (vtable data_02187298), reached from the telephone menu (Supermarket): goods with
+ * unkC set are bought with a quantity (ListCursor_UpdateQuantity), the others directly; goods 0x188 shows
+ * a text per language.
+ */
+struct Shop44 : TalkScreenState {
+    u8 started;              /* 0x2510: first update done (script 0x3D3 started) */
+    u8 active;               /* 0x2511: set by every update until leaving */
+    u8 fading;               /* 0x2512: fade-out started (vfunc18) */
+    u8 leaving;              /* 0x2513 */
+    ConsObj cells2514;   /* 0x2514: cons_obj entry 0 */
+    UiButton button2520;     /* 0x2520 */
+    UiButton cursor;         /* 0x2560 */
+    ShopStock stock;         /* 0x25A0 */
+    Array<u8, 92> buf;       /* 0x25C4: item name text (_Z12Item_GetNamePK4ItemPc) */
+    IconSpriteView icons[0x1A]; /* 0x2624: item icons of the entries */
+    TextWindow window;       /* 0x28FC */
+    TextRenderer text;       /* 0x2ED4 */
+    int nextState;           /* 0x2F04 */
+    int leaveState;          /* 0x2F08 */
+};
+
+SHOP_ASSERT_OFFSET(Shop44, cells2514, 0x2514);
+SHOP_ASSERT_OFFSET(Shop44, stock, 0x25A0);
+SHOP_ASSERT_OFFSET(Shop44, icons, 0x2624);
+SHOP_ASSERT_OFFSET(Shop44, window, 0x28FC);
+SHOP_ASSERT_OFFSET(Shop44, leaveState, 0x2F08);
+
+/* Static data of this TU (.rodata at data_0214feac): the goods table at +0xF4. */
+struct Shop44Data {
+    u8 unk0[0xF4];
+    ShopEntry items[1];  /* 0xF4 (data_0214ffa0) */
+};
+
+extern "C" {
+extern char vtbl_ArrayU8_92[];
+extern const char data_021873f0[];
+extern const Shop44Data data_0214feac;   /* .rodata of this TU */
+extern const ShopEntry data_0214ffa0[];  /* = data_0214feac.items */
+extern ShopEntry g_Shop44EntriesShown[];   /* the entries shown (.bss) */
+extern const char data_021873f8[];  /* "%6dG" */
+int Shop44_Buy(Shop44 *self, ShopScene *scene, const ShopEntry *e);
+extern char data_021c03e4[];
+extern const char data_02187400[];
+extern const char data_02187424[];
+extern const char data_0218744c[];
+extern const char data_0218746c[];
+extern const char data_0218748c[];
+extern char data_021c03e8[];
+extern char data_021c03f0[];
+extern char data_021c03ec[];
+
+extern char data_02187298[];        /* vtable */
+void Shop_CalcBuyLimits(ShopStock *self, int icon, int variant, u32 price, int a4);
+void TextWindow_Update(TextWindow *self, int a1);
+int ListCursor_UpdateQuantity(ListCursor *self, TextWindow *window, TextRenderer *renderer, int unused, u8 max, u8 redraw);
+
+}  // extern "C"
+struct TalkArg44 : TalkArg {
+    TalkArg44() {
+        unk0 = 1;
+        sub = TalkArgSub(0x25, -1, 0x25, -1, 0, 0, 0x30);
+    }
+};
+
+struct ShopBase44 {
+    void *vtable;
+    u8 rest[0x250C];
+
+    ShopBase44(StateMachine *owner, const TalkArg &arg) {
+        TalkScreenMain_Construct((TalkScreenState *)this, owner, 0x44, (TalkArg *)&arg, 3);
+        vtable = data_02187298;
+    }
+};
+
+struct ShopCells44 {
+    ConsObj obj;
+    ShopCells44() { ConsObj_Construct(&obj); }
+};
+
+struct ShopCloseButton44 {
+    u8 raw[0x40];
+    ShopCloseButton44() {
+        UiButton *p = (UiButton *)this;
+        p->InitBases();
+        *(void **)this = (_ZTV12UiButtonBase + 0x8);
+        p->touch.vtable = (_ZTV12UiButtonBase + 0x24);
+        *(void **)this = (_ZTV13UiTouchButton + 0x8);
+        p->touch.vtable = (_ZTV13UiTouchButton + 0x24);
+    }
+};
+
+struct ShopCursorButton44 {
+    u8 raw[0x40];
+    ShopCursorButton44() {
+        UiButton *p = (UiButton *)this;
+        UiButtonSprite_ConstructAt(p, 0, 0, 0, 0, 0);
+        p->touch.vtable = (_ZTV11UiTouchBase + 0x8);
+        p->touch.x = -16;
+        p->touch.y = -4;
+        p->touch.w = 16;
+        p->touch.h = 16;
+        p->touch.state = 0;
+        *(void **)p = (_ZTV12UiButtonBase + 0x8);
+        p->touch.vtable = (_ZTV12UiButtonBase + 0x24);
+    }
+};
+
+struct ShopNameBuf44 {
+    void *vtable;
+    u8 rest[0x5C];
+    ShopNameBuf44() : vtable(vtbl_ArrayU8_92) {}
+};
+
+struct IconRaw44 { u32 raw[7]; };
+struct ShopIcons44 {
+    IconRaw44 icons[0x1a];
+    ~ShopIcons44() {}
+    ShopIcons44() { __cxa_vec_ctor(icons, 0x1a, 0x1c, (void *(*)(void *))UiIconSprite_Construct, _ZN12UiIconSpriteD1Ev); }
+};
+
+struct ShopWindow44 {
+    u8 raw[0x5D8];
+    ShopWindow44() { TextWindow_Construct((TextWindow *)this, 1); }
+};
+
+struct ShopText44 {
+    u8 raw[0x30];
+    ShopText44() { TextRenderer_Construct((TextRenderer *)this, 1); }
+};
+
+class ShopState44 : public ShopBase44 {
+public:
+    u8 started;
+    u8 active;
+    u8 fading;
+    u8 leaving;
+    ShopCells44 cells2514;
+    ShopCloseButton44 button2520;
+    ShopCursorButton44 cursor;
+    ShopStock stock;
+    ShopNameBuf44 buf;
+    ShopIcons44 icons;
+    ShopWindow44 window;
+    ShopText44 text;
+    int nextState;
+    int leaveState;
+
+    ShopState44(StateMachine *owner, int next);
+};
+
+SHOP_ASSERT_OFFSET(ShopState44, icons, 0x2624);
+SHOP_ASSERT_OFFSET(ShopState44, nextState, 0x2F04);
+
+#define S ((Shop44 *)this)
+// 0x02077b48
+ShopState44::ShopState44(StateMachine *owner, int next)
+    : ShopBase44(owner, TalkArg44()), started(0), active(0), fading(0), leaving(0), nextState(next) {
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 2;
+    TextWindow_Setup(&S->window, 4, 4, 0x1c, 0x14, 0x40);
+    TextWindow_FillFrame(&S->window, &S->screen.Arr()->At(0), 3);
+    TextWindow_SetScrollSpeed(&S->window, 0x10, 0);
+    u32 chr2 = (g_VramFreeOffset >> 5) + 0x20;
+    TextRenderer_SetArea0Chr(&S->text, chr2);
+    TextRenderer_UseArea0(&S->text);
+    if (g_GameData->language) {
+        TextRenderer_Print(&S->text, &S->screen, 0x12, 1, data_021873f0, g_GameData->money);
+    }
+    TextRenderer_SetArea1Chr(&S->text, chr2);
+    TextRenderer_UseArea1(&S->text);
+    ConsMsgObj msg;
+    ConsMsg_LoadBlock(&msg, 0, 0xb);
+    s8 y = 0;
+    const ShopEntry *p;
+    s8 icon = 0;
+    s8 n = 0;
+    if (data_0214feac.items[0].text != -1) {
+        p = data_0214ffa0;
+        do {
+            if (!Shop_IsGoodsAvailable(&S->stock, p->item)) {
+                y -= 2;
+            } else {
+                if (p->icon.id != -1) {
+                    TextRenderer_Print(&S->text, &S->window, 0x16, y, data_021873f8, p->price);
+                    Icon_LoadGraphic((IconSpriteView *)&icons.icons[icon], p->icon.id, 0, icon * 4 + 0x20, icon, 1);
+                    S->icons[icon].pos.x = 0x2000;
+                    S->icons[icon].pos.y = (y * 8 + 8) << 8;
+                    S->icons[icon].pos.unkC = 3;
+                    ((IconSpriteView *)&icons.icons[icon])->SetVisible(1);
+                    TextWindow_AddItem(&S->window, (IconSpriteView *)&icons.icons[icon]);
+                    icon++;
+                } else {
+                    TextRenderer_Print(&S->text, &S->window, 3, y, ConsMsg_Get(&msg, p->text + 0x212));
+                    TextRenderer_Print(&S->text, &S->window, 0x16, y, data_021873f8, p->price);
+                }
+                g_Shop44EntriesShown[n] = *p;
+                n++;
+            }
+            y += 2;
+            p++;
+        } while (p->text != -1);
+    }
+    TextWindow_SetRows(&S->window, n * 2);
+    ListCursor_Init(&S->stock.cursor, &S->cursor, 2, 5, n);
+    ConsObj_Load(&S->cells2514, 0, 1, 1, 1);
+    CellSprite_LoadCells(&S->button2520, &S->cells2514, 4);
+    S->button2520.pos.x = 0x1000;
+    S->button2520.pos.y = 0x1000;
+    S->button2520.touch.x = -16;
+    S->button2520.touch.y = -12;
+    S->button2520.touch.w = 0x20;
+    S->button2520.touch.h = 0x18;
+    ListCursor_SetChr(&S->stock.cursor, g_VramFreeOffset >> 5);
+    Fade_Start(1, 1, 1);
+    leaveState = 0x41;
+}
+#undef S
+extern "C" {
+
+/* Inline destructor body (members in reverse order, then the talk window base). */
+static inline void Shop44_Destroy(Shop44 *self) {
+    HeapArrayU8_Destroy(&self->text.buf);
+    HeapArrayU16_Dtor2(&self->window.frame.arr);
+    SizeBase_Dtor(&self->window.frame);
+    HeapArrayU16_Dtor2(&self->window.screen.arr);
+    SizeBase_Dtor(&self->window.screen);
+    __cxa_vec_cleanup(self->icons, 0x1a, sizeof(IconSpriteView), _ZN12UiIconSpriteD1Ev);
+    self->cells2514.Destroy();
+    TalkScreenMain_DtorBody(self);
+}
+
+/* D1 */
+// 0x02078168
+Shop44 *Shop44_Dtor(Shop44 *self) {
+    Shop44_Destroy(self);
+    return self;
+}
+
+/* D0 */
+// 0x0207822c
+Shop44 *Shop44_DeletingDtor(Shop44 *self) {
+    Shop44_Destroy(self);
+    _ZdlPv(self);
+    return self;
+}
+
+/* Redraws the player's money (not in language 0). */
+static inline void Shop44_DrawMoney(Shop44 *self) {
+    TextRenderer_UseArea0(&self->text);
+    if (g_GameData->language) {
+        TextRenderer_PrintAt(&self->text, (g_VramFreeOffset >> 5) + 0x20, &self->screen, 0x12, 1, data_021873f0,
+                      g_GameData->money);
+    }
+    TextRenderer_UseArea1(&self->text);
+}
+
+/* Posts text `t` (message 8). */
+#define SHOP44_TEXT(t)                                      \
+    {                                                       \
+        u32 text = (u32)(t);                                \
+        StateMachine_Post(self->owner, 8, text, 0, 0, 0);   \
+    }
+
+/*
+ * Update: starts script 0x3D3 in the first frame, shows the name of the entry under the cursor
+ * once (goods 0x188: a text per language) and computes its limits, leaves (script 0x3D0) when the
+ * list returns -1; a chosen entry with unkC set needs the money (else script 0x3D1) and room (else
+ * script 0x3D2) and a quantity (script 0x3C9 when cancelled), the others are bought directly.
+ */
+// 0x020782f8
+int Shop44_Update(Shop44 *self, ShopScene *scene) {
+    if (TalkScreenMain_Update(self, scene)) {
+        return 1;
+    }
+    if (Fade_IsActive(0)) {
+        return 0;
+    }
+    if (ScriptRunner_IsRunning(&scene->runner)) {
+        if (!self->started) {
+            self->started = 1;
+        }
+        return 0;
+    }
+    self->active = 1;
+    if (!self->started) {
+        Shop_RunScript(scene, 0x3d3);
+        return 0;
+    }
+    TextWindow_Update(&self->window, 0);
+    int idx;
+    s8 sel = self->stock.cursor.selected;
+    idx = ListCursor_Update(&self->stock.cursor, &self->window, 1);
+    if (self->stock.cursor.unk18 == 0) {
+        self->stock.cursor.unk18 = 1;
+        int item = g_Shop44EntriesShown[idx].icon.id;
+        if (item != -1) {
+            if (item == 0x188) {
+                if (g_GameData->language == 2) {
+                    SHOP44_TEXT(data_02187400)
+                } else if (g_GameData->language == 3) {
+                    SHOP44_TEXT(data_02187424)
+                } else if (g_GameData->language == 4) {
+                    SHOP44_TEXT(data_0218744c)
+                } else if (g_GameData->language == 5) {
+                    SHOP44_TEXT(data_0218746c)
+                } else if (g_GameData->language == 1) {
+                    SHOP44_TEXT(data_0218748c)
+                }
+            } else {
+                Item it;
+                it.id = item;
+                it.variant = g_Shop44EntriesShown[idx].icon.variant;
+                it.unk3 = 1;
+                if (_Z12Item_GetNamePK4ItemPc(&it, &self->buf.At(0))) {
+                    StateMachine_Post(self->owner, 8, (u32)&self->buf.At(0), 0, 0, 0);
+                }
+            }
+        }
+        Shop_CalcBuyLimits(&self->stock, g_Shop44EntriesShown[idx].icon.id, g_Shop44EntriesShown[idx].icon.variant,
+                      g_Shop44EntriesShown[idx].price, 0);
+    }
+    if (idx == -1) {
+        self->leaveState = self->nextState;
+        self->leaving = 1;
+        self->active = 0;
+        Shop_RunScript(scene, 0x3d0);
+        return 1;
+    }
+    if (sel != -1) {
+        if (g_Shop44EntriesShown[sel].unkC != 0) {
+            if (!Shop_CanAfford(&self->stock, g_Shop44EntriesShown[sel].price)) {
+                Shop_RunScript(scene, 0x3d1);
+                self->stock.cursor.selected = -1;
+            } else if (self->stock.maxCount == 0) {
+                Shop_RunScript(scene, 0x3d2);
+                self->stock.cursor.selected = -1;
+            } else if (ListCursor_UpdateQuantity(&self->stock.cursor, &self->window, &self->text, g_Shop44EntriesShown[sel].icon.id,
+                                     self->stock.maxCount, 1)) {
+                Shop44_Buy(self, scene, &g_Shop44EntriesShown[sel]);
+                Shop44_DrawMoney(self);
+            } else if (self->stock.cursor.selected == -1) {
+                Shop_RunScript(scene, 0x3c9);
+            }
+        } else {
+            Shop44_Buy(self, scene, &g_Shop44EntriesShown[sel]);
+            Shop44_DrawMoney(self);
+            self->stock.cursor.selected = -1;
+        }
+    }
+    return 0;
+}
+
+/* Draw */
+// 0x020789f4
+void Shop44_Draw(Shop44 *self) {
+    TalkScreenMain_DrawMain(self);
+    ListCursor_DrawSprite(&self->stock.cursor, &self->cursor);
+    TextWindow_Draw(&self->window, 1);
+}
+
+/* vfunc14: VRAM loads */
+// 0x02078a28
+void Shop44_LoadVram(Shop44 *self) {
+    TalkScreenMain_VBlank(self);
+    TextWindow_LoadVram(&self->window);
+}
+
+/* vfunc18: once leaving, fades out and changes to the next state one call later. */
+// 0x02078a44
+void Shop44_Leave(Shop44 *self, ShopScene *scene) {
+    if (Fade_IsActive(0)) {
+        return;
+    }
+    if (self->leaving && self->active) {
+        if (!self->fading) {
+            Fade_Start(6, 1, 1);
+            Fade_Start(6, 1, 0);
+            self->fading = 1;
+        } else {
+            StateArg arg;
+            arg.unk0 = 0;
+            StateMachine_ChangeState(self->owner, self->leaveState, &arg, 0);
+            return;
+        }
+    }
+    TalkScreenMain_PostVBlank(self, scene);
+}
+
+/* Rebuilds the goods list (the entries whose condition holds: name or icon, price). */
+#define SHOP44_REBUILD()                                                                            \
+    {                                                                                               \
+        TextWindow_Setup(&self->window, 4, 4, 0x1c, 0x14, 0x40);                                       \
+        TextWindow_FillFrame(&self->window, &self->screen.Arr()->At(0), 3);                                \
+        TextRenderer_SetArea1Chr(&self->text, (g_VramFreeOffset >> 5) + 0x20);                                    \
+        TextRenderer_UseArea1(&self->text);                                                                 \
+        u8 y = 0;                                                                                   \
+        u8 i = 0;                                                                                   \
+        u8 icon = 0;                                                                                \
+        u8 n = 0;                                                                                   \
+        if (data_0214feac.items[0].text != -1) {                                                    \
+            do {                                                                                    \
+                const ShopEntry *p = &data_0214ffa0[i];                                             \
+                if (!Shop_IsGoodsAvailable(&self->stock, p->item)) {                                        \
+                    y -= 2;                                                                         \
+                } else {                                                                            \
+                    if (p->icon.id != -1) {                                                         \
+                        TextRenderer_Print(&self->text, &self->window, 0x16, y, data_021873f8, p->price); \
+                        Icon_LoadGraphic(&self->icons[icon], p->icon.id, 0, icon * 4 + 0x20, icon, 1); \
+                        self->icons[icon].pos.x = 0x2000;                                           \
+                        self->icons[icon].pos.y = (y * 8 + 8) << 8;                                 \
+                        self->icons[icon].pos.unkC = 3;                                             \
+                        self->icons[icon].SetVisible(1);                                            \
+                        TextWindow_AddItem(&self->window, &self->icons[icon]);                           \
+                        icon++;                                                                     \
+                    } else {                                                                        \
+                        TextRenderer_Print(&self->text, &self->window, 3, y, ConsMsg_Get(&msg, p->text + 0x212)); \
+                        TextRenderer_Print(&self->text, &self->window, 0x16, y, data_021873f8, p->price); \
+                    }                                                                               \
+                    g_Shop44EntriesShown[n] = *p;                                                          \
+                    n++;                                                                            \
+                }                                                                                   \
+                y += 2;                                                                             \
+                i++;                                                                                \
+            } while (data_0214ffa0[i].text != -1);                                                  \
+        }                                                                                           \
+        TextWindow_ScrollTo(&self->window, 0);                                                            \
+        TextWindow_SetRows(&self->window, n * 2);                                                        \
+        ListCursor_Init(&self->stock.cursor, &self->cursor, 2, 5, n);                                 \
+    }
+
+/*
+ * Buys entry `e`: needs the money (else script 0x3D1); entries 0x17..0x19 are paid and applied
+ * directly (scripts 0x3C8 / 0x3CF; 0x17 also sets GameData+0xFC0) and rebuild the list; the
+ * others are bought through Shop_Buy (result script), set flag 0x793 once (counter 0x22)
+ * and rebuild the list when Shop_ApplyPurchase says so.
+ */
+// 0x02078af0
+int Shop44_Buy(Shop44 *self, ShopScene *scene, const ShopEntry *e) {
+    Item item;
+    item.id = e->icon.id;
+    item.variant = 0;
+    item.unk3 = 0;
+    ConsMsgObj msg;
+    ConsMsg_LoadBlock(&msg, 0, 0xb);
+    if (e->price > g_GameData->money) {
+        Shop_RunScript(scene, 0x3d1);
+        return 1;
+    }
+    if (e->text == 0x17) {
+        Shop_RunScript(scene, 0x3c8);
+        AddMoney(-e->price);
+        Shop_ApplyPurchase(&self->stock, e->item);
+        *(u32 *)&g_GameData->unkFBC[4] = 1;
+        SHOP44_REBUILD();
+        return 1;
+    }
+    if (e->text == 0x18) {
+        Shop_RunScript(scene, 0x3cf);
+        AddMoney(-e->price);
+        Shop_ApplyPurchase(&self->stock, e->item);
+        SHOP44_REBUILD();
+        return 1;
+    }
+    if (e->text == 0x19) {
+        Shop_RunScript(scene, 0x3cf);
+        AddMoney(-e->price);
+        Shop_ApplyPurchase(&self->stock, e->item);
+        SHOP44_REBUILD();
+        return 1;
+    }
+    if (e->unkC == 0) {
+        item.unk3 = 1;
+    } else {
+        item.unk3 = self->stock.cursor.tens * 10 + self->stock.cursor.ones;
+    }
+    BOOL rebuild = Shop_ApplyPurchase(&self->stock, e->item);
+    switch (Shop_Buy(&self->stock, item, e->price, 0)) {
+    case 0:
+        break;
+    case 1:
+        Shop_RunScript(scene, 0x3cd);
+        break;
+    case 2:
+        Shop_RunScript(scene, 0x3cd);
+        break;
+    case 3:
+        Shop_RunScript(scene, 0x3ce);
+        break;
+    case 4:
+        Shop_RunScript(scene, 0x3cd);
+        break;
+    case 5:
+        Shop_RunScript(scene, 0x3cd);
+        break;
+    case 6:
+        Shop_RunScript(scene, 0x3ca);
+        break;
+    case 7:
+        Shop_RunScript(scene, 0x3cc);
+        break;
+    case 8:
+        Shop_RunScript(scene, 0x3cb);
+        break;
+    case 9:
+        Shop_RunScript(scene, 0x3d2);
+        break;
+    }
+    if (!GameFlag_Test(0x793)) {
+        GameCounter_Add(0x22, 1);
+        GameFlag_Set(0x793);
+    }
+    if (rebuild) {
+        SHOP44_REBUILD();
+    }
+    self->stock.cursor.unk18 = 0;
+    return 0;
+}
+
+}  // extern "C"

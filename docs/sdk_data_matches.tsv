@@ -1,0 +1,71 @@
+address	name	confidence	referenced_by
+0x02173954	FX_AtanTable_	exact	FX_Atan2
+0x02173B58	SNDi_DecibelTable	exact	NNSi_SndArcStrmMain, NNSi_SndPlayerMain
+0x02174258	sVolumeTable	exact	SND_CalcChannelVolume
+0x0217452C	fsi_default_command	exact	FSi_TranslateCommand
+0x021BF4A4	GXi_DmaId	exact	GXS_EndLoadOBJExtPltt, GXS_LoadBG0Char, GXS_LoadBG0Scr, GXS_LoadBG1Char, GXS_LoadBG1Scr, GXS_LoadBG2Char
+0x021BF4AC	OSi_IrqCallbackInfoIndex	exact	OSi_IrqCallback
+0x022BD710	sRootListInitialized	exact	NNSi_FndInitHeapHead
+0x022BD714	sRootList	exact	FindListContainHeap, NNSi_FndInitHeapHead
+0x022BE170	sCurrent	exact	NNS_SndArcGetFileID, NNS_SndArcGetFileOffset, NNS_SndArcGetStrmInfo, NNS_SndArcGetStrmPlayerInfo
+0x022BE1B4	sPrepareThread	exact	DisposeCallback, StrmCallback
+0x022BE1BC	sFreeCommandList	exact	AllocCommandBuffer
+0x022BE560	sStrmThread	exact	StrmCallback
+0x022BF010	gGXState	exact	GX_InitGXState, GX_SetBankForBG, GX_SetBankForBGExtPltt, GX_SetBankForLCDC, GX_SetBankForOBJ, GX_SetBankForOBJExtPltt
+0x022BF048	OSi_IrqCallbackInfo	exact	OS_GetIrqFunction, OS_SetIrqFunction, OSi_EnterDmaCallback, OSi_IrqCallback
+0x022BF194	OSi_CurrentThreadPtr	exact	OS_InitThread
+0x022BF198	OSi_ThreadInfo	exact	CARD_IdentifyBackup, CARDi_ReadRom, CARDi_RequestStreamCommand, OS_ExitThread, OS_InitThread, OS_LockMutex
+0x022BF1A8	OSi_IdleThread	exact	OS_InitThread, OS_SetThreadPriority
+0x022BF268	OSi_LauncherThread	exact	OS_InitThread
+0x022BF330	OSi_DebuggerHandler	exact	OSi_ExceptionHandler
+0x022BF334	OSi_UserExceptionHandlerArg	exact	OSi_DisplayExContext
+0x022BF338	OSi_UserExceptionHandler	exact	OSi_DisplayExContext
+0x022BF33C	OSi_ExContext	exact	OSi_DisplayExContext, OSi_SetExContext
+0x022BF3C8	OSi_TickCounter	exact	OS_InitTick, OSi_CountUpTick
+0x022BF3D4	OSi_PreviousVCount	exact	OS_InitVAlarm
+0x022BF3D8	OSi_VFrameCount	exact	OS_InitVAlarm
+0x022BF3DC	OSi_VAlarmQueue	exact	OS_InitVAlarm
+0x022BF3E8	OSi_vramLockId	exact	OSi_InitVramExclusive
+0x022BF3FC	OSi_vramExclusive	exact	OSi_InitVramExclusive
+0x022BF400	sSndInitialized	exact	SND_Init
+0x022BF404	sSndMutex	exact	SND_Init, SNDi_LockMutex, SNDi_UnlockMutex
+0x022BF420	sSharedWork	exact	SND_CommandInit
+0x022BF6A0	sFinishedTag	exact	SND_CommandInit, SND_GetCurrentCommandTag, SND_IsFinishedCommandTag, SND_RecvCommandReply
+0x022BF6A4	sCurrentTag	exact	SND_CommandInit, SND_GetCurrentCommandTag
+0x022BF6A8	sWaitingCommandListCount	exact	SND_CommandInit, SND_RecvCommandReply
+0x022BF6AC	sWaitingCommandListQueueWrite	exact	SND_CommandInit
+0x022BF6B0	sWaitingCommandListQueueRead	exact	SND_CommandInit, SND_RecvCommandReply
+0x022BF6B4	sWaitingCommandListQueue	exact	SND_RecvCommandReply
+0x022BF6D8	sReserveListEnd	exact	SND_CommandInit, SND_PushCommand
+0x022BF6DC	sReserveList	exact	SND_CommandInit, SND_CountReservedCommand, SND_GetCurrentCommandTag, SND_PushCommand
+0x022BF6E0	sFreeListEnd	exact	AllocCommand, SND_CommandInit, SND_RecvCommandReply
+0x022BF6E4	sFreeList	exact	AllocCommand, SND_CommandInit, SND_CountFreeCommand, SND_RecvCommandReply
+0x022BF700	sCommandArray	exact	SND_CommandInit
+0x022C0F00	sCallbackTable	exact	SND_AlarmInit, SNDi_CallAlarmHandler, SNDi_IncAlarmId, SNDi_SetAlarmHandler
+0x022C0F60	SNDi_SharedWork	exact	SND_CommandInit, SND_GetPlayerStatus, SNDi_GetFinishedCommandTag
+0x022C0F68	FifoRecvCallbackTable	exact	PXI_InitFifo, PXI_SetFifoRecvCallback, PXIi_HandlerRecvFifoNotEmpty
+0x022C0FEC	current_dir_pos	exact	FS_RegisterArchiveName, FSi_FindPath
+0x022C0FFC	fsi_arc_rom	exact	FS_TryLoadTable, FSi_InitRom
+0x022C1058	fsi_ovt7	exact	FSi_InitRom
+0x022C1060	fsi_ovt9	exact	FSi_InitRom
+0x022C1068	fsi_card_lock_id	exact	FSi_InitRom, FSi_RomArchiveProc
+0x022C106C	fsi_default_dma_no	exact	FSi_InitRom, FSi_ReadRomCallback
+0x022C1074	tpState	exact	TP_GetCalibratedPoint, TP_RequestAutoSamplingStartAsync, TP_WaitBusy, TPi_TpCallback
+0x022C10B8	PMi_LCDCount	exact	PM_Init
+0x022C10BC	PMi_Mutex	exact	PM_Init
+0x022C10DC	PMi_RegisterBuffer	exact	PM_Init, PMi_ReadRegisterAsync
+0x022C1104	PMi_Work	exact	PM_Init, PM_SendUtilityCommandAsync, PMi_CallCallbackAndUnlock, PMi_Lock, PMi_ReadRegisterAsync
+0x022C1118	rtcWork	exact	RTC_GetTime, RTC_GetTimeAsync, RTC_Init, RtcCommonCallback, RtcGetResultCallback, RtcWaitBusy
+0x022C113C	rtcInitialized	exact	RTC_Init
+0x022C1160	cardi_arg	exact	CARDi_InitCommon
+0x022C11C0	cardi_common	exact	CARD_GetCurrentBackupType, CARD_IdentifyBackup, CARD_Init, CARD_IsAvailable, CARDi_InitCommon, CARDi_LockResource
+0x022C17E0	cardi_rom_base	exact	CARD_Init, CARDi_ReadRom
+0x022C1800	rom_stat	exact	CARD_Init, CARDi_ReadRom, CARDi_ReadRomSyncCore, CARDi_SetCardDma
+0x022C1A24	CARD_UserCallback	exact	CARD_InitPulledOutCallback
+0x022C1A2C	CTRDGi_Work	exact	CTRDG_IsExisting, CTRDGi_CallbackForInitModuleInfo, CTRDGi_InitCommon
+0x022C1C30	__cs_id	exact	__exit, raise
+0x022C1C54	__cs_ref	exact	__exit, raise
+0x022C1C78	__cs	exact	__exit
+0x027E0000	OSi_IrqThreadQueue	exact	OS_InitIrqTable, OS_WaitIrq
+0x027E0000	SDK_AUTOLOAD_DTCM_START	linker	OS_GetInitArenaHi, OS_InitThread, OS_SetIrqStackChecker, OS_WaitIrq, OSi_IrqCallback, init_cp15
+0x027E0008	OS_IRQTable	exact	OS_GetIrqFunction, OS_IrqHandler, OS_SetIrqFunction

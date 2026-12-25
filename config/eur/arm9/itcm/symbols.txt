@@ -1,0 +1,5 @@
+OS_IrqHandler kind:function(arm,size=0x5c) addr:0x01ff8000
+OS_IrqHandler_ThreadSwitch kind:function(arm,size=0x164) addr:0x01ff805c
+MIi_DmaSetParams kind:function(arm,size=0x40) addr:0x01ff81c0
+MIi_DmaSetParams_wait kind:function(arm,size=0x70) addr:0x01ff8200
+MIi_DmaSetParams_wait_noInt kind:function(arm,size=0x64) addr:0x01ff8270

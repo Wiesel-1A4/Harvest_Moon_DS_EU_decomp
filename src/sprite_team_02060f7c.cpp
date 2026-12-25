@@ -1,0 +1,516 @@
+// Harvest Sprite helper teams screen (SpriteHelpers.h).
+
+#include "game/SpriteHelpers.h"
+#include "game/GameData.h"
+#include "game/PhoneMenu.h"
+#include "game/SpriteWork.h"
+#include "game/StateMachine.h"
+
+/* Helper team table (.bss of this file, 7 entries, filled by the constructor). */
+struct SpriteTeamEntry {
+    const char *name;  /* 0x0 */
+    int kind;          /* 0x4 */
+    u16 unk8;          /* 0x8 */
+    u16 unkA;          /* 0xA */
+    int unkC;          /* 0xC */
+};
+
+extern "C" {
+
+extern char data_0214d8a4[];
+extern SpriteTeamEntry data_0214d998[];
+extern SpriteTeamEntry data_0214da28[];
+extern SpriteTeamEntry data_0214dab8[];
+extern SpriteTeamEntry data_0214db48[];
+extern SpriteTeamEntry data_0214dbd8[];
+extern char vtbl_HeapArrayU8[];
+extern char vtbl_ConsObj[];
+extern char _ZTV12UiButtonBase[];
+extern char _ZTV12UiButtonBase[];
+extern char _ZTV11UiTouchBase[];
+extern char vtbl_StateMsg[];
+extern char _ZTV13UiTouchButton[];
+extern char _ZTV13UiTouchButton[];
+extern const u32 data_021795a4;
+extern const u32 g_VramFreeOffset;
+extern char data_02184e30[];
+extern char data_02184f18[];
+extern char data_02184f20[];
+extern char data_02184f28[];
+extern char data_02184f30[];
+extern char data_02184f38[];
+extern char data_021851ac[];
+extern char data_021851b8[];
+extern char data_021851c8[];
+extern char data_021851d8[];
+extern char data_021851e8[];
+extern char data_021851f4[];
+extern char data_02185204[];
+extern char data_02185208[];
+extern char data_02185224[];
+extern char data_02185248[];
+extern char data_0218525c[];
+extern char data_02185278[];
+extern char data_02185290[];
+extern char data_021852ac[];
+extern char data_021852cc[];
+extern char data_021852e8[];
+extern char data_02185308[];
+extern char data_02185320[];
+extern SpriteTeamEntry g_SpriteTeams[];
+extern char data_021bf95c[];
+TalkScreenState *TalkScreenMain_Construct(TalkScreenState *self, StateMachine *owner, int id, TalkArg *arg, int screen);
+TalkScreenState *TalkScreenMain_DtorBody(TalkScreenState *self);
+int TalkScreenMain_Update(TalkScreenState *self, PhoneMenuScene *scene);
+void TalkScreenMain_DrawMain(TalkScreenState *self);
+void TalkScreenMain_VBlank(TalkScreenState *self);
+void TalkScreenMain_PostVBlank(TalkScreenState *self, int arg);
+void ConsBg_Load(int index, void *tileDst, void *mapDst, int palSlot, u8 mainScreen);
+void TextRenderer_Construct(TextRenderer *self, int a1);
+void TextRenderer_SetArea0Chr(TextRenderer *self, u16 chr);
+void TextRenderer_SetArea1Chr(TextRenderer *self, u16 chr);
+void TextRenderer_UseArea0(TextRenderer *self);
+void TextRenderer_UseArea1(TextRenderer *self);
+void TextRenderer_SetGaugeTiles(TextRenderer *self, u32 chr, int a2);
+void TextRenderer_DrawGauge(TextRenderer *text, TextWindow *win, int x, int y, int w, u32 a, u32 b);
+void TextWindow_Construct(TextWindow *self, int a1);
+void TextWindow_SetScrollSpeed(TextWindow *self, int a1, int a2);
+void TextWindow_SetRows(TextWindow *self, int rows);
+void TextWindow_Draw(TextWindow *self, int a1);
+void TextWindow_LoadVram(TextWindow *self);
+BOOL Shop_IsGoodsAvailable(void *self, int item);
+void Fade_Start(int a0, int a1, int a2);
+s16 SpriteWork_SumTeamExperience(void *self, s8 kind, int a2);
+int SpriteWork_GetTeamPrice(void *self, s8 team);
+void ScriptMgr_RunScript(ScriptRunner *self, int index, int a0, int a1, int a2, int a3, int a4, int a5, int a6);
+BOOL ScriptRunner_IsRunning(ScriptRunner *self);
+int strcmp(const char *a, const char *b);
+extern GameData *g_GameData;
+
+/* Inline destructor body. */
+static inline void SpriteTeamScreen_Destroy(SpriteTeamScreen *self) {
+    SPRITE_TEXT_DESTROY(self);
+    self->res2524.Destroy();
+    TalkScreenMain_DtorBody(self);
+}
+
+/* Views of the callees as this constructor calls them ([SH2] block split). Print's `u8 y` [UX]: the
+   u8 `row` passed without a conversion, so no CSE'd `(int)row` temp replaces it - row is spilled to
+   its own (named) home like in the ROM (regalloc.md [UX]). */
+namespace tmview {
+extern "C" void UiButtonSprite_ConstructAt(void *self, int a1, int a2, int a3, int x, int y);
+extern "C" TextRenderer *TextRenderer_Print(TextRenderer *self, void *screen, int x, u8 y, const char *fmt, ...);
+}
+
+#define REG_BG0CNT (*(vu16 *)0x04000008)
+
+/* Character widths of the gauge texts (English / other languages). */
+#define TEAM_LA TeamW(0x12, 0xe)
+#define TEAM_LB TeamW(0x17, 0x15)
+#define TEAM_LC TeamW(0xd, 0xa)
+#define TEAM_LD TeamW(0x17, 0x11)
+#define TEAM_CHR (g_VramFreeOffset >> 5)
+
+/* Window screen entry (x, y) = v, the width read from the member directly. */
+#define TEAM_SET(self, x, y, v)                                                 \
+    do {                                                                        \
+        TeamSetTile(self, x, y, v);                                             \
+    } while (0)
+
+/* Name of team i from the table of the current language. */
+#define TEAM_NAME()                                                                              \
+    do {                                                                                         \
+        if (g_GameData->language == 1) {                                                         \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214dbd8[i].name); \
+        } else if (g_GameData->language == 2) {                                                  \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214db48[i].name); \
+        } else if (g_GameData->language == 3) {                                                  \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214d998[i].name); \
+        } else if (g_GameData->language == 4) {                                                  \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214dab8[i].name); \
+        } else if (g_GameData->language == 5) {                                                  \
+            tmview::TextRenderer_Print(&self->text, &self->window, 3, row, data_0214da28[i].name); \
+        }                                                                                        \
+    } while (0)
+
+#define TEAM_COPY(tbl)                                          \
+    do {                                                        \
+        g_SpriteTeams[n].name = tbl[i].name;                    \
+        g_SpriteTeams[n].kind = tbl[i].kind;                    \
+        g_SpriteTeams[n].unk8 = tbl[i].unk8;                    \
+        g_SpriteTeams[n].unkA = tbl[i].unkA;                    \
+        g_SpriteTeams[n].unkC = tbl[i].unkC;                    \
+    } while (0)
+
+static inline int TeamW(int a, int b) { return g_GameData->language != 0 ? a : b; }
+
+static inline void TeamSetTile(SpriteTeamScreen *self, int x, int y, u16 v) {
+    int w = self->window.screen.width;
+    (((u16 *)self->window.screen.Buf()->Data()) + y * w)[x] = v;
+}
+
+// 0x02060f7c
+SpriteTeamScreen *HSprite_TeamScreenInit(SpriteTeamScreen *self, StateMachine *owner, int prevState) {
+    TalkArg arg;
+    u8 row;
+    u8 col;
+    u8 i;
+    int j;
+    int kind0;
+    int kind;
+    int j2;
+    u8 n;
+    u8 count;
+    s16 k;
+    s16 k2;
+    int x;
+    int x2;
+
+    arg.unk0 = 1;
+    arg.sub = TalkArgSub(0xa7, -1, 0xa7, -1, 0, 0, 0x29);
+    TalkScreenMain_Construct(self, owner, 0x4f, &arg, 7);
+    self->vtable = data_02184e30;
+    self->prevState = prevState;
+    self->unk251E = 0;
+    ConsObj_Construct(&self->res2524);
+    UI_BUTTON_CONSTRUCT(b, self->button2530, (_ZTV13UiTouchButton + 0x8), (_ZTV13UiTouchButton + 0x24));
+    self->done = 0;
+    {
+        UiButton *b2 = &self->button2574;
+        tmview::UiButtonSprite_ConstructAt(b2, 0, 0, 0, 0, 0);
+        b2->touch.vtable = (_ZTV11UiTouchBase + 0x8);
+        b2->touch.x = -16;
+        b2->touch.y = -4;
+        b2->touch.w = 16;
+        b2->touch.h = 16;
+        b2->touch.state = 0;
+        *(void **)b2 = (_ZTV12UiButtonBase + 0x8);
+        b2->touch.vtable = (_ZTV12UiButtonBase + 0x24);
+    }
+    UiIconSprite_Construct(&self->icon25D0);
+    TextWindow_Construct(&self->window, 1);
+    TextRenderer_Construct(&self->text, 1);
+    self->cursor.unkC = self->prevState;
+    REG_BG0CNT = (REG_BG0CNT & ~3) | 2;
+    TextWindow_Setup(&self->window, 4, 4, 0x1c, 0x14, 0x80);
+    TextWindow_FillFrame(&self->window, &self->screen.arr.At(0), 3);
+    TextWindow_SetScrollSpeed(&self->window, 0x20, 0);
+    ConsBg_Load(0x17, (void *)((*(u32 *)&g_VramFreeOffset & ~0x1f) + 0x6018000), 0, data_021795a4 >> 5, 1);
+    ConsBg_Load(0x19, (void *)(((TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x20) << 5) + 0x6018000), 0, 0, 1);
+    TextRenderer_SetGaugeTiles(&self->text, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x20, (data_021795a4 >> 5) + 4);
+    TextRenderer_SetArea0Chr(&self->text, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x2a);
+    TextRenderer_UseArea0(&self->text);
+    Icon_LoadGraphic(&self->icon25D0, 0x33, 0, 0x20, 0, 1);
+    self->icon25D0.pos.x = 0x1800;
+    self->icon25D0.pos.y = 0x800;
+    self->icon25D0.pos.unkC = 1;
+    UiPos_SetVisible(&self->icon25D0.pos, 1);
+    if (g_GameData->language == 1) {
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851ac, g_GameData->medals);
+    } else if (g_GameData->language == 2) {
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851b8, g_GameData->medals);
+    } else if (g_GameData->language == 3) {
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851c8, g_GameData->medals);
+    } else if (g_GameData->language == 4) {
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851d8, g_GameData->medals);
+    } else if (g_GameData->language == 5) {
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851e8, g_GameData->medals);
+    } else {
+        tmview::TextRenderer_Print(&self->text, &self->screen, 6, 1, data_021851f4, g_GameData->medals);
+    }
+    TextRenderer_SetArea1Chr(&self->text, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + 0x2a);
+    TextRenderer_UseArea1(&self->text);
+    col = 3;
+    for (j = 0; j < 6; j++) {
+        ((u16 *)self->window.screen.Buf()->Data())[col] = TEAM_CHR + j;
+        col++;
+    }
+    col = 0xe;
+    for (j2 = 6; j2 < 0x17; j2++) {
+        ((u16 *)self->window.screen.Buf()->Data())[col] = TEAM_CHR + j2;
+        col++;
+    }
+    i = 0;
+    n = 0;
+    row = 2;
+    if (*(const char *const *)(data_0214d8a4 + 0x334) != 0) {
+        do {
+            if (!Shop_IsGoodsAvailable(&self->cursor, data_0214dbd8[i].unkC)) {
+                row = row - 4;
+                self->enabled[i] = 0;
+            } else {
+                kind0 = data_0214dbd8[i].kind;
+                if (kind0 != -1) {
+                    self->enabled[i] = 1;
+                    TEAM_NAME();
+                    kind = data_0214dbd8[i].kind;
+                    tmview::TextRenderer_Print(&self->text, &self->window, 0x1b, row, data_02185204,
+                        SpriteWork_GetTeamPrice((void *)(self->prevState + 0x3314), kind));
+                    count = 0;
+                    if (kind == 0) {
+                        for (k = 0x53; k < 0x5f; k++) {
+                            if (SpriteRecOf(k)->rescued == 1) {
+                                count++;
+                            }
+                        }
+                        x = 0;
+                        if (count < 7) {
+                            for (; x < TeamW(0x11, 0xb); x++) {
+                                TEAM_SET(self, x + 2, row + 2, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + TEAM_LD + x);
+                            }
+                        } else {
+                            for (; x < TeamW(0x17, 0x11); x++) {
+                                TEAM_SET(self, x + 2, row + 2, TEAM_CHR + TEAM_LB + TEAM_LA + TEAM_LC + x);
+                            }
+                        }
+                    } else if (kind0 == 2) {
+                        for (k2 = 0x6b; k2 < 0x77; k2++) {
+                            if (SpriteRecOf(k2)->rescued == 1) {
+                                count++;
+                            }
+                        }
+                        x2 = 0;
+                        if (count < 7) {
+                            for (; x2 < TeamW(0xd, 0xa); x2++) {
+                                TEAM_SET(self, x2 + 2, row + 2, TEAM_CHR + TEAM_LB + TEAM_LA + x2);
+                            }
+                        } else {
+                            for (; x2 < TeamW(0x12, 0xe); x2++) {
+                                TEAM_SET(self, x2 + 2, row + 2, TEAM_CHR + TEAM_LB + x2);
+                            }
+                        }
+                    }
+                } else {
+                    TEAM_NAME();
+                }
+                if (g_GameData->language == 1) {
+                    TEAM_COPY(data_0214dbd8);
+                } else if (g_GameData->language == 2) {
+                    TEAM_COPY(data_0214db48);
+                } else if (g_GameData->language == 3) {
+                    TEAM_COPY(data_0214d998);
+                } else if (g_GameData->language == 4) {
+                    TEAM_COPY(data_0214dab8);
+                } else if (g_GameData->language == 5) {
+                    TEAM_COPY(data_0214da28);
+                }
+                n++;
+            }
+            i++;
+            row = row + 4;
+        } while (data_0214dbd8[i].name != 0);
+    }
+    TextWindow_SetRows(&self->window, n * 4);
+    UiPos_SetShown((UiPos *)&self->window.up.x, 0);
+    UiPos_SetShown((UiPos *)&self->window.down.x, 0);
+    ListCursor_Init(&self->cursor, &self->button2574, 2, 7, n);
+    self->cursor.step = 4;
+    ConsObj_Load(&self->res2524, 0, 1, 1, 1);
+    CellSprite_LoadCells(&self->button2530, &self->res2524, 4);
+    self->button2530.pos.x = 0x1000;
+    self->button2530.pos.y = 0x1000;
+    self->button2530.touch.x = -16;
+    self->button2530.touch.y = -12;
+    self->button2530.touch.w = 0x20;
+    self->button2530.touch.h = 0x18;
+    {
+        StateMsg msg(5);
+        msg.arg.value = 1;
+        *(u32 *)&msg.arg.b4 = 0;
+        StateMachine_Message(self->owner, &msg);
+    }
+    Fade_Start(1, 1, 1);
+    return self;
+}
+
+// 0x02061f30
+SpriteTeamScreen *HSprite_TeamScreenDestroy(SpriteTeamScreen *self) {
+    SpriteTeamScreen_Destroy(self);
+    return self;
+}
+
+// 0x02061fd8
+SpriteTeamScreen *HSprite_TeamScreenDelete(SpriteTeamScreen *self) {
+    SpriteTeamScreen_Destroy(self);
+    _ZdlPv(self);
+    return self;
+}
+
+// 0x02062088
+int HSprite_TeamScreenUpdate(SpriteTeamScreen *self, PhoneMenuScene *scene) {
+    s8 sel;
+    u8 i;
+    u8 n;
+    u8 row;
+    if (TalkScreenMain_Update(self, scene)) {
+        return 1;
+    }
+    if (Fade_IsActive(0)) {
+        return 0;
+    }
+    sel = self->cursor.selected;
+    if (ListCursor_Update(&self->cursor, &self->window, 1) == -1) {
+        int one = 1;
+        self->unk251E = one;
+        self->nextState = one;
+        if (g_GameData->language == 2) {
+            StateMachine_PostText(self->owner, data_02185208, 2, one, one);
+        } else if (g_GameData->language == 3) {
+            StateMachine_PostText(self->owner, data_02185224, 2, one, one);
+        } else if (g_GameData->language == 4) {
+            StateMachine_PostText(self->owner, data_02185248, 2, one, one);
+        } else if (g_GameData->language == 5) {
+            StateMachine_PostText(self->owner, data_0218525c, 2, one, one);
+        } else if (g_GameData->language == 1) {
+            StateMachine_PostText(self->owner, data_02185278, 2, one, one);
+        }
+        return 1;
+    }
+    if (self->unk251E != 0 && !ScriptRunner_IsRunning(&scene->runner)) {
+        self->done = 1;
+        Fade_Start(6, 1, 1);
+        Fade_Start(6, 1, 0);
+    }
+    if (sel != -1 && self->unk251E == 0) {
+        GameData *gd = g_GameData;
+        if (gd->language == 2) {
+            if (strcmp(g_SpriteTeams[sel].name, data_02184f38) == 0) {
+                self->unk251E = 1;
+                self->nextState = 1;
+                StateMachine_PostText(self->owner, data_02185208, 2, 1, 1);
+                return 1;
+            }
+            s8 *rec = (s8 *)gd->unk5A34;
+            if (rec[2] != -1 && rec[0xc] != -1) {
+                StateMachine_PostText(self->owner, data_02185290, 2, 1, 1);
+                return 1;
+            }
+        } else if (gd->language == 3) {
+            if (strcmp(g_SpriteTeams[sel].name, data_02184f30) == 0) {
+                self->unk251E = 1;
+                self->nextState = 1;
+                StateMachine_PostText(self->owner, data_02185224, 2, 1, 1);
+                return 1;
+            }
+            s8 *rec = (s8 *)gd->unk5A34;
+            if (rec[2] != -1 && rec[0xc] != -1) {
+                StateMachine_PostText(self->owner, data_021852ac, 2, 1, 1);
+                return 1;
+            }
+        } else if (gd->language == 4) {
+            if (strcmp(g_SpriteTeams[sel].name, data_02184f20) == 0) {
+                self->unk251E = 1;
+                self->nextState = 1;
+                StateMachine_PostText(self->owner, data_02185248, 2, 1, 1);
+                return 1;
+            }
+            s8 *rec = (s8 *)gd->unk5A34;
+            if (rec[2] != -1 && rec[0xc] != -1) {
+                StateMachine_PostText(self->owner, data_021852cc, 2, 1, 1);
+                return 1;
+            }
+        } else if (gd->language == 5) {
+            if (strcmp(g_SpriteTeams[sel].name, data_02184f28) == 0) {
+                self->unk251E = 1;
+                self->nextState = 1;
+                StateMachine_PostText(self->owner, data_0218525c, 2, 1, 1);
+                return 1;
+            }
+            s8 *rec = (s8 *)gd->unk5A34;
+            if (rec[2] != -1 && rec[0xc] != -1) {
+                StateMachine_PostText(self->owner, data_021852e8, 2, 1, 1);
+                return 1;
+            }
+        } else if (gd->language == 1) {
+            if (strcmp(g_SpriteTeams[sel].name, data_02184f18) == 0) {
+                self->unk251E = 1;
+                self->nextState = 1;
+                StateMachine_PostText(self->owner, data_02185308, 2, 1, 1);
+                return 1;
+            }
+            s8 *rec = (s8 *)gd->unk5A34;
+            if (rec[2] != -1 && rec[0xc] != -1) {
+                StateMachine_PostText(self->owner, data_02185320, 2, 1, 1);
+                return 1;
+            }
+        }
+        self->value = (s8)g_SpriteTeams[sel].kind;
+        self->nextState = 0x50;
+        switch (self->value) {
+        case 6:
+            ScriptMgr_RunScript(&scene->runner, 0x405, 0, 0, 0, 0, 0, 0, 0);
+            break;
+        case 3:
+            ScriptMgr_RunScript(&scene->runner, 0x408, 0, 0, 0, 0, 0, 0, 0);
+            break;
+        case 1:
+            ScriptMgr_RunScript(&scene->runner, 0x407, 0, 0, 0, 0, 0, 0, 0);
+            break;
+        case 5:
+            ScriptMgr_RunScript(&scene->runner, 0x404, 0, 0, 0, 0, 0, 0, 0);
+            break;
+        case 0:
+            self->nextState = 0x51;
+            ScriptMgr_RunScript(&scene->runner, 0x403, 0, 0, 0, 0, 0, 0, 0);
+            break;
+        case 2:
+            self->nextState = 0x51;
+            ScriptMgr_RunScript(&scene->runner, 0x406, 0, 0, 0, 0, 0, 0, 0);
+            break;
+        case 4:
+            ScriptMgr_RunScript(&scene->runner, 0x409, 0, 0, 0, 0, 0, 0, 0);
+            break;
+        }
+        self->unk251E = 1;
+        return 1;
+    }
+    for (i = 0, n = 0, row = 4; i < 7; i++) {
+        if (self->enabled[i] == 0) {
+            self->enabled[i] = 0;
+        } else {
+            int kind = g_SpriteTeams[n].kind;
+            if (kind == 0 || kind == 2) {
+                TextRenderer_DrawGauge(&self->text, &self->window, 2, row + 1, 10,
+                              SpriteWork_SumTeamExperience((void *)(self->prevState + 0x3314), kind, 0) * 80 / 3060,
+                              g_SpriteTeams[n].unkA);
+            } else {
+                TextRenderer_DrawGauge(&self->text, &self->window, 2, row, 10,
+                              SpriteWork_SumTeamExperience((void *)(self->prevState + 0x3314), kind, 0) * 80 / 3060,
+                              g_SpriteTeams[n].unkA);
+            }
+            row += 4;
+            n++;
+        }
+    }
+    return 0;
+}
+
+// 0x02062ccc
+void HSprite_TeamScreenDrawMain(SpriteTeamScreen *self) {
+    TalkScreenMain_DrawMain(self);
+    ListCursor_DrawSprite(&self->cursor, &self->button2574);
+    TextWindow_Draw(&self->window, 1);
+}
+
+// 0x02062d00
+void HSprite_TeamScreenLoad(SpriteTeamScreen *self) {
+    TalkScreenMain_VBlank(self);
+    TextWindow_LoadVram(&self->window);
+}
+
+// 0x02062d1c
+void HSprite_TeamScreenPostVBlank(SpriteTeamScreen *self, int arg) {
+    if (Fade_IsActive(0)) {
+        return;
+    }
+    if (self->done) {
+        StateArg sa;
+        sa.sub.unk0 = self->value;
+        sa.unk0 = 3;
+        StateMachine_ChangeState(self->owner, self->nextState, &sa, 0);
+        return;
+    }
+    TalkScreenMain_PostVBlank(self, arg);
+}
+
+}  // extern "C"

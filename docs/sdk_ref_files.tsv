@@ -1,0 +1,153 @@
+repo_path	set	compiler	present_in_hmds	exact	hmds_range	differing_functions
+ntrtwl-NitroSDK/libraries/os/src/os_irqHandler.c	ntr_sdk.20base	2.0/base	3	2	0x01FF8000-0x02137B8C	OS_IrqHandler_ThreadSwitch(95%)
+pokediamond/arm9/lib/NitroSDK/src/OS_irqHandler.c	pd_sdk.20base	2.0/base	3	2	0x01FF8000-0x02137B8C	OS_IrqHandler_ThreadSwitch(96%)
+ntrtwl-NitroSDK/libraries/mi/src/mi_dma.c	ntr_sdk.20base	2.0/base	12	12	0x01FF81C0-0x02139E54	
+pokediamond/arm9/lib/NitroSDK/src/MI_dma.c	pd_sdk.20base	2.0/base	11	11	0x01FF81C0-0x02139E54	
+ntrtwl-NitroSDK/libraries/init/src/crt0.c	ntr_sdk.20base	2.0/base	8	7	0x02000800-0x02000B78	_start(8%)
+pokediamond/arm9/lib/NitroSDK/src/crt0.c	pd_sdk.20base	2.0/base	8	7	0x02000800-0x02000B78	_start(8%)
+ntrtwl-NitroSystem/libraries/fnd/src/list.c	ntr_nns	1.2/sp3	8	8	0x021311E8-0x021313F0	
+pokediamond/arm9/lib/libnns/src/NNS_FND_list.c	pd_nns	1.2/sp3	8	8	0x021311E8-0x021313F0	
+pokediamond/arm9/lib/libnns/src/NNS_FND_heapcommon.c	pd_nns	1.2/sp3	4	4	0x021313F0-0x02131524	
+ntrtwl-NitroSystem/libraries/snd/src/main.c	ntr_nns	1.2/sp3	5	5	0x021317FC-0x0213191C	
+ntrtwl-NitroSystem/libraries/snd/src/resource_mgr.c	ntr_nns	1.2/sp3	6	6	0x0213191C-0x02131A40	
+ntrtwl-NitroSystem/libraries/snd/src/player.c	ntr_nns	1.2/sp3	26	21	0x02131A40-0x021322C8	NNS_SndPlayerSetSeqNo(0%) NNS_SndPlayerSetTrackPitch(36%) NNS_SndPlayerSetChannelPriority(36%) NNS_SndPlayerSetInitialVolume(0%) NNS_SndHandleReleaseSeq(0%)
+ntrtwl-NitroSystem/libraries/snd/src/stream.c	ntr_nns	1.2/sp3	14	14	0x021322C8-0x021328E8	
+ntrtwl-NitroSystem/libraries/snd/src/capture.c	ntr_nns	1.2/sp3	5	5	0x021328E8-0x02132B6C	
+ntrtwl-NitroSystem/libraries/snd/src/sndarc.c	ntr_nns	1.2/sp3	21	19	0x02132B6C-0x0213326C	NNS_SndArcReadFile(1%) NNS_SndArcInit(18%)
+ntrtwl-NitroSystem/libraries/snd/src/heap.c	ntr_nns	1.2/sp3	10	10	0x0213326C-0x02133614	
+ntrtwl-NitroSystem/libraries/snd/src/sndarc_loader.c	ntr_nns	1.2/sp3	21	21	0x02133614-0x0213412C	
+ntrtwl-NitroSystem/libraries/snd/src/sndarc_player.c	ntr_nns	1.2/sp3	3	3	0x0213412C-0x02134314	
+ntrtwl-NitroSystem/libraries/snd/src/sndarc_stream.c	ntr_nns	1.2/sp3	37	24	0x02134314-0x02135BA4	SetupStreamFunction(75%) MakeWaveData(99%) OnDataEnd(84%) ShutdownPlayer(96%) ForceStopStrm(97%) PrepareStrm(39%) AllocPlayer(97%) NNSi_SndArcStrmMain(53%) NNS_SndArcStrmMoveVolume(35%) NNS_SndArcStrmStop(40%) NNS_SndArcStrmStartPrepared(28%) NNS_SndArcStrmSetupPlayer(98%) NNS_SndArcStrmInit(98%)
+ntrtwl-NitroSystem/libraries/snd/src/fader.c	ntr_nns	1.2/sp3	5	5	0x02135BA4-0x02135C54	
+ntrtwl-NitroSDK/libraries/fx/src/fx_mtx22.c	ntr_sdk.20base	2.0/base	2	2	0x02135C54-0x02135C78	
+ntrtwl-NitroSDK/libraries/fx/src/fx_cp.c	ntr_sdk.20base	2.0/base	5	5	0x02135C78-0x02135D48	
+pokediamond/arm9/lib/NitroSDK/src/FX_cp.c	pd_sdk.20base	2.0/base	5	5	0x02135C78-0x02135D48	
+ntrtwl-NitroSDK/libraries/fx/src/fx_atan.c	ntr_sdk.20base	2.0/base	1	0	0x02135D48-0x02135EF0	FX_Atan2(29%)
+pokediamond/arm9/lib/NitroSDK/src/FX_atan.c	pd_sdk.20base	2.0/base	1	1	0x02135D48-0x02135EF0	
+ntrtwl-NitroSDK/libraries/gx/src/gx.c	ntr_sdk.20base	2.0/base	8	5	0x02135EF0-0x021361C8	GX_DispOff(93%) GX_DispOn(94%) GX_SetGraphicsMode(92%)
+pokediamond/arm9/lib/NitroSDK/src/GX.c	pd_sdk.20base	2.0/base	7	3	0x02135EF0-0x021361C8	GX_Init(97%) GX_DispOff(93%) GX_DispOn(94%) GX_SetGraphicsMode(92%)
+ntrtwl-NitroSDK/libraries/gx/src/gxstate.c	ntr_sdk.20base	2.0/base	1	1	0x021361C8-0x02136228	
+pokediamond/arm9/lib/NitroSDK/src/GX_state.c	pd_sdk.20base	2.0/base	1	1	0x021361C8-0x02136228	
+ntrtwl-NitroSDK/libraries/gx/src/gx_vramcnt.c	ntr_sdk.20base	2.0/base	15	15	0x02136228-0x02136B70	
+pokediamond/arm9/lib/NitroSDK/src/GX_vramcnt.c	pd_sdk.20base	2.0/base	15	15	0x02136228-0x02136B70	
+ntrtwl-NitroSDK/libraries/gx/src/gx_bgcnt.c	ntr_sdk.20base	2.0/base	16	16	0x02136B70-0x02136FE0	
+pokediamond/arm9/lib/NitroSDK/src/GX_bgcnt.c	pd_sdk.20base	2.0/base	16	16	0x02136B70-0x02136FE0	
+ntrtwl-NitroSDK/libraries/gx/src/g2.c	ntr_sdk.20base	2.0/base	4	4	0x02136FE0-0x021370B0	
+pokediamond/arm9/lib/NitroSDK/src/GX_g2.c	pd_sdk.20base	2.0/base	4	4	0x02136FE0-0x021370B0	
+ntrtwl-NitroSDK/libraries/gx/src/gx_load2d.c	ntr_sdk.20base	2.0/base	29	21	0x021370B0-0x02137B18	GX_BeginLoadBGExtPltt(82%) GX_LoadBGExtPltt(92%) GX_EndLoadBGExtPltt(77%) GX_BeginLoadOBJExtPltt(83%) GX_LoadOBJExtPltt(96%) GX_EndLoadOBJExtPltt(82%) GXS_BeginLoadOBJExtPltt(83%) GXS_EndLoadOBJExtPltt(87%)
+pokediamond/arm9/lib/NitroSDK/src/GX_load2d.c	pd_sdk.20base	2.0/base	29	23	0x021370B0-0x02137B18	GX_BeginLoadBGExtPltt(82%) GX_LoadBGExtPltt(92%) GX_EndLoadBGExtPltt(77%) GX_BeginLoadOBJExtPltt(83%) GX_LoadOBJExtPltt(96%) GX_EndLoadOBJExtPltt(82%)
+ntrtwl-NitroSDK/libraries/os/src/os_irqTable.c	ntr_sdk.20base	2.0/base	10	10	0x02137B8C-0x02137C98	
+pokediamond/arm9/lib/NitroSDK/src/OS_irqTable.c	pd_sdk.20base	2.0/base	10	10	0x02137B8C-0x02137C98	
+ntrtwl-NitroSDK/libraries/os/src/os_interrupt.c	ntr_sdk.20base	2.0/base	10	10	0x02137C98-0x02137F40	
+pokediamond/arm9/lib/NitroSDK/src/OS_interrupt.c	pd_sdk.20base	2.0/base	10	10	0x02137C98-0x02137F40	
+ntrtwl-NitroSDK/libraries/os/src/os_spinLock.c	ntr_sdk.20base	2.0/base	18	17	0x02137F40-0x021382CC	OS_InitLock(96%)
+pokediamond/arm9/lib/NitroSDK/src/OS_spinLock.c	pd_sdk.20base	2.0/base	18	18	0x02137F40-0x021382CC	
+ntrtwl-NitroSDK/libraries/os/src/os_thread.c	ntr_sdk.20base	2.0/base	24	23	0x021382CC-0x02138B40	OS_RescheduleThread(0%)
+pokediamond/arm9/lib/NitroSDK/src/OS_thread.c	pd_sdk.20base	2.0/base	24	18	0x021382CC-0x02138B40	OSi_GetUnusedThreadId(66%) OS_InitThread(17%) OSi_ExitThread_ArgSpecified(95%) OS_RescheduleThread(0%) OS_DisableScheduler(84%) OS_EnableScheduler(84%)
+ntrtwl-NitroSDK/libraries/os/src/os_context.c	ntr_sdk.20base	2.0/base	3	2	0x02138B40-0x02138C34	OS_InitContext(14%)
+pokediamond/arm9/lib/NitroSDK/src/OS_context.c	pd_sdk.20base	2.0/base	3	2	0x02138B40-0x02138C34	OS_InitContext(14%)
+ntrtwl-NitroSDK/libraries/os/src/os_emulator.c	ntr_sdk.20base	2.0/base	4	3	0x02138C34-0x02138D88	OS_GetConsoleType(3%)
+pokediamond/arm9/lib/NitroSDK/src/OS_emulator.c	pd_sdk.20base	2.0/base	2	1	0x02138C34-0x02138CB0	OS_GetConsoleType(3%)
+ntrtwl-NitroSDK/libraries/os/src/os_message.c	ntr_sdk.20base	2.0/base	1	1	0x02138D88-0x02138E2C	
+pokediamond/arm9/lib/NitroSDK/src/OS_message.c	pd_sdk.20base	2.0/base	1	1	0x02138D88-0x02138E2C	
+ntrtwl-NitroSDK/libraries/os/src/os_mutex.c	ntr_sdk.20base	2.0/base	7	7	0x02138E2C-0x0213901C	
+pokediamond/arm9/lib/NitroSDK/src/OS_mutex.c	pd_sdk.20base	2.0/base	7	7	0x02138E2C-0x0213901C	
+ntrtwl-NitroSDK/libraries/os/src/os_cache.c	ntr_sdk.20base	2.0/base	6	6	0x0213901C-0x021390EC	
+pokediamond/arm9/lib/NitroSDK/src/OS_cache.c	pd_sdk.20base	2.0/base	6	6	0x0213901C-0x021390EC	
+ntrtwl-NitroSDK/libraries/os/src/os_init.c	ntr_sdk.20base	2.0/base	1	0	0x021390EC-0x02139130	OS_Init(88%)
+pokediamond/arm9/lib/NitroSDK/src/OS_init.c	pd_sdk.20base	2.0/base	1	1	0x021390EC-0x02139130	
+ntrtwl-NitroSDK/libraries/os/src/os_arena.c	ntr_sdk.20base	2.0/base	8	5	0x02139130-0x0213947C	OS_InitArenaEx(96%) OS_GetInitArenaHi(98%) OS_GetInitArenaLo(97%)
+pokediamond/arm9/lib/NitroSDK/src/OS_arena.c	pd_sdk.20base	2.0/base	8	8	0x02139130-0x0213947C	
+ntrtwl-NitroSDK/libraries/os/src/os_tcm.c	ntr_sdk.20base	2.0/base	1	1	0x0213947C-0x02139490	
+pokediamond/arm9/lib/NitroSDK/src/OS_tcm.c	pd_sdk.20base	2.0/base	1	1	0x0213947C-0x02139490	
+ntrtwl-NitroSDK/libraries/os/src/os_protectionUnit.c	ntr_sdk.20base	2.0/base	2	2	0x02139490-0x021394B0	
+pokediamond/arm9/lib/NitroSDK/src/OS_protectionUnit.c	pd_sdk.20base	2.0/base	2	2	0x02139490-0x021394B0	
+ntrtwl-NitroSDK/libraries/os/src/os_protectionRegion.c	ntr_sdk.20base	2.0/base	2	2	0x021394B0-0x021394C0	
+pokediamond/arm9/lib/NitroSDK/src/OS_protectionRegion.c	pd_sdk.20base	2.0/base	2	2	0x021394B0-0x021394C0	
+ntrtwl-NitroSDK/libraries/os/src/os_exception.c	ntr_sdk.20base	2.0/base	5	2	0x021394C0-0x021396BC	OS_InitException(12%) OSi_GetAndDisplayContext(60%) OSi_DisplayExContext(20%)
+pokediamond/arm9/lib/NitroSDK/src/OS_exception.c	pd_sdk.20base	2.0/base	5	3	0x021394C0-0x021396BC	OS_InitException(12%) OSi_GetAndDisplayContext(60%)
+ntrtwl-NitroSDK/libraries/os/src/os_timer.c	ntr_sdk.20base	2.0/base	1	1	0x021396BC-0x021396D8	
+pokediamond/arm9/lib/NitroSDK/src/OS_timer.c	pd_sdk.20base	2.0/base	1	1	0x021396BC-0x021396D8	
+ntrtwl-NitroSDK/libraries/os/src/os_tick.c	ntr_sdk.20base	2.0/base	2	2	0x021396D8-0x021397C4	
+pokediamond/arm9/lib/NitroSDK/src/OS_tick.c	pd_sdk.20base	2.0/base	2	2	0x021396D8-0x021397C4	
+ntrtwl-NitroSDK/libraries/os/src/os_valarm.c	ntr_sdk.20base	2.0/base	1	1	0x021397C4-0x02139820	
+pokediamond/arm9/lib/NitroSDK/src/OS_valarm.c	pd_sdk.20base	2.0/base	1	1	0x021397C4-0x02139820	
+ntrtwl-NitroSDK/libraries/os/src/os_system.c	ntr_sdk.20base	2.0/base	8	8	0x02139820-0x021398C4	
+pokediamond/arm9/lib/NitroSDK/src/OS_system.c	pd_sdk.20base	2.0/base	8	7	0x02139820-0x021398C4	OS_SpinWait(0%)
+ntrtwl-NitroSDK/libraries/os/src/os_reset.c	ntr_sdk.20base	2.0/base	2	2	0x021398C4-0x0213994C	
+pokediamond/arm9/lib/NitroSDK/src/OS_reset.c	pd_sdk.20base	2.0/base	2	2	0x021398C4-0x0213994C	
+ntrtwl-NitroSDK/libraries/os/src/os_ownerInfo.c	ntr_sdk.20base	2.0/base	1	0	0x0213994C-0x021399C4	OS_GetOwnerInfo(69%)
+pokediamond/arm9/lib/NitroSDK/src/OS_ownerInfo.c	pd_sdk.20base	2.0/base	1	1	0x0213994C-0x021399C4	
+ntrtwl-NitroSDK/libraries/os/src/os_vramExclusive.c	ntr_sdk.20base	2.0/base	1	1	0x021399C4-0x021399F8	
+pokediamond/arm9/lib/NitroSDK/src/OS_vramExclusive.c	pd_sdk.20base	2.0/base	1	1	0x021399C4-0x021399F8	
+ntrtwl-NitroSDK/libraries/os/src/os_terminate_proc.c	ntr_sdk.20base	2.0/base	2	2	0x021399F8-0x02139A14	
+pokediamond/arm9/lib/NitroSDK/src/OS_terminate_proc.c	pd_sdk.20base	2.0/base	2	2	0x021399F8-0x02139A14	
+ntrtwl-NitroSDK/libraries/mi/src/mi_wram.c	ntr_sdk.20base	2.0/base	1	1	0x02139A14-0x02139A24	
+pokediamond/arm9/lib/NitroSDK/src/MI_wram.c	pd_sdk.20base	2.0/base	1	1	0x02139A14-0x02139A24	
+ntrtwl-NitroSDK/libraries/mi/src/mi_memory.c	ntr_sdk.20base	2.0/base	8	8	0x02139E54-0x0213A12C	
+pokediamond/arm9/lib/NitroSDK/src/MI_memory.c	pd_sdk.20base	2.0/base	8	8	0x02139E54-0x0213A12C	
+ntrtwl-NitroSDK/libraries/mi/src/mi_swap.c	ntr_sdk.20base	2.0/base	1	1	0x0213A12C-0x0213A134	
+pokediamond/arm9/lib/NitroSDK/src/MI_swap.c	pd_sdk.20base	2.0/base	1	1	0x0213A12C-0x0213A134	
+ntrtwl-NitroSDK/libraries/mi/src/mi_uncompress.c	ntr_sdk.20base	2.0/base	2	0	0x0213A134-0x0213A2B8	MI_UncompressLZ8(3%) MI_UncompressLZ16(5%)
+pokediamond/arm9/lib/NitroSDK/src/MI_uncompress.c	pd_sdk.20base	2.0/base	1	1	0x0213A134-0x0213A1D4	
+ntrtwl-NitroSDK/libraries/mi/src/mi_dma_card.c	ntr_sdk.20base	2.0/base	1	1	0x0213A2B8-0x0213A32C	
+pokediamond/arm9/lib/NitroSDK/src/MI_dma_card.c	pd_sdk.20base	2.0/base	1	1	0x0213A2B8-0x0213A32C	
+ntrtwl-NitroSDK/libraries/mi/src/mi_init.c	ntr_sdk.20base	2.0/base	1	1	0x0213A32C-0x0213A344	
+pokediamond/arm9/lib/NitroSDK/src/MI_init.c	pd_sdk.20base	2.0/base	1	1	0x0213A32C-0x0213A344	
+ntrtwl-NitroSDK/libraries/snd/src/snd_interface.c	ntr_sdk.20base	2.0/base	23	23	0x0213A344-0x0213A6FC	
+pokediamond/arm9/lib/NitroSDK/src/SND_interface.c	pd_sdk.20base	2.0/base	22	22	0x0213A344-0x0213A6FC	
+ntrtwl-NitroSDK/libraries/snd/src/snd_main.c	ntr_sdk.20base	2.0/base	3	3	0x0213A6FC-0x0213A75C	
+pokediamond/arm9/lib/NitroSDK/src/SND_main.c	pd_sdk.20base	2.0/base	3	3	0x0213A6FC-0x0213A75C	
+ntrtwl-NitroSDK/libraries/snd/src/snd_command.c	ntr_sdk.20base	2.0/base	16	15	0x0213A75C-0x0213AEAC	SND_FlushCommand(18%)
+pokediamond/arm9/lib/NitroSDK/src/SND_command.c	pd_sdk.20base	2.0/base	16	14	0x0213A75C-0x0213AEAC	SND_CommandInit(22%) SND_FlushCommand(43%)
+ntrtwl-NitroSDK/libraries/snd/src/snd_alarm.c	ntr_sdk.20base	2.0/base	4	4	0x0213AEAC-0x0213AF70	
+pokediamond/arm9/lib/NitroSDK/src/SND_alarm.c	pd_sdk.20base	2.0/base	4	4	0x0213AEAC-0x0213AF70	
+ntrtwl-NitroSDK/libraries/snd/src/snd_work.c	ntr_sdk.20base	2.0/base	3	3	0x0213AF70-0x0213B040	
+pokediamond/arm9/lib/NitroSDK/src/SND_work.c	pd_sdk.20base	2.0/base	3	3	0x0213AF70-0x0213B040	
+ntrtwl-NitroSDK/libraries/snd/src/snd_util.c	ntr_sdk.20base	2.0/base	1	1	0x0213B040-0x0213B0B0	
+pokediamond/arm9/lib/NitroSDK/src/SND_util.c	pd_sdk.20base	2.0/base	1	1	0x0213B040-0x0213B0B0	
+ntrtwl-NitroSDK/libraries/snd/src/snd_bank.c	ntr_sdk.20base	2.0/base	8	8	0x0213B0B0-0x0213B4A4	
+pokediamond/arm9/lib/NitroSDK/src/SND_bank.c	pd_sdk.20base	2.0/base	8	6	0x0213B0B0-0x0213B4A4	SND_DestroyBank(76%) SND_GetNextInstData(9%)
+ntrtwl-NitroSDK/libraries/pxi/src/pxi_init.c	ntr_sdk.20base	2.0/base	1	1	0x0213B4A4-0x0213B4B0	
+pokediamond/arm9/lib/NitroSDK/src/PXI_init.c	pd_sdk.20base	2.0/base	1	1	0x0213B4A4-0x0213B4B0	
+ntrtwl-NitroSDK/libraries/pxi/src/pxi_fifo.c	ntr_sdk.20base	2.0/base	6	6	0x0213B4B0-0x0213B7CC	
+pokediamond/arm9/lib/NitroSDK/src/PXI_fifo.c	pd_sdk.20base	2.0/base	6	6	0x0213B4B0-0x0213B7CC	
+ntrtwl-NitroSDK/libraries/fs/src/fs_command.c	ntr_sdk.20base	2.0/base	2	2	0x0213B7CC-0x0213B9B8	
+pokediamond/arm9/lib/NitroSDK/src/FS_command.c	pd_sdk.20base	2.0/base	2	2	0x0213B7CC-0x0213B9B8	
+ntrtwl-NitroSDK/libraries/fs/src/fs_command_default.c	ntr_sdk.20base	2.0/base	12	8	0x0213B9B8-0x0213C318	FSi_ReadTable(77%) FSi_SeekDirCommand(36%) FSi_ReadDirCommand(20%) FSi_OpenFileFastCommand(59%)
+pokediamond/arm9/lib/NitroSDK/src/FS_command_default.c	pd_sdk.20base	2.0/base	12	8	0x0213B9B8-0x0213C318	FSi_ReadTable(77%) FSi_SeekDirCommand(36%) FSi_ReadDirCommand(20%) FSi_OpenFileFastCommand(59%)
+ntrtwl-NitroSDK/libraries/fs/src/fs_archive.c	ntr_sdk.20base	2.0/base	15	15	0x0213C318-0x0213CBB4	
+pokediamond/arm9/lib/NitroSDK/src/FS_archive.c	pd_sdk.20base	2.0/base	15	14	0x0213C318-0x0213CBB4	FSi_SendCommand(15%)
+ntrtwl-NitroSDK/libraries/fs/src/fs_file.c	ntr_sdk.20base	2.0/base	13	13	0x0213CBB4-0x0213D0C4	
+pokediamond/arm9/lib/NitroSDK/src/FS_file.c	pd_sdk.20base	2.0/base	12	12	0x0213CBB4-0x0213D0C4	
+ntrtwl-NitroSDK/libraries/fs/src/fs_rom.c	ntr_sdk.20base	2.0/base	8	7	0x0213D0C4-0x0213D31C	FSi_OnRomReadDone(11%)
+pokediamond/arm9/lib/NitroSDK/src/FS_rom.c	pd_sdk.20base	2.0/base	8	7	0x0213D0C4-0x0213D31C	FSi_OnRomReadDone(11%)
+ntrtwl-NitroSDK/libraries/cp/src/cp_context.c	ntr_sdk.20base	2.0/base	2	0	0x0213D31C-0x0213D3BC	CP_SaveContext(0%) CPi_RestoreContext(0%)
+pokediamond/arm9/lib/NitroSDK/src/CP_context.c	pd_sdk.20base	2.0/base	2	0	0x0213D31C-0x0213D3BC	CP_SaveContext(0%) CPi_RestoreContext(0%)
+ntrtwl-NitroSDK/libraries/spi/src/tp.c	ntr_sdk.20base	2.0/base	10	7	0x0213D3BC-0x0213DC54	TP_Init(93%) TP_GetUserInfo(21%) TP_SetCalibrateParam(8%)
+ntrtwl-NitroSDK/libraries/spi/src/pm.c	ntr_sdk.20base	2.0/base	29	23	0x0213DC54-0x0213E630	PMi_WaitBusy(0%) PMi_CommonCallback(98%) PMi_SendSleepStart(94%) PM_ForceToPowerOffAsync(0%) PM_GoSleepMode(15%) PMi_SetLCDPower(0%)
+ntrtwl-NitroSDK/libraries/rtc/src/external.c	ntr_sdk.20base	2.0/base	7	7	0x0213E630-0x0213ED38	
+ntrtwl-NitroSDK/libraries/rtc/src/internal.c	ntr_sdk.20base	2.0/base	3	3	0x0213ED38-0x0213ED80	
+pokediamond/arm9/lib/NitroSDK/src/RTC_internal.c	pd_sdk.20base	2.0/base	3	3	0x0213ED38-0x0213ED80	
+ntrtwl-NitroSDK/libraries/rtc/src/convert.c	ntr_sdk.20base	2.0/base	1	1	0x0213ED80-0x0213EE3C	
+pokediamond/arm9/lib/NitroSDK/src/RTC_convert.c	pd_sdk.20base	2.0/base	1	1	0x0213ED80-0x0213EE3C	
+ntrtwl-NitroSDK/libraries/card/src/card_common.c	ntr_sdk.20base	2.0/base	13	9	0x0213EE3C-0x0213F184	CARDi_InitCommon(27%) CARD_IsEnabled(75%) CARD_Enable(75%) CARD_UnlockBackup(10%)
+pokediamond/arm9/lib/NitroSDK/src/CARD_common.c	pd_sdk.20base	2.0/base	12	12	0x0213EE3C-0x0213F184	
+ntrtwl-NitroSDK/libraries/card/src/card_spi.c	ntr_sdk.20base	2.0/base	1	0	0x0213F184-0x0213F340	CARDi_IdentifyBackupCore(3%)
+pokediamond/arm9/lib/NitroSDK/src/CARD_spi.c	pd_sdk.20base	2.0/base	1	0	0x0213F184-0x0213F340	CARDi_IdentifyBackupCore(5%)
+ntrtwl-NitroSDK/libraries/card/src/card_backup.c	ntr_sdk.20base	2.0/base	4	3	0x0213F340-0x0213F70C	CARDi_RequestStreamCommandCore(2%)
+pokediamond/arm9/lib/NitroSDK/src/CARD_backup.c	pd_sdk.20base	2.0/base	3	2	0x0213F340-0x0213F70C	CARDi_RequestStreamCommandCore(2%)
+ntrtwl-NitroSDK/libraries/card/src/card_rom.c	ntr_sdk.20base	2.0/base	12	9	0x0213F70C-0x0213FDC0	CARDi_TryReadCardDma(8%) CARDi_ReadCard(36%) CARDi_ReadRomIDCore(34%)
+pokediamond/arm9/lib/NitroSDK/src/CARD_rom.c	pd_sdk.20base	2.0/base	12	10	0x0213F70C-0x0213FDC0	CARDi_TryReadCardDma(8%) CARDi_ReadRomIDCore(34%)
+ntrtwl-NitroSDK/libraries/card/src/card_request.c	ntr_sdk.20base	2.0/base	3	2	0x0213FDC0-0x0213FFA0	CARDi_TaskThread(9%)
+pokediamond/arm9/lib/NitroSDK/src/CARD_request.c	pd_sdk.20base	2.0/base	3	3	0x0213FDC0-0x0213FFA0	
+ntrtwl-NitroSDK/libraries/card/src/card_pullOut.c	ntr_sdk.20base	2.0/base	6	3	0x0213FFA0-0x02140110	CARDi_PulledOutCallback(17%) CARD_IsPulledOut(75%) CARD_TerminateForPulledOut(2%)
+pokediamond/arm9/lib/NitroSDK/src/CARD_pullOut.c	pd_sdk.20base	2.0/base	6	4	0x0213FFA0-0x02140110	CARDi_PulledOutCallback(17%) CARD_TerminateForPulledOut(0%)
+ntrtwl-NitroSDK/libraries/ctrdg/src/ctrdg.c	ntr_sdk.20base	2.0/base	10	10	0x02140110-0x02140428	
+pokediamond/arm9/lib/NitroSDK/src/CTRDG_common.c	pd_sdk.20base	2.0/base	10	10	0x02140110-0x02140428	
+ntrtwl-NitroSDK/libraries/ctrdg/src/ctrdg_proc.c	ntr_sdk.20base	2.0/base	5	2	0x02140428-0x021406E4	CTRDG_Init(24%) CTRDGi_InitModuleInfo(4%) CTRDGi_PulledOutCallback(17%)
+pokediamond/arm9/lib/MSL_C/src/arith.c	pd_msl	2.0/sp1 (-ipa file)	1	1	0x021408E4-0x021408F0	
+st/libs/c/src/arith.c	st_msl.20sp1	2.0/sp1	2	2	0x021408E4-0x021408FC	
+st/libs/c/src/mem_funcs.c	st_msl.20sp1	2.0/sp1	1	1	0x02140C2C-0x02140CDC	
+st/libs/c/src/string.c	st_msl.20sp1	2.0/sp1	4	2	0x02142F40-0x02143188	strlen(85%) strncpy(90%)
+st/libs/c/src/math_api.c	st_msl.20sp1	2.0/sp1	2	1	0x02143F3C-0x02143FC0	__signbitd(28%)

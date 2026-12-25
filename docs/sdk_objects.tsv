@@ -1,0 +1,119 @@
+start	end	object	library	functions_named
+0x01FF8000	0x01FF81C0	os/os_irqhandler	NitroSDK OS	2
+0x01FF81C0	0x01FF82D4	mi/mi_dma	NitroSDK MI	3
+0x0200009A	0x02000784	syscall/svc	NitroSDK syscall	16
+0x02000800	0x02000B78	init/crt0	NitroSDK init(crt0)	8
+0x021311E8	0x021313F0	nnsfnd/list	NitroSystem FND	8
+0x021313F0	0x02131524	nnsfnd/heapcommon	NitroSystem FND	4
+0x02131524	0x021317FC	nnsfnd/frameheap	NitroSystem FND	11
+0x021317FC	0x0213191C	nnssnd/main	NitroSystem SND	5
+0x0213191C	0x02131A40	nnssnd/resource_mgr	NitroSystem SND	6
+0x02131A40	0x021322C8	nnssnd/player	NitroSystem SND	26
+0x021322C8	0x021328E8	nnssnd/stream	NitroSystem SND	14
+0x021328E8	0x02132B6C	nnssnd/capture	NitroSystem SND	5
+0x02132B6C	0x0213326C	nnssnd/sndarc	NitroSystem SND	21
+0x0213326C	0x02133614	nnssnd/heap	NitroSystem SND	10
+0x02133614	0x0213412C	nnssnd/sndarc_loader	NitroSystem SND	21
+0x0213412C	0x02134314	nnssnd/sndarc_player	NitroSystem SND	3
+0x02134314	0x02135BA4	nnssnd/sndarc_stream	NitroSystem SND	36
+0x02135BA4	0x02135C54	nnssnd/fader	NitroSystem SND	5
+0x02135C54	0x02135C78	fx/fx_mtx22	NitroSDK FX	2
+0x02135C78	0x02135D48	fx/fx_cp	NitroSDK FX	5
+0x02135D48	0x02135EF0	fx/fx_atan	NitroSDK FX	1
+0x02135EF0	0x021361C8	gx/gx	NitroSDK GX	8
+0x021361C8	0x02136228	gx/gxstate	NitroSDK GX	1
+0x02136228	0x02136B70	gx/gx_vramcnt	NitroSDK GX	15
+0x02136B70	0x02136FE0	gx/gx_bgcnt	NitroSDK GX	16
+0x02136FE0	0x021370B0	gx/gx_g2	NitroSDK GX	4
+0x021370B0	0x02137B18	gx/gx_load2d	NitroSDK GX	29
+0x02137B18	0x02137B8C	os/os_irqhandler	NitroSDK OS	1
+0x02137B8C	0x02137C98	os/os_irqtable	NitroSDK OS	10
+0x02137C98	0x02137F40	os/os_interrupt	NitroSDK OS	10
+0x02137F40	0x021382CC	os/os_spinlock	NitroSDK OS	18
+0x021382CC	0x02138B40	os/os_thread	NitroSDK OS	24
+0x02138B40	0x02138C34	os/os_context	NitroSDK OS	3
+0x02138C34	0x02138D88	os/os_emulator	NitroSDK OS	4
+0x02138D88	0x02138E2C	os/os_message	NitroSDK OS	1
+0x02138E2C	0x0213901C	os/os_mutex	NitroSDK OS	7
+0x0213901C	0x021390EC	os/os_cache	NitroSDK OS	6
+0x021390EC	0x02139130	os/os_init	NitroSDK OS	1
+0x02139130	0x0213947C	os/os_arena	NitroSDK OS	8
+0x0213947C	0x02139490	os/os_tcm	NitroSDK OS	1
+0x02139490	0x021394B0	os/os_protectionunit	NitroSDK OS	2
+0x021394B0	0x021394C0	os/os_protectionregion	NitroSDK OS	2
+0x021394C0	0x021396BC	os/os_exception	NitroSDK OS	5
+0x021396BC	0x021396D8	os/os_timer	NitroSDK OS	1
+0x021396D8	0x021397C4	os/os_tick	NitroSDK OS	2
+0x021397C4	0x02139820	os/os_valarm	NitroSDK OS	1
+0x02139820	0x021398C4	os/os_system	NitroSDK OS	8
+0x021398C4	0x0213994C	os/os_reset	NitroSDK OS	2
+0x0213994C	0x021399C4	os/os_ownerinfo	NitroSDK OS	1
+0x021399C4	0x021399F8	os/os_vramexclusive	NitroSDK OS	1
+0x021399F8	0x02139A14	os/os_terminate_proc	NitroSDK OS	2
+0x02139A14	0x02139A24	mi/mi_wram	NitroSDK MI	1
+0x02139A24	0x02139E54	mi/mi_dma	NitroSDK MI	9
+0x02139E54	0x0213A12C	mi/mi_memory	NitroSDK MI	8
+0x0213A12C	0x0213A134	mi/mi_swap	NitroSDK MI	1
+0x0213A134	0x0213A1D4	mi/mi_uncompress	NitroSDK MI	1
+0x0213A2B8	0x0213A32C	mi/mi_dma_card	NitroSDK MI	1
+0x0213A32C	0x0213A344	mi/mi_init	NitroSDK MI	1
+0x0213A344	0x0213A6FC	snd/snd_interface	NitroSDK SND	23
+0x0213A6FC	0x0213A75C	snd/snd_main	NitroSDK SND	3
+0x0213A75C	0x0213AEAC	snd/snd_command	NitroSDK SND	16
+0x0213AEAC	0x0213AF70	snd/snd_alarm	NitroSDK SND	4
+0x0213AF70	0x0213B040	snd/snd_work	NitroSDK SND	3
+0x0213B040	0x0213B0B0	snd/snd_util	NitroSDK SND	1
+0x0213B0B0	0x0213B4A4	snd/snd_bank	NitroSDK SND	8
+0x0213B4A4	0x0213B4B0	pxi/pxi_init	NitroSDK PXI	1
+0x0213B4B0	0x0213B7CC	pxi/pxi_fifo	NitroSDK PXI	6
+0x0213B7CC	0x0213B9B8	fs/fs_command	NitroSDK FS	2
+0x0213B9B8	0x0213C318	fs/fs_command_default	NitroSDK FS	11
+0x0213C318	0x0213CBB4	fs/fs_archive	NitroSDK FS	15
+0x0213CBB4	0x0213D0C4	fs/fs_file	NitroSDK FS	13
+0x0213D0C4	0x0213D31C	fs/fs_rom	NitroSDK FS	8
+0x0213D31C	0x0213D3BC	cp/cp_context	NitroSDK CP	2
+0x0213D3BC	0x0213DC54	spi/spi_tp	NitroSDK SPI	8
+0x0213DC54	0x0213E630	spi/spi_pm	NitroSDK SPI	29
+0x0213E630	0x0213ED38	rtc/rtc_external	NitroSDK RTC	7
+0x0213ED38	0x0213ED80	rtc/rtc_internal	NitroSDK RTC	3
+0x0213ED80	0x0213EE3C	rtc/rtc_convert	NitroSDK RTC	1
+0x0213EE3C	0x0213F184	card/card_common	NitroSDK CARD	13
+0x0213F184	0x0213F340	card/card_spi	NitroSDK CARD	1
+0x0213F340	0x0213F70C	card/card_backup	NitroSDK CARD	4
+0x0213F70C	0x0213FDC0	card/card_rom	NitroSDK CARD	12
+0x0213FDC0	0x0213FFA0	card/card_request	NitroSDK CARD	3
+0x0213FFA0	0x02140110	card/card_pullout	NitroSDK CARD	5
+0x02140110	0x02140428	ctrdg/ctrdg	NitroSDK CTRDG	10
+0x02140428	0x021406E4	ctrdg/ctrdg_proc	NitroSDK CTRDG	3
+0x021406E4	0x0214087C	msl/abort_exit	MSL_C	3
+0x0214087C	0x021408E4	msl/ansi_files	MSL_C	1
+0x021408FC	0x021409B8	msl/buffer_io	MSL_C	3
+0x021409B8	0x02140AA0	msl/file_io	MSL_C	1
+0x02140AA0	0x02140B80	msl/mbstring	MSL_C	4
+0x02140B80	0x02140C2C	msl/mem	MSL_C	4
+0x02140C2C	0x02140CDC	msl/mem_funcs	MSL_C	1
+0x02140CDC	0x02142E10	msl/printf	MSL_C	10
+0x02142E10	0x02142F40	msl/signal	MSL_C	1
+0x02142F40	0x021431C4	msl/string	MSL_C	5
+0x021431C4	0x021431EC	msl/s_copysign	MSL_C	1
+0x021431EC	0x0214320C	msl/s_fabs	MSL_C	1
+0x0214320C	0x021432C8	msl/s_frexp	MSL_C	1
+0x021432C8	0x02143514	msl/s_ldexp	MSL_C	1
+0x02143514	0x02143EA8	msl/fp_ansi	MSL_C	8
+0x02143EA8	0x02143FC0	msl/math	MSL_C	3
+0x02143FC0	0x021442D8	runtime/d_add	runtime	1
+0x021442D8	0x02144364	runtime/d_dtoull	runtime	1
+0x02144364	0x021446C8	runtime/d_mul	runtime	1
+0x021446E0	0x02144A94	runtime/d_sub	runtime	1
+0x02144CB8	0x02144F00	runtime/f_cmp	runtime	5
+0x02144F0C	0x021452C4	runtime/f_div	runtime	1
+0x021452C4	0x021452F8	runtime/f_ftoi	runtime	1
+0x021452F8	0x02145338	runtime/f_ftou	runtime	1
+0x02145338	0x021453C8	runtime/f_itof	runtime	2
+0x021453C8	0x021455A8	runtime/f_mul	runtime	1
+0x021455B4	0x0214582C	runtime/f_sub	runtime	1
+0x02145A34	0x02145C40	runtime/s32_div_f	runtime	1
+0x02145E24	0x02145E28	runtime/ieee_status	runtime	1
+0x02145E28	0x02145EEC	runtime/arm_semihosted_console_io	runtime	6
+0x02147348	0x021473B8	runtime/cplus_staticinitializers	runtime	2
+0x021478E8	0x021478F4	runtime/nitro_eabi_init	runtime	1

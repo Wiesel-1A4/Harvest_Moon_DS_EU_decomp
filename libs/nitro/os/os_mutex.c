@@ -1,0 +1,150 @@
+// mwcc: 2.0/base -lang c99
+// Based on pret/pokediamond's NitroSDK decompilation
+#include "nitro/types.h"
+#include "nitro/OS_mutex.h"
+#include "nitro/OS_system.h"
+
+// 0x02138e2c
+void OS_InitMutex(OSMutex *mutex)
+{
+    OS_InitThreadQueue(&mutex->queue);
+    mutex->thread = NULL;
+    mutex->count = 0;
+}
+
+// 0x02138e44
+void OS_LockMutex(OSMutex *mutex)
+{
+    OSIntrMode prevIntrMode = OS_DisableInterrupts();
+    OSThread *currentThread = OS_GetCurrentThread();
+
+    OSThread *ownerThread;
+    for (;;)
+    {
+        ownerThread = ((volatile OSMutex *)mutex)->thread;
+
+        if (ownerThread == NULL)
+        {
+            mutex->thread = currentThread;
+            mutex->count++;
+            OSi_EnqueueTail(currentThread, mutex);
+            break;
+        }
+        else if (ownerThread == currentThread)
+        {
+            mutex->count++;
+            break;
+        }
+        else
+        {
+            currentThread->mutex = mutex;
+            OS_SleepThread(&mutex->queue);
+            currentThread->mutex = NULL;
+        }
+    }
+
+    (void)OS_RestoreInterrupts(prevIntrMode);
+}
+
+// 0x02138ec8
+void OS_UnlockMutex(OSMutex *mutex)
+{
+    OSIntrMode prevIntrMode = OS_DisableInterrupts();
+    OSThread *currentThread = OS_GetCurrentThread();
+
+    if (mutex->thread == currentThread && --mutex->count == 0)
+    {
+        OSi_DequeueItem(currentThread, mutex);
+        mutex->thread = NULL;
+
+        OS_WakeupThread(&mutex->queue);
+    }
+
+    (void)OS_RestoreInterrupts(prevIntrMode);
+}
+
+// 0x02138f24
+void OSi_UnlockAllMutex(OSThread *thread)
+{
+    OSMutex *mutex;
+    while (thread->mutexQueue.head)
+    {
+        mutex = OSi_RemoveMutexLinkFromQueue(&thread->mutexQueue);
+
+        mutex->count = 0;
+        mutex->thread = NULL;
+        OS_WakeupThread(&mutex->queue);
+    }
+}
+
+// 0x02138f60
+BOOL OS_TryLockMutex(OSMutex *mutex)
+{
+    OSIntrMode prevIntrMode = OS_DisableInterrupts();
+    OSThread *currentThread = OS_GetCurrentThread();
+    BOOL locked;
+
+    if (mutex->thread == NULL)
+    {
+        mutex->thread = currentThread;
+        mutex->count++;
+        OSi_EnqueueTail(currentThread, mutex);
+        locked = TRUE;
+    }
+    else if (mutex->thread == currentThread)
+    {
+        mutex->count++;
+        locked = TRUE;
+    }
+    else
+    {
+        locked = FALSE;
+    }
+
+    (void)OS_RestoreInterrupts(prevIntrMode);
+    return locked;
+}
+
+// 0x02138fd4
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex)
+{
+    OSMutex *prev = thread->mutexQueue.tail;
+
+    if (!prev)
+    {
+        thread->mutexQueue.head = mutex;
+    }
+    else
+    {
+        prev->link.next = mutex;
+    }
+
+    mutex->link.prev = prev;
+    mutex->link.next = NULL;
+    thread->mutexQueue.tail = mutex;
+}
+
+// 0x02138ff8
+void OSi_DequeueItem(OSThread *thread, OSMutex *mutex)
+{
+    OSMutex *next = mutex->link.next;
+    OSMutex *prev = mutex->link.prev;
+
+    if (!next)
+    {
+        thread->mutexQueue.tail = prev;
+    }
+    else
+    {
+        next->link.prev = prev;
+    }
+
+    if(!prev)
+    {
+        thread->mutexQueue.head = next;
+    }
+    else
+    {
+        prev->link.next = next;
+    }
+}

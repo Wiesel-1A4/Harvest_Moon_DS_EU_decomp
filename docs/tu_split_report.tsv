@@ -1,0 +1,442 @@
+file	kind	boundary_to_previous	n_functions	.text	.init	.rodata	.ctor	.data	.bss	evidence
+libs/nitro/init/secure_area.c	secure	high	18	02000000-02000800						BIOS secure area (fixed 2 KiB)
+libs/nitro/init/crt0.c	crt0	high	8	02000800-02000bb4						NitroSDK crt0 (sdk_matches) + module params
+src/main.cpp	game		25	02000bb4-020013a0				02174680-021746d0		
+src/scene_manager_020013a0.cpp	game	proven-exact	18	020013a0-02001588				021746d0-02174728		
+src/unk/unk_02001588.cpp	game	data-exact	3	02001588-020015dc				02174728-02174738		+1 free fn appended (affinity 0.0)
+src/unk/unk_020015dc.cpp	game	data-approx	9	020015dc-02001fcc		02147c3c-021481f0				+3 free fn appended (affinity 5.0)
+src/unk/unk_02001fcc.cpp	game	data-approx	2	02001fcc-02001fe4				02174738-02174748		
+src/state_machine_02001fe4.cpp	game	proven-approx	40	02001fe4-02004070				02174748-02174900		+5 free fn prepended (affinity 59.0); +2 free fn appended (affinity 98.0)
+src/map_area_view_02004070.cpp	game	proven-approx	37	02004070-02005454		021481f0-021481f8		02174900-021749fc	021bf900-021bf90c	+9 free fn prepended (affinity 44.5); +3 free fn appended (affinity 50.5)
+src/background_02005454.cpp	game	proven-approx	9	02005454-020059f4		021481f8-02148200		021749fc-02174a9c		+8 free fn appended (affinity 10.0)
+src/birthday_state_020059f4.cpp	game	proven-approx	54	020059f4-02006f2c		02148200-02148504		02174a9c-02174eb0		+41 free fn appended (affinity 256.5)
+src/blank_screen_02006f2c.cpp	game	data-approx	8	02006f2c-02007070				02174eb0-02174ef0		merged 02007004 (data continues block, no marker)
+src/reading_list_02007070.cpp	game	proven-approx	9	02007070-02007c60				02174ef0-02175050		+3 free fn prepended (affinity 1.0)
+src/reading_list_02007c60.cpp	game	data-exact	1	02007c60-02008118				02175050-021751f4		
+src/reading_list_02008118.cpp	game	data-exact	7	02008118-020087ac				021751f4-02175210		+6 free fn appended (affinity 2.0)
+src/reading_list_020087ac.cpp	game	proven-approx	33	020087ac-020098b8				02175210-0217544c		+27 free fn prepended (affinity 1.0); +5 free fn appended (affinity 3.0)
+src/calendar_020098b8.cpp	game	data-approx	8	020098b8-02009e54				0217544c-02175450		+1 free fn appended (affinity 0.0)
+src/calendar_02009e54.cpp	game	data-approx	5	02009e54-02009f88		02148504-021485a8				+4 free fn appended (affinity 0.0)
+src/build_placement_02009f88.cpp	game	data-approx	3	02009f88-0200a52c				02175450-02175520		
+src/build_placement_0200a52c.cpp	game	data-exact	3	0200a52c-0200bea0		021485a8-02148680		02175520-02175b10		+2 free fn appended (affinity 1.0)
+src/build_placement_0200bea0.cpp	game	data-approx	1	0200bea0-0200c190		02148680-0214877c			021bf90c-021bf910	
+src/background_0200c190.cpp	game	data-approx	16	0200c190-0200d73c				02175b10-02175e24		+5 free fn prepended (affinity 12.0); +9 free fn appended (affinity 9.0)
+src/unk/unk_0200d73c.cpp	game	data-approx	1	0200d73c-0200dbb4				02175e24-02175e34		
+src/unk/unk_0200dbb4.cpp	game	proven-approx	68	0200dbb4-0201072c		0214877c-021487fc		02175e34-02176170		+40 free fn prepended (affinity 4.0); +9 free fn appended (affinity 9.0)
+src/unk/unk_0201072c.cpp	game	data-approx	187	0201072c-02017f48		021487fc-021489bc		02176170-021773b8		+171 free fn appended (affinity 274.0)
+src/talk_screen_02017f48.cpp	game	data-approx	4	02017f48-020180a0				021773b8-021774e4		+1 free fn prepended (affinity 1.0); +1 free fn appended (affinity 0.0)
+src/talk_screen_020180a0.cpp	game	data-approx	5	020180a0-02018138					021bf910-021bf914	+4 free fn appended (affinity 2.0)
+src/talk_screen_02018138.cpp	game	data-approx	4	02018138-02018304				021774e4-02177608		+1 free fn prepended (affinity 1.0); +1 free fn appended (affinity 1.0)
+src/talk_screen_02018304.cpp	game	data-approx	5	02018304-0201839c					021bf914-021bf918	+4 free fn appended (affinity 2.0)
+src/menu_state_0201839c.cpp	game	data-approx	18	0201839c-020189c8				02177608-02177798		+2 free fn prepended (affinity 1.0); merged 020185c0 (data continues block, no marker)
+src/icon_020189c8.cpp	game	data-approx	3	020189c8-02018c3c				02177798-021777ac		+1 free fn appended (affinity 0.0)
+src/sprite_02018c3c.cpp	game	data-approx	1	02018c3c-02018c90		021489bc-02148a10				
+src/ui_sprite_02018c90.cpp	game	data-exact	47	02018c90-020191c8				021777ac-021778d0		
+src/name_entry_020191c8.cpp	game	data-exact	8	020191c8-0201afec		02148a10-02149b20		021778d0-02177d78		
+src/storage_menu_0201afec.cpp	game	proven-exact	1	0201afec-0201c050		02149b20-02149c44		02177d78-02178314		
+src/storage_menu_0201c050.cpp	game	data-approx	22	0201c050-0201e15c		02149c44-02149c98		02178314-0217831c	021bf918-021bf91c	+16 free fn prepended (affinity 3.5)
+src/storage_menu_0201e15c.cpp	game	data-exact	1	0201e15c-0201e48c				0217831c-02178370		
+src/storage_menu_0201e48c.cpp	game	data-exact	1	0201e48c-0201e5c4				02178370-02178454		
+src/storage_menu_0201e5c4.cpp	game	data-exact	1	0201e5c4-0201e6fc				02178454-021784fc		
+src/storage_menu_0201e6fc.cpp	game	data-exact	1	0201e6fc-0201ea2c				021784fc-0217858c		
+src/storage_menu_0201ea2c.cpp	game	data-exact	1	0201ea2c-0201eb64				0217858c-02178678		
+src/storage_menu_0201eb64.cpp	gap	guess	9	0201eb64-0201f46c						functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_0201f46c.cpp	game	guess	1	0201f46c-0201f550		02149c98-02149e04				
+src/unk/unk_0201f550.cpp	gap	guess	6	0201f550-0201fa30						functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_0201fa30.cpp	game	guess	8	0201fa30-02020200				02178678-02178944		
+src/unk/unk_02020200.cpp	gap	guess	40	02020200-02020820						functions without data/call ties to neighbours (own TU because large)
+src/sprite_give_02020820.cpp	game	guess	7	02020820-020220c0				02178944-02178e78		+3 free fn appended (affinity 3.0)
+src/sprite_give_020220c0.cpp	game	data-approx	2	020220c0-0202258c				02178e78-02178e84		
+src/bottom_window_0202258c.cpp	game	proven-approx	162	0202258c-020255cc		02149e04-02149f24		02178e84-02179590		+7 free fn prepended (affinity 14.0); +2 free fn appended (affinity 4.0); merged 0202533c (data continues block, no marker)
+src/cons_bg_020255cc.cpp	game	proven-approx	12	020255cc-020264f8	021478f4-021479b8		02174650-02174654	02179590-021797c4		+8 free fn prepended (affinity 6.0)
+src/face_020264f8.cpp	game	data-exact	1	020264f8-02026644				021797c4-021797d8		
+src/cons_msg_02026644.cpp	game	data-approx	3	02026644-020267f8				021797d8-02179868		+2 free fn prepended (affinity 1.0)
+src/unk/unk_020267f8.cpp	game	proven-approx	6	020267f8-02026db8				02179868-021798f8		+4 free fn prepended (affinity 1.0)
+src/unk/unk_02026db8.cpp	game	proven-approx	41	02026db8-02029fa8		02149f24-0214a090		021798f8-0217a020		+5 free fn prepended (affinity 6.0); +6 free fn appended (affinity 12.0)
+src/unk/unk_02029fa8.cpp	game	proven-approx	28	02029fa8-0202acc8		0214a090-0214a094		0217a020-0217a214		+23 free fn appended (affinity 33.0)
+src/unk/unk_0202acc8.cpp	game	proven-approx	5	0202acc8-0202b744				0217a214-0217a564		+4 free fn appended (affinity 4.0)
+src/unk/unk_0202b744.cpp	game	data-approx	3	0202b744-0202bb00		0214a094-0214a2b4				+1 free fn appended (affinity 0.5)
+src/wholemap_0202bb00.cpp	game	data-approx	48	0202bb00-0202d548		0214a2b4-0214a658		0217a564-0217ab6c		+3 free fn prepended (affinity 8.0); +38 free fn (affinity 54.0)
+src/unk/unk_0202d548.cpp	gap	guess	44	0202d548-0202f4f8				0217ab6c-0217ac2c		functions without data/call ties to neighbours (own TU because large)
+src/text_printer_0202f4f8.cpp	game	guess	2	0202f4f8-0202f7d8		0214a658-0214a660				
+src/text_printer_0202f7d8.cpp	game	data-exact	5	0202f7d8-0202fe30		0214a660-0214a75c				
+src/text_printer_0202fe30.cpp	game	data-exact+bridge	21	0202fe30-02030aec				0217ac2c-0217aedc		merged 02030ad8 (data continues block, no marker); 2 call/data bridge(s) to previous TU: maybe the same TU
+src/list_menu_02030aec.cpp	game	proven-approx	25	02030aec-020319f4				0217aedc-0217b134		+2 free fn prepended (affinity 3.0); +21 free fn appended (affinity 14.0)
+src/text_list_menu_020319f4.cpp	game	proven-approx	1	020319f4-02031a8c				0217b134-0217b19c		
+src/text_list_menu_02031a8c.cpp	game	data-exact	3	02031a8c-0203217c		0214a75c-0214a86c		0217b19c-0217b1a0		
+src/unk/unk_0203217c.cpp	game	proven-approx	16	0203217c-02032990		0214a86c-0214a884		0217b1a0-0217b2e4		+10 free fn prepended (affinity 4.0)
+src/unk/unk_02032990.cpp	game	data-exact+bridge	1	02032990-02032c0c				0217b2e4-0217b31c		1 call/data bridge(s) to previous TU: maybe the same TU
+src/building_list_02032c0c.cpp	game	data-exact+bridge	3	02032c0c-02032e24		0214a884-0214aa7c		0217b31c-0217b614		+2 free fn appended (affinity 0.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/card_list_02032e24.cpp	game	proven-approx	3	02032e24-020330d4				0217b614-0217b704		
+src/unk/unk_020330d4.cpp	game	data-exact	13	020330d4-02033fb0		0214aa7c-0214abd0		0217b704-0217b75c		+4 free fn appended (affinity 3.0)
+src/flag_list_02033fb0.cpp	game	data-approx	6	02033fb0-020345e0				0217b75c-0217b7cc		+5 free fn appended (affinity 5.0)
+src/flag_list_020345e0.cpp	game	data-approx	3	020345e0-02034754				0217b7cc-0217b7f4		+2 free fn appended (affinity 1.0)
+src/child_record_02034754.cpp	game	proven-approx	1	02034754-02034788				0217b7f4-0217b864		
+src/child_record_02034788.cpp	game	data-exact	5	02034788-02034ce0				0217b864-0217b93c		
+src/child_record_02034ce0.cpp	game	data-exact	4	02034ce0-02034d58		0214abd0-0214ad00				+3 free fn appended (affinity 0.0)
+src/sprite_list_02034d58.cpp	game	data-approx	2	02034d58-02034e2c				0217b93c-0217b9a4		+1 free fn appended (affinity 1.0)
+src/sprite_list_02034e2c.cpp	game	data-approx	1	02034e2c-02034f48				0217b9a4-0217ba04		
+src/unk/unk_02034f48.cpp	game	data-exact	10	02034f48-020357ac		0214ad00-0214aeb0		0217ba04-0217bb50		+8 free fn appended (affinity 3.0)
+src/recipe_list_020357ac.cpp	game	proven-approx	6	020357ac-02035af4				0217bb50-0217bba8		+4 free fn appended (affinity 4.0)
+src/recipe_list_02035af4.cpp	game	data-approx	1	02035af4-02035e4c		0214aeb0-0214af14		0217bba8-0217bd5c		
+src/recipe_list_02035e4c.cpp	game	data-exact	2	02035e4c-02035f8c				0217bd5c-0217bd64		
+src/recipe_list_02035f8c.cpp	game	data-exact	3	02035f8c-02035fcc		0214af14-0214b020				+2 free fn appended (affinity 0.0)
+src/recipe_screen_02035fcc.cpp	game	data-approx	23	02035fcc-02037620		0214b020-0214b190		0217bd64-0217c304		+3 free fn appended (affinity 3.0)
+src/unk/unk_02037620.cpp	game	proven-approx	16	02037620-02038298		0214b190-0214b2b4		0217c304-0217c644	021bf91c-021bf920	+1 free fn prepended (affinity 1.0); +1 free fn appended (affinity 0.5)
+src/animal_record_02038298.cpp	game	data-approx	1	02038298-02038318		0214b2b4-0214b3c8				
+src/animal_record_02038318.cpp	game	data-exact	2	02038318-020384f4				0217c644-0217ca54		+1 free fn appended (affinity 1.0)
+src/unk/unk_020384f4.cpp	game	data-approx	6	020384f4-02039408				0217ca54-0217cc1c		+5 free fn appended (affinity 1.0)
+src/fish_list_02039408.cpp	game	proven-approx	1	02039408-0203943c				0217cc1c-0217cc74		
+src/fish_list_0203943c.cpp	game	data-exact	7	0203943c-02039bbc		0214b3c8-0214b4d4		0217cc74-0217ce68		+2 free fn appended (affinity 1.0)
+src/unk/unk_02039bbc.cpp	game	proven-approx	10	02039bbc-0203a38c				0217ce68-0217d074	021bf920-021bf924	
+src/unk/unk_0203a38c.cpp	game	data-exact+bridge	1	0203a38c-0203a450				0217d074-0217d07c		1 call/data bridge(s) to previous TU: maybe the same TU
+src/unk/unk_0203a450.cpp	game	data-exact	2	0203a450-0203a9e0		0214b4d4-0214b4f8		0217d07c-0217d080		
+src/unk/unk_0203a9e0.cpp	game	data-exact	1	0203a9e0-0203ad54				0217d080-0217d088		
+src/unk/unk_0203ad54.cpp	game	data-exact	1	0203ad54-0203b164				0217d088-0217d130		
+src/unk/unk_0203b164.cpp	game	data-exact	11	0203b164-0203bdd4		0214b4f8-0214b604				+10 free fn appended (affinity 1.0)
+src/balance_sheet_0203bdd4.cpp	game	data-approx	1	0203bdd4-0203be08				0217d130-0217d188		
+src/balance_sheet_0203be08.cpp	game	data-exact	6	0203be08-0203c0a8				0217d188-0217d1fc		
+src/balance_sheet_0203c0a8.cpp	game	data-exact+bridge	4	0203c0a8-0203cc68				0217d1fc-0217d3b8		+2 free fn appended (affinity 0.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/balance_graph_0203cc68.cpp	game	proven-approx	1	0203cc68-0203ccbc				0217d3b8-0217d428		
+src/balance_graph_0203ccbc.cpp	game	data-exact	6	0203ccbc-0203d048				0217d428-0217d49c		
+src/balance_graph_0203d048.cpp	game	data-exact+bridge	1	0203d048-0203d4ac				0217d49c-0217d4f4		1 call/data bridge(s) to previous TU: maybe the same TU
+src/balance_graph_0203d4ac.cpp	game	data-exact	1	0203d4ac-0203d65c				0217d4f4-0217d55c		
+src/balance_graph_0203d65c.cpp	game	data-exact+bridge	1	0203d65c-0203d880				0217d55c-0217d58c		1 call/data bridge(s) to previous TU: maybe the same TU
+src/balance_graph_0203d880.cpp	game	data-exact	1	0203d880-0203d9c4				0217d58c-0217d5b8		
+src/balance_graph_0203d9c4.cpp	game	data-exact+bridge	4	0203d9c4-0203dbac				0217d5b8-0217d5bc		+2 free fn appended (affinity 0.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/balance_totals_0203dbac.cpp	game	proven-approx	3	0203dbac-0203dc58				0217d5bc-0217d62c		+2 free fn appended (affinity 2.0)
+src/balance_totals_0203dc58.cpp	game	data-approx	1	0203dc58-0203ddd0				0217d62c-0217d6a0		
+src/balance_totals_0203ddd0.cpp	game	data-approx	4	0203ddd0-0203e42c		0214b604-0214b708		0217d6a0-0217d6f0		+1 free fn prepended (affinity 1.0); +2 free fn appended (affinity 0.0)
+src/mine_stats_0203e42c.cpp	game	proven-approx	1	0203e42c-0203e45c				0217d6f0-0217d748		
+src/mine_stats_0203e45c.cpp	game	data-exact	8	0203e45c-0203e8a4		0214b708-0214b98c		0217d748-0217dad8		+2 free fn appended (affinity 1.0)
+src/mine_items_0203e8a4.cpp	game	proven-approx	1	0203e8a4-0203e8d4				0217dad8-0217db30		
+src/mine_items_0203e8d4.cpp	game	data-exact	6	0203e8d4-0203ebd4				0217db30-0217db88		
+src/mine_items_0203ebd4.cpp	game	data-exact+bridge	1	0203ebd4-0203ec04		0214b98c-0214bb8c				1 call/data bridge(s) to previous TU: maybe the same TU
+src/mine_items_0203ec04.cpp	game	data-exact+bridge	1	0203ec04-0203ed5c		0214bb8c-0214bf88		0217db88-0217e204		1 call/data bridge(s) to previous TU: maybe the same TU
+src/mine_levels_0203ed5c.cpp	game	proven-approx	9	0203ed5c-0203f388				0217e204-0217e4a0		+3 free fn prepended (affinity 1.0)
+src/mine_levels_0203f388.cpp	game	data-exact+bridge	3	0203f388-0203f684		0214bf88-0214c088		0217e4a0-0217e548		+2 free fn appended (affinity 0.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/pet_list_0203f684.cpp	game	proven-approx	1	0203f684-0203f6b8				0217e548-0217e5a0		
+src/pet_list_0203f6b8.cpp	game	data-exact	4	0203f6b8-0203fa1c				0217e5a0-0217e608		
+src/pet_list_0203fa1c.cpp	game	data-exact+bridge	3	0203fa1c-0203faf4				0217e608-0217e60c		+2 free fn appended (affinity 0.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/player_record_0203faf4.cpp	game	proven-approx	4	0203faf4-0203fc58				0217e60c-0217e664		+3 free fn appended (affinity 3.0)
+src/player_record_0203fc58.cpp	game	data-approx	3	0203fc58-020411ac				0217e664-0217ea0c		
+src/player_record_020411ac.cpp	game	data-exact	1	020411ac-02041588		0214c088-0214c0a0		0217ea0c-0217ea58		
+src/player_record_02041588.cpp	game	data-exact+bridge	1	02041588-0204166c				0217ea58-0217ea60		1 call/data bridge(s) to previous TU: maybe the same TU
+src/player_record_0204166c.cpp	game	data-exact+bridge	4	0204166c-02041710		0214c0a0-0214c1d4				+3 free fn appended (affinity 0.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/shipment_list_02041710.cpp	game	data-approx	4	02041710-02041924				0217ea60-0217eab8	021bf924-021bf928	+3 free fn appended (affinity 3.0)
+src/shipment_list_02041924.cpp	game	data-approx	1	02041924-02041a40				0217eab8-0217eb14		
+src/shipment_list_02041a40.cpp	game	data-approx	3	02041a40-02041c5c				0217eb14-0217eb60		+2 free fn prepended (affinity 1.0)
+src/shipment_list_02041c5c.cpp	game	data-exact	3	02041c5c-02041c9c		0214c1d4-0214c710				+2 free fn appended (affinity 0.0)
+src/item_record_02041c9c.cpp	game	data-approx	2	02041c9c-02041e4c				0217eb60-0217ebd4		+1 free fn appended (affinity 1.0)
+src/item_record_02041e4c.cpp	game	data-approx	12	02041e4c-02042528		0214c710-0214ca10		0217ebd4-0217ec14		+2 free fn appended (affinity 1.0)
+src/spouse_record_02042528.cpp	game	proven-approx	1	02042528-0204255c				0217ec14-0217ec84		
+src/spouse_record_0204255c.cpp	game	data-exact	7	0204255c-02042d0c		0214ca10-0214cb28		0217ec84-0217ee20		+2 free fn appended (affinity 1.0)
+src/dish_list_02042d0c.cpp	game	proven-approx	5	02042d0c-020432f8				0217ee20-0217f094	021bf928-021bf930	
+src/dish_list_020432f8.cpp	game	data-exact	4	020432f8-020433e0					021bf930-021bf958	+2 free fn appended (affinity 0.0)
+src/cook_recipe_020433e0.cpp	game	data-approx	2	020433e0-02043b14				0217f094-0217f408		
+src/cook_recipe_02043b14.cpp	game	data-exact	4	02043b14-02044374		0214cb28-0214cc34		0217f408-0217f48c		+3 free fn appended (affinity 1.5)
+src/ingredient_menu_02044374.cpp	game	proven-approx	17	02044374-020463ec				0217f48c-0217f974		+9 free fn appended (affinity 7.0)
+src/ingredient_menu_020463ec.cpp	game	data-approx	1	020463ec-0204662c				0217f974-0217fa00		
+src/ingredient_menu_0204662c.cpp	game	data-exact	7	0204662c-02046ab0				0217fa00-0217fa7c		+6 free fn appended (affinity 0.0)
+src/ingredient_menu_02046ab0.cpp	game	data-approx	8	02046ab0-02046f1c		0214cc34-0214cca8				+7 free fn appended (affinity 0.0)
+src/recipe_ingredients_02046f1c.cpp	game	data-approx	1	02046f1c-02046f4c				0217fa7c-0217fad0		
+src/recipe_ingredients_02046f4c.cpp	game	data-exact	3	02046f4c-0204743c				0217fad0-0217fae4		+2 free fn appended (affinity 1.0)
+src/utensil_menu_0204743c.cpp	game	proven-approx	2	0204743c-020476f0				0217fae4-0217fbd8		+1 free fn appended (affinity 1.0)
+src/utensil_menu_020476f0.cpp	game	data-approx	6	020476f0-02047aec		0214cca8-0214cf3c		0217fbd8-0217fd24		+2 free fn appended (affinity 1.0)
+src/cook_confirm_02047aec.cpp	game	proven-approx	2	02047aec-020483e0				0217fd24-02180100		
+src/cook_confirm_020483e0.cpp	game	data-exact	1	020483e0-02048474		0214cf3c-0214cf54				
+src/cook_confirm_02048474.cpp	game	data-exact	4	02048474-020488f0		0214cf54-0214d040				+3 free fn appended (affinity 1.5)
+src/cook_result_020488f0.cpp	game	data-approx	4	020488f0-02049e2c		0214d040-0214d060		02180100-021806b0		+3 free fn prepended (affinity 1.0)
+src/cook_result_02049e2c.cpp	game	data-exact	1	02049e2c-0204abdc				021806b0-0218120c		
+src/fryingpan_0204abdc.cpp	game	data-exact	5	0204abdc-0204b2e0		0214d060-0214d0ac		0218120c-0218128c		
+src/weather_channel_0204b2e0.cpp	game	proven-approx	10	0204b2e0-0204b9b4		0214d0ac-0214d0e4		0218128c-0218140c		+3 free fn prepended (affinity 1.0)
+src/shopping_channel_0204b9b4.cpp	game	proven-approx	10	0204b9b4-0204c7b4		0214d0e4-0214d0f4		0218140c-02181498		+1 free fn prepended (affinity 2.0)
+src/sprite_info_channel_0204c7b4.cpp	game	proven-approx	17	0204c7b4-0204d3bc				02181498-021815a8		+1 free fn prepended (affinity 2.0); +4 free fn appended (affinity 3.0)
+src/sprite_info_channel_0204d3bc.cpp	game	data-approx	1	0204d3bc-0204d460		0214d0f4-0214d150				
+src/farm_king_channel_0204d460.cpp	game	data-exact	3	0204d460-0204d820				021815a8-02181690		+2 free fn appended (affinity 2.0)
+src/farm_king_channel_0204d820.cpp	game	data-approx	4	0204d820-0204dbd8				02181690-021816f0		+3 free fn appended (affinity 1.5)
+src/music_channel_0204dbd8.cpp	game	proven-approx	8	0204dbd8-0204e20c				021816f0-02181898		+2 free fn prepended (affinity 1.0)
+src/music_player_0204e20c.cpp	game	proven-approx	9	0204e20c-0204eecc				02181898-021819b0		+3 free fn prepended (affinity 3.0)
+src/music_player_0204eecc.cpp	game	data-exact+bridge	3	0204eecc-0204f090		0214d150-0214d260				+2 free fn appended (affinity 2.0); 3 call/data bridge(s) to previous TU: maybe the same TU
+src/valley_news_0204f090.cpp	game	data-approx	7	0204f090-0204f33c				021819b0-02181b34		+1 free fn prepended (affinity 1.0)
+src/valley_news_0204f33c.cpp	game	data-exact	1	0204f33c-0204f798		0214d260-0214d280				
+src/valley_news_0204f798.cpp	game	data-exact	3	0204f798-0204fdd4		0214d280-0214d2fc				
+src/drama_channel_0204fdd4.cpp	game	data-exact	8	0204fdd4-020508e4		0214d2fc-0214d3f8		02181b34-02181d48		
+src/tutorial_channel_020508e4.cpp	game	proven-approx	7	020508e4-02050e10				02181d48-02181ea8		+1 free fn prepended (affinity 2.0)
+src/tutorial_menu_02050e10.cpp	game	proven-approx	8	02050e10-02051854				02181ea8-021821f8		+1 free fn prepended (affinity 2.0)
+src/tutorial_menu_02051854.cpp	game	proven-exact	3	02051854-0205226c				021821f8-02182518		+2 free fn appended (affinity 2.0)
+src/tutorial_menu_0205226c.cpp	game	data-approx	5	0205226c-02052594		0214d3f8-0214d404				
+src/quiz_channel_02052594.cpp	game	data-exact	12	02052594-02052ddc		0214d404-0214d51c		02182518-021825a0		
+src/scripted_program_02052ddc.cpp	game	data-exact	1	02052ddc-02052eb0		0214d51c-0214d52c				
+src/scripted_program_02052eb0.cpp	game	data-exact	10	02052eb0-02053218				021825a0-021825e4		
+src/station_program_02053218.cpp	game	proven-approx	10	02053218-02053920				021825e4-021826e0		+1 free fn prepended (affinity 1.0); +7 free fn appended (affinity 6.0)
+src/sprite_station_02053920.cpp	game	proven-approx	9	02053920-0205457c		0214d52c-0214d640		021826e0-021828dc		+3 free fn appended (affinity 3.0); merged 020544d8 (data continues block, no marker)
+src/card_table_0205457c.cpp	game	proven-approx	21	0205457c-020594ac				021828dc-02183298		+3 free fn prepended (affinity 1.0); +7 free fn appended (affinity 7.0)
+src/unk/unk_020594ac.cpp	game	data-approx	4	020594ac-0205a558		0214d640-0214d6e4				+3 free fn appended (affinity 1.0)
+src/unk/unk_0205a558.cpp	game	data-approx	22	0205a558-0205be0c				02183298-02183420		+14 free fn prepended (affinity 1.0)
+src/unk/unk_0205be0c.cpp	game	data-exact	3	0205be0c-0205bf9c		0214d6e4-0214d7e0				+2 free fn appended (affinity 0.0)
+src/unk/unk_0205bf9c.cpp	game	data-approx	3	0205bf9c-0205c660				02183420-02183530		+2 free fn appended (affinity 2.0)
+src/unk/unk_0205c660.cpp	game	data-approx	6	0205c660-02060844		0214d7e0-0214d840		02183530-02184cc0		+5 free fn appended (affinity 2.5)
+src/unk/unk_02060844.cpp	game	data-approx	2	02060844-02060f7c		0214d840-0214d8a4		02184cc0-02184e18		
+src/unk/unk_02060f7c.cpp	game	proven-exact	7	02060f7c-02062d94		0214d8a4-0214dc68		02184e18-02185338	021bf958-021bf9c8	+3 free fn appended (affinity 3.0)
+src/unk/unk_02062d94.cpp	game	proven-approx	7	02062d94-02063d58				02185338-02185758		+6 free fn appended (affinity 6.0)
+src/unk/unk_02063d58.cpp	game	proven-approx	8	02063d58-02065f40		0214dc68-0214df74		02185758-02185c40		+4 free fn appended (affinity 4.0)
+src/wholemap_02065f40.cpp	game	proven-approx	3	02065f40-02066924				02185c40-0218603c	021bf9c8-021bf9d8	+2 free fn appended (affinity 2.0)
+src/unk/unk_02066924.cpp	game	data-approx	6	02066924-0206928c		0214df74-0214e030		0218603c-02186348		+5 free fn appended (affinity 3.0)
+src/wholemap_0206928c.cpp	game	data-approx	1	0206928c-02069b88				02186348-021865a8		
+src/unk/unk_02069b88.cpp	gap	guess	5	02069b88-0206a03c						functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_0206a03c.cpp	game	guess	2	0206a03c-0206a5e8				021865a8-021865b0		
+src/unk/unk_0206a5e8.cpp	game	data-exact+bridge	1	0206a5e8-0206a694				021865b0-021865b4		1 call/data bridge(s) to previous TU: maybe the same TU
+src/unk/unk_0206a694.cpp	game	data-approx	11	0206a694-0206e630		0214e030-0214edfc				+10 free fn prepended (affinity 1.0)
+src/unk/unk_0206e630.cpp	game	data-exact	9	0206e630-0206fc2c		0214edfc-0214f314		021865b4-0218672c	021bf9d8-021bfc40	
+src/unk/unk_0206fc2c.cpp	game	proven-exact	43	0206fc2c-02072dc8		0214f314-0214f434		0218672c-02186c78		+2 free fn appended (affinity 2.0)
+src/unk/unk_02072dc8.cpp	game	proven-approx	8	02072dc8-02073e80		0214f434-0214f6a8		02186c78-02186e00	021bfc40-021bfe40	+4 free fn appended (affinity 4.0)
+src/unk/unk_02073e80.cpp	game	proven-approx	8	02073e80-02075478		0214f6a8-0214f934		02186e00-02186f80	021bfe40-021bffc0	
+src/unk/unk_02075478.cpp	game	proven-exact	8	02075478-02076b70		0214f934-0214fbf0		02186f80-02187100	021bffc0-021c0170	+4 free fn appended (affinity 4.0)
+src/unk/unk_02076b70.cpp	game	proven-approx	8	02076b70-02077b48		0214fbf0-0214feac		02187100-02187280	021c0170-021c03e0	+4 free fn appended (affinity 4.0)
+src/unk/unk_02077b48.cpp	game	proven-approx	8	02077b48-02079a80		0214feac-02150228		02187280-021874a8	021c03e0-021c0650	
+src/unk/unk_02079a80.cpp	game	proven-exact	8	02079a80-0207b178		02150228-021506f4		021874a8-02187630	021c0650-021c0a10	
+src/unk/unk_0207b178.cpp	game	proven-exact	27	0207b178-0207c708		021506f4-021507fc		02187630-02187a10		+22 free fn appended (affinity 32.0)
+src/unk/unk_0207c708.cpp	game	proven-approx	8	0207c708-0207eaf0		021507fc-021509f8		02187a10-021880e8	021c0a10-021c0ba8	
+src/unk/unk_0207eaf0.cpp	game	proven-exact	8	0207eaf0-020801e4		021509f8-02150bac		021880e8-02188268	021c0ba8-021c0c50	
+src/unk/unk_020801e4.cpp	game	proven-exact	8	020801e4-02081078		02150bac-02150d30		02188268-02188488	021c0c50-021c0cc8	
+src/unk/unk_02081078.cpp	game	proven-exact	8	02081078-02081ce8		02150d30-02150e84		02188488-021885f8	021c0cc8-021c0d10	
+src/unk/unk_02081ce8.cpp	game	proven-exact	8	02081ce8-020832dc		02150e84-02151174		021885f8-02188770	021c0d10-021c0e00	
+src/console_state_020832dc.cpp	game	proven-exact	31	020832dc-02085714		02151174-0215119c		02188770-021888b4		+10 free fn appended (affinity 10.0)
+src/console_game_02085714.cpp	game	proven-approx	50	02085714-0208f15c		0215119c-021526d8		021888b4-0218899c		+3 free fn appended (affinity 3.0)
+src/console_screen_game_0208f15c.cpp	game	proven-approx	67	0208f15c-0209864c		021526d8-02152928		0218899c-02188aac	021c0e00-021c0e20	+3 free fn prepended (affinity 9.0); +18 free fn appended (affinity 71.0)
+src/touch_fx_0209864c.cpp	game	data-approx	1	0209864c-020986f8		02152928-02152970				
+src/cartridge_020986f8.cpp	game	data-approx	29	020986f8-02099070				02188aac-02188b9c		+13 free fn prepended (affinity 4.0)
+src/festival_02099070.cpp	game	data-exact	3	02099070-0209917c		02152970-021529a8		02188b9c-02188bb4		
+src/entity_0209917c.cpp	game	proven-approx	28	0209917c-0209df78		021529a8-02152a30		02188bb4-02188bf4		+27 free fn prepended (affinity 1.0)
+src/recipe_book_0209df78.cpp	game	proven-approx	14	0209df78-0209e51c				02188bf4-02189074		+7 free fn prepended (affinity 1.0); +5 free fn appended (affinity 2.0)
+src/cooking_0209e51c.cpp	game	data-approx	1	0209e51c-0209e580		02152a30-02152b28				
+src/animal_0209e580.cpp	game	data-approx	156	0209e580-020a0344		02152b28-02152c44		02189074-02189a60	021c0e20-021c0e24	+5 free fn prepended (affinity 3.0); merged 0209e8d0 (data continues block, no marker)
+src/harvest_sprite_020a0344.cpp	game	proven-approx	37	020a0344-020a0b54				02189a60-02189b30		merged 020a03e0 (data continues block, no marker); merged 020a0440 (data continues block, no marker)
+src/event_flags_020a0b54.cpp	game	data-approx	4	020a0b54-020a0db4		02152c44-02152c60				+2 free fn appended (affinity 0.0)
+src/game_vars_020a0db4.cpp	game	data-approx	3	020a0db4-020a0f58				02189b30-02189b80		+1 free fn appended (affinity 1.0); merged 020a0e90 (data continues block, no marker)
+src/game_data_020a0f58.cpp	game	proven-approx	180	020a0f58-020a5104		02152c60-02152cd4		02189b80-02189fc0		+1 free fn prepended (affinity 4.0); merged 020a50d4 (data continues block, no marker)
+src/game_data_dtors_020a5104.cpp	game	data-approx	8	020a5104-020a5184				02189fc0-0218a060		merged 020a511c (data continues block, no marker)
+src/unk/unk_020a5184.cpp	gap	guess	18	020a5184-020a61a4		02152cd4-02152e00				functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_020a61a4.cpp	game	guess	31	020a61a4-020a8398				0218a060-0218a0a0	021c0e24-021c0e28	merged 020a61fc (data continues block, no marker)
+src/unk/unk_020a8398.cpp	gap	guess	16	020a8398-020a8ce8						functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_020a8ce8.cpp	game	guess	6	020a8ce8-020a9470				0218a0a0-0218a148		+4 free fn appended (affinity 1.0)
+src/item_020a9470.cpp	game	data-approx	7	020a9470-020ab1f0				0218a148-0218a150		+1 free fn prepended (affinity 1.0); +4 free fn appended (affinity 0.0)
+src/item_price_020ab1f0.cpp	game	data-approx	1	020ab1f0-020ab208		02152e00-02152e04				
+src/unk/unk_020ab208.cpp	game	data-exact	1	020ab208-020ab220		02152e04-02154104				
+src/gift_020ab220.cpp	gap	guess	3	020ab220-020ac9a0						functions without data/call ties to neighbours (own TU because large)
+src/item_msg_archive_020ac9a0.cpp	game	guess	9	020ac9a0-020acaec				0218a150-0218a1c8	021c0e28-021c0e2c	+2 free fn appended (affinity 2.0); merged 020aca94 (data continues block, no marker)
+src/npc_020acaec.cpp	gap	guess	18	020acaec-020af8fc						functions without data/call ties to neighbours (own TU because large)
+src/npc_020af8fc.cpp	game	guess	5	020af8fc-020afba4				0218a1c8-0218a208		merged 020af95c (data continues block, no marker); merged 020afa38 (data continues block, no marker); merged 020afb14 (data continues block, no marker)
+src/unk/unk_020afba4.cpp	gap	guess	35	020afba4-020b0378						functions without data/call ties to neighbours (own TU because large)
+src/plowarea_del_020b0378.cpp	game	guess	1	020b0378-020b0514				0218a208-0218a220		
+src/unk/unk_020b0514.cpp	game	data-approx	61	020b0514-020b53ac		02154104-02154360			021c0e2c-021c0e6c	+5 free fn prepended (affinity 1.0); +24 free fn appended (affinity 50.0)
+src/dropdata_020b53ac.cpp	game	data-approx	8	020b53ac-020b5c10		02154360-0215437c		0218a220-0218a234		+1 free fn appended (affinity 0.0)
+src/crop_020b5c10.cpp	game	data-approx	1	020b5c10-020b5ca8		0215437c-02154498				
+src/save_game_020b5ca8.cpp	game	data-approx	17	020b5ca8-020b7370				0218a234-0218a2ec		+3 free fn prepended (affinity 2.0)
+src/unk/unk_020b7370.cpp	game	data-exact	1	020b7370-020b7fa0		02154498-02154530				
+src/unk/unk_020b7fa0.cpp	game	data-exact	2	020b7fa0-020b8c20		02154530-021545c8				+1 free fn appended (affinity 0.0)
+src/basket_020b8c20.cpp	game	data-approx	1	020b8c20-020b8c90				0218a2ec-0218a308		
+src/unk/unk_020b8c90.cpp	game	data-approx	28	020b8c90-020ba278		021545c8-021545d0				+13 free fn prepended (affinity 5.0)
+src/unk/unk_020ba278.cpp	game	data-exact	12	020ba278-020ba4b8				0218a308-0218a39c		merged 020ba28c (data continues block, no marker); merged 020ba2a0 (data continues block, no marker); merged 020ba2b4 (data continues block, no marker); merged 020ba2c8 (data continues block, no marker); merged 020ba2dc (data continues block, no marker)
+src/unk/unk_020ba4b8.cpp	game	proven-exact	19	020ba4b8-020badb8				0218a39c-0218aa1c		+2 free fn appended (affinity 9.0)
+src/unk/unk_020badb8.cpp	game	data-approx	17	020badb8-020bb238		021545d0-02154620		0218aa1c-0218aa20		+13 free fn appended (affinity 0.0)
+src/unk/unk_020bb238.cpp	game	proven-approx	10	020bb238-020bb418				0218aa20-0218aa70		+1 free fn appended (affinity 0.0)
+src/unk/unk_020bb418.cpp	game	proven-approx	2	020bb418-020bb490				0218aa70-0218aa84		
+src/tool_level_020bb490.cpp	game	data-approx	3	020bb490-020bb51c		02154620-02154624				+1 free fn prepended (affinity 1.0)
+src/unk/unk_020bb51c.cpp	game	data-approx+bridge	4	020bb51c-020bb5cc		02154624-0215462c				+2 free fn prepended (affinity 2.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/unk/unk_020bb5cc.cpp	game	data-approx+bridge	12	020bb5cc-020bbab8		0215462c-02154638		0218aa84-0218aa8c		+3 free fn prepended (affinity 1.0); 1 call/data bridge(s) to previous TU: maybe the same TU
+src/game_flags_020bbab8.cpp	gap	guess	20	020bbab8-020bc40c						functions without data/call ties to neighbours (own TU because large)
+src/weather_020bc40c.cpp	game	guess	9	020bc40c-020bc9d8		02154638-02154678				
+src/fade_020bc9d8.cpp	game	data-approx	8	020bc9d8-020bddd0		02154678-02154690			021c0e6c-021c0e8c	+5 free fn prepended (affinity 1.0); +2 free fn appended (affinity 0.0)
+src/file_020bddd0.cpp	game	data-approx	2	020bddd0-020bde2c					021c0e8c-021c0e90	
+src/font_020bde2c.cpp	game	data-approx	158	020bde2c-020c1570	021479b8-02147ba8	02154690-02154914	02174654-02174658	0218aa8c-0218ae24	021c0e90-022b6cc8	+10 free fn prepended (affinity 30.0)
+src/unk/unk_020c1570.cpp	gap	guess	13	020c1570-020c243c	02147ba8-02147be8		02174658-0217465c		022b6cc8-022b72d0	functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_020c243c.cpp	game	guess	12	020c243c-020c32bc		02154914-02154a38			022b72d0-022b72ec	
+src/unk/unk_020c32bc.cpp	game	data-approx	275	020c32bc-020d6bd8		02154a38-02154d80		0218ae24-0218b26c	022b72ec-022b731c	+5 free fn prepended (affinity 12.0); +2 free fn appended (affinity 2.0)
+src/unk/unk_020d6bd8.cpp	game	data-approx	1	020d6bd8-020d7904					022b731c-022b9e6c	
+src/unk/unk_020d7904.cpp	game	data-approx	73	020d7904-020ddeb8		02154d80-021555a4		0218b26c-0218b2e8		+24 free fn prepended (affinity 23.0); +1 free fn appended (affinity 3.0)
+src/sprite_jobs_020ddeb8.cpp	game	data-approx	17	020ddeb8-020e00e8		021555a4-021555b8				+4 free fn appended (affinity 5.0)
+src/static_entity_020e00e8.cpp	game	data-approx	20	020e00e8-020e0d74		021555b8-021556b0		0218b2e8-0218b32c	022b9e6c-022ba130	+1 free fn prepended (affinity 1.0)
+src/unk/unk_020e0d74.cpp	game	proven-approx	52	020e0d74-020e40c4		021556b0-021558f8		0218b32c-0218b400		+12 free fn prepended (affinity 13.0)
+src/sconmap_020e40c4.cpp	game	proven-exact	17	020e40c4-020e50b4		021558f8-021558fc		0218b400-0218b4e4	022ba130-022ba210	
+src/unk/unk_020e50b4.cpp	game	data-exact	6	020e50b4-020e7388		021558fc-02155934			022ba210-022ba268	+3 free fn appended (affinity 4.0)
+src/tool_action_020e7388.cpp	game	data-approx	6	020e7388-020e7db0		02155934-0215594c				
+src/unk/unk_020e7db0.cpp	game	data-exact	13	020e7db0-020e829c		0215594c-02155ac4			022ba268-022ba26c	+9 free fn appended (affinity 0.0)
+src/unk/unk_020e829c.cpp	game	data-approx	3	020e829c-020e8700				0218b4e4-0218b57c		
+src/unk/unk_020e8700.cpp	gap	guess	3	020e8700-020e9264						functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_020e9264.cpp	game	guess	20	020e9264-020ea030		02155ac4-021561cc				
+src/unk/unk_020ea030.cpp	game	data-approx	47	020ea030-020eacfc				0218b57c-0218b5d4		+1 free fn prepended (affinity 2.0); +2 free fn (affinity 4.0)
+src/unk/unk_020eacfc.cpp	gap	guess	10	020eacfc-020eb1c4						functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_020eb1c4.cpp	game	guess	7	020eb1c4-020ebdc0				0218b5d4-0218be70		
+src/unk/unk_020ebdc0.cpp	game	data-exact	1	020ebdc0-020ebe58		021561cc-02156244				
+src/unk/unk_020ebe58.cpp	game	data-exact	14	020ebe58-020ec5b4				0218be70-0218bf5c		
+src/map_020ec5b4.cpp	game	proven-approx	2	020ec5b4-020ec63c				0218bf5c-0218bfac		+1 free fn prepended (affinity 2.0)
+src/map_020ec63c.cpp	game	data-approx	58	020ec63c-020f2080		02156244-0215676c		0218bfac-0218bff8		+4 free fn prepended (affinity 5.0)
+src/maker_020f2080.cpp	game	data-approx	16	020f2080-020f2954		0215676c-02156798			022ba26c-022ba270	+2 free fn prepended (affinity 1.0)
+src/human_npc_020f2954.cpp	game	data-exact	21	020f2954-020f3748					022ba270-022bc084	+20 free fn appended (affinity 1.0)
+src/human_npc_020f3748.cpp	game	data-approx	2	020f3748-020f3778				0218bff8-0218c04c		
+src/human_npc_mine_020f3778.cpp	game	proven-approx	34	020f3778-020f7c9c		02156798-021573c0		0218c04c-0218c074	022bc084-022bc08c	+17 free fn prepended (affinity 2.0); +1 free fn appended (affinity 1.0)
+src/unk/unk_020f7c9c.cpp	game	data-approx	1	020f7c9c-020f7e20					022bc08c-022bc0cc	
+src/unk/unk_020f7e20.cpp	game	data-approx	52	020f7e20-020fe49c		021573c0-021575b8		0218c074-0218c170		+7 free fn prepended (affinity 3.0)
+src/unk/unk_020fe49c.cpp	game	proven-approx	56	020fe49c-0210e8b4		021575b8-021576b8		0218c170-0218c314	022bc0cc-022bc130	+2 free fn prepended (affinity 3.0); +37 free fn appended (affinity 38.0)
+src/player_0210e8b4.cpp	game	data-approx	1	0210e8b4-0210e904		021576b8-021576bc				
+src/player_0210e904.cpp	gap	guess	35	0210e904-02113214						functions without data/call ties to neighbours (own TU because large)
+src/player_talk_02113214.cpp	game	guess	1	02113214-02113418		021576bc-021579ac				
+src/player_02113418.cpp	gap	guess	3	02113418-02113dd0						functions without data/call ties to neighbours (own TU because large)
+src/player_mine_02113dd0.cpp	game	guess	1	02113dd0-02114130		021579ac-02157acc				
+src/player_events_02114130.cpp	game	data-approx	27	02114130-02117154		02157acc-02157b60				+24 free fn prepended (affinity 1.0); +2 free fn appended (affinity 0.0)
+src/unk/unk_02117154.cpp	game	data-approx	39	02117154-0211f4f4		02157b60-02157b98		0218c314-0218c658	022bc130-022bc94c	
+src/state_msg_0211f4f4.cpp	game	data-exact	1	0211f4f4-0211f590		02157b98-02157bb4				
+src/state_msg_0211f590.cpp	game	data-exact	1	0211f590-0211f640		02157bb4-02157c54				
+src/unk/unk_0211f640.cpp	game	data-approx	22	0211f640-02120d74				0218c658-0218c6a4		+4 free fn prepended (affinity 2.0); +9 free fn (affinity 5.0)
+src/move_list_02120d74.cpp	gap	guess	11	02120d74-0212119c						functions without data/call ties to neighbours (own TU because large)
+src/clock_hud_0212119c.cpp	game	guess	5	0212119c-02121874		02157c54-02157c90				
+src/clock_hud_02121874.cpp	game	data-approx	18	02121874-02122568				0218c6a4-0218c780		+1 free fn prepended (affinity 1.0); merged 021220e4 (data continues block, no marker)
+src/stamina_02122568.cpp	game	data-exact	4	02122568-021226c8		02157c90-02157c98				+3 free fn appended (affinity 1.0)
+src/stamina_021226c8.cpp	game	data-approx+bridge	1	021226c8-0212286c		02157c98-02157de0				1 call/data bridge(s) to previous TU: maybe the same TU
+src/unk/unk_0212286c.cpp	game	data-approx	50	0212286c-02124ebc		02157de0-02158088		0218c780-0218c838		+7 free fn prepended (affinity 6.0); +9 free fn appended (affinity 0.0)
+src/unk/unk_02124ebc.cpp	game	proven-approx	6	02124ebc-02124fdc				0218c838-0218c858		
+src/effect_02124fdc.cpp	game	data-exact	50	02124fdc-021271a8	02147be8-02147c3c	02158088-0215893c	0217465c-02174660	0218c858-0218c8e4	022bc94c-022bd54c	
+src/unk/unk_021271a8.cpp	game	data-exact	1	021271a8-021271d8		0215893c-0215896c				
+src/unk/unk_021271d8.cpp	game	data-exact	1	021271d8-0212727c					022bd54c-022bd60c	
+src/effect_0212727c.cpp	game	data-exact	8	0212727c-021276fc				0218c8e4-0218c8f8		+7 free fn appended (affinity 0.0)
+src/boy_021276fc.cpp	game	data-approx	1	021276fc-02127784				0218c8f8-0218ca10		
+src/unk/unk_02127784.cpp	game	data-approx+bridge	13	02127784-02127d7c		0215896c-02158970			022bd60c-022bd710	+3 free fn prepended (affinity 2.0); 2 call/data bridge(s) to previous TU: maybe the same TU
+src/data/rodata_02158970.c	data	low	0			02158970-0216f77c				unclaimed .rodata stretch (no references from neighbouring TUs)
+src/unk/unk_02127d7c.cpp	game		5	02127d7c-02127e84				0218ca10-0218cb7c		+2 free fn prepended (affinity 2.0); +1 free fn appended (affinity 0.0)
+src/unk/unk_02127e84.cpp	game	data-approx	7	02127e84-021280a0		0216f77c-0216f780				+6 free fn appended (affinity 0.0)
+src/scriptvm_021280a0.cpp	game	data-approx	3	021280a0-0212b488				0218cb7c-0218cb84		+2 free fn (affinity 1.0)
+src/unk/unk_0212b488.cpp	gap	guess	15	0212b488-0212bd20						functions without data/call ties to neighbours (own TU because large)
+src/unk/unk_0212bd20.cpp	game	guess	17	0212bd20-0212cb6c				0218cb84-0218cbb8		
+src/title_0212cb6c.cpp	game	proven-approx	21	0212cb6c-021311e8		0216f780-0216f890		0218cbb8-0218cd3c		+1 free fn prepended (affinity 6.0); +11 free fn appended (affinity 13.0)
+src/data/data_0218cd3c.c	data	low	0					0218cd3c-021bf4a4		unclaimed .data stretch (no references from neighbouring TUs)
+libs/nitro/fnd/fnd_list.c	lib	high	8	021311e8-021313f0						library object fnd_list (docs/sdk_matches.tsv)
+libs/nitro_system/fnd/NNS_FND_heapcommon.c	lib	high	4	021313f0-02131524					022bd710-022bd720	library object NNS_FND_heapcommon (docs/sdk_matches.tsv)
+libs/nitro_system/fnd/NNS_FND_frameheap.c	lib	high	11	02131524-021317fc						library object NNS_FND_frameheap (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_main_021317fc.c	lib	high	5	021317fc-0213191c					022bd720-022bd744	library object snd_main (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_resource_mgr.c	lib	high	6	0213191c-02131a40					022bd744-022bd750	library object snd_resource_mgr (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_player.c	lib	high	26	02131a40-021322c8					022bd750-022be028	library object snd_player (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_stream.c	lib	high	14	021322c8-021328e8					022be028-022be0f8	library object snd_stream (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_capture.c	lib	high	5	021328e8-02132b6c					022be0f8-022be170	library object snd_capture (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc.c	lib	high	21	02132b6c-0213326c					022be170-022be174	library object sndarc (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_heap.c	lib	high	10	0213326c-02133614						library object snd_heap (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_loader.c	lib	high	21	02133614-0213412c					022be174-022be1b0	library object sndarc_loader (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_player.c	lib	high	3	0213412c-02134314						library object sndarc_player (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_stream_02134314.c	lib	high	14	02134314-021350c4		0216f890-0216f954				library object sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/fx/fx_sincos.c	data	low	0			0216f954-02173954				unclaimed .rodata stretch (no references from neighbouring TUs)
+libs/nitro_system/snd/NNS_SND_sndarc_stream_021350c4.c	lib	high	1	021350c4-021350f8						library object NNS_SND_sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_stream_021350f8.c	lib	high	2	021350f8-02135190						library object sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro_system/snd/NNS_SND_sndarc_stream_02135190.c	lib	high	1	02135190-02135200						library object NNS_SND_sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_stream_02135200.c	lib	high	1	02135200-02135268						library object sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro_system/snd/NNS_SND_sndarc_stream_02135268.c	lib	high	1	02135268-021352a4						library object NNS_SND_sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_stream_021352a4.c	lib	high	1	021352a4-021352dc						library object sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro_system/snd/NNS_SND_sndarc_stream_021352dc.c	lib	high	2	021352dc-021353dc						library object NNS_SND_sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_stream_021353dc.c	lib	high	2	021353dc-021356c0						library object sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro_system/snd/NNS_SND_sndarc_stream_021356c0.c	lib	high	1	021356c0-021356fc						library object NNS_SND_sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_stream_021356fc.c	lib	high	1	021356fc-02135798						library object sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro_system/snd/NNS_SND_sndarc_stream_02135798.c	lib	high	1	02135798-021358ac						library object NNS_SND_sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/sndarc/sndarc_stream_021358ac.c	lib	high	9	021358ac-02135ba4					022be1b0-022bf00c	library object sndarc_stream (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_fader.c	lib	high	5	02135ba4-02135c54						library object snd_fader (docs/sdk_matches.tsv)
+libs/nitro/fx/fx_mtx22.c	lib	high	2	02135c54-02135c78						library object fx_mtx22 (docs/sdk_matches.tsv)
+libs/nitro/fx/fx_cp.c	lib	high	5	02135c78-02135d48						library object fx_cp (docs/sdk_matches.tsv)
+libs/nitro/fx/fx_atan.c	lib	high	1	02135d48-02135ef0		02173954-02174258				library object fx_atan (docs/sdk_matches.tsv)
+libs/nitro/gx/gx.c	lib	high	8	02135ef0-021361c8					022bf00c-022bf010	library object gx (docs/sdk_matches.tsv)
+libs/nitro/gx/gxstate.c	lib	high	1	021361c8-02136228						library object gxstate (docs/sdk_matches.tsv)
+libs/nitro/gx/gx_vramcnt.c	lib	high	15	02136228-02136b70					022bf010-022bf02c	library object gx_vramcnt (docs/sdk_matches.tsv)
+libs/nitro/gx/gx_bgcnt.c	lib	high	16	02136b70-02136fe0						library object gx_bgcnt (docs/sdk_matches.tsv)
+libs/nitro/gx/gx_g2.c	lib	high	4	02136fe0-021370b0						library object gx_g2 (docs/sdk_matches.tsv)
+libs/nitro/gx/gx_load2d.c	lib	high	29	021370b0-02137b18				021bf4a4-021bf4ac	022bf02c-022bf048	library object gx_load2d (docs/sdk_matches.tsv)
+libs/nitro/os/os_irqHandler.c	lib	high	1	02137b18-02137b8c						library object os_irqHandler (docs/sdk_matches.tsv)
+libs/nitro/os/os_irqTable.c	lib	high	10	02137b8c-02137c98				021bf4ac-021bf4bc	022bf048-022bf078	library object os_irqTable (docs/sdk_matches.tsv)
+libs/nitro/os/os_interrupt.c	lib	high	10	02137c98-02137f40					022bf078-022bf0a8	library object os_interrupt (docs/sdk_matches.tsv)
+libs/nitro/os/os_spinLock.c	lib	high	18	02137f40-021382cc					022bf0a8-022bf0ac	library object os_spinLock (docs/sdk_matches.tsv)
+libs/nitro/os/os_thread.c	lib	high	24	021382cc-02138b40					022bf0ac-022bf328	library object os_thread (docs/sdk_matches.tsv)
+libs/nitro/os/os_context.c	lib	high	3	02138b40-02138c34						library object os_context (docs/sdk_matches.tsv)
+libs/nitro/os/os_emulator.c	lib	high	4	02138c34-02138d88				021bf4bc-021bf4c0		library object os_emulator (docs/sdk_matches.tsv)
+libs/nitro/os/os_message.c	lib	high	1	02138d88-02138e2c						library object os_message (docs/sdk_matches.tsv)
+libs/nitro/os/os_mutex.c	lib	high	7	02138e2c-0213901c						library object os_mutex (docs/sdk_matches.tsv)
+libs/nitro/os/os_cache.c	lib	high	6	0213901c-021390ec						library object os_cache (docs/sdk_matches.tsv)
+libs/nitro/os/os_init.c	lib	high	1	021390ec-02139130						library object os_init (docs/sdk_matches.tsv)
+libs/nitro/os/os_arena.c	lib	high	8	02139130-0213947c					022bf328-022bf330	library object os_arena (docs/sdk_matches.tsv)
+libs/nitro/os/os_tcm.c	lib	high	1	0213947c-02139490						library object os_tcm (docs/sdk_matches.tsv)
+libs/nitro/os/os_protectionUnit.c	lib	high	2	02139490-021394b0						library object os_protectionUnit (docs/sdk_matches.tsv)
+libs/nitro/os/os_protectionRegion.c	lib	high	2	021394b0-021394c0						library object os_protectionRegion (docs/sdk_matches.tsv)
+libs/nitro/os/os_exception.c	lib	high	5	021394c0-021396bc					022bf330-022bf3bc	library object os_exception (docs/sdk_matches.tsv)
+libs/nitro/os/os_timer.c	lib	high	1	021396bc-021396d8					022bf3bc-022bf3c0	library object os_timer (docs/sdk_matches.tsv)
+libs/nitro/os/os_tick.c	lib	high	2	021396d8-021397c4					022bf3c0-022bf3d0	library object os_tick (docs/sdk_matches.tsv)
+libs/nitro/os/os_valarm.c	lib	high	1	021397c4-02139820					022bf3d0-022bf3e4	library object os_valarm (docs/sdk_matches.tsv)
+libs/nitro/os/os_system.c	lib	high	8	02139820-021398c4						library object os_system (docs/sdk_matches.tsv)
+libs/nitro/os/os_reset.c	lib	high	2	021398c4-0213994c					022bf3e4-022bf3e8	library object os_reset (docs/sdk_matches.tsv)
+libs/nitro/os/os_ownerInfo.c	lib	high	1	0213994c-021399c4						library object os_ownerInfo (docs/sdk_matches.tsv)
+libs/nitro/os/os_vramExclusive.c	lib	high	1	021399c4-021399f8					022bf3e8-022bf400	library object os_vramExclusive (docs/sdk_matches.tsv)
+libs/nitro/os/os_terminate_proc.c	lib	high	2	021399f8-02139a14						library object os_terminate_proc (docs/sdk_matches.tsv)
+libs/nitro/mi/mi_wram.c	lib	high	1	02139a14-02139a24						library object mi_wram (docs/sdk_matches.tsv)
+libs/nitro/mi/mi_dma.c	lib	high	9	02139a24-02139e54						library object mi_dma (docs/sdk_matches.tsv)
+libs/nitro/mi/mi_memory.c	lib	high	8	02139e54-0213a12c						library object mi_memory (docs/sdk_matches.tsv)
+libs/nitro/mi/mi_swap.c	lib	high	1	0213a12c-0213a134						library object mi_swap (docs/sdk_matches.tsv)
+libs/nitro/mi/mi_uncompress.c	lib	high	2	0213a134-0213a2b8						library object mi_uncompress (docs/sdk_matches.tsv)
+libs/nitro/mi/mi_dma_card.c	lib	high	1	0213a2b8-0213a32c						library object mi_dma_card (docs/sdk_matches.tsv)
+libs/nitro/mi/mi_init.c	lib	high	1	0213a32c-0213a344						library object mi_init (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_interface.c	lib	high	23	0213a344-0213a6fc						library object snd_interface (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_main_0213a6fc.c	lib	high	3	0213a6fc-0213a75c					022bf400-022bf420	library object snd_main (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_command.c	lib	high	16	0213a75c-0213aeac					022bf420-022c0f00	library object snd_command (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_alarm.c	lib	high	4	0213aeac-0213af70					022c0f00-022c0f60	library object snd_alarm (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_work.c	lib	high	3	0213af70-0213b040					022c0f60-022c0f64	library object snd_work (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_util.c	lib	high	1	0213b040-0213b0b0		02174258-0217452c				library object snd_util (docs/sdk_matches.tsv)
+libs/nitro/snd/snd_bank.c	lib	high	8	0213b0b0-0213b4a4						library object snd_bank (docs/sdk_matches.tsv)
+libs/nitro/pxi/pxi_init.c	lib	high	1	0213b4a4-0213b4b0						library object pxi_init (docs/sdk_matches.tsv)
+libs/nitro/pxi/pxi_fifo.c	lib	high	6	0213b4b0-0213b7cc					022c0f64-022c0fe8	library object pxi_fifo (docs/sdk_matches.tsv)
+libs/nitro/fs/fs_command.c	lib	high	2	0213b7cc-0213b9b8						library object fs_command (docs/sdk_matches.tsv)
+libs/nitro/fs/fs_command_default.c	lib	high	12	0213b9b8-0213c318		0217452c-02174550		021bf4c0-021bf4c4		library object fs_command_default (docs/sdk_matches.tsv)
+libs/nitro/fs/fs_archive.c	lib	high	15	0213c318-0213cbb4					022c0fe8-022c0ff8	library object fs_archive (docs/sdk_matches.tsv)
+libs/nitro/fs/fs_file.c	lib	high	14	0213cbb4-0213d0d4					022c0ff8-022c0ffc	library object fs_file (docs/sdk_matches.tsv)
+libs/nitro/fs/fs_rom.c	lib	high	9	0213d0d4-0213d3bc				021bf4c4-021bf4c8	022c0ffc-022c1070	library object fs_rom (docs/sdk_matches.tsv)
+libs/nitro/spi/spi_tp.c	lib	high	10	0213d3bc-0213dc54					022c1070-022c10ac	library object spi_tp (docs/sdk_matches.tsv)
+libs/nitro/spi/spi_pm.c	lib	high	29	0213dc54-0213e630					022c10ac-022c1118	library object spi_pm (docs/sdk_matches.tsv)
+libs/nitro/rtc/rtc_external.c	lib	high	7	0213e630-0213ed38					022c1118-022c1140	library object rtc_external (docs/sdk_matches.tsv)
+libs/nitro/rtc/rtc_internal.c	lib	high	3	0213ed38-0213ed80						library object rtc_internal (docs/sdk_matches.tsv)
+libs/nitro/rtc/rtc_convert.c	lib	high	1	0213ed80-0213ee3c						library object rtc_convert (docs/sdk_matches.tsv)
+libs/nitro/card/card_common.c	lib	high	13	0213ee3c-0213f184					022c1140-022c11c0	library object card_common (docs/sdk_matches.tsv)
+libs/nitro/card/card_backup.c	lib	high	5	0213f184-0213f70c						library object card_backup (docs/sdk_matches.tsv)
+libs/nitro/card/card_rom.c	lib	high	12	0213f70c-0213fdc0					022c11c0-022c1a20	library object card_rom (docs/sdk_matches.tsv)
+libs/nitro/card/card_request.c	lib	high	3	0213fdc0-0213ffa0						library object card_request (docs/sdk_matches.tsv)
+libs/nitro/card/card_pullOut.c	lib	high	6	0213ffa0-02140110					022c1a20-022c1a2c	library object card_pullOut (docs/sdk_matches.tsv)
+libs/nitro/ctrdg/ctrdg.c	lib	high	10	02140110-02140428					022c1a2c-022c1a40	library object ctrdg (docs/sdk_matches.tsv)
+libs/nitro/ctrdg/ctrdg_init.c	lib	high	2	02140428-02140660					022c1a40-022c1b20	library object ctrdg_init (docs/sdk_matches.tsv)
+libs/nitro/ctrdg/ctrdg_proc.c	lib	high	3	02140660-021406e4						library object ctrdg_proc (docs/sdk_matches.tsv)
+libs/msl/MSL_ARM_abort_exit.c	lib	high	3	021406e4-0214087c					022c1b20-022c1d20	library object MSL_ARM_abort_exit (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_ansi_files.c	lib	high	3	0214087c-021408fc				021bf4c8-021bf5ac		library object MSL_Common_ansi_files (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_buffer_io.c	lib	high	3	021408fc-021409b8						library object MSL_Common_buffer_io (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_file_io.c	lib	high	1	021409b8-02140aa0						library object MSL_Common_file_io (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_mbstring.c	lib	high	4	02140aa0-02140b80				021bf5ac-021bf7c8		library object MSL_Common_mbstring (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_mem.c	lib	high	4	02140b80-02140c2c						library object MSL_Common_mem (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_mem_funcs.c	lib	high	1	02140c2c-02140cdc						library object MSL_Common_mem_funcs (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_printf.c	lib	high	11	02140cdc-02142e10		02174550-02174650		021bf7c8-021bf808		library object MSL_Common_printf (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_signal.c	lib	high	1	02142e10-02142f40					022c1d20-022c206c	library object MSL_Common_signal (docs/sdk_matches.tsv)
+libs/msl/MSL_Common_string.c	lib	high	5	02142f40-021431c4						library object MSL_Common_string (docs/sdk_matches.tsv)
+libs/msl/MSL_DPMath_s_copysign.c	lib	high	1	021431c4-021431ec						library object MSL_DPMath_s_copysign (docs/sdk_matches.tsv)
+libs/msl/MSL_DPMath_s_fabs.c	lib	high	1	021431ec-0214320c						library object MSL_DPMath_s_fabs (docs/sdk_matches.tsv)
+libs/msl/MSL_DPMath_s_frexp.c	lib	high	1	0214320c-021432c8						library object MSL_DPMath_s_frexp (docs/sdk_matches.tsv)
+libs/msl/MSL_DPMath_s_ldexp.c	lib	high	1	021432c8-02143514						library object MSL_DPMath_s_ldexp (docs/sdk_matches.tsv)
+libs/msl/MSL_fp_ansi.c	lib	high	9	02143514-02143ea8				021bf808-021bf8dc		library object MSL_fp_ansi (docs/sdk_matches.tsv)
+libs/msl/MSL_math.c	lib	high	3	02143ea8-02143fc0						library object MSL_math (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_d_add.c	lib	high	1	02143fc0-021442d8						library object RUNTIME_d_add (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_d_dtoull.c	lib	high	1	021442d8-02144364						library object RUNTIME_d_dtoull (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_d_mul.c	lib	high	2	02144364-021446e0						library object RUNTIME_d_mul (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_d_sub.c	lib	high	2	021446e0-02144cb8						library object RUNTIME_d_sub (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_f_cmp.c	lib	high	6	02144cb8-02144f0c						library object RUNTIME_f_cmp (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_f_div.c	lib	high	1	02144f0c-021452c4						library object RUNTIME_f_div (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_f_ftoi.c	lib	high	1	021452c4-021452f8						library object RUNTIME_f_ftoi (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_f_ftou.c	lib	high	1	021452f8-02145338						library object RUNTIME_f_ftou (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_f_itof.c	lib	high	2	02145338-021453c8						library object RUNTIME_f_itof (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_f_mul.c	lib	high	2	021453c8-021455b4						library object RUNTIME_f_mul (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_f_sub.c	lib	high	3	021455b4-021459ec						library object RUNTIME_f_sub (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_ll_div.c	lib	high	2	021459ec-02145a34						library object RUNTIME_ll_div (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_s32_div_f.c	lib	high	3	02145a34-02145e24						library object RUNTIME_s32_div_f (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_ieee_status.c	lib	high	1	02145e24-02145e28						library object RUNTIME_ieee_status (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_ARM_semihosted_console_io.c	lib	high	11	02145e28-0214618c						library object RUNTIME_ARM_semihosted_console_io (docs/sdk_matches.tsv)
+libs/runtime/unk_0214618c.c	lib	low	10	0214618c-02147348						library object unk_0214618c (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_CPLUS_StaticInitializers.c	lib	high	11	02147348-02147570				021bf8dc-021bf900	022c206c-022c2080	library object RUNTIME_CPLUS_StaticInitializers (docs/sdk_matches.tsv)
+libs/runtime/unk_02147570.c	lib	low	7	02147570-021478e8						library object unk_02147570 (docs/sdk_matches.tsv)
+libs/runtime/RUNTIME_NITRO_eabi_init.c	lib	high	1	021478e8-021478f4						library object RUNTIME_NITRO_eabi_init (docs/sdk_matches.tsv)
