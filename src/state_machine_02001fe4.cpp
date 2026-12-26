@@ -88,8 +88,8 @@ void _ZN11ShopState4AC1EP12StateMachinei(void *p, StateMachine *sm, int);
 void MedalShop_Construct(void *p, StateMachine *sm);
 void _ZN11ShopState4BC1EP12StateMachinei(void *p, StateMachine *sm, int);
 void _ZN11ShopState42C1EP12StateMachinei(void *p, StateMachine *sm, int);
-void Shop4E_Construct(void *p, StateMachine *sm, int);
-void Shop49_Construct(void *p, StateMachine *sm, int);
+void _ZN11ShopState4EC1EP12StateMachinei(void *p, StateMachine *sm, int);
+void _ZN11ShopState49C1EP12StateMachinei(void *p, StateMachine *sm, int);
 void _ZN11ShopState43C1EP12StateMachinei(void *p, StateMachine *sm, int);
 void ConsoleStateA_Construct(void *p, StateMachine *sm, StateArg *arg);
 void ConsoleStateB_Construct(void *p, StateMachine *sm, StateArg *arg);
@@ -785,7 +785,7 @@ void StateMachine_CreateState(StateMachine *self, int id, StateArg *arg, int arg
     case 0x49:
         p = &self->buf.At(0);
         if (p != NULL) {
-            Shop49_Construct(p, self, self->prevState);
+            _ZN11ShopState49C1EP12StateMachinei(p, self, self->prevState);
         }
         break;
     case 0x4a:
@@ -815,7 +815,7 @@ void StateMachine_CreateState(StateMachine *self, int id, StateArg *arg, int arg
     case 0x4e:
         p = &self->buf.At(0);
         if (p != NULL) {
-            Shop4E_Construct(p, self, self->prevState);
+            _ZN11ShopState4EC1EP12StateMachinei(p, self, self->prevState);
         }
         break;
     case 0x4f:
