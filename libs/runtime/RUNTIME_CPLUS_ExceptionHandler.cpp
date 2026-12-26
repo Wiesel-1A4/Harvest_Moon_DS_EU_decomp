@@ -428,577 +428,20 @@ exaction_type NextAction(ActionIterator *iter) {
 
 }  // extern "C"
 
-// 0x02146514
-asm void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
-    nofralloc
-    dcd 0xe92d4ff0  // push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
-    dcd 0xe24dd0a4  // sub sp, sp, #0xa4
-    dcd 0xe1a09000  // mov sb, r0
-    dcd 0xe1a08001  // mov r8, r1
-    dcd 0xe58d2000  // str r2, [sp]
-    dcd 0xe5982008  // ldr r2, [r8, #8]
-    dcd 0xe3520000  // cmp r2, #0
-    dcd 0x1a00000e  // bne #0x2146570
-    dcd 0xe1a00009  // mov r0, sb
-    dcd 0xe1a01008  // mov r1, r8
-    bl PopStackFrame
-    dcd 0xe1a01008  // mov r1, r8
-    bl FindExceptionRecord
-    dcd 0xe5980004  // ldr r0, [r8, #4]
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x1a000000  // bne #0x2146558
-    bl _ZSt9terminatev
-    dcd 0xe1a00009  // mov r0, sb
-    dcd 0xe1a01008  // mov r1, r8
-    bl SetupFrameInfo
-    dcd 0xe5982008  // ldr r2, [r8, #8]
-    dcd 0xe3520000  // cmp r2, #0
-    dcd 0x0affffed  // beq #0x2146528
-    dcd 0xe5d27000  // ldrb r7, [r2]
-    dcd 0xe207001f  // and r0, r7, #0x1f
-    dcd 0xe3500013  // cmp r0, #0x13
-    dcd 0x908ff100  // addls pc, pc, r0, lsl #2
-    dcd 0xea000208  // b #0x2146da8
-    dcd 0xea000207  // b #0x2146da8
-    dcd 0xea000011  // b #0x21465d4
-    dcd 0xea000018  // b #0x21465f4
-    dcd 0xea00002a  // b #0x2146640
-    dcd 0xea000049  // b #0x21466c0
-    dcd 0xea000060  // b #0x2146720
-    dcd 0xea000080  // b #0x21467a4
-    dcd 0xea00009b  // b #0x2146814
-    dcd 0xea0000b6  // b #0x2146884
-    dcd 0xea0000df  // b #0x214692c
-    dcd 0xea00010b  // b #0x21469e0
-    dcd 0xea000121  // b #0x2146a3c
-    dcd 0xea000144  // b #0x2146acc
-    dcd 0xea00014e  // b #0x2146af8
-    dcd 0xea0001f9  // b #0x2146da8
-    dcd 0xea00015f  // b #0x2146b44
-    dcd 0xea00016d  // b #0x2146b80
-    dcd 0xea000195  // b #0x2146c24
-    dcd 0xea0001bf  // b #0x2146cd0
-    dcd 0xea0001ef  // b #0x2146d94
-    dcd 0xe28d10a0  // add r1, sp, #0xa0
-    dcd 0xe2820001  // add r0, r2, #1
-    bl DecodeSignedNumber
-    dcd 0xe5981008  // ldr r1, [r8, #8]
-    dcd 0xe59d00a0  // ldr r0, [sp, #0xa0]
-    dcd 0xe0810000  // add r0, r1, r0
-    dcd 0xe5880008  // str r0, [r8, #8]
-    dcd 0xea0001ed  // b #0x2146dac
-    dcd 0xe28d109c  // add r1, sp, #0x9c
-    dcd 0xe2820001  // add r0, r2, #1
-    bl DecodeSignedNumber
-    dcd 0xe1a04000  // mov r4, r0
-    dcd 0xe5d41000  // ldrb r1, [r4]
-    dcd 0xe5d40001  // ldrb r0, [r4, #1]
-    dcd 0xe5d42002  // ldrb r2, [r4, #2]
-    dcd 0xe5d43003  // ldrb r3, [r4, #3]
-    dcd 0xe1810400  // orr r0, r1, r0, lsl #8
-    dcd 0xe1800802  // orr r0, r0, r2, lsl #16
-    dcd 0xe5995018  // ldr r5, [sb, #0x18]
-    dcd 0xe59d109c  // ldr r1, [sp, #0x9c]
-    dcd 0xe1802c03  // orr r2, r0, r3, lsl #24
-    dcd 0xe0850001  // add r0, r5, r1
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe2840004  // add r0, r4, #4
-    dcd 0xe5880008  // str r0, [r8, #8]
-    dcd 0xea0001da  // b #0x2146dac
-    dcd 0xe28d1094  // add r1, sp, #0x94
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074040  // and r4, r7, #0x40
-    bl DecodeSignedNumber
-    dcd 0xe28d1098  // add r1, sp, #0x98
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe2804004  // add r4, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0094  // ldreq r0, [sp, #0x94]
-    dcd 0x07d10000  // ldrbeq r0, [r1, r0]
-    dcd 0x0a000003  // beq #0x214669c
-    dcd 0xe59d0094  // ldr r0, [sp, #0x94]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe20000ff  // and r0, r0, #0xff
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x0a000004  // beq #0x21466b8
-    dcd 0xe5993018  // ldr r3, [sb, #0x18]
-    dcd 0xe59d0098  // ldr r0, [sp, #0x98]
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe0830000  // add r0, r3, r0
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5884008  // str r4, [r8, #8]
-    dcd 0xea0001ba  // b #0x2146dac
-    dcd 0xe28d1090  // add r1, sp, #0x90
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe2804004  // add r4, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0090  // ldreq r0, [sp, #0x90]
-    dcd 0x07910000  // ldreq r0, [r1, r0]
-    dcd 0x0a000002  // beq #0x2146710
-    dcd 0xe59d0090  // ldr r0, [sp, #0x90]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5884008  // str r4, [r8, #8]
-    dcd 0xea0001a2  // b #0x2146dac
-    dcd 0xe28d1084  // add r1, sp, #0x84
-    dcd 0xe2820001  // add r0, r2, #1
-    bl DecodeSignedNumber
-    dcd 0xe28d1088  // add r1, sp, #0x88
-    bl DecodeUnsignedNumber
-    dcd 0xe28d108c  // add r1, sp, #0x8c
-    bl DecodeUnsignedNumber
-    dcd 0xe5993018  // ldr r3, [sb, #0x18]
-    dcd 0xe59d2084  // ldr r2, [sp, #0x84]
-    dcd 0xe59d6088  // ldr r6, [sp, #0x88]
-    dcd 0xe5d05000  // ldrb r5, [r0]
-    dcd 0xe5d04001  // ldrb r4, [r0, #1]
-    dcd 0xe59d108c  // ldr r1, [sp, #0x8c]
-    dcd 0xe0832002  // add r2, r3, r2
-    dcd 0xe5d0a002  // ldrb sl, [r0, #2]
-    dcd 0xe1853404  // orr r3, r5, r4, lsl #8
-    dcd 0xe0242196  // mla r4, r6, r1, r2
-    dcd 0xe5d02003  // ldrb r2, [r0, #3]
-    dcd 0xe183180a  // orr r1, r3, sl, lsl #16
-    dcd 0xe3560000  // cmp r6, #0
-    dcd 0xe1815c02  // orr r5, r1, r2, lsl #24
-    dcd 0xe280b004  // add fp, r0, #4
-    dcd 0x0a000007  // beq #0x214679c
-    dcd 0xe3e0a000  // mvn sl, #0
-    dcd 0xe59d008c  // ldr r0, [sp, #0x8c]
-    dcd 0xe1a0100a  // mov r1, sl
-    dcd 0xe0444000  // sub r4, r4, r0
-    dcd 0xe1a00004  // mov r0, r4
-    dcd 0xe12fff35  // blx r5
-    dcd 0xe2566001  // subs r6, r6, #1
-    dcd 0x1afffff8  // bne #0x2146780
-    dcd 0xe588b008  // str fp, [r8, #8]
-    dcd 0xea000181  // b #0x2146dac
-    dcd 0xe28d107c  // add r1, sp, #0x7c
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d1080  // add r1, sp, #0x80
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe2804004  // add r4, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d007c  // ldreq r0, [sp, #0x7c]
-    dcd 0x07913000  // ldreq r3, [r1, r0]
-    dcd 0x0a000002  // beq #0x21467fc
-    dcd 0xe59d007c  // ldr r0, [sp, #0x7c]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590301c  // ldr r3, [r0, #0x1c]
-    dcd 0xe59d0080  // ldr r0, [sp, #0x80]
-    dcd 0xe3a01000  // mov r1, #0
-    dcd 0xe0830000  // add r0, r3, r0
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5884008  // str r4, [r8, #8]
-    dcd 0xea000165  // b #0x2146dac
-    dcd 0xe28d1074  // add r1, sp, #0x74
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d1078  // add r1, sp, #0x78
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe2804004  // add r4, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0074  // ldreq r0, [sp, #0x74]
-    dcd 0x07913000  // ldreq r3, [r1, r0]
-    dcd 0x0a000002  // beq #0x214686c
-    dcd 0xe59d0074  // ldr r0, [sp, #0x74]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590301c  // ldr r3, [r0, #0x1c]
-    dcd 0xe59d0078  // ldr r0, [sp, #0x78]
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe0830000  // add r0, r3, r0
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5884008  // str r4, [r8, #8]
-    dcd 0xea000149  // b #0x2146dac
-    dcd 0xe28d1068  // add r1, sp, #0x68
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d106c  // add r1, sp, #0x6c
-    bl DecodeSignedNumber
-    dcd 0xe28d1070  // add r1, sp, #0x70
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe3170040  // tst r7, #0x40
-    dcd 0xe2805004  // add r5, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0068  // ldreq r0, [sp, #0x68]
-    dcd 0x019100f0  // ldrsheq r0, [r1, r0]
-    dcd 0x0a000004  // beq #0x21468ec
-    dcd 0xe59d0068  // ldr r0, [sp, #0x68]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe1a00800  // lsl r0, r0, #0x10
-    dcd 0xe1a00840  // asr r0, r0, #0x10
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x0a00000b  // beq #0x2146924
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d006c  // ldreq r0, [sp, #0x6c]
-    dcd 0x07913000  // ldreq r3, [r1, r0]
-    dcd 0x0a000002  // beq #0x2146914
-    dcd 0xe59d006c  // ldr r0, [sp, #0x6c]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590301c  // ldr r3, [r0, #0x1c]
-    dcd 0xe59d0070  // ldr r0, [sp, #0x70]
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe0830000  // add r0, r3, r0
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5885008  // str r5, [r8, #8]
-    dcd 0xea00011f  // b #0x2146dac
-    dcd 0xe28d1058  // add r1, sp, #0x58
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d105c  // add r1, sp, #0x5c
-    bl DecodeSignedNumber
-    dcd 0xe28d1060  // add r1, sp, #0x60
-    bl DecodeUnsignedNumber
-    dcd 0xe28d1064  // add r1, sp, #0x64
-    bl DecodeUnsignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1815c05  // orr r5, r1, r5, lsl #24
-    dcd 0xe280b004  // add fp, r0, #4
-    dcd 0x0a000004  // beq #0x2146990
-    dcd 0xe59d1058  // ldr r1, [sp, #0x58]
-    dcd 0xe59d005c  // ldr r0, [sp, #0x5c]
-    dcd 0xe0891101  // add r1, sb, r1, lsl #2
-    dcd 0xe591101c  // ldr r1, [r1, #0x1c]
-    dcd 0xea000003  // b #0x21469a0
-    dcd 0xe5992018  // ldr r2, [sb, #0x18]
-    dcd 0xe59d1058  // ldr r1, [sp, #0x58]
-    dcd 0xe59d005c  // ldr r0, [sp, #0x5c]
-    dcd 0xe7921001  // ldr r1, [r2, r1]
-    dcd 0xe0814000  // add r4, r1, r0
-    dcd 0xe59d6060  // ldr r6, [sp, #0x60]
-    dcd 0xe59d0064  // ldr r0, [sp, #0x64]
-    dcd 0xe3560000  // cmp r6, #0
-    dcd 0xe0244096  // mla r4, r6, r0, r4
-    dcd 0x0a000007  // beq #0x21469d8
-    dcd 0xe3e0a000  // mvn sl, #0
-    dcd 0xe59d0064  // ldr r0, [sp, #0x64]
-    dcd 0xe1a0100a  // mov r1, sl
-    dcd 0xe0444000  // sub r4, r4, r0
-    dcd 0xe1a00004  // mov r0, r4
-    dcd 0xe12fff35  // blx r5
-    dcd 0xe2566001  // subs r6, r6, #1
-    dcd 0x1afffff8  // bne #0x21469bc
-    dcd 0xe588b008  // str fp, [r8, #8]
-    dcd 0xea0000f2  // b #0x2146dac
-    dcd 0xe28d1054  // add r1, sp, #0x54
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe2804004  // add r4, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0054  // ldreq r0, [sp, #0x54]
-    dcd 0x07910000  // ldreq r0, [r1, r0]
-    dcd 0x0a000002  // beq #0x2146a30
-    dcd 0xe59d0054  // ldr r0, [sp, #0x54]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5884008  // str r4, [r8, #8]
-    dcd 0xea0000db  // b #0x2146dac
-    dcd 0xe28d104c  // add r1, sp, #0x4c
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d1050  // add r1, sp, #0x50
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3170040  // tst r7, #0x40
-    dcd 0xe1811c05  // orr r1, r1, r5, lsl #24
-    dcd 0xe2805004  // add r5, r0, #4
-    dcd 0x05992018  // ldreq r2, [sb, #0x18]
-    dcd 0x059d004c  // ldreq r0, [sp, #0x4c]
-    dcd 0x07d20000  // ldrbeq r0, [r2, r0]
-    dcd 0x0a000003  // beq #0x2146a98
-    dcd 0xe59d004c  // ldr r0, [sp, #0x4c]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe20000ff  // and r0, r0, #0xff
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x0a000008  // beq #0x2146ac4
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0x05992018  // ldreq r2, [sb, #0x18]
-    dcd 0x059d0050  // ldreq r0, [sp, #0x50]
-    dcd 0x07920000  // ldreq r0, [r2, r0]
-    dcd 0x0a000002  // beq #0x2146ac0
-    dcd 0xe59d0050  // ldr r0, [sp, #0x50]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe12fff31  // blx r1
-    dcd 0xe5885008  // str r5, [r8, #8]
-    dcd 0xea0000b7  // b #0x2146dac
-    dcd 0xe59d0000  // ldr r0, [sp]
-    dcd 0xe1500002  // cmp r0, r2
-    dcd 0x028dd0a4  // addeq sp, sp, #0xa4
-    dcd 0x08bd8ff0  // popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd 0xe28d1044  // add r1, sp, #0x44
-    dcd 0xe2820005  // add r0, r2, #5
-    bl DecodeUnsignedNumber
-    dcd 0xe28d1048  // add r1, sp, #0x48
-    bl DecodeSignedNumber
-    dcd 0xe5880008  // str r0, [r8, #8]
-    dcd 0xea0000ac  // b #0x2146dac
-    dcd 0xe28d1040  // add r1, sp, #0x40
-    dcd 0xe2820001  // add r0, r2, #1
-    bl DecodeSignedNumber
-    dcd 0xe5992018  // ldr r2, [sb, #0x18]
-    dcd 0xe59d1040  // ldr r1, [sp, #0x40]
-    dcd 0xe1a04000  // mov r4, r0
-    dcd 0xe0820001  // add r0, r2, r1
-    dcd 0xe5902008  // ldr r2, [r0, #8]
-    dcd 0xe3520000  // cmp r2, #0
-    dcd 0x0a000006  // beq #0x2146b3c
-    dcd 0xe5900000  // ldr r0, [r0]
-    dcd 0xe5991004  // ldr r1, [sb, #4]
-    dcd 0xe1510000  // cmp r1, r0
-    dcd 0x05892008  // streq r2, [sb, #8]
-    dcd 0x0a000001  // beq #0x2146b3c
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5884008  // str r4, [r8, #8]
-    dcd 0xea000099  // b #0x2146dac
-    dcd 0xe59d0000  // ldr r0, [sp]
-    dcd 0xe1500002  // cmp r0, r2
-    dcd 0x028dd0a4  // addeq sp, sp, #0xa4
-    dcd 0x08bd8ff0  // popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd 0xe28d1034  // add r1, sp, #0x34
-    dcd 0xe2820001  // add r0, r2, #1
-    bl DecodeUnsignedNumber
-    dcd 0xe28d1038  // add r1, sp, #0x38
-    bl DecodeUnsignedNumber
-    dcd 0xe28d103c  // add r1, sp, #0x3c
-    bl DecodeSignedNumber
-    dcd 0xe59d1034  // ldr r1, [sp, #0x34]
-    dcd 0xe0800101  // add r0, r0, r1, lsl #2
-    dcd 0xe5880008  // str r0, [r8, #8]
-    dcd 0xea00008a  // b #0x2146dac
-    dcd 0xe28d1024  // add r1, sp, #0x24
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d1028  // add r1, sp, #0x28
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe28d102c  // add r1, sp, #0x2c
-    dcd 0xe2800004  // add r0, r0, #4
-    dcd 0xe58d2030  // str r2, [sp, #0x30]
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1812c05  // orr r2, r1, r5, lsl #24
-    dcd 0xe2804004  // add r4, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0024  // ldreq r0, [sp, #0x24]
-    dcd 0x07915000  // ldreq r5, [r1, r0]
-    dcd 0x0a000002  // beq #0x2146c04
-    dcd 0xe59d0024  // ldr r0, [sp, #0x24]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590501c  // ldr r5, [r0, #0x1c]
-    dcd 0xe59d0028  // ldr r0, [sp, #0x28]
-    dcd 0xe59d3030  // ldr r3, [sp, #0x30]
-    dcd 0xe59d102c  // ldr r1, [sp, #0x2c]
-    dcd 0xe0850000  // add r0, r5, r0
-    dcd 0xe0831001  // add r1, r3, r1
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5884008  // str r4, [r8, #8]
-    dcd 0xea000061  // b #0x2146dac
-    dcd 0xe28d1014  // add r1, sp, #0x14
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2075020  // and r5, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d101c  // add r1, sp, #0x1c
-    bl DecodeSignedNumber
-    dcd 0xe4d02001  // ldrb r2, [r0], #1
-    dcd 0xe28d1018  // add r1, sp, #0x18
-    dcd 0xe2024020  // and r4, r2, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d1020  // add r1, sp, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d06003  // ldrb r6, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3550000  // cmp r5, #0
-    dcd 0xe1812c06  // orr r2, r1, r6, lsl #24
-    dcd 0xe2805004  // add r5, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0014  // ldreq r0, [sp, #0x14]
-    dcd 0x07910000  // ldreq r0, [r1, r0]
-    dcd 0x0a000002  // beq #0x2146c94
-    dcd 0xe59d0014  // ldr r0, [sp, #0x14]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0x05993018  // ldreq r3, [sb, #0x18]
-    dcd 0x059d1018  // ldreq r1, [sp, #0x18]
-    dcd 0x07934001  // ldreq r4, [r3, r1]
-    dcd 0x0a000002  // beq #0x2146cb4
-    dcd 0xe59d1018  // ldr r1, [sp, #0x18]
-    dcd 0xe0891101  // add r1, sb, r1, lsl #2
-    dcd 0xe591401c  // ldr r4, [r1, #0x1c]
-    dcd 0xe59d301c  // ldr r3, [sp, #0x1c]
-    dcd 0xe59d1020  // ldr r1, [sp, #0x20]
-    dcd 0xe0800003  // add r0, r0, r3
-    dcd 0xe0841001  // add r1, r4, r1
-    dcd 0xe12fff32  // blx r2
-    dcd 0xe5885008  // str r5, [r8, #8]
-    dcd 0xea000036  // b #0x2146dac
-    dcd 0xe28d1008  // add r1, sp, #8
-    dcd 0xe2820001  // add r0, r2, #1
-    dcd 0xe2074020  // and r4, r7, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe4d02001  // ldrb r2, [r0], #1
-    dcd 0xe28d100c  // add r1, sp, #0xc
-    dcd 0xe2026020  // and r6, r2, #0x20
-    bl DecodeSignedNumber
-    dcd 0xe28d1010  // add r1, sp, #0x10
-    bl DecodeUnsignedNumber
-    dcd 0xe5d02000  // ldrb r2, [r0]
-    dcd 0xe5d01001  // ldrb r1, [r0, #1]
-    dcd 0xe5d03002  // ldrb r3, [r0, #2]
-    dcd 0xe5d05003  // ldrb r5, [r0, #3]
-    dcd 0xe1821401  // orr r1, r2, r1, lsl #8
-    dcd 0xe1811803  // orr r1, r1, r3, lsl #16
-    dcd 0xe3540000  // cmp r4, #0
-    dcd 0xe1815c05  // orr r5, r1, r5, lsl #24
-    dcd 0xe280b004  // add fp, r0, #4
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d0008  // ldreq r0, [sp, #8]
-    dcd 0x07914000  // ldreq r4, [r1, r0]
-    dcd 0x0a000002  // beq #0x2146d38
-    dcd 0xe59d0008  // ldr r0, [sp, #8]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590401c  // ldr r4, [r0, #0x1c]
-    dcd 0xe3560000  // cmp r6, #0
-    dcd 0x05991018  // ldreq r1, [sb, #0x18]
-    dcd 0x059d000c  // ldreq r0, [sp, #0xc]
-    dcd 0x07910000  // ldreq r0, [r1, r0]
-    dcd 0x0a000002  // beq #0x2146d58
-    dcd 0xe59d000c  // ldr r0, [sp, #0xc]
-    dcd 0xe0890100  // add r0, sb, r0, lsl #2
-    dcd 0xe590001c  // ldr r0, [r0, #0x1c]
-    dcd 0xe59d1010  // ldr r1, [sp, #0x10]
-    dcd 0xe0844000  // add r4, r4, r0
-    bl _u32_div_f
-    dcd 0xe1b06000  // movs r6, r0
-    dcd 0x0a000007  // beq #0x2146d8c
-    dcd 0xe3e0a000  // mvn sl, #0
-    dcd 0xe59d0010  // ldr r0, [sp, #0x10]
-    dcd 0xe1a0100a  // mov r1, sl
-    dcd 0xe0444000  // sub r4, r4, r0
-    dcd 0xe1a00004  // mov r0, r4
-    dcd 0xe12fff35  // blx r5
-    dcd 0xe2566001  // subs r6, r6, #1
-    dcd 0x1afffff8  // bne #0x2146d70
-    dcd 0xe588b008  // str fp, [r8, #8]
-    dcd 0xea000005  // b #0x2146dac
-    dcd 0xe28d1004  // add r1, sp, #4
-    dcd 0xe2820001  // add r0, r2, #1
-    bl DecodeSignedNumber
-    dcd 0xe5880008  // str r0, [r8, #8]
-    dcd 0xea000000  // b #0x2146dac
-    bl _ZSt9terminatev
-    dcd 0xe3170080  // tst r7, #0x80
-    dcd 0x13a00000  // movne r0, #0
-    dcd 0x15880008  // strne r0, [r8, #8]
-    dcd 0xeafffdda  // b #0x2146528
-    dcd 0xe28dd0a4  // add sp, sp, #0xa4
-    dcd 0xe8bd8ff0  // pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-}
+/*
+ * CodeWarrior's `#pragma exception_terminate` (exceptions on) around the whole body puts a scheduling
+ * boundary after every call, as in the original.
+ *
+ * LATE_ZERO is always 0 and leaves no instruction behind: mwcc only sees that the low half of a value
+ * shifted up by 32 bits is 0 after the instructions have been selected. `reg != LATE_ZERO(...)` is
+ * therefore just `reg != 0`, but the two locals in it get a second use. That keeps `p + 1` in front of
+ * the flag, so p is no longer alive in 7 of the 11 flags and all registers come out as in the original
+ * (seven are enough). The `(long *)` casts keep mwcc from putting the address straight into the call.
+ * The original source surely looked different. See docs/idioms/regalloc.md [FM].
+ */
+#define LATE_ZERO(x) ((int)((unsigned long long)(unsigned long)(x) << 32))
 
-/* Draft [EX h-EXB, FX h-FXC]: 94.6 %, 30 lines, same size. Every remaining line is one register: the
-   action pointer (CSE temp of info->action_pointer) is r0 and the switch index r1, ROM r2 / r0
-   (`add r0, r2, #1` in every case). RA dump: the pointer interferes with the 11 per-case flag temps
-   (`and rX, r7, #0x20/0x40` is selected and pass-1 scheduled before `add r0, p, #1`), so its degree stays
-   >= 14 and it is coloured before the index; `sim.py --cut` of those 11 edges gives exactly the ROM
-   (index r0, pointer r2). Found by FXC: CodeWarrior's `#pragma exception_terminate` (exceptions on) for the
-   whole body puts a pass-1 block boundary after every call (fixes the `cmp flag, #0` placement after the
-   decoder calls), `char *ptr; void *dtor; unsigned long n;` in cases 5/9/18, case 18's ptr as if/else with
-   a redundant second assignment in the register arm, case 9's offset added in both arms of an if/else. */
-#if 0
+// 0x02146514
 #pragma exceptions on
 void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
 #pragma exception_terminate
@@ -1079,14 +522,16 @@ void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
         }
         case 3: {
             void *dtor;
+            char *args = p + 1;
+            long *first = (long *)&dlc_cond;
             reg = action & 0x40;
             reg = (unsigned char)reg;
-            p = DecodeSignedNumber(p + 1, &dlc_cond);
+            p = DecodeSignedNumber(args, first);
             p = DecodeSignedNumber(p, &dlc_local);
             q = (unsigned char *)p;
             dtor = (void *)(q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24));
             next = p + 4;
-            if (reg ? (unsigned char)context->frame.regs[dlc_cond] : *(unsigned char *)(context->FP + dlc_cond)) {
+            if ((reg != LATE_ZERO(args - (char *)first)) ? (unsigned char)context->frame.regs[dlc_cond] : *(unsigned char *)(context->FP + dlc_cond)) {
                 DTORCALL_COMPLETE(dtor, context->FP + dlc_local);
             }
             info->action_pointer = next;
@@ -1094,13 +539,15 @@ void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
         }
         case 4: {
             void *dtor;
+            char *args = p + 1;
+            long *first = (long *)&dlp_pointer;
             reg = action & 0x20;
             reg = (unsigned char)reg;
-            p = DecodeSignedNumber(p + 1, &dlp_pointer);
+            p = DecodeSignedNumber(args, first);
             q = (unsigned char *)p;
             dtor = (void *)(q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24));
             next = p + 4;
-            DTORCALL_COMPLETE(dtor, reg ? (void *)context->frame.regs[dlp_pointer]
+            DTORCALL_COMPLETE(dtor, (reg != LATE_ZERO(args - (char *)first)) ? (void *)context->frame.regs[dlp_pointer]
                                         : *(void **)(context->FP + dlp_pointer));
             info->action_pointer = next;
             break;
@@ -1126,44 +573,50 @@ void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
         }
         case 6: {
             void *dtor;
+            char *args = p + 1;
+            long *first = (long *)&db_objectptr;
             reg = action & 0x20;
             reg = (unsigned char)reg;
-            p = DecodeSignedNumber(p + 1, &db_objectptr);
+            p = DecodeSignedNumber(args, first);
             p = DecodeSignedNumber(p, &db_offset);
             q = (unsigned char *)p;
             dtor = (void *)(q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24));
             next = p + 4;
-            ((void (*)(void *, short))dtor)((reg ? (char *)context->frame.regs[db_objectptr]
+            ((void (*)(void *, short))dtor)(((reg != LATE_ZERO(args - (char *)first)) ? (char *)context->frame.regs[db_objectptr]
                                                  : *(char **)(context->FP + db_objectptr)) + db_offset, 0);
             info->action_pointer = next;
             break;
         }
         case 7: {
             void *dtor;
+            char *args = p + 1;
+            long *first = (long *)&dm_objectptr;
             reg = action & 0x20;
             reg = (unsigned char)reg;
-            p = DecodeSignedNumber(p + 1, &dm_objectptr);
+            p = DecodeSignedNumber(args, first);
             p = DecodeSignedNumber(p, &dm_offset);
             q = (unsigned char *)p;
             dtor = (void *)(q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24));
             next = p + 4;
-            DTORCALL_COMPLETE(dtor, (reg ? (char *)context->frame.regs[dm_objectptr]
+            DTORCALL_COMPLETE(dtor, ((reg != LATE_ZERO(args - (char *)first)) ? (char *)context->frame.regs[dm_objectptr]
                                          : *(char **)(context->FP + dm_objectptr)) + dm_offset);
             info->action_pointer = next;
             break;
         }
         case 8: {
             void *dtor;
+            char *args = p + 1;
+            long *first = (long *)&dmc_cond;
             reg = action & 0x20;
             reg = (unsigned char)reg;
-            p = DecodeSignedNumber(p + 1, &dmc_cond);
+            p = DecodeSignedNumber(args, first);
             p = DecodeSignedNumber(p, &dmc_objectptr);
             p = DecodeSignedNumber(p, &dmc_offset);
             q = (unsigned char *)p;
             dtor = (void *)(q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24));
             next = p + 4;
             if ((action & 0x40) ? (short)context->frame.regs[dmc_cond] : *(short *)(context->FP + dmc_cond)) {
-                DTORCALL_COMPLETE(dtor, (reg ? (char *)context->frame.regs[dmc_objectptr]
+                DTORCALL_COMPLETE(dtor, ((reg != LATE_ZERO(args - (char *)first)) ? (char *)context->frame.regs[dmc_objectptr]
                                              : *(char **)(context->FP + dmc_objectptr)) + dmc_offset);
             }
             info->action_pointer = next;
@@ -1173,16 +626,18 @@ void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
             char *ptr;
             void *dtor;
             unsigned long n;
+            char *args = p + 1;
+            long *first = (long *)&dma_objectptr;
             reg = action & 0x20;
             reg = (unsigned char)reg;
-            p = DecodeSignedNumber(p + 1, &dma_objectptr);
+            p = DecodeSignedNumber(args, first);
             p = DecodeSignedNumber(p, &dma_offset);
             p = DecodeUnsignedNumber(p, &dma_elements);
             p = DecodeUnsignedNumber(p, &dma_element_size);
             q = (unsigned char *)p;
             dtor = (void *)(q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24));
             next = p + 4;
-            if (reg) {
+            if (reg != LATE_ZERO(args - (char *)first)) {
                 ptr = (char *)context->frame.regs[dma_objectptr] + dma_offset;
             } else {
                 ptr = *(char **)(context->FP + dma_objectptr) + dma_offset;
@@ -1197,13 +652,15 @@ void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
         }
         case 10: {
             void *dtor;
+            char *args = p + 1;
+            long *first = (long *)&dp_objectptr;
             reg = action & 0x20;
             reg = (unsigned char)reg;
-            p = DecodeSignedNumber(p + 1, &dp_objectptr);
+            p = DecodeSignedNumber(args, first);
             q = (unsigned char *)p;
             dtor = (void *)(q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24));
             next = p + 4;
-            ((void (*)(void *))dtor)(reg ? (void *)context->frame.regs[dp_objectptr]
+            ((void (*)(void *))dtor)((reg != LATE_ZERO(args - (char *)first)) ? (void *)context->frame.regs[dp_objectptr]
                                          : *(void **)(context->FP + dp_objectptr));
             info->action_pointer = next;
             break;
@@ -1338,7 +795,6 @@ void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catcher) {
 #pragma exception_arm
 }
 #pragma exceptions reset
-#endif
 
 extern "C" {
 
