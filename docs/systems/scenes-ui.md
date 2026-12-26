@@ -56,7 +56,7 @@ State ids (constructors from `StateMachine_CreateState`, as far as known):
 | ids | state | constructor / file |
 |---|---|---|
 | 1 | diary (save / load) | `Diary_Construct` (src/diary_0201072c.cpp) |
-| 2 | rucksack screen | RucksackMenu_Construct (0x020272C4) (src/rucksack_02026db8.cpp) |
+| 2 | rucksack screen | RkMenu2::RkMenu2 (0x020272C4) (src/rucksack_02026db8.cpp) |
 | 3 | whole map | `WholeMap_Construct` (src/wholemap_0202bb00.cpp) |
 | 4 | map area view: the area touched on the whole map (`WholeMap_ChangeState`, arg = the area's map) on the sub screen with NPCs, pets, touch actions (pick up, fishing) | `MapAreaView_Construct` (src/map_area_view_02004070.cpp) |
 | 5 | farm assets ("%s Farm Assets") | `FarmAssetsMenu_Construct` |
@@ -80,7 +80,7 @@ State ids (constructors from `StateMachine_CreateState`, as far as known):
 | 0x37 | "The Farm King": 120 farming lessons (GameCounter 5) | `FarmKingChannel_Construct` |
 | 0x38 | music channel (24 h) -> 0x3D | `MusicChannel_Construct` |
 | 0x39 | "Valley News" (date events, festival winners) | `ValleyNews_Construct` |
-| 0x3A | drama "Rookie Detective Kanako" (cons_msg group 8, one episode per week) | `DramaChannel_Construct` |
+| 0x3A | drama "Rookie Detective Kanako" (cons_msg group 8, one episode per week) | `DramaState::DramaState` |
 | 0x3B | "Tutorial" channel (24 h) -> 0x3E farm lessons / 0x3F animal lessons | `TutorialChannel_Construct` |
 | 0x3C | quiz show (35 questions, one per day, prize Relax Tea Leaves) | `QuizChannel_Construct` |
 | 0x3D | song player (25 songs, GameFlag 0x2E + i) | `MusicPlayer_Construct` |
@@ -92,9 +92,9 @@ State ids (constructors from `StateMachine_CreateState`, as far as known):
 | 0x54..0x5A | Harvest Sprite team list (team id - 0x54: Animal 1, Lumber, Animal 2, Harvest, Fishing, Healing, Watering): give n of the held item to a rescued sprite (script 0x1FD(entity, n)); base id 0x53 | `HSprite_GiveScreenInit` (src/sprite_give_02020820.cpp) |
 | 0x5B..0x5E | contest entry | src/contest_entry_0205bf9c.cpp |
 | 0x5F | name entry (6 letters, Yes/No, `Entity_SetName`), opened by script native 0x9C | `NameEntry_Construct` (src/name_entry_020191c8.cpp) |
-| 0x60..0x64 | storage menus (0x61 tool box, 0x62 shelf, 0x63 refrigerator, 0x64 beauty box) | `StorageMenu_Construct` (game/StorageMenu.h) |
+| 0x60..0x64 | storage menus (0x61 tool box, 0x62 shelf, 0x63 refrigerator, 0x64 beauty box) | `StoreMenu61::StoreMenu61` (game/StorageMenu.h) |
 | 0x65 | sell menu | src/sell_menu_0206fc2c.cpp |
-| 0x66 | credits | `Credits_Construct` |
+| 0x66 | credits | `CreditsState::CreditsState` |
 | 0x67 | carpenter build placement: scrolls the farm map with the building to place (`ConsObj_LoadFarmBuilding`, cursor of src/unk/unk_020c243c.cpp) | `BuildPlacement_Construct` (src/build_placement_02009f88.cpp) |
 | 0x68..0x6A | medal card table, dealer Hops / Tep / Jum (minigames.md) | `CardTable_Construct` (src/card_table_0205457c.cpp) |
 | 0x6B | picture from /console/background.bin (index from the StateArg), shown for a time | `BackgroundState_Construct` (src/background_02005454.cpp) |
@@ -104,7 +104,7 @@ State ids (constructors from `StateMachine_CreateState`, as far as known):
 | 0x71 | DVD list (18 categories, entries unlocked by GameFlag 0x47 + n; texts cons_msg group 2) | `DvdList_Construct` (src/dvd_list_0200ed68.cpp) |
 | 0x74..0x79 | dish lists | `DishListMenu_Construct` |
 | 0x7A | cooking: recipe page (utensil, ingredients; Cook / pick / back) | `CookRecipe_Construct` (src/cook_recipe_020433e0.cpp) |
-| 0x7B, 0x7C | cooking: pick up to 8 ingredients from rucksack + refrigerator (free / for a recipe) | `IngredientMenu_Construct`, `RecipeIngredientMenu_Construct` |
+| 0x7B, 0x7C | cooking: pick up to 8 ingredients from rucksack + refrigerator (free / for a recipe) | `ItemPickScreen::ItemPickScreen`, `RecipeIngredientMenu_Construct` |
 | 0x7D | cooking: choose the utensil (owned ones + no tool) | `UtensilMenu_Construct` |
 | 0x7E | cooking: "Ready to start cooking?" | `CookConfirm_Construct` |
 | 0x7F | cooking: result (match the recipe, dish, record / compare / overwrite the recipe) | `CookResult_Construct` (src/cook_result_020488f0.cpp) |

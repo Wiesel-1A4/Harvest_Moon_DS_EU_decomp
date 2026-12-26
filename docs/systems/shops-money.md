@@ -32,20 +32,20 @@ also reached from the telephone menu.
 
 | state | file | shop | constructor |
 |---|---|---|---|
-| 0x42 | src/shop_0207eaf0.cpp | Poultry Farm | **`Shop42_Construct`** 0x0207EAF0 |
-| 0x43 | src/shop_02081ce8.cpp | Yodel Ranch | **`Shop43_Construct`** 0x02081CE8 |
-| 0x44 | src/shop_02077b48.cpp | Supermarket | **`Shop44_Construct`** 0x02077B48 |
-| 0x45 | src/shop_02073e80.cpp | Saibara | **`Shop45_Construct`** 0x02073E80 |
-| 0x46 | src/shop_02075478.cpp | Gotz | **`Shop46_Construct`** 0x02075478 |
-| 0x47 | src/shop_02076b70.cpp | ? (goods with quantity) | **`Shop47_Construct`** 0x02076B70 |
-| 0x48 | src/shop_menu_0206e630.cpp | generic shop menu (table s_ShopState48_ShopState48_0) | **`ShopMenu_Construct`** 0x0206E630 |
+| 0x42 | src/shop_0207eaf0.cpp | Poultry Farm | **`ShopState42::ShopState42`** 0x0207EAF0 |
+| 0x43 | src/shop_02081ce8.cpp | Yodel Ranch | **`ShopState43::ShopState43`** 0x02081CE8 |
+| 0x44 | src/shop_02077b48.cpp | Supermarket | **`ShopState44::ShopState44`** 0x02077B48 |
+| 0x45 | src/shop_02073e80.cpp | Saibara | **`ShopState45::ShopState45`** 0x02073E80 |
+| 0x46 | src/shop_02075478.cpp | Gotz | **`ShopState46::ShopState46`** 0x02075478 |
+| 0x47 | src/shop_02076b70.cpp | ? (goods with quantity) | **`ShopState47::ShopState47`** 0x02076B70 |
+| 0x48 | src/shop_menu_0206e630.cpp | generic shop menu (table s_ShopState48_ShopState48_0) | **`ShopState48::ShopState48`** 0x0206E630 |
 | 0x49 | src/shop_02081078.cpp | meals (faces 0x2E) | **`Shop49_Construct`** 0x02081078 |
-| 0x4A | src/shop_02079a80.cpp | ? | **`Shop4A_Construct`** 0x02079A80 |
-| 0x4B | src/shop_0207c708.cpp | goods for medals (recipe books) | **`Shop4B_Construct`** 0x0207C708 |
+| 0x4A | src/shop_02079a80.cpp | ? | **`ShopState4A::ShopState4A`** 0x02079A80 |
+| 0x4B | src/shop_0207c708.cpp | goods for medals (recipe books) | **`ShopState4B::ShopState4B`** 0x0207C708 |
 | 0x4C | src/medal_shop_0207b178.cpp | medal exchange | **`MedalShop_Construct`** 0x0207B178 |
 | 0x4D | src/shop_02072dc8.cpp | meals; buying may raise NPC 3's (Muffy) affection | **`Shop4D_Construct`** 0x02072DC8 |
 | 0x4E | src/shop_020801e4.cpp | meals (spaghetti 0xB3) | **`Shop4E_Construct`** 0x020801E4 |
-| 0x65 | src/sell_menu_0206fc2c.cpp | selling from the rucksack | **`SellMenu_Construct`** 0x0206FC2C |
+| 0x65 | src/sell_menu_0206fc2c.cpp | selling from the rucksack | **`SellMenu60::SellMenu60`** 0x0206FC2C |
 
 Every shop TU has the same vtable layout, named `ShopNN_Dtor`, `_DeletingDtor`, `_Update`,
 `_Draw`, `_LoadVram` (vfunc14), `_Leave` (vfunc18) and `_Buy` (the purchase helper); the per-file

@@ -429,7 +429,7 @@ validated model, the patched compilers and the analysis scripts):
   the sweep). Left: the ConsBg_Load argument schedule (ROM `ldr r1,=g_VramFreeOffset; mov r3,#4; ldr
   r1,[r1]; str r2,[sp]`, ours stores [sp] first; already so in pass 1; not pressure, not the split).
 * A member of type `U16Buf<N>` / `Array<u16, N>` also emits the inline Array constructor (2 real
-  pcodes) and so moves every later 100-pcode split (SellMenu_Construct 0x0206FC2C): removing such stray
+  pcodes) and so moves every later 100-pcode split (SellMenu60::SellMenu60 0x0206FC2C): removing such stray
   code can cost more than it saves; an out-of-line Array constructor call gives the ROM's call shape
   but not its splits.
 * Tile-store value computed before the width load and the Data() vcall (HSprite_TeamScreenInit
@@ -630,8 +630,8 @@ validated model, the patched compilers and the analysis scripts):
   MATCH): with SR on, the front end hoists `self + 0x16F4` into an early preheader and the back end hoists the
   field addresses into a later one (IRO log), so the text base came three slots early; moving
   `#pragma opt_strength_reduction off` up to cover Draw too (`opt_loop_invariants off` also works) fixed it.
-* **Redundant second vptr store in a stack buffer ctor** [VX] (helper VXA; SellMenu_Construct 0x0206FC2C,
-  StorageMenu_Construct 0x0201AFEC drafts): a ByteBuf/HeapArray whose `data = NULL` store comes first in the ROM:
+* **Redundant second vptr store in a stack buffer ctor** [VX] (helper VXA; SellMenu60::SellMenu60 0x0206FC2C,
+  StoreMenu61::StoreMenu61 0x0201AFEC drafts): a ByteBuf/HeapArray whose `data = NULL` store comes first in the ROM:
   `vtable = vt; data = NULL; vtable = vt; count = n;` (the duplicate costs no code, the zero constant is still
   created after vt); writing `data = NULL` first swaps the vt/zero registers.
 * **Two GameClockObj temporaries: store order vs slots** [VX] (CalendarState_Construct draft): the clock
@@ -641,7 +641,7 @@ validated model, the patched compilers and the analysis scripts):
 * **Moving a split by exactly 1-2 pcodes** [VX] (helper VXA): +1 = a pointer local with two uses (`void **tv_ =
   &p->touch.vtable; *tv_ = ...` used twice; a 1-use local is substituted), -1 per call = a void-result view of a
   callee declared returning a class pointer. 26 dead doubles ([GY]) right before a call statement fix an argument
-  copy pass 2 should put in a load slot, not a computation selected too early (StorageMenu_Construct glyphs1).
+  copy pass 2 should put in a load slot, not a computation selected too early (StoreMenu61::StoreMenu61 glyphs1).
 * **Dead-double split before the first statement = stack parameter loaded before the r1-r3 copies** [VX]
   (TitleScene_LoadSpriteGfx 0x0212E99C draft, prologue now exact): `{ double d0 = 0.0, ..., d25 = 0.0; }` as the first statement
   ends the entry block before the first call (regalloc.md [EX] group (b)); later blocks then start from a
@@ -732,7 +732,7 @@ validated model, the patched compilers and the analysis scripts):
   &)screen->width`) aliases the earlier stack stores. `const PrintRect &area = PrintRect(...);` (a const
   reference bound to a temporary) gives sp-folded addresses in the first block and a callee-saved
   register later, as in the ROM; a named object folds everywhere.
-* **Inline-wrapper argument order** [HX] (StorageMenu_Construct draft): a reused shift temp the
+* **Inline-wrapper argument order** [HX] (StoreMenu61::StoreMenu61 draft): a reused shift temp the
   ROM computes *after* a vcall argument: `static inline void Upload(const void *p, u32 ofs, u32 sz) {
   GXS_LoadBG1Char(p, ofs, sz); }` - the inline's arguments are evaluated before the body's call, vcall first.
 * **Measuring a pressure gap with live=K** [HX] (CalendarState_Construct loop 2): scan
@@ -751,7 +751,7 @@ validated model, the patched compilers and the analysis scripts):
   argument is right, but the second read after several calls (`tile = g_VramFreeOffset >> 5`) must be reloaded:
   a plain const read is CSE'd across the calls, a second non-const namespace view is a different object and
   adds a second literal-pool word for the same symbol; `*(u32 *)&view` (const cast away, same object) reloads
-  with the shared pool word. Same class (DramaChannel_Construct 0x0204FDD4 MATCH): `extern const
+  with the shared pool word. Same class (DramaState::DramaState 0x0204FDD4 MATCH): `extern const
   char *const s_DramaTitleTexts[];` lets the text-table load leave the stack store `mov r2, #0; str r2, [sp]`
   alone (with `const char *[]` the round-18 draft needed two volatile reads to imitate it). The opposite of
   [FX] (0x0203B164 needs the table non-const to keep the load *behind* the store).
@@ -763,7 +763,7 @@ validated model, the patched compilers and the analysis scripts):
   to = 100; ... (to - l16)`. Its operand had to stay in the block before the split: `lo0` twice-assigned too
   (`u32 lo0 = t0 & 0xff; lo0 = (u32)(int)lo0;`), otherwise its `and` was selected at its first use behind the
   split and the earlier block's pass-1 heights (and the idx / idx+1 registers) changed.
-* **Vptr store address computed before the next vtable literal = the member is polymorphic** [KX] (StorageMenu_Construct 0x0201AFEC +0x540, SellMenu_Construct): ROM `ldr r1, vt1; add r0, r8, #0xc000; str r1;
+* **Vptr store address computed before the next vtable literal = the member is polymorphic** [KX] (StoreMenu61::StoreMenu61 0x0201AFEC +0x540, SellMenu60::SellMenu60): ROM `ldr r1, vt1; add r0, r8, #0xc000; str r1;
   ldr r1, vt2` (the next member's address selected before its vtable). A shadow class with a non-inline,
   never-defined virtual destructor (`vt::IArrayU8b { virtual ~IArrayU8b(); }`, `vt::ArrayU8x92 : IArrayU8b {
   virtual ~ArrayU8x92(); u8 m[92]; }`) lets the compiler store the vptr itself; ~22 hand-written store forms
@@ -778,16 +778,16 @@ validated model, the patched compilers and the analysis scripts):
   <26 doubles>; value = v; b4 = t.b4; ...`, in a private copy of StateMsgArg) gives the ROM's message bytes;
   the split then swaps two spill slots (open, unsolved.md).
 * Pass 1 sinks a frame-address `add rX, sp` below three critical stores when a call follows in the same
-  block, also without pressure mode [KX] (StorageMenu_Construct glyphs1 +0x6D4): the ROM's early
+  block, also without pressure mode [KX] (StoreMenu61::StoreMenu61 glyphs1 +0x6D4): the ROM's early
   `add` means a block end before the `_Znam` call (22 dead doubles there give it but break the code after).
 ## Round 20 notes [LX]
 
-* **Dead-float split before a member's constructor call, not before its vptr store** [LX] (SellMenu_Construct 0x0206FC2C button8370, 19 -> 16 adiff lines): ROM `ldr r0, =vt; str r0, [r5, #0x30]; mov r0, #0`
+* **Dead-float split before a member's constructor call, not before its vptr store** [LX] (SellMenu60::SellMenu60 0x0206FC2C button8370, 19 -> 16 adiff lines): ROM `ldr r0, =vt; str r0, [r5, #0x30]; mov r0, #0`
   (ours `mov r0` in the load slot) = the [SH2] split right after the touch vptr store. T=96/97 fix it (but break
   0x124-0x158), T=100 is otherwise clean: one `double` (+4) with the [VX] `tv_` pointer local, or three floats without
   it, placed *before* `UiButtonSprite_Construct(p)` in that member's ctor; the same count between the call and the vptr
   store breaks the following stores (23 lines). Try both sides of the nearest call.
-* **Pass-2 alias records, from mwccarm** [LX] (SellMenu/StorageMenu_Construct TextPrinter slot, open): the dependence
+* **Pass-2 alias records, from mwccarm** [LX] (SellMenu/StoreMenu61::StoreMenu61 TextPrinter slot, open): the dependence
   test FUN_004ff0e0/140 -> FUN_00559a20 compares only the pcodes' alias records (+0x1c). A load/store pcode without a
   record gets the worst-case set DAT_0063bb40 (kind 2) in FUN_00598a40; make_alias (FUN_00559450) returns the
   worst-case set itself for an access past its object's size and adds the whole object to it; kind 1 vs kind 2 =
@@ -824,8 +824,8 @@ validated model, the patched compilers and the analysis scripts):
   ordered after an earlier load of a writable global with the load's latency (2 cycles) and before a later one, and
   outgoing stores keep their order among themselves (set x set); it is independent of const scalars and non-escaped
   locals.
-* **TextPrinter `str r0, [sp]` slot = the chr global is const** [MX] (SellMenu_Construct 0x0206FC2C and
-  StorageMenu_Construct 0x0201AFEC MATCH, open since round 15): ROM `ldr r5, [r1]` (chr = s_CookConfirm_Redraw_0) immediately
+* **TextPrinter `str r0, [sp]` slot = the chr global is const** [MX] (SellMenu60::SellMenu60 0x0206FC2C and
+  StoreMenu61::StoreMenu61 0x0201AFEC MATCH, open since round 15): ROM `ldr r5, [r1]` (chr = s_CookConfirm_Redraw_0) immediately
   followed by the style argument `str r0, [sp]`; ours put `add r1, r4, #0x24c` between them because the writable-global
   load gave the outgoing store a 2-cycle edge, so it was not ready in the next cycle. `extern "C" const u32
   s_CookConfirm_Redraw_0;` removes the edge; the store then wins the cycle by height (its edge to the later `ldr r3, [sp,

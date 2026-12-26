@@ -397,7 +397,7 @@ of dp_head); their last diffs were a pass-1 pressure tie (scheduling.md [N2]) an
 * **A pooled `end - start` size whose start register is reused** [UX] (Rucksack ctor, helper UXA): spell the
   start as an offset of a *different* symbol, `Pal_LoadBg(s_RucksackBg1Chars + 0x300, 0x20, s_CardListCells -
   (s_RucksackBg1Chars + 0x300), 0)`; `c8 - (c8 - 0x20)` folds to 0x20. Twice-pooled addresses as neighbour
-  offsets: `s_CardListCells - 0x20`, `s_TabTiles + 0x460` (StorageMenu_Construct).
+  offsets: `s_CardListCells - 0x20`, `s_TabTiles + 0x460` (StoreMenu61::StoreMenu61).
 * **Aggregate copies from .rodata inside a loop come from a non-const extern** [UX] (ContestEntry_BuildList
   0x02060ABC MATCH, helper UXB): with `const` the front end hoists the five `{const char *v[5]}` copies out
   of the loop (frame 0x10C instead of 0xA8). An s8 count the ROM reads/increments as a byte:

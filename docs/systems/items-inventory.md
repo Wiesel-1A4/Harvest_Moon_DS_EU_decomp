@@ -76,11 +76,11 @@ Inventory API:
 ## Screens
 
 * Rucksack screen, state 2 (src/rucksack_02026db8.cpp, a MenuTabState): 21 slots (0..2 the
-  equipment, 3..20 one page of 18); **`RucksackMenu_Construct`** 0x020272C4, **`RucksackMenu_Update`**
+  equipment, 3..20 one page of 18); **`RkMenu2::RkMenu2`** 0x020272C4, **`RucksackMenu_Update`**
   0x0202818C, **`RucksackMenu_MoveItem`** 0x02027AD8, **`RucksackMenu_SwapItems`** 0x02027DF4,
   slot helpers 0x02029B4C..0x02029F60.
 * Storage screen, states 0x61 tool box / 0x62 shelf / 0x63 fridge / 0x64 beauty box
-  (game/StorageMenu.h, src/storage_menu_0201c050.cpp, storage_menu_*.cpp): **`StorageMenu_Construct`**
+  (game/StorageMenu.h, src/storage_menu_0201c050.cpp, storage_menu_*.cpp): **`StoreMenu61::StoreMenu61`**
   0x0201AFEC, **`StorageMenu_Accepts`** 0x0201FC18, **`StorageMenu_ShowRejectText`** 0x0201FC78
   ("It's not a ... item." per language), page/slot drawing 0x0201E014 / 0x0201E0C4 / 0x0201F550.
 * Sell screen, state 0x65: see shops-money.md.

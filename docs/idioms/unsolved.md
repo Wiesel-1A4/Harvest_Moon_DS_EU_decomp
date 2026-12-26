@@ -618,19 +618,19 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   it. model.py mispredicts these blocks; the cause is probably an alias record of the outgoing-argument
   stores (FUN_00559a20, scheduling.md [NE] "Pass-2 alias test"). ~18 in-file variants: no change.
 * [MID2] round 13 drafts / open: StorageMenu_SwapItems 0x0201C9C8 MATCH [TL] (the sum computed in the test and
-  again with `+=`, loops_arith.md [TL]); Credits_Construct 0x02029FA8 (16
+  again with `+=`, loops_arith.md [TL]); CreditsState::CreditsState 0x02029FA8 (16
   of 331 lines: block split solved, left the HeapArray init
   order - wrong already in pass 1 - and two PrintStyle stores one slot off); Icon_Load / Icon_Load256 and
-  title TitleScene_LoadSpriteGfx (stack parameter coloured last, regalloc.md [MID2]); DramaChannel_Construct
+  title TitleScene_LoadSpriteGfx (stack parameter coloured last, regalloc.md [MID2]); DramaState::DramaState
   0x0204FDD4 (65 %: self/text swapped, the text local has degree 15 and is coloured first);
-  ShopMenu_Construct 0x0206E630 (37 %: loop spill set, frame 0x50 vs 0x4C); CalendarState_Construct
+  ShopState48::ShopState48 0x0206E630 (37 %: loop spill set, frame 0x50 vs 0x4C); CalendarState_Construct
   0x02008D2C (118 of 598 lines: frame 0x38 vs 0x30, byte-offset counter next to `i`); MusicPlayer_Construct
   0x0204E20C (99 of 395 lines: PostText message slots, second button pointer CSE'd); TextPrinter_DrawChar8
   0x0202F56C (87 of 155 lines: the ROM keeps &seq, &o, &area in callee-saved registers). Drafts (whole-file copies,
   check with fmatch --as). WindowText_Expand: `char c; while
   ((c = *s) != 0)`, `const u8 *` reads and a `(u8)s[0]` macro (reloads after calls) don't make `hi` a
   late temporary.
-  [CE2] Credits_Construct: MATCH (cpp_classes.md [CE2]). MusicPlayer_Construct now 11 of 395 lines
+  [CE2] CreditsState::CreditsState: MATCH (cpp_classes.md [CE2]). MusicPlayer_Construct now 11 of 395 lines
   (6 real): left the Sprite_GetEndTile argument (ROM `[sp, #8]`
   offset variable, ours `i lsl #5`; ~20 spellings CSE it or add a second IV) and two schedule slots.
   CalendarState_Construct 51 of 598 (frame now 0x38, loop 1
@@ -676,7 +676,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   (62 of 140 lines; `x1 = x + 1` named), TextSlot_SetDate 0x0204F33C (75 of 279 lines, whole-file draft), Icon_Load 0x020189C8 65 % (`int ms = *(volatile int *)&mainScreen;` first; ROM colours
   the stack parameter first). Maker_DrawAll 0x020F27A4: cc_none and cc_nopress give the ROM's order, so
   ours is in pass-1 pressure mode there (one more live value).
-* Not attempted this round: StorageMenu_Update, SellMenu_Construct, BirthdayState_Construct,
+* Not attempted this round: StorageMenu_Update, SellMenu60::SellMenu60, BirthdayState_Construct,
   TextWindow_FillFrame, DrawChar8/16, MapAreaView_Update, the sprite screen inits (0x02060F7C,
   0x02062D94, 0x02063D58, 0x02065F40, SpriteWork_Init), SpriteInfoChannel_Update,
   ContestEntry_BuildList, 0x0211FB10, 0x02122988, 0x020384F4, shops 0x49/0x4E. (HumanNpc_SelectSchedule,
@@ -715,7 +715,7 @@ of them is a block split. Still open:
   globals_data.md).
 * BirthdayState_Construct 0x020059F4 (`#if 0`, 99.5 %, 4 instructions): only the ConsBg_Load argument
   schedule (scheduling.md [NU]).
-* SellMenu_Construct 0x0206FC2C (`#if 0`, ~96 %, adiff 30 of 787): the bg1Screen `U16Buf<768>` member
+* SellMenu60::SellMenu60 0x0206FC2C (`#if 0`, ~96 %, adiff 30 of 787): the bg1Screen `U16Buf<768>` member
   adds the inline Array constructor (extra vtable store) but is what puts the 100-pcode splits where
   the ROM has them; raw bytes / an out-of-line Array ctor / 26 class-pointer views (pairs, sets of 3-6):
   85+ lines (self+0x82F4 / 0x8324 CSE'd across calls).
@@ -726,13 +726,13 @@ of them is a block split. Still open:
   only spill-slot offsets left (ROM row+2 at sp+8/0xC, width 0x10, n 0x14, row 0x18; ours row at sp+8,
   the rest one slot up); 24 n/row declaration orders, init orders and `int row`: no change.
 * Shops 0x49 / 0x4E: unchanged (99.7 %); weight analysis above ("Shop constructors").
-* Not attempted: StorageMenu_Construct 0x0201AFEC, ShopMenu_Construct, DramaChannel_Construct,
+* Not attempted: StoreMenu61::StoreMenu61 0x0201AFEC, ShopState48::ShopState48, DramaState::DramaState,
   TextPrinter_DrawChar8/16, BuildingListMenu_DrawAnimals, func_020384F4, func_0211FB10, CardListMenu_Update.
 
 ## Round 16 UI [UX]
 
 * MATCH: MapAreaView_Dtor / DeletingDtor / Update, WindowText_Expand, TextWindow_FillFrame, ContestEntry_BuildList
-  (helper UXB), RucksackMenu_Construct, Save_ReadSlotInfos (helper UXA), HSprite_TeamScreenInit (idioms [UX] in
+  (helper UXB), RkMenu2::RkMenu2, Save_ReadSlotInfos (helper UXA), HSprite_TeamScreenInit (idioms [UX] in
   regalloc.md, scheduling.md, cpp_classes.md, globals_data.md, loops_arith.md).
 * BirthdayState_Construct 0x020059F4 (`#if 0`, 99.5 %): unchanged - the ConsBg_Load argument schedule (ROM `mov r3,
   #4` before `str r2, [sp]`); inline wrappers, a dst local, an int 5th-parameter view, NULL/FALSE and 10 address
@@ -745,17 +745,17 @@ of them is a block split. Still open:
   ROM there).
 * StorageMenu_Update 0x0201CF64 (`#if 0`, adiff 6 of 785): case 1 coalesces `self->selected` into r1 (ROM r4 with -1
   in r1 and `mov r1, r4` before the beq); ~20 spellings no change.
-* StorageMenu_Construct 0x0201AFEC (first attempt, 96.8 %, adiff 47
+* StoreMenu61::StoreMenu61 0x0201AFEC (first attempt, 96.8 %, adiff 47
   of 1049, ~33 real: five schedule spots; no block limit / patched compiler gives the ROM).
-* SellMenu_Construct 0x0206FC2C (`#if 0`, adiff 30): unchanged; the self+0x82F4 / 0x8324 CSE happens inside one
+* SellMenu60::SellMenu60 0x0206FC2C (`#if 0`, adiff 30): unchanged; the self+0x82F4 / 0x8324 CSE happens inside one
   block (pcode dump), only the real `Array<u16,768>` member type stops it - next: IRO log U16Buf vs raw.
 * WindowMode2_Draw 0x02023734 (`#if 0`, 98.3 %, 4 lines): text base hoisted 3 slots early (cc_none already).
   WindowMode2_BuildText 0x020233F4 87.8 % unchanged (~90 variants; `base` looks like a back-end pcode-CSE value).
 * TextPrinter_DrawChar8 0x0202F56C (adiff 57 of 155): &seq in r5, one
   callee-saved register too many, s_TextPrinter_DrawChar8_2[1] / screen size loaded early. DrawChar16 not retried.
-* ShopMenu_Construct 0x0206E630 (41.7 %): the loop keeps the icons
+* ShopState48::ShopState48 0x0206E630 (41.7 %): the loop keeps the icons
   base in r4 and recomputes `icons + icon * 0x1c`, spills -1 and n in the ROM.
-* DramaChannel_Construct 0x0204FDD4 65.1 % unchanged (sim.py `--move v21=15.5`: text must be pushed in an early
+* DramaState::DramaState 0x0204FDD4 65.1 % unchanged (sim.py `--move v21=15.5`: text must be pushed in an early
   sweep - ours has degree 15 from 7 call clobbers + 7 argument temps).
 * func_020384F4 0x020384F4 (0xE50): MATCH [UX] (helper UXB; control_flow.md [UX]). TextPrinter_DrawChar16
   0x0202F84C: draft (52.9 %, adiff 59 of 155, DrawChar8's form);
@@ -780,14 +780,14 @@ of them is a block split. Still open:
   VXB fixed the clock vptr order (inline `const T &` temporary + named local in another inline) and the
   firstWeekday strh (`extern const u32 g_VramFreeOffset`); loop 2 still pressure-mode order - live=K -12..4, block
   limits 8..124 and a dead-double split after the first call: no change.
-* ShopMenu_Construct 0x0206E630 (63.6 %, size right, adiff 45):
+* ShopState48::ShopState48 0x0206E630 (63.6 %, size right, adiff 45):
   `sim.py --cost v29=80 --move v31=37.5` gives the ROM's loop registers (the `icon * 0x1c` CSE needs one more
   weighted use, icons base numbered above y); not found in source.
-* StorageMenu_Construct 0x0201AFEC (98.5 %, adiff 26): split
+* StoreMenu61::StoreMenu61 0x0201AFEC (98.5 %, adiff 26): split
   placed with views + a pointer local in the StoreScreen61 ctor; glyphs1 via a ctor with a redundant second vptr
-  store (`vtable = vt; data = NULL; vtable = vt; count = n;`), 26 dead doubles before the glyphs1 GXS_LoadBG1Char. SellMenu_Construct 0x0206FC2C
+  store (`vtable = vt; data = NULL; vtable = vt; count = n;`), 26 dead doubles before the glyphs1 GXS_LoadBG1Char. SellMenu60::SellMenu60 0x0206FC2C
   (adiff 21): same tricks; left the inline Array ctor store and
-  the TextPrinter `str r0, [sp]` slot (shared with StorageMenu_Construct).
+  the TextPrinter `str r0, [sp]` slot (shared with StoreMenu61::StoreMenu61).
 * StorageMenu_Update 0x0201CF64 (adiff 6): helper VXA: `self->selected` is merged into r1 by the *second*
   coalescing run (FUN_0050b610 with physical registers, before pass 1); the ROM's node must interfere with r1
   elsewhere; ~10 forms no change.
@@ -877,17 +877,17 @@ of them is a block split. Still open:
 ## Round 18 UI [HX]
 
 * MATCH: Icon_Load, Icon_Load256, TitleScene_LoadSpriteGfx (byte stack parameter read as a word, scheduling.md [HX]),
-  TextPrinter_DrawChar8 / DrawChar16, ShopMenu_Construct (regalloc.md [HX]).
-* DramaChannel_Construct 0x0204FDD4 (87.3 %, adiff 18 of 166,
+  TextPrinter_DrawChar8 / DrawChar16, ShopState48::ShopState48 (regalloc.md [HX]).
+* DramaState::DramaState 0x0204FDD4 (87.3 %, adiff 18 of 166,
   needs the rename to `_ZN10DramaStateC1EP12StateMachine`): real ctor + two volatile reads fix the head and the
   this/text registers; left the order of the block before ConsObj_Load (ROM `mov r2, #0; str r2, [sp]` early,
   lang ldrb before the ldrh loads, res1E74 address in r1); tscan flat, ddscan 1..26 and pressure patches: no gain.
-* StorageMenu_Construct 0x0201AFEC (98.7 %, adiff 24, ~10 real):
+* StoreMenu61::StoreMenu61 0x0201AFEC (98.7 %, adiff 24, ~10 real):
   glyphs1 upload via an inline wrapper fixed; left (a) the last screen's arr vptr store vs the name-buffer vptr
   store at 0x540 (ROM computes `add #0xc000` before the second vt load; cc_nopost/press1/live=K all ours) and
   (b) glyphs1 `add r6, sp, #0xb8` before the field stores + the TextPrinter `str r0, [sp]` slot (shared with
-  SellMenu_Construct).
-* SellMenu_Construct (adiff 21), StorageMenu_Update (adiff 6), CalendarState_Construct (adiff 23, loop 2 needs
+  SellMenu60::SellMenu60).
+* SellMenu60::SellMenu60 (adiff 21), StorageMenu_Update (adiff 6), CalendarState_Construct (adiff 23, loop 2 needs
   live=-11: several missing live values, scheduling.md [HX]): unchanged. SellMenu idea not tried:
   `U16Buf768 : U16Buffer, Array<u16,768>` with Array as a second base whose ctor is out of line.
 * CardListMenu_Update 0x020330D4 (97.1 %): ddscan 8/26 no gain - the difference is in selection order (store
@@ -898,13 +898,13 @@ of them is a block split. Still open:
 * Not attempted: HSprite_GiveScreenBuildList, BirthdayState_Construct (99.5 %, unchanged).
 ## Round 19 near-misses [KX]
 
-* MATCH: HSprite_GiveScreenBuildList (regalloc.md [KX]), BirthdayState_Construct, Tint_Calc, DramaChannel_Construct
+* MATCH: HSprite_GiveScreenBuildList (regalloc.md [KX]), BirthdayState_Construct, Tint_Calc, DramaState::DramaState
   (helper KXB; real ctor `_ZN10DramaStateC1EP12StateMachine`) (scheduling.md [KX]).
-* StorageMenu_Construct 0x0201AFEC: 99.2 %, adiff 20 (helper KXA): spot (a) fixed with a shadow polymorphic name-buffer member (needs the symbol
+* StoreMenu61::StoreMenu61 0x0201AFEC: 99.2 %, adiff 20 (helper KXA): spot (a) fixed with a shadow polymorphic name-buffer member (needs the symbol
   `_ZTVN2vt10ArrayU8x92E kind:data(any) addr:0x02177ef8`); left (b) glyphs1 `add r6, sp, #0xb8` and the
   TextPrinter `str r0, [sp]` slot (model.py reproduces the ROM only if the outgoing-argument store had an alias
   edge to the later `ldr r3, [sp, #glyph+8]` reload).
-* SellMenu_Construct 0x0206FC2C: 99.4 %, adiff 19: raw bg1Screen
+* SellMenu60::SellMenu60 0x0206FC2C: 99.4 %, adiff 19: raw bg1Screen
   struct (no .data warning) + the same `vt::ArrayU8x92` member; left button8370's touch-init zero register (the
   split falls 2 statements late after removing the Array ctor's 2 pcodes; +1/+2 knobs: 19-23) and the
   TextPrinter slot.
@@ -921,11 +921,11 @@ of them is a block split. Still open:
 
 * MATCH: StorageMenu_Update (regalloc.md [LX]), ClockHud_PutTwoDigits (loops_arith.md [LX]). Symbol
   `_ZTVN2vt10ArrayU8x92E` (0x02177EF8) added for the shadow name-buffer member.
-* SellMenu_Construct 0x0206FC2C: 99.7 %, 2 real lines (button8370 fixed by
+* SellMenu60::SellMenu60 0x0206FC2C: 99.7 %, 2 real lines (button8370 fixed by
   a dead double before the member ctor call, scheduling.md [LX]). Left only the TextPrinter `str r0, [sp]` / `add r1, r4,
   #0x24c` order: needs a pass-2 alias edge from the outgoing store to the glyph data reload (model.py on the whole
   block confirms it); alias-record analysis and the ~25 forms tried are in scheduling.md [LX].
-* StorageMenu_Construct 0x0201AFEC: 99.2 %, unchanged: the style
+* StoreMenu61::StoreMenu61 0x0201AFEC: 99.2 %, unchanged: the style
   literal is r1 in ours (pass 1 puts `add r0, r8, #0x30c` before the outgoing store), r0 in the ROM - the same alias
   edge already in pass 1 would explain it; glyphs1 `add r6, sp, #0xb8` not retried.
 * CardListMenu_Update 0x020330D4: 98.6 %, unchanged: the slot swap is the node numbering of the two base adds across
@@ -939,7 +939,7 @@ of them is a block split. Still open:
 * Not attempted: shops 0x49/0x4E, contest entry, UnwindStack, Prowler_Update, TextRenderer_DrawFrameBox, TextSlot_SetDate.
 ## Round 21 near-misses [MX]
 
-* MATCH: SellMenu_Construct (`_ZN10SellMenu60C1EP12StateMachine`) and StorageMenu_Construct
+* MATCH: SellMenu60::SellMenu60 (`_ZN10SellMenu60C1EP12StateMachine`) and StoreMenu61::StoreMenu61
   (`_ZN11StoreMenu61C1EP12StateMachinei`): the chr global `s_CookConfirm_Redraw_0` const (outgoing-argument store no longer
   ordered behind its load, scheduling.md [MX]); CalendarState_Construct (helper MXB: block-local element base before
   the sprite stores, scheduling.md [MX]).

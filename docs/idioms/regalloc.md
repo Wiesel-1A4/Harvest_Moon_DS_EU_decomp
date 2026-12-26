@@ -663,12 +663,12 @@ never become a newer node (every named copy is coalesced back into it), so add o
 * Name buffer CSE'd across a call: two spellings, `(u8 *)self + 0xC13C` and `&((u8 *)self)[0xC13C]`; a call
   argument re-read through `int s = *(volatile int *)&self->selected;` before the test; `row = cursor / 3;`
   before `col = cursor % 3;` for the product register (StorageMenu_Update 0x0201CF64 draft 6 lines, helper UXA).
-* Two different chr/pal sizes swapped: declare them `u32` (StorageMenu_Construct draft, helper UXA).
+* Two different chr/pal sizes swapped: declare them `u32` (StoreMenu61::StoreMenu61 draft, helper UXA).
 * Stack rectangles whose addresses the ROM keeps in callee-saved registers (TextPrinter_DrawChar8 0x0202F56C
   draft, 99 -> 57 lines, helper UXB): build them as a second struct type and use them through cast
   references (`PrintRectB o0(...); PrintRect &o = *(PrintRect *)&o0;`, the BgChar_LoadSolid [DR3] form);
   `*(TileSeq *)&s0` as the GenerateR argument gave End()'s register.
-* ShopMenu_Construct 0x0206E630 (draft 41.7 %, helper UXA): `UiPos_SetVisible(&icons[icon].pos,
+* ShopState48::ShopState48 0x0206E630 (draft 41.7 %, helper UXA): `UiPos_SetVisible(&icons[icon].pos,
   1)` as a call instead of the inline fixed the frame (0x4C); `u8 icon` declared first.
 
 ## Round 16 notes [EX]
@@ -798,12 +798,12 @@ never become a newer node (every named copy is coalesced back into it), so add o
 ## Round 18 UI [HX]
 
 * **Real constructor of a class with a destructible member: `this`-based addresses are not CSE'd by the
-  front end** [HX] (ShopMenu_Construct 0x0206E630 MATCH as `ShopState48::ShopState48`, was
+  front end** [HX] (0x0206E630 MATCH as `ShopState48::ShopState48`, was
   63.6 %): the ROM recomputes `add rX, base, off` per use of a loop element (`add r0, r4, r8` /
   `add r0, r4, r8; add r0, #4` / `add r1, r4, r8`) where a free function with the inline SetVisible CSEs
   the whole element address into one temp (5 instructions shorter, other spills). Writing it as a real
   constructor whose member class has `~ShopIcons48() {}` gives the ROM shape (testbed: member with destructor = ROM, without = CSE). Pointer casts / view structs do not.
-  DramaChannel_Construct 0x0204FDD4 the same way: 65 -> 87 %.
+  DramaState::DramaState 0x0204FDD4 the same way: 65 -> 87 %.
 * **Spill-slot order of named locals** [HX] (0x0206E630): `u8 i; u8 n;` declared before an earlier-assigned
   `u32 chr = ...;` (assigned 0 later) put chr in the lowest slot as in the ROM.
 * **Two callee-saved values swapped (a reference local vs a call result kept across the next call)** [HX]
@@ -854,7 +854,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
   order, each block backwards; duplicates merged later keep the lowest number. Spill objects are created by
   FUN_00592a10 for spilled nodes in ascending number with a running frame offset (FUN_004fc8a0), so the lower node
   gets the lower sp offset - cost and degree play no part.
-* **A const global read that must keep its own node: assign it twice** [MX] (StorageMenu_Construct 0x0201AFEC):
+* **A const global read that must keep its own node: assign it twice** [MX] (StoreMenu61::StoreMenu61 0x0201AFEC):
   `u32 chr = s_CookConfirm_Redraw_0; chr = (u32)(int)chr;` with the global const - a plain const read is substituted into every
   use (the value becomes a later back-end node and the callee-saved rotation changes).
 ## Round 22 notes [NX]

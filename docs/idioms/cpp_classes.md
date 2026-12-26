@@ -104,7 +104,7 @@ Symptom: extra/missing functions or vtables, wrong function order, vptr stores, 
 * `new T(arg)` with a stand-in struct whose inline constructor calls the C constructor gives `bl _Znwm;
   cmp r0, #0; beq; ...; bl ctor` with the result discarded; `delete p` of a class with a virtual
   destructor gives the slot-1 deleting-destructor call [BC].
-* **Compiler vptr initialisation of a polymorphic member** [CE2] (Credits_Construct
+* **Compiler vptr initialisation of a polymorphic member** [CE2] (CreditsState::CreditsState
   0x02029FA8 MATCH): a member HeapArray init as `add r1, self, #0x4000; ldr r2, =vt; mov r0, #n; str r2,
   [r1, #off]` (address before the vtable literal, the count materialised before the vptr store,
   count/data through a separate `this` register r5) has no C spelling - mwcc always selects a store's
@@ -313,13 +313,13 @@ C++ runtime functions compiled with exceptions on stay asm: libraries.md.
   SaveVtBase -> SaveHeapBuf / SaveStreamBase -> SaveStreamLocal).
 ## Round 16 UI [UX]
 
-* **Rucksack constructor 0x020272C4 is a real constructor, not placement new** [UX] (RucksackMenu_Construct
+* **Rucksack constructor 0x020272C4 is a real constructor, not placement new** [UX] (RkMenu2::RkMenu2
   MATCH as `_ZN7RkMenu2C1EP12StateMachine`, helper UXA; the old "Cannot be written in C++" note was
   wrong): base struct whose inline ctor calls `MenuTabState_Construct(this, owner, 2, 2)` and stores the
   vptr, the init list, member stand-ins in member order (page-up vptr stores through this/this/this,
   page-down this/this/p - which stores go through the member pointer and which through `this` must be
   read off the ROM per member), the slots a member array of an element type with a default-argument
   inline ctor (`do {} while (p < end)` without a null test), then the body. The same pattern gives
-  StorageMenu_Construct 0x0201AFEC 96.8 % (`StoreMenu61`); there the four storage views
+  StoreMenu61::StoreMenu61 0x0201AFEC 96.8 % (`StoreMenu61`); there the four storage views
   *are* `new (storage) View` (the ROM's `adds r0; beq` null test).
-* Real-ctor form did not help DramaChannel_Construct (58 vs 51 lines, helper UXA).
+* Real-ctor form did not help DramaState::DramaState (58 vs 51 lines, helper UXA).

@@ -131,8 +131,8 @@ game names are tentative.
 ## 4. Open questions / caveats
 
 * **Over-splitting is likely**: adjacent cores are kept separate unless something proves they are one
-  file. Typical case: the NPC/player accessors of the old analysis (`NpcRef_Init` 0x020af784 …
-  `Npc_AddAffection` 0x020afb14 … `GetMoney`/`AddMoney` 0x020b00c4) end up in three files
+  file. Typical case: the NPC/player accessors of the old analysis (`NpcRef::NpcRef` 0x020af784 …
+  `NpcRef::AddAffection` 0x020afb14 … `GetMoney`/`AddMoney` 0x020b00c4) end up in three files
   (`npc_020acaec` gap file, `npc_020af8fc` with the clamp constants 0x0218a1c8–0x0218a208,
   `unk_020afba4` gap file) although they are probably one or two; evidence-less functions are the
   weak spot. The `+bridge` boundaries are the first candidates for merging.
