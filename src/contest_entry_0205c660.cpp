@@ -1,4 +1,4 @@
-// Animal contest entry screen (ContestEntry.h): Update (asm), the text message constructor and
+// Animal contest entry screen (ContestEntry.h): Update, the text message constructor and
 // the screen's virtual functions.
 
 #include "game/ContestEntry.h"
@@ -176,38 +176,14 @@ BOOL ScriptRunner_IsRunning(ScriptRunner *self);
 
 }  // extern "C"
 
-/* [FB] status: MATCH (all 4131 lines). The last two 2-way text pairs (0x3480 / 0x35E4) needed the
-   text post's twice-assigned u32 text local (CE_PostText below); the [GY] dead-double split
-   helper CE_PostTextS is no longer needed. */
 /*
- * Draft of ContestEntry_Update (Update, 0x408C bytes) [BE, GI]. fmatch 72.0 %; aligned (build/
- * scratch-style difflib with all branch targets normalised) 98 of 4131 lines differ (97.6 %).
- * Matches: the frame (0x1C30) and every stack slot group (23 AnimalVar temporaries at the top in
- * source order, depth-1 menu messages / type-2 queries, depth-2 WindowMode3Data copies, the 151
- * text messages at inline depth 3: CE_PostText1 -> 2 -> CE_PostText; the text message's
- * constructor / destructor are called explicitly as mwcc left them out of line here), the menu
- * messages ([N2] early-created late-stored t2), the block structure ([GI]: waitScript with a
- * `return 0` in both arms - one shared `mov r0, #0`; the cancel test `!= 0x42 && != 0x43` with the
- * done/fade code after the texts; `if (sel != -1) { if (shop) {...} else { switch } }` with the
- * plain `return 0` at the end; every animal test keeps the vfunc result in a named int that is
- * compared after the AnimalVar temporary's destructor: `else { int k = AnimalVar(..).Data()->
- * vfunc10(); if (k == 2) ... }`).
- * Price block solved [FC]: the id read into a volatile named local before the sum (back-end vregs
- * are numbered per block backwards in selection order, regalloc.md [FC]). 82 of 4131 lines differ.
- * Still different: (2) in the text-language chains with a final `else` (kind 2/3) mwcc hoists the common head
- * `ldr r5, [r4, #8]; mov r3, #1; add r0, sp, #0x400` of both successors, and ours also `mov r2, #2`
- * (ROM: after the text literal load in each branch); the a/b/c argument types and spellings of the
- * InitText call change nothing; (3) two literal pools placed elsewhere (follow from the sizes).
- * [CE2]: (2) is the post-RA head merge (one leading + one movable instruction per call, two
- * calls); the ROM needs the pass-1 leaf order `ldr owner; add sp (msg); ...; mov r3 ... mov r2`,
- * ours picks `mov r3, #1` right after the owner load (scheduling.md [CE2], unsolved.md).
- * To use it, switch the file to typed declarations (these:
- * s_StateMachine_PostMenu2_0 = const WindowMode3Data, g_VramFreeOffset = const u32, g_GameData = GameData *,
- * StateMsg_Dtor(StateMsg *), TalkScreenMain_Update(TalkScreenState *, ContestScene *),
- * TextRenderer_SetArea1Chr/UseArea1, TextWindow_SetScrollSpeed/ScrollTo, ContestEntry_BuildList,
- * GameVar_Set(int, int), Fade_Start(int, int, int), ScriptMgr_RunScript(ScriptRunner *, 8 x int),
- * BOOL ScriptRunner_IsRunning(ScriptRunner *), C++ u32 GetMoney(); includes game/GameData.h,
- * ScriptVM.h, WindowModeMsg.h; helper types outside the extern "C", the function inside).
+ * ContestEntry_Update (0x408C bytes, frame 0x1C30), forms the match depends on:
+ * - text posts go through a twice-assigned u32 text local (CE_PostText below, regalloc.md [FB]), nested three inlines
+ *   deep; the text message's constructor / destructor are called explicitly, as mwcc left them out of line here;
+ * - `waitScript` has a `return 0` in both arms (one shared `mov r0, #0`);
+ * - every animal test keeps the vfunc result in a named int that is compared after the AnimalVar temporary's
+ *   destructor: `else { int k = AnimalVar(..).Data()->vfunc10(); if (k == 2) ... }`;
+ * - in the price block the id is read into a volatile named local before the sum (regalloc.md [FC]).
  */
 
 /* The argument of the state's Update (vfunc08): the game scene, with its script runner at +8. */

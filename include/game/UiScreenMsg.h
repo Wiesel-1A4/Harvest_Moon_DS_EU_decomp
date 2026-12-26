@@ -42,9 +42,9 @@ inline int StateMachine_PostMenu(StateMachine *sm, const WindowMode3Data &tmpl, 
 /*
  * Message 10 opens a WindowMode4 menu (BottomWindow_OpenMode4): like message 9, the WindowMode4Data
  * template is copied inside the constructor (after the vptr/type), filled in (t1 -> unk0, t2/t3 ->
- * unk8.w[0..1], `flag` -> unk18) and copied member-wise into the message (0x020059F4, 0x02055ADC
- * draft). Some screens build it with another store order (local StateMenu4Msg variants in
- * name_entry_020191c8.cpp / build_placement_0200a52c.cpp).
+ * unk8.w[0..1], `flag` -> unk18) and copied member-wise into the message (0x020059F4,
+ * 0x02055ADC). Some screens build it with another store order (local StateMenu4Msg variants in
+ * name_entry_020191c8.cpp / build_placement_02009f88.cpp).
  */
 struct StateMenu4Msg {
     void *vtable;  /* 0x00: vtbl_StateMsg */

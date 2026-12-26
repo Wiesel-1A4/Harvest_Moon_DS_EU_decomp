@@ -7,7 +7,7 @@ Function names are those of the source (config/eur/arm9/symbols.txt). Guesses ar
 `Item` (4 bytes, Containers.h): `s16 id` (-1 = none), `s8 variant` (tool level, size, quality;
 6 = cursed tool), `s8 unk3` = amount (stacks of at most 99). The empty item is s_EmptyItem.
 
-Item table `tbl_Items` s_ItemTable (405 x 12 bytes, item.h `ItemData`): sell price, stamina,
+Item table `s_ItemTable` (405 x 12 bytes, item.h `ItemData`): sell price, stamina,
 fatigue, `flagA` = kind (0 tool box items, 1 goods, 2 beauty box items). Names: cons_msg group 0
 block 9 (**`Item_GetNameStr`** 0x020A87A8), `Item_GetName` (0x020AB0E0), message arguments
 **`Item_SetMsgArgs`** (0x020AAAD8).
@@ -44,13 +44,13 @@ variant 0 negates friendship gains (NpcRef::AddFriendship).
 | items0B3C | 0xB3C | ItemArray<30>: the basket (count/position at 0xFBC; **`Basket_CountItems`** 0x020B8C20) |
 | stock | 0x18D4 | counters 0..999 for the bulk items 0x18D/0x18E/0x18F/0xF |
 
-Note: the GameData.h comments on item18 / item1C and storage0..3 were corrected in naming round 2
-(item18 = tool, item1C = carried item; storage0 = fridge, 1 tool box, 2 shelf, 3 beauty box).
+The field names `item18` / `item1C` are the tool and the carried item; storage0 is the fridge, storage1 the
+tool box, storage2 the shelf and storage3 the beauty box.
 
 ## Container views (game/inventory.h, src/inventory_020b8c90.cpp, item_view_020ba278.cpp, unk/unk_02020200.cpp)
 
 Small objects wrapping one ItemArray, built on the stack: **`RucksackView_Construct`** 0x020B8C90
-(56 references; size **`RucksackView_Size`** 0x020B8CD0), **`FridgeView_Construct`** 0x020B8D38
+(47 calls; size **`RucksackView_Size`** 0x020B8CD0), **`FridgeView_Construct`** 0x020B8D38
 (storage0), **`ToolBoxView_Construct`** 0x020B8D68 (storage1; new game puts the starting tools
 here), **`ShelfView_Construct`** 0x020B8D98 (storage2), **`BeautyBoxView_Construct`** 0x020B8DCC
 (storage3). The mapping follows the furniture flags (`House_HasFurniture` (0x020A5FC0): 8 fridge, 0 tool box, 7 shelf,
@@ -67,7 +67,7 @@ Inventory API:
   **`ToolBox_AddItems`** 0x020B9AC0, **`Shelf_AddItems`** 0x020B9B18, **`BeautyBox_AddItems`**
   0x020B9B70) or a bulk counter (**`CounterItem_Add`** 0x020B9690, only when its building exists).
   Returns the amount that did not fit.
-* **`Inventory_CountItem`** (0x020B92C4, 48 references): equipment + rucksack + 4 storages +
+* **`Inventory_CountItem`** (0x020B92C4, 40 calls): equipment + rucksack + 4 storages +
   counters.
 * **`Inventory_SwapEquipSlot`** (0x020B90B4), per-container helpers for scripts
   (src/script_items_0212b488.cpp): `*_RemoveAll`, `*_FindItem`, `*_ClearSlot` for Rucksack,
@@ -87,8 +87,10 @@ Inventory API:
 
 ## Shipping / income
 
-GameData::shipment: `unk4` an amount of money still to be paid, `unk8` a multiplier;
-**`Money_PayPendingIncome`** (0x020B8BD0) pays `unk4 * unk8` (max 1e9) with `AddMoney` and clears
-both. It is called by the player code (e.g. on fainting, 0x02109294). Script native 0x7A calls
-Shipment_ShipItemScript(GameData+0xFD0, ...), a large function using `Item_GetSellPrice`; *guess*: this is
-the shipping bin, adding the value of shipped items to `unk4`.
+GameData::shipment: `pendingIncome` is money still to be paid, `incomeMultiplier` a multiplier;
+**`Money_PayPendingIncome`** (0x020B8BD0) pays `pendingIncome * incomeMultiplier` (max 1e9; no
+multiplication when it is 0) with `AddMoney` and clears both. It is called by the player code (e.g. on
+fainting, `Player_CheckFatigueLevel` 0x02109294) and by the villager code of entity 0x2E (Thomas).
+Script native 0x7A (`ship`) is the shipping bin: it calls `Shipment_ShipItemScript(&shipment, ...)`, which
+records the item (`Shipment_Record`) and, for type 0, adds `number * sell price * (variant + 1)^2` to
+`pendingIncome` (`* (variant + 1)` only for items 0x166..0x178 and 0x2B..0x30).

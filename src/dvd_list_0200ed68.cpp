@@ -544,7 +544,7 @@ void DvdList_ShowCategories(DvdList *self) {
 /*
  * Shows the entry list of the current category. TextRenderer_UseArea1 seen as returning its renderer
  * (+1 result-copy pcode) moves the 100-pcode block split (scheduling.md [SH2]) between word 0 and
- * word 1 of the second SetStyle copy, as in the ROM (was 93.3 %: word 0 in r7, word 1 stored first).
+ * word 1 of the second SetStyle copy, as in the ROM.
  */
 }  // extern "C"
 namespace dlview {

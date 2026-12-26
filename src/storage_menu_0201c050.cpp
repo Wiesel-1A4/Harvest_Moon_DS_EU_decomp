@@ -504,17 +504,12 @@ void StorageMenu_SwapItems(StorageMenu *self, int from, int to) {
 }
 
 /*
- * Draft of StorageMenu_Update [NU][UX] (adiff 6 of 785 lines, 3 instructions; block limits flat).
- * Fixed by helper UXA: the name buffer read with two spellings (SU_NAME for the Item_GetName
- * argument, SU_NAME2 = &((u8 *)self)[0xC13C] for the text; the same spelling twice is CSE'd into
- * r4), the A-button else branch reading the call argument into a volatile local before the test
- * (`int s = *(volatile int *)&self->selected;` - the test itself is CSE'd with the first one),
- * `row = cursor / 3;` before `col = cursor % 3;` (the q*3 product register), and the A-button view
- * index through `int cur = *(volatile int *)&self->cursor;` (cursor must be an older node than the
- * slots base: sim.py --move). Left: case 1 coalesces self->selected into r1 (ROM: loaded into r4,
- * -1 in r1, `mov r1, r4` before the beq); named/inline/BOOL/split-if/u32 forms unchanged.
+ * StorageMenu_Update, forms the match depends on: the name buffer is read with two spellings (SU_NAME for the
+ * Item_GetName argument, SU_NAME2 = &((u8 *)self)[0xC13C] for the text; the same spelling twice is CSE'd into r4); the
+ * A-button else branch reads the call argument into a volatile local before the test; `row = cursor / 3;` stands before
+ * `col = cursor % 3;`; the A-button view index goes through `int cur = *(volatile int *)&self->cursor;`.
  */
-/* Typed views of the callees still declared void(void) for the asm blocks. */
+/* Typed views of the callees that are declared void(void) above. */
 }  // extern "C"
 namespace suv {
 extern "C" int MenuState_Update(MenuState *self, void *scene);

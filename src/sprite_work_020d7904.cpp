@@ -48,7 +48,7 @@ void SpriteWork_WorkerResetSearch(SpriteWorker *self);
 void SpriteWork_WorkerWalkAtHome(SpriteWorker *self);
 void SpriteWork_WorkerWork(SpriteWorker *self, void *scene);
 
-/* scene (src/unk/unk_02117184.cpp ...) */
+/* scene (src/field_scene_02117154.cpp ...) */
 Entity *FieldScene_GetEntity(void *scene, int which);
 BOOL Map_IsIndoors(int map);
 void SpriteWork_Update(SpriteWorkMgr *self, void *scene);
@@ -95,7 +95,7 @@ void SpriteWork_WorkerJobHarvest(SpriteWorker *self, MapObj *m, void *scene);
 void SpriteWork_WorkerJobFish(SpriteWorker *self, MapObj *m, void *scene);
 void SpriteWork_WorkerJobStaminaIdle(SpriteWorker *self, MapObj *m, void *scene);
 void SpriteWork_WorkerJobWater(SpriteWorker *self, MapObj *m, void *scene);
-/* Per-team catch-up when a map is entered (src/unk/unk_020ddeb8.cpp): (self, scene) */
+/* Per-team catch-up when a map is entered (src/sprite_jobs_020ddeb8.cpp): (self, scene) */
 void SpriteWork_WorkerOffscreenProducts(SpriteWorker *self, void *scene);
 void SpriteWork_WorkerOffscreenDebris(SpriteWorker *self, void *scene);
 void SpriteWork_WorkerOffscreenAnimalCare(SpriteWorker *self, void *scene);
@@ -103,7 +103,7 @@ void SpriteWork_WorkerOffscreenHarvest(SpriteWorker *self, void *scene);
 void SpriteWork_WorkerOffscreenFish(SpriteWorker *self, void *scene);
 void SpriteWork_WorkerOffscreenStaminaIdle(SpriteWorker *self, void *scene);
 void SpriteWork_WorkerOffscreenWater(SpriteWorker *self, void *scene);
-/* Work steps of the teams (src/unk/unk_020ddeb8.cpp): (self, n, arg, flag) */
+/* Work steps of the teams (src/sprite_jobs_020ddeb8.cpp): (self, n, arg, flag) */
 BOOL SpriteWork_WorkerInstantProducts(SpriteWorker *self, int n, int arg, int flag);
 BOOL SpriteWork_WorkerInstantDebris(SpriteWorker *self, int n, int arg, int flag);
 BOOL SpriteWork_WorkerInstantAnimalCare(SpriteWorker *self, int n, int arg, int flag);
@@ -157,7 +157,7 @@ int Stamina_GetMax(void);
 int Stamina_Get(void);
 void Stamina_Set(int value);
 
-/* Entity (src/unk/unk_020ea030.cpp) */
+/* Entity (src/entity_020ea030.cpp) */
 void Entity_Init(Entity *self, int id);
 EntityPos *Entity_GetPos(Entity *self);
 void Entity_SetTileX(Entity *self, int x);

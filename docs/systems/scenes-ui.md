@@ -15,7 +15,7 @@ The main loop calls three virtual functions per frame: `SceneManager_Update` (sl
 VBlank), `SceneManager_VBlank` (slot 3, after VBlank: OAM/BG uploads) and
 `SceneManager_PostVBlank` (slot 4). `Scene_Change(id)` (0x02001508) destroys the current scene
 (its `next` field is returned) and constructs the new one immediately. The SceneManager is a
-singleton (data_021BF900).
+singleton (`g_SceneManager`).
 
 ## The field scene
 
@@ -25,7 +25,7 @@ a **StateMachine** for everything that is not walking around (menus, shops, mini
 Per frame (FieldScene vfunc08, 0x02117A84): unless paused, if the state machine is busy
 (`StateMachine_Update` returns nonzero) the world is frozen; otherwise the player, NPCs, animals,
 sprites and other entities update, the clock ticks, then the script runner runs. Afterwards
-everything animates and draws through the OAM builder `SpriteMgr` (data_022BCF4C, see below):
+everything animates and draws through the OAM builder `SpriteMgr` (`g_SpriteMgr`, see below):
 main screen = the map, sub screen = the current state (`StateMachine_DrawSub`).
 `FieldScene` vfunc0C uploads OAM and calls `StateMachine_VBlank`; vfunc10 calls
 `StateMachine_PostVBlank`, which applies a pending state change.
@@ -64,7 +64,7 @@ State ids (constructors from `StateMachine_CreateState`, as far as known):
 | 9..0xC | player, spouse, child records, pet list | `PlayerRecordMenu_`, `SpouseRecordMenu_`, `ChildRecordMenu_`, `PetListMenu_Construct` |
 | 0xD..0x12 | farm animal lists (per kind) / one animal | `AnimalListMenu_Construct`, `AnimalRecordMenu_Construct` |
 | 0x13 | Harvest Sprites list | `SpriteListMenu_Construct` |
-| 0x14..0x19, 0x1A | recipe lists per category, recipe screen | func_020357F8 (`RecipeListMenu`), `RecipeScreen` C1 |
+| 0x14..0x19, 0x1A | recipe lists per category, recipe screen | `RecipeListMenu_ConstructAlt`, `RecipeScreen::RecipeScreen` |
 | 0x1B..0x1D | buildings, shipment list, item record | `BuildingListMenu_`, `ShipmentListMenu_`, `ItemRecordMenu_Construct` |
 | 0x1F..0x22 | fish list, mine lists | `FishListMenu_`, `MineItemsMenu_`, `MineStatsMenu_`, `MineLevelsMenu_Construct` |
 | 0x23..0x27 | card lists | `CardListMenu_Construct` |
@@ -109,8 +109,8 @@ State ids (constructors from `StateMachine_CreateState`, as far as known):
 | 0x7E | cooking: "Ready to start cooking?" | `CookConfirm_Construct` |
 | 0x7F | cooking: result (match the recipe, dish, record / compare / overwrite the recipe) | `CookResult_Construct` (src/cook_result_020488f0.cpp) |
 
-Ids without a case in `StateMachine_CreateState`: 0x1E, 0x29, 0x2A, 0x53. 0x60's storage is not
-identified.
+Ids without a case in `StateMachine_CreateState`: 0x1E, 0x29, 0x2A, 0x53. 0x60 has a case but no storage
+of its own: the constructor's switches and `StorageMenu_Accepts` only know 0x61..0x64.
 
 ## Harvest Sprite Station (states 0x32..0x40)
 
@@ -174,13 +174,13 @@ native 0x9E and may run a self-playing console game (`ScriptedProgram_StartGame`
 
 ## OBJ graphics and OAM (game/SpriteGfx.h, src/effect_02124fdc.cpp)
 
-* Sprite graphics cache (data_022BCB88, 80 reference-counted entries keyed by kind << 12 | id):
+* Sprite graphics cache (`g_SpriteGfxCache`, 80 reference-counted entries keyed by kind << 12 | id):
   `SpriteGfx_AcquireCharacter` (kind 1, `/chara/character.bin`; ids 1, 0xB, 0xC pick a variant), `SpriteGfx_AcquireAnimal` (2, `/chara/animal.bin`), `SpriteGfx_AcquireEnemy`
   (3), `SpriteGfx_AcquireItemBreak` (4, `/item/break.bin`), `SpriteGfx_AcquireExtraChar` (5),
   `SpriteGfx_Release`. Files are opened once by `SpriteGfx_OpenFiles` (0x02126B40).
 * Sprite animation (`MapSpriteAnim`): `SpriteAnim_Init`, `SpriteAnim_Play(anim, index, frame)`
   (0x02126998), `SpriteAnim_TickOnce` / `SpriteAnim_TickLoop`, `SpriteAnim_Init<Kind>` helpers.
-* OAM builder `SpriteMgr` (data_022BCF4C): `SpriteMgr_Begin(oam, count, screen)`,
+* OAM builder `SpriteMgr` (`g_SpriteMgr`): `SpriteMgr_Begin(oam, count, screen)`,
   `SpriteMgr_SetScroll`, `SpriteMgr_Add(list, prio, sprite, mode)` (0x02125760, queues a sprite in
-  one of 4 priority-sorted lists; ~240 call sites), `SpriteMgr_Flush` (writes the OAM buffer).
+  one of 4 priority-sorted lists; about 200 call sites), `SpriteMgr_Flush` (writes the OAM buffer).
 * Item icons from `/item/item.bin`: `ItemIcon_Read`, `ItemIcon_Load`, `ItemIcon_SetOam`.

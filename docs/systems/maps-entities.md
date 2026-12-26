@@ -2,8 +2,8 @@
 
 The field world: the `Map` object (one record of `/map/map.bin` drawn on three BG layers), its
 per-tile attributes, patches, animations and doors, the warp and area tables, and the `Entity`
-base classes of the map objects (player, pets, Harvest Sprites, static objects and mine
-creatures use them; others not checked). Fishing, the whole-map pause screen and the "sconmap" picture strips
+base classes of the map objects (player, human NPCs, pets, farm animals, Harvest Sprites, static
+objects and mine creatures use them). Fishing, the whole-map pause screen and the "sconmap" picture strips
 are documented here too because they live in the same address range and use the same objects.
 
 Function names are those of the source (config/eur/arm9/symbols.txt).
@@ -14,16 +14,18 @@ Function names are those of the source (config/eur/arm9/symbols.txt).
 (x/y in 24.8 at 0x10/0x14, height 0x18, OBJ priority 0x1C, sprite flags 0x1E with bit 0 =
 visible, cell animation at 0x20, animation set at 0x3C). The animation index is
 `set << 2 | direction` for everyone except the player (id 0, per-set data from `CharaGfx_Get` (0x02127BDC)).
-`unk8` / `unk9` are "graphics loaded on main / sub screen" (released in `SpriteWork_WorkerReloadGfx`).
+`onMainMap` / `onSubMap` (0x08 / 0x09) say that the entity is on the map shown on the main / sub screen
+(`SpriteWork_WorkerReloadGfx` releases its graphics for those).
 
 The real position lives in `GameData::entityPos[id]` (`EntityPos`, 8 bytes at GameData+0xFDC:
 tile x, y, map, dir, flags). Every setter writes both the record and the sprite (`tile << 8`)
-unless the entity is *detached* (`unkA`), in which case only the object holds x/y/map (`unkC`).
+unless the entity is *detached* (`hasOwnPos`, 0x0A), in which case only the object holds x/y/map
+(`ownMap`). Directions are `Direction` of human_npc.h (0 up, 1 right, 2 down, 3 left).
 
 | Function | Address | Notes |
 |---|---|---|
 | `Entity_Init` / `Entity_Dtor` / `Entity_Delete` / `Entity_DtorBase` | 0x020EA030 / 0x020EA074 / 0x020EA078 / 0x020EA08C | `DtorBase` is the empty base destructor body every derived dtor calls |
-| `Entity_GetPosConst`, `Entity_GetPos` | 0x020EA090, 0x020EA0B0 | identical `&entityPos[id]`; the first is used by the inline read-only getters (`GetTileX/GetTileY/GetMap`) – 310 / 297 references |
+| `Entity_GetPosConst`, `Entity_GetPos` | 0x020EA090, 0x020EA0B0 | identical `&entityPos[id]`; the first is used by the inline read-only getters (`GetTileX/GetTileY/GetMap`) – 551 / 277 call sites |
 | `Entity_Detach`, `Entity_Attach` | 0x020EA0D0, 0x020EA0DC | |
 | `Entity_SetTileX/Y`, `Entity_SetFineX/Y`, `Entity_SetMap` | 0x020EA10C .. 0x020EA1D4 | tile = 8x8 units, fine = 24.8 |
 | `Entity_SetTilePos[Map]`, `Entity_SetFinePos[Map]` | 0x020EA1F8, 0x020EA24C, 0x020EA2B0, 0x020EA2EC | |
@@ -34,9 +36,9 @@ unless the entity is *detached* (`unkA`), in which case only the object holds x/
 | `Entity_Animate` | 0x020EA77C | the player's walk/run sets call `Pedometer_AddSteps(1/2/3)` at each loop |
 | `Entity_Draw`, `Entity_FindMap`, `Entity_MatchMap` | 0x020EA914, 0x020EA980, 0x020EAA10 | draw only when the entity's map is the scene map (`FieldScene_GetMap (0x02118BDC)(scene, 0/1)`) |
 | `MovingEntity_Init/Dtor/Delete` | 0x020EAA60, 0x020EACAC, 0x020EAC90 | vtable `data_0218b594` |
-| `MovingEntity_ShowIcon/HideIcon/UpdateIcon/DrawIcon` | 0x020EAB14, 0x020EAC20, 0x020EAC30, 0x020EAAA8 | icon sprite at +0x40 above the entity for `unk6C` frames; icons (animations of `s_HeadSignCells[0]`, graphics in `effect.bin`, ext. palette 7): 0 burst, 1 heart, 2 !, 3 ?, 4 drop, 5 music note, 6 ..., 7 pale face, 8 Zzz (no script uses it), 9 GOOD / 10 BAD (by language: 12..21 = GOOD/BAD, BON/MAUVAIS, GUT/SCHLECHT, BENE/MALE, BIEN/MAL; 9/10 themselves are Japanese leftovers), 11 scribble; script native 0x2A `actor_emote(actor, icon, frames)`, scripts use 60 frames; `Entity_HideIcon` 0x020E00E8 is the empty base slot |
+| `MovingEntity_ShowIcon/HideIcon/UpdateIcon/DrawIcon` | 0x020EAB14, 0x020EAC20, 0x020EAC30, 0x020EAAA8 | icon sprite at +0x40 above the entity for `unk6C` frames; icons (animations of `s_HeadSignCells[0]`, graphics in `effect.bin`, ext. palette 7): 0 burst, 1 heart, 2 !, 3 ?, 4 drop, 5 music note, 6 ..., 7 pale face, 8 Zzz (no script uses it), 9 GOOD / 10 BAD (by language: 12..21 = GOOD/BAD, BON/MAUVAIS, GUT/SCHLECHT, BENE/MALE, BIEN/MAL; 9/10 themselves are Japanese leftovers), 11 scribble; script native 0x2A `show_sign(actor, icon, frames)`, scripts use 60 frames; `Entity_HideIcon` 0x020E00E8 is the empty base slot |
 
-Entity id ranges (from the code): 0 player, 1.. human NPCs, 0x34..0x36 pets?, 0x37..0x52 farm
+Entity id ranges (from the code): 0 player, 0x01..0x33 human NPCs, 0x34..0x36 pets, 0x37..0x52 farm
 animals, 0x53..0xA6 Harvest Sprites (`SpriteWorker`), 0xA7..0xAE eight static objects on maps
 0x2D/0x2E, 0xB3..0xC2 mine creatures.
 
@@ -66,13 +68,13 @@ bit 0), `MapMarker_Init` sets bit 0 under the marker.
 | Function | Address | Notes |
 |---|---|---|
 | `Map_Load` | 0x020EC988 | season from the clock; before 6:00 on the first day of a season the previous season |
-| `Map_LoadSeason` | 0x020ECAA0 | `/map/map.bin` (s_Path_Map_LoadSeason_0) via `Map_GetFileIndex` 0x020ED45C (winter +0x4F, house level, greenhouses, barn/coop) |
+| `Map_LoadSeason` | 0x020ECAA0 | `/map/map.bin` (s_Path_Map_LoadSeason_0) via `Map_GetFileIndex` 0x020ED45C (winter +0x4F, house level, home basements, barn/coop) |
 | `Map_LoadGfx`, `Map_LoadGround`, `Map_CopyPalette` | 0x020ECE10, 0x020ED06C, 0x020ED3F0 | `/map/mapextra.bin`, `/map/ground.bin` (s_SeasonGroundGfx per season) |
 | `Map_SetupObjects`, `Map_Reload` | 0x020ED640, 0x020ED518 | per-map animations, fixtures, doors, farm buildings |
 | `Map_Unload`, `Map_ReleaseObjects` | 0x020EC63C, 0x020EC670 | `Map::~Map` calls `Map_Unload` |
 | `Map_Update`, `Map_UploadBg`, `Map_DrawObjects` | 0x020EC6A4, 0x020EC840, 0x020F14DC | per frame / V-Blank / OAM |
 | `Map_SetScrollBounds`, `Map_ResetScrollBounds`, `Map_CenterOn`, `Map_IsOnScreen` | 0x020EE44C, 0x020EE488, 0x020EE4B0, 0x020EE4FC | |
-| `Map_GetAttr`, `Map_GetAttrNoBlock3x`, `Map_SetAttrRect` | 0x020EE53C, 0x020EE564, 0x020EE5A0 | `Map_GetAttr` has 296 references |
+| `Map_GetAttr`, `Map_GetAttrNoBlock3x`, `Map_SetAttrRect` | 0x020EE53C, 0x020EE564, 0x020EE5A0 | `Map_GetAttr` has 287 call sites |
 | `Map_GetPatch`, `Map_CopyPatch`, `Map_ClearCells`, `Map_PutPatch`, `Map_ErasePatch`, `Map_GetCell` | 0x020EE650 .. 0x020EE770, 0x020F151C | patch id = layer << 12 \| set << 8 \| index |
 | `Map_DrawFarmBuilding`, `Map_PlaceFixture`, `Map_ApplyPatchSet` | 0x020EE7C0, 0x020EF368, 0x020EFB34 | hard-coded patch/attribute edits |
 | `Map_SetDoor` | 0x020F0B74 | door table `s_DoorPatches` (`DoorRec`), SE 0xC1 open / 0xC2 close |
@@ -98,8 +100,8 @@ bit 0), `MapMarker_Init` sets bit 0 under the marker.
   `MapArea_GetId` (0x020EB1C4), `MapArea_FindIndex` (0x020EB8BC), `MapArea_FindIndex35`
   (0x020EBB3C), the farm-table movers `MapArea_MoveBuildingAreaA/B` (0x020EBBC8 / 0x020EBC90),
   `MapArea_SetBarnSign[2]` (0x020EBD60 / 0x020EBD90) and `MapArea_GetIdMap67` (0x020EBDC0).
-  Note: in `MapArea_FindIndex` (matched C) the farm-building case tests `type == 1` twice, so the
-  coop table `s_MapAreas_CoopInside` is unreachable there (the asm draft of `MapArea_GetId` tests 1 / 2) –
+  Note: in `MapArea_FindIndex` the farm-building case tests `type == 1` twice, so the
+  coop table `s_MapAreas_CoopInside` is unreachable there (`MapArea_GetId` tests 1 and 2) –
   an original bug.
 
 ## Entity names (src/entity_name_020ba4b8.cpp)
@@ -120,7 +122,7 @@ the map id and the attribute class under the line) → `Fishing_CheckBite` (0x02
 `Fishing_Resolve` (0x020E8080: `Fishing_RollResult` 0x020E8700, `Fishing_PickFish` 0x020E9264,
 `Fishing_PickJunk`, `Fishing_PickSeasonal`, `Fishing_RollSize`). `FishSpot_*` (0x020E98E0 ..
 0x020E9E94) is a second, timer-driven variant (callers SpriteWork_WorkerJobFish, SpriteWork_WorkerOffscreenFish,
-SpriteWork_WorkerInstantFish; probably Harvest Sprite fishing jobs - guess).
+SpriteWork_WorkerInstantFish: the Harvest Sprite fishing jobs).
 
 ## Screens
 
@@ -140,8 +142,8 @@ SpriteWork_WorkerInstantFish; probably Harvest Sprite fishing jobs - guess).
 
 * src/clock_hud_02121874.cpp is the field **clock HUD** (`ClockHud`, g_ClockHud), not sconmap; see
   calendar-weather.md (`ClockHud_*`).
-* src/fishing_020e7db0.cpp begins with four functions on a GameData+0x0F stat (maximum +0x29)
-  that mirror `Stamina_*` (0x020E7DB0 .. 0x020E7E88); player.md reads the stat as fatigue.
+* src/fishing_020e7db0.cpp begins with the four `Fatigue_*` functions (GameData+0x0F, maximum +0x29),
+  which mirror `Stamina_*` (0x020E7DB0 .. 0x020E7E88); see player.md.
 * src/tool_action_020e7388.cpp and unk_020e50b4.cpp are tool actions on tiles (`ToolUseState`),
   src/sprite_jobs_020ddeb8.cpp holds Harvest Sprite (`SpriteWorker`) jobs; src/entity_0209917c.cpp is
   mostly the money log and C++ helpers (`Entity_ToCharIndex`, `Entity_GetBirthday`).

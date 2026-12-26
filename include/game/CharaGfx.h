@@ -6,7 +6,7 @@
 
 /*
  * Graphics of the player character, sub-files of /chara/boy.bin (table s_BoyCharaPacks: PackEntry
- * per id; size 0 = built-in data at `offset`). Code: src/boy_021276fc.cpp, src/unk/unk_02127784.cpp.
+ * per id; size 0 = built-in data at `offset`). Code: src/boy_021276fc.cpp, src/boy_02127784.cpp.
  */
 
 /* One loaded sub-file (0x18 bytes); streamed ones are read 0x800 bytes per frame (CharaGfx_StreamStep). */

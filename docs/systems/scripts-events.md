@@ -61,7 +61,7 @@ OnUpdate}) adds `waitCount` 0x354, `waitFrames` 0x358 (-1 = no wait), `language`
   running one.
 * `ScriptRunner_Update` (0x02127FF0) runs once per frame. It calls `OnUpdate`, counts down a native
   wait (`waitFrames`), and otherwise calls `Run` and returns TRUE while the script is running.
-* **`ScriptRunner_IsRunning`** (0x02128058, 68 refs) returns state == 1. **`ScriptRunner_Stop`**
+* **`ScriptRunner_IsRunning`** (0x02128058, 44 calls) returns state == 1. **`ScriptRunner_Stop`**
   (0x02128070). Lifetime: **`ScriptRunner_Construct`** 0x02127D7C, **`_Dtor`** 0x02127E40,
   **`_DeletingDtor`** 0x02127E54, **`_BaseDtor`** 0x02127E70.
 * Natives pop their arguments with `ScriptVM_PopInt` / `ScriptVM_PopString` (last pushed comes
@@ -73,7 +73,7 @@ OnUpdate}) adds `waitCount` 0x354, `waitFrames` 0x358 (-1 = no wait), `language`
 * Event flags: `GetEventFlag` / `SetEventFlag` (C++, 0x020A0CEC / 0x020A0D30) work on the bit array
   `GameData.vars.flags`, indexed by script number. Natives 0x5B/0x5C read and write them.
 * Game variables: **`GameVar_Get`** 0x020A0F58, **`GameVar_Set`** 0x020A11D8 and **`GameVar_Add`**
-  0x020A1080 (game data, other helper). Variables are typed by class: bit, u8, s16 or u32 inside
+  0x020A1080 (src/game_data_020a0f58.cpp). Variables are typed by class: bit, u8, s16 or u32 inside
   `GameData.vars`. Natives 0xAC get, 0xAD set, 0xAE add.
 * `GameFlag_*` (0x020BBEE4..) and `GameCounter*` are a separate flag/counter store. The event
   triggers below test both.
@@ -95,12 +95,15 @@ OnUpdate}) adds `waitCount` 0x354, `waitFrames` 0x358 (-1 = no wait), `language`
 | 0x5B / 0x5C | event flag get/set |
 | 0x5D / 0x5E | weather values (Weather_GetToday (0x020BC488) / Weather_GetTomorrow (0x020BC49C)) |
 | 0x5F..0x66 | clock: year, season, day, hour, minute, weekday; set date/time; set time (next day if already past) |
-| 0x7C..0x89 | items: tests, add/remove/find in the rucksack and the 4 storages (**`ScriptItem_*`**, src/script_items_0212b488.cpp) |
-| 0x90..0x99 | villager/animal records, birthdays, day stamps |
+| 0x44 | talk-window background for a map |
+| 0x7C..0x85 | 0x7C riding the horse; item tests, gift reaction, find/add/remove in rucksack and storages (src/script_items_0212b488.cpp) |
+| 0x86..0x8D | birthday, friendship get/add/set, affection, talk counter |
+| 0x90..0x99 | spouse and child values, wedding date, wedding day and anniversary tests, talked / given / met flags of the villagers |
 | 0xA0 / 0xA3 | money, medals |
 | 0xA6 | **`Letter_CountNew`** / **`Newspaper_CountNew`** |
+| 0xAA / 0xAB | collection flag test / set |
 | 0xAC..0xAE | game variables |
-| 0xCB, 0xCC, 0x12A, 0x132 | GameFlag counts, a text slot from cons_msg block 0xA, ... |
+| 0xCB, 0xCC, 0x12A, 0x132 | 0xCB/0xCC any GameFlag in a range, 0x12A text slot from cons_msg block 0xA, 0x132 building test |
 
 `context` (ScriptRunner+0x360) is nonzero while an event is in progress. While it is set the field
 clock stops, the counter-event triggers do nothing, and `Player_GetTalkScript` uses its
@@ -108,24 +111,26 @@ clock stops, the counter-event triggers do nothing, and `Player_GetTalkScript` u
 
 ### Field-scene natives: `vt::FieldScene::CallNative` (0x021192D0, src/script_native_game.cpp)
 
-This is the 25 KB switch (asm; C++ draft in `#if 0`, 241 of 242 case bodies). Ids it does not handle
-go to `ScriptRunner::CallNative`. `self` is the scene, the VM sits at +8 and the state machine at
-+0x3680. Groups found in the draft:
+This is one switch of about 25 KB. Ids it does not handle go to `ScriptRunner::CallNative`. `self` is the
+scene, the VM sits at +8 and the state machine at +0x3680. All commands are listed by number in
+[script-commands.md](script-commands.md). The main groups:
 
 * Entity control (most cases) uses **`FieldScene_GetEntity`** (0x02118E2C) and then the entity
   helpers (position, direction, animation, show/hide).
 * Text and menus are sent as state-machine messages. 0x2D..0x30 build a type-8 message with
-  **`StateMsg_InitText`** (0x020606F4) (show text in 4 window styles), sent with
+  **`StateMsg_InitText`** (0x020606F4) (show text at 4 speeds: normal, slow, fast, at once), sent with
   `StateMachine_Message` and freed with **`StateMsg_Dtor`** (0x020063C8). 0x31..0x34 are choice
-  menus with 2..5 rows (templates s_MenuTemplate2..bd4). 0x35 uses **`StateMsg_InitWindowMode3`**
+  menus with 2..5 rows (templates s_MenuTemplate2..5). 0x35 uses **`StateMsg_InitWindowMode3`**
   (0x0211F590, type 9). 0x36..0x38 are mode-4 menus (**`StateMsg_InitWindowMode4`** 0x0211F4F4,
-  type 10). 0x39 posts message 2 and pushes the result (*guess*: the menu selection). 0x3A is
-  **`Script_PostText`** (0x0211F480).
+  type 10). 0x39 posts message 2 and pushes the result: the row chosen in the last menu
+  (`BottomWindow::unk4`, -1 before a choice). 0x3A posts an empty text with **`Script_PostText`**
+  (0x0211F480), which clears the window.
 * Talk window: 0x3E is talk_open. It pops 7 values and does
   `StateMachine_ChangeState(sm, 0x2B, arg)`. Messages 0x3F..0x43 then send types 4, 3, 5, 6 and 7 to
   the talk state (see below).
 * Scripted camera and moves (scene+0x36C0, `FsMoveList`): 0x50 is **`FsMoveList_ScrollMap`**
-  (0x02120D98). 0x51 is "map scroll finished" (**`FsMoveList_IsMapIdle`**). Entity moves use
+  (0x02120D98). 0x51 pushes 1 while that scroll is still running (the negation of
+  **`FsMoveList_IsMapIdle`**). Entity moves use
   **`FsMoveList_MoveEntityX/Y`**. The scene's `OnLoad` (0x02119134) clears the list with
   **`FsMoveList_Reset`** whenever a script is loaded, and `OnUpdate` (0x02119120) steps it
   (**`FsMoveList_Update`**).
@@ -134,7 +139,8 @@ go to `ScriptRunner::CallNative`. `self` is the scene, the VM sits at +8 and the
   **`FieldScene_DrawSprites`** 0x02119274.
 * Day control: 0x67 is **`FieldScene_OnNewDay`** (0x021185B4: money log, weather, all entity lists,
   GameFlags, the daily letter check). 0x68 is **`FieldScene_SkipThreeYears`** (0x021186E8,
-  `AddYears(3)`; *guess*: a story time-skip).
+  a time skip for the scripts: the child's birth date is set to
+  today, then `AddYears(3)`).
 * State changes for shops, menus and mini games: native 0x9C opens the name entry (state 0x5F,
   `NameEntry_Construct`) for an entity, 0x9E the scripted station program (0x40), 0x9B posts message
   0xC with a state id from the script; 0x122 / 0x123 start / stop the self-playing console game of
@@ -155,8 +161,8 @@ construction code is `FieldScene_Construct` 0x02117184. When flag 0xF65 is set i
 Each frame, `vt::FieldScene::vfunc08` (0x02117A84) does the following:
 
 * If no state is busy and **`ScriptRunner_IsRunning`** is FALSE, it updates the player and all
-  entities and ticks the clock (only while `runner.context == 0`). At 6:00 (or when `unkC8B` is
-  set) it starts script 0x446.
+  entities and ticks the clock (only while `runner.context == 0`). At 6:00 (or when
+  `script446Running` is set) it starts script 0x446.
 * It calls `ScriptRunner_Update` once per frame. When a full-screen state is active (`sm.unk28`), it
   calls it only while that state is not busy.
 * Entities are animated and drawn after that (**`FieldScene_DrawEntities`** 0x02118440).
@@ -171,7 +177,8 @@ Other scene functions: **`FieldScene_GetMap`** / **`GetMapConst`** (0x02118BDC /
 
 ## How events start
 
-* Talking: the player code (0x020FE49C, asm) gets the entity in front of the player and calls
+* Talking: the player code (`Player_Update` 0x020FEB68) finds the entity in front of the player
+  (`Player_FindTalkTarget`) and calls
   **`Player_GetTalkScript`** (0x02113214, src/player_talk_02113214.cpp). This picks the script from
   s_TalkScripts (entities < 0x53), s_SpriteTalkScripts (0x53..) or s_TalkScriptsDuringEvent (during an event), with
   overrides for entities 1/11/12 once flags 0x253..0x25B are set and none for the spouse 0x31. The
@@ -181,14 +188,15 @@ Other scene functions: **`FieldScene_GetMap`** / **`GetMapConst`** (0x02118BDC /
   checks such as **`PlayerEvent_CheckCounterEvents`** (0x02114130, `GameCounter` thresholds, with
   kind = `data->item18.id`). These start one-time scripts (skipped if `GetEventFlag(script)`) and
   do nothing while `context != 0`.
-* Fixed times: script 0x446 at 6:00, script 0x367 on field entry with flag 0xF65, and script 0x365
-  after an action ends (0x02115048).
+* Fixed times: script 0x446 at 6:00 and script 0x367 on field entry with flag 0xF65.
+* Script 0x365 runs after an item was put down or thrown where the player code set `script365Due`
+  (on map 9; game variable 0x8C gets the reaction of entity 0x2D to the item), for example when
+  `Player_FinishThrow` (0x02115048) ends a throw.
 * Day rollover: **`Letter_CheckDaily`** (0x02115174) tests the condition of every letter 0..0x176
   that is neither new nor received. It delivers the letter with **`Letter_Deliver`** (0x02117020,
   GameFlag 0x364 + id = new). The letter list state (src/reading_list_020087ac.cpp, states 0x6F/0x72)
   turns new letters into received ones with **`Letter_Receive`** (0x02117058, GameFlag 0x4DB + id;
-  letters 0x6D..0x75 also set a game variable). The source comments call these "events
-  done/queued". The flags are the letter flags.
+  letters 0x6D..0x75 also set a game variable).
 
 ## The talk window (state 0x2B; game/TalkState.h, src/background_0200c190.cpp)
 
@@ -227,7 +235,8 @@ Other scene functions: **`FieldScene_GetMap`** / **`GetMapConst`** (0x02118BDC /
 
 `GameData.names` + 0x260 holds 32-byte text slots (**`TextSlot_Get`** 0x020BA4EC). Scripts fill them
 with **`TextSlot_Set`** 0x020BA568 (**`TextSlot_Clear`** + **`TextSlot_Write`**) for names and
-numbers that appear in messages. *Guess*: the text printer substitutes them. The player-given name
+numbers that appear in messages. The window text printer (`WindowText_Expand`) replaces the codes
+0xFF 0x20..0x23 with text slots 0..3. The player-given name
 slots next to them (`Entity_GetNameSlot`) are part of the NPC/name code.
 
 ## Important globals
@@ -250,8 +259,8 @@ slots next to them (`Entity_GetNameSlot`) are part of the NPC/name code.
   (runner)
 * src/scriptvm_021280a0.cpp (common natives), src/script_items_0212b488.cpp (item helpers of the
   natives)
-* src/script_native_game.cpp (field natives, asm + `#if 0` draft; tools/native_switch/,
-  tools/gen_native_switch.py, tools/cmp_native_switch.py)
+* src/script_native_game.cpp (field natives; first generated by tools/gen_native_switch.py from
+  tools/native_switch/, which are out of date now)
 * src/field_scene_02117154.cpp, field_scene_sprites_02119194.cpp, move_list_02120d74.cpp (move list)
 * src/player_events_02114130.cpp, player_talk_02113214.cpp
 * src/background_0200c190.cpp (TalkState), state_msg_0211f4f4.cpp, state_msg_0211f590.cpp (menu

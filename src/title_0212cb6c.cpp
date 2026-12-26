@@ -1035,8 +1035,7 @@ void TitleScene_LoadSpriteGfx(TitleBuffer *self, int index, int tile, int palett
     self->unkA = chr >> 7;
 }
 
-/* Title scene update. (The case-9 scratch-register rotation of the old draft was a wrong call
-   argument: CharaGfx_Get(2) reuses the 2 just stored to unk341A in r0.) */
+/* Title scene update. In case 9 CharaGfx_Get(2) reuses the 2 just stored to unk341A in r0. */
 // 0x0212eaf4
 void TitleScene_UpdateSequence(TitleScene *self) {
     u8 i;

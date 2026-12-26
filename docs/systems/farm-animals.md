@@ -17,14 +17,14 @@ coops that house them. Function names are those of the source (config/eur/arm9/s
 
 | field | meaning | evidence |
 |---|---|---|
-| `unk0_3` (5 bits) | growth days, +1 per fed day (max 31) | `Animal_IncGrowthDays` only after `Animal_IsFed`; stage thresholds 7/14/21 |
+| `growthDays` (5 bits) | growth days, +1 per fed day (max 31) | `Animal_IncGrowthDays` only after `Animal_IsFed`; stage thresholds 7/14/21 |
 | `unk0_8` | condition (above) | status strings |
 | `unk0_11` (0..1000) | days lived | +1 per new day; old-age death chance > 600/660/720 days (cow) |
 | `unk0_21` (0..1000) | affection | script opcode 0x8A; list menu bar /1000; egg size 400/800 |
 | `unk0_31` | fed today | grazing (6000 ticks outside) / barn trough; list menu icon |
 | `unk4_3` (0..6) | days unhappy | roll table s_Cow_FallsIllChance[days] for falling sick |
 | `unk4_6` (0..4) | days sick | roll table s_Cow_DiesIllChance[days] for dying |
-| `unk4_9` | product variant | copied into the variant of milk/wool/egg items |
+| `productVariant` | product variant | copied into the variant of milk/wool/egg items |
 | `unk6_1` | petted today | +1 affection and heart icon; missing it costs 2 affection |
 | `unkE` | outdoor time today | ticks on map 1 (farm); 4500 rain, 6000 grazing, 7500 sun |
 | `birthDay` | day stamp year*120+season*30+day | `Animal_SetBirthday` |
@@ -36,7 +36,7 @@ coops that house them. Function names are those of the source (config/eur/arm9/s
 | `b.flag0`, `b.values[3]` (birds) | egg laid, at map/x/y | `FarmAnimal_ListPickUpEgg` |
 
 Still unknown: `unk4_0` (behaviour mode, 2 = follows a call, 4 after `MakePregnant`), `unk6_0`
-(a third daily care flag, "care 1" of the sprites), `unk6_2`, `unk7[4]` (three numbers with icons
+(a third daily care flag, "care 1" of the sprites), `unk6_2`, `listStats[4]` (numbers shown with icons
 in the list menu), `unkB_0`, `unkB_1` (animal not on the farm: skipped by the daily update and
 the drawing; brought back by `Animal_LeaveMap`), `a.flag0` (once-a-day bonus when a cow comes to
 the player's call), `a.k1.unk0` (2 bits set when a cow is bought/born).
@@ -67,9 +67,9 @@ vtbl_AnimalChicken, duck vtbl_AnimalDuck, empty vtbl_AnimalNone). Slots (offsets
 
 Class tree of the accessors (one 0x10C-byte vtable each, ROM data): `AnimalData` (abstract,
 vtbl_AnimalData) -> `AnimalNone` (kind 0, vtbl_AnimalNone: getters return -1 / 0, setters are empty,
-`AnimalNone_IsEmpty` = 1) and `AnimalCommon` (data_0218971c: the record accessors and the default
-stubs `AnimalCommon_*` for features a kind lacks) -> `AnimalLivestock` (data_02189608) -> `AnimalCow`
-(vtbl_AnimalCow) / `AnimalSheep` (vtbl_AnimalSheep); `AnimalCommon` -> `AnimalPoultry` (data_021892cc) ->
+`AnimalNone_IsEmpty` = 1) and `AnimalCommon` (vtable 0x0218971C: the record accessors and the default
+stubs `AnimalCommon_*` for features a kind lacks) -> `AnimalLivestock` (vtable 0x02189608) -> `AnimalCow`
+(vtbl_AnimalCow) / `AnimalSheep` (vtbl_AnimalSheep); `AnimalCommon` -> `AnimalPoultry` (vtable 0x021892CC) ->
 `AnimalChicken` (vtbl_AnimalChicken) / `AnimalDuck` (vtbl_AnimalDuck). Slot 2 (0x08) is IsEmpty
 (`Animal_IsEmpty` returns 0 for the four real kinds). Some return-0 stubs were emitted in other TUs
 (`AnimalCommon_SheepIsUnshorn` in contest_entry_0205c660.cpp, `AnimalCommon_IsPregnant` /
@@ -78,7 +78,7 @@ stubs `AnimalCommon_*` for features a kind lacks) -> `AnimalLivestock` (data_021
 ## Animals on the map (src/unk/unk_020c32bc.cpp, FarmAnimal*.h)
 
 * `FarmAnimalList` (scene + 0x35C8): 28 objects of 0xCC bytes; `FarmAnimal_ListInit`
-  (0x020C704C), `FarmAnimal_ListGet` (0x020C9C28, 38 refs) / `FarmAnimal_ListAt` (0x020C9C18),
+  (0x020C704C), `FarmAnimal_ListGet` (0x020C9C28, 35 call sites) / `FarmAnimal_ListAt` (0x020C9C18),
   `FarmAnimal_ListConstruct` (0x020C9A9C) builds the per-kind class: `FarmAnimal_CowInit`
   0x020C9E34, `FarmAnimal_SheepInit` 0x020CD610, `FarmAnimal_ChickenInit` 0x020D11A8,
   `FarmAnimal_DuckInit` 0x020D3948.
@@ -98,7 +98,7 @@ stubs `AnimalCommon_*` for features a kind lacks) -> `AnimalLivestock` (data_021
 * Direction helpers `Map_ChooseStepDir` / `Map_ChooseStepDirOtherAxis` / `Map_ChooseStepDirNoBlock3x`
   (0x020C32BC / 0x020C473C / 0x020C5BC4, also used by pets, mine creatures and entity 0xAF: step
   direction 0-3 towards a target around blocked tiles); `MapSprite_GetBaseY` (0x020CB018).
-* Virtual slots (naming round 3; per class `FarmAnimal_Base*` = empty base, `FarmAnimal_Cow*`,
+* Virtual slots (per class `FarmAnimal_Base*` = empty base, `FarmAnimal_Cow*`,
   `_Sheep*`, `_Chicken*`, `_Duck*`, list broadcast `FarmAnimal_List*`): 08 Update, 0C Animate,
   10 Draw, 1C ResetRecord, 20 LoadGfx, 24 NewDay, 28 Pet, 2C Drop (birds: put down by the player,
   `Player_GetCarriedEntity` = GameData+0x24), 30 ReturnToFarm (birds, on a new day), 34 SkipNight,
@@ -126,7 +126,7 @@ rolls storm damage.
   `Building_Place`, `Building_Finish`, `Building_Destroy`, `Building_ClearSite`,
   `Building_FindAt`, `Building_DailyDamage`, `Building_RestoreMapLinks`.
 * House: `Building_GetHouseLevel` (0x020A6044, GameData+0x7808, picks map 0x4A..0x4C for 0x30),
-  furniture and machines `House_HasFurniture` (0x020A5FC0, 76 refs) / `House_SetFurniture`: 0 tool box, 1 beauty
+  furniture and machines `House_HasFurniture` (0x020A5FC0, 69 call sites) / `House_SetFurniture`: 0 tool box, 1 beauty
   box, 2 coffee table, 3 television, 4 DVD player, 5 clock, 6 socks, 7 shelves, 8 refrigerator, 9 kitchen, 10 pot,
   11 mixer, 12 frying pan, 13 steamer, 14 oven, 15 big bed, 17 mayonnaise, 18 cheese, 19 yogurt, 20 yarn, 21 seed,
   22 canned food maker. Sources: the shop goods and the TV shopping texts; 6 is only used by the scripts, its name is
@@ -145,5 +145,5 @@ Sprite effects of the console-game screens (`TouchAnimalFx.h`): `TouchFx_Sprites
 
 ## Notes
 
-* Header comment of `AnimalData::vfunc54` says "egg by unk0_21" - true for chickens/ducks only;
-  cows use the argument (>= 4000/7000/12000), sheep the argument (>= 1/3/5).
+* `AnimalData::vfunc54` (product item): cows use the argument (>= 4000/7000/12000) and sheep the argument
+  (>= 1/3/5); chickens and ducks ignore it and go by affection (`unk0_21`).

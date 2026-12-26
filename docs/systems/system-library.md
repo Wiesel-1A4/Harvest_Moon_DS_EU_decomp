@@ -1,8 +1,8 @@
 # System library (files, heap, input, sound, palettes, fades, fonts, random)
 
-The game's own thin layer over NitroSDK / NitroSystem, code 0x02000BB4..0x020C1568 (main) and
-src/sys/*.cpp. Everything here is C-linkage (`extern "C"`), objects with vtables are written with
-explicit vptr stores (the vtables are still original data).
+The game's own thin layer over NitroSDK / NitroSystem: src/main.cpp (from 0x02000BB4) and src/sys/*.cpp
+(0x020BDE2C..0x020C1570). The interface is C-linkage (`extern "C"`); objects with vtables are mostly written with
+explicit vptr stores, and their vtables are data arrays defined in the sources.
 
 ## Boot and main loop (src/main.cpp)
 
@@ -59,7 +59,7 @@ A best-fit heap over the main arena (`Mem_GameHeap`): `Heap_Init` / `Heap_Alloc`
 
 ## Input (src/sys/input_020bea98.cpp)
 
-`InputState` at data_021C0E94 (0x54 bytes): `touch` flags (bit 3 touched this frame, bit 4 touching,
+`InputState` at `g_TouchFlags` 0x021C0E94 (0x54 bytes): `touch` flags (bit 3 touched this frame, bit 4 touching,
 bit 5 released), `released/held/pressed/repeat` key masks (REG_KEYINPUT bits + X 0x400 / Y 0x800),
 touch x/y. `Input_InitTouch` (TP calibration), `Input_StartTouchSampling`, `Input_Update`
 (0x020BEB04, once per frame: keys, key repeat after 15 frames then every 6, touch sampling),
@@ -70,8 +70,8 @@ UI touch areas: `TouchArea_UpdateAt` (0x0201839C, state 2 = just touched, 3 = he
 
 ## Sound (src/sys/sound_020c0760.cpp)
 
-Wrappers of NNS_Snd* over `SoundState` (data_021C6728) with a 960 KiB sound heap and 16 player
-handles. `Sound_PlaySeq(seq, player)` (0x020C0870, ~300 call sites; player 0 = background music,
+Wrappers of NNS_Snd* over `SoundState` (`g_SoundState`) with a 960 KiB sound heap and 16 player
+handles. `Sound_PlaySeq(seq, player)` (0x020C0870, about 250 call sites; player 0 = background music,
 remembered as the current BGM), `Sound_StopSeq`, `Sound_StopAllSeqs`, `Sound_PlayStream` /
 `Sound_StopStream` (streamed music, BGM id 0x21 = default stream), `Sound_GetBgm`,
 `Sound_LoadWaveArc` / `Sound_LoadGroup` and the heap levels `Sound_SaveHeapState` /
@@ -95,14 +95,14 @@ player effect), `Sound_SetMasterVolume`.
 
 ## Fonts and text
 
-* Fonts (src/sys/font_020bdfd4.cpp, game/Font.h): `FontManager` (singleton data_021C0E90) with an
+* Fonts (src/sys/font_020bdfd4.cpp, game/Font.h): `FontManager` (singleton `g_FontManager`) with an
   8-pixel and a 16-pixel (Shift-JIS, two-byte) font per language, `CodeMap` from character code
   to glyph index; `Font_HasChar8/16`, `Font_DrawChar8/16` render 1bpp glyphs into 4bpp tiles.
 * Text drawing (game/TextPrinter.h): `TextPrinter_Printf` (0x0202FAB8, printf-like: %c %s %d %x
   and fullwidth %C %S %D %X, `\n`), `TextPrinter_Format`, number formatting `Num_ToDec*`,
   `Num_ToHex*` (ASCII or fullwidth Shift-JIS digits). `TextRenderer` (glyph buffer DMA'd to BG
-  character VRAM in two areas): `TextRenderer_Print` (0x0202D68C, the most called function of the
-  game: prints at the next free character), `TextRenderer_PrintAt`, `TextRenderer_UseArea0/1`,
+  character VRAM in two areas): `TextRenderer_Print` (0x0202D68C, about 400 call sites, one of the
+  most called functions: prints at the next free character), `TextRenderer_PrintAt`, `TextRenderer_UseArea0/1`,
   `TextRenderer_PrintTiles` (fixed tile font for numbers), `TextRenderer_DrawGauge`.
   Scrolling text windows `TextWindow_*` (see scenes-ui.md).
 

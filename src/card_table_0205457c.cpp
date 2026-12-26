@@ -586,7 +586,7 @@ static inline s8 Result29C4(CardTable *self) {
     TextRenderer_PrintAt(&(self)->text, (self)->medalsChr, &(self)->base[0x1DA4 - 0xC], 0x12, 1, \
                   s_Fmt_CardTable_Construct_0, (self)->medals)
 
-/* Calls of asm functions of this file that are still declared `void f(void)`. */
+/* Calls of functions of this file that are declared `void f(void)`. */
 
 extern "C" {
 

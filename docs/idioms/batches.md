@@ -26,7 +26,7 @@ MATCHING.md mean the entries with that tag.
 | X | map entities: src/entity_020ea030.cpp, static_entity_020e00e8.cpp, unk/unk_020e0d74.cpp, sprite_jobs_020ddeb8.cpp, include/game/FieldEntity.h; fishing_*.cpp, map_*.cpp by the helpers |
 | Y | Harvest Sprite farm work: src/sprite_work_*.cpp, include/game/SpriteWork.h |
 | Z | clock HUD, sprite graphics cache, creatures: src/effect_02124fdc.cpp, unk/unk_0212286c.cpp, ClockHud.h, SpriteGfx.h |
-| AB | system library src/sys/*.cpp (was font_020bde2c.cpp) (FileObj, heap, palettes, random, sound, fx, archives); weather/fade unk_020bc40c/unk_020bc9d8; build orders unk_020c1570/unk_020c243c; include/game/Archive.h, Mover.h, Font.h, BuildOrder.h |
+| AB | system library src/sys/*.cpp (was file_020bde2c.cpp) (FileObj, heap, palettes, random, sound, fx, archives); weather/fade unk_020bc40c/unk_020bc9d8; build orders unk_020c1570/unk_020c243c; include/game/Archive.h, Mover.h, Font.h, BuildOrder.h |
 | AC | farm animals on the map: src/unk/unk_020c32bc.cpp, game/FarmAnimal*.h |
 | AD | player helpers and events: src/player_*.cpp, include/game/FieldPlayer.h (now merged into Player.h) |
 | AE | the player: src/player_020fe49c.cpp, include/game/Player.h |
@@ -34,7 +34,7 @@ MATCHING.md mean the entries with that tag.
 | BA | script engine: src/scriptvm_021280a0.cpp (ScriptRunner::CallNative, the 13 KB common native dispatcher); src/field_scene_02117154.cpp + game/FieldScene.h (the field scene) |
 | BB | the 25 KB script-native switch _ZN2vt10FieldScene10CallNativeEi, src/script_native_game.cpp (asm, draft in `#if 0`) |
 | BC | src/pet_020f7e20.cpp (the player's pets 0x34..0x36), maker_020f2080.cpp, human_npc_020f2954.cpp, title_0212cb6c.cpp |
-| BD | font module of src/sys/*.cpp (was font_020bde2c.cpp), include/game/Font.h; time-of-day tint; stamina src/stamina_02122568.cpp |
+| BD | font module of src/sys/*.cpp (was file_020bde2c.cpp), include/game/Font.h; time-of-day tint; stamina src/stamina_02122568.cpp |
 | BE | huge single functions, not finished: contest entry Update 0x0205C660 and the diary Update 0x02012BA8 (`#if 0` drafts + generators) |
 | BF | round 2 of _ZN2vt10FieldScene10CallNativeEi (cut short; tools/native_switch/h3.cpp) |
 | LO | leftovers: src/unk/unk_020c32bc.cpp (farm animals), sprite_jobs_020ddeb8.cpp, map_area_020eb1c4.cpp, script_native_game.cpp (Script_PostText) |
@@ -42,7 +42,7 @@ MATCHING.md mean the entries with that tag.
 | NM | near-miss specialist (94-99.5 % drafts across files): src/barn_020a61a4.cpp, human_npc_mine_020f3778.cpp, player_020fe49c.cpp, console_game_02085714.cpp, sys/palette_020bf2a0.cpp; notes in unsolved.md |
 | DP2 | data passes round 2: 76 C++ files (75 via tools/datapass/autoall.py), 45 NitroSDK/NitroSystem/MSL files (autobss_c.py, autorodata.py, by hand); tu_split boundary fixes (os_irqTable, snd_util, card_common) |
 | XR | batch X leftovers: src/sconmap_020e40c4.cpp, sprite_jobs_020ddeb8.cpp, unk/unk_020e0d74.cpp (draft), tool_action_020e7388.cpp (draft); notes in unsolved.md |
-| EB | early-batch revisit: src/bottom_window_0202258c.cpp (window modes), birthday_state_020059f4.cpp (birthday state), unk_0200dbb4.cpp, recipe_screen_02035fcc.cpp (recipe screen), inventory_020b8c90.cpp; include/game/BottomWindow.h (WindowMode2 fields) |
+| EB | early-batch revisit: src/bottom_window_0202258c.cpp (window modes), birthday_state_020059f4.cpp (birthday state), background_0200c190.cpp, recipe_screen_02035fcc.cpp (recipe screen), inventory_020b8c90.cpp; include/game/BottomWindow.h (WindowMode2 fields) |
 | BG | big regular functions (drafts + generators): game_data_020a0f58.cpp (0x020A30A0), console_game_02085714.cpp / console_screen_game_0208f15c.cpp (colour counters), player_record_0203fc58.cpp (0x0203FD50); GameData spriteRecs = SpriteRec[], unk7818 = S16Pos[], ConsoleGameB::colourMasks = u32[6] |
 | TH | this-adjusting thunks + vtable data passes: src/ui_sprite_02018c90.cpp, map_area_view_02004070.cpp, item_msg_archive_020ac9a0.cpp, title_0212cb6c.cpp, field_scene_02117154.cpp (+ field_scene_sprites_02119194.cpp); include/game/UiSprite.h, VtShadow.h, ClosingFile.h (vtable shadows) |
 | CT | C1/C2 constructors and batch X leftovers: src/recipe_screen_02035fcc.cpp (RecipeScreen as a real class), tool_action_020e7388.cpp, unk_020e50b4.cpp; notes in unsolved.md [XR] |
@@ -55,7 +55,7 @@ MATCHING.md mean the entries with that tag.
 | DR | worker drafts with the scheduler tools: src/unk/unk_0212286c.cpp (0x02124320 redundant mask), title_0212cb6c.cpp (0x0212EAF4 call argument), player_020fe49c.cpp (0x0210A1D0 draft, function-local statics); tools/sched/model.py (`br_lat`); notes in scheduling.md, regalloc.md, unsolved.md |
 | PD | player data pass + function-local statics: src/player_020fe49c.cpp (owns .rodata/.data/.bss; 0x0210A004, 0x0210A1D0, 0x0210CF28 matched with statics), tools/datapass/statics.py; notes in globals_data.md [PD], scheduling.md [DR], unsolved.md |
 | SH | shop screens with the allocator model: src/shop_*.cpp constructors as real classes (0x4B, 0x44, 0x42, 0x43, 0x4A matched; 0x45/0x46/0x47/0x49/0x4D drafts), medal_shop_0207b178.cpp (constructor), Shop45_Buy 0x02074B74; tools/ra/sim.py `--cost`; notes in regalloc.md [SH], unsolved.md |
-| N2 | model-guided near-miss sweep (round 10): message 9/10 family src/cook_result_020488f0.cpp, build_placement_0200a52c.cpp, wholemap_02066924.cpp, name_entry_020191c8.cpp (early-created late-stored local), src/unk/unk_020c32bc.cpp (0x020C7330/0x020C7544 statics), player_0210e904.cpp (0x0210F530 stack parameter); tools/ra/sim.py --add; notes in state_messages.md, scheduling.md, regalloc.md, unsolved.md |
+| N2 | model-guided near-miss sweep (round 10): message 9/10 family src/cook_result_020488f0.cpp, build_placement_02009f88.cpp, wholemap_02066924.cpp, name_entry_020191c8.cpp (early-created late-stored local), src/unk/unk_020c32bc.cpp (0x020C7330/0x020C7544 statics), player_0210e904.cpp (0x0210F530 stack parameter); tools/ra/sim.py --add; notes in state_messages.md, scheduling.md, regalloc.md, unsolved.md |
 | GI / GD | giants (round 11): diary Update 0x02012BA8 MATCH (helper GD; src/diary_0201072c.cpp: section-relative rectangle objects, tail .data section `abs32 RWX`), contest entry Update 0x0205C660 draft 97.6 % (src/contest_entry_0205c660.cpp); tools/adiff.py branch/negative-offset normalisation; notes in control_flow.md, globals_data.md, cpp_classes.md, state_messages.md, regalloc.md, unsolved.md |
 | NS | native switch specialist: _ZN2vt10FieldScene10CallNativeEi draft in src/script_native_game.cpp (case 0xEF, frame 0x91C reproduced, 239/242 cases identical, `inline_max_total_size` pragma); slot-group order in stack_frames.md [NS], status in switches.md [NS], regalloc.md |
 | NS2 | native switch finished: _ZN2vt10FieldScene10CallNativeEi MATCH in src/script_native_game.cpp (case objects as temporaries, H2ByteBuf case locals, 0x3E zeroing order, 0x9D nested payload temporary); notes in switches.md, stack_frames.md, scheduling.md, items_structs.md [NS2] |

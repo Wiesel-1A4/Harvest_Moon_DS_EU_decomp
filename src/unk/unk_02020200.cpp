@@ -29,7 +29,7 @@ U16BUF_SHADOW(U16Buf4, ArrayU16_4)
  * Out-of-line template instances and small virtual functions (weak in the original): the
  * Array<u8, 92> (vtable vtbl_ArrayU8_92) and Array<u16, 4> (vtable vtbl_ArrayU16x4) methods, the
  * ArrU16Buf<4> interface, destructors, the item views' add/find helpers, and the compiler's
- * this-adjusting thunks (still asm).
+ * this-adjusting thunks.
  */
 
 template <int N> static inline bool IsValidIndex(ItemView<N> *view, u32 i) {

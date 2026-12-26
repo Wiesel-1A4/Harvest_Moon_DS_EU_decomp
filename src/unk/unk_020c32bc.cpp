@@ -6483,7 +6483,7 @@ int FarmAnimalIcon_GetBaseY(FarmAnimalIcon *icon) {
 
 
 // 0x020d1f68
-/* K3 new-day update (FX draft finished in RA). */
+/* K3 (chicken) new-day update. */
 void FarmAnimal_ChickenNewDay(FarmAnimalK3 *self, void *scene) {
     AnimalObj obj;
     self->onSubMap = 0;

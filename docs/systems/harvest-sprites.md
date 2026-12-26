@@ -18,11 +18,12 @@ Function names are those of the source (config/eur/arm9/symbols.txt).
     0x87/0x88/0x89 use it where villagers use `NpcRef::Get/Add/SetFriendship`; drops by 1
     (10 % per day) after two days without `bit3`/`bit4` (`SpriteWork_WorkerNewDay`).
   * `value3` - **experience** 0..255 (`HSprite_GetExperience` 0x020A04BC): +1 by chance after
-    work (`SpriteWork_WorkerGainExperience` 0x020DBA0C), gives the work level `unk50` 0..4
+    work (`SpriteWork_WorkerGainExperience` 0x020DBA0C), gives the work level `SpriteWorker::level` 0..4
     (`SpriteWork_WorkerUpdateLevel`, steps of 50), and the team price grows with the team total.
-  * `team` 0..6, `unkA` work state (0, 5, 0xA..0x12; on map 0x2D the home spot), countdowns
-    `unk4/unk6/unk8` from per-team/level tables. `bit3`/`bit4` are daily interaction flags
-    (which one is talking/gifting is not proven).
+  * `team` 0..6, `workState` (0, 5, 0xA..0x12; on map 0x2D the home spot), countdowns
+    `unk4/unk6/unk8` from per-team/level tables (`s_SpriteWork_RestFrames`, `s_SpriteWork_WorkFrames`,
+    `s_SpriteWork_OffscreenFrames`). `bit3` = talked to today (script command 0x8E `mark_talked`),
+    `bit4` = given something today (0x95 `mark_given`, which sets both).
 
 ## Accessor (src/harvest_sprite_020a0344.cpp)
 
@@ -49,9 +50,9 @@ script native 0xDF rescues 0xA7..0xAE through it.
 * Team jobs (from the callees; `SpriteWork_WorkerWork` dispatches by team): 0 animal products +
   troughs (`SpriteWork_WorkerJobProducts`), 1 debris (`JobDebris`), 2 animal care (`JobAnimalCare`),
   3 crop harvest (`JobHarvest`), 4 fishing (`JobFish`), 5 stays home and restores the player's
-  stamina by a percentage of the team experience (`SpriteWork_RestoreStamina` 0x020D89BC, script
-  native), 6 watering (`JobWater`). Teams 0 / 2 switch to harvest / watering in phase 1
-  (`SpriteWork_WorkerSetPhase`). Each job also has an `Offscreen*` variant (worker not on a shown
+  stamina (and lowers fatigue) by a percentage of the team experience (`SpriteWork_RestoreStamina`
+  0x020D89BC, script command 0xDD `restore_sprites`), 6 watering (`JobWater`). Teams 0 / 2 switch to
+  harvest / watering in phase 1 (`SpriteWork_WorkerSetPhase`). Each job also has an `Offscreen*` variant (worker not on a shown
   map) and an `Instant*` variant (`SpriteWork_DoWorkHours`: hours of work done at once on a new day
   or by script). Products go through `Shipment_ShipItem` (0x020B7370).
 * Animal care by sprites goes through the farm-animal list: `FarmAnimal_ListFindNeedingCare`,
@@ -61,7 +62,7 @@ script native 0xDF rescues 0xA7..0xAE through it.
 ## Workers on the map (src/sprite_work_020d7904.cpp, sprite_work_020d6bd8.cpp)
 
 * `SpriteWorkMgr` (scene + 0x3314): `SpriteWork_Init` (0x020D6BD8) builds 84 static
-  `SpriteWorker` objects with `SpriteWork_WorkerInit` (0x020D9804, 87 refs; the file comment
+  `SpriteWorker` objects with `SpriteWork_WorkerInit` (0x020D9804, 84 call sites; the file comment
   plans the mangled names `_ZN12SpriteWorkerC1Ei` / `D1Ev` / `D0Ev` for 0x020D9804/9824/9838).
 * Frame hooks: `SpriteWork_Update` (0x020D8744), `SpriteWork_Animate`, `SpriteWork_Draw`,
   `SpriteWork_Pause` / `SpriteWork_Resume`.
@@ -73,10 +74,12 @@ script native 0xDF rescues 0xA7..0xAE through it.
 
 ## Screens (game/SpriteHelpers.h)
 
-`HSprite_TeamScreen*` (teams, ctor 0x02060F7C), `HSprite_RulesScreen*` ("Helpers' Rules",
-0x02062D94), `HSprite_DaysScreen*` (hire for 1/3/7 days, 0x02063D58; `SpriteWork_ClearPickedMaps`
-0x02065ED4). The map-picking screen (ctor 0x02065F40) is in another file and not named here.
-`HSprite_GiveScreen*` (states 0x54..0x5A, one per team, ctor 0x02020820, src/sprite_give_02020820.cpp):
+`HSprite_TeamScreen*` (teams, `HSprite_TeamScreenInit` 0x02060F7C), `HSprite_RulesScreen*` ("Helpers'
+Rules", `HSprite_RulesScreenInit` 0x02062D94), `HSprite_DaysScreen*` (hire for 1/3/7 days,
+`HSprite_DaysScreenInit` 0x02063D58; `SpriteWork_ClearPickedMaps` 0x02065ED4). The map-picking screen is
+`SpriteMapScreen_Init` (0x02065F40, src/wholemap_02065f40.cpp; maps-entities.md).
+`HSprite_GiveScreen*` (states 0x54..0x5A, one per team, `HSprite_GiveScreenInit` 0x02020820,
+src/sprite_give_02020820.cpp):
 the rescued members of the team with friendship / experience gauges; gives n of the held item
 (GameData::item1C) to the chosen sprite through script 0x1FD(entity, n). The Harvest Sprite Station
 (TV, states 0x32..0x40) is described in scenes-ui.md.

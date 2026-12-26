@@ -89,6 +89,8 @@ file that fits the diff you are looking at.
   `draft.py` (enable an `#if 0` draft in a copy) (idioms/regalloc.md "How mwcc allocates" [RA]).
 * `progress.py`, `srcmeta.py`, `weak_fix.py`, `lcf_keep.py` – progress counting, source markers, weak
   binding and FORCE_ACTIVE (idioms/cpp_classes.md "Link").
+* `pointer_check.py` – pointers that a table writes as plain numbers; `shift_check.py` – compares a build with moved
+  code or data; `false_relocs.py` – removes relocations of values that only look like pointers.
 
 ## Names, linkage and renames
 
@@ -105,7 +107,7 @@ file that fits the diff you are looking at.
 * Writing a function as a C++ method or with a C++ (non-`extern "C"`) signature changes its linker name
   to the mangled name. Then run `python tools/rename.py func_XXXXXXXX <mangled name>` (fmatch prints the
   compiled name as `[compiled: ...]`): it updates symbols.txt, every reference in src/include, and logs
-  the rename. Do the same to give data symbols real names (`python tools/rename.py g_GameData g_GameData`).
+  the rename. Do the same to give data symbols real names (`python tools/rename.py data_021c0e20 g_GameData`).
 * Don't give C++ methods `func_XXXXXXXX` names; renames of that symbol would rewrite them.
 * Asm functions can be typed: `asm int f(int x) { nofralloc ... }` keeps C callers in the same file
   compiling (tools/restore_asm.py reuses a declared prototype).
@@ -114,6 +116,9 @@ file that fits the diff you are looking at.
 * Unknown purpose? Keep `func_XXXXXXXX` / `unk_XX` names; don't invent names you can't justify.
 
 ## Data rules (important)
+
+In this project every file owns its data now. The rules matter for a file that does not yet, for example in another
+decompilation.
 
 * A file owns its data only after its data pass (next section). Until then its string literals, tables,
   vtables and globals live in the original data (dsd's delinked objects), and the code must contain **no

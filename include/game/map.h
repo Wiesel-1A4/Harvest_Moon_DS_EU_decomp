@@ -81,7 +81,7 @@ struct MapHeader {
     u32 patchSets[5];  /* 0x20: offsets of the patch sets + end */
 };
 
-/* Map id -> index of the building maps (the greenhouse maps 0x31..0x33 use GameData::unk61EC[index - 3]). */
+/* Map id -> index of the building maps (the home basements 0x31..0x33 use GameData::unk61EC[index - 3]). */
 inline u32 Map_BuildingIndex(int id) { return id - 0x25; }
 
 /*

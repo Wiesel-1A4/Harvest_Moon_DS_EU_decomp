@@ -31,10 +31,10 @@ struct UnkFD0 {
 /* Per-NPC relationship record, entity 1..0x33 at GameData::npc[entity - 1] (0x28 bytes). */
 struct NpcRec {
     u8 friendship;           /* 0x00: 0..255 */
-    u8 flag0 : 1;            /* 0x01 bit 0: daily flag */
-    u8 flag1 : 1;            /* 0x01 bit 1: daily flag */
-    u8 flag2 : 1;            /* 0x01 bit 2: daily flag */
-    u8 counter : 5;          /* 0x01 bits 3-7 */
+    u8 flag0 : 1;            /* 0x01 bit 0: talked to today (HumanNpc_DailyUpdate clears it) */
+    u8 flag1 : 1;            /* 0x01 bit 1: given something today (cleared there too) */
+    u8 flag2 : 1;            /* 0x01 bit 2: the player has met the villager (never cleared) */
+    u8 counter : 5;          /* 0x01 bits 3-7: days without a talk or gift */
     u16 dailyFlag : 1;       /* 0x02 bit 0: cleared for all NPCs by Npc_ClearAllDailyFlags */
     u16 value2 : 6;          /* 0x02 bits 1-6 */
     u16 childVariant : 3;          /* 0x02 bits 7-9 (child record: Child_SetVariant) */

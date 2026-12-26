@@ -6,7 +6,7 @@
 
 /*
  * Sprite effects (src/touch_fx_0209864c.cpp, src/cartridge_020986f8.cpp), heap objects of the
- * screens in src/unk/unk_02085714.cpp / src/background_0208f15c.cpp (e.g. ConsoleScreenGameB_Start keeps
+ * screens in src/console_game_02085714.cpp / src/console_screen_game_0208f15c.cpp (e.g. ConsoleScreenGameB_Start keeps
  * a TouchFx02098588 at +0xD534 and a TouchFx0209881c at +0xD538). Each one has 127 sprite
  * slots followed by 0x400 bytes of data: the constructor reads 0xBE bytes from offset 0x18B6A8
  * of /console/touchanimal*.bin (path table s_TouchAnimalPathByLang indexed by the language byte

@@ -1,5 +1,8 @@
 # ARM9 translation-unit split (Harvest Moon DS, EUR `ABCP`)
 
+This is the analysis from the start of the project. Some files were split or renamed later (see *Corrections after
+review*); the current list is `config/eur/arm9/delinks.txt`.
+
 Proposal for the file entries of `config/eur/arm9/delinks.txt`, derived only from the binary
 (`symbols.txt`, `relocs.txt`, `arm9.bin`), `docs/sdk_matches.tsv` and compiler experiments.
 
@@ -33,7 +36,7 @@ Experiments with mwccarm 2.0/sp1p5 (our CC_FLAGS), 2.0/base, 2.0/sp2p4, 1.2/sp3,
   * 283 literal texts exist in several copies (e.g. "Yes"/"Non"/"Nein" ×8), but **no function references two
     copies** and the closest referrers of two copies are 0x478 bytes apart → one copy per TU, i.e. reuse
     within a TU, separate copies across TUs.
-  → **`configure.py`: replace `-str noreuse` by `-str reuse` (or drop the option).** This also makes
+  → `configure.py` uses `-str reuse`. This also makes
   duplicate literal copies a hard "different TU" signal (used below).
 * **Function order = source order** (2.0 behaviour; the 1.2 compilers emit a file's functions in
   reverse order). Literals referenced directly by code follow function order (101 increasing vs 3
@@ -151,8 +154,7 @@ game names are tentative.
   decides.
 * Library: object boundaries are only as good as `sdk_matches.tsv`; `unk_02145eec`/`unk_021473b8`
   (MW runtime/C++ support) are unidentified; NNS SND `.bss` (0x022be1b0–0x022bf00c) and the 0x700-byte
-  `.rodata` table at 0x02173b58 (used by NNS SND, placed in `fx_atan`) are uncertain; `fx_sincos.c`
-  is a name guess for the 0x4000-byte sin/cos table.
+  `.rodata` table at 0x02173b58 (used by NNS SND, placed in `fx_atan`) are uncertain.
 * Text inside dsd "gaps" (unsymbolised code) carries no references in this analysis.
 
 ## 5. Reproduce

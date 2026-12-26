@@ -30,8 +30,8 @@ struct PickUpPos {
    Dismount +0x1C, UpdateWalk +0x1D, UpdateRun +0x1E, LiftHeldItem +0x1F..+0x2B, LiftCarriedEntity
    +0x2C, ThrowHeldItem +0x34, ThrowCarriedEntity +0x50), i.e. they are most likely the functions'
    local statics. +0x1A..+0x63 are defined as such (Mount, Dismount, UpdateWalk, UpdateRun,
-   LiftHeldItem, LiftCarriedEntity, ThrowHeldItem, ThrowCarriedEntity); the asm functions still
-   need the g_Player_Reset_0 symbol, so +0x00..+0x19 is the object g_Player_Reset_0 (defined before the
+   LiftHeldItem, LiftCarriedEntity, ThrowHeldItem, ThrowCarriedEntity); Reset and
+   Player_Update use the g_Player_Reset_0 symbol, so +0x00..+0x19 is the object g_Player_Reset_0 (defined before the
    first function: emitted ahead of the local statics). */
 struct PlayerBss {
     u8 unk0;      /* 0x00: cleared by the reset Player_Reset */

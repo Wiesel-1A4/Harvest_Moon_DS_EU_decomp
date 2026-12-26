@@ -259,23 +259,10 @@ SpriteDaysScreen *HSprite_DaysScreenDelete(SpriteDaysScreen *self) {
     return self;
 }
 
-/*
- * Draft of HSprite_DaysScreenUpdate (SpriteDaysScreen Update), 91.1% (fmatch): control flow, stack slots,
- * literal pools and the state messages match; two differences remain:
- *  - callee-saved registers: `GameData *const gd` [M9] gives the ROM's scene r4 / self r5;
- *    left is a rotation sel r4 / gd r6 / name r7 where the ROM has sel r7 / gd r4 / name r6
- *    (with one block-shared `name` sel r7 / name r6 come right but self/scene swap, 78.3%).
- *    Declaration order/scope of sel/gd/name (all 24 orders), int/const sel, an index copy, a
- *    shared gd, a TalkScreenState* parameter, const parameters, a member function, early returns
- *    and the condition forms do not change it; an inline instead of the HIRE_OPTION macro stops
- *    the inlining of the menu message (frame changes);
- *  - message 10 (StateMenu4Msg): after the template block copy the ROM loads t1, t3, t2, d.unk4
- *    and then the vptr (r3, r2, r0, r1, r2); every fill order / vptr position tried loads the
- *    vptr before t2 or t3 (same problem as the NameEntry_Update draft in unk_020191c8.cpp).
- */
+/* HSprite_DaysScreenUpdate: the Update of the screen that asks for how many days to hire a team. */
 
 // 0x020647e8
-/* Message 10: opens a WindowMode4 menu (template with three texts, as in unk_0205457c.cpp). */
+/* Message 10: opens a WindowMode4 menu (template with three texts, as in card_table_0205457c.cpp). */
 struct StateMenu4Msg {
     void *vtable;  /* 0x00: vtbl_StateMsg */
     int type;      /* 0x04: 10 */

@@ -903,7 +903,7 @@ int ItemIcon_LoadPalette(int, int, int, int);
 
 /* [NS] The ROM inlines every inline helper of this function except the text-message constructor
  * (StateMsg_InitText, called explicitly here): mwcc's default inline_max_total_size cuts the menu
- * message constructors once the 0xEF case is in, so the draft raises it. */
+ * message constructors once the 0xEF case is in, so the limit is raised here. */
 #pragma inline_max_total_size(100000)
 // 0x021192d0
 extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {

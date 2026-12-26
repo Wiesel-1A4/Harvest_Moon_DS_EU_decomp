@@ -253,15 +253,9 @@ int CookResult_Update(CookResultState *self) {
 
 // 0x02048bcc
 /*
- * Draft of CookResult_Draw (vtable slot 3, Draw: runs the cooking phases 0..8), 99.0% (fmatch): everything matches
- * except, in each of the six message-9 menus of phase 6, `str type` and the `add r6, sp, #d+4`
- * (source of the d.unk4 block copy) come out swapped. Needs StateMenuMsg2 / PostText1 /
- * StateMachine_PostMenu2 above. Stack layout notes: mwcc orders the stack objects of inlined
- * helpers by inline depth (all StateMsg objects must come from one-level helpers, hence PostText1
- * instead of StateMachine_PostText), the WindowMode3Data copies are ctor locals (one level deeper).
- * [M9]: the swap is decided by mwcc's pre-RA scheduling pass (register-pressure mode, see
- * docs/idioms/scheduling.md "How mwcc schedules"): the ROM's pass-1 order has the type store
- * before the add; ours puts the add between the vptr and type stores (tools/sched).
+ * CookResult_Draw (vtable slot 3): runs the cooking phases 0..8. Stack layout: mwcc orders the stack objects of inlined
+ * helpers by inline depth (all StateMsg objects must come from one-level helpers, hence PostText1 instead of
+ * StateMachine_PostText); the WindowMode3Data copies are constructor locals (one level deeper).
  */
 void CookResult_Draw(CookResultState *self) {
     BottomWindow_Draw(&self->window);

@@ -569,8 +569,8 @@ void TalkState_SetBackground(TalkState *self, int mode) {
 }  // extern "C"
 
 /*
- * 0x0200D73C..0x0200ED68: formerly src/unk/unk_0200d73c.cpp (uses this TU's s_TalkStatics) and
- * the front of src/unk/unk_0200dbb4.cpp [T2]: the original TU goes on up to the this-adjusting
+ * 0x0200D73C..0x0200ED68: formerly src/background_0200c190.cpp (uses this TU's s_TalkStatics) and
+ * the front of src/background_0200c190.cpp [T2]: the original TU goes on up to the this-adjusting
  * thunks at 0x0200ED28..0x0200ED68 of its vtables (the next TU starts with the state 0x71
  * constructor 0x0200ED68).
  */
@@ -1155,7 +1155,7 @@ void TalkState_UpdateHearts(TalkState *self) {
     }
 }
 
-/* Loads talk-window background r0 (0x6620 bytes: screen, palette r1, characters) to BG0 of the main (r2 != 0) or sub screen. C attempt 95.1%: the File vptr load is scheduled differently. */
+/* Loads talk-window background r0 (0x6620 bytes: screen, palette r1, characters) to BG0 of the main (r2 != 0) or sub screen. */
 // 0x0200e544
 void TalkWindow_LoadBackground(int index, int palette, int mainScreen) {
     const char *path = s_TalkStatics.path;

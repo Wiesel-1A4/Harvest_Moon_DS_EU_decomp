@@ -72,7 +72,7 @@ extern const char s_Path_SconMap_Init_EN[];
 extern const char s_Path_SconMap_Init_1_EN[];
 extern GameData *g_GameData;
 extern SconMap g_SconMap;
-extern SconMapStrip g_SconMapStrips[3];  /* = g_SconMap.strips (SconMap_IsBusy and asm) */
+extern SconMapStrip g_SconMapStrips[3];  /* = g_SconMap.strips (SconMap_IsBusy) */
 extern SconHook g_SconMap_Init_0;
 extern SconHook g_SconMap_Init_1;
 extern SconHook g_SconMap_Init_2;

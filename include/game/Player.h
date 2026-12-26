@@ -13,7 +13,7 @@
  * the in-game scene at +0x5C4 (constructor Player_Init(self, scene), called by FieldScene_Construct;
  * reset Player_Reset when a map is entered; FieldScene_GetEntity(scene, 0)). Vtable vtbl_Player =
  * {D1 Player_Destroy, D0 Player_Delete, vfunc08 Player_Update (update: input, actions, tools),
- * vfunc0C Player_Animate (animate: Player_UpdateAction picks the animation), vfunc10 Player_Draw
+ * vfunc0C Player_Animate (animate: Player_UpdateAction, the action step driven by the animation), vfunc10 Player_Draw
  * (draw), MovingEntity_ShowIcon, MovingEntity_HideIcon}. Graphics come from /chara/boy.bin
  * (src/boy_02127784.cpp). The sub-objects at 0x70, 0x98, 0xF0, 0x108, 0x340 and 0x370 are handled
  * by the functions of src/player_0210e904.cpp, the action / event helpers are in src/player_*.cpp

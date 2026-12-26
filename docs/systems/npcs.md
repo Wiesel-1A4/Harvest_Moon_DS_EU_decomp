@@ -18,7 +18,7 @@ names (2 Celia, 3 Muffy, 4 Nami, 7 Lumina, 0xE Flora, 0x23..0x27 Popuri/Ann/Kare
 | off | field | |
 |---|---|---|
 | 0x00 | friendship | 0..255 |
-| 0x01 | flag0..2, counter:5 | daily flags (talked / gift ... *guess*) |
+| 0x01 | flag0..2, counter:5 | flag0 talked to today, flag1 given something today, flag2 met; counter = days without a talk or gift |
 | 0x02 | dailyFlag:1, value2:6, childVariant:3 | dailyFlag cleared each day by **`Npc_ClearAllDailyFlags`** (0x020AFC7C) |
 | 0x04 | affection | love points 0..65535, only for the 14 marriage candidates (`IsBachelorette` 0x020AFA38) |
 | 0x06 | date | day stamp year*120+season*30+day (**`Npc_SetDate`** 0x020AFD1C) |
@@ -26,11 +26,12 @@ names (2 Celia, 3 Muffy, 4 Nami, 7 Lumina, 0xE Flora, 0x23..0x27 Popuri/Ann/Kare
 
 Access goes through `NpcRef` (npc.h, C++ methods in src/npc_020acaec.cpp / npc_020af8fc.cpp):
 `GetFriendship`, `AddFriendship` (accessory 0x133 scales or, with variant 0 (cursed), negates the
-gain), `GetAffection`/`AddAffection` (clamped by s_SetFriendshipMax..0218a1f4), flags.
+gain), `GetAffection`/`AddAffection` (clamp limits `s_SetFriendshipMax` .. `s_AddAffectionMin`), flags.
 
-Hearts in the talk window (0x0200E358) are shown for **`Npc_ShowsAffectionHearts`** (0x020AFF24):
-0x2D/0x31..0x33 always, 2/3/4/7/0xE unless event flags 0x389/0x38E/0x37A/0x37F/0x384 are set
-(*guess*: the candidate married someone else).
+Hearts in the talk window (`TalkState_UpdateHearts` 0x0200E358) are shown for
+**`Npc_ShowsAffectionHearts`** (0x020AFF24): 0x2D/0x31..0x33 always, 2/3/4/7/0xE unless event flags
+0x389/0x38E/0x37A/0x37F/0x384 are set (the candidate has married the rival; the same flags select the
+`SCHED_*_WITH_*` schedules).
 
 ## Marriage and child (src/unk/unk_020afba4.cpp)
 
@@ -42,19 +43,21 @@ Hearts in the talk window (0x0200E358) are shown for **`Npc_ShowsAffectionHearts
   random 0..4 otherwise) / **`Child_GetVariant`** (0x020AFED4, selects graphics and texts),
   **`Child_GetAffection`** (0x020AFD04, npc[0].affection) and **`Child_GetStage`** (0x020AFEF4:
   0 below 240, 1 below 480, else 2). The stage selects the child's gift-table column and the child
-  schedule table (0x020F3520). FieldScene 0x021186E8 sets the birth date to today, the variant from
-  the spouse and adds three years (*guess*: debug or epilogue time skip).
+  schedule table (`HumanNpc_RefreshScheduleTable` 0x020F3520). `FieldScene_SkipThreeYears` (0x021186E8,
+  script command 0x68 `skip_three_years`) sets the birth date to today, the variant from the spouse and
+  adds three years (the story's time skip).
 * Event flags 0x253..0x25B (`Child_Exists`): when any is set the child, Kate (0xB), Hugh (0xC),
-  Barney (0x21) and Mimi (0x22) get other schedules and Kate/Hugh other gift columns (*guess*: a
-  child has been born, one flag per spouse).
+  Barney (0x21) and Mimi (0x22) get other schedules and Kate/Hugh other gift columns: the child has
+  been born (*guess*: one flag per spouse). Galen (0x14) and Nina (0x15) get the
+  `SCHED_CHILD_BORN` routes on the same flags.
 
 ## Human NPCs on the map (human_npc.h, src/human_npc_020f2954.cpp, human_npc_mine_020f3778.cpp)
 
 `HumanNpc` (0x88 bytes) derives from `MovingEntity` (0x70) / `Entity` (0x40); one static object
 per id in g_HumanNpcs[0x34], built by **`HumanNpcList_Init`** (0x020F2954) with
 **`HumanNpc_Construct`** (0x020F36FC; vtable vtbl_HumanNpc, D1/D0 **`HumanNpc_Dtor`** 0x020F3748 /
-**`HumanNpc_DeletingDtor`** 0x020F375C). Fields: `state` 0x70 (1 normal, 6 hidden, 7 halted), Entity `onMainMap` / `onSubMap` 0x8 / 0x9,
-`scene` 0x80 the field scene, `schedule` 0x84 = &NpcRec+8.
+**`HumanNpc_DeletingDtor`** 0x020F375C). Fields: `state` 0x70 (1 normal, 6 hidden, 7 halted), Entity
+`onMainMap` / `onSubMap` 0x8 / 0x9, `scene` 0x80 the field scene, `schedule` 0x84 = &NpcRec+8.
 
 `HumanNpcList` (FieldScene::npcs, scene+0x3240) loops over ids 1..0x33:
 
@@ -76,7 +79,7 @@ into exactly the order of the ROM, so the original had one file per villager in 
 route is `RouteEntry[]` {hour, minute, map, moves}; **`HumanNpc_IsNextStopDue`** (0x020F66F0) compares the clock with the next stop.
 Movement stops for the player (**`HumanNpc_IsBlockedByPlayer`** 0x020F61C0) and other NPCs
 (**`HumanNpc_IsBlockedByNpc`** 0x020F63CC); **`HumanNpc_Halt`** (0x020F6198) is used by the player
-code when talking (*guess*).
+code when talking (through `HumanNpcList_HaltNpc`).
 
 ## Pets 0x34..0x36 (src/pet_020f7e20.cpp)
 
@@ -87,14 +90,14 @@ bytes): `unk6` love 0..1000 (shown in the pet list), `unkC` state (0 idle, 1 tou
 to the player, 3, 4 ridden). Functions: **`Pets_Construct`** 0x020F8004, **`Pets_Dtor`** 0x020F80D8,
 **`Pets_Animate`** / **`Pets_Draw`** 0x020F8100 / 0x020F8144, **`Pets_CheckOnMap`** 0x020F8188,
 **`Pets_DailyUpdate`** 0x020F81C0, **`Pets_FindNear`** 0x020F8328 (pet within 4 tiles; its
-follow timer is then set from the love value by 0x020F84D4).
+follow timer is then set from the love value by `Pets_SendSelectedTo` 0x020F84D4).
 
 ## Statistics and collection flags (src/npc_020acaec.cpp)
 
 `GameStats` (GameData+0x7440): **`Stats_GetFlag`** 0x020ACAEC, **`Stats_SetItemFlag`** 0x020ACEA4
 (flags 2..0x41 per item id, set for items found in the mine), flags 0x42..0x4B for mine entity
-kinds 0..9 seen (0x020AF134), counters **`Stats_IncCounter`** / **`Stats_GetCounter`** 0x020AF678 /
-0x020AF718, deepest mine floor per mine **`Stats_RecordMineFloor`** 0x020AF734.
+kinds 0..9 seen (`RecordFlag_SetCreatureSeen` 0x020AF134), counters **`Stats_IncCounter`** /
+**`Stats_GetCounter`** 0x020AF678 / 0x020AF718, deepest mine floor per mine **`Stats_RecordMineFloor`** 0x020AF734.
 src/player_events_02114130.cpp checks whether all 0x50 flags are set (an event condition).
 
 ## Mine floors (src/human_npc_mine_020f3778.cpp, second half)
@@ -106,12 +109,13 @@ is GameData::mineCells (one byte per tile; high nibble: a rock, 0 none, 1 empty,
 mine's rock list; low nibble: what is buried in the ground; see `MineFloorDef` in human_npc.h), size per
 map s_GridSizeByMap, state g_MineGrid. **`Mine_GenerateFloor`** 0x020F72EC, **`Mine_GetCell`**
 0x020F6C6C, **`Mine_TakeCellItem`** 0x020F6CC4 / **`Mine_DigBuriedItem`** 0x020F7030 (called by
-the tool code 0x020E78C8 / 0x020E79B0; the found item goes into the hands), **`Mine_ClearCell`**
-0x020F7268, **`Mine_DrawCells`** 0x020F6ADC, **`Mine_Reset`** 0x020F673C (new game).
+the tool code `ToolAction_HoeTile` / `ToolAction_HammerTile`; the found item goes into the hands),
+**`Mine_ClearCell`** 0x020F7268, **`Mine_DrawCells`** 0x020F6ADC, **`Mine_Reset`** 0x020F673C (new game).
 
 ## Maker shed (game/maker.h, src/maker_020f2080.cpp)
 
-Six machines (`MakerRec` u32 bitfields at GameData+0x4E54): **`Maker_Place`** 0x020F2168,
+The six mushroom logs of the mushroom house (map 0x35, `MAP_MUSHROOM_HOUSE`; `s_MushroomTypes`,
+`s_MushroomWoodPos`; `MakerRec` u32 bitfields at GameData+0x4E54): **`Maker_Place`** 0x020F2168,
 **`Maker_PutItems`** 0x020F21F8 (input item 0xE0+type), **`Maker_DailyUpdate`** 0x020F26B4 (stage
 timers; ready from stage 3), **`Maker_TakeProduct`** 0x020F2414, **`Maker_Remove`** 0x020F2590,
 **`Maker_DrawAll`** 0x020F27A4, getters **`Maker_Get`** / **`Maker_GetWithPos`** 0x020F28F8 /

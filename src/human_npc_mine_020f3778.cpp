@@ -1353,7 +1353,7 @@ inline void Fill6798(int x, int y, int w, int h) {
     Map_SetAttrRect(g_MineGrid.obj, x, y, w, h, 0x42, 0xf2);
 }
 
-/* Views used by the 0x020f6798 draft. */
+/* Views used by 0x020f6798. */
 namespace view6798t {
 extern "C" const GridSize s_GridSizeByMap[];
 extern "C" char g_GameData[2];

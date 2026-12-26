@@ -736,8 +736,6 @@ u16 *Tint_GetBgExtColors(u16 index, BOOL mainScreen) {
 }
 
 
-/* Drafts of functions still in asm. */
-
 }  // extern "C"
 
 /*

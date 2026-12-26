@@ -1,7 +1,7 @@
 #include "game/item.h"
 
 /*
- * Part of the player code (the original TU continues src/unk/unk_020fe49c.cpp: the item template
+ * Part of the player code (the original TU continues src/player_020fe49c.cpp: the item template
  * below sits at its .rodata start s_Player_OnNewDay_0 + 0xFE).
  */
 

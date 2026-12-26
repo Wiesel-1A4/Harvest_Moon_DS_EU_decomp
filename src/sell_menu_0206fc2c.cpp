@@ -347,25 +347,10 @@ static inline u32 ItemValue(State0206fc2c *self, ItemSlotView *view) {
 }
 
 /*
- * _ZN10SellMenu60C1EP12StateMachine (now _ZN10SellMenu60C1EP12StateMachine) as a real C++ constructor (ShopState45
- * pattern, src/shop_02073e80.cpp); history of the draft (rounds 15-21, idioms [NU] [VX] [KX] [LX] [MX]):
- * old notes of the [NU] draft (adiff 30 of 787 lines, 790 instructions: ~10 real differences)
- * as a real C++ constructor (ShopState45 pattern, src/shop_02073e80.cpp): base SellBase60 (talk
- * screen 0x60 + vptr), then the members' inline constructors in member order with the
- * level/page/selected/holdTimer/redraw init list between the window and the page buttons, then the
- * body. Compiles to _ZN10SellMenu60C1EP12StateMachine (rename _ZN10SellMenu60C1EP12StateMachine when it matches;
- * the caller in src/state_machine_02001fe4.cpp declares it as void(void *, StateMachine *)).
- * Left: (1) SellScreen60 holds a real U16Buf<768>, so mwcc also runs the inline Array<u16, 768>
- * default constructor (an extra `ldr; str [r5, #0xc]` of _ZTV5ArrayItLi768EE+8 and a .data vtable);
- * with a raw-byte member instead (no extra store) the draft gets worse (adiff 85-93, 782 instructions:
- * the renderer/res8324 base addresses self+0x82F4 / self+0x8324 get CSE'd into r6/r5 across calls,
- * which the ROM recomputes) and no class-pointer-result view of the member constructor calls (26
- * knobs, greedy + pairs + sets of 3-6) restores it; an out-of-line Array<u16, 768> constructor call
- * (tested [NU]) gives the ROM's call shape but the same 99-line CSE failure: the inline Array
- * vptr store only helps by moving the 100-pcode splits (B7 then starts at ScreenBuf_CopyFrom as in
- * the ROM); no code-neutral equivalent found. (2) pageUp vptr-load order, (3) the zero register of
- * button8370's touch init (ROM r0), (4) the ByteBuf ctor store order (ROM stores data = NULL first and
- * the _Znam result through r5 = &glyphs) and the TextPrinter_Construct argument order.
+ * SellMenu60::SellMenu60 as a real C++ constructor (ShopState45 pattern, src/shop_02073e80.cpp): base SellBase60
+ * (talk screen 0x60 + vptr), then the members' inline constructors in member order with the
+ * level/page/selected/holdTimer/redraw init list between the window and the page buttons, then the body.
+ * The caller in src/state_machine_02001fe4.cpp declares it as void(void *, StateMachine *).
  */
 }  // extern "C"
 

@@ -2,7 +2,8 @@
 
 Harvest Moon DS (EUR, `ABCP`), NitroSDK 3.0 (`SDK_VERSION 0x03007532`). Everything below was derived from
 `arm9.bin` + `config/eur/arm9/{symbols,relocs}.txt` and public reference sources (no ROM data from other
-games). Tools: `tools/sdk_id/` (see *Reproduce*).
+games). Tools: `tools/sdk_id/` (see *Reproduce*). The report shows the state of this analysis; the library functions
+that were unnamed then have names now (`config/eur/arm9/symbols.txt`).
 
 Deliverables:
 

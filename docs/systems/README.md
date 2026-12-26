@@ -37,7 +37,7 @@ config/eur/renames.txt.
 
 * [scripts-events.md](scripts-events.md): the script VM, natives, the field scene as script host,
   events, letters.
-* [script-commands.md](script-commands.md): the 284 commands of the scripts by number, with parameters.
+* [script-commands.md](script-commands.md): the 315 script commands by number (284 of them named, with parameters).
 * [minigames.md](minigames.md): touch-animal ("console") games, card games, contests, the GBA
   cartridge watch, cooking.
 

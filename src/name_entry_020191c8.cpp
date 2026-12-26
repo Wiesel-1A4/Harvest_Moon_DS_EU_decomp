@@ -342,11 +342,7 @@ NameEntryView *NameEntry_DeletingDtor(NameEntryView *self) {
     return self;
 }
 /*
- * Draft of NameEntry_Update (name entry Update), 93.4% (fmatch): everything matches except the six
- * message-0xA posts (StateMachine_PostMenu4 / StateMenu4Msg above): after the template block
- * copy the ROM loads d.unk4, the name text t0, t1, t2 and then the vptr (registers r1, r2, r0, r5,
- * r3); this source loads t1 first (r2, r3, r1, r5, r0). Every fill/copy order and vptr position
- * gives <= 93.4%. Needed for the rest: char-typed name table s_StateMachine_PostMenu4_1 (NAMEBUF, the ROM
+ * NameEntry_Update, forms the match depends on: char-typed name table s_StateMachine_PostMenu4_1 (NAMEBUF, the ROM
  * reloads it after each char store), const format tables s_NameEntry_Construct_FR.. (`const char *const`),
  * per-loop counters, `(u32)scrollY >> 4`, `int chr` hoisted in the first row block.
  */

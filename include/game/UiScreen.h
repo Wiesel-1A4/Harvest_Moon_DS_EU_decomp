@@ -9,7 +9,7 @@
 /*
  * Harvest Sprite Station screens (states 0x32..0x40, 0x0204B2E0..0x0205226C and the program base class at 0x02053218).
  * Names are the constructor addresses; layouts are only verified where code uses them.
- * The classes are polymorphic, but the original vtables are still data_XXXXXXXX objects, so
+ * The classes are polymorphic, but the vtables are written out as tables (vtbl_*), so
  * constructors/destructors are written as free functions with explicit vptr stores
  * ("explicit-vptr" model, see include/game/GameClock.h) and virtual calls go through
  * the vtable by hand.

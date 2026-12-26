@@ -1,27 +1,14 @@
 /*
- * _ZN11StoreMenu61C1EP12StateMachinei (0x0201AFEC) [UX] draft: the storage menu (states 0x60..0x64) as a real C++
- * constructor in the SellMenu60 pattern (src/sell_menu_0206fc2c.cpp draft): base StoreBase61
- * (MenuState_Construct(self, owner, id, 2) + vptr vtbl_StorageMenu), then the members' inline
- * constructors in member order (message window, level..done init list, page buttons, two
- * ConstructAt2 sprites, tile refs, three touch buttons, cursor, cells, 39 icons, 39 slots, the
- * storage view slot (placement new in the body), two glyph areas, four U16Buf<768> screens without
- * the inline Array ctor, the name buffer), then the body.
- * Compiles to _ZN11StoreMenu61C1EP12StateMachinei (rename to _ZN11StoreMenu61C1EP12StateMachinei; the caller in
- * src/state_machine_02001fe4.cpp declares it void(void *, StateMachine *, int)).
- * Status (helper UXA): 96.8 %, adiff 47 of 1049 lines, same size (1049 instructions); every
- * instruction and register agrees except the chrSize/palSize pair (fixed with u32), what is left is
- * schedule only: the last screen's vt+0x2c store vs the name-buffer vptr store, the
- * MIi_CpuCopyFast `mov r2, r4` slot, the ScreenBuf_CopyFrom arguments interleaved with the first
- * BG1CNT writes in the ROM, the glyph-buffer field stores and the `lsl r6, r7, #5` (ROM after the
- * At(0) vcall). Block limits 60..124 and cc_nopress/nopost: no T or pass gives the ROM.
- * [HX] 98.7 %, adiff 24 (= 5 real spots + pool-word spellings). The `lsl r6, r7, #5` (chr << 5
- * CSE temp) now after the At(0) vcall as in the ROM: GXS_LoadBG1Char called through an inline wrapper
- * StUpload1(p, ofs, sz) - inline arguments are evaluated (At(0) vcall first) before the body's call.
- * Left: (a) last screen arr vptr / name vptr (ROM pass-1 order `ldr vt1; [add c000]; str vt1; ldr vt2`
- * = address of the name store selected before its value; ~15 forms + dead-double splits: no change);
- * (b) glyphs1 `add r6, sp, #0xb8` before the field stores and the TextPrinter `str r0, [sp]` slot.
- * The pool words shown as `data_X+-0x20` / `+0x20` / `s_TabTiles+0x460` are the twice-used
- * addresses written as offsets of their neighbours (globals_data.md [TL]); same values.
+ * StoreMenu61::StoreMenu61 (0x0201AFEC): the storage menu (states 0x60..0x64) as a real C++ constructor in the
+ * SellMenu60 pattern (src/sell_menu_0206fc2c.cpp): base StoreBase61 (MenuState_Construct(self, owner, id, 2) + vptr
+ * vtbl_StorageMenu), then the members' inline constructors in member order (message window, level..done init list,
+ * page buttons, two ConstructAt2 sprites, tile refs, three touch buttons, cursor, cells, 39 icons, 39 slots, the
+ * storage view slot (placement new in the body), two glyph areas, four U16Buf<768> screens without the inline Array
+ * constructor, the name buffer), then the body.
+ * The caller in src/state_machine_02001fe4.cpp declares it void(void *, StateMachine *, int).
+ * GXS_LoadBG1Char is called through an inline wrapper StUpload1(p, ofs, sz): inline arguments are evaluated (the
+ * At(0) vcall first) before the body's call. Addresses such as `s_TabTiles + 0x460` are offsets of a neighbouring
+ * symbol, as in the ROM (globals_data.md [TL]).
  */
 
 #include "game/StorageMenu.h"

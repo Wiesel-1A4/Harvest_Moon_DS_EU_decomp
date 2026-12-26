@@ -28,14 +28,15 @@ The weekday is `t/36000 % 7`, the number of days since the start of the game (cl
 - Day stamp `DayStampObj` (vtable `vtbl_DayStamp`): u16 day count = year*120 + season*30 + day (used by
   the NPC and money records).
 
-The new game starts at year 0, spring, day 1 (index 1), 6:00 (`GameData_InitNewGame` 0x020A30A0).
+The new game starts at year 0, spring, day index 1 (shown as day 2), 6:00 (`GameData_InitNewGame`
+0x020A30A0).
 
 ## Festivals
 
 `tbl_Festivals` (`s_TimeBase_GetFestivalToday_0`, 14 `FestivalRec` {dayOfYear, isGathering, u16}).
 `TimeBase::GetFestivalToday` (0x02099090) returns the festival index of the date or -1;
-`IsGatheringFestival` (0x0209912C) tells whether villagers gather (1) or not (0, e.g. Thanksgiving-type
-days per the header comment).
+`IsGatheringFestival` (0x0209912C) tells whether villagers gather (1) or not (0: Thanksgiving and Pumpkin
+day per the header comment; days of year 13, 89 and 103 in the table).
 
 ## Weather (src/weather_020bc40c.cpp)
 
@@ -51,12 +52,12 @@ chance, summer 13/255, winter 26/255).
 | `Weather_GetToday` / `Weather_SetToday` | 0x020BC488 / 0x020BC4B0 | `GameData::weatherToday` |
 | `Weather_GetTomorrow` / `Weather_SetTomorrow` | 0x020BC49C / 0x020BC4C4 | `GameData::weatherTomorrow` |
 | `Weather_InitNewGame` | 0x020BC4D8 | both days fair |
-| `Weather_IsFairDay(date)` | 0x020BC560 | gathering festival, the day stored in the spouse's `NpcRec::date` (exact day count incl. year, so not a yearly anniversary despite the source comment), or any day up to a pending wedding date (`Marriage_GetWeddingDate`, game-data.md; test `wedding >= date`) of one of 9 characters |
+| `Weather_IsFairDay(date)` | 0x020BC560 | gathering festival, the day stored in the spouse's `NpcRec::date` (exact day count incl. year, so not a yearly anniversary), or any day up to a pending wedding date (`Marriage_GetWeddingDate`, game-data.md; test `wedding >= date`) of one of 9 characters |
 | `Weather_AdvanceDay` | 0x020BC91C | tomorrow becomes today; new tomorrow = fair if `Weather_IsFairDay`, else `Weather_Draw` |
 
 `Weather_AdvanceDay` runs in the field scene's day-start routine `FieldScene_OnNewDay` (0x021185B4), together with
-`GameVars_OnNewDay` (0x020A1360), `GameFlags_OnFieldEnter`, `Tint_InitMain`, the NPC / sprite / animal
-day updates and `ClockHud_Refresh`.
+`GameVars_OnNewDay` (0x020A1360), `GameFlags_OnNewDay` (0x020BBB44), `Tint_InitMain`, the NPC / sprite /
+animal day updates and `ClockHud_Refresh`.
 
 `Map_IsIndoors` (0x020BB31C, map id >= 10) is used by weather-dependent code (snow under the player, pets
 and animals outside, colon blink of the HUD clock).

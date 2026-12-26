@@ -236,7 +236,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   (one more callee-saved register than any draft; ~78 %). [TL] `#if 0` draft, 6 of 49 lines: the
   per-use `add #0x1400` comes from a member-array view path + named `u8 *base` (addressing.md [TL]);
   left base r7 / size r6 vs ROM r6 / r7 (regalloc.md [TL]).
-* [EB] 0x0200ED68 (state 0x71 constructor, draft in src/dvd_list_0200ed68.cpp (was unk_0200dbb4.cpp), ~97 %): only the register
+* [EB] 0x0200ED68 (state 0x71 constructor, draft in src/dvd_list_0200ed68.cpp (was background_0200c190.cpp), ~97 %): only the register
   of the late touch-area constants (0x18 materialised in r2 right before its store, -1 derived from it).
 * [XR] Map entities / sconmap / warps (batch X leftovers, 8 attempts each, no draft unless noted):
   * 0x020E4DDC (sconmap strip mirror, 68.4 %): `for y<4 { u16 *r = scr + 31; for x<16 { a = *r ^

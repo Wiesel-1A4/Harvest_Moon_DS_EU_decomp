@@ -360,16 +360,10 @@ u16 *_ZN9HeapArrayItE2AtEi(HeapArray<u16> *self, int i) {
 
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-/* Draft [UX]: 95.2 %, adiff 32 of 598, size right. Fixed this round: `UiPos_SetShown((UiPos *)((u8 *)self
-   + 0x2eac), 0)` (no CSE with the cursor2 base: -4 bytes), loop 1 initialised `i = 0; off = 0; py8 =
-   0x3800;` before the `for` (off's split-lifetime temp older than py8's: loop 2's off r8 / py8 sb).
-   [VXB] 96.8 %, adiff 23: g_VramFreeOffset declared const (firstWeekday strh), the weekday clock `t` a
-   temporary bound to the helper's const & parameter and the day clock `d` a local of the helper, the
-   cursor's clock a local of CalToday (slots t 0x20 / d 0x24 / today 0x1c, d's vptr stored first).
-   [MXB] MATCH: each sprite's three pos stores go through a block-local element base `e = CAL_AT(self,
-   off)` assigned before the value, so `self + off` is selected before the value (loop 1: its vreg is
-   numbered first -> the ROM's registers; loop 2: in pass-1 pressure mode ties keep the input order, so
-   the add and then the d % 10 chain come before the stores, as in the ROM). */
+/* Forms the match depends on: `UiPos_SetShown((UiPos *)((u8 *)self + 0x2eac), 0)` (no CSE with the cursor2 base);
+   loop 1 initialised `i = 0; off = 0; py8 = 0x3800;` before the `for`; g_VramFreeOffset declared const; the weekday clock
+   `t` a temporary bound to the helper's const & parameter and the day clock `d` a local of the helper; each sprite's three
+   position stores go through a block-local element base `e = CAL_AT(self, off)` assigned before the value [MXB]. */
 static inline int CalFirstCol(const GameClockObj &t) {
     GameClockObj d;
     return ((GameClockObj &)t)->GetTime() / 36000 % 7 - (u32)d->GetDay() % 7;

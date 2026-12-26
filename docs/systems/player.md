@@ -9,8 +9,8 @@ Sources: `include/game/Player.h` (all types below), `include/game/Mover.h`, `src
 (core: construction, update, animation, actions), `src/player_0210e904.cpp` (sub-objects, accessory,
 arrival events), `src/player_0210e8b4.cpp`, `src/player_02113418.cpp`, `src/player_talk_02113214.cpp`,
 `src/player_mine_02113dd0.cpp`, `src/player_events_02114130.cpp` (event checks, palettes, letters).
-Graphics: `/chara/boy.bin` (`src/boy_02127784.cpp`). Batches AD/AE in `docs/idioms/batches.md`.
-Names below are the proposals of the rename list (`renames_part_player.txt`) unless marked otherwise.
+Graphics: `/chara/boy.bin` (`src/boy_02127784.cpp`). Function names are those of the source
+(config/eur/arm9/symbols.txt).
 
 ## Types (Player.h)
 
@@ -26,7 +26,7 @@ Names below are the proposals of the rename list (`renames_part_player.txt`) unl
 | `MapSprite[16]` | | Player+0x370: effect sprites (footprints in snow / on attribute-8 cells) |
 
 Important fields: `action` 0x645 (current action), `unk646` next action (0x22 = none), `prevAction` previous
-action, `loadedAnim` next boy.bin animation (0x4C = none), `unk3C` (Entity) current animation, `unk654` anim
+action, `loadedAnim` next boy.bin animation (0x4C = none), `animSet` (Entity) current animation, `unk654` anim
 flag, `lastStamina` 0x644 / `lastFatigue` 0x640, `pending32B..334` event checks, `litterPenaltyDue` litter flag,
 `sm` 0x20C (field StateMachine; `StateMachine_Post(sm, 0xB)` refreshes the item HUD).
 
@@ -40,12 +40,12 @@ collapsed. Animations: 0 stand, 1 walk, 2 run, 0x22/0x24 carry run/walk, 0x23 ca
 Lifetime and per-frame (`src/player_020fe49c.cpp`):
 - `Player_Init` (0x020FE49C), `Player_Destroy` (0x020FE688), `Player_Delete` (0x020FE6C0).
 - `Player_Reset` (0x020FE700): on map entry; re-inits all sub-objects, accessory, tool animations.
-- `Player_Update` (0x020FEB68, vfunc08, asm): input and actions. `Player_Animate` (0x020FE9D4, vfunc0C)
-  calls Player_UpdateAction (asm, the animation-driven action step: mount/dismount, lifts, throws, arrival
-  events). `Player_Draw` (0x02108E30, vfunc10).
+- `Player_Update` (0x020FEB68, vfunc08): input and actions. `Player_Animate` (0x020FE9D4, vfunc0C)
+  calls `Player_UpdateAction` (0x02107408, the animation-driven action step: mount/dismount, lifts, throws,
+  arrival events). `Player_Draw` (0x02108E30, vfunc10).
 - `Player_OnNewDay` (0x02106C0C): called by FieldScene_OnNewDay (0x021185B4) (day rollover); with fatigue >= 50 the clock
-  is moved to 8:00 and the extra hours restore stamina.
-- `Player_SetAnim(dir, anim, flag)` (0x021072E4, 272 references), `Player_SetAction` (0x021090F0, returns
+  is moved to 8:00 and the extra hours restore stamina and lower fatigue.
+- `Player_SetAnim(dir, anim, flag)` (0x021072E4, 255 call sites), `Player_SetAction` (0x021090F0, returns
   the old one), `Player_SetNextAction` (0x02109100), `Player_SetPrevAction` (0x0210910C).
 - Position: `Player_SetTilePos` (0x02109118), `Player_SyncEntityPos` (0x0210C320), `Player_SyncEntityMap`
   (0x0210C340), `Player_CenterCamera` (0x021090D4), `Player_PosToCell` (0x02106BCC, x >> 11).
@@ -61,13 +61,14 @@ Stamina and fatigue:
   0x3F..0x42), `Player_AddFatigueByKind` (0x02109278), `Player_CheckFatigueLevel` (0x02109294, collapse
   script 0x270 at the maximum, anims 0x44/0x45).
 - `Player_OnToolUse` (0x021093AC): tool use counters, `Stamina_UseTool`, items 0xC7..0xE2
-  used up (count `unk3`), extra fatigue when Weather_GetToday (0x020BC488)() >= 1 outside (guess: bad weather), after 22:00, before 6:00.
+  used up (count `unk3`), extra fatigue in bad weather outside (`Weather_GetToday` (0x020BC488) >= 1),
+  after 22:00 and before 6:00.
 - `Player_Sleep` (0x0210EC14), `Player_CheckCreatureHit` (0x0210E904, creatures 0xB3..0xC2).
 - `Player_ApplyAccessory` (0x0211033C): accessory 0x134 sets maxStamina, 0x135 maxFatigue (70..250 by
   variant), 0x130..0x132 / 0x136 other modifiers.
 
 Holding, carrying and throwing:
-- Held item: `Player_InitHeldItem` (0x0210EF40), `Player_HoldItem` (0x0210EFC4, 60 references),
+- Held item: `Player_InitHeldItem` (0x0210EF40), `Player_HoldItem` (0x0210EFC4, 52 call sites),
   `Player_ShowHeldItemAt` (0x0210F084), `Player_BobHeldItem` (0x0210F144), `Player_MoveHeldTo`
   (0x0210D2CC), `Player_RefreshHeldAtPos` (0x0210C35C), `Player_GetHoldState` (0x0210D488: 1 entity,
   0 item, -1 nothing).
@@ -82,16 +83,19 @@ Holding, carrying and throwing:
   `Player_ThrowCarriedEntity` (0x0210E368). `Player_StartPutDown` (0x0210ED60) starts putting the basket
   or a sellable item down.
 - `Player_ApplyLitterPenalty` (0x02113590): `litterPenaltyDue` is set for a throw and cleared when the item lands
-  on a valid target (basket, NPC, accepting tile...). If it is still set, the villagers of the current
-  map lose friendship (-5; some also -500 affection), entities 0x53..0xAE -5 (maps 45/46), and game counter 0 counts
-  up (scripts 0x344.. at 10, 100, ...). "Litter" is an interpretation of this code.
+  on a valid target (basket, NPC, accepting tile...). If it is still set, the penalty depends on the map:
+  outside (maps 0, 2..9) every villager loses friendship -1 and affection -200 (a few are skipped); inside
+  a house its residents lose friendship -5 (some also affection -500); on maps 0x2D/0x2E the entities
+  0x53..0xAE lose 5 (changed by accessory 0x133). Game counter 0 counts up (scripts 0x344.. at 10, 100,
+  ...). "Litter" is an interpretation of this code.
 
 Basket (Player108, item 0x188; "basket" = 30-item container that is carried and put down, game term):
 `Player_InitBasket` (0x0210F3F8), `Player_IsBasketInReach` (0x0210F530), `Player_PickUpBasket`
 (0x0210F6AC), `Player_PutBasketAt` (0x0210F6E4), `Player_IsBasketInFront` (0x0210F774),
 `Player_BasketAddItem` (0x0210F888), `Player_BasketHasRoom` (0x0210F91C), `Player_StartBasketBounce`
 (0x0210F93C), `Player_UpdateBasket` (0x0210F984), `Player_EmptyBasket` (0x0210FCA4).
-The `unk8E40` object functions (0x0210FCF0, 0x0210FD6C, 0x0210FF8C, 0x02110074) are left unnamed.
+The functions of the `unk8E40` object are `Player340_InitSprite` (0x0210FCF0), `Player340_PutDown`
+(0x0210FD6C), `Player340_Draw` (0x0210FF8C) and `Player340_IsInReach` (0x02110074).
 
 Graphics:
 - `Player_LoadAnimPalette` (0x02114EF4), `Player_LoadItemPalette` (0x02114F30, OBJ palette slot 5),
@@ -104,19 +108,20 @@ Graphics:
 
 Interaction and events:
 - `Player_IsFacingEntity` (0x02109A5C), `Player_FindTalkTarget` (0x02109BC4) ->
-  `Player_GetTalkScript` (0x02113214, name from renames_scripts), `Player_IsEntityNearTile` (0x02109E10),
+  `Player_GetTalkScript` (0x02113214), `Player_IsEntityNearTile` (0x02109E10),
   `Player_IsFacingMapMarker` (0x0210B890).
 - `Player_RunScript` (0x021131DC), `Player_RunArrivalEvent` (0x02110888: script per entered map/warp,
   visit counters for maps 7 and 14), `Mine_RunFloorEvent` (0x02113DD0: mine floor scripts 0x328..).
 - `PlayerEvent_CheckPending` (0x02114B1C) dispatches the `pending32B..334` flags to
-  `PlayerEvent_CheckCounterEvents` (0x02114130, renames_scripts), `PlayerEvent_CheckToolLevelEvents`
+  `PlayerEvent_CheckCounterEvents` (0x02114130), `PlayerEvent_CheckToolLevelEvents`
   (0x02114738), `PlayerEvent_CheckFishingEvents` (0x02114980), `PlayerEvent_CheckAllWonderfuls`
-  (0x02114A70, items 0x22..0x2A) and func_021148dc.
-- Letters (names of 0x02115174 / 0x02117020 / 0x02117058 / 0x021170A8 / 0x02117100 are in
-  renames_scripts: `Letter_CheckDaily`, `Letter_Deliver`, `Letter_Receive`, `Letter_CountNew`,
-  `Newspaper_CountNew`): flag 0x364+id = new letter, 0x4DB+id = read. `PlayerEvent_InitLetters`
-  (0x0211512C, from `GameFlags_Init`), `PlayerEvent_HasBarnAndCoop` (0x02116F5C) is one of the letter
-  conditions. The other condition helpers 0x02116B3C..0x02116FB8 stay unnamed.
+  (0x02114A70, items 0x22..0x2A) and `PlayerEvent_CheckCounter10` (0x021148DC).
+- Letters (`Letter_CheckDaily` 0x02115174, `Letter_Deliver` 0x02117020, `Letter_Receive` 0x02117058,
+  `Letter_CountNew` 0x021170A8, `Newspaper_CountNew` 0x02117100): flag 0x364+id = new letter,
+  0x4DB+id = read. `PlayerEvent_InitLetters` (0x0211512C, from `GameFlags_Init`). The letter conditions
+  are helpers at 0x02116B3C..0x02116FB8: `Letter_AreNineFlagsClear`, `Shipment_*`,
+  `Building_AreAllBuilt` / `Building_AreAllInState`, `PlayerEvent_HasBarnAndCoop` (0x02116F5C) and
+  `HSprite_IsTeamExperienceMax`.
 
 Fatigue mirrors stamina on GameData::unkF (maximum unk29): `Fatigue_AddByKind`, `Fatigue_AddFood`
 (Item_GetFatigueById), `Fatigue_Add`, `Fatigue_AccessoryDelta` (accessory 0x138). Player title: game
@@ -127,20 +132,9 @@ current one, which selects cons_msg 0/0xB + 0x196 ("Learner Lv .." .. "Deity"), 
 ## Globals
 
 - `g_GameData` (0x021C0E20) (GameData): `PlayerData` at +0x0C, basket items `items0B3C`, `unkFBC`, `unk8E40`.
-- `g_Player_Reset_0` (0x64 bytes, `PlayerBss` / `PL_Unk022bc0cc`): the file's .bss = the functions' local
+- `g_Player_Reset_0` (0x64 bytes, `PlayerBss`): the file's .bss = the functions' local
   statics (counters, lift/flight start and target positions), each offset used by one function;
-  Mount/Dismount/UpdateWalk/UpdateRun/LiftHeldItem/LiftCarriedEntity define theirs as `static`
-  (docs/idioms/globals_data.md [PD]).
+  Mount/Dismount/UpdateWalk/UpdateRun/LiftHeldItem/LiftCarriedEntity/ThrowHeldItem/ThrowCarriedEntity
+  define theirs as `static` (docs/idioms/globals_data.md [PD]).
 - `g_KeysHeld` / `g_KeysPressed`: pad held / pressed bits used by the walk/run handlers.
 - `vtbl_Player`: Player vtable. `g_SpriteMgr`: OAM manager used for drawing.
-
-## Comment contradictions found
-
-- `src/player_02113418.cpp` header: "the friendship penalty after a faint". The code ties the penalty
-  to `litterPenaltyDue` (thrown item not landed on a valid target), not to fainting.
-- `PlayerBss` comments call Player_LiftHeldItem (0x0210CF28) / Player_LiftCarriedEntity (0x0210D140) throws; both move the object toward the player
-  and up to height 0x1400 (pick-up lift). The throws are Player_ThrowHeldItem (0x0210D4C0) / Player_ThrowCarriedEntity (0x0210E368). (Fixed in the source [PD].)
-- `src/player_events_02114130.cpp` header calls flag 0x364+id "done" and 0x4DB+id "queued"; the letter
-  list (`src/reading_list_020087ac.cpp`) shows 0x364 = new, 0x4DB = read. FieldScene_OnNewDay (0x021185B4) is described there as
-  the field update; renames_scripts calls it the day rollover (native 0x67).
-- Player.h says Player_UpdateAction "picks the animation"; it is the animation-driven action step.

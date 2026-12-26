@@ -191,7 +191,7 @@ BuildPlacement *BuildPlacement_DeletingDtor(BuildPlacement *self) {
 
 }  // extern "C"
 
-/* ---- 0x0200A52C..0x0200BEA0 (was src/build_placement_0200a52c.cpp; one TU with the constructor: the .data/.rodata ranges interleave, docs/idioms/globals_data.md [DR3]) ---- */
+/* ---- 0x0200A52C..0x0200BEA0 (was src/build_placement_02009f88.cpp; one TU with the constructor: the .data/.rodata ranges interleave, docs/idioms/globals_data.md [DR3]) ---- */
 
 extern "C" {
 
@@ -274,13 +274,6 @@ void SpriteMgr_Add(void *, int, int, void *, int);
 void SpriteMgr_Flush(void *);
 
 }  // extern "C"
- /* 0x0200a52c: 96.0%. Everything matches except the ten message-0xA posts (menu from
- * template s_BuildPlacement_Update_FR with a title and two choices): the ROM loads the second choice (w[1])
- * before the first but stores the first one first, and stores the vtable before `add r0, sp,
- * #d.unk8`; every order of the 6 constructor statements (720 tried), copy orders, param orders,
- * by-value template, pointer/reference aliases and casted vtable stores give the same
- * instructions in another schedule. Text messages (u32 text local + StateMachine_Post(.., 2, 1, 1))
- * and all stack slots match. Needs `}  // extern "C"` around the helper when enabled. */
 /*
  * Message 0xA: opens a WindowMode4 menu from a template with a title (t0) and two choices
  * (t1, t2); the template is copied and filled in inside the constructor, then copied
@@ -571,7 +564,7 @@ void BuildPlacement_Load(BuildPlacement *self) {
 
 }  // extern "C"
 
-/* ---- 0x0200BEA0..0x0200C190 (was src/build_placement_0200bea0.cpp) ---- */
+/* ---- 0x0200BEA0..0x0200C190 (was src/build_placement_02009f88.cpp) ---- */
 
 extern "C" {
 

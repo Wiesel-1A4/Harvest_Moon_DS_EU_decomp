@@ -2,7 +2,8 @@
 
 The commands a script calls by number (CALL, `ScriptRunner_CallNative` in src/scriptvm_021280a0.cpp and
 `FieldScene::CallNative` in src/script_native_game.cpp). The names are ours, taken from what each command does; the
-parameters are in the order in which a script pushes them. "Gives back": the value left on the stack.
+parameters are in the order in which a script pushes them. "Gives back": the value left on the stack. There are 315
+commands; the 31 without a name of ours stand in the second table.
 See [scripts-events.md](scripts-events.md) for the virtual machine.
 
 | number | name | parameters | gives back |
@@ -141,7 +142,7 @@ See [scripts-events.md](scripts-events.md) for the virtual machine.
 | 0x08B | `add_affection` | Person, Number | - |
 | 0x08C | `set_affection` | Person, Number | - |
 | 0x08E | `mark_talked` | Person | - |
-| 0x08F | `set_met_today` | Person, YesNo | - |
+| 0x08F | `set_met` | Person, YesNo | - |
 | 0x091 | `child_affection` | - | Number |
 | 0x092 | `set_wedding_date` | Person, Season, Number | - |
 | 0x093 | `wedding_today` | Person | YesNo |
@@ -149,7 +150,7 @@ See [scripts-events.md](scripts-events.md) for the virtual machine.
 | 0x095 | `mark_given` | Person | - |
 | 0x096 | `talked_today` | Person | YesNo |
 | 0x097 | `talked_here` | Person | YesNo |
-| 0x098 | `met_today` | Person | YesNo |
+| 0x098 | `has_met` | Person | YesNo |
 | 0x099 | `given_today` | Person | YesNo |
 | 0x09A | `current_screen` | - | Number |
 | 0x09B | `show_screen` | Number | Number |
@@ -291,3 +292,45 @@ See [scripts-events.md](scripts-events.md) for the virtual machine.
 | 0x139 | `load_item_colors_at_level` | Item, Number | - |
 | 0x13B | `set_position` | Person, Number, Number | - |
 | 0x13C | `resume_player_action` | - | - |
+
+Details that the table does not show:
+
+* 0x073 `next_picture` does nothing in this version.
+* 0x085 `has_room` ignores its last number. 0x0DC `sprite_timer_full` ignores the person and 0x104 `multiply_income` the
+  number: it sets the multiplier of the next income (`GameDataFBC::incomeMultiplier`) to a random 2..5.
+* 0x08A `affection` leaves nothing on the stack for anyone but a villager or a farm animal, 0x094 `anniversary_today`
+  nothing when the player is not married.
+* 0x096 `talked_today` and 0x099 `given_today` read flags that `HumanNpc_DailyUpdate` clears; 0x097 `talked_here` is also
+  cleared when the villager goes to the next stop; 0x098 `has_met` is never cleared.
+
+## Commands without a name
+
+| number | parameters | gives back | what the code does |
+|---|---|---|---|
+| 0x021 | Person, Number | - | sets the sprite flag byte 0x1D of the figure |
+| 0x023 | Person, Number, YesNo | - | like `pose` (0x022), with a flag for keeping the current frame |
+| 0x072 | - | YesNo | player: ends the actions of Player+0xB4 / +0xFC (carrying) with animation 0x23; 0 if there was none |
+| 0x075 | Number | - | nothing |
+| 0x07D | Item, Number | YesNo | always 1 |
+| 0x08D | Person | Number | `NpcRef::GetCounter`: days since the last talk or gift |
+| 0x090 | - | Number | `Marriage_GetSpouseValue2` |
+| 0x0AF | - | - | `MineGrid_EraseTopPatch` |
+| 0x0CB | - | YesNo | the player has a DVD player and at least one DVD (game flags 0x47..0x33A) |
+| 0x0CC | - | YesNo | any of the game flags 0x689..0x6BD is set |
+| 0x0CD | - | YesNo | `Maker_HasReadyProduct(2)` |
+| 0x0D4 | - | YesNo | the lumber shed or the stone shed stands |
+| 0x0DB | Person | Number | a value of a Harvest Sprite (accessor v10), 0 for others |
+| 0x0E2 | Person, Number | - | adds to a value of a Harvest Sprite (Add10) |
+| 0x0E3 / 0x0E4 | Animal / Animal, Number | Number / - | reads / writes a value of a farm animal (accessors vF0 / vF4) |
+| 0x0F2 | - | Number | kind of the animal that is due to be born or hatched |
+| 0x10F / 0x110 | Number | YesNo / - | tests / sets the game flag 0x6BE + number |
+| 0x111 | Number | - | sets the game flag 0x33B + number |
+| 0x112 | - | YesNo | the byte FieldScene+0xC03 is not 0 |
+| 0x11A | - | Number | number of basement rooms |
+| 0x11B / 0x11C | Number / Number, Item | Item / - | season stone of a basement room: reads / sets it |
+| 0x12A | Slot, Number, Number | Number | puts string b of cons_msg block 0xA into the slot, gives back c * 0x260 + b |
+| 0x130 | - | Number | `GameCounter_Get(0xD)` |
+| 0x131 | - | Number | reads and clears GameData+0x8E46; 1 if one of the two words at +0x8E50 is not -1 |
+| 0x136 / 0x137 | - | - | player action 0x17 or 0x16 / 0x19 or 0x18, depending on FieldScene+0xC09 |
+| 0x13A | Person | - | clears the byte 0x37 of the figure |
+| 0x13D | - | YesNo | FieldScene+0xC09 is 0x10, 0x11, 0x13 or 0x14 |

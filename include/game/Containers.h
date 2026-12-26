@@ -10,7 +10,7 @@
  *
  * The virtual functions are only declared here: their instances are defined by explicit
  * specialization in the source file that owns them, so that no vtable is emitted (the
- * original vtables are still data_XXXXXXXX objects). mwcc vtable layout: {0, 0, D1, D0, ...};
+ * vtables are written out as tables, vtbl_*). mwcc vtable layout: {0, 0, D1, D0, ...};
  * the vptr points at D1.
  */
 

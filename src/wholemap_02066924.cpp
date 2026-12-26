@@ -1,4 +1,4 @@
-// Harvest Sprite map selection screen (SpriteHelpers.h): Update (asm) and virtual functions.
+// Harvest Sprite map selection screen (SpriteHelpers.h): Update and virtual functions.
 
 #include "game/SpriteHelpers.h"
 #include "game/GameData.h"
@@ -60,14 +60,7 @@ void TalkScreenSub_DrawMain(TalkScreenState *self, int arg);
 void TalkScreenSub_VBlank(TalkScreenState *self, int arg);
 void TalkScreenSub_PostVBlank(TalkScreenState *self, int arg);
 
-/*
- * Draft of SpriteMapScreen_Update (SpriteMapScreen Update), 96.6% (fmatch): control flow, stack slots,
- * literal pools and all message-8 posts match. Left: the ten message-10 posts (MapMenuMsg):
- * the ROM gives t2 r0 and t3 r6 and stores the vptr before `add r0, sp, #d.unk8`, this source
- * gives t2 r6 / t3 r0 (fill order w[1] before w[0]: 96.5%). Vptr loaded last only when the
- * constructor stores it after filling the template copy; the UiScreenMsg.h StateMenu4Msg
- * (vptr in the init list) loads it second (92%).
- */
+/* SpriteMapScreen_Update: the Update of the map on which the player picks where a team works. */
 
 /* Message 8 with a constant text (no buttons), loaded before the vptr: text through a local. */
 #define MAP_TEXT(t)                                           \

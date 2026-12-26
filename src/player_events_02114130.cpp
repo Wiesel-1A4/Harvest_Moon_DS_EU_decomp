@@ -537,7 +537,7 @@ void PlayerEvent_InitLetters(void) {
 }
 
 /*
- * Daily letter check (called by the field scene's update FieldScene_OnNewDay): every letter id
+ * Daily letter check (called at the start of a day by FieldScene_OnNewDay): every letter id
  * 0..0x176 that is neither new (flag 0x364 + id) nor received (flag 0x4DB + id) gets its
  * condition tested and is delivered with Letter_Deliver when it holds; then the date, villager
  * friendship/affection and counter based letters.

@@ -313,7 +313,6 @@ SaveStreamObj *SaveReader_Dtor(SaveStreamObj *self) {
 }
 
 // 0x020b67ec
-/* Draft of 0x020b67ec (MID-B): 94.8 % aligned (adiff 18 of 346 lines, one instruction short): the ROM initialises error and the loop counters i by reloading the spilled used0 / found slots (ldr r4, [sp, #0x2c]; ldr sl, [sp, #0x1c]) and materialises a fresh mov #1 for the backup-type ternary; here a constant temp is copied (mov r4, r0; mov sl, r0) */
 BOOL Save_ReadSlotInfos(void *out) {
     MI_DmaFill32(3, out, 0, 0x50);
     BackupLock lock;

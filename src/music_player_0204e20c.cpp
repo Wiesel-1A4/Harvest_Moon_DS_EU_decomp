@@ -64,19 +64,9 @@ void TextWindow_LoadVram(void *self);
 void __cxa_vec_cleanup(void *array, int count, int size, void (*dtor)(void *));
 
 /*
- * Draft of MusicPlayer_Construct (DIFF 40.3%, size 0x614 vs 0x62c). Differences: the PostText message gets
- * text/vptr/8 in r4/r1/r0 (ROM: r8/r5/r4 with the vptr/type stores after the temporary's zeroing),
- * because mwcc keeps the second button pointer (self + 0x2400) alive in r5 and reuses it for
- * unk2480 / &button2400 / its touch fields (ROM recomputes `add rX, r6, #0x2400` and instead reuses
- * the constants 8 and 0x18 left in r4); the screen address self + 0x1DB0 is CSE'd across the
- * element loop into a stack slot (ROM recomputes it); in the loop &elems[i].obj becomes one hoisted
- * pointer induction variable (ROM: offset i * 32 in a stack slot, base self + 0x2490 re-added).
- * Spill slots of i / tile / c0 / c1 already match with `u16 c1; u16 c0;` declared before `tile`.
- * [UX] now 99.2 % (3 lines): the Sprite_GetEndTile argument spelled through a `const u8 *` base (the
- * third spelling keeps the shared i * 32 IV); `u32 tile = (u16)(...)` (4-byte spilled local: its
- * reload is no longer ordered after the outgoing-argument store). [VX] MATCH: `c0 = chr; c1 = chr + 1;`
- * written inside the j loop (loop-invariant, hoisted into the preheader after `j = 0` and the field
- * address hoists - the c1 spill store then follows `mov sb, #0; add r8, r6, #0x3ac` as in the ROM).
+ * MusicPlayer_Construct, forms the match depends on: the Sprite_GetEndTile argument is spelled through a
+ * `const u8 *` base (the third spelling keeps the shared i * 32 induction variable); `u32 tile = (u16)(...)` is a
+ * 4-byte spilled local; `c0 = chr; c1 = chr + 1;` stand inside the j loop, where mwcc hoists them behind `j = 0`.
  */
 
 namespace mpret {
@@ -87,7 +77,6 @@ extern "C" TextRenderer *TextRenderer_Construct(TextRenderer *self, int main);
 }
 
 // 0x0204e20c
-/* draft: */
 MusicPlayer *MusicPlayer_Construct(MusicPlayer *self, StateMachine *owner) {
     MenuState_Construct(self, owner, 0x3d, 1);
     self->vtable = vtbl_MusicPlayer;
