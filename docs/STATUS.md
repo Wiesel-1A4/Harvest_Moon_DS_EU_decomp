@@ -45,9 +45,10 @@ All code and data are linked from relocatable objects, so the layout can change:
 
 ## Open work
 
-* **Names**: about 890 of 8,150 data symbols are still called `data_XXXXXXXX` (mostly unused copies of class tables and
-  single constants), about 270 have the name of the function that uses them and a number (`s_Foo_Update_0`), and several
-  hundred `unkXX` fields have no meaning yet.
+* **Names**: about 890 of 8,150 data symbols are still called `data_XXXXXXXX`: about 490 tables, 270 variables, 75
+  single values, 40 class tables and a few unused zero words. About 710 of them are referenced by code or other data.
+  About 270 more have the name of the function that uses them and a number (`s_Foo_Update_0`), and several hundred
+  `unkXX` fields have no meaning yet.
 * **Types**: some tables are still plain words or bytes where a record type would say more.
 * **Duplicate types**: `include/game/AnimalRef.h` against the copy in src/animal_0209e580.cpp;
   TextWindowTouch / TextWindowButton against UiTouchArea / UiButtonY (TextPrinter.h); `ButtonSpriteRaw`
