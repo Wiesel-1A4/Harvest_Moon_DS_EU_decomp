@@ -1,8 +1,8 @@
 # Matching guide
 
-How the assembly of this game was turned into C++ that compiles to the exact original bytes. The work is done except
-for four functions ([STATUS.md](STATUS.md)); the method, the tools and the compiler rules also apply to other games built
-with CodeWarrior for DS. This file is the core; the rules are in `docs/idioms/*.md` (index at the end) - read the topic
+How the assembly of this game was turned into C++ that compiles to the exact original bytes. The work is done
+([STATUS.md](STATUS.md)); the method, the tools and the compiler rules also apply to other games built with CodeWarrior
+for DS. This file is the core; the rules are in `docs/idioms/*.md` (index at the end) - read the topic
 file that fits the diff you are looking at.
 
 ## Facts about this binary
@@ -260,5 +260,5 @@ When a near-miss resists ordinary source variants, these solved whole families (
 | `items_structs.md` | halfword copies, by-value items, templates | Item copies (high halfword first, CopyItem), items passed by value, aggregate initializers from .rodata templates, copy-construction vs assignment, zeroing unions |
 | `loops_arith.md` | loop shape, arithmetic idioms | strength reduction pragma, hoisting one level, IV order, zero loops, `smulbb`, `* -1`, `%`, `/ 2` vs `>> 1`, u16 shifts, palette blends, float `_ffix` |
 | `libraries.md` | libs/ files | NitroSystem 1.2/sp3 (reverse order, defer_codegen), NitroSDK pragmas, MSL 2.0/base, runtime asm (asm2mnem), exceptions |
-| `unsolved.md` | before starting on one of the four remaining functions | the hard cases: what was tried, what worked, what is left |
+| `unsolved.md` | when a function resists everything else | the hard cases: what was tried and what finally worked |
 | `batches.md` | a `[tag]` or an old "Batch X idioms" reference | batch tag → files and headers of that round |

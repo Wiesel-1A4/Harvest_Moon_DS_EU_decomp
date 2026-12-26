@@ -93,7 +93,7 @@ deeper (stack_frames.md) [BB, BE].
   ...` (vptr and t2 registers still swapped; 60 permutations scored) [BE].
 * Diary (0x02012BA8): message 10 loads t2/t3 in another order per language (2/4/1: w1 first; 3/5: w0
   first) [BE].
-* Open message cases: unsolved.md (0x020330D4); 0x02019B94, 0x0200A52C, 0x02048BCC, 0x02066924
+* 0x020330D4 matched [FM] (scheduling.md); 0x02019B94, 0x0200A52C, 0x02048BCC, 0x02066924
   and 0x020647E8 matched [N2] (below).
 * **Why the vptr/type store lands after the `add rX, sp, #d+N` [M9]** (scheduling.md "How mwcc
   schedules"): the order is decided in the *pre-RA* scheduling pass. With the cc_nopost compiler

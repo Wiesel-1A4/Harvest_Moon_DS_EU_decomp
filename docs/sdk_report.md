@@ -229,8 +229,8 @@ Decompilation status (batch L4): all MSL C files are C (`// mwcc: 2.0/base`; pri
 `RUNTIME_ll_div.c` = `_ll_mod`…`_ull_mod`, `RUNTIME_u32_div_f.c`, `RUNTIME_ARM_semihosted_console_io.c` ends at
 0x02145EEC, `RUNTIME_CPLUS_ExceptionHandler.cpp` = 0x02145EEC–0x02147348); the hand-written asm is readable
 inline asm (see MATCHING.md), `func_02144e98` is `_feq` (returns 1 and sets Z when equal; pokediamond's
-`_feq` label is the inverse). C++ EH runtime: everything except `UnwindStack` (0x8a8, + its dsd-split
-8-byte tail 0x02146DBC) and `HandleUnexpected` (one swapped instruction pair) is C++; names found from the
+`_feq` label is the inverse). C++ EH runtime: everything in RUNTIME_CPLUS_ExceptionHandler.cpp
+is C++, including `UnwindStack` and `HandleUnexpected`; names found from the
 calls mwcc emits: `__end__catch` 0x02147320, `__rethrow` 0x0214789C (hand-written asm, like the register
 restore 0x0214786C), `__throw_catch_compare` 0x02147570. `__cxa_vec_ctor`/`__cxa_vec_cleanup` and the
 array-destructor helper 0x021473B8 match as C++ only with `-Cpp_exceptions on` (see MATCHING.md) and stay asm.

@@ -39,12 +39,12 @@ also reached from the telephone menu.
 | 0x46 | src/shop_02075478.cpp | Gotz | **`ShopState46::ShopState46`** 0x02075478 |
 | 0x47 | src/shop_02076b70.cpp | Vesta's farm (`s_Goods_VestaFarm`) | **`ShopState47::ShopState47`** 0x02076B70 |
 | 0x48 | src/shop_menu_0206e630.cpp | Van's shop, the `ShopMenu` class (`s_Goods_Van`) | **`ShopState48::ShopState48`** 0x0206E630 |
-| 0x49 | src/shop_02081078.cpp | Thomas: meals (`s_Goods_Thomas`) | **`Shop49_Construct`** 0x02081078 |
+| 0x49 | src/shop_02081078.cpp | Thomas: meals (`s_Goods_Thomas`) | **`ShopState49::ShopState49`** 0x02081078 |
 | 0x4A | src/shop_02079a80.cpp | Jet, entity 0xAC (`s_Goods_Jet`) | **`ShopState4A::ShopState4A`** 0x02079A80 |
 | 0x4B | src/shop_0207c708.cpp | Roller, entity 0xA8: goods for medals (recipe books; `s_Goods_Roller`) | **`ShopState4B::ShopState4B`** 0x0207C708 |
 | 0x4C | src/medal_shop_0207b178.cpp | medal exchange | **`MedalShop_Construct`** 0x0207B178 |
 | 0x4D | src/shop_02072dc8.cpp | Blue Bar (`s_Goods_BlueBar`): meals; buying may raise NPC 3's (Muffy) affection | **`Shop4D_Construct`** 0x02072DC8 |
-| 0x4E | src/shop_020801e4.cpp | beach cafe (`s_Goods_BeachCafe`): meals (spaghetti 0xB3) | **`Shop4E_Construct`** 0x020801E4 |
+| 0x4E | src/shop_020801e4.cpp | beach cafe (`s_Goods_BeachCafe`): meals (spaghetti 0xB3) | **`ShopState4E::ShopState4E`** 0x020801E4 |
 | 0x65 | src/sell_menu_0206fc2c.cpp | selling from the rucksack | **`SellMenu60::SellMenu60`** 0x0206FC2C |
 
 Every shop TU has the same vtable layout, named `ShopNN_Dtor`, `_DeletingDtor`, `_Update`,

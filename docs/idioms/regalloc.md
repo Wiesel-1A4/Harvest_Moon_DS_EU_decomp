@@ -783,18 +783,18 @@ never become a newer node (every named copy is coalesced back into it), so add o
   only "v76 numbered 58.5-59.5" or "anim numbered above v76" (anim is uninitialised-live from entry, so
   its edge stays) - with no control-flow merge between the switch head and case 3 no source form gives
   `save` a node.
-* UnwindStack 0x02146514 (94.6 %, 30 lines, open) [JX]: all differences are p (v161) and the switch index:
+* UnwindStack 0x02146514 (94.6 %, 30 lines; solved, see [FM] at the end) [JX]: all differences are p (v161) and the switch index:
   p must be coloured after the index / catcher reloads (sim `--add v161-r0`, or FXC's 11 flag-temp edge
   cuts). Selection order puts the twice-assigned `reg` statement's `and rF, r7, #K` before the call argument
   `add r0, p, #1`; IRO forward-substitutes every `p + 1` local/`p++`/comma form into the call, so the `and`
   stays first; the press1 compiler gets the add first but p then lands in r1.
 * **Spill cost of a counter decides the callee-saved rotation; a [GY] split inside a loop adds 16** [JX]
-  (shops 0x49 / 0x4E, still 99.7 %): with 26 dead doubles before the do-while test the `mul` comes out
+  (shops 0x49 / 0x4E, then 99.7 %, solved in loops_arith.md [FM]): with 26 dead doubles before the do-while test the `mul` comes out
   (split between `and i` and the test) but i's cost rises 40 -> 56 (a new weight-8 block where i is
   upward-exposed used), so n (44/60) is pushed before i (56/59) and i/icon/n rotate (95.0 %). `sim.py
   --cost v86=44` (any cost <= 44) gives the ROM; raising n's cost does not. Every loop form (do/while/for/
-  `for(;;)`+break/goto with the split) gives weight 8 - the ROM's weight-1 test block (FIN oracle) is still
-  unexplained.
+  `for(;;)`+break/goto with the split) gives weight 8 - how to get the ROM's weight-1 test block (FIN
+  oracle): loops_arith.md [FM].
 ## Round 18 UI [HX]
 
 * **Real constructor of a class with a destructible member: `this`-based addresses are not CSE'd by the
@@ -890,7 +890,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
   1` keep one node; a parameter copy is propagated away first); it takes variables in order of their first
   *definition*; @-temp bands, oldest (highest vreg) first: BuildflowGraph / inline temps, LICM temps, CSE temps
   (typcon of int locals included), split temps.
-* UnwindStack 0x02146514 (still 94.6 %): IRO_ExpressionPropagation
+* UnwindStack 0x02146514 (then still 94.6 %, solved in [FM]): IRO_ExpressionPropagation
   FUN_00568650 propagates a non-copy RHS only if the variable has exactly one use in the flow node and no use in
   another node; IRO_PropagateSelfAssignments FUN_00569e90 pushes `p++` into every use it alone reaches; comma /
   embedded assignments in call arguments become separate statements before the call. The ROM needs the call
@@ -909,3 +909,13 @@ never become a newer node (every named copy is coalesced back into it), so add o
 * **opt_lifetimes off merges split lifetimes into one node** [OX] (UnwindStack): `#pragma
   opt_lifetimes off` around a function joins the per-case flag variables into one node (and unrelated reused
   variables too) - a quick probe whether a register difference comes from IRO_SplitLifetimes.
+## The last four functions [FM]
+
+* **Keep `p + 1` in front of a flag** [FM] (UnwindStack 0x02146514 MATCH): the pointer p had 20 neighbours because it was
+  alive in 11 flag computations, so it was coloured before the switch index. IRO forwards a single-use `q = p + 1` into
+  the call, and the address-mode propagation (FUN_005134f0) moves the add into the call's `mov r0` - but only if it can
+  replace *all* uses, and it replaces them only in adds, moves, loads and stores. A second use in another operation
+  that dies afterwards keeps the add: `char *args = p + 1; long *first = (long *)&x; reg = ...; p = Decode(args, first);
+  if (reg != LATE_ZERO(args - (char *)first))`. The cast in `(long *)&x` is needed (the plain address is propagated);
+  without `first` the two argument instructions come out in the other order. Seven of the 11 flags are enough
+  (13 neighbours or fewer).

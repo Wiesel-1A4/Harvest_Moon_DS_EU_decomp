@@ -84,12 +84,12 @@ Library files override the compiler with a `// mwcc: <version> <flags>` line.
   `#pragma exception_arm` (the form of CodeWarrior's own ExceptionHandler.cp) gives the ROM's block boundary
   right after the call (tscan matched only at T=2..7), no code. With exceptions off the pragmas do nothing.
   UnwindStack 0x02146514: the same pragmas at the top/end of its body fix every `cmp flag, #0` placement
-  (draft now 30 lines, size right; left: action pointer r0 / switch index r1 vs ROM r2 / r0 - the per-case
+  (30 lines left at that time, solved in regalloc.md [FM]: action pointer r0 / switch index r1 vs ROM r2 / r0 - the per-case
   `and rX, r7, #0x20` flag temps are selected before `add r0, p, #1`; `sim.py --cut` of those 11 edges = ROM).
   An if/else adding the offset in each arm (`if (reg) ptr = regs[x] + off; else ptr = mem + off;`) is the
   ROM's case 9.
 * **The runtime TU's compiler cannot be pinned down** [PX]: RUNTIME_CPLUS_ExceptionHandler.cpp's 13 matched
   functions match with every 2.0 (base ... sp2p4) and with no 1.2 / DSi compiler, and every 2.0 gives the same
-  UnwindStack (94.6 %), so a per-file `// mwcc:` version does not help it; no flag or pragma does either
+  UnwindStack, so a per-file `// mwcc:` version does not help it; no flag or pragma does either
   (unsolved.md [PX]). DSi compilers (tools/mwccarm/dsi/*) run under fmatch (`--cc dsi/1.2`) but push no r3 pad
   register / use other frame sizes: nothing in this ROM was built with them.

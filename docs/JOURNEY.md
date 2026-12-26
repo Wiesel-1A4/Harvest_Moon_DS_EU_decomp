@@ -13,8 +13,8 @@ projects (see Credits in the [README](../README.md)).
 
 | | |
 |---|---|
-| Functions done | **5055 / 5059 (99.92 %)**, of which 4980 (98.4 %) are C/C++ and 75 are library assembly |
-| Code bytes done | **99.55 %** (0x146310 of 0x147ACC), 98.7 % in C/C++ |
+| Functions done | **5059 / 5059**, of which 4984 (98.5 %) are C/C++ and 75 are library assembly |
+| Code bytes done | **all** (0x147ACC), 99.2 % in C/C++ |
 | ROM | byte-identical, SHA1 `c7613da8…` |
 | Source | 372 game files (52 of them villager schedules), 119 library files, 93 headers of the game |
 | Data | all tables and texts are defined in the source, in 354 files; pictures inside the program come from the ROM |
@@ -31,7 +31,8 @@ projects (see Credits in the [README](../README.md)).
 | long tail | credits, pets, console pen tests, C++ runtime | 99.1 % / 93.0 % |
 | | **Player_Update (32 KB) matched** with dead `double`s | 99.5 % / 96.4 % |
 | | aliasing, single-definition locals, hidden parameters | 99.9 % / 98.3 % |
-| end | **ContestEntry_Update (16 KB) matched** | 99.92 % / 99.55 % |
+| | **ContestEntry_Update (16 KB) matched** | 99.92 % / 99.55 % |
+| end | the last four: two shops, the card list, the C++ runtime's stack unwinder | **100 % / 100 %** |
 
 ## Phase 1 – a ROM that rebuilds before anything is decompiled
 
@@ -104,11 +105,10 @@ Each discovery solved a whole family of functions:
   its own register and dependence chain, and the allocator deletes the copy. ContestEntry_Update matched.
 * **Compiler versions and flags** [PX]: a sweep of every mwccarm release and about 230 flags and pragmas on the
   remaining functions changed nothing. All 2.0 releases from sp1 to sp2 give identical code for them.
-* **Impossibility** [XS]: for the shop constructors, the decoded cost rule indicates that no source form reaches
-  the ROM's register order with the unpatched compiler.
+* **Impossibility** [XS]: for the shop constructors, the decoded cost rule indicated that no source form reaches
+  the ROM's register order with the unpatched compiler. This was wrong (phase 7).
 
-What is left are four functions that each need one compiler behaviour no source form was found for
-([STATUS.md](STATUS.md)).
+At this point four functions were left. Each needed one compiler behaviour no source form was found for.
 
 ## Phase 6 – the data
 
@@ -126,6 +126,24 @@ The functions were done, but about 70 % of the tables and texts still came from 
 * **Pointers as numbers**: a table can match although it holds an address as a plain number. It breaks when the code
   moves. tools/pointer_check.py compares the relocations of the objects with the known ones.
 
+## Phase 7 – the last four functions
+
+After the data was done, the four functions got another try, and all four matched on one day. What was different:
+
+* **A random search on small pieces.** A script wrote thousands of equal versions of one loop and compared each with
+  the ROM (about 40 per second). It found a natural form with the "impossible" `mul` within a minute. The form did not
+  fit elsewhere, but it proved that the instruction does not need a patched compiler.
+* **Code that vanishes late** [FM]. mwcc removes useless code at several points. What it removes early has no effect at
+  all; what it removes late has already changed its decisions. `(int)((u64)x << 32)` is always 0, but mwcc notices
+  only after it has selected the instructions. A read or a second use hidden in it can renumber a stack slot or keep
+  an addition in place, and no instruction is left.
+* **The names of the compiler's switches.** The table of pragma names in mwccarm.exe led to
+  `opt_optimizecontrolflow`. With it off, a branch that is never taken survives until the loops have been
+  measured and is gone in the output. That made the two shop constructors match.
+
+These four are exact, but they are stand-ins: the original programmers surely wrote something simpler
+([STATUS.md](STATUS.md)).
+
 ## Lessons for other projects
 
 1. Get a byte-identical rebuild first; then every change is testable.
@@ -138,5 +156,7 @@ The functions were done, but about 70 % of the tables and texts still came from 
 5. Keep one source of truth: every rule goes into one place, with an example address, so later work starts
    where earlier work stopped.
 6. Yields fall steeply at the end. The last few functions are worth it only when a new idea comes along.
+7. Do not write "impossible" too early. A rule that seems to exclude every source form may only exclude the forms
+   that were tried.
 7. Do not trust address-like data. Values that only look like pointers do not disturb a matching build, but
    they break as soon as the layout moves.

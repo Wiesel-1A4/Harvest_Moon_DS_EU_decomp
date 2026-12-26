@@ -776,7 +776,7 @@ validated model, the patched compilers and the analysis scripts):
   post-RA peephole's def table is per pcode block, so it forwards a reload / folds a mask only when the
   rematerialised zero def is in the same block. A [GY] split inside the message copy constructor (`b5 = t.b5;
   <26 doubles>; value = v; b4 = t.b4; ...`, in a private copy of StateMsgArg) gives the ROM's message bytes;
-  the split then swaps two spill slots (open, unsolved.md).
+  the split then swaps two spill slots (solved, see [FM] at the end).
 * Pass 1 sinks a frame-address `add rX, sp` below three critical stores when a call follows in the same
   block, also without pressure mode [KX] (StoreMenu61::StoreMenu61 glyphs1 +0x6D4): the ROM's early
   `add` means a block end before the `_Znam` call (22 dead doubles there give it but break the code after).
@@ -787,7 +787,7 @@ validated model, the patched compilers and the analysis scripts):
   0x124-0x158), T=100 is otherwise clean: one `double` (+4) with the [VX] `tv_` pointer local, or three floats without
   it, placed *before* `UiButtonSprite_Construct(p)` in that member's ctor; the same count between the call and the vptr
   store breaks the following stores (23 lines). Try both sides of the nearest call.
-* **Pass-2 alias records, from mwccarm** [LX] (SellMenu/StoreMenu61::StoreMenu61 TextPrinter slot, open): the dependence
+* **Pass-2 alias records, from mwccarm** [LX] (SellMenu/StoreMenu61::StoreMenu61 TextPrinter slot, solved in [MX]): the dependence
   test FUN_004ff0e0/140 -> FUN_00559a20 compares only the pcodes' alias records (+0x1c). A load/store pcode without a
   record gets the worst-case set DAT_0063bb40 (kind 2) in FUN_00598a40; make_alias (FUN_00559450) returns the
   worst-case set itself for an access past its object's size and adds the whole object to it; kind 1 vs kind 2 =
@@ -880,3 +880,15 @@ validated model, the patched compilers and the analysis scripts):
   opt_generateconditionalassignments, opt_scalarizeliveranges, opt_decomposeaggregates, opt_unpromotetypes,
   opt_foldconstants, opt_repositioncode, optimization_level, optimize_for_size and the inline_* limits.
   Check a new pragma with `-w on,illpragmas` (fmatch builds with `-w off`, which hides "illegal #pragma").
+## The last four functions [FM]
+
+* **A zero that mwcc learns late: `(int)((u64)x << 32)`** [FM] (CardListMenu_Update 0x020330D4 MATCH, UnwindStack 0x02146514
+  MATCH). IRO keeps the shift; pcode expansion (FUN_00511080) turns the low word into the constant 0, and the read of x
+  is dead from then on. So x has a use during IRO and instruction selection, but not in the output. It leaves no trace
+  only where the 0 meets a constant 0 that is there anyway: stored next to other zeros (`b4 = a`) or compared
+  (`flag != LATE_ZERO(x)` for `flag != 0`). In an `add`, `orr`, `eor` or `sub` an `#0` operand stays visible.
+* **Swapping two spill slots** [FM] (CardListMenu_Update): slots follow the numbers of the split-off base adds, which are
+  given out block by block, backwards inside a block. A late-dead read of a field at self+0x2xxx *after* the load at
+  self+0x3xxx in the same block numbers the 0x2000 base first. A read before that load gives the other order.
+* **13 dead doubles are enough there** (13 to 33 work): the number only has to move the 100-pcode split to the right
+  statement.

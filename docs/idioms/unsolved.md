@@ -3,34 +3,20 @@
 > Names of helpers, and of scripts that are not in `tools/`, belong to experiments that are not part of
 > this repository.
 
-The functions that resisted longest, with what was tried and what finally worked. Four are still in assembly (first
-section); the entries after it are a record of the work, so "still asm" and draft percentages in them are the state at
-that time. Batch tags in brackets.
+The functions that resisted longest, with what was tried and what finally worked. All of them match today. The entries are
+a record of the work, so "still asm", "open" and draft percentages in them are the state at that time. Batch tags in
+brackets.
 
-## Final state: the four functions still in asm
+## The last four functions: solved [FM]
 
-Every other function named in this file matches today. Only these four remain, each analysed down to one compiler behaviour,
-with a patched-compiler oracle that produces the exact ROM bytes:
-
-* **Shop49_Construct 0x02081078 / Shop4E_Construct 0x020801E4** (99.7 %, `mul` vs `smulbb` in the loop
-  test). Needs a pcode-block boundary between `and i, #0xff` and the test's mul at post-RA-peephole
-  time (FUN_0058aab0 needs both operand defs in one block), in a block of weight 1. Every in-loop
-  statement gets weight 8^(IRO loop depth) (IroLinearForm FUN_00548420 / FUN_005483d0) and new blocks
-  inherit the current statement's weight, so at weight 8 the counter's spill cost is ≥ 56 (three
-  unavoidable runs) while the ROM's colouring needs ≤ 44 (sim.py). Ruled out: dead-double splits
-  (95 %), rotated loops, goto loops, every loop pragma, counter-loop marking, optimize_for_size, inline
-  asm (switches IRO off), exceptions, ~45 in-block forms.
-* **CardListMenu_Update 0x020330D4** (98.6 %, two spill slots swapped).
-  The message bytes need the zero def invisible to the post-RA value-range analysis FUN_00589d70
-  (same-block defs, follows `_mov` copies) – achieved by a dead-double split – but the split moves the
-  numbering of two large-offset base adds, and spill slots follow node numbers. Every zero spelling
-  selects to a visible `mov #0`.
-* **UnwindStack 0x02146514** (94.6 %, 30 lines; `#if 0` draft in its file). Address-mode propagation
-  (FUN_005134f0) sinks an early `p + 1` into the call argument, and pass 1 picks the flag `and` first
-  (FUN_004ff590: critical, then successors freed, height, class, ready order); both patched out give
-  18 lines.
-
-A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX] below).
+* **ShopState49 constructor 0x02081078 / ShopState4E constructor 0x020801E4** (`mul` vs `smulbb` in the loop test): the
+  test block must have weight 1 and start at a 100-pcode split. Two branches that are never taken put the test
+  outside the loop as IRO sees it (loops_arith.md [FM]).
+* **CardListMenu_Update 0x020330D4** (two spill slots swapped): the split in the copy constructor stays; a read of
+  `windowEnabled` that vanishes after pcode expansion, placed after the load of the state machine, gives the
+  self+0x2000 base the lower number (scheduling.md [FM]).
+* **UnwindStack 0x02146514** (action pointer r2, switch index r0): `p + 1` stays in front of the flag `and` when it has a
+  second use that the address-mode propagation cannot replace and that vanishes later (regalloc.md [FM]).
 
 ## Register allocation / callee-saved permutations
 

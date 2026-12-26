@@ -68,7 +68,7 @@ in the core MATCHING.md.
 * `int base = (type - 1) * 3 + 0xfc; out->id = base + stage;` (named local) fixed the add order where the
   one-line sum did not (0x020F2414) [BC].
 * **`mul` where the draft gets `smulbb`: a block boundary at peephole time** [SH2] (0x02081078 /
-  0x020801E4 loop test, helper sm; open). smulbb is the post-RA peephole FUN_0058aab0 (registered for
+  0x020801E4 loop test, helper sm; solved, see [FM] at the end). smulbb is the post-RA peephole FUN_0058aab0 (registered for
   `mul`): both operands' defs must be range-known *in the same pcode block* (FUN_0050b6d0 resets the
   def table per block; `and #0xff` is known only if its source def is, `add rX, rY, #imm` from the
   immediate). The post-RA peephole runs before the branch optimiser merges fallthrough blocks
@@ -187,3 +187,19 @@ of the prototype (calls_args.md).
   dst[0] = tens; dst[1] = value + DigitTile();` - the `%=` in the same block right after the `/ 10` statement (both share
   one magic literal; later placements load it twice). `u32 v = value` copies are propagated away, `ones = value % 10`
   gives no copy. `% 10` lowers to `smull`/`umull` for the `* 10`; an explicit `d - q * 10` gives `mul` (helper LXE).
+## The last four functions [FM]
+
+* **`mul` in a loop test and the counter still in its register: a test block of weight 1** [FM] (0x02081078 / 0x020801E4
+  MATCH): the statement weights are 8^depth, and the depth comes from natural loops (FUN_0054de60, right before the IR
+  is linearised). A test that can also be reached without passing the loop head is not part of the natural loop, and
+  if the body has a back edge of its own it stays at weight 8. In source: `if (never) goto test; do { do { body } while
+  (never); <dead doubles> test:; } while (cond);`. The `never` branches must survive until the linearisation and be gone
+  before instruction selection:
+  - `i > 255` with a u8 i under `#pragma opt_optimizecontrolflow off` does exactly that;
+  - constants (`0`, `sizeof(int) == 5`) go too early even then;
+  - conditions such as `LATE_ZERO(x)`, `i + 3 == 0` or `this == 0` leave a compare and a branch behind (about 3,000
+    forms tried).
+  Without the pragma every natural loop form gives weight 8 (1,560 random forms checked with a dump of the block weights).
+* **A two-part or `? true : false` test in a `while` / `for`** [FM] is not rotated: the loop is entered with a jump to the
+  test at the bottom, the test block has two predecessors, and `mul` stays because of that. In `do ... while` it is
+  folded to a plain test.

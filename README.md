@@ -9,18 +9,17 @@ copy of the game to build it.**
 
 ## Status
 
-* **5055 of 5059 functions (99.92 %) and 99.55 % of the code bytes are done.** In detail:
+* **All 5059 functions of the main program are done.** In detail:
 
   | | functions | code bytes |
   |---|---|---|
-  | C/C++ | 4980 (98.4 %) | 98.7 % |
+  | C/C++ | 4984 (98.5 %) | 99.2 % |
   | library routines kept as readable assembly | 75 (1.5 %) | 0.8 % |
-  | not done yet | 4 (0.1 %) | 0.45 % |
 
 * The library routines are low-level code of the NitroSDK and the compiler's runtime, such as memory copies and
-  floating-point arithmetic, written as assembly with real instruction names. The game's own code is C++ except for
-  three of the four open functions.
-* The four open functions are raw assembly. Each has a C draft beside it and a documented reason
+  floating-point arithmetic, written as assembly with real instruction names. The game's own code contains no assembly.
+* Some functions contain small parts without any effect that only steer the compiler to the original bytes, such as
+  unused variables. The original source surely looked different there; the comments in the code say so
   ([docs/STATUS.md](docs/STATUS.md)).
 * These numbers cover the game's main program (ARM9). The small program for the second processor (ARM7) is not
   decompiled; the build takes it from your ROM.
@@ -117,7 +116,7 @@ notice changes there.
 
 | file | contents |
 |---|---|
-| [docs/STATUS.md](docs/STATUS.md) | what is done, the four remaining functions, open work |
+| [docs/STATUS.md](docs/STATUS.md) | what is done, where the source is only a stand-in, open work |
 | [docs/JOURNEY.md](docs/JOURNEY.md) | how the project was done, and lessons for other decompilations |
 | [docs/MATCHING.md](docs/MATCHING.md) | matching guide and tool overview |
 | [docs/idioms/](docs/idioms/) | compiler rules by problem: register allocation, scheduling, classes, data, … |
