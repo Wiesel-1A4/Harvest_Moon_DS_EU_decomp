@@ -180,11 +180,11 @@ returning by value, a local index, a twice-assigned pointer, `u8 *` / `rec += 1`
   ROM's per-use adds.
 * `(self + K) + i * size` as `mul` + `ldr [base, off]` instead of `mla`: a twice-assigned byte-offset
   pointer, `int *pn = &cmds[0].nextState; pn = (int *)((u8 *)pn + i * 12);` (AnimalRecordMenu_Update
-  0x020380F0, helper H2).
+  0x020380F0).
 * A second `screen.arr.At(0)` in a hand-written variant of a matched constructor: write it as
   `((IArray<u16> *)((u8 *)self + 0x1DB0))->At(0)`, otherwise mwcc keeps `&screen.arr` in a callee-saved
-  register across the calls (FarmTutorialMenu_Construct 0x02051854, helper H2). Member addresses used
-  twice in different spellings so they are not CSE'd: MapAreaView_Construct 0x020040F4 (helper H1).
+  register across the calls (FarmTutorialMenu_Construct 0x02051854). Member addresses used
+  twice in different spellings so they are not CSE'd: MapAreaView_Construct 0x020040F4.
 
 ## Round 15 notes [DR3]
 

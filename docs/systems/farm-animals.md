@@ -129,7 +129,8 @@ rolls storm damage.
   furniture and machines `House_HasFurniture` (0x020A5FC0, 76 refs) / `House_SetFurniture`: 0 tool box, 1 beauty
   box, 2 coffee table, 3 television, 4 DVD player, 5 clock, 6 socks, 7 shelves, 8 refrigerator, 9 kitchen, 10 pot,
   11 mixer, 12 frying pan, 13 steamer, 14 oven, 15 big bed, 17 mayonnaise, 18 cheese, 19 yogurt, 20 yarn, 21 seed,
-  22 canned food maker (0, 1, 3, 7, 8 and 9 follow from the code, the others from what the scripts deliver).
+  22 canned food maker. Sources: the shop goods and the TV shopping texts; 6 is only used by the scripts, its name is
+  a guess.
 * Basement: `Basement_CountRooms` (buildings 12..14), `Basement_GetSeasonStone` (0x020A60F0: item 0x182 + season
   that lies in the room, -1 none; without one it is always winter there, `Field_*` in src/field_020b0514.cpp).
 * Stock counters `GameData::stock[0..7]` (0..999): 0 lumber, 1 stone, 2 golden lumber, 3 fodder, 4 bird feed,

@@ -25,7 +25,7 @@ Symptom: halfword copies in the wrong order, block copies (`ldm/stm`) where the 
 * A 0x20 / 0x1C byte block copy (`ldm/stm` 4+4 / 4+3) of a struct with nested members is a flat
   `struct { u32 w[8]; }` assignment: the nested-member struct copies member-wise (0x020251C4, 0x02025220,
   0x02022B9C) [EB].
-* **Dead stack copy of a payload, words forwarded from registers** [NS2] (helper H9D, _ZN2vt10FieldScene10CallNativeEi
+* **Dead stack copy of a payload, words forwarded from registers** [NS2] (_ZN2vt10FieldScene10CallNativeEi
   case 0x9D): nested temporaries `self->arg = NsStateArg2(2, NsSub4(a2, a3, k, v));` where the outer
   constructor *assigns* the payload in its body through a pointer cast: `NsStateArg2(int k, const NsSub4
   &s) : unk0(k) { sub = *(const StateArgSub *)&s; }` (NsSub4 has an init-list constructor). The cast keeps

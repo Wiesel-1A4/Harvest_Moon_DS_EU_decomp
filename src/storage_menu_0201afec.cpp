@@ -14,7 +14,7 @@
  * MIi_CpuCopyFast `mov r2, r4` slot, the ScreenBuf_CopyFrom arguments interleaved with the first
  * BG1CNT writes in the ROM, the glyph-buffer field stores and the `lsl r6, r7, #5` (ROM after the
  * At(0) vcall). Block limits 60..124 and cc_nopress/nopost: no T or pass gives the ROM.
- * [HX] helper HXB: 98.7 %, adiff 24 (= 5 real spots + pool-word spellings). The `lsl r6, r7, #5` (chr << 5
+ * [HX] 98.7 %, adiff 24 (= 5 real spots + pool-word spellings). The `lsl r6, r7, #5` (chr << 5
  * CSE temp) now after the At(0) vcall as in the ROM: GXS_LoadBG1Char called through an inline wrapper
  * StUpload1(p, ofs, sz) - inline arguments are evaluated (At(0) vcall first) before the body's call.
  * Left: (a) last screen arr vptr / name vptr (ROM pass-1 order `ldr vt1; [add c000]; str vt1; ldr vt2`

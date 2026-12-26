@@ -206,7 +206,7 @@ validated model, the patched compilers and the analysis scripts):
   tie falls back to the selection order: put the load that must come first into a *volatile named
   local in a nested block* (`if (...) { int id = *(volatile int *)&a->id; if (!FA_REC(id).bit) ...
   }`); a plain local, the inline `*(volatile T *)` cast or another index spelling do not move it.
-* **Zeroing order decides the store order in pressure mode** [NS2] (helper H3E, _ZN2vt10FieldScene10CallNativeEi case
+* **Zeroing order decides the store order in pressure mode** [NS2] (_ZN2vt10FieldScene10CallNativeEi case
   0x3E): seven call results live across the block keep pass 1 in pressure mode for the whole block (each
   call's r0-r3 definitions count as new live values). There the pick is the lowest score, ties in input
   order; a store that is the last use of its value scores 14, the zero stores 16. The `strb`s of
@@ -335,16 +335,16 @@ validated model, the patched compilers and the analysis scripts):
   =s_TreePatches_Map2`; MineGrid_Setup: ROM `ldr r0, =g_MineGrid` before `str r1, [sp, #8]`). The model
   (sched/model.py) explains the first only if the ROM's literal load has no alias edge to the stack
   store; declared types of the symbol (u8/char/s16/u32/const/2-D) and argument temporaries change nothing.
-* **Arguments loaded before a call in the argument list** [FP] (helper PET, 0x020FAC64): the ROM's
+* **Arguments loaded before a call in the argument list** [FP] (0x020FAC64): the ROM's
   `f(icon, unk3C, GetPosConst(self)->dir, self->x, self->y)` loads x/y before the call; plain locals are
   forward-substituted, a 5-parameter inline wrapper keeps the order.
-* **Predicated early return** [FP] (helper PET, 0x020F8C00): `movne; addeq sp; strhne; popeq` is `if (v !=
+* **Predicated early return** [FP] (0x020F8C00): `movne; addeq sp; strhne; popeq` is `if (v !=
   K) { f = 0; } else { return; }`.
 
 ## Round 14 notes [PU3]
 
 * **A spill reload that pass 2 hoists above the stack-argument stores in ours but not in the ROM = the
-  ROM's spilled value is a named narrow local** [PU3] (helper H14, Player_Update case 14 0x7178, from
+  ROM's spilled value is a named narrow local** [PU3] (Player_Update case 14 0x7178, from
   the decompiled mwccarm: the dependence functions FUN_004ff0e0 / FUN_004ff140 call may_alias
   FUN_00559ba0 on the pcodes' alias records, not on sp offsets). A spilled *named* local keeps its own
   object as the spill home (xSpill.c FUN_00592a10; temporaries get a fresh int temp), so an `s16`/`u8`
@@ -377,7 +377,7 @@ validated model, the patched compilers and the analysis scripts):
 ## Round 14 notes [TL]
 
 * **The "second TextStyle copy" family is a block split** (DvdList_ShowEntries 0x0200FC74,
-  ReadingList_OpenEntry 0x02008118 MATCH, helper H1; was unsolved [MID]): the ROM loads word 0, stores
+  ReadingList_OpenEntry 0x02008118 MATCH; was unsolved [MID]): the ROM loads word 0, stores
   it at once and then loads words 1..3 because mwcc's 100-pcode block split falls between them. Find
   the split with `tools/sched/blocklimit.py blocks`, then add 1-2 pcodes with class-pointer return views
   of TextRenderer_UseArea0/UseArea1 (`dlview::`, `rlview::`), as [MID2]. The same views moved the split
@@ -388,7 +388,7 @@ validated model, the patched compilers and the analysis scripts):
   offset, inline parameter, `*volatile`, `*const *`, typed extern): no change.
 * MinRef/MaxRef-style clamps whose ROM stores the bound constant after the field load: an inline taking
   lo/hi by value and passing their addresses (`MavClamp2(const int &v, int lo, int hi)`), not `int lo;
-  int hi;` locals (MapAreaView_Construct 0x020040F4, helper H1).
+  int hi;` locals (MapAreaView_Construct 0x020040F4).
 
 ## Round 15 notes [DR3]
 
@@ -458,7 +458,7 @@ validated model, the patched compilers and the analysis scripts):
   set and becomes critical; an int spill aliases nothing and stays behind. In SelectSchedule `u8 hasAny;
   u8 found; s8 flag;` instead of BOOL/int fixed a load moved above a predicated spill store, a peephole
   `movs` forwarding instead of the ROM's reload, spill-store order and the prologue's id load.
-* **Pass 2 skips the function's last block** [NE] (helper MO, decompiled FUN_004ff8c0): a block is
+* **Pass 2 skips the function's last block** [NE] (decompiled FUN_004ff8c0): a block is
   scheduled only with > 1 pcode and `(flags & 0x11b) == 0` (1 entry, 2 exit, 8 done, 0x10 switch
   dispatch, 0x100 literal pool); the last block is merged into the exit block and keeps its exact
   pass-1 order. A pass-2 testbed must not put the block last (identical code gives the ROM order last
@@ -471,7 +471,7 @@ validated model, the patched compilers and the analysis scripts):
   1 x 1 = same object with overlapping offsets (FUN_00559790). So whether a global load is ordered after
   an outgoing-argument store depends on function-wide set membership (open for Map_SetupObjects /
   MineGrid_Setup: which record the argument stores get).
-* **Which head-merge call hoists** [NE] (helper ME, Warp_PlaceFarmBuildingDoor 0x020EAFC8): the ROM
+* **Which head-merge call hoists** [NE] (Warp_PlaceFarmBuildingDoor 0x020EAFC8): the ROM
   keeps an identical leading `add` in both arms (`addne; movne; movne` / `add; mov; mov`); the draft is
   MATCH with only the *first* post-RA head-merge call removed (`hmpatch.py X hm1`, before if-conversion).
   The merge (FUN_00503200 / 00502ee0 / 00502970) needs parent and both successors of equal block weight
@@ -538,7 +538,7 @@ validated model, the patched compilers and the analysis scripts):
   `b B` and loses the ROM's predicated `moveq; streq; beq` (FUN_005034b0 predicates only the block right
   after the conditional branch) - check the whole listing, not only the order [GX].
 * **Head merge on a compare chain: only the bottom pair matters, and its two leaves may differ** [GX]
-  (helper CE3, ContestEntry_Update 0x0205C660): of a chain `if (l == 2) A else if (l == 3) B else if (l ==
+  (ContestEntry_Update 0x0205C660): of a chain `if (l == 2) A else if (l == 3) B else if (l ==
   1) C else D`, only the leaves of the last compare (C, D) are head-merged; when after the first call's
   hoists (owner load, `mov r3, #1`) *one* of the two leaves starts with anything but the shared `add r0,
   sp, #0x600` half, the second call's phase 1 fails and its phase 2 hoists that `add` instead of `mov r2`
@@ -555,7 +555,7 @@ validated model, the patched compilers and the analysis scripts):
   the 5th-parameter `ldrb flag` at cycle 1, the ROM after `str [t]`; pass 2 cannot move stack loads
   above pointer stores (they alias), so the position is pass 1's. volatile / casts / a `u8 f = flag`
   copy / store orders: no change; not pressure (cc_nopress same), not a split (tscan flat).
-* **Head merge conditions (decompiled)** [EX] (helper EXB, Warp_PlaceFarmBuildingDoor 0x020EAFC8 draft:
+* **Head merge conditions (decompiled)** [EX] (Warp_PlaceFarmBuildingDoor 0x020EAFC8 draft:
   MATCH with `hmpatch.py hm1`): FUN_00503c10 runs FUN_005028a0,
   FUN_00502290 (fall-through merge), FUN_00503200 (head merge #1), FUN_00503060 (if-conversion),
   branch optimisation, FUN_00503200 again; only #1 matters for if-converted arms. #1 merges
@@ -622,11 +622,11 @@ validated model, the patched compilers and the analysis scripts):
   hoists them into the preheader behind the loop init and the other hoists) gives that order; assigned
   before the loop (any statement order, `int j` placement, `chr++`, `c1 = c0 + 1`) they stay first. Try it when
   a preheader's own statements are scheduled ahead of loop-init / hoisted-address instructions in ours only.
-* **Three different spellings of one address keep three values** [VX] (helper VXB, WindowMode2_BuildText
+* **Three different spellings of one address keep three values** [VX] (WindowMode2_BuildText
   0x020233F4 MATCH): the ROM recomputes the text address `self + 0x16F4` per use group; arms `WIN_TEXT(self)`,
   Size/Begin `(IArray<u8> *)&((u8 *)self)[0x16F4]`, Expand `(IArray<u8> *)((u32)self + 0x16F4)` (any three
   pairwise-different spellings) instead of one named `base`, whose CSE temp got the wrong number.
-* **Strength-reduction pragma region decides the preheader order** [VX] (helper VXB, WindowMode2_Draw 0x02023734
+* **Strength-reduction pragma region decides the preheader order** [VX] (WindowMode2_Draw 0x02023734
   MATCH): with SR on, the front end hoists `self + 0x16F4` into an early preheader and the back end hoists the
   field addresses into a later one (IRO log), so the text base came three slots early; moving
   `#pragma opt_strength_reduction off` up to cover Draw too (`opt_loop_invariants off` also works) fixed it.
@@ -634,7 +634,7 @@ validated model, the patched compilers and the analysis scripts):
   StorageMenu_Construct 0x0201AFEC drafts): a ByteBuf/HeapArray whose `data = NULL` store comes first in the ROM:
   `vtable = vt; data = NULL; vtable = vt; count = n;` (the duplicate costs no code, the zero constant is still
   created after vt); writing `data = NULL` first swaps the vt/zero registers.
-* **Two GameClockObj temporaries: store order vs slots** [VX] (helper VXB, CalendarState_Construct draft): the clock
+* **Two GameClockObj temporaries: store order vs slots** [VX] (CalendarState_Construct draft): the clock
   of the first call as a temporary bound to an inline's `const T &` parameter, the other a named local inside an
   inline (`CalToday() { GameClockObj c; return c->GetDay() + 1; }`): ROM slots and vptr store order; function-scope
   named clocks give the order but the wrong slots, temporaries the slots but the wrong order.
@@ -673,15 +673,14 @@ validated model, the patched compilers and the analysis scripts):
   2 lines): `src = 0x49; <26 dead doubles>; wy = y + 8; w = 2;` in one arm makes that arm's pass-1
   order start with the constant, so the first head-merge call finds no identical leading pair and the
   `add wy` stays in both arms; but that arm keeps `mov src` before the `add` (ROM: `add` first in both).
-* **Predicated arm = the arm written second** [FX] (helper FXB, Prowler_Update): the ROM's `ldreq; moveq;
+* **Predicated arm = the arm written second** [FX] (Prowler_Update): the ROM's `ldreq; moveq;
   strbeq; beq join` before the other arm comes from `if (x != -1) { big arm } else { store }`; written
   first (`if (x == -1) { store } else ...`) it stays `bne; ...; b`.
 * Pass-1 order in a block: a block-local pointer for `field = p; other = p + n` gives the ROM's
   store-then-add order (ScriptVM_Load 0x0212BD68, helper FXB).
 ## Round 18 notes [JX]
 
-* **Head-merge call 1 walks the else leaf first; only two leaf orders are reachable** [JX] (helper JXA,
-  ContestEntry_Update 0x0205C660 2-way pairs, still 4 lines): with the
+* **Head-merge call 1 walks the else leaf first; only two leaf orders are reachable** [JX] (ContestEntry_Update 0x0205C660 2-way pairs, still 4 lines): with the
   call-1-only compiler (`hmpatch hm2 post`) call 1 hoists O (owner load) and Ma (`add r0, sp, #0x400`),
   i.e. phase 2 takes the first movable instruction in the *branch-target (else)* leaf's order. Pass-1
   leaf orders from source are only `O R3 M T R2 S` (no split) and `O | M R3 T R2 S` ([GY] split after the
@@ -693,8 +692,7 @@ validated model, the patched compilers and the analysis scripts):
   would need ~11 extra live values (`live=11`). Open: a pass-1-only node in one leaf (text in a vreg plus a
   copy, or an r0 use before M). Pitfall: fmatch's warning line contains "MATCHING.md" - score scripts must
   test the line *starting* with MATCH/DIFF.
-* **Keep the head merge off an instruction the ROM leaves in both arms: give it a decoy** [JX] (helper JXA,
-  Warp_PlaceFarmBuildingDoor 0x020EAFC8 / Warp_PlaceFarmDoor 0x020EB078 MATCH): write another computation
+* **Keep the head merge off an instruction the ROM leaves in both arms: give it a decoy** [JX] (Warp_PlaceFarmBuildingDoor 0x020EAFC8 / Warp_PlaceFarmDoor 0x020EB078 MATCH): write another computation
   into *both* arms so that it is the leading pair; head-merge call 1 hoists exactly that one (phase 1, one
   pair per call) and the instruction the ROM keeps is no longer leading; phase 2 cannot take it either
   (a register `add` is not in the movable class, the arm constants differ). 0x020EAFC8: `wx = x + 4;` in
@@ -705,8 +703,7 @@ validated model, the patched compilers and the analysis scripts):
   + 3` and the `Warp_Get(1, idx)` call keep that add in its own pass-1 block ahead of the argument moves,
   so x2 dies before r1 is written and takes r1 (ROM `add r6, r1, #3; mov r1, r5`; also the predicated
   arm's `movne` order). 20 doubles: 5 lines, 23-24: 7, 25-32: MATCH. Declarations `int idx, wx, wy;`.
-* **An if whose arm is one assignment becomes a ternary: assign the default twice** [JX] (helper JXB,
-  Tint_Calc 0x020C0510, 67.8 -> 96.6 %): `u32 to = t1 & 0xff; if (...) to = 100;` is turned into the `?:`
+* **An if whose arm is one assignment becomes a ternary: assign the default twice** [JX] (Tint_Calc 0x020C0510, 67.8 -> 96.6 %): `u32 to = t1 & 0xff; if (...) to = 100;` is turned into the `?:`
   result (IRO_DoECONDTransformations) and selected after the compare; `to = (u32)(int)to;` keeps the first
   assignment a statement, and 22 dead doubles before the `if` (any N >= 21) stop pass 1 from sinking it
   below the `cmp`. A u16 conversion written at the use (`to - (u16)lo0`, lo0 a u32) keeps its `lsl` out of
@@ -725,21 +722,20 @@ validated model, the patched compilers and the analysis scripts):
   in TitleScene_LoadSpriteGfx the plain `int ms = ...;` first. Callers keep an int prototype: the icon file renames
   the header's declaration around the include (`#define Icon_Load256 Icon_Load256_IntDecl`). A plain
   `const int *` address-taken read, `volatile`, or `u32` / int reads do not move the load.
-* **Declared size of a global changes pass-1 aliasing** [HX] (helper HXA, TextPrinter_DrawChar8 0x0202F56C
+* **Declared size of a global changes pass-1 aliasing** [HX] (TextPrinter_DrawChar8 0x0202F56C
   MATCH, 31 lines -> 0): `s_TextPrinter_DrawChar8_2[0]` loaded early, `[1]` after the stack stores in the ROM;
   `extern const u32 s_TextPrinter_DrawChar8_2[1];` makes the `[1]` read an access past the declared object (worst-case
   alias set), so it stays behind the stack-object stores; with `[]` it is hoisted. Check the declared size
   whenever one global load is scheduled too early against stack / argument stores.
-* **Stack-object member stores interleaved with loads = a constructor taking `const T &`** [HX] (helper HXA,
-  DrawChar8 / DrawChar16 0x0202F84C MATCH): `PrintRect(const u32 &x, const u32 &y, const u32 &w, const u32
+* **Stack-object member stores interleaved with loads = a constructor taking `const T &`** [HX] (DrawChar8 / DrawChar16 0x0202F84C MATCH): `PrintRect(const u32 &x, const u32 &y, const u32 &w, const u32
   &h)`; the members are initialised from references, and a load through a pointer (`(const u32
   &)screen->width`) aliases the earlier stack stores. `const PrintRect &area = PrintRect(...);` (a const
   reference bound to a temporary) gives sp-folded addresses in the first block and a callee-saved
   register later, as in the ROM; a named object folds everywhere.
-* **Inline-wrapper argument order** [HX] (helper HXB, StorageMenu_Construct draft): a reused shift temp the
+* **Inline-wrapper argument order** [HX] (StorageMenu_Construct draft): a reused shift temp the
   ROM computes *after* a vcall argument: `static inline void Upload(const void *p, u32 ofs, u32 sz) {
   GXS_LoadBG1Char(p, ofs, sz); }` - the inline's arguments are evaluated before the body's call, vcall first.
-* **Measuring a pressure gap with live=K** [HX] (helper HXB, CalendarState_Construct loop 2): scan
+* **Measuring a pressure gap with live=K** [HX] (CalendarState_Construct loop 2): scan
   `hmpatch.py NAME live=K` for K = 0..-20 on the block; K <= -11 (or -5 after a dead-double split) means
   several missing live values, not one block boundary. Hoisted-then-rematerialised constants (`--` vregs
   in the preheader of `probe.py --dump --pcode`) are code-free live values.
@@ -755,7 +751,7 @@ validated model, the patched compilers and the analysis scripts):
   argument is right, but the second read after several calls (`tile = g_VramFreeOffset >> 5`) must be reloaded:
   a plain const read is CSE'd across the calls, a second non-const namespace view is a different object and
   adds a second literal-pool word for the same symbol; `*(u32 *)&view` (const cast away, same object) reloads
-  with the shared pool word. Same class (helper KXB, DramaChannel_Construct 0x0204FDD4 MATCH): `extern const
+  with the shared pool word. Same class (DramaChannel_Construct 0x0204FDD4 MATCH): `extern const
   char *const s_DramaTitleTexts[];` lets the text-table load leave the stack store `mov r2, #0; str r2, [sp]`
   alone (with `const char *[]` the round-18 draft needed two volatile reads to imitate it). The opposite of
   [FX] (0x0203B164 needs the table non-const to keep the load *behind* the store).
@@ -767,8 +763,7 @@ validated model, the patched compilers and the analysis scripts):
   to = 100; ... (to - l16)`. Its operand had to stay in the block before the split: `lo0` twice-assigned too
   (`u32 lo0 = t0 & 0xff; lo0 = (u32)(int)lo0;`), otherwise its `and` was selected at its first use behind the
   split and the earlier block's pass-1 heights (and the idx / idx+1 registers) changed.
-* **Vptr store address computed before the next vtable literal = the member is polymorphic** [KX] (helper KXA,
-  StorageMenu_Construct 0x0201AFEC +0x540, SellMenu_Construct): ROM `ldr r1, vt1; add r0, r8, #0xc000; str r1;
+* **Vptr store address computed before the next vtable literal = the member is polymorphic** [KX] (StorageMenu_Construct 0x0201AFEC +0x540, SellMenu_Construct): ROM `ldr r1, vt1; add r0, r8, #0xc000; str r1;
   ldr r1, vt2` (the next member's address selected before its vtable). A shadow class with a non-inline,
   never-defined virtual destructor (`vt::IArrayU8b { virtual ~IArrayU8b(); }`, `vt::ArrayU8x92 : IArrayU8b {
   virtual ~ArrayU8x92(); u8 m[92]; }`) lets the compiler store the vptr itself; ~22 hand-written store forms
@@ -777,18 +772,17 @@ validated model, the patched compilers and the analysis scripts):
   an extra inline-ctor vptr store; a raw struct plus any member with a virtual/user destructor keeps the
   this-based adds apart across calls (regalloc.md [HX]).
 * **`ldrsb` / `mov rX, rY; and rX, rX, #0xff` copies kept in the ROM, folded to `mov rX, rX` in ours = a
-  peephole-time block boundary** [KX] (helper KXB, CardListMenu_Update 0x020330D4, 98.6 % with a hack): the
+  peephole-time block boundary** [KX] (CardListMenu_Update 0x020330D4, 98.6 % with a hack): the
   post-RA peephole's def table is per pcode block, so it forwards a reload / folds a mask only when the
   rematerialised zero def is in the same block. A [GY] split inside the message copy constructor (`b5 = t.b5;
   <26 doubles>; value = v; b4 = t.b4; ...`, in a private copy of StateMsgArg) gives the ROM's message bytes;
   the split then swaps two spill slots (open, unsolved.md).
 * Pass 1 sinks a frame-address `add rX, sp` below three critical stores when a call follows in the same
-  block, also without pressure mode [KX] (helper KXA, StorageMenu_Construct glyphs1 +0x6D4): the ROM's early
+  block, also without pressure mode [KX] (StorageMenu_Construct glyphs1 +0x6D4): the ROM's early
   `add` means a block end before the `_Znam` call (22 dead doubles there give it but break the code after).
 ## Round 20 notes [LX]
 
-* **Dead-float split before a member's constructor call, not before its vptr store** [LX] (helper LXC,
-  SellMenu_Construct 0x0206FC2C button8370, 19 -> 16 adiff lines): ROM `ldr r0, =vt; str r0, [r5, #0x30]; mov r0, #0`
+* **Dead-float split before a member's constructor call, not before its vptr store** [LX] (SellMenu_Construct 0x0206FC2C button8370, 19 -> 16 adiff lines): ROM `ldr r0, =vt; str r0, [r5, #0x30]; mov r0, #0`
   (ours `mov r0` in the load slot) = the [SH2] split right after the touch vptr store. T=96/97 fix it (but break
   0x124-0x158), T=100 is otherwise clean: one `double` (+4) with the [VX] `tv_` pointer local, or three floats without
   it, placed *before* `UiButtonSprite_Construct(p)` in that member's ctor; the same count between the call and the vptr
@@ -842,13 +836,12 @@ validated model, the patched compilers and the analysis scripts):
   right before (or together with) an outgoing stack-argument store in the ROM = the global is const** (as [KX]
   BirthdayState); a global load kept *behind* the store = writable ([FX] 0x0203B164). model.py knows
   neither rule (stack x stack by offset, globals never alias stack): add the edges by hand when modelling such a block.
-* **Pass-1 pressure accounting confirmed** [MX] (helper MXB, decompiled): live starts at the size of the block's live-in
+* **Pass-1 pressure accounting confirmed** [MX] (decompiled): live starts at the size of the block's live-in
   bitset (FUN_004fe750 from the per-block scheduler FUN_004ff750; liveness FUN_004f7e50; sp/pc excluded), limit 14
   (FUN_004fe3d0), FUN_004fe910 updates, FUN_004fea30 score = 16 - (1 + e) per dying use + e per still-used def with
   e = max(1, live - limit), lowest wins, ties in input order (FUN_004ff590). Both back-end LICM calls run *before* pass
   1 (0x471de3 after local CSE: addresses; 0x471baa after pcode expansion: constants), so hoisted values are live-in.
-* **A pressure-mode block ordered by its input order: a block-local base pointer** [MX] (helper MXB,
-  CalendarState_Construct 0x02008D2C MATCH, was 96.8 % for six rounds with "needs live=-11"): loop 2 stays in
+* **A pressure-mode block ordered by its input order: a block-local base pointer** [MX] (CalendarState_Construct 0x02008D2C MATCH, was 96.8 % for six rounds with "needs live=-11"): loop 2 stays in
   pressure mode in the ROM too; the ROM order (the `self + off` add and the `d % 10` smull chain before the previous
   sprite's stores) comes from ties broken by input order. Writing each sprite's three pos stores through `{
   CalendarState *e = CAL_AT(self, off); CAL_SPR(&e->days[0].a)->pos.x = ...; ...y...; ...unkC...; }` selects `self +
@@ -857,7 +850,7 @@ validated model, the patched compilers and the analysis scripts):
   are ties first.
 ## Round 23 notes [OX]
 
-* **Post-RA peephole: store forwarding and mask fold, exact** [OX] (helper OXA, CardListMenu_Update 0x020330D4): the ARM-level patterns are LAB_0058d730 (load
+* **Post-RA peephole: store forwarding and mask fold, exact** [OX] (CardListMenu_Update 0x020330D4): the ARM-level patterns are LAB_0058d730 (load
   after a store) and LAB_0058d500 (`and rd, rs, #0xff`), not the iLDBD/iSTBD bodies at 0x586200/0x586320.
   Forwarding: skips loads/stores with pcode flag 0x80; walks back in the *same block* only, stops at a call (flag
   8); FUN_0058cea0 finds a store of the same size/address, FUN_0050b800 checks the stored register is not
@@ -869,7 +862,7 @@ validated model, the patched compilers and the analysis scripts):
   compiler that does not follow `_mov` (patch `589dbb=0f840f050000`) gives
   CardListMenu_Update variant s1 MATCH - in the ROM the copy chains `_mov r2, r3` / `_mov r1, r3` (made by the
   post-RA CSE from rematerialised zeros) ended at an r3 def the analysis could not see.
-* **Address-mode propagation sinks an argument add into the call's `mov r0`** [OX] (helper OXB, UnwindStack): FUN_005134f0 -> FUN_00591870 (call at 0x471bca; callbacks 0x511f60 / 0x512570 /
+* **Address-mode propagation sinks an argument add into the call's `mov r0`** [OX] (UnwindStack): FUN_005134f0 -> FUN_00591870 (call at 0x471bca; callbacks 0x511f60 / 0x512570 /
   0x512c30) folds `add vq, p, #1 ... mov r0, vq` into `add r0, p, #1` at the use and deletes the original, so a
   local computed early (`q = (u8 *)p + 1;`) is selected late again. It is blocked only if p is redefined between
   the add and the move, or the add does not reach the use on every path. Pass 1 then still puts a competing `and`

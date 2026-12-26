@@ -179,12 +179,12 @@ _ZN2vt10FieldScene10CallNativeEi draft including its spill round).
   locals change nothing; a volatile named local pins its load to its own, earlier-selected statement:
   `{ int id = *(volatile int *)&self->ids[sel]; price += price / 10 * CE_VarR(id); }` - the whole
   price block as in the ROM (the RunScript calls still reload `ids[sel]` through the shared address).
-* Card table [FIN] (helper FU, 0x02058C04): target/cur/n in the wrong registers = reuse the `found`
+* Card table [FIN] (0x02058C04): target/cur/n in the wrong registers = reuse the `found`
   variable for the chosen card (`found = history[idx]` / `found = Rand_UpTo(13)`): its second
   lifetime is the newest split temp (target r2 / cur r0 / n r1); the rank loops want the rank computed
   in place in named locals (no inline), declared `rank, i, j, r2` after `found, idx, cur, n`.
 
-* **[PU2] Player_Update's global registers** (helper RA, sim.py on the whole 32 KB function):
+* **[PU2] Player_Update's global registers** (sim.py on the whole 32 KB function):
   - uninitialised locals of the cases are live from function entry and decide the head's registers
     (dir r6 / anim r5 / `t` r4): the per-case position locals (case 0's two `x, y` blocks, case 1's
     `fx, fy`, case 3's `tx`/`ty`) are **one function-scope `s32 x; s32 y;`** (case 3's `ty` is `x`!) and
@@ -507,7 +507,7 @@ A file-level `const` broke other functions of the file (they reload the global),
 ## Round 14 notes [PU3]
 
 * **A value that must be numbered above the first local while its load stays where it is** [PU3]
-  (helper H15, Player_Update case 15 0x71DC: the Item template's id/variant/unk3 loads hoisted into the
+  (Player_Update case 15 0x71DC: the Item template's id/variant/unk3 loads hoisted into the
   loop preheader got fp/r5 swapped). trace.py: at the stuck simplify point all three had cost 17 and the
   same degree, ties go to the highest node number, so the ROM needs id > variant > unk3; sim.py: any
   number above `dir` (the first declared local) works, any below breaks the function. Named locals
@@ -517,7 +517,7 @@ A file-level `const` broke other functions of the file (they reload the global),
   call that blocks forward substitution (`tid = (*(Item *)&s_EmptyItem).id; ...` then the field
   stores); the back end still hoists the three loads in source order. Reversed declaration order: no
   fix; plain `s_EmptyItem.id`: the front end hoists into @ temps (289 lines off).
-* **A frame slot holding a CSE'd member address** [CE2] (helper CR, MusicPlayer_Construct 0x0204E20C
+* **A frame slot holding a CSE'd member address** [CE2] (MusicPlayer_Construct 0x0204E20C
   draft, frame 0x50 -> 0x4C): `self + K` used by two distant calls was CSE'd and spilled; spell the
   uses differently (`&((IArray<u16> *)((u8 *)self + 0x1db0))->At(0)` for the MIi_CpuCopyFast
   destination, `&self->screen.arr.At(0)` for TextWindow_FillFrame).
@@ -532,15 +532,15 @@ A file-level `const` broke other functions of the file (they reload the global),
 
 * A loop counter that takes the higher callee-saved register because a value temp is coloured first:
   reuse the finished first loop's counter for the value (`i = list[j].valueA; ... i = list[j].valueB;`),
-  which makes it a split lifetime, the newest temp (Cooking_AddExtraValues 0x0204B158, helper H2).
+  which makes it a split lifetime, the newest temp (Cooking_AddExtraValues 0x0204B158).
 * A re-read of a field right after its compare: `*(volatile int *)&self->selected != -1` in the
-  compare (StorageMenu_PutIntoRucksack 0x0201EB64, helper H2).
+  compare (StorageMenu_PutIntoRucksack 0x0201EB64).
 * A `u32` value passed to a `const int &` parameter gets a stack temporary while the variable stays in a
-  register (0x02121E44, helper H1).
+  register (0x02121E44).
 * A member built through pointer locals (`f = &self->frame; a = &f->arr;`) keeps the base in a
-  callee-saved register for its vptr stores (TextWindow_Construct 0x0202E334, helper H1); arrays of a
+  callee-saved register for its vptr stores (TextWindow_Construct 0x0202E334); arrays of a
   derived state as real struct members (an inline returning base + offset keeps that base live,
-  0x02050E10, helper H2).
+  0x02050E10).
 * A named local's registers vs a selection temp (WindowMode2_BuildText 0x020233F4, open): the Size()
   result live across the Begin() call is a selection temp (v42) and is coloured before the named
   `base` (v25), so it takes r6 and base r7 (ROM r7 / r6); declaration orders, a reused `size`/`n`,
@@ -621,7 +621,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
   could not be the stuck pick), and `i = 0; sel = 0;` before the loop instead of `sel = 0; for (i = 0;`
   (i was a copy of sel's spilled zero and inherited its flags).
 * **A parameter coloured first because a short-lived CSE temp stays in the graph** [NE] (sprite jobs
-  0x020DE400, 0x020DF568 MATCH, helper HS): ROM scene r4 / self r5. The needed extra neighbour was the
+  0x020DE400, 0x020DF568 MATCH): ROM scene r4 / self r5. The needed extra neighbour was the
   GameData CSE temp, live into the cases only if the switch head keeps base, `off`, `id` live: `int off =
   (id - 0x37) * 0x18; AnimalRec *animals = gd->animals; switch (((AnimalRec *)((u8 *)animals +
   off))->kind)` with the cases reading through `AnimalRec *b = &animals[id - 0x37];` (the ROM's `mul`,
@@ -730,14 +730,14 @@ never become a newer node (every named copy is coalesced back into it), so add o
   [RA] item 5) and the area loop's counter declared *before* y (`u32 i; int y; ... for (i = 0; ...)`: first
   declared = highest number = coloured first). Read the dump order (probe.py --dump) and place each value by
   its kind: ternary temps last, named locals by declaration order.
-* **Second coalescing run** [VX] (helper VXA, decompiled 00471850.c): FUN_0050b610 runs twice before pass 1; the
+* **Second coalescing run** [VX] (decompiled 00471850.c): FUN_0050b610 runs twice before pass 1; the
   first (DAT_0063a0b4 = 1) merges only vreg-vreg copies, the second also merges vregs into the physical argument
   registers - a value loaded straight into an argument register (`ldr r1, [..]`) is decided there, on the selection
   order, so block boundaries cannot change it (StorageMenu_Update case 1, open). A global load kept behind a member
   store in ours only: declare the global `const` (CalendarState firstWeekday, helper VXB).
 ## Round 17 notes [FX]
 
-* **Assign a value twice to keep it where it is written** [FX] (helper FXB, SpriteGfx_RepackCells 0x02127510,
+* **Assign a value twice to keep it where it is written** [FX] (SpriteGfx_RepackCells 0x02127510,
   SpriteMgr_AddCellOams 0x021259F8 MATCH): `u32 sh = a2 << 22; sh = (u32)(int)sh;` before the store that must
   follow it, `u32 h = (u32)a0 >> 13; h = (u32)(int)h;` - the value gets its own node at that statement
   (one more overlap / a later creation point), same code.
@@ -798,7 +798,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
 ## Round 18 UI [HX]
 
 * **Real constructor of a class with a destructible member: `this`-based addresses are not CSE'd by the
-  front end** [HX] (helper HXC, ShopMenu_Construct 0x0206E630 MATCH as `ShopState48::ShopState48`, was
+  front end** [HX] (ShopMenu_Construct 0x0206E630 MATCH as `ShopState48::ShopState48`, was
   63.6 %): the ROM recomputes `add rX, base, off` per use of a loop element (`add r0, r4, r8` /
   `add r0, r4, r8; add r0, #4` / `add r1, r4, r8`) where a free function with the inline SetVisible CSEs
   the whole element address into one temp (5 instructions shorter, other spills). Writing it as a real
@@ -807,9 +807,9 @@ never become a newer node (every named copy is coalesced back into it), so add o
 * **Spill-slot order of named locals** [HX] (0x0206E630): `u8 i; u8 n;` declared before an earlier-assigned
   `u32 chr = ...;` (assigned 0 later) put chr in the lowest slot as in the ROM.
 * **Two callee-saved values swapped (a reference local vs a call result kept across the next call)** [HX]
-  (helper HXA, DrawChar8): declare the call-result local first and assign it later (`u16 *end; TileSeq
+  (DrawChar8): declare the call-result local first and assign it later (`u16 *end; TileSeq
   &seq = ...; end = buf->End();`) - named locals are numbered in reverse declaration order.
-* **A local coloured before `this`** [HX] (helper HXC, 0x0204FDD4): `sim.py --cut text-vN` on its
+* **A local coloured before `this`** [HX] (0x0204FDD4): `sim.py --cut text-vN` on its
   interference list shows which temps it must stop overlapping; a volatile read in a named local placed
   before it (`int lang = *(volatile u8 *)&g_GameData->language;`) pins those loads earlier in selection.
 ## Round 19 notes [KX]
@@ -826,7 +826,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
 ## Round 20 notes [LX]
 
 * **One load into a callee-saved register plus `mov rArg, rX` = the field read twice, the second time through a
-  `u32 *` view** [LX] (helper LXB, StorageMenu_Update 0x0201CF64 MATCH, was adiff 6 for four rounds): ROM `ldr r4,
+  `u32 *` view** [LX] (StorageMenu_Update 0x0201CF64 MATCH, was adiff 6 for four rounds): ROM `ldr r4,
   [self, #sel]; mvn r1, #0; cmp r4, r1; mov r2, r0; mov r1, r4` before the calls. `int s = self->selected; int x =
   (int)*(u32 *)&self->selected;` with the test on `s` and the calls taking `x`: the second coalescing run (physical
   registers, before pass 1) merges the *argument* load `x` into r1, so `s` stays its own node (r4) and the -1 takes r1;
@@ -849,7 +849,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
   value still in the set adds w to U (upward-exposed). Copies (pcode flag 0x10) add 1 (unweighted) to C for both
   sides. cost = 2U + D - C (rematerialisable nodes: U - D; flag 0x8000: 2U - 1); the stuck pick is the lowest
   cost/degree. So one more block in which a value is live-in, or one more call it lives across, costs 2w.
-* **Spill slots and large-offset vregs** [MX] (helper MXA, confirms [LX]): FUN_00511080 (pcode expansion, after
+* **Spill slots and large-offset vregs** [MX] (confirms [LX]): FUN_00511080 (pcode expansion, after
   load/store expansion, before the second LICM/CSE) numbers the `add t, base, #hi` vregs walking blocks in layout
   order, each block backwards; duplicates merged later keep the lowest number. Spill objects are created by
   FUN_00592a10 for spilled nodes in ascending number with a running frame offset (FUN_004fc8a0), so the lower node
@@ -875,7 +875,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
   gives two nodes, both in r9 as in the ROM, and the ROM's rotation px r4 / py r5 / scene r6 / self r7 / map r8.
   Running all number orders of the node set through sim.py found the order; block-scope
   declarations inside the cases also split the node but number it below px/py (wrong rotation).
-* **Division / remainder vregs** [NX] (helper NXB, TextSlot_SetDate 0x0204F33C MATCH):
+* **Division / remainder vregs** [NX] (TextSlot_SetDate 0x0204F33C MATCH):
   `x / K`, `x % K` stay iDIVI / iREMI pseudo-ops until pcode expansion FUN_00511080 (blocks in layout order, each
   walked backwards, so a later division in a block gets lower numbers). iDIVI (FUN_0058eee0) creates [copy if dst
   == src], magic, smull lo, sign; iREMI (FUN_0058fb30) creates [copy vC = src if dst == src], the division,
@@ -883,14 +883,14 @@ never become a newer node (every named copy is coalesced back into it), so add o
   itself (ROM signature: `mov rC, rDay` before the magic load plus its own `lsr #31`); `int d = day; d %= 10` is
   propagated back to `day % 10`. Two selection temps tens/ones follow statement order (`int tens = day / 10; int
   ones = day % 10;`).
-* **int counters against u32 bounds: typcon temps** [NX] (helper NXC, TextRenderer_DrawFrameBox 0x0202DB34 MATCH): an `int` counter compared with a u32 bound and passed as a u32 argument is
+* **int counters against u32 bounds: typcon temps** [NX] (TextRenderer_DrawFrameBox 0x0202DB34 MATCH): an `int` counter compared with a u32 bound and passed as a u32 argument is
   carried by a typcon(i) CSE temp; mwcc keeps both i and the temp (`add r4, #1 ... mov r6, r4` - the [DR3]
   "counter in two registers" is this, not `last = ++i`). Plain `for (i = x + 1; i < x + w - 1; i++)` loops with
   `int i, j` and u32 parameters gave the ROM. Also: IRO_SplitLifetimes never splits a parameter (`y++` / `y = y +
   1` keep one node; a parameter copy is propagated away first); it takes variables in order of their first
   *definition*; @-temp bands, oldest (highest vreg) first: BuildflowGraph / inline temps, LICM temps, CSE temps
   (typcon of int locals included), split temps.
-* UnwindStack 0x02146514 (helper NXA, still 94.6 %): IRO_ExpressionPropagation
+* UnwindStack 0x02146514 (still 94.6 %): IRO_ExpressionPropagation
   FUN_00568650 propagates a non-copy RHS only if the variable has exactly one use in the flow node and no use in
   another node; IRO_PropagateSelfAssignments FUN_00569e90 pushes `p++` into every use it alone reaches; comma /
   embedded assignments in call arguments become separate statements before the call. The ROM needs the call
@@ -906,6 +906,6 @@ never become a newer node (every named copy is coalesced back into it), so add o
   substituted); `int tx = *(volatile s16 *)&...x;` (or a redundant `tx = (s16)tx;` after ty's statement) creates
   tx's load at its statement, before ty's - all three MATCH; plain/s16/ty-first/declaration-order forms change
   nothing.
-* **opt_lifetimes off merges split lifetimes into one node** [OX] (helper OXB, UnwindStack): `#pragma
+* **opt_lifetimes off merges split lifetimes into one node** [OX] (UnwindStack): `#pragma
   opt_lifetimes off` around a function joins the per-case flag variables into one node (and unrelated reused
   variables too) - a quick probe whether a register difference comes from IRO_SplitLifetimes.

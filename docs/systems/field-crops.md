@@ -54,7 +54,7 @@ bit 1 hammer, bit 2 axe). The header's `DropDef` still calls bytes 0-4 `unk0[5]`
 6..0x16 forageables (flowers, coloured grasses, mushrooms, Bamboo Shoot, Wild Grape), 0x17 debris
 (no item), 0x18 Lumber, 0x19 Material Stone, 0x1A Gold Lumber.
 
-**Crop records** `CropDef` (12 bytes, `s_CropTypes`, kind 0x14 = `data_02154222`): `u16 patch`,
+**Crop records** `CropDef` (12 bytes, `s_CropTypes`, kind 0x14 is the last row): `u16 patch`,
 `vals[5]` = days per stage (0xFF = ripe stage), `last` = stage to regrow to after harvest (0xFF =
 removed), byte 8-9 = withered patch, byte 0xA = season (4 = any). Trees: `BigObjDef` (10 bytes,
 `s_FruitTreeTypes`). `Crop_AdjustStageDays` (0x020B5C10, src/crop_020b5c10.cpp) changes a stage's

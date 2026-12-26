@@ -117,9 +117,9 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
   `self->anim6Frames`).
   **[PU3]: 5 of 8186 lines left (99.94 %), one spot.** Fixed: case 14 (0x7178, the spilled `m` reload
   hoisted above the stack-argument stores: `int q = size / 100; s16 m = q;` with `(s16)q * 100` in the
-  arithmetic, scheduling.md [PU3], helper H14) and case 15 (0x71DC, fp/r5 swap of the template fields:
+  arithmetic, scheduling.md [PU3]) and case 15 (0x71DC, fp/r5 swap of the template fields:
   `s16 tid; s8 tvar; s8 tu3;` declared before `dir` at function scope and assigned in the loop,
-  regalloc.md [PU3], helper H15). Open:
+  regalloc.md [PU3]). Open:
   - case 0 (ROM 0x7B4) `Player_ShowToolIcon` arguments: ROM `ldr r1; ldr r2; ldr r3; add r0; add r1`,
     ours `add r0` first = pass-1 pressure mode (cc_nopress gives the ROM; the ROM's count is ~8 lower,
     scheduling.md [PU2]). The ROM order is impossible in pressure mode (the `add r1` that last-uses the
@@ -331,10 +331,10 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
     matched as `g_SconMapStrips[i].field` for every field. Views of g_SconMap (0x1C..0xE0), hook
     views, volatile stores, inline GX/hook setters: no change; the order `flags; dirty; DISPSTAT;
     hooks` gives 12 differing lines (DISPSTAT address derived from VCOUNT then).
-  * 0x020DF568 (sprite harvest): **MATCH [NE]** (helper HS, the loop version of 0x020DE400 with the same
+  * 0x020DF568 (sprite harvest): **MATCH [NE]** (the loop version of 0x020DE400 with the same
     switch-head form; `int t = self->unk62;` for the s16 re-extension; regalloc.md [NE]).
   * 0x020E3664 (vfunc24): matched [RA] - cx/cy as if/else with two-statement arms (named variables, not ternary temps), declarations `tool, px, py, cx, cy, dir` (regalloc.md [RA]).
-  * 0x020DE400 (sprite collects an animal product): **MATCH [NE]** (helper HS: the switch head keeps
+  * 0x020DE400 (sprite collects an animal product): **MATCH [NE]** (the switch head keeps
     base/off/id live, `int off = (id - 0x37) * 0x18; AnimalRec *animals = gd->animals; switch
     (((AnimalRec *)((u8 *)animals + off))->kind)`, cases through `&animals[id - 0x37]`; regalloc.md [NE]).
   * 0x020E104C: matched [XL] (top-tested `for (;;) { if (i >= 16) break; ... }` loops, `id = i +
@@ -570,7 +570,7 @@ A compiler-version / flag / pragma sweep over all four is negative (round 24 [PX
 
 ## Mid-size functions (0x200-0x1000 bytes) [MID]
 
-* **[TL] SOLVED** (DvdList_ShowEntries, ReadingList_OpenEntry, ReadingList_RebuildPage MATCH, helper H1): a
+* **[TL] SOLVED** (DvdList_ShowEntries, ReadingList_OpenEntry, ReadingList_RebuildPage MATCH): a
   100-pcode block split placed with class-pointer return views of UseArea0/1 (scheduling.md [TL]).
   History: **Second `TextRenderer::SetStyle` copy** (DvdList_ShowEntries 0x0200FC74 `#if 0` 93.3 %; the same
   shape in ReadingList_OpenEntry 0x02008118 and ReadingList_RebuildPage, not drafted): everything matches except
@@ -706,7 +706,7 @@ of them is a block split. Still open:
   the ROM; `sz` is always substituted away), Save_ReadSlotInfos (coalescing order still to analyse with
   probe.py --dump), WholeMap_PlaceMarker (the front end's `mapX << 3` CSE temp is folded into both blocks,
   the ROM only into the first), ConsoleScreenGame*_PenAt (scheduling.md [DR3]), TextSlot_SetDate (38 %,
-  unchanged), MineGrid_Setup (left to worker NE: entity file), 0x02001F74, 0x02121F50 (not retried).
+  unchanged), MineGrid_Setup (entity file), 0x02001F74, 0x02121F50 (not retried).
 ## Round 15 UI [NU]
 
 * MATCH: HSprite_RulesScreenInit 0x02062D94, HSprite_DaysScreenInit 0x02063D58, SpriteMapScreen_Init
@@ -827,7 +827,7 @@ of them is a block split. Still open:
 * Not attempted: func_021259f8.
 * libs: __cxa_vec_ctor / __cxa_vec_cleanup / __cxa_vec_ctor_cleanup MATCH with exceptions on (libraries.md [EX]);
   HandleUnexpected 0x02146F9C `#if 0` 91.7 % (pass-1 order of two parameter copies); UnwindStack
-  0x02146514 (0x8B0) `#if 0` draft (helper EXB, 89 of 556 aligned lines, 8 bytes short): left the `cmp
+  0x02146514 (0x8B0) `#if 0` draft (89 of 556 aligned lines, 8 bytes short): left the `cmp
   flag, #0` placement after the decoder call in every conditional-destroy case (ROM: after the second
   `orr` of the inline dtor-pointer read), action pointer / switch index registers r0/r1 (ROM r2/r0), and
   the array cases 5/9/18 (ptr/dtor registers swapped, case 9 lays out the register path first).
@@ -867,7 +867,7 @@ of them is a block split. Still open:
 * Shops 0x49 / 0x4E 99.7 %: with the [GY] split before the test the `mul` is right but i's spill cost rises
   40 -> 56 and i/icon/n rotate (95.0 %); `sim.py --cost i<=44` = ROM; every loop form gives weight 8
   (regalloc.md [JX]; `?:`/`if` float dead stores in the test block: worse).
-* Tint_Calc 0x020C0510: `#if 0` draft now 96.6 % / 2 lines (helper JXB, scheduling.md [JX]); left the ROM's
+* Tint_Calc 0x020C0510: `#if 0` draft now 96.6 % / 2 lines (scheduling.md [JX]); left the ROM's
   `cmp; lsl r4, r6, #16; movne r7, #100` (ours `movne` before the `lsl`, a pass-2 tie in the if-converted
   block; l16 locals, store orders, else arms, a split after the if: no change).
 * TextSlot_SetDate 0x0204F33C: 69 adiff lines (was 75): default-branch season index `s_TextSlot_SetDate_2[0][season + (language * 4 - 4)][0]`. Left:
@@ -877,7 +877,7 @@ of them is a block split. Still open:
 ## Round 18 UI [HX]
 
 * MATCH: Icon_Load, Icon_Load256, TitleScene_LoadSpriteGfx (byte stack parameter read as a word, scheduling.md [HX]),
-  TextPrinter_DrawChar8 / DrawChar16 (helper HXA), ShopMenu_Construct (helper HXC, regalloc.md [HX]).
+  TextPrinter_DrawChar8 / DrawChar16, ShopMenu_Construct (regalloc.md [HX]).
 * DramaChannel_Construct 0x0204FDD4 (87.3 %, adiff 18 of 166,
   needs the rename to `_ZN10DramaStateC1EP12StateMachine`): real ctor + two volatile reads fix the head and the
   this/text registers; left the order of the block before ConsObj_Load (ROM `mov r2, #0; str r2, [sp]` early,
@@ -888,13 +888,13 @@ of them is a block split. Still open:
   (b) glyphs1 `add r6, sp, #0xb8` before the field stores + the TextPrinter `str r0, [sp]` slot (shared with
   SellMenu_Construct).
 * SellMenu_Construct (adiff 21), StorageMenu_Update (adiff 6), CalendarState_Construct (adiff 23, loop 2 needs
-  live=-11: several missing live values, scheduling.md [HX]): unchanged (helper HXB). SellMenu idea not tried:
+  live=-11: several missing live values, scheduling.md [HX]): unchanged. SellMenu idea not tried:
   `U16Buf768 : U16Buffer, Array<u16,768>` with Array as a second base whose ctor is out of line.
 * CardListMenu_Update 0x020330D4 (97.1 %): ddscan 8/26 no gain - the difference is in selection order (store
   forwarding of b4/b6); ROM's a/c share the zeroing register r3, b a separate 0 in r2 (probably a non-constant
   zero variable). TextRenderer_DrawFrameBox 71.4 % (y must be pushed later in simplify), ClockHud_PutTwoDigits 19.4 % (`/10` and `%10`
   must share the magic in one block; `u32 tq = value / 10; u32 ones = value % 10;` gives that but pass 1 runs the
-  `%` chain first): unchanged (helper HXA).
+  `%` chain first): unchanged.
 * Not attempted: HSprite_GiveScreenBuildList, BirthdayState_Construct (99.5 %, unchanged).
 ## Round 19 near-misses [KX]
 
@@ -919,7 +919,7 @@ of them is a block split. Still open:
 * Not attempted: CalendarState_Construct (loop 2 still live=-11), contest entry, the register-numbering cases.
 ## Round 20 near-misses [LX]
 
-* MATCH: StorageMenu_Update (helper LXB, regalloc.md [LX]), ClockHud_PutTwoDigits (helper LXD, loops_arith.md [LX]). Symbol
+* MATCH: StorageMenu_Update (regalloc.md [LX]), ClockHud_PutTwoDigits (loops_arith.md [LX]). Symbol
   `_ZTVN2vt10ArrayU8x92E` (0x02177EF8) added for the shadow name-buffer member.
 * SellMenu_Construct 0x0206FC2C: 99.7 %, 2 real lines (button8370 fixed by
   a dead double before the member ctor call, scheduling.md [LX]). Left only the TextPrinter `str r0, [sp]` / `add r1, r4,

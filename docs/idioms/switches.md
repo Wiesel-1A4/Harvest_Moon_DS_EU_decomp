@@ -79,7 +79,7 @@ The steps in the order they were found; the last one, [NS2], is the version in t
 
 * `python tools/gen_native_switch.py` (all tools/native_switch/*.cpp) writes build/scratch/native_gen.cpp.
   BB: 238/242 bodies written, 0x9D, 0xA9, 0xEF, 0x12E missing (TODO in the draft).
-* Round 2 (worker BF, cut short; tools/native_switch/h3.cpp): 0x9D, 0xA9 and 0x12E written (first drafts,
+* Round 2 (cut short; tools/native_switch/h3.cpp): 0x9D, 0xA9 and 0x12E written (first drafts,
   80/116/106 common instructions; all cases now 89.7% normalised / 58.6% exact, compiled size 0x5E58 of
   0x61B0). 0x9D writes `sm->arg` as `StateArg t; t.unk0 = 2; t.sub = s;` with `StateArgSub s = {a2, a3,
   k, v}` (four scalars: every field forwarded from registers, the dead copy of `s` stored late at the
@@ -142,7 +142,7 @@ The steps in the order they were found; the last one, [NS2], is the version in t
      scalarised away) and writes `self->arg` through a struct view (`((NsSelfArg *)self)->arg = t`
      gives `add rX, this, #0x294; add rY, rX, #0x3400`; `*(StateArg *)P(0x3690)` gives `this + 0x690
      + 0x3000 + 4`; same for 0xFB); `switch (a1)` body order 0xc, 7, 6; `int msg;` declared before
-     `v`. 0x101/0x104/0xB0/0xCE/0x6D/0xA9/0x9E: helper H1 (CSE breaks, declaration order).
+     `v`. 0x101/0x104/0xB0/0xCE/0x6D/0xA9/0x9E: CSE breaks, declaration order.
 * [NS] Open: **0xEF/0xF0**: the ROM keeps the buffer's `this` in a register across `new[]` (`add r5,
   sp, #0x910 ... str r0, [r5, #8]; mov r0, r5`), which the inline H2ByteBuf *constructor* on a case
   local gives but `NsByteBuf::Init` on the function-scope object does not (every form folds `this`

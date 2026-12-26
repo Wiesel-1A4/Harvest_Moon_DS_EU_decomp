@@ -157,14 +157,14 @@ deeper (stack_frames.md) [BB, BE].
   t3, and `unk0 = d.unk0; unk0 = (int)t1;`): the front end drops the duplicates, the locals stay
   variables created before the owner load. All three doubled stores are needed (90.4 / 85.1 % without
   one); t3 must be defined before t1 (orders cba, bca, cab match; abc, acb, bac 96.0 %). MATCH.
-* Card table menus [FIN] (helper FU, 0x02055ADC MATCH): message 10 with a wrong size or global
+* Card table menus [FIN] (0x02055ADC MATCH): message 10 with a wrong size or global
   register shifts = the text table indexed `tbl[lang * 3 - 3]`, `- 2`, `- 1` ([GD] form; also fixed
   every message-8 post's registers); 3-row table menus: sm as the *first* inline parameter at both
   call sites; 2-row menu with sm in lr instead of r5 and the zero in a callee-saved register: sm first
   and `d.unk1C = 0;` between the two text stores; per-language constant menus with the owner rotated
   (ROM sm r7): the [SH2] form (u32 text locals at the call site in the order t3, t1, t2, each stored
   twice in the constructor, vptr/type after the first text). Two-row message 9 of CardTable_Draw
-  0x02056FD8 matched at once with the same forms (helper FD, CardMenu2Msg).
+  0x02056FD8 matched at once with the same forms (CardMenu2Msg).
 
 ## State arguments (TalkArg / StateArg)
 

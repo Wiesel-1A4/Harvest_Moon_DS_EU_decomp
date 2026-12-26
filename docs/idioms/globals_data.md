@@ -358,9 +358,9 @@ of dp_head); their last diffs were a pass-1 pressure tie (scheduling.md [N2]) an
 * The [FX] two-symbols-at-one-address form (`(s_TabPalette - 0x460) - s_TabTiles`, end of font A =
   start of font B at 0x021928CC) solved TextWindow_Setup 0x0202E4EC (listed as "cannot be written"),
   TextWindow_InitFrame 0x0202E6F4, SubScreen_InitDisplay 0x020255CC, MainScreen_InitDisplay 0x02025750
-  (helper H1) and the font loads of BuildPlacement_Construct 0x02009F88 (draft, helper H2).
+  and the font loads of BuildPlacement_Construct 0x02009F88 (draft).
 * A table read in a fill loop that the ROM reloads every pass: a non-const extern (BlankScreen_Construct
-  0x02006F2C, helper H1).
+  0x02006F2C).
 * Entity_GetName 0x020BA7C8 matches only with its `"??"` string literal (the extern data symbol
   rematerialises the address after the inline ConsMsg destructor, 75.6 %): needs the data pass of
   src/entity_name_020ba4b8.cpp (draft `#if 0` there).

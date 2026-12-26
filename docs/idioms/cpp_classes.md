@@ -104,7 +104,7 @@ Symptom: extra/missing functions or vtables, wrong function order, vptr stores, 
 * `new T(arg)` with a stand-in struct whose inline constructor calls the C constructor gives `bl _Znwm;
   cmp r0, #0; beq; ...; bl ctor` with the result discarded; `delete p` of a class with a virtual
   destructor gives the slot-1 deleting-destructor call [BC].
-* **Compiler vptr initialisation of a polymorphic member** [CE2] (helper CR, Credits_Construct
+* **Compiler vptr initialisation of a polymorphic member** [CE2] (Credits_Construct
   0x02029FA8 MATCH): a member HeapArray init as `add r1, self, #0x4000; ldr r2, =vt; mov r0, #n; str r2,
   [r1, #off]` (address before the vtable literal, the count materialised before the vptr store,
   count/data through a separate `this` register r5) has no C spelling - mwcc always selects a store's

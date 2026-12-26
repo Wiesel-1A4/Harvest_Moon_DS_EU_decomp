@@ -91,7 +91,7 @@ in the core MATCHING.md.
   sizeof(T)` before `i++` in the `for` header, fields as `((TitleScene *)((u8 *)self +
   off))->objs498[0].f`, the anim pointer as `self->objs498[0].obj.anim + off`. With CSE off, a
   repeated `j * 8` must be a named local (`int t = j * 8;`) (fixed an r0/r1 swap).
-  [CE2] Same in CalendarState_Construct 0x02008D2C (helper CR, loop 1 identical): `int i; int off;
+  [CE2] Same in CalendarState_Construct 0x02008D2C (loop 1 identical): `int i; int off;
   for (i = 0, off = 0; ...; off += sizeof(T), i++)` with both pragmas; a shifted row value kept as
   its own IV needs an explicit variable (`py8` from 0x3800, `py8 += 0x1800;` before `py += 0x18;` on
   the row wrap, `py8 = py << 8;` before the second loop).
@@ -160,9 +160,9 @@ of the prototype (calls_args.md).
   b in a named local works too). StorageMenu_SwapItems 0x0201C9C8 (was 99.7 %, ~50 forms).
 * A per-iteration recomputed record address in a loop: `#pragma opt_strength_reduction off/reset`
   around the function with the loop indexing `t[j]` directly, no pointer local (Drop_ScatterLarge
-  0x020B541C, helper H2).
+  0x020B541C).
 * A count clamped with `n = a < 12 ? a : 12` (not `if (n >= 12) n = 12`) puts n in a later callee-saved
-  register (ReadingList_DrawLines 0x020086D8, helper H1); `int` instead of `u32` loop counters bring
+  register (ReadingList_DrawLines 0x020086D8); `int` instead of `u32` loop counters bring
   back the ROM's spill of the outer counter (0x0205BE0C).
 * `(1 - lang) * -9` is `rsb #1; mvn #8; mul` (AnimalTutorialMenu_Construct 0x02050E10 draft; written
   that way the whole block reschedules, open).
@@ -181,7 +181,7 @@ of the prototype (calls_args.md).
   1)`); kinds 6/8 with block locals `u8 *q; int j;` (q declared first) instead of one shared p/i.
 ## Round 20 notes [LX]
 
-* **`mov rX, rParam` before a `% 10` chain = an in-place `value %= 10;`** [LX] (helper LXD, ClockHud_PutTwoDigits 0x02121F50
+* **`mov rX, rParam` before a `% 10` chain = an in-place `value %= 10;`** [LX] (ClockHud_PutTwoDigits 0x02121F50
   MATCH, was 19.4 %): the tens umull reads the parameter, the `%` umull and the final `sub` read a copy, because the
   old value must survive while `value` is redefined. `int tens = DigitTile() + value / 10; value %= 10; if (...) ...;
   dst[0] = tens; dst[1] = value + DigitTile();` - the `%=` in the same block right after the `/ 10` statement (both share

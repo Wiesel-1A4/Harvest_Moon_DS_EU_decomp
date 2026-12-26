@@ -172,15 +172,15 @@ materialised differently, compare chains vs range tests. Switch statements: swit
 ## Round 14 notes [TL]
 
 * The dead language `cmp`: identical if / else-if / else arms holding only the x/y stores, with the
-  common store after them (ContestEntry_SetRowIcons 0x02060844 draft, helper H2).
+  common store after them (ContestEntry_SetRowIcons 0x02060844 draft).
 * A `cmp; cmpne` chain on a bitfield is `switch (kind) { case 3: case 4: case 5: ... }`; the predicated
-  else-arm first comes from `if (big) {...} else {...}` (Field_ClearObject 0x020B55E4, helper H2).
+  else-arm first comes from `if (big) {...} else {...}` (Field_ClearObject 0x020B55E4).
 * `mov r0, #0` before `popeq` and a later `add r0, r0, #0xc`: `u32 pos = 0;` declared before `if (!file)
-  return 0;` shares r0 with the return value (ScriptVM_Load 0x0212BD68 draft, helper H2).
+  return 0;` shares r0 with the return value (ScriptVM_Load 0x0212BD68 draft).
 * A field set by a ternary whose ROM computes the address in both predicated arms: the store written in
-  both if/else arms (TextWindow_InitFrame 0x0202E6F4, helper H1).
+  both if/else arms (TextWindow_InitFrame 0x0202E6F4).
 * A switch whose cases end in per-language `if (...) { t = X; break; }` chains without a final break
-  falls into the next case (ReadingList_RebuildPage 0x02007C60, helper H1).
+  falls into the next case (ReadingList_RebuildPage 0x02007C60).
 
 * One merged store of a field set in both arms (`moveq r1, #10; ldreq r4, =A; beq L; ldr r1, [f]; ldr
   r4, =B; add r1, r1, #1; L: str r1, [f]`, SpriteInfoChannel_Update 0x0204CB00 case 8 [NU]): write the
