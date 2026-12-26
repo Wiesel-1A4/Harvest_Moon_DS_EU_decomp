@@ -62,15 +62,57 @@ static inline void DrawSprite(UiDrawable *obj) {
 }
 
 /*
- * C draft of CardListMenu_Update (Update of the card list screen), DIFF 97.1%: everything matches except
- * the name message in the touch loop. The original copies b4 of the argument block with an ldrsb
- * reload and b6 with `and rX, zero, #0xff` (b5 is a plain constant): a/c look like values that are
- * not compile-time constants for mwcc but end up in the zero register. Constant args (and every
- * local/const/reference/field form tried) give `mov r2, r2` / `mov r1, r1` instead.
- * Building the StateMsgArg as a named local before `StateMsg msg(8); msg.arg = tmp;` gives the
- * ldrsb but moves the vptr/type stores after the temporary and still lacks the `and`.
+ * The name message of CardListMenu_Update: StateMachine_Post(sm, 8, name, 0, 0, 0), written so that the
+ * compiler produces the original bytes. Two parts have no effect on what the code does and leave no
+ * instruction behind; the original source surely looked different:
+ *  - the unused doubles in the copy constructor make the block longer than 100 compiler steps, so mwcc
+ *    splits it there (13 to 33 of them work) and no longer sees that b4 and b6 are zero;
+ *  - `(int)((u64)... << 32)` is always 0. The read of windowEnabled disappears after mwcc has numbered
+ *    the large offsets, which puts two stack slots into the original order.
+ * See docs/idioms/scheduling.md [FM].
  */
-#if 0
+struct CardNameArg {
+    u32 value;
+    s8 b4;
+    u8 b5;
+    u8 b6;
+    u8 b7;
+
+    CardNameArg(u32 v, int a, int b, int c) {
+        u32 *p = (u32 *)this;
+        p[1] = 0;
+        p[0] = 0;
+        value = v;
+        b4 = a;
+        b5 = b;
+        b6 = c;
+    }
+    CardNameArg(const CardNameArg &tmp, u32 v) {
+        b5 = tmp.b5;
+        double z0 = 0, z1 = 0, z2 = 0, z3 = 0, z4 = 0, z5 = 0, z6 = 0, z7 = 0, z8 = 0, z9 = 0, z10 = 0,
+               z11 = 0, z12 = 0;
+        value = v;
+        b4 = tmp.b4;
+        b6 = tmp.b6;
+        b7 = tmp.b7;
+    }
+};
+
+struct CardNameMsg {
+    void *vtable;
+    int type;
+    CardNameArg arg;
+    u8 unk10[0x18];
+
+    CardNameMsg(int t, u32 v, int a, int b, int c) : vtable(vtbl_StateMsg), type(t), arg(CardNameArg(v, a, b, c), v) {}
+};
+
+static inline int CardListMenu_PostName(StateMachine *sm, Screen02032e24 *self, u32 name) {
+    CardNameMsg msg(8, name, (int)((u64)self->windowEnabled << 32), 0, 0);
+    return StateMachine_Message(sm, (StateMsg *)&msg);
+}
+
+// 0x020330d4
 int CardListMenu_Update(Screen02032e24 *self, int arg) {
     if (Fade_IsActive(0) || Fade_IsActive(1)) {
         return 0;
@@ -144,7 +186,7 @@ int CardListMenu_Update(Screen02032e24 *self, int arg) {
                             self->cursor.pos.x = s_CardSlotPos[i].x << 11;
                             self->cursor.pos.y = s_CardSlotPos[i].y << 11;
                             self->cursor.pos.unkC = 3;
-                            StateMachine_Post(self->sm, 8, (u32)FlagListMenu_ShowEntryName(CardListMenu_IndexInCategory(self, self->elems[i].id)), 0, 0, 0);
+                            CardListMenu_PostName(self->sm, self, (u32)FlagListMenu_ShowEntryName(CardListMenu_IndexInCategory(self, self->elems[i].id)));
                             self->showing = 1;
                             self->windowEnabled = 0;
                             found = TRUE;
@@ -161,291 +203,6 @@ int CardListMenu_Update(Screen02032e24 *self, int arg) {
         }
     }
     return 0;
-}
-#endif
-
-// 0x020330d4
-asm void CardListMenu_Update(void) {
-    nofralloc
-    dcd 0xe92d4ff8  // push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
-    dcd 0xe24dd0b8  // sub sp, sp, #0xb8
-    dcd 0xe1a0a000  // mov sl, r0
-    dcd 0xe3a00000  // mov r0, #0
-    dcd 0xe1a04001  // mov r4, r1
-    bl Fade_IsActive
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x1a000003  // bne #0x2033104
-    dcd 0xe3a00001  // mov r0, #1
-    bl Fade_IsActive
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x0a000002  // beq #0x2033110
-    dcd 0xe28dd0b8  // add sp, sp, #0xb8
-    dcd 0xe3a00000  // mov r0, #0
-    dcd 0xe8bd8ff8  // pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd 0xe1a0000a  // mov r0, sl
-    dcd 0xe1a01004  // mov r1, r4
-    bl ListMenuBase_Update
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x128dd0b8  // addne sp, sp, #0xb8
-    dcd 0x13a00001  // movne r0, #1
-    dcd 0x18bd8ff8  // popne {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd 0xe28a0a03  // add r0, sl, #0x3000
-    dcd 0xe59008c8  // ldr r0, [r0, #0x8c8]
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0xda00006e  // ble #0x20332f8
-    dcd 0xe28a0a06  // add r0, sl, #0x6000
-    dcd 0xe5d00f4c  // ldrb r0, [r0, #0xf4c]
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x1a000009  // bne #0x2033174
-    dcd 0xe28a0e83  // add r0, sl, #0x830
-    dcd 0xe2800a03  // add r0, r0, #0x3000
-    dcd 0xe5901000  // ldr r1, [r0]
-    dcd 0xe591100c  // ldr r1, [r1, #0xc]
-    dcd 0xe12fff31  // blx r1
-    dcd 0xe28a0074  // add r0, sl, #0x74
-    dcd 0xe2800b0e  // add r0, r0, #0x3800
-    dcd 0xe5901000  // ldr r1, [r0]
-    dcd 0xe591100c  // ldr r1, [r1, #0xc]
-    dcd 0xe12fff31  // blx r1
-    dcd 0xe28a0e86  // add r0, sl, #0x860
-    dcd 0xe2800a03  // add r0, r0, #0x3000
-    bl TouchArea_IsPressedRepeat
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x0a000026  // beq #0x2033224
-    dcd 0xe28a2a03  // add r2, sl, #0x3000
-    dcd 0xe5d208b8  // ldrb r0, [r2, #0x8b8]
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x1a000004  // bne #0x20331ac
-    dcd 0xe3a03001  // mov r3, #1
-    dcd 0xe3a0006d  // mov r0, #0x6d
-    dcd 0xe3a01002  // mov r1, #2
-    dcd 0xe5c238b8  // strb r3, [r2, #0x8b8]
-    bl Sound_PlaySeq
-    dcd 0xe28a0a03  // add r0, sl, #0x3000
-    dcd 0xe59018c4  // ldr r1, [r0, #0x8c4]
-    dcd 0xe28a3a03  // add r3, sl, #0x3000
-    dcd 0xe3510000  // cmp r1, #0
-    dcd 0xd59048c8  // ldrle r4, [r0, #0x8c8]
-    dcd 0xe1a0000a  // mov r0, sl
-    dcd 0xc2414001  // subgt r4, r1, #1
-    dcd 0xe3a01000  // mov r1, #0
-    dcd 0xe1a02001  // mov r2, r1
-    dcd 0xe58348c4  // str r4, [r3, #0x8c4]
-    bl CardListMenu_DrawPage
-    dcd 0xe28a0a06  // add r0, sl, #0x6000
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe5801f44  // str r1, [r0, #0xf44]
-    dcd 0xe28a0a03  // add r0, sl, #0x3000
-    dcd 0xe59008bc  // ldr r0, [r0, #0x8bc]
-    dcd 0xe59f3324  // ldr r3, [pc, #0x324]
-    dcd 0xe3a02001  // mov r2, #1
-    dcd 0xe28d1090  // add r1, sp, #0x90
-    dcd 0xe58d3090  // str r3, [sp, #0x90]
-    dcd 0xe58d2094  // str r2, [sp, #0x94]
-    bl StateMachine_Message
-    dcd 0xe28a0a06  // add r0, sl, #0x6000
-    dcd 0xe3a01000  // mov r1, #0
-    dcd 0xe5c01f4c  // strb r1, [r0, #0xf4c]
-    dcd 0xe28a1a02  // add r1, sl, #0x2000
-    dcd 0xe3a00001  // mov r0, #1
-    dcd 0xe5c105dc  // strb r0, [r1, #0x5dc]
-    dcd 0xe28dd0b8  // add sp, sp, #0xb8
-    dcd 0xe8bd8ff8  // pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd 0xe28a00a4  // add r0, sl, #0xa4
-    dcd 0xe2800b0e  // add r0, r0, #0x3800
-    bl TouchArea_IsPressedRepeat
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x0a000027  // beq #0x20332d8
-    dcd 0xe28a2a03  // add r2, sl, #0x3000
-    dcd 0xe5d208b8  // ldrb r0, [r2, #0x8b8]
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x1a000004  // bne #0x203325c
-    dcd 0xe3a03001  // mov r3, #1
-    dcd 0xe3a0006d  // mov r0, #0x6d
-    dcd 0xe3a01002  // mov r1, #2
-    dcd 0xe5c238b8  // strb r3, [r2, #0x8b8]
-    bl Sound_PlaySeq
-    dcd 0xe28a0a03  // add r0, sl, #0x3000
-    dcd 0xe59018c4  // ldr r1, [r0, #0x8c4]
-    dcd 0xe59008c8  // ldr r0, [r0, #0x8c8]
-    dcd 0xe28a3a03  // add r3, sl, #0x3000
-    dcd 0xe1500001  // cmp r0, r1
-    dcd 0xd3a04000  // movle r4, #0
-    dcd 0xc2814001  // addgt r4, r1, #1
-    dcd 0xe3a01000  // mov r1, #0
-    dcd 0xe1a0000a  // mov r0, sl
-    dcd 0xe1a02001  // mov r2, r1
-    dcd 0xe58348c4  // str r4, [r3, #0x8c4]
-    bl CardListMenu_DrawPage
-    dcd 0xe28a0a06  // add r0, sl, #0x6000
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe5801f44  // str r1, [r0, #0xf44]
-    dcd 0xe28a0a03  // add r0, sl, #0x3000
-    dcd 0xe59008bc  // ldr r0, [r0, #0x8bc]
-    dcd 0xe59f3270  // ldr r3, [pc, #0x270]
-    dcd 0xe3a02001  // mov r2, #1
-    dcd 0xe28d1068  // add r1, sp, #0x68
-    dcd 0xe58d3068  // str r3, [sp, #0x68]
-    dcd 0xe58d206c  // str r2, [sp, #0x6c]
-    bl StateMachine_Message
-    dcd 0xe28a0a06  // add r0, sl, #0x6000
-    dcd 0xe3a01000  // mov r1, #0
-    dcd 0xe5c01f4c  // strb r1, [r0, #0xf4c]
-    dcd 0xe28a1a02  // add r1, sl, #0x2000
-    dcd 0xe3a00001  // mov r0, #1
-    dcd 0xe5c105dc  // strb r0, [r1, #0x5dc]
-    dcd 0xe28dd0b8  // add sp, sp, #0xb8
-    dcd 0xe8bd8ff8  // pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd 0xe28a0a03  // add r0, sl, #0x3000
-    dcd 0xe590186c  // ldr r1, [r0, #0x86c]
-    dcd 0xe3510001  // cmp r1, #1
-    dcd 0x159008b0  // ldrne r0, [r0, #0x8b0]
-    dcd 0x13500001  // cmpne r0, #1
-    dcd 0x028a0a03  // addeq r0, sl, #0x3000
-    dcd 0x03a01000  // moveq r1, #0
-    dcd 0x05c018b8  // strbeq r1, [r0, #0x8b8]
-    dcd 0xe59f021c  // ldr r0, [pc, #0x21c]
-    dcd 0xe5d00000  // ldrb r0, [r0]
-    dcd 0xe3100008  // tst r0, #8
-    dcd 0x0a000080  // beq #0x203350c
-    dcd 0xe59f1210  // ldr r1, [pc, #0x210]
-    dcd 0xe59f0210  // ldr r0, [pc, #0x210]
-    dcd 0xe1d120b0  // ldrh r2, [r1]
-    dcd 0xe1d010b0  // ldrh r1, [r0]
-    dcd 0xe3a00000  // mov r0, #0
-    dcd 0xe1a05000  // mov r5, r0
-    dcd 0xe1a061c1  // asr r6, r1, #3
-    dcd 0xe28a1fc5  // add r1, sl, #0x314
-    dcd 0xe58d1004  // str r1, [sp, #4]
-    dcd 0xe28a10d8  // add r1, sl, #0xd8
-    dcd 0xe58d1000  // str r1, [sp]
-    dcd 0xe28a1a03  // add r1, sl, #0x3000
-    dcd 0xe58d100c  // str r1, [sp, #0xc]
-    dcd 0xe28a1a02  // add r1, sl, #0x2000
-    dcd 0xe1a0700a  // mov r7, sl
-    dcd 0xe1a0b1c2  // asr fp, r2, #3
-    dcd 0xe28a4a06  // add r4, sl, #0x6000
-    dcd 0xe58d1008  // str r1, [sp, #8]
-    dcd 0xe2871a03  // add r1, r7, #0x3000
-    dcd 0xe5d118e8  // ldrb r1, [r1, #0x8e8]
-    dcd 0xe3510000  // cmp r1, #0
-    dcd 0x0a000052  // beq #0x20334ac
-    dcd 0xe59f11c0  // ldr r1, [pc, #0x1c0]
-    dcd 0xe7918185  // ldr r8, [r1, r5, lsl #3]
-    dcd 0xe158000b  // cmp r8, fp
-    dcd 0xca00004e  // bgt #0x20334ac
-    dcd 0xe2881006  // add r1, r8, #6
-    dcd 0xe15b0001  // cmp fp, r1
-    dcd 0xaa00004b  // bge #0x20334ac
-    dcd 0xe59f11a4  // ldr r1, [pc, #0x1a4]
-    dcd 0xe0811185  // add r1, r1, r5, lsl #3
-    dcd 0xe5919004  // ldr sb, [r1, #4]
-    dcd 0xe1590006  // cmp sb, r6
-    dcd 0xca000046  // bgt #0x20334ac
-    dcd 0xe2891008  // add r1, sb, #8
-    dcd 0xe1560001  // cmp r6, r1
-    dcd 0xaa000043  // bge #0x20334ac
-    dcd 0xe59f1188  // ldr r1, [pc, #0x188]
-    dcd 0xe0812195  // umull r2, r1, r5, r1
-    dcd 0xe1a010a1  // lsr r1, r1, #1
-    dcd 0xe3a02003  // mov r2, #3
-    dcd 0xe0831192  // umull r1, r3, r2, r1
-    dcd 0xe59f2174  // ldr r2, [pc, #0x174]
-    dcd 0xe0451001  // sub r1, r5, r1
-    dcd 0xe0823295  // umull r3, r2, r5, r2
-    dcd 0xe5943f44  // ldr r3, [r4, #0xf44]
-    dcd 0xe1a020a2  // lsr r2, r2, #1
-    dcd 0xe1530001  // cmp r3, r1
-    dcd 0x05943f48  // ldreq r3, [r4, #0xf48]
-    dcd 0x01530002  // cmpeq r3, r2
-    dcd 0x0a000035  // beq #0x20334ac
-    dcd 0xe5841f44  // str r1, [r4, #0xf44]
-    dcd 0xe59d0004  // ldr r0, [sp, #4]
-    dcd 0xe59d1000  // ldr r1, [sp]
-    dcd 0xe5842f48  // str r2, [r4, #0xf48]
-    dcd 0xe2800b1b  // add r0, r0, #0x6c00
-    dcd 0xe2811b0e  // add r1, r1, #0x3800
-    dcd 0xe3a02005  // mov r2, #5
-    bl CellSprite_LoadCells
-    dcd 0xe1a00588  // lsl r0, r8, #0xb
-    dcd 0xe5840f18  // str r0, [r4, #0xf18]
-    dcd 0xe1a00589  // lsl r0, sb, #0xb
-    dcd 0xe5840f1c  // str r0, [r4, #0xf1c]
-    dcd 0xe3a00003  // mov r0, #3
-    dcd 0xe5c40f24  // strb r0, [r4, #0xf24]
-    dcd 0xe2871a03  // add r1, r7, #0x3000
-    dcd 0xe59118e4  // ldr r1, [r1, #0x8e4]
-    dcd 0xe1a0000a  // mov r0, sl
-    bl CardListMenu_IndexInCategory
-    bl FlagListMenu_ShowEntryName
-    dcd 0xe59d100c  // ldr r1, [sp, #0xc]
-    dcd 0xe3a02000  // mov r2, #0
-    dcd 0xe59118bc  // ldr r1, [r1, #0x8bc]
-    dcd 0xe1a02002  // mov r2, r2
-    dcd 0xe5cd204d  // strb r2, [sp, #0x4d]
-    dcd 0xe59f20dc  // ldr r2, [pc, #0xdc]
-    dcd 0xe3a03000  // mov r3, #0
-    dcd 0xe58d2040  // str r2, [sp, #0x40]
-    dcd 0xe3a02008  // mov r2, #8
-    dcd 0xe58d2044  // str r2, [sp, #0x44]
-    dcd 0xe28d2010  // add r2, sp, #0x10
-    dcd 0xe5823000  // str r3, [r2]
-    dcd 0xe5823004  // str r3, [r2, #4]
-    dcd 0xe1a02003  // mov r2, r3
-    dcd 0xe5cd2014  // strb r2, [sp, #0x14]
-    dcd 0xe5cd2015  // strb r2, [sp, #0x15]
-    dcd 0xe5cd2016  // strb r2, [sp, #0x16]
-    dcd 0xe1dd21d4  // ldrsb r2, [sp, #0x14]
-    dcd 0xe58d0010  // str r0, [sp, #0x10]
-    dcd 0xe58d0048  // str r0, [sp, #0x48]
-    dcd 0xe1a00001  // mov r0, r1
-    dcd 0xe1a01003  // mov r1, r3
-    dcd 0xe5cd204c  // strb r2, [sp, #0x4c]
-    dcd 0xe5dd2017  // ldrb r2, [sp, #0x17]
-    dcd 0xe20110ff  // and r1, r1, #0xff
-    dcd 0xe5cd104e  // strb r1, [sp, #0x4e]
-    dcd 0xe28d1040  // add r1, sp, #0x40
-    dcd 0xe5cd204f  // strb r2, [sp, #0x4f]
-    bl StateMachine_Message
-    dcd 0xe3a00001  // mov r0, #1
-    dcd 0xe5c40f4c  // strb r0, [r4, #0xf4c]
-    dcd 0xe59d0008  // ldr r0, [sp, #8]
-    dcd 0xe3a01000  // mov r1, #0
-    dcd 0xe5c015dc  // strb r1, [r0, #0x5dc]
-    dcd 0xe3a00001  // mov r0, #1
-    dcd 0xe2871f42  // add r1, r7, #0x108
-    dcd 0xe2817b02  // add r7, r1, #0x800
-    dcd 0xe2855001  // add r5, r5, #1
-    dcd 0xe3550006  // cmp r5, #6
-    dcd 0x3affffa3  // blo #0x2033350
-    dcd 0xe3500000  // cmp r0, #0
-    dcd 0x1a000010  // bne #0x203350c
-    dcd 0xe28a0a06  // add r0, sl, #0x6000
-    dcd 0xe3e01000  // mvn r1, #0
-    dcd 0xe5801f44  // str r1, [r0, #0xf44]
-    dcd 0xe28a0a03  // add r0, sl, #0x3000
-    dcd 0xe59008bc  // ldr r0, [r0, #0x8bc]
-    dcd 0xe59f3034  // ldr r3, [pc, #0x34]
-    dcd 0xe3a02001  // mov r2, #1
-    dcd 0xe28d1018  // add r1, sp, #0x18
-    dcd 0xe58d3018  // str r3, [sp, #0x18]
-    dcd 0xe58d201c  // str r2, [sp, #0x1c]
-    bl StateMachine_Message
-    dcd 0xe28a0a06  // add r0, sl, #0x6000
-    dcd 0xe3a01000  // mov r1, #0
-    dcd 0xe5c01f4c  // strb r1, [r0, #0xf4c]
-    dcd 0xe28a0a02  // add r0, sl, #0x2000
-    dcd 0xe3a01001  // mov r1, #1
-    dcd 0xe5c015dc  // strb r1, [r0, #0x5dc]
-    dcd 0xe3a00000  // mov r0, #0
-    dcd 0xe28dd0b8  // add sp, sp, #0xb8
-    dcd 0xe8bd8ff8  // pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
-    dcd vtbl_StateMsg
-    dcd g_TouchFlags
-    dcd g_TouchX
-    dcd g_TouchY
-    dcd s_CardSlotPos
-    dcd 0xaaaaaaab  // bge #0xaddfe0
 }
 
 // 0x02033530
