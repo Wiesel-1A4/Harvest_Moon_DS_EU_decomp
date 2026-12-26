@@ -573,7 +573,7 @@ void MineCreature_Animate(Entity0218b3bc *self, void *scene) {
 // 0x020e2664
 /*
  * vfunc08: behaviour on the maps 0x3A..0x3F. State 0 walks (types 0/2 left-right, 1/3 up-down,
- * 4..9 flee from the player via Map_ChooseStepDir), 1 = knocked back after a hit, 2 = pause after
+ * 4..9 walk towards the player via Map_ChooseStepDir), 1 = knocked back after a hit, 2 = pause after
  * touching the player, 3 = blinks and disappears (message 0x16 to the scene's state machine).
  */
 void MineCreature_Update(Entity0218b3bc *self, void *scene) {

@@ -1,7 +1,7 @@
 # Scheduling, load order and store order
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: the same instructions in another order (loads hoisted/sunk, stores swapped). Scheduling is
 global: one extra temporary can fix differences hundreds of instructions later. See also

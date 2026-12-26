@@ -1,7 +1,7 @@
 # Libraries: NitroSystem, NitroSDK, MSL C, CodeWarrior runtime
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Library files override the compiler with a `// mwcc: <version> <flags>` line.
 

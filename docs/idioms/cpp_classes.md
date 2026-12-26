@@ -1,7 +1,7 @@
 # C++ classes: link behaviour, vtables, constructors, destructors, statics
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: extra/missing functions or vtables, wrong function order, vptr stores, stack objects whose
 `this` does not stay in a register, static-initialiser code. (This was the "C++ pitfalls" section.)

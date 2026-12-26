@@ -1,7 +1,7 @@
 # Calls and arguments
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: argument registers or the order of argument computations around a `bl` differ, or a register
 "seems not to be set". Tags in brackets name the batch.

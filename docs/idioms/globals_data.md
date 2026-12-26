@@ -1,7 +1,7 @@
 # Globals, tables and data declarations
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: loads of a global or a table in the wrong place (hoisted, sunk, reloaded or kept), a copy from
 static data scheduled wrongly, or a literal pool that addresses a section start. Rules for owning data

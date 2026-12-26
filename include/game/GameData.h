@@ -302,7 +302,7 @@ struct Unk614CRec {
 
 /* Position record of an entity (GameData::entityPos[id], Entity_GetPosConst / Entity_GetPos). */
 struct EntityPos {
-    s16 x;                   /* 0x0: tile (<< 8 = position) */
+    s16 x;                   /* 0x0: pixels (<< 8 = 24.8 sprite position) */
     s16 y;                   /* 0x2 */
     s8 map;                  /* 0x4 */
     s8 dir;                  /* 0x5 */

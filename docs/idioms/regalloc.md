@@ -1,7 +1,7 @@
 # Register allocation and register order
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: every instruction matches but registers are swapped / callee-saved registers permuted. Tags
 in brackets name the batch that found the idiom. See also addressing.md (index vs GameData pointer

@@ -1,7 +1,7 @@
 # Control flow: branch layout, predication, BOOLs, range tests
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: blocks in another order, predicated where the ROM branches (or vice versa), BOOL values
 materialised differently, compare chains vs range tests. Switch statements: switches.md.

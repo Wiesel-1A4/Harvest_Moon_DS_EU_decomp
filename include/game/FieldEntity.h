@@ -19,7 +19,7 @@ inline MapSpriteAnim *Entity_Anim(Entity *self) { return (MapSpriteAnim *)&self-
 /*
  * Entities 0xA7..0xAE (0x4C bytes): eight static objects (g_StaticEntities, built by
  * StaticEntityList_Init with StaticEntity_Init(self, kind)), vtable vtbl_StaticEntity = {D1 StaticEntity_Dtor,
- * D0 StaticEntity_Delete, vfunc08 StaticEntity_Update (0xAE turns around at random), vfunc0C StaticEntity_Animate,
+ * D0 StaticEntity_Delete, vfunc08 StaticEntity_Update (0xAE steps back to its resting direction 3), vfunc0C StaticEntity_Animate,
  * vfunc10 StaticEntity_Draw, Entity_NopShowIcon, Entity_HideIcon}. Only present while StatusRecB::flag0
  * is set; 0xAD is never shown.
  */
@@ -28,7 +28,7 @@ public:
     int kind;           /* 0x40: entity id 0xA7..0xAE */
     StatusRecB *rec;    /* 0x44: GameData+0x5E44 + (kind - 0xA7) * 4 */
     s16 unk48;          /* 0x48 */
-    s16 timer;          /* 0x4A: frames until the next random turn (0xAE) */
+    s16 timer;          /* 0x4A: frames until the next turn (0xAE) or random animation set (others) */
 };
 
 /* Scene+0x3474: the eight entities 0xA7..0xAE (StaticEntityList_Init). */

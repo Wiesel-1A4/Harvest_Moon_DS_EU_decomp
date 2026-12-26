@@ -1,7 +1,7 @@
 # Loops and arithmetic
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: loop shape (rotation, induction pointers, hoisting) or arithmetic idioms (`smulbb`, `mul` vs
 `rsb`, shifts, magic-number division) differ. Basics (magic numbers, signed fix-ups, loop rotation) are

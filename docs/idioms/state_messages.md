@@ -1,7 +1,7 @@
 # State messages (`StateMachine_Post`)
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 States talk to the state machine by building a 0x28-byte `StateMsg` on the stack (vptr
 `vtbl_StateMsg`, `type`, an 8-byte `StateMsgArg`) and calling `StateMachine_Message`. Recognise it

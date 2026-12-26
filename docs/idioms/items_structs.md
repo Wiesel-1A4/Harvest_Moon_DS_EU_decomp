@@ -1,7 +1,7 @@
 # Items, struct copies, by-value objects, aggregate initializers
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: halfword copies in the wrong order, block copies (`ldm/stm`) where the ROM copies member-wise
 (or the reverse), stack copies of items passed to calls, constant halves loaded from .rodata.

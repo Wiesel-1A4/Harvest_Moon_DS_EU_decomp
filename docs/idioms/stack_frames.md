@@ -1,7 +1,7 @@
 # Stack slots, inline depth and huge functions
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: `sp, #N` offsets differ, the frame size differs, or a huge function will not inline like the
 ROM. Message slots: state_messages.md.

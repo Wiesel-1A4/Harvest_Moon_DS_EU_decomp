@@ -37,8 +37,9 @@ natural forms may exist.
 All code and data are linked from relocatable objects, so the layout can change:
 
 * In a test build with 0x40 bytes of code inserted near the start, all 46,504 calls, branches and pointers of
-  `config/eur/arm9/relocs.txt` moved with their targets (`tools/shift_check.py` compares such a build). An earlier build
-  of this kind was run in melonDS: it boots and plays.
+  `config/eur/arm9/relocs.txt` moved with their targets (`tools/shift_check.py` compares such a build). That list
+  lacks 809 calls inside the script command handler (`FieldScene::CallNative`); the compiler relocates those too. An
+  earlier build of this kind was run in melonDS: it boots and plays.
 * `tools/pointer_check.py` finds pointers that a table writes as plain numbers. The ROM would still match, but the table
   would break when something moves. There are none.
 * The heap and TCM arena starts are computed from the section ends in the linker script

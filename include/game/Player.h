@@ -133,7 +133,7 @@ struct GameDataFBC {
     s32 y;              /* 0x10 */
 };
 
-/* GameData::unk8E40 (0x18 bytes): the thing of Player340 (put down on a map). */
+/* GameData::unk8E40 (0x18 bytes): the ball (item 0x187) lying on a map, see Player340. */
 struct GameData8E40 {
     int map;            /* 0x00: entityPos[0].map when put down */
     u16 unk4;           /* 0x04 */
@@ -163,7 +163,7 @@ struct Player108 {
     s32 putDownY;                  /* 0xC8: y when put down (Player_StartBasketBounce) */
 };
 
-/* Player+0x340 (0x30 bytes): sprite of GameData::unk8E40 (Player340_InitSprite). */
+/* Player+0x340 (0x30 bytes): sprite of the ball in GameData::unk8E40 (Player340_InitSprite). */
 struct Player340 {
     MapSprite sprite;           /* 0x00 */
     int map;                    /* 0x2C */

@@ -1,7 +1,7 @@
 # Addressing: records, element pointers, folded and unfolded offsets
 
 > Written while the work was going on: "stays asm", "open", "unsolved" and draft percentages describe the state at
-> that time. Today every function matches except the four listed in [unsolved.md](unsolved.md).
+> that time. Today every function matches; the hardest ones are described in [unsolved.md](unsolved.md).
 
 Symptom: an address computed as base + offset where mwcc folds it (or the reverse), index and base
 registers swapped, an `mla` + `add #k` form lost, or a pointer copy (`mov r1, r4`) missing.
