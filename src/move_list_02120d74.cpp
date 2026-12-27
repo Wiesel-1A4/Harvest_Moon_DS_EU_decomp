@@ -1,5 +1,5 @@
 // Scripted movement list of the field scene: up to 10 entries that move a map's scroll position
-// or an entity's tile position towards a target (Mover_Step steps them).
+// or an entity's position (pixels) towards a target (Mover_Step steps them).
 
 #include "types.h"
 #include "game/human_npc.h"
@@ -25,7 +25,7 @@ extern "C" {
 
 BOOL Mover_Step(Mover *mover);
 EntityPos *Entity_GetPosConst(Entity *self);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Map_CenterOn(Map *map, s32 x, s32 y);
 Map *FieldScene_GetMap(void *scene, int which);
 Map *FieldScene_GetMapConst(void *scene, int which);
@@ -62,7 +62,7 @@ void FsMoveList_MoveEntityX(MoveList *self, void *scene, int id, int tx, s32 spe
     if (e != 0 && ent != 0) {
         e->type = 2;
         e->which = id;
-        e->mover.Set(tx, ent->GetTileY(), ent->GetTileX(), ent->GetTileY(), speed);
+        e->mover.Set(tx, ent->GetPixelY(), ent->GetPixelX(), ent->GetPixelY(), speed);
     }
 }
 
@@ -73,7 +73,7 @@ void FsMoveList_MoveEntityY(MoveList *self, void *scene, int id, int ty, s32 spe
     if (e != 0 && ent != 0) {
         e->type = 2;
         e->which = id;
-        e->mover.Set(ent->GetTileX(), ty, ent->GetTileX(), ent->GetTileY(), speed);
+        e->mover.Set(ent->GetPixelX(), ty, ent->GetPixelX(), ent->GetPixelY(), speed);
     }
 }
 
@@ -96,7 +96,7 @@ void FsMoveList_Update(MoveList *self, void *scene) {
             case 2: {
                 Entity *ent = FieldScene_GetEntity(scene, e->which);
                 if (ent != 0) {
-                    Entity_SetTilePos(ent, e->mover.x, e->mover.y);
+                    Entity_SetPixelPos(ent, e->mover.x, e->mover.y);
                 }
                 break;
             }

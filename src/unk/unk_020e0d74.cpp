@@ -1056,7 +1056,7 @@ void MineCreature_HitByTool(Entity0218b3bc *self) {
     dir = g_GameData->entityPos[0].dir;
     px = g_GameData->entityPos[0].x;
     py = g_GameData->entityPos[0].y;
-    /* cx/cy written out with two-statement arms instead of the GetTileX/Y ternaries: named
+    /* cx/cy written out with two-statement arms instead of the GetPixelX/Y ternaries: named
        variables instead of late ternary temps, as the ROM's registers need (regalloc.md [RA]). */
     if (self->hasOwnPos) {
         cx = self->x;

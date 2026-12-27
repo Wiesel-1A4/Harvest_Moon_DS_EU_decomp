@@ -170,7 +170,7 @@ EntityPos *Entity_GetPos(Entity *self);
 void Entity_SetFineX(Entity *self, s32 x);
 void Entity_SetFineY(Entity *self, s32 y);
 void Entity_SetMap(Entity *self, int map);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Entity_SetFinePosMap(Entity *self, s32 x, s32 y, int map);
 void Entity_LoadCharGfx(Entity *self, int a);
 void Entity_SetDir(Entity *self, int dir);
@@ -418,8 +418,8 @@ void Pets_SendSelectedTo(Pets *self, int a, int b) {
         return;
     }
     s16 love = g_GameData->sub5E64.recs[self->petEntity - 0x34].unk6;
-    int tx = FieldScene_GetEntity(self->scene, self->petEntity)->GetTileX();
-    int ty = FieldScene_GetEntity(self->scene, self->petEntity)->GetTileY();
+    int tx = FieldScene_GetEntity(self->scene, self->petEntity)->GetPixelX();
+    int ty = FieldScene_GetEntity(self->scene, self->petEntity)->GetPixelY();
     s16 &st = g_GameData->sub5E64.C(*(volatile int *)&self->petEntity - 0x34);
     if (st == 0) {
         st = 2;
@@ -483,7 +483,7 @@ void Horse_Place(Horse *self) {
     self->onSubMap = 0;
     Entity_SetAnimSetDir(self, 1, 2);
     self->unk1C = 2;
-    Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+    Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
     self->unk18 = 0;
     self->unk1D = 2;
     Entity_SetMap(self, self->GetMap());
@@ -1084,7 +1084,7 @@ void Horse_NewDay(Horse *self) {
     self->unk18 = 0;
     self->unk1D = 2;
     if (Pet_IsOutside(self) && Entity_GetPos(self)->map != 1) {
-        Entity_SetTilePos(self, 0x290, 0x218);
+        Entity_SetPixelPos(self, 0x290, 0x218);
         Entity_GetPos(self)->map = 1;
     }
     self->unk9C = 0;
@@ -1137,8 +1137,8 @@ void Horse_HitByTool(Horse *self) {
     EntityPos *player = &g_GameData->entityPos[0];
     int px = g_GameData->entityPos[0].x;
     int py = player->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     switch (player->dir) {
     case 0:
         if (px - 8 > x) return;
@@ -1245,8 +1245,8 @@ void Horse_NoticePlayer(Horse *self) {
     love = PET_REC(self->id - 0x34).love;
     int px = player->x;
     int py = player->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     int range;
     if (love > 800) {
         range = 0x1e8;
@@ -1302,7 +1302,7 @@ void Pet35_Place(Pet35 *self) {
     self->onSubMap = 0;
     Entity_SetAnimSetDir(self, 1, 2);
     self->unk1C = 3;
-    Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+    Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
     self->unk18 = 0;
     self->unk1D = 2;
     Entity_SetMap(self, self->GetMap());
@@ -1983,7 +1983,7 @@ void Pet35_NewDay(Pet35 *self) {
     self->unk18 = 0;
     self->unk1D = 2;
     if (Pet_IsOutside(self) && Entity_GetPos(self)->map != 1 && g_GameData->unk24 != 0x35) {
-        Entity_SetTilePos(self, 0x290, 0x218);
+        Entity_SetPixelPos(self, 0x290, 0x218);
         Entity_GetPos(self)->map = 1;
     }
     self->unk9D = 0;
@@ -2046,8 +2046,8 @@ void Pet35_HitByTool(Pet35 *self) {
     }
     int px = player->x;
     int py = player->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     switch (player->dir) {
     case 0:
         if (px - 8 > x) return;
@@ -2099,8 +2099,8 @@ void Pet35_NoticePlayer(Pet35 *self) {
     love = PET_REC(self->id - 0x34).love;
     int px = player->x;
     int py = player->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     int range;
     if (love > 800) {
         range = 0x1e8;
@@ -2192,7 +2192,7 @@ void Pet36_Place(Pet36 *self) {
     self->onSubMap = 0;
     Entity_SetAnimSetDir(self, 1, 2);
     self->unk1C = 3;
-    Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+    Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
     self->unk18 = 0;
     self->unk1D = 2;
     Entity_SetMap(self, self->GetMap());
@@ -2651,7 +2651,7 @@ void Pet36_NewDay(Pet36 *self) {
     self->unk18 = 0;
     self->unk1D = 2;
     if (Pet_IsOutside(self) && Entity_GetPos(self)->map != 1 && g_GameData->unk24 != 0x36) {
-        Entity_SetTilePos(self, 0x290, 0x218);
+        Entity_SetPixelPos(self, 0x290, 0x218);
         Entity_GetPos(self)->map = 1;
     }
     self->unk99 = 0;
@@ -2703,8 +2703,8 @@ void Pet36_HitByTool(Pet36 *self) {
     }
     int px = player->x;
     int py = player->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     switch (player->dir) {
     case 0:
         if (px - 8 > x) return;
@@ -2756,8 +2756,8 @@ void Pet36_NoticePlayer(Pet36 *self) {
     love = PET_REC(self->id - 0x34).love;
     int px = player->x;
     int py = player->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     int range;
     if (love > 800) {
         range = 0x1e8;

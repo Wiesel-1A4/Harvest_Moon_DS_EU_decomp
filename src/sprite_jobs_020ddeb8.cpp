@@ -104,7 +104,7 @@ EntityPos *Entity_GetPosConst(Entity *self);
 EntityPos *Entity_GetPos(Entity *self);
 void Entity_SetFineY(Entity *self, s32 y);
 void Entity_SetMap(Entity *self, int map);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Entity_SetFinePos(Entity *self, s32 x, s32 y);
 void Entity_SetDir(Entity *self, int dir);
 void Entity_SetAnimSet(Entity *self, int set);
@@ -113,7 +113,7 @@ MapObj *FieldScene_GetMap(void *scene, int which);
 void ObjCharSlots_FreeKind(void *mgr, int id, int slot);
 void SpriteGfx_Release(void *mgr, int a, int id, int b);
 void Entity_SetFineX(Entity *self, s32 x);
-void Entity_SetTilePosMap(Entity *self, int x, int y, int map);
+void Entity_SetPixelPosMap(Entity *self, int x, int y, int map);
 void Entity_SetFinePosMap(Entity *self, s32 x, s32 y, int map);
 void Entity_LoadCharGfx(Entity *self, int which);
 void Entity_LoadEnemyGfx(Entity *self, int id, int which);
@@ -475,7 +475,7 @@ void SpriteWork_WorkerOffscreenProducts(SpriteWorker *self, void *scene) {
                 }
                 ItemArg arg = MakeItem(item, variant, count);
                 shipref::Shipment_ShipItem(&gd->shipment, arg, 0, (int)scene, 1);
-                Entity_SetTilePos(self, x, y);
+                Entity_SetPixelPos(self, x, y);
                 SpriteWork_WorkerGainExperience(self);
                 rec->bit2 = 1;
                 StateMachine_Post(self->sm, 0x14);
@@ -508,7 +508,7 @@ void SpriteWork_WorkerOffscreenProducts(SpriteWorker *self, void *scene) {
                     if (!Barn_FillTrough(self->GetMap(), self->targetFound, &result)) {
                         return;
                     }
-                    Entity_SetTilePos(self, self->targetX >> 8, self->targetY >> 8);
+                    Entity_SetPixelPos(self, self->targetX >> 8, self->targetY >> 8);
                     SpriteWork_WorkerGainExperience(self);
                     rec->bit2 = 1;
                     return;
@@ -560,7 +560,7 @@ void SpriteWork_WorkerOffscreenDebris(SpriteWorker *self) {
         if ((self->targetFound = Field_FindDebris(self->GetMap(), &x, &y, 0)) != 0) {
             if (self->unk4F == 1) {
                 Field_ClearDebris(self->GetMap(), x, y, &flag);
-                Entity_SetTilePos(self, x << 4, y << 4);
+                Entity_SetPixelPos(self, x << 4, y << 4);
                 SpriteWork_WorkerGainExperience(self);
                 rec->bit2 = 1;
                 s16 count = self->targetFound;
@@ -642,7 +642,7 @@ void SpriteWork_WorkerOffscreenAnimalCare(SpriteWorker *self, void *scene) {
                         x = bx + 0x2c;
                     }
                 }
-                Entity_SetTilePos(self, x, y);
+                Entity_SetPixelPos(self, x, y);
                 SpriteWork_WorkerGainExperience(self);
                 rec->bit2 = 1;
                 return;
@@ -701,7 +701,7 @@ void SpriteWork_WorkerOffscreenHarvest(SpriteWorker *self, int b) {
                 rec->bit2 = 1;
                 Item found;
                 Field_HarvestTile(self->GetMap(), x, y, &found);
-                Entity_SetTilePos(self, x << 4, y << 4);
+                Entity_SetPixelPos(self, x << 4, y << 4);
                 Shipment_ShipItem(&g_GameData->shipment, ItemFromFound(found, 0), 0, b, 1);
                 StateMachine_Post(self->sm, 0x14);
             }
@@ -744,7 +744,7 @@ void SpriteWork_WorkerOffscreenWater(SpriteWorker *self) {
         if (Field_FindDryCrop(self->GetMap(), &x, &y, 0)) {
             if (self->unk4F == 1) {
                 Field_WaterCrop(self->GetMap(), x, y);
-                Entity_SetTilePos(self, x << 4, y << 4);
+                Entity_SetPixelPos(self, x << 4, y << 4);
                 SpriteWork_WorkerGainExperience(self);
                 rec->bit2 = 1;
             }

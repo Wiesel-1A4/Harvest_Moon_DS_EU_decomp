@@ -224,7 +224,7 @@ void SpriteGfxCache_FreeAll(int a);
 void ObjCharSlots_Init(int a, int b, int c);
 void UiPos_SetShown(void *p, int a);
 void Entity_SetObjPriority(void *p, int a);
-void Entity_SetTilePosMap(void *p, int a, int b, int c);
+void Entity_SetPixelPosMap(void *p, int a, int b, int c);
 void Entity_SetAnimSetDir(void *p, int a, int b);
 void HumanNpcList_SetFlag71_4(void *p, int a, int b);
 void Player_SetAnim(void *p, int a, int b, int c);
@@ -265,7 +265,7 @@ void Sound_RestoreHeapState(void);
 void Sound_LoadWaveArc(int a);
 void Sound_PlaySeq(int a, int b);
 void Sound_SetTrackPitch(int a, int b);
-void Player_SetTilePos(void *p, int a, int b);
+void Player_SetPixelPos(void *p, int a, int b);
 void Entity_SetMap(void *p, int a);
 }
 extern const Item s_EmptyItem;
@@ -864,8 +864,8 @@ void SconMap_Grow(int);
 void SconMap_Slide(int, int, int);
 void SconMap_Shrink(int);
 void SconMap_WipeOut(int);
-void Entity_SetTileX(void *, int);
-void Entity_SetTileY(void *, int);
+void Entity_SetPixelX(void *, int);
+void Entity_SetPixelY(void *, int);
 void Entity_LoadAnimalGfx(void *, int, int);
 void Entity_LoadExtraCharGfx(void *, int, int);
 void Entity_SetDir(void *, int);
@@ -976,7 +976,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         int a4 = POP();
         switch (a4) {
         case 0:
-            Player_SetTilePos(P(0x5c4), a3, a2);
+            Player_SetPixelPos(P(0x5c4), a3, a2);
             Player_SetAnim(P(0x5c4), a1, 0, 0);
             Entity_SetMap(P(0x5c4), F(s32, 0xc94));
             UiPos_SetShown(P(0x5d4), 1);
@@ -993,7 +993,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
             Entity_SetObjPriority(t1, 3);
             LD(u8, t1, 0x1d) = 2;
             UiPos_SetShown(PTR(t1, 0x10), 1);
-            Entity_SetTilePosMap(t1, a3, a2, F(s32, 0xc94));
+            Entity_SetPixelPosMap(t1, a3, a2, F(s32, 0xc94));
             Entity_SetAnimSetDir(t1, 0, a1);
             HumanNpcList_SetFlag71_4(P(0x3240), 1, a4);
             break;
@@ -1012,7 +1012,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         Entity_SetObjPriority(t1, 3);
         LD(u8, t1, 0x1d) = 2;
         UiPos_SetShown(PTR(t1, 0x10), 1);
-        Entity_SetTilePosMap(t1, a4, a3, F(s32, 0xc94));
+        Entity_SetPixelPosMap(t1, a4, a3, F(s32, 0xc94));
         Entity_SetAnimSetDir(t1, 0, a2);
         HumanNpcList_SetFlag71_4(P(0x3240), 1, a5);
         return 1;
@@ -1028,7 +1028,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         Entity_SetObjPriority(t1, (u8)(a1 == 0x34 ? 2 : 3));
         LD(u8, t1, 0x1d) = 2;
         UiPos_SetShown(PTR(t1, 0x10), 1);
-        Entity_SetTilePosMap(t1, a4, a3, F(s32, 0xc94));
+        Entity_SetPixelPosMap(t1, a4, a3, F(s32, 0xc94));
         Entity_SetAnimSetDir(t1, 0, a2);
         HumanNpcList_SetFlag71_4(P(0x3240), 1, a5);
         return 1;
@@ -1088,7 +1088,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         int a2 = POP();
         int a3 = POP();
         void *t1 = FieldScene_GetEntity(self, a3);
-        Entity_SetTilePosMap(t1, a2, a1, F(s32, 0xc94));
+        Entity_SetPixelPosMap(t1, a2, a1, F(s32, 0xc94));
         return 1;
     }
     case 0x1f: {
@@ -1231,7 +1231,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         Entity_SetObjPriority(t1, 3);
         LD(u8, t1, 0x1d) = 0;
         UiPos_SetShown(PTR(t1, 0x10), 1);
-        Entity_SetTilePosMap(t1, a3, a2, F(s32, 0xc94));
+        Entity_SetPixelPosMap(t1, a3, a2, F(s32, 0xc94));
         Entity_SetAnimSetDir(t1, 4, 0);
         HumanNpcList_SetFlag71_4(P(0x3240), 1, a4);
         return 1;
@@ -2725,7 +2725,7 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         Entity_SetObjPriority(t1, 0);
         LD(u8, t1, 0x1d) = 3;
         UiPos_SetShown(PTR(t1, 0x10), 1);
-        Entity_SetTilePosMap(t1, a2, a1, F(s32, 0xc94));
+        Entity_SetPixelPosMap(t1, a2, a1, F(s32, 0xc94));
         Entity_SetAnimSetDir(t1, 0, 2);
         HumanNpcList_SetFlag71_4(P(0x3240), 1, a3);
         return 1;
@@ -3043,9 +3043,9 @@ extern "C" int _ZN2vt10FieldScene10CallNativeEi(EventScript *self, int id) {
         int a2 = POP();
         int a3 = POP();
         void *t1 = FieldScene_GetEntity(self, a3);
-        Entity_SetTileX(t1, a2);
+        Entity_SetPixelX(t1, a2);
         void *t3 = FieldScene_GetEntity(self, a3);
-        Entity_SetTileY(t3, a1);
+        Entity_SetPixelY(t3, a1);
         return 1;
     }
     case 0x13c: {

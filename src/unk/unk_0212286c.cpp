@@ -33,7 +33,7 @@ void Entity_DtorBase(Entity *self);
 EntityPos *Entity_GetPosConst(Entity *self);
 EntityPos *Entity_GetPos(Entity *self);
 void Entity_SetMap(Entity *self, int a);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Entity_SetFinePos(Entity *self, s32 x, s32 y);
 void Entity_LoadAnimalGfx(Entity *self, int a, int b);
 void Entity_SetDir(Entity *self, int dir);
@@ -490,87 +490,87 @@ void WildAnimal_Place(WildAnimalBase *self, void *scene) {
     self->unk52 = 60;
     switch (self->rec->kind) {
     case 0x1a:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x18:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     case 0x16:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     case 0x1e:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     case 0x15:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;
     case 0x19:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;
     case 0x26:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x22:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x1b:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x17:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;
     case 0x1d:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x24:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     case 0x20:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x23:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x1f:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     case 0x1c:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x25:
-        Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+        Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
@@ -619,97 +619,97 @@ void WildAnimal_LoadGfx(WildAnimalBase *self, void *scene, int which) {
     self->unk52 = 60;
     switch (self->rec->kind) {
     case 0x1a:
-        Entity_SetTilePos(self, 0x170, 0x78);
+        Entity_SetPixelPos(self, 0x170, 0x78);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x18: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimalSpots_18[i], s_WildAnimalSpots_18[i + 1]);
+        Entity_SetPixelPos(self, s_WildAnimalSpots_18[i], s_WildAnimalSpots_18[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x16: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimalSpots_16[i], s_WildAnimalSpots_16[i + 1]);
+        Entity_SetPixelPos(self, s_WildAnimalSpots_16[i], s_WildAnimalSpots_16[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x1e: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimalSpots_1E[i], s_WildAnimalSpots_1E[i + 1]);
+        Entity_SetPixelPos(self, s_WildAnimalSpots_1E[i], s_WildAnimalSpots_1E[i + 1]);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x15:
-        Entity_SetTilePos(self, 0x80, 0x220);
+        Entity_SetPixelPos(self, 0x80, 0x220);
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;
     case 0x19:
-        Entity_SetTilePos(self, 0xba, 0x168);
+        Entity_SetPixelPos(self, 0xba, 0x168);
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;
     case 0x26:
-        Entity_SetTilePos(self, 0x350, 0x168);
+        Entity_SetPixelPos(self, 0x350, 0x168);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x22:
-        Entity_SetTilePos(self, 0x280, 0x1ca);
+        Entity_SetPixelPos(self, 0x280, 0x1ca);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x1b:
-        Entity_SetTilePos(self, 0xf8, 0x136);
+        Entity_SetPixelPos(self, 0xf8, 0x136);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x17: {
         s16 i = Rand_UpTo(5) * 2;
-        Entity_SetTilePos(self, s_WildAnimalSpots_17[i], s_WildAnimalSpots_17[i + 1]);
+        Entity_SetPixelPos(self, s_WildAnimalSpots_17[i], s_WildAnimalSpots_17[i + 1]);
         Entity_SetHeight(self, 0x1000);
         self->unk1D = 0;
         break;
     }
     case 0x1d:
-        Entity_SetTilePos(self, 0x130, 0xe3);
+        Entity_SetPixelPos(self, 0x130, 0xe3);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x24: {
         s16 i = Rand_UpTo(1) * 2;
-        Entity_SetTilePos(self, i != 0 ? 0x6e : 0xb7, 0x15e);
+        Entity_SetPixelPos(self, i != 0 ? 0x6e : 0xb7, 0x15e);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     }
     case 0x20:
-        Entity_SetTilePos(self, 0x544, 0x16a);
+        Entity_SetPixelPos(self, 0x544, 0x16a);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x23:
-        Entity_SetTilePos(self, 0x89, 0x119);
+        Entity_SetPixelPos(self, 0x89, 0x119);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x1f:
-        Entity_SetTilePos(self, 0xbc, 0x189);
+        Entity_SetPixelPos(self, 0xbc, 0x189);
         Entity_SetHeight(self, 0);
         self->unk1D = 0;
         break;
     case 0x1c:
-        Entity_SetTilePos(self, 0x272, 0x180);
+        Entity_SetPixelPos(self, 0x272, 0x180);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
     case 0x25:
-        Entity_SetTilePos(self, 0x258, 0x1b6);
+        Entity_SetPixelPos(self, 0x258, 0x1b6);
         Entity_SetHeight(self, 0);
         self->unk1D = 1;
         break;
@@ -1198,7 +1198,7 @@ extern const s16 s_WaveTable[] = {
      -97,  -92,  -86,  -80,  -74,  -68,  -62,  -56,  -49,  -43,  -37,  -31,  -25,  -18,  -12,   -6,
        1,
 };
-// tile positions { x, y }, one of them picked at random; the suffix is the animal kind
+// positions { x, y } in pixels, one of them picked at random; the suffix is the animal kind
 extern const s16 s_WildAnimalSpots_18[][2] = {
     { 359, 424 },
     { 359, 518 },

@@ -86,7 +86,7 @@ _ZN2vt10FieldScene10CallNativeEi draft including its spill round).
   require (fresh `id`: an older CSE-phase temp). Coalescing keeps the lower number, so a split temp
   merged with an older temp takes the older number.
   5. **Ternary results are newest of all**: the result temp of a `?:` (also inside an inline such as
-     `GetTileX() { return unkA ? x >> 8 : Entity_GetPosConst(this)->x; }`) is created after the
+     `GetPixelX() { return unkA ? x >> 8 : Entity_GetPosConst(this)->x; }`) is created after the
      optimizer (it never appears in the IRO log), so it gets a lower number than every @ temp and
      named local and is coloured *later*. An if/else whose arms are single assignments is turned
      back into a ternary (IRO_DoECONDTransformations); **two statements in one arm** (`if (unkA) {
@@ -726,7 +726,7 @@ never become a newer node (every named copy is coalesced back into it), so add o
   0x0202D0C8 MATCH): ROM `cmp x, r3, lsl #3; lsl r4, r3, #3; ... sub r4, x, r4` (mapX * 8 computed once and kept
   for the subtraction) is `a->mapX * 8 <= x && x - a->mapX * 8 < ...`; `x >= a->mapX * 8` folds the shift into both
   uses (46.9 -> 82.7 %). Then the colouring order i r0 / y r1 / record r2: y written as a named variable
-  (`if (p->unkA) { y = p->y; y >>= 8; } else y = Entity_GetPosConst(p)->y;` instead of the GetTileY ternary,
+  (`if (p->unkA) { y = p->y; y >>= 8; } else y = Entity_GetPosConst(p)->y;` instead of the GetPixelY ternary,
   [RA] item 5) and the area loop's counter declared *before* y (`u32 i; int y; ... for (i = 0; ...)`: first
   declared = highest number = coloured first). Read the dump order (probe.py --dump) and place each value by
   its kind: ternary temps last, named locals by declaration order.

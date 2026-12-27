@@ -162,8 +162,8 @@ void Entity_DtorBase(Entity *self);
 void Entity_SetFineX(Entity *self, s32 x);
 void Entity_SetFineY(Entity *self, s32 y);
 void Entity_SetMap(Entity *self, int map);
-void Entity_SetTilePos(Entity *self, int x, int y);
-void Entity_SetTilePosMap(Entity *self, int x, int y, int map);
+void Entity_SetPixelPos(Entity *self, int x, int y);
+void Entity_SetPixelPosMap(Entity *self, int x, int y, int map);
 void Entity_SetFinePos(Entity *self, s32 x, s32 y);
 void Entity_SetFinePosMap(Entity *self, s32 x, s32 y, int map);
 void Entity_LoadAnimalGfx(Entity *self, int a, int b);
@@ -3021,10 +3021,10 @@ void FarmAnimal_ListMoveOutOfArea(FarmAnimalList *self, int x0, int y0, int x1, 
             }
         }
         if (an->GetMap() == 1) {
-            int tx = an->GetTileX();
-            int ty = an->GetTileY();
+            int tx = an->GetPixelX();
+            int ty = an->GetPixelY();
             if (x0 <= tx >> 4 && x1 >= tx >> 4 && y0 <= ty >> 4 && ymax >= ty >> 4) {
-                Entity_SetTilePos(an, 0x21c, 0x226);
+                Entity_SetPixelPos(an, 0x21c, 0x226);
             }
         }
     }
@@ -3044,8 +3044,8 @@ BOOL FarmAnimal_ListSelectAt(FarmAnimalList *self, int x, int y) {
         int id = i + 0x37;
         rec = &g_GameData->animals[id - 0x37];
         if (a->GetMap() == 1) {
-            s16 tx = a->GetTileX();
-            s16 ty = a->GetTileY();
+            s16 tx = a->GetPixelX();
+            s16 ty = a->GetPixelY();
             switch (rec->kind) {
             case 1:
             case 2:
@@ -3196,7 +3196,7 @@ int FarmAnimal_ListAddBorn(FarmAnimalList *self, void *scene, u8 map, int kind, 
     AnimalObj obj;
     AnimalRef_Init(&obj, id);
     g_GameData->entityPos[id].map = map;
-    Entity_SetTilePos(FieldScene_GetEntity(scene, id), 0x20, 0x72);
+    Entity_SetPixelPos(FieldScene_GetEntity(scene, id), 0x20, 0x72);
     obj.Data()->vfunc100(0);
     obj.Data()->vfunc28(200);
     obj.Data()->vfunc6C(variant);
@@ -3238,7 +3238,7 @@ int FarmAnimal_ListBuy(FarmAnimalList *self, int kind, int k1) {
     }
     rec->unkB_0 = 1;
     rec->unk6_2 = 0;
-    Entity_SetTilePosMap(FarmAnimal_ListGet(self, i), 0x290, 0x218, 1);
+    Entity_SetPixelPosMap(FarmAnimal_ListGet(self, i), 0x290, 0x218, 1);
     return id;
 }
 
@@ -3411,8 +3411,8 @@ void FarmAnimal_PushAwayFromPlayer(FarmAnimal *self, void *scene) {
     }
     int px = FieldScene_GetEntity(scene, 0)->x >> 8;
     int py = FieldScene_GetEntity(scene, 0)->y >> 8;
-    int tx = self->GetTileX();
-    int ty = self->GetTileY();
+    int tx = self->GetPixelX();
+    int ty = self->GetPixelY();
     if (tx - 7 > px + 8) {
         return;
     }
@@ -3426,9 +3426,9 @@ void FarmAnimal_PushAwayFromPlayer(FarmAnimal *self, void *scene) {
         return;
     }
     if (map == 1) {
-        Entity_SetTilePos(self, px + (px > tx ? -17 : 17), py + 8);
+        Entity_SetPixelPos(self, px + (px > tx ? -17 : 17), py + 8);
     } else {
-        Entity_SetTilePos(self, tx, py - 16);
+        Entity_SetPixelPos(self, tx, py - 16);
     }
 }
 
@@ -3455,7 +3455,7 @@ FarmAnimalK1 *FarmAnimal_CowInit(FarmAnimalK1 *self, int id) {
     Entity_ClearPosFlags(self, 1);
     Entity_SetObjPriority(self, 3);
     self->unk4C = 1;
-    Entity_SetTilePosMap(self, self->GetTileX(), self->GetTileY(), self->GetMap());
+    Entity_SetPixelPosMap(self, self->GetPixelX(), self->GetPixelY(), self->GetMap());
     return self;
 }
 
@@ -3989,7 +3989,7 @@ void FarmAnimal_CowNewDay(FarmAnimalK1 *self, void *scene) {
         obj.Data()->vfuncB4();
     }
     if (obj.Data()->vfunc14()) {
-        Entity_SetTilePos(self, 0x20, 0x7c);
+        Entity_SetPixelPos(self, 0x20, 0x7c);
         Entity_SetMap(self, Barn_FindByAnimal(self->id));
         if (obj.Data()->vfunc10() != 2) {
             obj.Data()->vfuncC8(obj.Data()->vfuncC4() + 1);
@@ -4509,8 +4509,8 @@ void FarmAnimal_CowHearBell(FarmAnimalK1 *self, void *scene) {
     }
     int tx = pl->x;
     int ty = pl->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     int r;
     if (obj.Data()->vfunc24() > 800) {
         r = 0x1e8;
@@ -4575,8 +4575,8 @@ void FarmAnimal_CowHearBellAt(FarmAnimalK1 *self, void *scene, int tx, int ty, i
         AnimalRef_Destroy(&obj);
         return;
     }
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     int r;
     if (obj.Data()->vfunc24() > 800) {
         r = 0x1e8;
@@ -4622,8 +4622,8 @@ void FarmAnimal_CowHitByTool(FarmAnimalK1 *self, void *scene) {
     EntityPos *pl = g_GameData->entityPos;
     int px = pl->x;
     int py = pl->y;
-    int tx = self->GetTileX();
-    int ty = self->GetTileY();
+    int tx = self->GetPixelX();
+    int ty = self->GetPixelY();
     switch (pl->dir) {
     case 0:
         if (!(px - 8 <= tx && px + 8 >= tx && py - 0x18 <= ty && py >= ty)) {
@@ -4782,7 +4782,7 @@ FarmAnimalK2 *FarmAnimal_SheepInit(FarmAnimalK2 *self, int id) {
     Entity_ClearPosFlags(self, 1);
     Entity_SetObjPriority(self, 3);
     self->unk4C = 1;
-    Entity_SetTilePosMap(self, self->GetTileX(), self->GetTileY(), self->GetMap());
+    Entity_SetPixelPosMap(self, self->GetPixelX(), self->GetPixelY(), self->GetMap());
     return self;
 }
 
@@ -5315,7 +5315,7 @@ void FarmAnimal_SheepNewDay(FarmAnimalK2 *self, void *scene) {
         obj.Data()->vfuncB8(0);
     }
     if (obj.Data()->vfunc14()) {
-        Entity_SetTilePos(self, 0x20, 0x7c);
+        Entity_SetPixelPos(self, 0x20, 0x7c);
         Entity_SetMap(self, Barn_FindByAnimal(self->id));
         if (obj.Data()->vfunc10() != 2) {
             obj.Data()->vfuncC8(obj.Data()->vfuncC4() + 1);
@@ -5822,8 +5822,8 @@ void FarmAnimal_SheepHearBell(FarmAnimalK2 *self, void *scene) {
     }
     int tx = pl->x;
     int ty = pl->y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     int r;
     if (obj.Data()->vfunc24() > 800) {
         r = 0x1e8;
@@ -5888,8 +5888,8 @@ void FarmAnimal_SheepHearBellAt(FarmAnimalK2 *self, void *scene, int tx, int ty,
         AnimalRef_Destroy(&obj);
         return;
     }
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     int r;
     if (obj.Data()->vfunc24() > 800) {
         r = 0x1e8;
@@ -5935,8 +5935,8 @@ void FarmAnimal_SheepHitByTool(FarmAnimalK2 *self, void *scene) {
     EntityPos *pl = g_GameData->entityPos;
     int px = pl->x;
     int py = pl->y;
-    int tx = self->GetTileX();
-    int ty = self->GetTileY();
+    int tx = self->GetPixelX();
+    int ty = self->GetPixelY();
     switch (pl->dir) {
     case 0:
         if (!(px - 8 <= tx && px + 8 >= tx && py - 0x18 <= ty && py >= ty)) {
@@ -6188,7 +6188,7 @@ FarmAnimalK3 *FarmAnimal_ChickenInit(FarmAnimalK3 *self, int id) {
     Entity_ClearPosFlags(self, 1);
     Entity_SetObjPriority(self, 3);
     self->unk4C = 1;
-    Entity_SetTilePosMap(self, self->GetTileX(), self->GetTileY(), self->GetMap());
+    Entity_SetPixelPosMap(self, self->GetPixelX(), self->GetPixelY(), self->GetMap());
     return self;
 }
 
@@ -6540,7 +6540,7 @@ void FarmAnimal_ChickenNewDay(FarmAnimalK3 *self, void *scene) {
         if (obj.Data()->vfuncE8()) {
             obj.Data()->vfuncE0(TRUE);
             obj.Data()->vfunc68(TRUE);
-            /* Not GetTileY(): a ternary's result temp is created after the optimizer, i.e. after the
+            /* Not GetPixelY(): a ternary's result temp is created after the optimizer, i.e. after the
                || flag temps; the two-statement arm keeps ty a named variable (regalloc.md [RA]). */
             int ty;
             if (self->hasOwnPos) {
@@ -6549,8 +6549,8 @@ void FarmAnimal_ChickenNewDay(FarmAnimalK3 *self, void *scene) {
             } else {
                 ty = Entity_GetPosConst(self)->y;
             }
-            BOOL ok = self->GetTileX() < 0xa8 || self->GetTileX() > 0xdf || self->GetTileY() < 0x1f9 || self->GetTileY() < 0x234;
-            obj.Data()->vfuncEC(self->GetMap(), ok ? self->GetTileX() : 0xdf, ty);
+            BOOL ok = self->GetPixelX() < 0xa8 || self->GetPixelX() > 0xdf || self->GetPixelY() < 0x1f9 || self->GetPixelY() < 0x234;
+            obj.Data()->vfuncEC(self->GetMap(), ok ? self->GetPixelX() : 0xdf, ty);
         }
     } else if (obj.Data()->vfunc10() == 1) {
         if (Rand_Chance(((u8 *)s_Chicken_FallsIllChance)[obj.Data()->vfuncB4()])) {
@@ -6978,7 +6978,7 @@ void FarmAnimal_ChickenDrop(FarmAnimalK3 *self, void *scene) {
 // 0x020d342c
 void FarmAnimal_ChickenReturnToFarm(FarmAnimalK3 *self) {
     Entity_SetMap(self, 1);
-    Entity_SetTilePos(self, 0x290, 0x218);
+    Entity_SetPixelPos(self, 0x290, 0x218);
 }
 
 
@@ -6993,8 +6993,8 @@ void FarmAnimal_ChickenHitByTool(FarmAnimalK3 *self, void *scene) {
     EntityPos *pos = &g_GameData->entityPos[0];
     int px = pos->x;
     int py = pos->y;
-    int tx = self->GetTileX();
-    int ty = self->GetTileY();
+    int tx = self->GetPixelX();
+    int ty = self->GetPixelY();
     switch (pos->dir) {
     case 0:
         if (px - 8 > tx || px + 8 < tx || py - 0x18 > ty || py < ty) {
@@ -7142,7 +7142,7 @@ FarmAnimalK4 *FarmAnimal_DuckInit(FarmAnimalK4 *self, int id) {
     Entity_ClearPosFlags(self, 1);
     Entity_SetObjPriority(self, 3);
     self->unk4C = 1;
-    Entity_SetTilePosMap(self, self->GetTileX(), self->GetTileY(), self->GetMap());
+    Entity_SetPixelPosMap(self, self->GetPixelX(), self->GetPixelY(), self->GetMap());
     return self;
 }
 
@@ -7614,17 +7614,17 @@ void FarmAnimal_DuckNewDay(FarmAnimalK4 *self, void *scene) {
                 if (b[12].flag) {
                     int px = b[12].pos.x * 16;
                     int py = b[12].pos.y * 16;
-                    if (self->GetTileX() > px && self->GetTileX() < px + 0x30 && self->GetTileY() > py && self->GetTileY() < py + 0x40) {
-                        obj.Data()->vfuncEC(self->GetMap(), px + 0x2c, self->GetTileY());
-                    } else if (self->GetTileX() > 0xa8 && self->GetTileX() < 0xdf && self->GetTileY() > 0x1f9 && self->GetTileY() < 0x234) {
-                        obj.Data()->vfuncEC(self->GetMap(), 0xdf, self->GetTileY());
+                    if (self->GetPixelX() > px && self->GetPixelX() < px + 0x30 && self->GetPixelY() > py && self->GetPixelY() < py + 0x40) {
+                        obj.Data()->vfuncEC(self->GetMap(), px + 0x2c, self->GetPixelY());
+                    } else if (self->GetPixelX() > 0xa8 && self->GetPixelX() < 0xdf && self->GetPixelY() > 0x1f9 && self->GetPixelY() < 0x234) {
+                        obj.Data()->vfuncEC(self->GetMap(), 0xdf, self->GetPixelY());
                     } else {
-                        obj.Data()->vfuncEC(self->GetMap(), self->GetTileX(), self->GetTileY());
+                        obj.Data()->vfuncEC(self->GetMap(), self->GetPixelX(), self->GetPixelY());
                     }
-                } else if (self->GetTileX() > 0xa8 && self->GetTileX() < 0xdf && self->GetTileY() > 0x1f9 && self->GetTileY() < 0x234) {
-                    obj.Data()->vfuncEC(self->GetMap(), 0xdf, self->GetTileY());
+                } else if (self->GetPixelX() > 0xa8 && self->GetPixelX() < 0xdf && self->GetPixelY() > 0x1f9 && self->GetPixelY() < 0x234) {
+                    obj.Data()->vfuncEC(self->GetMap(), 0xdf, self->GetPixelY());
                 } else {
-                    obj.Data()->vfuncEC(self->GetMap(), self->GetTileX(), self->GetTileY());
+                    obj.Data()->vfuncEC(self->GetMap(), self->GetPixelX(), self->GetPixelY());
                 }
             } else {
                 obj.Data()->vfuncE4(FALSE);
@@ -8082,7 +8082,7 @@ void FarmAnimal_DuckDrop(FarmAnimalK4 *self, void *scene) {
 // 0x020d63f4
 void FarmAnimal_DuckReturnToFarm(FarmAnimalK4 *self) {
     Entity_SetMap(self, 1);
-    Entity_SetTilePos(self, 0x290, 0x218);
+    Entity_SetPixelPos(self, 0x290, 0x218);
 }
 
 // 0x020d6418
@@ -8096,8 +8096,8 @@ void FarmAnimal_DuckHitByTool(FarmAnimalK4 *self, void *scene) {
     EntityPos *pos = &g_GameData->entityPos[0];
     int px = pos->x;
     int py = pos->y;
-    int tx = self->GetTileX();
-    int ty = self->GetTileY();
+    int tx = self->GetPixelX();
+    int ty = self->GetPixelY();
     switch (pos->dir) {
     case 0:
         if (px - 8 > tx || px + 8 < tx || py - 0x18 > ty || py < ty) {

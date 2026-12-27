@@ -56,7 +56,7 @@ void Entity_DtorBase(Entity *self);
 EntityPos *Entity_GetPosConst(Entity *self);
 EntityPos *Entity_GetPos(Entity *self);
 void Entity_SetMap(Entity *self, int a);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Entity_SetFinePos(Entity *self, s32 x, s32 y);
 void Entity_LoadAnimalGfx(Entity *self, int a, int b);
 void Entity_SetDir(Entity *self, int dir);
@@ -160,7 +160,7 @@ Prowler *Prowler_Init(Prowler *self) {
     MovingEntity_Init(self, 0xaf);
     *(void **)self = vtbl_Prowler;
     self->save = (Unk61E8 *)g_GameData->unk61E8;
-    Entity_SetTilePos(self, self->GetTileX(), self->GetTileY());
+    Entity_SetPixelPos(self, self->GetPixelX(), self->GetPixelY());
     Entity_SetMap(self, 1);
     self->unk1D = 2;
     Entity_SetObjPriority(self, 3);
@@ -430,7 +430,7 @@ void Prowler_Update(Prowler *self, void *scene) {
     case 4:
         y += 0x100;
         if ((y >> 8) >= 0x276) {
-            Entity_SetTilePos(self, 0x268, 0x276);
+            Entity_SetPixelPos(self, 0x268, 0x276);
             self->save->active = 0;
         }
         break;
@@ -502,8 +502,8 @@ void Prowler_HitByTool(Prowler *self) {
     int dir = g_GameData->entityPos[0].dir;
     int px = g_GameData->entityPos[0].x;
     int py = g_GameData->entityPos[0].y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     switch (dir) {
     case 0:
         if (px - 8 > x || px + 8 < x || py - 0x18 > y || py < y) {
@@ -552,8 +552,8 @@ void Prowler_HitByPet35(Prowler *self) {
     int dir = g_GameData->entityPos[0x35].dir;
     int px = g_GameData->entityPos[0x35].x;
     int py = g_GameData->entityPos[0x35].y;
-    int x = self->GetTileX();
-    int y = self->GetTileY();
+    int x = self->GetPixelX();
+    int y = self->GetPixelY();
     switch (dir) {
     case 0:
         if (px - 8 > x || px + 8 < x || py - 0x18 > y || py < y) {
@@ -742,7 +742,7 @@ void Prowler_ResolveCollision(Prowler *self, void *map, s32 *px, s32 *py) {
 
 // 0x02120d18
 void Prowler_Reset(Prowler *self) {
-    Entity_SetTilePos(self, 0x268, 0x276);
+    Entity_SetPixelPos(self, 0x268, 0x276);
     self->save->appeared = 0;
     self->save->active = 0;
     self->save->hp = 0x7f;

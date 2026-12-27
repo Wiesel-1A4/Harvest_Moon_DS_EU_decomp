@@ -168,9 +168,9 @@ public:
     u8 unk24[0x18];
     int animSet;     /* 0x3C: animation set (anim = animSet << 2 | direction) */
 
-    /* Position in pixels and map: from the object while unkA is set, else from GameData::entityPos. */
-    int GetTileX() { return hasOwnPos ? x >> 8 : Entity_GetPosConst(this)->x; }
-    int GetTileY() { return hasOwnPos ? y >> 8 : Entity_GetPosConst(this)->y; }
+    /* Position in pixels and map: from the object while hasOwnPos is set, else from GameData::entityPos. */
+    int GetPixelX() { return hasOwnPos ? x >> 8 : Entity_GetPosConst(this)->x; }
+    int GetPixelY() { return hasOwnPos ? y >> 8 : Entity_GetPosConst(this)->y; }
     int GetMap() { return hasOwnPos ? ownMap : Entity_GetPosConst(this)->map; }
     BOOL IsPosFlag0() { return (Entity_GetPosConst(this)->flags & 1) ? TRUE : FALSE; }
     BOOL IsPosFlag1() { return (Entity_GetPosConst(this)->flags & 2) ? TRUE : FALSE; }

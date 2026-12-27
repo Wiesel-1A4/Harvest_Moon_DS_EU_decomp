@@ -50,7 +50,7 @@ Lifetime and per-frame (`src/player_020fe49c.cpp`):
   is moved to 8:00 and the extra hours restore stamina and lower fatigue.
 - `Player_SetAnim(dir, anim, flag)` (0x021072E4, 262 call sites), `Player_SetAction` (0x021090F0, returns
   the old one), `Player_SetNextAction` (0x02109100), `Player_SetPrevAction` (0x0210910C).
-- Position: `Player_SetTilePos` (0x02109118), `Player_SyncEntityPos` (0x0210C320), `Player_SyncEntityMap`
+- Position: `Player_SetPixelPos` (0x02109118), `Player_SyncEntityPos` (0x0210C320), `Player_SyncEntityMap`
   (0x0210C340), `Player_CenterCamera` (0x021090D4), `Player_PosToCell` (0x02106BCC, x >> 11).
 - Movement: `Player_UpdateWalk` (0x0210A4A4) and `Player_UpdateRun` (0x0210AC3C): d-pad turning, footstep
   SE 0xAA every 0x18 / 0x10 frames, footprints, `Player_CheckStepMilestone` (0x02113CD8, scripts

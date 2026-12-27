@@ -27,10 +27,10 @@ is always written to the record. Directions are `Direction` of human_npc.h (0 up
 | Function | Address | Notes |
 |---|---|---|
 | `Entity_Init` / `Entity_Dtor` / `Entity_Delete` / `Entity_DtorBase` | 0x020EA030 / 0x020EA074 / 0x020EA078 / 0x020EA08C | `DtorBase` is the empty base destructor body every derived dtor calls |
-| `Entity_GetPosConst`, `Entity_GetPos` | 0x020EA090, 0x020EA0B0 | identical `&entityPos[id]`; the first is used by the inline read-only getters (`GetTileX/GetTileY/GetMap`) – 560 / 277 call sites |
+| `Entity_GetPosConst`, `Entity_GetPos` | 0x020EA090, 0x020EA0B0 | identical `&entityPos[id]`; the first is used by the inline read-only getters (`GetPixelX/GetPixelY/GetMap`) – 560 / 277 call sites |
 | `Entity_Detach`, `Entity_Attach` | 0x020EA0D0, 0x020EA0DC | |
-| `Entity_SetTileX/Y`, `Entity_SetFineX/Y`, `Entity_SetMap` | 0x020EA10C .. 0x020EA1D4 | `Tile` in these names means whole pixels, `Fine` = 24.8; the 8x8 map tile is pixel >> 3 (fine >> 11) |
-| `Entity_SetTilePos[Map]`, `Entity_SetFinePos[Map]` | 0x020EA1F8, 0x020EA24C, 0x020EA2B0, 0x020EA2EC | |
+| `Entity_SetPixelX/Y`, `Entity_SetFineX/Y`, `Entity_SetMap` | 0x020EA10C .. 0x020EA1D4 | `Pixel` = whole pixels, `Fine` = 24.8; the 8x8 map tile is pixel >> 3 (fine >> 11) |
+| `Entity_SetPixelPos[Map]`, `Entity_SetFinePos[Map]` | 0x020EA1F8, 0x020EA24C, 0x020EA2B0, 0x020EA2EC | |
 | `Entity_LoadCharGfx[Id]`, `Entity_LoadAnimalGfx`, `Entity_LoadEnemyGfx`, `Entity_LoadExtraCharGfx` | 0x020EA334, 0x020EA374, 0x020EA3B0, 0x020EA3EC, 0x020EA428 | graphics from the sprite cache sets character / animal / enemy / extraChar (src/effect_02124fdc.cpp) |
 | `Entity_SetDir`, `Entity_SetAnimSet`, `Entity_SetAnimSetDir`, `Entity_SetAnimKeepFrame` | 0x020EA464, 0x020EA514, 0x020EA5A0, 0x020EA638 | |
 | `Entity_SetObjPriority`, `Entity_Set/ClearPosFlags`, `Entity_Set/ClearSpriteFlags`, `Entity_SetHeight` | 0x020EA694 .. 0x020EA6FC | |

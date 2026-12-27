@@ -438,7 +438,7 @@ int WholeMap_Update(WholeMapState *self, WholeMapScene *scene) {
  * centre of the area containing the player (s_WholeMapAreas); hidden if there is none.
  * The ROM keeps `mapX * 8` in a register for the subtraction only with the bound written first
  * (`a->mapX * 8 <= x`; `x >= a->mapX * 8` folds the shift into both uses). y is a named variable (an
- * if/else with two statements in one arm instead of the GetTileY ternary) and the area counter is
+ * if/else with two statements in one arm instead of the GetPixelY ternary) and the area counter is
  * declared before it, which gives the colouring order i r0 / y r1 / record r2 (regalloc.md [RA], [VX]).
  * The centre uses an unsigned shift (`lsr #1`).
  */
@@ -454,7 +454,7 @@ void WholeMap_PlaceMarker(WholeMapState *self, void *scene) {
             return;
         }
     }
-    int x = p->GetTileX();
+    int x = p->GetPixelX();
     u32 i;
     int y;
     if (p->hasOwnPos) {

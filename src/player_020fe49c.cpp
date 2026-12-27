@@ -210,8 +210,8 @@ u8 Fishing_GetFish(Fishing *self);
 int Fishing_GetSize(Fishing *self);
 void Entity_DtorBase(Entity *self);
 EntityPos *Entity_GetPos(Entity *self);
-void Entity_SetTileX(Entity *self, int x);
-void Entity_SetTileY(Entity *self, int y);
+void Entity_SetPixelX(Entity *self, int x);
+void Entity_SetPixelY(Entity *self, int y);
 void Entity_SetFineX(Entity *self, s32 x);
 void Entity_SetFineY(Entity *self, s32 y);
 void Entity_SetDir(Entity *self, int dir);
@@ -602,8 +602,8 @@ Player *Player_Delete(Player *self) {
 // 0x020fe700
 void Player_Reset(Player *self) {
     Player_SetAnim(self, 2, 0, 0);
-    Entity_SetTileX(self, self->GetTileX());
-    Entity_SetTileY(self, self->GetTileY());
+    Entity_SetPixelX(self, self->GetPixelX());
+    Entity_SetPixelY(self, self->GetPixelY());
     self->unk1C = 2;
     self->unk1D = 2;
     CharaAnim_InitFixedTile((MapSpriteAnim *)&self->cellAnim, 0, Entity_GetPos(self)->dir, 1);
@@ -4292,7 +4292,7 @@ set:
 
 // 0x02108e30
 void Player_Draw(Player *self, MapObj *map) {
-    Entity_Draw(self, map, (u16)self->GetTileY(), self->drawLayer);
+    Entity_Draw(self, map, (u16)self->GetPixelY(), self->drawLayer);
     PlayerData *d = self->data;
     if (d->item18.id != -1 && !d->item18Set) {
         if (map->id == self->GetMap()) {
@@ -4349,9 +4349,9 @@ u8 Player_SetPrevAction(Player *self, int v) {
 }
 
 // 0x02109118
-void Player_SetTilePos(Player *self, int x, int y) {
-    Entity_SetTileX(self, x);
-    Entity_SetTileY(self, y);
+void Player_SetPixelPos(Player *self, int x, int y) {
+    Entity_SetPixelX(self, x);
+    Entity_SetPixelY(self, y);
 }
 
 // 0x02109138

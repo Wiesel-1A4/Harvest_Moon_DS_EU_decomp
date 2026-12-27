@@ -136,7 +136,7 @@ void FishSpot_SetArea(void *obj, int value);
 void FishSpot_UpdateRodLevel(void *obj);
 void FishSpot_ResetTimer(void *obj);
 void Entity_DtorBase(Entity *self);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Entity_SetFinePos(Entity *self, s32 x, s32 y);
 void Entity_LoadCharGfx(Entity *self, int arg);
 void Entity_SetDir(Entity *self, int dir);
@@ -160,8 +160,8 @@ void Stamina_Set(int value);
 /* Entity (src/entity_020ea030.cpp) */
 void Entity_Init(Entity *self, int id);
 EntityPos *Entity_GetPos(Entity *self);
-void Entity_SetTileX(Entity *self, int x);
-void Entity_SetTileY(Entity *self, int y);
+void Entity_SetPixelX(Entity *self, int x);
+void Entity_SetPixelY(Entity *self, int y);
 void Entity_SetFineX(Entity *self, int x);
 void Entity_SetFineY(Entity *self, int y);
 void Entity_SetMap(Entity *self, int arg);
@@ -1234,8 +1234,8 @@ void SpriteWork_WorkerJoinJob(SpriteWorker *self, int map, s8 *slot) {
     rec->workState = 5;
     Entity_SetMap(self, map);
     SpriteWork_WorkerSetWorkSpot(self, self->GetMap(), *slot);
-    Entity_SetTileX(self, self->GetTileX());
-    Entity_SetTileY(self, self->GetTileY());
+    Entity_SetPixelX(self, self->GetPixelX());
+    Entity_SetPixelY(self, self->GetPixelY());
     if (rec->team == 4) {
         FishSpot_UpdateRodLevel(self->unk40);
         FishSpot_SetArea(self->unk40, rec->unkB);
@@ -1285,9 +1285,9 @@ void SpriteWork_WorkerLoadGfx(SpriteWorker *self, void *scene, int arg) {
     int dir = Entity_GetPosConst(self)->dir;
     if (entered) {
         Entity_LoadCharGfx(self, arg);
-        int x = self->GetTileX();
-        int y = self->GetTileY();
-        Entity_SetTilePos(self, x, y);
+        int x = self->GetPixelX();
+        int y = self->GetPixelY();
+        Entity_SetPixelPos(self, x, y);
         Entity_SetDir(self, 5);
         Entity_SetObjPriority(self, 3);
         self->unk1D = 1;
@@ -1408,8 +1408,8 @@ void SpriteWork_WorkerStartJob(SpriteWorker *self, int map, s8 *slot) {
     rec->workState = 0;
     Entity_SetMap(self, map);
     SpriteWork_WorkerSetWorkSpot(self, self->GetMap(), *slot);
-    Entity_SetTileX(self, self->GetTileX());
-    Entity_SetTileY(self, self->GetTileY());
+    Entity_SetPixelX(self, self->GetPixelX());
+    Entity_SetPixelY(self, self->GetPixelY());
     if (rec->team == 4) {
         FishSpot_UpdateRodLevel(self->unk40);
         if (rec->unkB >= 9) {
@@ -1442,7 +1442,7 @@ void SpriteWork_WorkerGoHome(SpriteWorker *self, int which, s8 *slot) {
         y = s_SpriteWork_HomeSpots[i].y;
         dir = s_SpriteWork_HomeSpots[i].dir;
     }
-    Entity_SetTilePos(self, x, y);
+    Entity_SetPixelPos(self, x, y);
     Entity_SetDir(self, dir);
     Entity_SetMap(self, 0x2d);
     rec->workState = *slot;
@@ -1557,7 +1557,7 @@ void SpriteWork_WorkerUpdate(SpriteWorker *self) {
     if (self->actionTimer == 0) {
         self->actionTimer = 1;
         self->stepCounter = 0;
-        Entity_SetTilePos(self, s_SpriteWork_HomeSpots[rec->workState].x, s_SpriteWork_HomeSpots[rec->workState].y);
+        Entity_SetPixelPos(self, s_SpriteWork_HomeSpots[rec->workState].x, s_SpriteWork_HomeSpots[rec->workState].y);
         Entity_SetDir(self, s_SpriteWork_HomeSpots[rec->workState].dir);
         Entity_SetAnimSet(self, 1);
         rec->workState++;
@@ -1600,11 +1600,11 @@ void SpriteWork_WorkerWalkAtHome(SpriteWorker *self) {
         self->actionTimer = 1;
         self->stepCounter = 0;
         if (rec->workState < 47) {
-            Entity_SetTilePos(self, s_SpriteWork_HomeSpots2[rec->workState].x, s_SpriteWork_HomeSpots2[rec->workState].y);
+            Entity_SetPixelPos(self, s_SpriteWork_HomeSpots2[rec->workState].x, s_SpriteWork_HomeSpots2[rec->workState].y);
             Entity_SetDir(self, s_SpriteWork_HomeSpots2[rec->workState].dir);
         } else {
             /* s_SpriteWork_HomeSpots2[47], addressed from the .rodata start s_SpriteTeamPrice_3 (+0x638) */
-            Entity_SetTilePos(self, ((const SpriteSpot *)((const char *)s_SpriteTeamPrice_3 + 0x638))[47].x,
+            Entity_SetPixelPos(self, ((const SpriteSpot *)((const char *)s_SpriteTeamPrice_3 + 0x638))[47].x,
                           ((const SpriteSpot *)((const char *)s_SpriteTeamPrice_3 + 0x638))[47].y);
             Entity_SetDir(self, 5);
         }
@@ -1740,8 +1740,8 @@ void SpriteWork_WorkerWorkOffscreen(SpriteWorker *self, void *scene) {
     if (rec->workState == 0x10 || rec->workState == 0x11 || rec->workState == 0x12) {
         rec->workState = 0xb;
         Entity_SetMap(self, ((SpriteJob *)g_GameData->unk5A34)->workMap);
-        Entity_SetTileX(self, self->GetTileX());
-        Entity_SetTileY(self, self->GetTileY());
+        Entity_SetPixelX(self, self->GetPixelX());
+        Entity_SetPixelY(self, self->GetPixelY());
     } else if (rec->workState == 0xb || rec->workState == 0xc) {
         rec->workState = 5;
     }
@@ -1930,8 +1930,8 @@ BOOL SpriteWork_WorkerChangeMap(SpriteWorker *self, void *scene) {
             rec->workState = 0xb;
             Entity_SetMap(self, ((SpriteJob *)g_GameData->unk5A34)->workMap);
             SpriteWork_WorkerReloadGfx(self, scene);
-            Entity_SetTileX(self, self->GetTileX());
-            Entity_SetTileY(self, self->GetTileY());
+            Entity_SetPixelX(self, self->GetPixelX());
+            Entity_SetPixelY(self, self->GetPixelY());
             UiPos_SetShown(&self->x, 0);
         }
         return TRUE;
@@ -2130,8 +2130,8 @@ void SpriteWork_WorkerCheerPlayer(SpriteWorker *self) {
     if (!recs[i].rescued) {
         return;
     }
-    int dx = g_GameData->entityPos[0].x - self->GetTileX();
-    int dy = g_GameData->entityPos[0].y - self->GetTileY();
+    int dx = g_GameData->entityPos[0].x - self->GetPixelX();
+    int dy = g_GameData->entityPos[0].y - self->GetPixelY();
     int dir;
     if (labs(dx) > labs(dy)) {
         dir = dx > 0 ? 1 : 3;

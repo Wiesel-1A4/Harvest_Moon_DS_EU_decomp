@@ -34,7 +34,7 @@ u32 GameCounter32_Get(int i);
 void GameCounter32_Add(int i, int n);
 EntityPos *Entity_GetPos(Entity *self);
 void Entity_SetMap(Entity *self, int map);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Player_SetAnim(Player *self, int dir, int anim, int a3);
 void Player_SetAction(Player *self, int state);
 void Player_SetNextAction(Player *self, int value);
@@ -50,7 +50,7 @@ extern "C" {
 void Player_ReleaseCarriedPet(Player *self) {
     if (self->data->held.id == 0x191) {
         self->data->unk18 = -1;
-        Entity_SetTilePos(FieldScene_GetEntity(self->scene, 0x35), 0x290, 0x218);
+        Entity_SetPixelPos(FieldScene_GetEntity(self->scene, 0x35), 0x290, 0x218);
         Entity_SetMap(FieldScene_GetEntity(self->scene, 0x35), 1);
         g_GameData->sub5E64.recs[1].unkC = 0;
         self->data->held = s_EmptyItem;
@@ -60,7 +60,7 @@ void Player_ReleaseCarriedPet(Player *self) {
         Player_SetNextAction(self, 0x22);
     } else if (self->data->held.id == 0x190) {
         self->data->unk18 = -1;
-        Entity_SetTilePos(FieldScene_GetEntity(self->scene, 0x36), 0x290, 0x218);
+        Entity_SetPixelPos(FieldScene_GetEntity(self->scene, 0x36), 0x290, 0x218);
         Entity_SetMap(FieldScene_GetEntity(self->scene, 0x36), 1);
         g_GameData->sub5E64.recs[1].unkC = 0;
         self->data->held = s_EmptyItem;

@@ -37,7 +37,7 @@ void StaticEntity_NewDay(Entity0218b310 *self);
 Entity *Entity_Init(Entity *self, int id);
 void Entity_DtorBase(Entity *self);
 EntityPos *Entity_GetPos(Entity *self);
-void Entity_SetTilePosMap(Entity *self, int x, int y, int map);
+void Entity_SetPixelPosMap(Entity *self, int x, int y, int map);
 void Entity_SetAnimSet(Entity *self, int set);
 void Entity_SetAnimSetDir(Entity *self, int set, int dir);
 void Entity_SetObjPriority(Entity *self, int value);
@@ -230,7 +230,7 @@ Entity0218b310 *StaticEntity_Init(Entity0218b310 *self, int kind) {
     case 0xad: x = 0; y = 0; map = 0x2d; dir = 2; break;
     case 0xae: x = 0x38; y = 0x3d; map = 0x2d; dir = 3; break;
     }
-    Entity_SetTilePosMap(self, x, y, map);
+    Entity_SetPixelPosMap(self, x, y, map);
     Entity_SetObjPriority(self, 3);
     Entity_SetAnimSetDir(self, 0, dir);
     self->unk1D = self->kind == 0xae ? 0 : 2;
@@ -274,7 +274,7 @@ void StaticEntity_ResetPos(Entity0218b310 *self) {
     case 0xad: x = 0; y = 0; map = 0x2d; dir = 2; break;
     case 0xae: x = 0x38; y = 0x3d; map = 0x2d; dir = 3; break;
     }
-    Entity_SetTilePosMap(self, x, y, map);
+    Entity_SetPixelPosMap(self, x, y, map);
     Entity_SetObjPriority(self, 3);
     Entity_SetAnimSetDir(self, 0, dir);
     self->unk1D = self->kind == 0xae ? 0 : 2;

@@ -41,9 +41,9 @@ BOOL BuildCursor_HitsReservedArea(int x, int y);
 int BuildOrder_GetBuilding(int order);
 void FarmAnimal_ListMoveOutOfArea(void *self, int x0, int y0, int x1, int y1);
 EntityPos *Entity_GetPosConst(Entity *self);
-void Entity_SetTileX(Entity *self, int x);
-void Entity_SetTileY(Entity *self, int y);
-void Entity_SetTilePos(Entity *self, int x, int y);
+void Entity_SetPixelX(Entity *self, int x);
+void Entity_SetPixelY(Entity *self, int y);
+void Entity_SetPixelPos(Entity *self, int x, int y);
 void Entity_SetDir(Entity *self, int dir);
 void Entity_SetAnimSetDir(Entity *self, int a, int dir);
 void Entity_SetObjPriority(Entity *self, int value);
@@ -372,8 +372,8 @@ BOOL WorkOrder_PlaceCarpenterOnSite(HumanNpc *npc) {
     default:
         return FALSE;
     }
-    Entity_SetTileX(npc, x);
-    Entity_SetTileY(npc, y);
+    Entity_SetPixelX(npc, x);
+    Entity_SetPixelY(npc, y);
     Entity_SetDir(npc, 2);
     UiPos_SetShown(&npc->x, 1);
     Entity_SetAnimSetDir(npc, 3, Entity_GetPosConst(npc)->dir);
@@ -460,13 +460,13 @@ void WorkOrder_Execute(int mode, void *scene) {
         g_GameData->entityPos[0x2f].map = map;
         FarmAnimal_ListMoveOutOfArea((u8 *)scene + 0x35c8, x0, y0, x1, y1);
         if (FieldScene_GetEntity(scene, 0x34)->GetMap() == 1) {
-            Entity_SetTilePos(FieldScene_GetEntity(scene, 0x34), 0x290, 0x218);
+            Entity_SetPixelPos(FieldScene_GetEntity(scene, 0x34), 0x290, 0x218);
         }
         if (FieldScene_GetEntity(scene, 0x35)->GetMap() == 1) {
-            Entity_SetTilePos(FieldScene_GetEntity(scene, 0x35), 0x290, 0x218);
+            Entity_SetPixelPos(FieldScene_GetEntity(scene, 0x35), 0x290, 0x218);
         }
         if (FieldScene_GetEntity(scene, 0x36)->GetMap() == 1) {
-            Entity_SetTilePos(FieldScene_GetEntity(scene, 0x36), 0x290, 0x218);
+            Entity_SetPixelPos(FieldScene_GetEntity(scene, 0x36), 0x290, 0x218);
         }
         Map_Reload(FieldScene_GetMap(scene, 1));
         break;

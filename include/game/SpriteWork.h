@@ -21,8 +21,8 @@
  */
 struct SpriteSpot {
     s16 dir;          /* 0x0: facing direction (Entity_SetDir) */
-    u8 x;             /* 0x2: tile x (Entity_SetTilePos) */
-    u8 y;             /* 0x3: tile y */
+    u8 x;             /* 0x2: x in pixels (Entity_SetPixelPos) */
+    u8 y;             /* 0x3: y in pixels */
 };
 
 /*

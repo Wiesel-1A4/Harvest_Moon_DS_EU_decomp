@@ -113,7 +113,7 @@ void Entity_Attach(Entity *self) {
 }
 
 // 0x020ea10c
-void Entity_SetTileX(Entity *self, int x) {
+void Entity_SetPixelX(Entity *self, int x) {
     EntityPos *pos = Entity_GetPos(self);
     if (!self->hasOwnPos) {
         pos->x = x;
@@ -124,7 +124,7 @@ void Entity_SetTileX(Entity *self, int x) {
 }
 
 // 0x020ea144
-void Entity_SetTileY(Entity *self, int y) {
+void Entity_SetPixelY(Entity *self, int y) {
     EntityPos *pos = Entity_GetPos(self);
     if (!self->hasOwnPos) {
         pos->y = y;
@@ -160,7 +160,7 @@ void Entity_SetMap(Entity *self, int map) {
 }
 
 // 0x020ea1f8
-void Entity_SetTilePos(Entity *self, int x, int y) {
+void Entity_SetPixelPos(Entity *self, int x, int y) {
     EntityPos *pos = Entity_GetPos(self);
     if (!self->hasOwnPos) {
         pos->x = x;
@@ -174,7 +174,7 @@ void Entity_SetTilePos(Entity *self, int x, int y) {
 }
 
 // 0x020ea24c
-void Entity_SetTilePosMap(Entity *self, int x, int y, int map) {
+void Entity_SetPixelPosMap(Entity *self, int x, int y, int map) {
     EntityPos *pos = Entity_GetPos(self);
     if (!self->hasOwnPos) {
         pos->x = x;

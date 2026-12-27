@@ -26,7 +26,7 @@ brackets.
   (matched) tests the same box with plain `&&` branches. [XN] 4 more attempts (35 forms): a `tx`
   local (ternary, if/else, self-ternary `tx = c ? X : tx`), the whole call in one expression, explicit
   `a/b/c` flags (both materialisations), the negated `&&` form, ty/ok as `const`, ty or ok sharing the
-  earlier `age` / `p` variables, inline helpers for TX / Ok / the call, local GetTileX/Y copies with
+  earlier `age` / `p` variables, inline helpers for TX / Ok / the call, local GetPixelX/Y copies with
   an if/else body: no change (the `&&`-negated and if-forms change the code). (The ROM's chain is
   `X < 0xa8 || X > 0xdf || Y < 0x1f9 || Y < 0x234`: the last test is really `<`.)
   K1 0x020CA050 and K2 0x020CD85C updates: **MATCH [NE]** (case-0 locals declared at function scope
@@ -60,7 +60,7 @@ brackets.
   (operand order, `m` assigned in the condition, after dx/dy, inline helpers) gives the same IR; a
   volatile read of the parameter changes the schedule (89.5 %).
 * [RA] 0x020D1F68 (farm K3, 95.3 %): `ty` (third vfuncEC argument) is the split temp @5637 of the
-  GetTileY result, the three `||` flags are @5572..@5576 (created long before: `||` temps are made
+  GetPixelY result, the three `||` flags are @5572..@5576 (created long before: `||` temps are made
   early, the inline/ternary result temps late); `sim.py --move v40=65.5` (ty older than the flags)
   gives the ROM's r4..r7. Named/ternary/if-else `ty`, the chain in a template inline: same @ order;
   re-associated or split `||` chains change the code.

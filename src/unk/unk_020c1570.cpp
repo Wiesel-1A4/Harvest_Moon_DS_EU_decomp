@@ -17,8 +17,8 @@ int GameVar_Get(int id);
 BOOL Barn_FindFreeSlot(int *out);
 BOOL WorkOrder_IsPending(void);
 EntityPos *Entity_GetPosConst(Entity *self);
-void Entity_SetTileX(Entity *self, int x);
-void Entity_SetTileY(Entity *self, int y);
+void Entity_SetPixelX(Entity *self, int x);
+void Entity_SetPixelY(Entity *self, int y);
 void Entity_SetMap(Entity *self, int map);
 void Entity_LoadCharGfx(Entity *self, int a);
 void Entity_SetDir(Entity *self, int dir);
@@ -477,8 +477,8 @@ BOOL WorkOrder_PlaceCarpenter(HumanNpc *npc) {
         CUR_STEP(sched)->x = x;
         CUR_STEP(sched)->y = y;
     }
-    Entity_SetTileX(npc, CUR_STEP(sched)->x);
-    Entity_SetTileY(npc, CUR_STEP(sched)->y);
+    Entity_SetPixelX(npc, CUR_STEP(sched)->x);
+    Entity_SetPixelY(npc, CUR_STEP(sched)->y);
     if (CUR_STEP(sched)->dir == 4) {
         Entity_SetDir(npc, 2);
     } else {

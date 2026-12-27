@@ -89,7 +89,7 @@ Horse / Pet35 / Pet36 in human_npc.h; 0x34 follows the riding animations,
 bytes): `unk6` love 0..1000 (shown in the pet list), `unkC` state (0 idle, 1 touched, 2 walking
 to the player, 3, 4 ridden). Functions: **`Pets_Construct`** 0x020F8004, **`Pets_Dtor`** 0x020F80D8,
 **`Pets_Animate`** / **`Pets_Draw`** 0x020F8100 / 0x020F8144, **`Pets_CheckOnMap`** 0x020F8188,
-**`Pets_DailyUpdate`** 0x020F81C0, **`Pets_FindNear`** 0x020F8328 (pet within 4 tiles; its
+**`Pets_DailyUpdate`** 0x020F81C0, **`Pets_FindNear`** 0x020F8328 (pet within 4 pixels; its
 follow timer is then set from the love value by `Pets_SendSelectedTo` 0x020F84D4).
 
 ## Statistics and collection flags (src/npc_020acaec.cpp)

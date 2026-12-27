@@ -98,8 +98,8 @@ EntityPos *Entity_GetPosConst(Entity *self);
 EntityPos *Entity_GetPos(Entity *self);
 void Entity_Detach(Entity *self);
 void Entity_Attach(Entity *self);
-void Entity_SetTileX(Entity *self, int x);
-void Entity_SetTileY(Entity *self, int y);
+void Entity_SetPixelX(Entity *self, int x);
+void Entity_SetPixelY(Entity *self, int y);
 void Entity_SetFineX(Entity *self, s32 x);
 void Entity_SetFineY(Entity *self, s32 y);
 void Entity_LoadCharGfx(Entity *self, int which);
@@ -834,8 +834,8 @@ BOOL HumanNpc_Update(HumanNpc *self, void *scene) {
     }
     if (self->id == 0x31) {
         if (HUMANNPC_STEP(self)->x == -1 && HUMANNPC_STEP(self)->y == -1 && Building5658(12)->flag) {
-            Entity_SetTileX(self, ((Building5658(12)->pos.x + 1) << 4) + 0xc);
-            Entity_SetTileY(self, ((Building5658(12)->pos.y + 4) << 4) - 8);
+            Entity_SetPixelX(self, ((Building5658(12)->pos.x + 1) << 4) + 0xc);
+            Entity_SetPixelY(self, ((Building5658(12)->pos.y + 4) << 4) - 8);
             Entity_SetAnimSetDir(self, 3, Entity_GetPos(self)->dir);
             self->unk1D = 0;
         }
@@ -866,12 +866,12 @@ void HumanNpc_PlaceOnRoute(HumanNpc *self, int mapId) {
     self->schedule->unkC[0] = 0;
     NpcSchedule *s3 = self->schedule;
     s3->unkC[1] = HumanNpc_Moves(s3)->count;
-    Entity_SetTileX(self, HumanNpc_Step(self)->x);
-    Entity_SetTileY(self, HumanNpc_Step(self)->y);
+    Entity_SetPixelX(self, HumanNpc_Step(self)->x);
+    Entity_SetPixelY(self, HumanNpc_Step(self)->y);
     if (self->id == 0x31) {
         if (HUMANNPC_STEP(self)->x == -1 && HUMANNPC_STEP(self)->y == -1 && Building5658(12)->flag) {
-            Entity_SetTileX(self, (Building5658(12)->pos.x + 1) << 4);
-            Entity_SetTileY(self, (Building5658(12)->pos.y + 2) << 4);
+            Entity_SetPixelX(self, (Building5658(12)->pos.x + 1) << 4);
+            Entity_SetPixelY(self, (Building5658(12)->pos.y + 2) << 4);
         }
     }
     int dir = HumanNpc_Step(self)->dir;
@@ -971,12 +971,12 @@ void HumanNpc_PlaceOnRouteNewDay(HumanNpc *self, int mapId) {
     sc->unkC[0] = 0;
     NpcSchedule *s3 = self->schedule;
     s3->unkC[1] = HumanNpc_Moves(s3)->count;
-    Entity_SetTileX(self, HumanNpc_Step(self)->x);
-    Entity_SetTileY(self, HumanNpc_Step(self)->y);
+    Entity_SetPixelX(self, HumanNpc_Step(self)->x);
+    Entity_SetPixelY(self, HumanNpc_Step(self)->y);
     if (self->id == 0x31) {
         if (HUMANNPC_STEP(self)->x == -1 && HUMANNPC_STEP(self)->y == -1 && Building5658(12)->flag) {
-            Entity_SetTileX(self, (Building5658(12)->pos.x + 1) << 4);
-            Entity_SetTileY(self, (Building5658(12)->pos.y + 2) << 4);
+            Entity_SetPixelX(self, (Building5658(12)->pos.x + 1) << 4);
+            Entity_SetPixelY(self, (Building5658(12)->pos.y + 2) << 4);
         }
     }
     int dir = HumanNpc_Step(self)->dir;
@@ -1055,8 +1055,8 @@ void HumanNpc_RestoreOnReload(HumanNpc *self) {
         self->onMainMap = 1;
     }
     UiPos_SetShown(&self->x, self->onMainMap);
-    Entity_SetTileX(self, self->GetTileX());
-    Entity_SetTileY(self, self->GetTileY());
+    Entity_SetPixelX(self, self->GetPixelX());
+    Entity_SetPixelY(self, self->GetPixelY());
 }
 
 // 0x020f6110
